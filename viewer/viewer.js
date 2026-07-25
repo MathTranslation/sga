@@ -1,4 +1,4 @@
-/* SGA 2 viewer: loads the JSON manifest + per-chapter content and renders it
+/* Translation viewer: loads the JSON manifest + per-chapter content and renders it
    with client-side MathJax 3 + XyJax-v3. Resolves cross-page anchors via the
    manifest's anchor_index. */
 (function () {
@@ -53,6 +53,16 @@
     var bt = document.getElementById('book-title');
     if (bt && s.bookTitle) bt.textContent = s.bookTitle;
     if (elSidebar && s.toc) elSidebar.setAttribute('aria-label', s.toc);
+    // The page title lives in config and is applied here, after an async fetch, so
+    // the *automatic* GA pageview (fired by async gtag.js, typically earlier) would
+    // record a blank title. Pages that load GA set send_page_view:false in their
+    // gtag config; we emit the pageview now that document.title is correct. This
+    // runs once per page load (applyChrome is called once, from loadManifest), and
+    // is a no-op when the page carries no GA snippet.
+    if (window.gtag) gtag('event', 'page_view', {
+      page_title: document.title,
+      page_location: location.href
+    });
   }
 
   // Typeset an element, chaining through MathJax's startup promise so we never
