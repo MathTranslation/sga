@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>1 · Cohomology of curves — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 1, Cohomology of curves. In the case of topological spaces, dévissages using the Künneth formula and simplicial decompositions allow one, in order to compute the cohomology, to reduce to the interval I=[0,1], for which…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/I_3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/I_3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1 · Cohomology of curves — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 1, Cohomology of curves. In the case of topological spaces, dévissages using the Künneth formula and simplicial decompositions allow one, in order to compute the cohomology, to reduce to the interval I=[0,1], for which…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/I_3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"1 · Cohomology of curves — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/I_3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/I_3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 1</nav>
+<main>
+<h2 id="I:3">3 Cohomology of curves</h2>
+<p>In the case of topological spaces, dévissages using the Künneth formula
+and simplicial decompositions allow one, in order to compute the cohomology, to
+reduce to the interval \(I=[0,1]\), for which one has
+\(\underline{\operatorname{H}}^0(I,\mathbb{Z})=\mathbb{Z}\) and \(\underline{\operatorname{H}}^q(I,\mathbb{Z})=0\) for \(q&gt;0\).</p>
+<p>In our case, the dévissages will lead to more complicated objects,
+namely curves over an algebraically closed field; we shall compute their
+cohomology in this chapter. The situation is more complex than in the
+topological case, since the cohomology groups vanish only for \(q&gt;2\).
+The essential ingredient of the computations is the vanishing of the Brauer group of the
+function field of such a curve (Tsen's theorem, <a class="ref" href="#I:3-2">3.2</a>).</p>
+<h3 id="I:3-1">3.1 The Brauer group</h3>
+<p>Let us first recall its classical definition:</p>
+<div class="thm thm-remark definition" id="I:3-1-1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-1"></span>
+Let \(K\) be a field and \(A\) a \(K\)-algebra of finite dimension. One says that \(A\)
+is a central simple algebra over \(K\) if the following equivalent conditions
+are satisfied:</p>
+<ol class="enumerate">
+<li><p>\(A\) has no nontrivial two-sided ideal and its centre is \(K\).</p></li>
+<li><p>There exists a finite Galois extension \(K'/K\) such that
+    \(A_{K'} = A\otimes_K K'\) is isomorphic to an algebra of square
+    matrices over \(K'\).</p></li>
+<li><p>\(A\) is \(K\)-isomorphic to an algebra of square matrices over a skew
+    field with centre \(K\).</p></li>
+</ol></div>
+</div>
+<p>Two such algebras are said to be equivalent if the skew fields that
+are associated with them by c) are \(K\)-isomorphic. If these algebras have
+the same dimension, this amounts to saying that they are \(K\)-isomorphic. The
+tensor product defines, by passage to the quotient, an abelian group
+structure on the set of equivalence classes. It is this group that one
+classically calls <em>the Brauer group</em> of \(K\) and denotes
+\(\operatorname{Br}(K)\).</p>
+<h3 id="I:3-1-2">3.1.2 </h3>
+<p>We shall denote by \(\operatorname{Br}(n,K)\) the set of \(K\)-isomorphism classes of
+\(K\)-algebras \(A\) such that there exists a finite Galois extension \(K'\) of
+\(K\) for which \(A_{K'}\) is isomorphic to the algebra \(M_n(K')\) of \(n\times n\) square
+matrices over \(K'\). By definition \(\operatorname{Br}(K)\) is the union of the
+subsets \(\operatorname{Br}(n,K)\) for \(n\in\mathbb{N}\). Let \(\overline{K}\) be an algebraic closure
+of \(K\) and \(G=\operatorname{Gal}(\overline{K}/K)\). The set \(\operatorname{Br}(n,K)\) is
+the set of “forms” of \(M_n(\overline{K})\); it is therefore canonically
+isomorphic to \(\underline{\operatorname{H}}^1\left(G,\operatorname{Aut}(M_n(\overline{K}))\right)\).</p>
+<p>It is known that every automorphism of \(M_n(\overline{K})\) is inner.
+Consequently the group \(\operatorname{Aut}(M_n(\overline{K}))\) is identified with the projective
+linear group \(\operatorname{PGL}(n,\overline{K})\), and one has a canonical bijection:</p>
+<div class="displaymath" id="disp-I:3-1">
+\[
+\theta_n : \operatorname{Br}(n,K) \xrightarrow{\sim} \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\text{.}
+\]
+</div>
+<p>On the other hand, the exact sequence:</p>
+<div class="equation" id="I:eq:3-1-2-1">
+\[
+\tag{3.1.2.1}
+  1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \overline{K}^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{gl}(n,\overline{K}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{PGL}(n,\overline{K}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1\text{,}
+\]
+</div>
+<p>allows one to define a coboundary operator:</p>
+<div class="displaymath" id="disp-I:3-2">
+\[
+\Delta_n : \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<p>By composing \(\theta_n\) and \(\Delta_n\), one obtains a map:</p>
+<div class="displaymath" id="disp-I:3-3">
+\[
+\delta_n : \operatorname{Br}(n,K) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<p>One easily checks that the maps \(\delta_n\) are compatible with one another and
+define a homomorphism of groups:</p>
+<div class="displaymath" id="disp-I:3-4">
+\[
+\delta : \operatorname{Br}(K) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<div class="thm thm-plain proposition" id="I:3-1-3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-3"></span>
+The homomorphism \(\delta:\operatorname{Br}(K)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\) is bijective.</p></div>
+</div>
+<p>This results from the two following lemmas:</p>
+<div class="thm thm-plain lemma" id="I:3-1-4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.1.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-4"></span>
+The map
+\(\Delta_n:\underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\) is
+injective.</p></div>
+</div>
+<p>By <span class="cite">[<a class="cite-src" id="se94-cite-1" href="#se94">36</a>]</span>, Cor. to Prop. I-44, it suffices to check that each
+time one twists the exact sequence (<a class="ref" href="#I:eq:3-1-2-1">3.1.2.1</a>) by an element of
+\(\underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\), the \(\underline{\operatorname{H}}^1\) of the middle group is trivial.
+This middle group is the group of \(\overline{K}\)-points of the multiplicative group
+of a central simple algebra \(A\) of rank \(n^2\) over \(K\). To prove that
+\(\underline{\operatorname{H}}^1(G,A_{\overline{K}}^\times) = 0\), one interprets \(A^\times\) as the group
+of automorphisms of the free \(A\)-module \(L\) of rank \(1\), and \(\underline{\operatorname{H}}^1\) as
+the set of “forms” of \(L\) – the \(A\)-modules of rank \(n^2\) over \(K\),
+which are automatically free.</p>
+<div class="thm thm-plain lemma" id="I:3-1-5">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.1.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-5"></span>
+Let \(\alpha\in \underline{\operatorname{H}}^2(G,\overline{K}^\times)\), \(K'\) a finite extension of \(K\)
+contained in \(\overline{K}\), \(n=[K':K]\), and \(G'=\operatorname{Gal}(\overline{K}/K')\). If the image of
+\(\alpha\) in \(\underline{\operatorname{H}}^2(G',\overline{K}^\times)\) is zero, then \(\alpha\) belongs
+to the image of \(\Delta_n\).</p></div>
+</div>
+<p>Let us first note that one has:</p>
+<div class="displaymath" id="disp-I:3-5">
+\[
+\underline{\operatorname{H}}^2(G',\overline{K}^\times) \simeq \underline{\operatorname{H}}^2\left(G,(\overline{K}\otimes_K K')^\times\right)\text{.}
+\]
+</div>
+<p>(From a geometric point of view, if one denotes \(x=\operatorname{Spec}(K)\), \(x'=\operatorname{Spec}(K')\) and
+\(\pi:x'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} x\) the canonical morphism, one has \(\mathsf{R}^q \pi_*(\mathbb{G}_{m,x'}) = 0\) for
+\(q&gt;0\), and consequently \(\underline{\operatorname{H}}^q(x',\mathbb{G}_{m,X'})\simeq \underline{\operatorname{H}}^q(x,\pi_*\mathbb{G}_{m,X'})\) for
+\(q\geqslant 0\)).</p>
+<p>Moreover, the choice of a basis of \(K'\) as a vector space over \(K\)
+allows one to define a homomorphism</p>
+<div class="displaymath" id="disp-I:3-6">
+\[
+(\overline{K}\otimes_K K')^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{gl}(n,\overline{K})
+\]
+</div>
+<p>which, to an element \(x\), associates the endomorphism of
+multiplication by \(x\) of \(\overline{K}\otimes_K K'\). One then has a commutative
+diagram with exact rows:</p>
+<div class="displaymath" id="disp-I:3-7">
+\[
+\xymatrix{
+  1 \ar[r] 
+    &amp; \overline{K}^\times \ar[r] \ar@{=}[d]
+    &amp; (\overline{K}\otimes_K K')^\times \ar[r] \ar[d] 
+    &amp; (\overline{K}\otimes_K K')^\times / \overline{K}^\times \ar[r] \ar[d] 
+    &amp; 1 \\
+  1 \ar[r] 
+    &amp; \overline{K}^\times \ar[r] 
+    &amp; \operatorname{gl}(n,\overline{K}) \ar[r] 
+    &amp; \operatorname{PGL}(n,\overline{K}) \ar[r] 
+    &amp; 1
+}
+\]
+</div>
+<p>The lemma results from the commutative diagram deduced from it by passing
+to cohomology:</p>
+<div class="displaymath" id="disp-I:3-8">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^1\left(G,(\overline{K}\otimes_K K')^\times/\overline{K}^\times\right) \ar[r] \ar[d] 
+    &amp; \underline{\operatorname{H}}^2(G,\overline{K}^\times) \ar[r] \ar@{=}[d]
+    &amp; \underline{\operatorname{H}}^2\left(G,(\overline{K}\otimes_K K')^\times\right) \\
+  \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right) \ar[r]^-{\Delta_n} 
+    &amp; \underline{\operatorname{H}}^2(G,\overline{K}^\times) .
+}
+\]
+</div>
+<div class="thm thm-plain proposition" id="I:3-1-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-6"></span>
+Let \(K\) be a field, \(\overline{K}\) an algebraic closure of \(K\) and
+\(G=\operatorname{Gal}(\overline{K}/K)\). Suppose that, for every finite extension \(K'\) of \(K\), one
+has \(\operatorname{Br}(K')=0\). Then one has:</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}^q(G,\overline{K}^\times) = 0\) for every \(q&gt;0\).</p></li>
+<li><p>\(\underline{\operatorname{H}}^q(G,\mathscr{F}) = 0\) for every torsion \(G\)-module \(\mathscr{F}\) and for every
+    \(q\geqslant 2\).</p></li>
+</ol></div>
+</div>
+<p>(For the proof, cf. <span class="cite">[<a class="cite-src" id="se94-cite-2" href="#se94">36</a>]</span>).</p>
+<h3 id="I:3-2">3.2 Tsen's theorem</h3>
+<div class="thm thm-remark definition" id="I:3-2-1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.2.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-1"></span>
+One says that a field \(K\) is \(C_1\) if every non-constant homogeneous polynomial
+\(f(x_1,\dotsc,x_n)\) of degree \(d&lt;n\) has a nontrivial zero.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I:3-2-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-2"></span>
+If a field \(K\) is \(C_1\), one has \(\operatorname{Br}(K)=0\).</p></div>
+</div>
+<p>It is a matter of showing that every skew field \(D\) with centre \(K\) and finite over \(K\)
+is equal to \(K\). Let \(r^2\) be the degree of \(D\) over \(K\) and
+\(\operatorname{Nrd}:D\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} K\) the reduced norm.</p>
+<p>(Locally for the étale topology on \(K\), \(D\) is isomorphic – not
+canonically – to a matrix algebra \(M_r\), and the reduced norm
+coincides with the determinant map. The latter is well defined,
+independently of the isomorphism chosen between \(D\) and \(M_r\), since every
+automorphism of \(M_r\) is inner and two similar matrices have the
+same determinant. This map, defined locally for the étale
+topology, descends, because of its local uniqueness, to a
+map \(\operatorname{Nrd}:D\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} K\)).</p>
+<p>The only zero of \(\operatorname{Nrd}\) is the zero element of \(D\), since, if
+\(x\ne 0\), one has \(\operatorname{Nrd}(x)\cdot \operatorname{Nrd}(x^{-1}) = 1\).
+On the other hand, if \(\{e_1,\dotsc,e_{r^2}\}\) is a basis of \(D\) over \(K\) and if
+\(x=\sum x_i e_i\), the function \(\operatorname{Nrd}(x)\) is written as a homogeneous
+polynomial \(\operatorname{Nrd}(x_1,\dotsc,x_{r^2})\) of degree \(r\) (this is
+clear locally for the étale topology). Since \(K\) is \(C_1\), one has
+\(r^2\leqslant r\), that is, \(r=1\) and \(D=K\).</p>
+<div class="thm thm-plain theorem" id="I:3-2-3">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">3.2.3</span> <span class="thm-title">(Tsen)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-3"></span>
+Let \(k\) be an algebraically closed field and \(K\) an extension of transcendence
+degree \(1\) of \(k\). Then \(K\) is \(C_1\).</p></div>
+</div>
+<p>Let us first suppose that \(K=k(X)\). Let</p>
+<div class="displaymath" id="disp-I:3-9">
+\[
+f(T) = \sum a_{i_1,\dotsc i_n} T_1^{i_1} \dotsm T_n^{i_n}
+\]
+</div>
+<p>be a homogeneous polynomial of degree \(d&lt;n\) with coefficients in \(k(X)\). After
+multiplying the coefficients by a common denominator if necessary, one may assume
+that they lie in \(k[X]\). Let then \(\delta=\sup\deg(a_{i_1\dotsc i_n})\). One
+seeks a nontrivial zero in \(k[X]\) by the method of undetermined coefficients,
+writing each \(T_i\) (\(i=1,\dotsc,n\)) as a
+polynomial of degree \(N\) in \(X\). Then the equation \(f(T)=0\) becomes a system
+of homogeneous equations in the \(n\times (N+1)\) coefficients of the polynomials
+\(T_i(X)\), expressing the vanishing of the coefficients of the polynomial in \(X\) obtained by
+replacing \(T_i\) by \(T_i(X)\). This polynomial is of degree at most \(\delta+N D\),
+so there are \(\delta+N d+1\) equations in \(n\times (N+1)\) variables. Since \(k\)
+is algebraically closed, this system has a nontrivial solution if
+\(n(N+1)&gt;N d+\delta+1\), which will be the case for \(N\) large enough if \(d&lt;n\).</p>
+<p>It is clear that, to prove the theorem in the general case, it
+suffices to prove it when \(K\) is a finite extension of a purely
+transcendental extension \(k(X)\) of \(k\). Let \(f(T)=f(T_1,\dotsc,T_n)\) be a
+homogeneous polynomial of degree \(d&lt;n\) with coefficients in \(K\). Let
+\(a=[K:k(X)]\) and \(e_1,\dotsc,e_s\) a basis of \(K\) over \(k(X)\). Let us introduce
+new variables \(U_{i j}\), \(s n\) in number, such that
+\(T_i=\sum U_{i j}e_j\). For the polynomial \(f(T)\) to have a nontrivial
+zero in \(K\), it suffices that the polynomial
+\(g(X_{i j}) = N_{K/k}(f( T))\) have a nontrivial zero in \(k(X)\).
+Now \(g\) is a polynomial of degree \(s d\) in \(s n\) variables, whence the
+result.</p>
+<div class="thm thm-plain corollary" id="I:3-2-4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.2.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-4"></span>
+  Let \(k\) be an algebraically closed field and \(K\) an extension of
+transcendence degree \(1\) of \(k\). Then the étale cohomology groups
+\(\underline{\operatorname{H}}^q(\operatorname{Spec}(K),\mathbb{G}_m)\) are zero for every \(q&gt;0\).</p></div>
+</div>
+<h3 id="sub-I:3-10">Cohomology of smooth curves</h3>
+<p>Henceforth, and unless expressly stated otherwise, the groups of
+cohomology considered are the étale cohomology groups.</p>
+<div class="thm thm-plain proposition" id="I:3-3-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-1"></span>
+Let \(k\) be an algebraically closed field and \(X\) a connected non-singular
+projective curve over \(k\). Then one has:</p>
+<div class="displaymath" id="disp-I:3-11">
+\begin{align*}
+\underline{\operatorname{H}}^0(X,\mathbb{G}_m) &amp;= k^\times \text{,} \\
+  \underline{\operatorname{H}}^1(X,\mathbb{G}_m) &amp;= \operatorname{Pic}(X) \text{,} \\
+  \underline{\operatorname{H}}^q(X,\mathbb{G}_m) &amp;= 0 \text{ for } q\geqslant 2 \text{.}
+\end{align*}
+</div></div>
+</div>
+<p>Let \(\eta\) be the generic point of \(X\), \(j:\eta\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) the canonical
+morphism and \(\mathbb{G}_{m,X}\) the multiplicative group of the field of fractions
+\(K(X)\). For every closed point \(x\) of \(X\), let \(i_x:x\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) be the canonical
+immersion and \(\mathbb{Z}_x\) the constant sheaf with value \(\mathbb{Z}\) on \(x\). Thus
+\(j_*\mathbb{G}_{m,\eta}\) is the sheaf of nonzero meromorphic functions on
+\(X\) and \(\oplus_{x\in X} i_{x_I}\mathbb{Z}_x\) the sheaf of divisors; one therefore has an
+exact sequence of sheaves:</p>
+<div class="equation" id="I:eq:3-3-1-1">
+\[
+\tag{3.3.1.1}
+\xymatrix{
+  0 \ar[r] 
+    &amp; \mathbb{G}_m \ar[r]
+    &amp; j_* \mathbb{G}_{m,\eta} \ar[r]^-{\operatorname{div}} \ar[r] 
+    &amp; \displaystyle\bigoplus_{x\in X} i_{x*} \mathbb{Z}_x \ar[r] 
+    &amp; 0.
+}
+\]
+</div>
+<div class="thm thm-plain lemma" id="I:3-3-2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.3.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-2"></span>
+One has \(\mathsf{R}^q j_* \mathbb{G}_{m,\eta} = 0\) for every \(q&gt;0\).</p></div>
+</div>
+<p>It suffices to show that the stalk of this sheaf at every closed point \(x\)
+of \(X\) is zero. If \(\widetilde{\mathscr{O}}_{X,x}\) is the henselization of \(X\) at \(x\) and \(K\)
+the field of fractions of \(\widetilde{\mathscr{O}}_{X,x}\), one has</p>
+<div class="displaymath" id="disp-I:3-12">
+\[
+\operatorname{Spec}(K) = \eta\times_X \operatorname{Spec}(\widetilde{\mathscr{O}}_{X,x})\text{,}
+\]
+</div>
+<p>hence \((\mathsf{R}^qj_*\mathbb{G}_{m,\eta})_x = \underline{\operatorname{H}}^q(\operatorname{Spec}(K),\mathbb{G}_m)\).</p>
+<p>Now \(K\) is an algebraic extension of \(k(X)\), hence an extension of transcendence
+degree \(1\) of \(k\): the lemma results from (<a class="ref" href="#I:3-2-4">3.2.4</a>).</p>
+<div class="thm thm-plain lemma" id="I:3-3-3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.3.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-3"></span>
+One has \(\underline{\operatorname{H}}^q(X, j_*\mathbb{G}_{m,\eta}) = 0\) for every \(q&gt;0\).</p></div>
+</div>
+<p>Indeed, from (<a class="ref" href="#I:3-3-2">3.3.2</a>) and the Leray spectral sequence for \(j\), one
+deduces:</p>
+<div class="displaymath" id="disp-I:3-13">
+\[
+\underline{\operatorname{H}}^q(X, j_* \mathbb{G}_{m,\eta}) = \underline{\operatorname{H}}^q(\eta,\mathbb{G}_{m,\eta})
+\]
+</div>
+<p>for every \(q\geqslant 0\), and the right-hand side is zero for \(q&gt;0\) by
+(<a class="ref" href="#I:3-2-4">3.2.4</a>).</p>
+<div class="thm thm-plain lemma" id="I:3-3-4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.3.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-4"></span>
+One has \(\underline{\operatorname{H}}^q\left(X,\bigoplus_{x\in X} i_{x*} \mathbb{Z}_x\right) = 0\) for every \(q&gt;0\).</p></div>
+</div>
+<p>Indeed, for every closed point of \(X\), one has \(\mathsf{R}^q i_{x*}\mathbb{Z}_x 0\) for \(q&gt;0\),
+since \(i_x\) is a finite morphism (<a class="ref" href="#I:2-3-6">2.3.6</a>), and</p>
+<div class="displaymath" id="disp-I:3-14">
+\[
+\underline{\operatorname{H}}^q(X,i_{x*}\mathbb{Z}_x) = \underline{\operatorname{H}}^q(x,\mathbb{Z}_x)\text{.}
+\]
+</div>
+<p>The right-hand side is zero for every \(q&gt;0\), since \(x\) is the spectrum of an
+algebraically closed field (One sees that the lemma is true more
+generally for every “skyscraper” sheaf on \(X\)).</p>
+<p>From the preceding lemmas and the exact sequence (<a class="ref" href="#I:eq:3-3-1-1">3.3.1.1</a>)
+one deduces the equalities:</p>
+<div class="displaymath" id="disp-I:3-15">
+\[
+\underline{\operatorname{H}}^q(X,\mathbb{G}_m) = 0 \text{ for } q\geqslant 2 \text{,}
+\]
+</div>
+<p>and an exact cohomology sequence in low degree:</p>
+<div class="displaymath" id="disp-I:3-16">
+\[
+1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0(X,\mathbb{G}_m) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0(X, j_*\mathbb{G}_{m,\eta}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0\left(X,\bigoplus_{x\in X} i_{x*}\mathbb{Z}_x\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^1(X,\mathbb{G}_m) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1
+\]
+</div>
+<p>which is none other than the exact sequence:</p>
+<div class="displaymath" id="disp-I:3-17">
+\[
+1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k(X)^\times\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Div}(X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}(X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1\text{.}
+\]
+</div>
+<p>From proposition <a class="ref" href="#I:3-3-1">3.3.1</a> one deduces that the cohomology groups of
+\(X\) with values in \(\mathbb{Z}/n\), \(n\) prime to the characteristic of \(k\), have
+a reasonable value:</p>
+<div class="thm thm-plain corollary" id="I:3-3-5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.3.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-5"></span>
+If \(X\) is of genus \(g\) and if \(n\) is invertible in \(k\), the
+\(\underline{\operatorname{H}}^q(X,\mathbb{Z}/n)\) are zero for \(q&gt;2\), and free over \(\mathbb{Z}/n\) of rank \(1,2 g,1\)
+for \(q=0,1,2\). Replacing \(\mathbb{Z}/n\) by the isomorphic group \(\boldsymbol{\mu}_n\), one has
+canonical isomorphisms</p>
+<div class="displaymath" id="disp-I:3-18">
+\begin{align*}
+\underline{\operatorname{H}}^0(X,\boldsymbol{\mu}_n) &amp;= \boldsymbol{\mu}_n \\
+  \underline{\operatorname{H}}^1(X,\boldsymbol{\mu}_n) &amp;= \operatorname{Pic}^0(X)_n \\
+  \underline{\operatorname{H}}^2(X,\boldsymbol{\mu}_n) &amp;= \mathbb{Z}/n \text{.}
+\end{align*}
+</div></div>
+</div>
+<p>Since the field \(k\) is algebraically closed, \(\mathbb{Z}/n\) is isomorphic (not
+canonically) to \(\mu_n\). From the Kummer exact sequence:</p>
+<div class="displaymath" id="disp-I:3-19">
+\[
+0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mu_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\text{,}
+\]
+</div>
+<p>and from proposition <a class="ref" href="#I:3-3-1">3.3.1</a>, one deduces the equalities:</p>
+<div class="displaymath" id="disp-I:3-20">
+\[
+\underline{\operatorname{H}}^q(X,\mathbb{Z}/n) = 0 \text{ for } q&gt;2 \text{,}
+\]
+</div>
+<p>and, in low degree, exact sequences:</p>
+<div class="displaymath" id="disp-I:3-21">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; k^\times \ar[r]^-n 
+    &amp; k^\times \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<div class="displaymath" id="disp-I:3-22">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}^1(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; \operatorname{Pic}(X) \ar[r]^-n 
+    &amp; \underline{\operatorname{H}}^2(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; 0.
+}
+\]
+</div>
+<p>Moreover, one has an exact sequence:</p>
+<div class="displaymath" id="disp-I:3-23">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \operatorname{Pic}^0(X) \ar[r] 
+    &amp; \operatorname{Pic}(X) \ar[r]^-{\deg}
+    &amp; \mathbb{Z} \ar[r] 
+    &amp; 0 ,
+}
+\]
+</div>
+<p>and \(\operatorname{Pic}^0(X)\) is identified with the group of rational points over \(k\) of an
+abelian variety of dimension \(g\), the Jacobian of \(X\). In such a
+group, multiplication by \(n\) is surjective and its kernel is a
+free \(\mathbb{Z}/n\mathbb{Z}\)-module of rank \(2 g\) (since \(n\) is invertible in \(k\)); whence
+the corollary.</p>
+<p>A clever dévissage, using the “trace method,” allows one
+to obtain as a corollary the</p>
+<div class="thm thm-plain proposition" id="I:3-3-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3.6</span> <span class="thm-title">(<span class="cite">[<a class="cite-src" id="sga4-cite-1" href="#sga4">2</a>]</span>)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-6"></span>
+Let \(k\) be an algebraically closed field, \(X\) an algebraic curve over \(k\)
+and \(\mathscr{F}\) a torsion sheaf on \(X\). Then:</p>
+<ol class="enumerate">
+<li><p>One has \(\underline{\operatorname{H}}^q(X,\mathscr{F}) = 0\) for \(q&gt;2\).</p></li>
+<li><p>If \(X\) is affine, one even has \(\underline{\operatorname{H}}^q(X,\mathscr{F}) = 0\) for \(q&gt;1\).</p></li>
+</ol></div>
+</div>
+<p>For the proof, as well as for the exposition of the “trace
+method,” we refer to <span class="cite">[<a class="cite-src" id="sga4-cite-2" href="#sga4">2</a>]</span>.</p>
+<h3 id="I:3-4">3.4 Dévissages</h3>
+<p>To compute the cohomology of varieties of dimension \(&gt;1\), one uses
+fibrations by curves, which allows one to reduce to studying the
+morphisms whose fibres are of dimension \(\leqslant 1\). This principle
+has several variants; let us indicate a few of them.</p>
+<h3 id="I:3-4-1">3.4.1 </h3>
+<p>Let \(A\) be a \(k\)-algebra of finite type and \(a_1,\dotsc,a_n\) generators of
+\(A\). If one sets \(X_0=\operatorname{Spec}(k)\), \(X_i=\operatorname{Spec}(k[a_1,\dotsc,a_i])\),
+\(X_n=\operatorname{Spec}(A)\), the canonical inclusions
+\(k[a_1,\dotsc,a_i]\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k[a_1,\dotsc,a_i,a_{i+1}]\) define morphisms
+\(X_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{n-1} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \cdots \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_0\) whose fibres are of dimension
+\(\leqslant 1\).</p>
+<h3 id="I:3-4-2">3.4.2 </h3>
+<p>In the case of a smooth morphism, one can be more precise. We call
+an <em>elementary fibration</em> a morphism of schemes \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) that can
+be embedded in a commutative diagram</p>
+<div class="displaymath" id="disp-I:3-24">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r]^-j \ar[dr]_-f
+    &amp; \overline{X} \ar[d]^-{\overline{f}}
+    &amp; Y \ar@{_{(}-&gt;}[l]_-i \ar[dl]^-g\\
+  &amp; S
+}
+\]
+</div>
+<p>satisfying the following conditions:</p>
+<ol class="enumerate">
+<li><p>\(j\) is an open immersion dense in each fibre and
+    \(X=\overline{X} \setminus Y\).</p></li>
+<li><p>\(\overline{f}\) is smooth and projective, with irreducible geometric fibres
+    of dimension \(1\).</p></li>
+<li><p>\(g\) is an étale covering and no fibre of \(g\) is empty.</p></li>
+</ol>
+<p>A \(S\)-scheme \(X\) is called a <em>good neighbourhood</em> relative to \(S\) if there
+exist \(S\)-schemes \(X=X_n,\dotsc,X_0=S\) and elementary fibrations
+\(f_i:X_i\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{i-1}\), \(i=1,\dotsc,n\). One can show <span class="cite">[<a class="cite-src" id="sga4-cite-3" href="#sga4">2</a>]</span> that if
+\(X\) is a smooth scheme over an algebraically closed field \(k\) every rational
+point of \(X\) has an open neighbourhood which is a good neighbourhood
+(relative to \(\operatorname{Spec}(K)\)).</p>
+<h3 id="I:3-4-3">3.4.3 </h3>
+<p>One can carry out a dévissage of a proper morphism \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) as follows.
+By Chow's lemma, there exists a commutative diagram</p>
+<div class="displaymath" id="disp-I:3-25">
+\[
+\xymatrix{
+  X \ar[dr]_-f 
+    &amp; \overline{X} \ar[l]_-\pi \ar[d]^-{\overline{f}}\\
+  &amp; S
+}
+\]
+</div>
+<p>where \(\pi\) and \(\overline{f}\) are projective morphisms, \(\pi\) being moreover an
+isomorphism above a dense open subset of \(X\). Locally on \(S\), \(\overline{X}\)
+is a closed subscheme of a standard projective space \(\mathbb{P}_S^n\).</p>
+<p>One carries out a dévissage of the latter by considering the projection
+\(\varphi:\mathbb{P}_S^n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathbb{P}_S^1\) which sends the point with homogeneous coordinates
+\((x_0,x_1,\dotsc,x_n)\) to \((x_0,x_1)\). This is a rational map
+defined outside the closed subset \(Y\simeq \mathbb{P}_S^{n-2}\) of \(\mathbb{P}_S^n\) with homogeneous
+equations \(x_0=x_1=0\). Let \(u:P\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{P}_S^n\) be the blow-up with centre
+\(Y\); the fibres of \(u\) are of dimension \(\leqslant 1\). Moreover there exists a
+natural morphism \(v:P\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{P}_S^1\) which extends the rational map
+\(\varphi\) and \(v\) makes \(P\) into a \(\mathbb{P}_S^1\)-scheme locally isomorphic to
+the standard projective space \(\mathbb{P}^{n-1}\) which can in turn be projected onto a
+\(\mathbb{P}^1\), etc.</p>
+<h3 id="I:3-4-4">3.4.4 </h3>
+<p>One can sweep out a smooth projective variety \(X\) by a <em>Lefschetz
+pencil</em>. The blow-up \(\widetilde X\) of the intersection of the axis of the pencil
+with \(X\) projects onto \(\mathbb{P}^1\) and the fibres of this projection are the
+hyperplane sections of \(X\) by the hyperplanes of the pencil.</p>
+<nav class="pager"><span><a href="I_2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I_4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#I:3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

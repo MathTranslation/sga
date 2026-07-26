@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 4. Espace tangent à un groupe – Algèbres de Lie — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé II, 4. Espace tangent à un groupe – Algèbres de Lie. Soit G un foncteur en groupes au-dessus de S. On a vu que \mathrm{T}_{G/S}(M) et \underline{\mathrm{Lie}}(G/S,M) sont dès lors munis de structures de groupes…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/II-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 4. Espace tangent à un groupe – Algèbres de Lie — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé II, 4. Espace tangent à un groupe – Algèbres de Lie. Soit G un foncteur en groupes au-dessus de S. On a vu que \mathrm{T}_{G/S}(M) et \underline{\mathrm{Lie}}(G/S,M) sont dès lors munis de structures de groupes…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 4. Espace tangent à un groupe – Algèbres de Lie — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/II-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé II</nav>
+<main>
+<h2 id="II.4">4. Espace tangent à un groupe – Algèbres de Lie</h2>
+<h3 id="II.4.1">4.1.</h3>
+<p>Soit G un foncteur en groupes au-dessus de S. On a vu que \(\mathrm{T}_{G/S}(M)\) et \(\underline{\mathrm{Lie}}(G/S,M)\) sont dès lors munis de structures de groupes au-dessus de S. On a des morphismes de groupes (3.1)
+\[
+\xymatrix{
+\underline{\mathrm{Lie}}(G/S,M) \ar[r]^-{i} &amp; \mathrm{T}_{G/S}(M) \ar@&lt;.6ex&gt;[r]^-{p} &amp; G \ar@&lt;.6ex&gt;[l]^-{s}
+}
+\]
+par définition i est un isomorphisme de \(\underline{\mathrm{Lie}}(G/S)\) sur le noyau de p et s est une section de p. Il résulte alors de <a class="ref" href="#I.2.3.7">I, 2.3.7</a> que cette suite de morphismes permet d'identifier \(\mathrm{T}_{G/S}(M)\) au produit semi-direct de G par \(\underline{\mathrm{Lie}}(G/S,M)\). L'opération correspondante </p>
+<p>de G sur \(\underline{\mathrm{Lie}}(G/S,M)\) est notée Ad et appelée <em>représentation adjointe</em> de G ; on a donc par définition
+\[
+\mathrm{Ad}(x)X = i^{-1}(s(x)i(X)s(x)^{-1}), \qquad x \in G(S'),\ X \in \underline{\mathrm{Lie}}(G/S,M)(S').
+\]
+Si G est commutatif, alors \(\mathrm{T}_{G/S}(M)\) l'est aussi et \(\mathrm{Ad}(x)X = X\).</p>
+<p>Si G et H sont deux foncteurs en groupes au-dessus de S et si \(f : G \to H\) est un morphisme de groupes, il s'en déduit par fonctorialité un morphisme de suites exactes compatible avec les sections canoniques :
+\[
+\xymatrix{
+1 \ar[r] &amp; \underline{\mathrm{Lie}}(G/S,M) \ar[r] \ar[d]_-{\mathrm{L}(f)} &amp; \mathrm{T}_{G/S}(M) \ar[r] \ar[d]_-{\mathrm{T}(f)} &amp; G \ar[r] \ar[d]^-{f} &amp; 1 \\
+1 \ar[r] &amp; \underline{\mathrm{Lie}}(H/S,M) \ar[r] &amp; \mathrm{T}_{H/S}(M) \ar[r] &amp; H \ar[r] &amp; 1
+}
+\]</p>
+<p>\(\mathrm{L}(f)\) que l'on notera également \(\underline{\mathrm{Lie}}(f)\) est le <em>morphisme dérivé</em> de f. </p>
+<div class="thm thm-plain proposition" id="II.4.1.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p>Soit \(g \in G(S)\). Alors \(\mathrm{Ad}(g) : \underline{\mathrm{Lie}}(G/S,M) \to \underline{\mathrm{Lie}}(G/S,M)\) est le morphisme dérivé de \(\mathrm{Int}(g) : G \to G\).</p></div>
+</div>
+<p>En effet \(\mathrm{Ad}(g)X = i^{-1}(\mathrm{Int}(g)i(X))\), ce qui n'est autre que \(\mathrm{L}(\mathrm{Int}(g))(X)\) par la définition même du morphisme dérivé.</p>
+<div class="thm thm-plain corollaire" id="II.4.1.1.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Supposons que G/S vérifie (E). Alors on sait (3.10 cor.1) que la structure de groupe de \(\underline{\mathrm{Lie}}(G/S,M)\) définie comme plus haut n'est autre que la structure induite par sa structure de \(\mathscr{O}_S\)-module (définie grâce à (E)). Il résulte de la proposition précédente que les \(\mathrm{Ad}(g)\) respectent la structure de \(\mathscr{O}_S\)-module de \(\underline{\mathrm{Lie}}(G/S,M)\) :
+  \[
+  \mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S,M))
+  \]
+  autrement dit que Ad est une représentation linéaire de G dans le \(\mathscr{O}_S\)-module \(\underline{\mathrm{Lie}}(G/S,M)\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="II.4.1.1.rem">
+  <div class="thm-head"><span class="thm-name">Remarques</span></div>
+  <div class="thm-body">
+  <p>1) Pour que G/S vérifie (E), il faut et il suffit que pour tout couple (M, N) de \(\mathscr{O}_S\)-modules libres de type fini, le diagramme
+  \[
+  \xymatrix{
+  &amp; \underline{\mathrm{Lie}}(G/S,M\oplus N) \ar[dl] \ar[dr] &amp; \\
+  \underline{\mathrm{Lie}}(G/S,M) \ar[dr] &amp; &amp; \underline{\mathrm{Lie}}(G/S,N) \ar[dl] \\
+  &amp; \underline{\mathrm{Lie}}(G/S,0) = S &amp;
+  }
+  \]
+  obtenu en appliquant le foncteur \(\underline{\mathrm{Lie}}(G/S,\ )\) au diagramme (\(*\)) de <a class="ref" href="#II.2.1">2.1</a>, soit cartésien.</p>
+  <p>2) Si G/S vérifie (E), le morphisme dérivé de la loi de groupe \(\pi : G\times_S G \to G\) n'est autre que la loi d'addition dans \(\underline{\mathrm{Lie}}(G/S,M)\).</p>
+  </div>
+</div>
+<p></p>
+<div class="thm thm-remark remarque" id="II.4.1.1.nota">
+  <div class="thm-head"><span class="thm-name">Nota</span></div>
+  <div class="thm-body"><p>\(\pi\) n'est pas un morphisme de groupes, mais \(\pi(e,e) = e\), ce qui suffit pour définir \(\mathrm{L}(\pi)\) (cf. 3.7).</p></div>
+</div>
+<p>Etudions maintenant l'ensemble \(\Gamma(\mathrm{T}_{G/S}(M)/G)\). Notons d'abord que l'on a un isomorphisme
+\[
+\mathrm{Hom}(G, \underline{\mathrm{Lie}}(G/S,M)) \xrightarrow{\ \sim\ } \Gamma(\mathrm{T}_{G/S}(M)/G)
+\]
+défini de la manière suivante : à \(f : G \to \underline{\mathrm{Lie}}(G/S,M)\), on associe la section \(s_f : G \to \mathrm{T}_{G/S}(M)\) telle que
+\[
+s_f(g) = i(f(g))s(g), \qquad g \in G(S'),\ S' \to S.
+\]</p>
+<p>Soit h un automorphisme du foncteur G au-dessus de S, ne respectant pas nécessairement la structure de groupe. A toute section t de \(\mathrm{T}_{G/S}(M)\), on peut associer h(t) définie par transport de structure : c'est par exemple la seule section de \(\mathrm{T}_{G/S}(M)\) rendant commutatif le diagramme
+\[
+\xymatrix{
+G \ar[r]^-{t} \ar[d]_-{h} &amp; \mathrm{T}_{G/S}(M) \ar[d]^-{\mathrm{T}(h)} \\
+G \ar[r]_-{h(t)} &amp; \mathrm{T}_{G/S}(M)
+}
+\]</p>
+<p>En particulier, prenons pour h la translation à droite par un élément x de G(S).
+\[
+h(g) = t_x(g) = g\cdot x, \qquad g \in G(S'),\ S' \to S.
+\]
+On a immédiatement
+\[
+t_x(s_f) = s_{t_x(f)}
+\]
+où \(t_x(f)\) désigne le morphisme de G dans \(\underline{\mathrm{Lie}}(G/S,M)\) défini par
+\[
+t_x(f)(g) = f(g\cdot x^{-1}), \qquad g \in G(S'),\ S' \to S.
+\]
+Il en résulte que si l'on fait opérer G par translations à droite dans \(\Gamma(\mathrm{T}_{G/S}(M)/G)\) et \(\mathrm{Hom}(G, \underline{\mathrm{Lie}}(G/S,M))\), l'isomorphisme défini plus haut respecte les opérations de G. En particulier les sections de \(\mathrm{T}_{G/S}(M)\) invariantes par translation à droite correspondent dans cet isomorphisme aux morphismes constants de G dans \(\underline{\mathrm{Lie}}(G/S,M)\) (i.e. se factorisant par la projection \(G \to S\)) ou encore aux éléments de \(\underline{\mathrm{Lie}}(G/S,M)(S)\). En d'autres termes :</p>
+<p></p>
+<div class="thm thm-plain proposition" id="II.4.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.2</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>L'application \(\underline{\mathrm{Lie}}(G/S,M)(S) \to \Gamma(\mathrm{T}_{G/S}(M)/G)\) qui associe à \(X \in \underline{\mathrm{Lie}}(G/S,M)(S)\) la section \(x \mapsto X\cdot x\) est un isomorphisme de \(\underline{\mathrm{Lie}}(G/S,M)(S)\) sur la partie de \(\Gamma(\mathrm{T}_{G/S}(M)/G)\) formée des sections invariantes par translation à droite.</p></div>
+</div>
+<p>Compte tenu de <a class="ref" href="#II.3.12">3.12, corollaire</a>, on obtient :</p>
+<p><small><sup>(*)</sup> Les énoncés 4.1.2, 4.1.3 et 4.1.4 s'obtiennent plus simplement en remarquant que les automorphismes de G invariants par translations à droite sont les translations à gauche.</small></p>
+<div class="thm thm-plain proposition" id="II.4.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>Il existe un isomorphisme fonctoriel en G entre l'ensemble \(\underline{\mathrm{Lie}}(G/S,M)(S)\) et l'ensemble des \(\mathrm{I}_S(M)\)-endomorphismes de \(G_{\mathrm{I}_S(M)}\) induisant l'identité sur G et commutant aux translations à droite de G.</p></div>
+</div>
+<p>Tenant maintenant compte de 3.13 :</p>
+<div class="thm thm-plain theoreme" id="II.4.1.4">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.1.4</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>Soit G un foncteur en groupes sur S vérifiant (E) par rapport à S. Le groupe \(\underline{\mathrm{Lie}}(G/S,M)(S)\) s'identifie, fonctoriellement en G, au groupe des \(\mathrm{I}_S(M)\)-automorphismes de \(G_{\mathrm{I}_S(M)}\) induisant l'identité sur G et commutant aux translations à droite.</p></div>
+</div>
+<p>On retrouve ainsi (dans le cas \(M = \mathscr{O}_S\)) une des définitions classiques de l'algèbre de Lie d'un groupe.</p>
+<h3 id="II.4.2">4.2.</h3>
+<p>Avant d'aller plus loin, établissons de nouveaux corollaires à 3.11. On a vu en loc. cit. que l'on a un isomorphisme canonique :
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{Y/S}(X, \mathrm{T}_{Y/S}(M));
+\]
+supposons que Y soit un groupe ; on a alors \(\mathrm{T}_{Y/S}(M) = \underline{\mathrm{Lie}}(Y/S,M)\cdot Y = \underline{\mathrm{Lie}}(Y/S,M)_Y\) ; il en résulte un isomorphisme
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+\]</p>
+<div class="thm thm-plain proposition" id="II.4.2.prop">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Soit \(u : X \to Y\) un morphisme de S-groupes. On a un isomorphisme fonctoriel
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<p>(\(\mathrm{Z}^1_S\) désigne le « foncteur des homomorphismes croisés » défini de manière analogue au foncteur \(\underline{\mathrm{Hom}}\). On fait opérer X sur \(\underline{\mathrm{Lie}}(Y/S,M)\) par le morphisme
+\[
+X \xrightarrow{\ u\ } Y \xrightarrow{\ \mathrm{Ad}\ } \underline{\mathrm{Aut}}_{S\text{-gr.}}(\underline{\mathrm{Lie}}(Y/S,M)).)
+\]</p>
+<p>Ceci résulte de l'isomorphisme
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{(Y/S)\text{-gr.}}(X, \underline{\mathrm{Lie}}(Y/S,M)\cdot Y)
+\]
+et de l'identification bien connue des sections d'un produit semi-direct aux cocycles du quotient dans le noyau (voir par exemple <a class="ref" href="#III.1.2.2">III, 1.2.2</a>).</p>
+<p>Appliquant 3.10, Corollaire 1, on en déduit :</p>
+<div class="thm thm-plain corollaire" id="II.4.2.cor1">
+  <div class="thm-head"><span class="thm-name">Corollaire 1</span></div>
+  <div class="thm-body"><p>Si Y/S vérifie (E), on a des isomorphismes fonctoriels :
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Isom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.2.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2</span></div>
+  <div class="thm-body"><p>Si X/S vérifie (E), on a des isomorphismes fonctoriels
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{S\text{-gr.}}(X)/S, M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(X/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.2.cor3">
+  <div class="thm-head"><span class="thm-name">Corollaire 3</span></div>
+  <div class="thm-body"><p>Si Y est commutatif, on a un isomorphisme fonctoriel
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{S\text{-gr.}}(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<h3 id="II.4.3">4.3.</h3>
+<p>Considérons maintenant le cas où X et Y sont des \(\mathscr{O}_S\)-modules. Si Y est un \(\mathscr{O}_S\)-module, le foncteur \(\underline{\mathrm{Lie}}(Y/S,M)\) est muni d'une structure de \(\mathscr{O}_S\)-module déduite de celle de Y. Muni de cette structure, on le notera provisoirement \(\underline{\mathrm{Lie}}'(Y/S,M)\).</p>
+<p>Lorsque Y/S vérifie (E), on notera toujours \(\underline{\mathrm{Lie}}(Y/S,M)\) le foncteur \(\underline{\mathrm{Lie}}(Y/S,M)\) muni de la structure de \(\mathscr{O}_S\)-module définie pour tout foncteur vérifiant (E). Nous savons que les structures de groupes abéliens de \(\underline{\mathrm{Lie}}(Y/S,M)\) et \(\underline{\mathrm{Lie}}'(Y/S,M)\) coïncident, mais il n'en est pas de même a priori pour celles de module (voir un contre-exemple au paragraphe <a class="ref" href="#II.6">6</a>).</p>
+<p>On a comme conséquence immédiate du corollaire précédent :</p>
+<div class="thm thm-plain proposition" id="II.4.3.prop">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p>On a un isomorphisme fonctoriel :
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X, \underline{\mathrm{Lie}}'(Y/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.3.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Si X/S vérifie (E), on a des isomorphismes fonctoriels :
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(X)/S, M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X, \underline{\mathrm{Lie}}'(X/S,M)).
+  \]</p></div>
+</div>
+<p>Avant de continuer dans cette direction, examinons de plus près les relations entre Y, \(\underline{\mathrm{Lie}}(Y/S)\) et \(\underline{\mathrm{Lie}}'(Y/S)\). Remarquons d'abord que \(\underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) = \underline{\mathrm{Lie}}'(\mathscr{O}_S/S,M) = \mathbf{W}(M)\) (<a class="ref" href="#I.4.6">I, 4.6</a>) et que l'on a donc un isomorphisme canonique
+\[
+d : \mathscr{O}_S \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(\mathscr{O}_S/S).
+\]
+Soit maintenant F un \(\mathscr{O}_S\)-module. Pour tout \(S'\) au-dessus de S, on a un dihomomorphisme,
+\[
+F(S) \longrightarrow F(S') \qquad \mathbf{O}(S) \longrightarrow \mathbf{O}(S'),
+\]
+d'où un morphisme de \(\mathbf{O}(S')\)-modules
+\[
+F(S) \otimes_{\mathbf{O}(S)} \mathbf{O}(S') \longrightarrow F(S').
+\]
+En particulier, pour \(S' = \mathrm{I}_S(M)\), on en déduit des morphismes fonctoriels en M
+\[
+F(S) \otimes_{\mathbf{O}(S)} \mathrm{T}_{\mathscr{O}_S/S}(M)(S) \longrightarrow \mathrm{T}_{F/S}(M)(S),
+\]
+ce qu'en faisant varier S on pourra noter
+\[
+F \otimes_{\mathscr{O}_S} \mathrm{T}_{\mathscr{O}_S/S}(M) \longrightarrow \mathrm{T}_{F/S}(M).
+\]
+Ces morphismes sont fonctoriels en M, donc compatibles avec les projections des fibrés tangents sur leurs bases. Ils définissent alors des morphismes
+\[
+F \otimes_{\mathscr{O}_S} \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \longrightarrow \underline{\mathrm{Lie}}(F/S,M).
+\]
+Remarquons que ces derniers morphismes sont fonctoriels en F, et par construction respectent les structures de modules déduites de celle de F (ce que nous avons appelé \(\underline{\mathrm{Lie}}'(F/S,M)\) au second membre). Si F/S vérifie (E), comme ces morphismes sont également fonctoriels en M, ils respectent également les structures de modules déduites de celle de M à l'aide de la condition (E), c'est-à-dire celles notées \(\underline{\mathrm{Lie}}\).</p>
+<p>Notons enfin que par tensorisation avec \(d : \mathscr{O}_S \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(\mathscr{O}_S/S)\), on déduit un </p>
+<p>morphisme
+\[
+F \xrightarrow{\ \sim\ } F\otimes_{\mathscr{O}_S}\underline{\mathrm{Lie}}(\mathscr{O}_S/S) \longrightarrow \underline{\mathrm{Lie}}(F/S)
+\]
+noté également \(d : F \to \underline{\mathrm{Lie}}(F/S)\).</p>
+<div class="thm thm-remark definition" id="II.4.4">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>On dit que F est un <em>bon</em> \(\mathscr{O}_S\)-module si les morphismes
+  \[
+  F\otimes \mathrm{T}_{\mathscr{O}_S/S}(M) \longrightarrow \mathrm{T}_{F/S}(M)
+  \]
+  sont des isomorphismes.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.4.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body">
+  <p>Si F est bon, alors : (i) F/S vérifie (E), (ii) \(\underline{\mathrm{Lie}}(F/S,M) = \underline{\mathrm{Lie}}'(F/S,M)\), (iii) \(d : F \to \underline{\mathrm{Lie}}(F/S)\) est un isomorphisme de \(\mathscr{O}_S\)-modules.</p>
+  <p>En effet :</p>
+  <p>(i) Il suffit de vérifier que \(\underline{\mathrm{Lie}}(F/S,M\oplus N) \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(F/S,M)\times_S \underline{\mathrm{Lie}}(F/S,N)\). Or si F est bon, \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \to \underline{\mathrm{Lie}}(F/S,M)\) est un isomorphisme. Il n'y a plus qu'à remarquer que la propriété à démontrer est vraie pour \(\mathscr{O}_S\) et que \(\underline{\mathrm{Lie}}(\mathscr{O}_S/S,M)\) est isomorphe au produit d'un nombre fini de copies de \(\mathscr{O}_S\), donc \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M)\) isomorphe au produit correspondant de copies de F.</p>
+  <p>(ii) L'isomorphisme \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \to \underline{\mathrm{Lie}}(F/S,M)\) respecte les deux structures de modules définies plus haut, or ce sont les mêmes au premier membre.</p>
+  <p>(iii) d est composé de deux isomorphismes.</p>
+  </div>
+</div>
+<p><em>Exemples</em> de bons \(\mathscr{O}_S\)-modules : pour tout \(\mathscr{O}_S\)-Module quasi-cohérent \(\mathscr{E}\), les \(\mathscr{O}_S\)-modules \(\mathbf{V}(\mathscr{E})\) et \(\mathbf{W}(\mathscr{E})\) définis en <a class="ref" href="#I.4.6">I, 4.6</a> sont bons.</p>
+<div class="thm thm-plain proposition" id="II.4.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>Soit F un bon \(\mathscr{O}_S\)-module. On a un isomorphisme fonctoriel
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S, M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \underline{\mathrm{Lie}}(F/S,M))
+  \]
+  qui respecte les structures de \(\mathscr{O}_S\)-modules. En particulier, on a un isomorphisme de \(\mathscr{O}_S\)-modules
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \xrightarrow{\ \sim\ } \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F).
+  \]</p></div>
+</div>
+<p>Cela résulte immédiatement de 4.3 et de (i), (ii), (iii).</p>
+<p>Posons alors la définition suivante :</p>
+<div class="thm thm-remark definition" id="II.4.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body"><p>On dit que le foncteur en groupes G au-dessus de S est <em>bon</em> si G vérifie la condition (E) par rapport à S et si \(\underline{\mathrm{Lie}}(G/S)\) est un bon \(\mathscr{O}_S\)-module.</p></div>
+</div>
+<p><em>Exemple</em>. — Si G est représentable, il est bon : G vérifie (E) et \(\underline{\mathrm{Lie}}(G/S)\) est de la forme \(\mathbf{V}(\mathscr{E})\) donc bon.</p>
+<div class="thm thm-plain theoreme" id="II.4.7">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>Si F est un bon \(\mathscr{O}_S\)-module, le S-groupe \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) est bon.</p></div>
+</div>
+<p>On a de toutes façons un isomorphisme
+\[
+\mathrm{T}_{\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \mathrm{T}_{F/S}(M))
+\]
+si F/S vérifie (E) et si on munit \(\mathrm{T}_{F/S}(M)\) de la structure de \(\mathscr{O}_S\)-module déduite de celle de F. Si F est bon, alors il vérifie (E) et on a des isomorphismes 
+\[
+\underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \mathrm{T}_{F/S}(M)) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, F\otimes \mathrm{T}_{\mathscr{O}_S/S}(M)).
+\]
+Il en résulte d'abord que \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) vérifie (E) par rapport à S. On a d'autre part
+\[
+\underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \simeq \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+\]
+et ce dernier module est bon si F est bon (car \(\mathrm{T}_{\mathscr{O}_S/S}(M)\) est « libre de type fini » sur \(\mathscr{O}_S\)).</p>
+<p>Soit maintenant G un S-groupe et F un <em>bon</em> \(\mathscr{O}_S\)-module. Supposons donnée une représentation linéaire de G dans F, c'est-à-dire (<a class="ref" href="#I.4.7.1">I, 4.7.1</a>), un morphisme de S-groupes
+\[
+\rho : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F).
+\]
+On en déduit par 4.5 un morphisme
+\[
+\rho' : \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+\]
+qui (si G/S vérifie (E)) est un morphisme de \(\mathscr{O}_S\)-modules.</p>
+<p>Soit en particulier G un <em>bon</em> S-groupe. Alors \(\underline{\mathrm{Lie}}(G/S)\) est un bon \(\mathscr{O}_S\)-module, et on a un morphisme de S-groupes
+\[
+\mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S)).
+\]
+On en déduit par la construction précédente un morphisme de \(\mathscr{O}_S\)-modules
+\[
+\mathrm{ad} : \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S)),
+\]
+où, ce qui revient au même, un morphisme bilinéaire :
+\[
+\underline{\mathrm{Lie}}(G/S) \times_S \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{Lie}}(G/S),
+\]
+que l'on notera \((x,y) \mapsto [x,y] = \mathrm{ad}(x)\cdot y\) (où x et y désignent deux éléments arbitraires de \(\underline{\mathrm{Lie}}(G/S)(S') = \underline{\mathrm{Lie}}(G_{S'}/S')(S')\)). Si G est commutatif, alors \([x,y]=0\).</p>
+<p>On peut donner du crochet une définition équivalente comme suit : remarquons d'abord qu'il suffit de le faire pour \(x,y \in \underline{\mathrm{Lie}}(G/S)(S)\). Remarquons ensuite qu'il y a un isomorphisme canonique \(\mathrm{I}_S\times_S \mathrm{I}_S \simeq \mathrm{I}_{\mathrm{I}_S}\) ; pour éviter des confusions, notons I et \(I'\) deux exemplaires de \(\mathrm{I}_S\). On a alors un diagramme commutatif
+\[
+\xymatrix{
+I\times I' \ar[r] \ar[d] &amp; I \ar[d] \\
+I' \ar[r] &amp; S
+}
+\]
+les deux flèches partant de \(I\times I'\) identifiant celui-ci au schéma des nombres duaux sur I ou sur \(I'\). Il en résulte un diagramme commutatif de groupes (où on note \(\mathrm{L} = \underline{\mathrm{Lie}}(G/S)\)) :</p>
+<p>
+\[
+\xymatrix{
+&amp; &amp; 1 \ar[d] &amp; 1 \ar[d] &amp; \\
+&amp; &amp; \mathrm{L}(I) \ar[d] &amp; \mathrm{L}(S) \ar[d] &amp; \\
+1 \ar[r] &amp; \mathrm{L}(I') \ar[r] &amp; G(I\times I') \ar[r] \ar[d] &amp; G(I') \ar[r] \ar[d] &amp; 1 \\
+1 \ar[r] &amp; \mathrm{L}(S) \ar[r] &amp; G(I) \ar[r] \ar[d] &amp; G(S) \ar[r] \ar[d] &amp; 1 \\
+&amp; &amp; 1 &amp; 1 &amp;
+}
+\]</p>
+<p>La neuvième pièce du puzzle n'est autre que \(\underline{\mathrm{Lie}}(\mathrm{L}/S)(S)\). Si G est <em>bon</em>, c'est \(\mathrm{L}(S)\) et on a donc un diagramme commutatif où les lignes et les colonnes sont des suites exactes de groupes et où les cinq \(\mathrm{L}(\ )\) sont commutatifs :
+\[
+\xymatrix{
+z\in \mathrm{L}(S) \ar[r] \ar[d] &amp; \mathrm{L}(I) \ar[r] \ar[d] &amp; \mathrm{L}(S) \ni x \ar[d] \\
+\mathrm{L}(I') \ar[r] \ar[d] &amp; G(I\times I') \ar[r] \ar[d] &amp; G(I') \ar[d] \\
+y\in \mathrm{L}(S) \ar[r] &amp; G(I) \ar[r] &amp; G(S)
+}
+\]</p>
+<p>Or dans un tel diagramme, si on prend deux éléments x et y comme noté, et qu'on les relève arbitrairement en \(x'\) et \(y'\) dans \(G(I\times I')\), le commutateur \(x'y'x'^{-1}y'^{-1}\) des deux éléments obtenus ne dépend pas des relèvements choisis et est l'image d'un élément z comme noté. Le lecteur vérifiera que l'on a \(z = [x,y]\) <sup>(*)</sup>.</p>
+<p><small><sup>(*)</sup> Le rédacteur reconnaît, à la demande de Gabriel, que l'exercice n'est pas immédiat ; c'est d'ailleurs la raison pour laquelle il n'est pas dans le texte.</small></p>
+<p>Sur cette construction apparaissent les deux propriétés suivantes :</p>
+<p>(i) le crochet est « fonctoriel en G » : de manière précise, \(G \mapsto \underline{\mathrm{Lie}}(G/S)\) est un foncteur de la catégorie des bons S-groupes dans la catégorie des bons \(\mathscr{O}_S\)-modules munis d'une loi de composition bilinéaire.</p>
+<p>(ii) On a \([x,y]+[y,x] = 0\) : en effet le diagramme est symétrique par rapport à la première diagonale.</p>
+<div class="thm thm-plain proposition" id="II.4.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body"><p>Soit F un bon \(\mathscr{O}_S\)-module. Dans l'identification
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \xrightarrow{\ \sim\ } \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+  \]</p>
+
+  <p>\(\mathrm{Ad}(x)\cdot X\) est transformé en \(x\circ X\circ x^{-1}\) et \([X,Y]\) en \(X\circ Y - Y\circ X\).</p></div>
+</div>
+<p>Considérons d'abord \(\underline{\mathrm{Aut}}_{\mathscr{O}_{\mathrm{I}_S}\text{-mod.}}(F_{\mathrm{I}_S})\). Un élément x de ce groupe est, par définition du changement de base pour les foncteurs, la donnée pour tout \(S' \to \mathrm{I}_S\) d'un \(\mathbf{O}(S')\)-automorphisme de \(F(S')\), soit \(x_{S'}\). Or, remarquons que se donner un \(S' \to \mathrm{I}_S\) est équivalent à se donner un \(S' \to S\) muni d'une section \(s : S' \to \mathrm{I}_{S'}\). On voit alors aussitôt que \(x_{S'}\) est déterminé par \(x_{\mathrm{I}_{S'}}\) et que donc il suffit pour vérifier les formules exigées de les vérifier sur les \(F(\mathrm{I}_{S'})\).</p>
+<p>Or \(F(\mathrm{I}_{S'}) = F(S')\cdot \underline{\mathrm{Lie}}(F/S)(S') = F(S')\cdot F(S')\) puisque F est bon. Notons \(\mathbf{O}(\mathrm{I}_{S'}) = \mathbf{O}(S')[\varepsilon]\), \(\varepsilon^2=0\). Il est immédiat de voir que l'endomorphisme X de F correspond par l'identification donnée à l'automorphisme \(\mathrm{I}+\varepsilon X\) de \(F(\mathrm{I}_{S'})\). Il n'y a plus qu'à traduire les définitions pour ramener les formules annoncées à 
+\[
+x\circ(\mathrm{I}+\varepsilon X)\circ x^{-1} = \mathrm{I} + \varepsilon(x\circ X\circ x^{-1})
+\]
+et
+\[
+(\mathrm{I}+\varepsilon X)\circ(\mathrm{I}+\varepsilon' Y)\circ(\mathrm{I}+\varepsilon X)^{-1}\circ(\mathrm{I}+\varepsilon' Y)^{-1} = \mathrm{I} + \varepsilon\varepsilon'(X\circ Y - Y\circ X)
+\]
+lorsque \(\varepsilon^2 = \varepsilon'^2 = 0\).</p>
+<div class="thm thm-plain corollaire" id="II.4.8.cor1">
+  <div class="thm-head"><span class="thm-name">Corollaire 1</span></div>
+  <div class="thm-body"><p>Soient G un bon S-groupe et \(x,y,z \in \underline{\mathrm{Lie}}(G/S)(S')\). On a :
+  \[
+  [x,[y,z]] + [y,[z,x]] + [z,[x,y]] = 0.
+  \]</p></div>
+</div>
+<p>En effet, si G est bon, alors \(\underline{\mathrm{Lie}}(G/S)\) est un bon \(\mathscr{O}_S\)-module et le morphisme de S-groupes \(\mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S))\) donne par fonctorialité
+\[
+[\mathrm{ad}\,x, \mathrm{ad}\,y] = \mathrm{ad}\,x\circ \mathrm{ad}\,y - \mathrm{ad}\,y\circ \mathrm{ad}\,x = \mathrm{ad}[x,y],
+\]
+ce qui, appliqué à un élément z, donne la relation de Jacobi.</p>
+<div class="thm thm-plain corollaire" id="II.4.8.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2</span></div>
+  <div class="thm-body"><p>Soit G un bon S-groupe opérant linéairement sur un bon \(\mathscr{O}_S\)-module F (i.e. soit F un G-\(\mathscr{O}_S\)-module, G et F bons). Alors l'application linéaire \(\rho' : \underline{\mathrm{Lie}}(G/S) \to \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)\) est une représentation, c'est-à-dire que l'on a
+  \[
+  \rho'([x,y]) = \rho'(x)\circ \rho'(y) - \rho'(y)\circ \rho'(x).
+  \]</p></div>
+</div>
+<p></p>
+<div class="thm thm-remark scholie" id="II.4.9">
+  <div class="thm-head"><span class="thm-name">Scholie</span> <span class="thm-num">4.9</span></div>
+  <div class="thm-body"><p>A tout bon S-groupe (par exemple représentable), on a associé un bon \(\mathscr{O}_S\)-module \(\underline{\mathrm{Lie}}(G/S)\) muni fonctoriellement d'une application bilinéaire vérifiant
+  \[
+  [x,y]+[y,x]=0, \qquad [x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0.
+  \]
+  Nous appellerons \(\underline{\mathrm{Lie}}(G/S)\) muni de cette structure l'« algèbre de Lie » de G sur S (les guillemets étant justifiés par le fait que \(\underline{\mathrm{Lie}}(G/S)\) n'est pas à strictement parler une \(\mathscr{O}_S\)-algèbre de Lie). À toute représentation linéaire de G dans un bon \(\mathscr{O}_S\)-module F est associée une représentation de son « algèbre de Lie ». En particulier, à la représentation adjointe de G est associée la représentation adjointe de son « algèbre de Lie ».</p></div>
+</div>
+<div class="thm thm-remark definition" id="II.4.10">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body"><p>Un foncteur en groupes G au-dessus de S est dit <em>très bon</em> s'il est bon et si \(\underline{\mathrm{Lie}}(G/S)\) est une \(\mathscr{O}_S\)-algèbre de Lie (c'est-à-dire si on a identiquement \([x,x]=0\)).</p></div>
+</div>
+<p><em>Exemples de très bons S-groupes.</em> Le groupe \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) pour tout bon \(\mathscr{O}_S\)-module F. Tout groupe représentable (voir ci-après). Tout bon S-groupe admettant un monomorphisme dans un très bon S-groupe, par exemple tout bon sous-foncteur en groupes d'un groupe représentable, ou tout bon S-groupe admettant une représentation linéaire fidèle dans un bon \(\mathscr{O}_S\)-module, par exemple tout bon S-groupe tel que Ad soit un monomorphisme…</p>
+<h3 id="II.4.11">4.11.</h3>
+<p>Supposons maintenant que G soit un <em>schéma en groupes</em> sur S. D'après 4.1.4, \(\underline{\mathrm{Lie}}(G/S)(S)\) s'identifie au groupe des automorphismes infinitésimaux de G/S invariants à droite, c'est-à-dire par 3.14 au groupe des <em>dérivations de \(\mathscr{O}_G\) au-dessus de \(\mathscr{O}_S\) invariantes par translation à droite</em>. De plus cette identification respecte la structure de module et même d'algèbre de Lie, le crochet dans \(\underline{\mathrm{Lie}}(G/S)(S)\) correspondant au crochet des dérivations, comme on le voit en raisonnant comme dans la proposition 4.8 : il faut calculer le commutateur des automorphismes u et v de \(\mathscr{O}_{X_{\mathrm{I}_S\times \mathrm{I}_S}}\) définis par
+\[
+u = \mathrm{I}+\varepsilon d, \qquad v = \mathrm{I}+\varepsilon' d'; \qquad \varepsilon^2 = \varepsilon'^2 = 0.
+\]
+On trouve immédiatement \(uvu^{-1}v^{-1} = \mathrm{I}+\varepsilon\varepsilon'(dd'-d'd)\).</p>
+<p>On retrouve alors la définition classique : \(\underline{\mathrm{Lie}}(G/S)\) est le foncteur qui à tout \(S'\) au-dessus de S, associe la \(\mathbf{O}(S')\)-algèbre de Lie des dérivations de \(G_{S'}\) par rapport à \(S'\) invariantes par translation à droite. Il en résulte en particulier que <em>tout groupe représentable est très bon</em>.</p>
+<p>Rappelons d'autre part (3.3) que \(\underline{\mathrm{Lie}}(G/S)\) est représentable par le fibré vectoriel \(\mathbf{V}(\omega^1_{G/S})\), où \(\omega^1_{G/S}\) est l'image réciproque par la section unité de G du faisceau \(\Omega^1_{G/S}\) des différentielles relatives de G par rapport à S. Les propriétés qui précèdent montrent que le \(\mathscr{O}_S\)-module \(\omega^1_{G/S}\) s'identifie au faisceau des différentielles de G par rapport à S invariantes à droite, c'est-à-dire au faisceau dont les sections sur un ouvert U de S sont les sections de \(\Omega^1_{G/S}\) sur l'image réciproque de U invariantes par translation à droite.</p>
+<p>Notons enfin qu'il résulte de la décomposition du fibré tangent en produit semi-direct que le \(\mathscr{O}_G\)-Module \(\Omega^1_{G/S}\) est l'image réciproque par la projection \(G\to S\) du \(\mathscr{O}_S\)-Module \(\omega^1_{G/S}\). Il en résulte par exemple que \(\Omega^1_{G/S}\) est localement libre (resp. localement libre de type fini) si \(\omega^1_{G/S}\) l'est, ce qui est en particulier le cas <em>si S est le spectre d'un corps</em> (resp. si S est le spectre d'un corps et G localement de type fini sur S).</p>
+<p>On a donc associé fonctoriellement à tout S-<em>schéma en groupes</em> G sur S un fibré vectoriel \(\underline{\mathrm{Lie}}(G/S)\) sur S muni d'une structure de S-schéma en algèbres de Lie sur le S-schéma d'anneaux \(\mathscr{O}_S\). Rappelons (3.4 et 3.8) que cette construction <em>commute aux produits finis et à l'extension de la base</em>.</p>
+<p>Soit \(\mathscr{L}ie(G/S)\) le faisceau des sections de ce fibré vectoriel (EGA II 1.7.9). Il est muni d'une structure de \(\mathscr{O}_S\)-Algèbre de Lie. Comme cette construction ne commute pas à l'extension de la base (en général), la structure d'Algèbre de Lie sur ce Module ne permet pas de reconstituer la structure de schéma en algèbres de Lie sur \(\underline{\mathrm{Lie}}(G/S)\). Il en est cependant ainsi lorsque \(\omega^1_{G/S}\) est localement libre de type fini (ce qui se produit</p>
+<p>en particulier si G est lisse sur S ou si S est le spectre d'un corps et G localement de type fini sur S), car on a alors
+\[
+\underline{\mathrm{Lie}}(G/S) = \mathbf{V}(\omega^1_{G/S}) = \mathbf{W}(\mathscr{L}ie(G/S)). \qquad (\text{I, 4.6.5, Cor.})
+\]</p>
+<p>Notons enfin que si \(G\to H\) est un monomorphisme de foncteurs en groupes, alors \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) est également un monomorphisme. Si G et H sont représentables, alors \(\omega^1_{H/S}\to \omega^1_{G/S}\) est un épimorphisme et \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) est une immersion fermée ; en effet un monomorphisme vectoriel de fibrés vectoriels est une immersion fermée. On a en particulier le résultat suivant : soit \(G\to H\) un <em>monomorphisme de schémas en groupes sur S</em> ; si \(\omega^1_{G/S}\) est localement libre de type fini, alors le morphisme correspondant \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) est un isomorphisme de \(\underline{\mathrm{Lie}}(G/S)\) sur un sous-module de \(\underline{\mathrm{Lie}}(H/S)\) <em>localement facteur direct</em>.</p>
+<nav class="pager"><span><a href="II-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="II-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#II-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

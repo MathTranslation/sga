@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé 0 · Chapter I. \lambda-Rings (Formal preliminaries) — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé 0, Chapter I. \lambda-Rings (Formal preliminaries). We call a \lambda-ring (∗) a commutative ring K with unit, equipped with a family of maps \lambda^i \colon K \to K \tag{1.1} (i an…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/0-app-I.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/0-app-I.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/0-app-I.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/0-app-I.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé 0 · Chapter I. \lambda-Rings (Formal preliminaries) — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé 0, Chapter I. \lambda-Rings (Formal preliminaries). We call a \lambda-ring (∗) a commutative ring K with unit, equipped with a family of maps \lambda^i \colon K \to K \tag{1.1} (i an…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/0-app-I.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé 0 · Chapter I. \\lambda-Rings (Formal preliminaries) — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/0-app-I.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/0-app-I.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé 0</nav>
+<main>
+<h2 id="0.app.I">Chapter I. \(\lambda\)-Rings (Formal preliminaries)</h2>
+<h3 id="0.app.I.1">§ 1. Definitions</h3>
+<p>We call a <u>\(\lambda\)-ring</u><sup class="footnote-ref"><a id="0-fn3ref" href="#0-fn3">(∗)</a></sup> a commutative ring \(K\) with unit, equipped with a
+family of maps
+\[\lambda^i \colon K \to K \tag{1.1}\]
+(\(i\) an integer \(\geq 0\)) satisfying the following conditions:
+\[\lambda^0 x = 1, \quad \lambda^1 x = x, \quad \lambda^n(x + y) = \sum_{i=0}^n \lambda^i x \cdot \lambda^{n-i} y . \tag{1.2}\]
+Setting, for every \(x \in K\)
+\[\lambda_t(x) = \sum_{n \geq 0} \lambda^n(x) t^n \in K[[t]] ; \tag{1.3}\]
+the preceding relations then express that \(x \mapsto \lambda_t(x)\) is a homomorphism
+from the additive group \(K\) into the multiplicative group \(1 + K[[t]]^+\) of
+formal power series in \(K\), of augmentation \(1\), lifting the canonical
+homomorphism \(1 + \sum_{i&gt;0} x_i t^i \mapsto x_1\).</p>
+<p>Thus, on the ring \(\mathbb{Z}\) there exists a unique \(\lambda\)-structure compatible with
+its ring structure and such that
+\[\lambda_t(1) = 1 + t . \tag{1.4}\]
+We then have
+\[\lambda_t(n) = (1 + t)^n , \tag{1.5}\]
+whence \(\lambda^i(n) = \binom{n}{i}\).</p>
+<p>The notion of a \(\lambda\)-homomorphism of \(\lambda\)-rings is clear; an <u>augmented \(\lambda\)-ring</u>
+is a \(\lambda\)-ring equipped with a \(\lambda\)-homomorphism into \(\mathbb{Z}\).</p>
+<p>To define the notion of a special \(\lambda\)-ring, the following considerations
+are useful. Let \(k\) be a commutative ring with unit, let
+\(K = 1 + k[[t]]^+\) be the group of formal power series with coefficients in \(k\),
+of augmentation \(1\); we are going to introduce on it a \(\lambda\)-ring law whose additive
+structure is the multiplication of formal power series. The multiplication
+of this ring will be denoted \(f \circ g\). It is entirely determined by the
+condition that the coefficients \(c_n = c_n(f \circ g)\) of \(f \circ g\) be given
+by <u>universal</u> polynomials with integer coefficients in the coefficients
+\(a_i = c_i(f)\) and \(b_i = c_i(g)\) of \(f\) and \(g\) respectively:
+\[c_n = P_n(a_1,\dots,a_n; b_1,\dots,b_n) , \tag{1.6}\]
+that it be distributive with respect to the "addition" \(fg\), and be given
+for linear factors by:
+\[(1 + at) \circ (1 + bt) = 1 + abt . \tag{1.7}\]
+The \(P_n\) are computed by computations with symmetric functions; \(P_n\) is
+isobaric of weight \(n\) in the \(a_i\) and isobaric of weight \(n\) in the \(b_i\) (\(a_i\) and \(b_i\)
+being of weight \(i\)), and moreover symmetric in \(a = (a_i)\) and \(b = (b_i)\).
+Likewise, the \(\lambda^i(f)\) are determined unambiguously by the condition that
+the coefficients \(c_n(\lambda^i(f)) = c_n\) of \(\lambda^i(f)\) be computed by means of <u>universal</u>
+polynomials with integer coefficients in the coefficients \(c_n(f) = a_n\)
+of \(f\):
+\[c_n = P_{i,n}(a_1,\dots,a_{in}) , \tag{1.8}\]
+that the relations (1.2) be satisfied, and that, for \(i &gt; 1\), we have:
+\[\lambda^i(1 + at) = 1 \tag{1.9}\]
+(\(1\) is the zero element of the ring \(K = 1 + k[[t]]^+\)). The \(P_{i,n}\) are again computed
+by computations with symmetric functions, and one finds that
+\(P_{i,n}\) is an isobaric polynomial of weight \(in\) in the \(a_i\). Equipped with the preceding
+operations, \(K\) becomes a \(\lambda\)-ring; its zero element is \(1\), its unit
+element is \(1 + t\). Let us also note the relation:
+\[(1 + at) \circ f = f(at) . \tag{1.7 bis}\]</p>
+<p>Now let \(K\) be an arbitrary \(\lambda\)-ring. One says that \(K\) is <u>special</u>
+if the additive homomorphism \(\lambda_t\) from \(K\) into \(1 + K[[t]]^+\) is a \(\lambda\)-homomorphism.
+This therefore means that we have the formulas:
+\[\lambda_t(1) = 1 + t, \quad \lambda_t(xy) = \lambda_t(x) \circ \lambda_t(y), \quad \lambda_t(\lambda^i(x)) = \lambda^i(\lambda_t(x)) , \tag{1.10}\]
+or again, explicitly:
+\[\begin{cases}
+\lambda^i(1) = 0 &amp; \text{si } i \geq 1 \\
+\lambda^n(xy) = P_n(\lambda^1 x,\dots,\lambda^n x; \lambda^1 y,\dots,\lambda^n y) \\
+\lambda^n(\lambda^i(x)) = P_{i,n}(\lambda^1 x,\dots,\lambda^n x) ,
+\end{cases} \tag{1.11}\]
+where the \(P_n\) and the \(P_{i,n}\) are the universal polynomials envisaged above.
+In particular, the formulas (1.5) follow from this. (One can show that
+the \(\lambda\)-ring \(1 + k[[t]]^+\) constructed from a commutative ring \(k\) is special;
+but we shall not need this fact).</p>
+<h3 id="0.app.I.2">§ 2. Examples</h3>
+<p>1) Let \(G\) be a group and \(k\) a commutative ring; one considers the
+group \(K(G)\), the quotient of the free group generated by the classes of representations
+of \(G\) in \(k\)-modules of finite type by the subgroup generated
+by the elements of the form \((\rho \oplus \rho') - (\rho) - (\rho')\) (we denote by \(\oplus\) the
+direct sum). The tensor product and the exterior powers define
+on \(K(G)\) a \(\lambda\)-ring structure. One can also pass to the
+quotient by the elements of the form \((\rho) - (\rho') - (\rho'')\) where \(\rho\) is a
+presented extension of \(\rho'\) by \(\rho''\), trivial as an extension of \(k\)-modules.
+One obtains the group \(K_r(G)\) of reduced classes of representations of \(G\),
+and one finds that the \(\lambda\)-ring law passes to the quotient.</p>
+<p>When \(k\) is a field which is <u>algebraically closed of characteristic \(0\)</u><sup class="footnote-ref"><a id="0-fn4ref" href="#0-fn4">(∗)</a></sup>,
+one can show that \(K(G)\), and a fortiori \(K_r(G)\), is a special \(\lambda\)-ring;
+this is no longer the case if the characteristic is \(\neq 0\), but nevertheless,
+if \(k\) is algebraically closed <sup class="footnote-ref"><a id="0-fn6ref" href="#0-fn6">(∗)</a></sup>, \(K_r(G)\) is still a special \(\lambda\)-ring.
+To prove this, one is reduced to the case where \(G\) is a product \(\mathrm{Gl}(m,k) \times \mathrm{Gl}(n,k)\)
+and where one considers only the <u>rational representations</u> of \(G\);
+our assertion follows from the <u>explicit determination</u> of \(K_r(G)\) <u>which
+will be made below</u> (example 3); finally, when \(k\) is of characteristic
+\(0\), the complete reducibility of the rational representations of \(G\) shows
+that \(K(G) = K_r(G)\).</p>
+<p>Variants of the preceding example: \(G\) is an algebraic group defined
+over \(k\) and one considers only the rational representations of \(G\) defined
+over \(k\); one can consider the case of a topological group, or a Lie
+group, and continuous representations, etc ... <sup class="footnote-ref"><a id="0-fn5ref" href="#0-fn5">(¹)</a></sup></p>
+<p>2) Let \(X\) be an algebraic variety, irreducible or not, defined over
+the field \(k\). One may consider the quotient group of the free group generated
+by the classes of vector bundles on \(X\) (defined over \(k\)), by
+the subgroup generated by the elements of the form \((E \oplus E') - (E) - (E')\),
+on which the \(\lambda\)-ring operations will be defined by the tensor
+product and the exterior powers. If \(X\) is complete, this is a
+free group generated by the indecomposable vector bundles on \(X\)
+(thanks to Krull-Remak-Schmidt); the knowledge of this ring and of its
+basis is equivalent to the complete classification of vector bundles on
+\(X\) together with the knowledge of the elementary tensor operations on these
+bundles. If \(k\) is algebraically closed of characteristic \(0\), all the
+other tensor operations on the classes of bundles are then known,
+with the help of what will follow in 3). One can carry out a more
+drastic passage to the quotient, by the group generated by the elements
+\((E) - (E') - (E'')\) where \(E\) is a vector bundle which is an extension of \(E'\) by \(E''\);
+one then finds a \(\lambda\)-ring, denoted \(K(\xi(X))\), where \(\xi(X)\) denotes the additive
+category of vector bundles on \(X\), defined over \(k\). Using the
+results of example 1), one shows that if \(k\) is algebraically closed
+<sup class="footnote-ref"><a id="0-fn6ref" href="#0-fn6">(∗)</a></sup>, the \(\lambda\)-ring \(K(\xi(X))\) is special, and that the same holds for the
+first \(\lambda\)-ring defined here, if the characteristic of \(k\) is \(0\), but not
+in the general case.</p>
+<p>3) <u>Determination of \(K(G)\) and of \(K_r(G)\) in certain important cases</u>:</p>
+<p>We suppose the field \(k\) algebraically closed, the group \(G\) algebraic, <u>affine
+connected</u> and "globally <u>reductive</u>" (the radical of \(G\) is isomorphic to \((k^*)^s\)),
+and we consider only rational linear representations.
+In characteristic \(0\), the complete reducibility of the rational linear
+representations of \(G\) shows that \(K(G) = K_r(G)\) is the free group
+generated by the classes of the irreducible rational representations.
+Now, if \(T\) is a maximal torus of \(G\), we have \(K(T) = K_r(T) = \mathbb{Z}(\hat{T})\), the algebra
+of the group \(\hat{T}\) of rational characters of \(T\); we have \(\hat{T} \simeq \mathbb{Z}^r\) if \(r\) is the
+rank of \(G\) (this is independent of the characteristic). The Weyl
+group \(W\) acts on \(T\), hence on \(K(T)\), in a manner which depends only on the
+actions of \(W\) on the free group \(\hat{T}\). We have an evident homomorphism
+of \(\lambda\)-rings, deduced from the injection of \(T\) into \(G\):
+\[K_r(G) \to K_r(T)^W = K(T)^W , \tag{1.13}\]
+where \(K(T)^W\) denotes the set of fixed points of \(W\) in \(K(T)\). The theory
+of linear representations of \(G\) <sup class="footnote-ref"><a id="0-fn7ref" href="#0-fn7">(∗)</a></sup> then proves the following theorem:</p>
+<div class="thm thm-plain theorem" id="0.app.1.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>The homomorphism (1.13) is an isomorphism.</p></div>
+</div>
+<p>We see therefore that \(K_r(G)\), once the "type" of \(G\) is known (characterized
+by \(W\) acting on a group \(\mathbb{Z}^r\)), does not depend on the characteristic,
+and that it is a special \(\lambda\)-ring. We have a canonical basis of \(K_r(G)\)
+corresponding to the orbits of \(W\) in \(\hat{T}\); another basis is obtained as follows:
+let \((\rho_i)_{1 \leq i \leq r'}\) be the classes of representations of \(G\) corresponding to the
+<u>fundamental</u> representations of \(G/\operatorname{rad} G\), and \((\sigma_i)_{1 \leq i \leq r''}\) a basis of the
+group of rational homomorphisms of \(G\) into \(k^*\); we thus have
+\(r' + r'' = r\) (rank of \(G\)).</p>
+<div class="thm thm-plain corollary" id="0.app.1.1.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>The ring \(K_r(G)\) is identified with the subring
+  \(\mathbb{Z}[\rho_1,\dots,\rho_{r'}; \sigma_1,\dots,\sigma_{r''}; \sigma_1^{-1},\dots,\sigma_{r''}^{-1}]\) of the field of rational functions
+  in the \(\rho_i\) and the \(\sigma_j\) with coefficients in \(\mathbb{Q}\)<sup class="footnote-ref"><a id="0-fn8ref" href="#0-fn8">(∗)</a></sup>.</p></div>
+</div>
+<p>In particular, \(K_r(G)\) has no divisors of \(0\); if \(G = \prod_i \mathrm{Gl}(n_i,k)\),
+the ring \(K_r(G)\) can be made explicit as follows: let \(\rho_i\) be the representation of \(G\) deduced
+from the identity representation of \(\mathrm{Gl}(n_i,k)\); if one then considers
+the field of rational functions over \(\mathbb{Q}\) in indeterminates \(\lambda^j(\rho_i)\)
+(\(1 \leq j \leq n_i\)), then \(K_r(G)\) is identified with the subring generated by these indeterminates
+and the inverses of the \(\lambda^{n_i}(\rho_i)\). This justifies our assertion
+that, at least in characteristic \(0\), the operations \(\lambda^i\) make it possible to
+reconstitute all the tensor operations on vector bundles;
+this is still true over an algebraically closed field of arbitrary
+characteristic, provided one takes reduced classes.</p>
+<p><u>Remarks</u>: a) In example 1), the ring \(K(G)\) is augmented, the augmentation
+being defined by the degree of the representations, and by passage
+to the quotient, this augmentation defines an augmentation on \(K_r(G)\). Likewise,
+the \(\lambda\)-rings envisaged in example 2) are augmented when
+\(X\) is \(k\)-irreducible; in \(K(\xi(X))\), the augmentation is defined by the
+<u>rank of a vector bundle</u>, that is, the dimension of its fibers.</p>
+<p>b) When the field \(k\) is not algebraically closed, it is plausible
+that \(K(G)\) is a special \(\lambda\)-ring in characteristic \(0\), and likewise for
+\(K_r(G)\) in all characteristics.</p>
+<p>c) In non-zero characteristic, Theorem 1.1 was graciously
+provided to me by Chevalley.</p>
+<h3 id="0.app.I.3">§ 3. The \(\lambda\)-ring defined by a graded ring</h3>
+<p>Let \(A\) be a commutative graded ring with unit; we shall suppose for
+simplicity that the degrees of \(A\) are positive and that \(A^0 = \mathbb{Z}\). We denote
+by \(\hat{A}\) the product of the \(A^i\) (it is a commutative ring with unit), by
+\(\hat{A}^+\) the kernel of the evident augmentation \(\hat{A} \to A^0 = \mathbb{Z}\). Then \(1 + \hat{A}^+\) is
+a subgroup of the multiplicative group of invertible elements of \(\hat{A}\).
+Consider the abelian group
+\[\tilde{A} = \mathbb{Z} \times (1 + \hat{A}^+) , \tag{1.14}\]
+whose elements will be denoted \([n,x]\) with \(n \in \mathbb{Z}\) and \(x = 1 + \sum_{i \geq 1} x_i \in 1 + \hat{A}^+\)
+(\(x_i \in A^i\)). We shall write this group additively, thus:
+\[[n,x] + [n',x'] = [n + n', xx'] . \tag{1.15}\]
+The zero element of this group is \([0,1]\). We are going to introduce on it a
+structure of augmented \(\lambda\)-ring, compatible with its additive structure, the
+augmentation being \(\varepsilon\colon[n,x] \to n\). The product \([m,x][n,y]\) is completely
+characterized by the fact that it can be written \([mn, x^n y^m (x \ast y)]\), where \(x \ast y\)
+is an element of \(1 + \hat{A}^+\) whose components are expressed as universal
+polynomials with integer coefficients in the \(x^i\) and the \(y^i\):
+\[(x \ast y)^i = Q_i(x^1,\dots,x^i; y^1,\dots,y^i) \quad (i \geq 1) \tag{1.16}\]
+the polynomial \(Q_i\) being isobaric of weight \(i\). Moreover, \(x \ast y\) must be
+distributive with respect to the "addition" \(xy\) and for "linear" factors must
+reduce to the following:
+\[[1, 1 + x^1][1, 1 + y^1] = [1, 1 + x^1 y^1] . \tag{1.17}\]
+The polynomials \(Q_i\) are evaluated by computations with elementary symmetric
+functions (this is the computation of the Chern classes of a tensor
+product of vector bundles with the help of the Chern classes \(x^i\) and \(y^i\) of the
+factors and their respective dimensions \(m\) and \(n\)). From (1.17) one deduces:
+\[(1 + x^1) \ast (1 + y^1) = (1 + x^1 y^1)/(1 + x^1)(1 + y^1) , \tag{1.17 bis}\]
+and an arbitrary product \(x \ast y\) is computed term by term by decomposing
+\(x\) "formally" into a product \(\prod_{i=1}^n (1 + \alpha_i)\) and \(y\) into a product \(\prod_{i=1}^n (1 + \beta_i)\),
+where the \(\alpha_i\) and the \(\beta_i\) are of degree \(1\).</p>
+<p>In this way, \(\tilde{A}\) becomes an augmented commutative ring, with
+a unit \([1,1]\), and one can interpret it as the ring obtained by
+adjoining a unit to the ring \(1 + \hat{A}^+\). Moreover, on \(\tilde{A}\), one defines
+a <u>filtration</u> by setting \(\tilde{A}^0 = \tilde{A}\) and by denoting by \(\tilde{A}^n\) the set of the \([0,x]\)
+with \(x^i = 0\) for \(1 \leq i &lt; n\); this filtration is compatible with the product,
+for we have
+\[\left(1 + \sum_{i \geq m} x^i\right) \ast \left(1 + \sum_{j \geq n} y^j\right) = 1 - \frac{(m+n-1)!}{(m-1)!(n-1)!} x^m y^n + \dots , \tag{1.18}\]
+the unwritten terms being of degree \(&gt; m + n\). This formula shows that
+the graded ring \(G(\tilde{A})\) associated to \(\tilde{A}\) is identified with \(A\) from the additive
+point of view, but not from the multiplicative point of view; one can only say
+that the map \(\eta'\) from \(A\) into \(G(\tilde{A})\) defined by
+\[\eta'(x^i) = (-1)^{i-1}(i - 1)! \, x^i \quad (x^i \in A^i) \tag{1.19}\]
+is a <u>ring homomorphism</u>.</p>
+<p>One introduces on \(\tilde{A}\) operations \(\lambda^i\) satisfying the axioms of
+\(\lambda\)-rings (§ 1, formulas (1.2)), well determined by the condition that
+the components of \(\lambda^i[0,x]\) be deduced from the components \(x^i\) of \(x\) by
+universal polynomials with integer coefficients
+\[\lambda^i[0,x] = [0, \lambda^i x] \qquad (\lambda^i x)^{(n)} = Q_{i,n}(x^1,\dots,x^n) \tag{1.20}\]
+(\(Q_{i,n}\) is isobaric of weight \(n\)), and that we have
+\[\lambda^i[1, 1 + x^1] = 0 \quad \text{pour } i &gt; 1 . \tag{1.21}\]
+The polynomials \(Q_{i,n}\) are evaluated by a computation with elementary symmetric
+functions, which is the computation of the Chern classes of the exterior
+powers of a vector bundle, with the help of the Chern classes and the rank
+of the latter. One then finds that \(\tilde{A}\) is an augmented \(\lambda\)-ring which is <u>special</u>,
+and that the \(\tilde{A}^i\) are stable under the operations \(\lambda^j\).</p>
+<p>The augmented \(\lambda\)-ring \(\tilde{A}\) can be regarded as a functor in \(A\);
+consequently the principal automorphism \(x = \sum_{i \geq 0} x^i \to \check{x} = \sum_{i \geq 0} (-1)^i x^i\)
+of \(A\) defines an automorphism of \(\tilde{A}\), denoted by the same symbol \(\vee\).</p>
+<div class="thm thm-plain proposition" id="0.app.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p>For \(x \in \tilde{A}\) of the form \([n, 1 + x^1 + \dots + x^n]\) (we thus
+  have \(x^i = 0\) for \(i &gt; n\)), we have \(\lambda^i(x) = 0\) for \(i &gt; n\), we have \(\lambda^n(x) = [1, 1 + x^1]\)
+  and finally
+  \[\sum_{i=0}^n (-1)^i \lambda^i(x) = [0, 1 - (n-1)! \, x^n + \dots] . \tag{1.22}\]</p></div>
+</div>
+<p>From this proposition and from the fact that the \(\tilde{A}^i\) are stable under the
+operations \(\lambda^j\), one deduces that formula (1.22) is valid whenever
+\(\varepsilon(x) = n\), whether or not we have \(x^i = 0\) for \(i &gt; n\).</p>
+<p>Formula (1.22) admits the following generalizations: let \(K\) be any
+\(\lambda\)-ring, otherwise arbitrary; for \(x \in K\), we set
+\[\gamma^n(x) = (-1)^n \sum_{i=0}^n (-1)^i \lambda^i(x + n) = \lambda^n(x + n - 1) , \tag{1.23}\]
+(the identity of the last two members follows from an immediate induction).
+We have in particular \(\gamma^0(x) = 1\) and \(\gamma^1(x) = x\); we then set:
+\[\gamma_t(x) = \sum_{n \geq 0} \gamma^n(x) t^n \in K[[t]] \tag{1.24}\]
+from which one deduces the formula:
+\[\gamma_t(x) = \lambda_{t/(1-t)}(x) , \tag{1.25}\]
+which is equivalent to
+\[\lambda_s(x) = \gamma_{s/(1+s)}(x) . \tag{1.25 bis}\]
+This proves that the \(\lambda^i\) are expressed in terms of the \(\gamma^i\) and that
+\(\gamma_t(x+y) = \gamma_t(x)\gamma_t(y)\), and consequently that the maps \(\gamma^i\) define a
+new \(\lambda\)-ring structure on \(K\). Formula (1.22) then shows
+that for \(K = \tilde{A}\) and every \(x \in \tilde{A}\), we have
+\[\gamma^n(x - \varepsilon(x)) = [0, 1 + (-1)^{n-1}(n-1)! \, x^n + \dots] \tag{1.22 bis}\]
+and consequently, the <u>component \(x^n\) is obtained, up to the factor \((-1)^{n-1}(n - 1)!\),
+by reducing modulo</u> \(\tilde{A}^{n+1}\) <u>the element</u> \(\gamma^n(x - \varepsilon(x))\) <u>of</u> \(\tilde{A}^n\).</p>
+<p><u>The Chern homomorphism</u>:</p>
+<p>For every graded ring \(A\) satisfying the preceding conditions, we
+shall define a homomorphism of augmented rings:
+\[\operatorname{ch} \colon \tilde{A} \to \hat{A} \otimes \mathbb{Q} . \tag{1.26}\]
+This homomorphism is defined unambiguously by the condition that it be an
+additive homomorphism, that it transform \(1\) into \(1\), that the components
+of \(\operatorname{ch}(x)\) in degree \(&gt; 0\) be given by universal isobaric polynomials
+with rational coefficients in the components of \(x\), and that
+\[\operatorname{ch}([1, 1 + x^1]) = \exp x^1 = \sum_{n \geq 0} (x^1)^n/n! . \tag{1.27}\]
+One then obtains at once the explicit expression of \(\operatorname{ch}\): let \(\eta\) be the additive
+endomorphism of \(\hat{A} \otimes \mathbb{Q}\) defined for \(x^i\) of degree \(i\) by
+\[\eta(x^i) = \frac{1}{(-1)^{i-1}(i-1)!} \, x^i \tag{1.28}\]
+we then have
+\[\operatorname{ch}\left(\left[n, 1 + \sum_{i \geq 1} x^i\right]\right) = n + \eta\left(\log\left(1 + \sum_{i \geq 1} x^i\right)\right) . \tag{1.29}\]
+As one can "invert" this formula, at least if \(A\) has only a finite
+number of homogeneous components, one sees that in this case, we have an <u>isomorphism</u>
+\(\operatorname{ch}\) of the ring \(\tilde{A} \otimes \mathbb{Q}\) <u>onto the ring</u> \(\hat{A} \otimes \mathbb{Q}\) (which completely elucidates
+the structure of \(\tilde{A} \otimes \mathbb{Q}\)).</p>
+<p>Recall that according to Hirzebruch [1], a formal power series \(f \in \mathbb{Q}[[t]]\)
+defines, by universal polynomial formulas, an additive homomorphism
+\(1 + \hat{A}^+ \to 1 + (\hat{A} \otimes \mathbb{Q})^+\), denoted \(\mathscr{T}_f\); when \(f(t) = t/(1 - \exp(-t))\),
+one simply writes \(\mathscr{T}_f = \mathscr{T}\) (\(\mathscr{T}\) is the initial of Todd). One extends the definition
+of \(\mathscr{T}(x)\) to \(x \in \tilde{A}\). This said, we have the following result:</p>
+<div class="thm thm-plain proposition" id="0.app.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body"><p>Let \(N \in \tilde{A}\) be of the form \([q, 1 + N^1 + \dots + N^q]\) (we have
+  \(N^i = 0\) for \(i &gt; q\)). If we set
+  \[\lambda_{-1}(N) = \sum_{i \geq 0} (-1)^i \lambda^i(N) = \sum_{i=0}^q (-1)^i \lambda^i(N) ,\]
+  we shall have:
+  \[\operatorname{ch}(\lambda_{-1}(N)) = (-1)^q N^q \, \mathscr{T}(\check{N})^{-1} , \tag{1.30}\]
+  which is equivalent to:
+  \[\operatorname{ch}(\lambda_{-1}(\check{N})) = N^q \, \mathscr{T}(N)^{-1} . \tag{1.30 bis}\]</p></div>
+</div>
+<h3 id="0.app.I.4">§ 4. The operations \(\lambda^p(N,x)\)</h3>
+<p>Let \(A\) be the ring of formal power series, with coefficients in \(\mathbb{Z}\), in
+two infinite sequences of indeterminates, denoted \(\lambda^i N\) and \(\lambda^i x\) (\(i \geq 1\)). We set
+\(\lambda^1 N = N\) and \(\lambda^1 x = x\), and we introduce on \(A\) the unique special \(\lambda\)-ring
+structure for which we have \(\lambda^i(N) = \lambda^i N\) and \(\lambda^i(x) = \lambda^i x\) and for which the
+operations \(\lambda^i\) are "continuous" (if we restricted ourselves to <u>polynomials</u> in
+indeterminates \(\lambda^i N\) and \(\lambda^i x\), we would have the "free \(\lambda\)-ring generated by \(N\) and \(x\)";
+our ring \(A\) is a completion of it). One can then form
+\[\lambda_{-1}(N) = \sum_{i \geq 0} (-1)^i \lambda^i N , \tag{1.31}\]
+which is a formal power series with constant term \(1\), hence invertible; one
+can therefore define unambiguously an element \(\lambda^p(N,x)\) of \(A\) by setting
+\[\lambda^p(N,x)\lambda_{-1}(N) = \lambda^p(x\lambda_{-1}(N)) . \tag{1.32}\]</p>
+<div class="thm thm-plain theorem" id="0.app.1.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p>Let \(J_q\) be the closed ideal of \(A\) generated by the \(\lambda^i N\) with
+  \(i &gt; q\); let us identify \(A/J_q\) with the ring of formal power series in the \(\lambda^i x\) and the
+  \(\lambda^j N\) (\(1 \leq j \leq q\)). Then \(\lambda^p(N,x)\) reduced modulo \(J_q\) is a polynomial, isobaric
+  of weight \(p\) with respect to the variables \(\lambda^i x\).</p></div>
+</div>
+<p>Let \(N\) and \(F\) be two vector spaces of finite dimensions \(q,q'\) over
+an algebraically closed field \(k\) of characteristic \(0\); let \(N^{(p)}\) be the kernel
+of the map \((a_1,\dots,a_p) \to a_1 + \dots + a_p\) from \(N^p\) into \(N\). We let
+the symmetric group \(\mathfrak{S}_p\) act on \(N^p\), hence on \(N^{(p)}\), hence on
+\({\textstyle\bigwedge}(N^{(p)})\), then on \(\bigotimes^p F\) and on \({\textstyle\bigwedge}(N^{(p)}) \otimes \bigotimes^p F\). Let us consider this vector
+space as a graded module over \(\mathfrak{S}_p \times \mathrm{Gl}(N) \times \mathrm{Gl}(F)\) and take
+its "alternating part", which is a graded module over \(\mathrm{Gl}(N) \times \mathrm{Gl}(F) = G\).
+We then have
+\[\lambda^p(N,F) = \mathrm{E}_G\left(\left({\textstyle\bigwedge}(N^{(p)}) \otimes \bigotimes^p F\right)^{\mathrm{alt}}\right) . \tag{1.33}\]
+N.B. If \(M\) is a complex of \(G\)-modules, we denote by \(\mathrm{E}_G(M)\) the alternating
+sum in \(K(G)\) of the classes of the components of \(M\); it is the Euler-Poincaré
+characteristic of \(M\); in formula (1.33), the left-hand side
+\(\lambda^p(N,F)\) denotes the element of the ring \(K(G)\) obtained by substituting for the
+variables \(\lambda^i N\) and \(\lambda^i F\) the classes in \(K(G)\) of the \(G\)-modules \(\wedge^i(N)\) and \(\wedge^i(F)\)
+respectively.</p>
+<p><u>Proof</u>: By expanding the second member of (1.32) by the
+second formula (1.11), one sees that the first assertion is proved
+if one proves the analogous assertion obtained by setting \(x = 1\), i.e. if one
+proves that in the \(\lambda\)-ring \(\mathbb{Z}[\lambda^1 N,\dots,\lambda^q N]\) where \(\lambda^i N = 0\) for \(i &gt; q\), the element
+\(\lambda^p(\lambda_{-1}(N))\) is divisible by \(\lambda_{-1}(N)\). A priori, the quotient
+\(\lambda^p(N,1) = \lambda^p(\lambda_{-1}(N))/\lambda_{-1}(N)\) is a formal power series contained in the field
+of quotients \(K\) of the ring of formal power series in the \(\lambda^i N\) for
+\(1 \leq i \leq q\). On the other hand, let us also denote by \(N\) a vector space of dimension
+\(q\) over an algebraically closed field \(k\) of characteristic \(0\), and let us
+consider the element \(\ell^p(N) = \mathrm{E}_G(({\textstyle\bigwedge}(N^{(p)}))^{\mathrm{alt}}) \in K(G)\), where now
+we have \(G = \mathrm{Gl}(N)\). One knows (§ 2, Theorem 1.1) that \(K(G)\) is identified
+with the subring of \(K\) generated by the \(\lambda^i N\) for \(1 \leq i \leq q\) and by the inverse
+of \(\lambda^q N\). On the other hand, one easily verifies in this ring that we
+have \(\ell^p(N) \lambda_{-1}(N) = \lambda^p(\lambda_{-1}(N))\). Since we are in a big field \(K\) and since
+\(\lambda_{-1}(N) \neq 0\), we conclude \(\ell^p(N) = \lambda^p(N,1)\); the two members lie in
+the intersection of \(K(G)\) and of the ring of formal power series in the \(\lambda^i N\),
+hence are polynomials in the \(\lambda^i N\).</p>
+<p>To prove (1.33) in the general case, one verifies that the second
+member satisfies in \(K(G)\) the formula analogous to (1.32), that is,
+that its product by \(\lambda_{-1}(N)\) is \(\lambda^p(F \lambda_{-1}(N))\). Likewise, the product of
+\(\lambda^p(N,F) \in K(G)\) by \(\lambda_{-1}(N)\) is \(\lambda^p(F \lambda_{-1}(N))\), as follows from the fact
+that \(K(G)\) is <u>special</u>. As \(K(G)\) is an integral domain (cf § 2) and as \(\lambda_{-1}(N) \neq 0\)
+(same reference), we have indeed proved formula (1.33). qed.</p>
+<p><u>Remarks</u>: a) When the dimension \(q'\) of \(F\) is \(\geq p\), then (1.33) characterizes
+the polynomial \(\lambda^p(N,x)\) in the \(\lambda^i N\) (\(1 \leq i \leq q\)) and the \(\lambda^j x\) (\(1 \leq j \leq p\)).</p>
+<p>b) It is plausible that (1.33) is still satisfied if the field \(k\)
+is not algebraically closed<sup class="footnote-ref"><a id="0-fn9ref" href="#0-fn9">(∗)</a></sup>. This question would have to be resolved
+if one wanted to prove the Riemann-Roch theorem over a field of characteristic
+\(0\) which is not algebraically closed, by the method we are about to expound. The
+passage from a \(\mathfrak{S}_p\)-module to its alternating part moreover has a reasonable
+meaning only if the base field is of characteristic \(0\).</p>
+<p>Now let \(K\) be an arbitrary <u>special</u> \(\lambda\)-ring and let \(N\) be an element
+of \(K\) such that \(\lambda^i N = 0\) for \(i\) sufficiently large. One can then, for every
+\(x \in K\) and every integer \(p \geq 1\), consider the elements \(\lambda^p(N,x)\), which are expressed
+by universal polynomials with integer coefficients in the
+\(\lambda^i N\) and the \(\lambda^j x\). We have \(\lambda^1(N,x) = x\) and formula (1.32) holds <u>in</u> \(K\). To
+express the properties of the operations \(x \mapsto \lambda^p(N,x)\), it is convenient
+to introduce a new \(\lambda\)-ring denoted \(K_N\). As a commutative ring,
+\(K_N\) is obtained by adjoining a unit to the ring whose underlying additive
+group is \(K\) and whose multiplication is given by
+\[x_N y = xy\mu \qquad (\mu = \lambda_{-1}(N)) . \tag{1.34}\]
+The map \(\lambda_t\) from \(K_N\) into \(K_N[[t]]\) is defined by:
+\[\lambda_t(n,x) = (1 + t)^n \sum_{p \geq 0} \lambda^p(N,x) t^p , \tag{1.35}\]
+where we have set \(\lambda^0(N,x) = (1,0)\) (unit element of \(K_N\)). I claim that,
+<u>equipped with these operations, \(K_N\) is a special \(\lambda\)-ring</u>. It is thus a matter of
+verifying the formulas \(\lambda_t(X + Y) = \lambda_t(X) \lambda_t(Y)\), \(\lambda_t(XY) = \lambda_t(X).\lambda_t(Y)\), and
+\(\lambda_t(\lambda^i(X)) = \lambda^i(\lambda_t(X))\) for \(X,Y \in K_N\). One may restrict oneself to verifying these
+formulas when \(X\) and \(Y\) are in \(K\), and one finds that it suffices to
+verify it when \(K\) is the free special \(\lambda\)-ring generated by \(X,Y\)
+and \(N\) subject to the relations \(\lambda^i N = 0\) for \(i &gt; q\). But the homomorphism of
+groups
+\[K_N \to K , \tag{1.36}\]
+which transforms unit into unit and on \(K\) reduces to the homomorphism \(x \to x\mu\),
+is a homomorphism compatible with the ring structures and the
+maps \(\lambda^i\), as one verifies at once. In the present case,
+its restriction to \(K\) is <u>injective</u>; as \(K\) is a special \(\lambda\)-ring, it
+follows easily that the above relations are indeed satisfied
+for \(X,Y \in K\), and this completes the proof of our assertion.</p>
+<p>According to formula (1.23), it is natural, for \(x \in K\) and \(n \geq 1\), to
+set
+\[\gamma^n(N,x) = \sum_{i=0}^{n-1} \binom{n-1}{i} \lambda^i(N,x) , \tag{1.37}\]
+in other words, we set \(\gamma^n(N,x) = \gamma^n(x_N)\), where \(x_N\) denotes \(x\) considered
+as an element of the \(\lambda\)-ring \(K_N\).</p>
+<div class="thm thm-plain proposition" id="0.app.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5</span></div>
+  <div class="thm-body"><p>Let \(A\) be a commutative graded ring with unit, \(N\)
+  an element of \(\tilde{A}\) of the form \(N = [q, 1 + N^1 + \dots + N^q]\) and \(x\) an arbitrary
+  element of \(\tilde{A}\): \(x = [\nu, 1 + \sum_{i \geq 1} x^i]\). Then, for every integer \(j \geq 0\),
+  we have \(\gamma^{q+j}(N,x) \in \tilde{A}^j\), and the component of degree \(j\) of \(\gamma^{q+j}(N,x)\) is
+  of the form
+  \[(\gamma^{q+j}(N,x))^{(j)} = (-1)^{j-1}(j - 1)! \, G_{q,j}(\nu,x^1,\dots,x^j; N^1,\dots,N^j) , \tag{1.38}\]
+  where \(G_{q,j}\) is a universal polynomial with integer coefficients characterized by
+  the condition
+  \[G_{q,j}(\nu,x^1,\dots,N^j) \, N^q = (-1)^q (x \ast \lambda_{-1}(N))^{(q+j)} . \tag{1.39}\]</p></div>
+</div>
+<p><u>Proof</u>. We may suppose that \(A\) is the ring of polynomials with integer
+coefficients in indeterminates \(x^i\) and \(N^j\) (with \(1 \leq j \leq q\)). As
+we evidently have, combining (1.32) and (1.37),
+\[\gamma^n(N,x)\lambda_{-1}(N) = \gamma^n(x \lambda_{-1}(N)) , \tag{1.40}\]
+and as, for \(n = q + j\), the second member is of filtration \(\geq q + j\)
+(use formula (1.22 bis), taking into account that \(x \lambda_{-1}(N)\) has
+zero augmentation), while \(\lambda_{-1}(N)\) is of filtration \(q\) \(formule
+(1.22)\), it follows that \(\gamma^n(N,x)\) is of filtration \(j\), since by
+virtue of (1.18) the graded ring associated to \(A\) is here an <u>integral domain</u>. Using the
+preceding formulas, one immediately obtains the indicated form for
+\((\gamma^{q+j}(N,x))^{(j)}\). qed.</p>
+<section id="footnotes"><ol><li id="0-fn3"><p>(∗) In this seminar, we rather say <u>pre-\(\lambda\)-ring</u> (V 2.1), reserving the name \(\lambda\)-ring for those satisfying the supplementary condition of page 3 (cf V 2.4). </p> <a class="backref" href="#0-fn3ref">↩</a></li><li id="0-fn4"><p>(∗) It is unnecessary for \(k\) to be algebraically closed, cf.(VI 3.3) for an even more general result (encompassing all those which will be used in the present report). </p> <a class="backref" href="#0-fn4ref">↩</a></li><li id="0-fn5"><p>(¹) One can construct other examples of \(\lambda\)-rings, for example the set of equivalence classes of quadratic forms, the set of classes of representations of a Lie algebra, etc... We promise that we shall not need all these examples to treat the Riemann-Roch theorem! </p> <a class="backref" href="#0-fn5ref">↩</a></li><li id="0-fn6"><p>(∗) An unnecessary condition, cf. the preceding footnote.  </p> <a class="backref" href="#0-fn6ref">↩</a></li><li id="0-fn7"><p>(∗) Cf. Séminaire Chevalley 1956/58 Groupes de Lie algébriques (Ecole Normale Supérieure). </p> <a class="backref" href="#0-fn7ref">↩</a></li><li id="0-fn8"><p>(∗) One must suppose the derived group \(G'\) of \(G\) simply connected for this statement to be correct. </p> <a class="backref" href="#0-fn8ref">↩</a></li><li id="0-fn9"><p>(∗) This is indeed proved by the same method. </p> <a class="backref" href="#0-fn9ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="0-app.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="0-app-II.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#0-app-I">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

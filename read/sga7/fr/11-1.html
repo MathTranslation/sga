@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XI · 1. Cohomologie de l&#x27;espace projectif et des intersections complètes — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XI, 1. Cohomologie de l&#x27;espace projectif et des intersections complètes. Soit X une variété projective non singulière complexe, purement de dimension n, et soit \mathcal O(1) un faisceau…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/11-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/11-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/11-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/11-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XI · 1. Cohomologie de l&#x27;espace projectif et des intersections complètes — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XI, 1. Cohomologie de l&#x27;espace projectif et des intersections complètes. Soit X une variété projective non singulière complexe, purement de dimension n, et soit \mathcal O(1) un faisceau…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/11-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XI · 1. Cohomologie de l'espace projectif et des intersections complètes — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/11-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"P. DELIGNE"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XI</nav>
+<main>
+<h2 id="11.1">1. <u>Cohomologie de l'espace projectif et des intersections complètes</u></h2>
+<p>Soit \(X\) une variété projective non singulière complexe, purement
+de dimension \(n\), et soit \(\mathcal O(1)\) un faisceau inversible ample sur \(X\). D'après
+Akizuki et Nakano [1], il résulte du vanishing theorem de Kodaira [4] que</p>
+<p>
+\[(*)\qquad H^i(X,\Omega_X^j(-1))=0\quad\text{pour }i+j&lt;n.
+\]
+
+</p>
+<p>D'après [1] toujours, ce résultat implique le "théorème de Lefschetz faible",
+en cohomologie complexe. On se propose de montrer, par force brutale, que si
+\(X\) est un espace projectif sur un corps de caractéristique quelconque, alors
+(*) reste vrai. Ceci permettra, à l'imitation de [1], de comparer les coho-
+mologies de Hodge et de De Rham des intersections complètes, sur un corps
+de caractéristique quelconque, à celles de l'espace projectif.</p>
+<p>On explicite ensuite quelques conséquences des résultats obtenus.
+Au n° 2, on expose des résultats qualitatifs déduits de la formule numérique
+de Hirzebruch (2.2). Je tiens à remercier N. Katz de l'aide qu'il m'a appor-
+tée dans la conception de ce numéro.</p>
+<p id="11.1.0"><strong>1.0.</strong> Soit \(E\) un module localement libre de rang \(r+1\) sur un schéma \(S\). On suppose
+que \(r&gt;0\). Rappelons que \(\mathbb P(E)\) désigne l'espace projectif relatif sur \(S\) des
+hyperplans de \(E\). On désignera par \(p\) la projection de \(\mathbb P(E)\) sur \(S\) et par
+\(\eta\in H^0(S,R^1p_*(\Omega^1_{\mathbb P(E)/S}))\) la première classe de Chern, style Hodge, du faisceau
+inversible \(\mathcal O(1)\). Rappelons que \(\eta\) est l'image par la différentielle logarith-
+mique \(df/f:\mathcal O^*\longrightarrow\Omega^1_{\mathbb P(E)/S}\) de la classe de \(\mathcal O(1)\) dans \(H^0(S,R^1p_*\mathcal O^*)\). Pour
+tout faisceau \(F\) de \(\mathcal O\)-modules sur \(\mathbb P(E)\), on pose</p>
+<p>
+\[
+F(n)=F\otimes\mathcal O(1)^{\otimes n}\qquad(n\in\mathbb Z).
+\]
+
+</p>
+<div class="thm theorem" id="11.1.1"><div class="thm-head"><span class="thm-name"><u>Théorème 1.1.</u></span></div>
+<div class="thm-body">
+<p><u>(i) Les faisceaux \(R^ip_*(\Omega^j_{\mathbb P(E)/S}(n))\) sont localement libres,
+et leur formation est compatible à tout changement de base.</u></p>
+<p><u>(ii) Pour \(0\leq i\leq r\), la section \(\eta^i\) de \(R^ip_*(\Omega^i_{\mathbb P(E)/S})\) définit un isomorphisme
+entre ce faisceau et \(\mathcal O_S\). De plus,</u></p>
+\[
+R^ip_*\Omega^j_{\mathbb P(E)/S}=0\qquad\text{pour }i\ne j\text{ ou }i&gt;r.
+\]
+<p><u>(iii) Si \(n\ne0\), alors, en dehors des deux cas suivants, \(R^ip_*(\Omega^j_{\mathbb P(E)/S}(n))\)
+est nul :</u></p>
+<ol class="enumerate">
+<li><span class="item-label">\((iii_a)\)</span> \(i=0\) et \(n&gt;j\)</li>
+<li><span class="item-label">\((iii_b)\)</span> \(i=r\) et \(n&lt;j-r\).</li>
+</ol>
+</div></div>
+<p>Soient \(V(E)=\operatorname{Spec}(\operatorname{Sym}^*E)\) l'espace affine défini par \(E\), \(e\) sa
+section nulle, \(V(E)^*\) le complémentaire \(V(E)^*=V(E)-e(S)\), \(a\) et \(a'\) les
+projections de \(V(E)\) et \(V(E)^*\) sur \(S\) et \(q\) la projection de \(V(E)^*\) sur \(\mathbb P(E)\) :</p>
+<p>
+\[
+\begin{xy}
+\xymatrix{
+V(E) &amp; V(E)^* \ar[l] \ar[r]^q \ar[d]^{a'} &amp; \mathbb P(E)\\
+&amp; S \ar[ul]^e \ar[ul]_a \ar[ur]_p &amp;
+}
+\end{xy}
+\]
+
+</p>
+<p>L'espace affine épointé \(V(\mathcal O(1))^*\) sur \(\mathbb P(E)\) est canoniquement
+isomorphe à \(V(E)^*\), de sorte que, pour tout faisceau quasi-cohérent de
+\(\mathcal O\)-modules \(F\) sur \(\mathbb P(E)\), on a canoniquement</p>
+<p>
+
+\[(1.1.1)\qquad q_*q^*F\simeq\sum_{n\in\mathbb Z}F(n).\]
+
+</p>
+<p>Cette graduation de \(q_*q^*F\) peut se déduire de l'action, sur ce
+faisceau, du groupe \(\mathbb G_m\) des homothéties de \(V(E)\).</p>
+<p>Les champs de vecteurs relatifs sur \(V(E)\) s'identifient aux
+\(S\)-morphismes de \(V(E)\) dans \(V(E)\) (identifié à l'espace tangent à l'origine).
+Le champ de vecteur \(X\) défini par l'application identique de \(V(E)\) est inva-
+riant par homothéties, ce champ de vecteur est tangent aux fibres de \(q\) et
+définit une trivialisation</p>
+<p>
+\[(1.1.2)\qquad X:\Omega^1_{V(E)^*/\mathbb P(E)}\longrightarrow\mathcal O_{V(E)^*}.\]
+
+</p>
+<p>Si les \(x_i\) forment une base de \(E\), on a</p>
+<p>
+\[X=\sum x_i\,dx^i.\]
+
+</p>
+<p>Puisque \(\Omega^1_{V(E)^*/\mathbb P(E)}\) est de rang un, la suite exacte</p>
+<p>
+\[0\longrightarrow q^*\Omega^1_{\mathbb P(E)/S}\longrightarrow
+\Omega^1_{V(E)^*/S}\longrightarrow\Omega^1_{V(E)^*/\mathbb P(E)}\longrightarrow0\]
+</p>
+<p>induit des suites exactes</p>
+<p>
+\[0\longrightarrow q^*\Omega^i_{\mathbb P(E)/S}\longrightarrow
+\Omega^i_{V(E)^*/S}\longrightarrow
+\Omega^1_{V(E)^*/\mathbb P(E)}\otimes q^*\Omega^{i-1}_{\mathbb P(E)/S}\longrightarrow0.\]
+</p>
+<p>Celles-ci se réécrivent (1.1.2)</p>
+<p>
+\[(1.1.3)\qquad 0\longrightarrow q^*\Omega^i_{\mathbb P(E)/S}\longrightarrow
+\Omega^i_{V(E)^*/S}\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}
+q^*\Omega^{i-1}_{\mathbb P(E)/S}\longrightarrow0.\]
+
+</p>
+<p>On a canoniquement</p>
+<p>
+\[(1.1.4)\qquad \Omega^i_{V(E)/S}=a^*\mathop{\bigwedge}\nolimits^i E.\]
+
+</p>
+<p>Les suites exactes courtes (1.1.3) s'obtiennent donc en fractionnant une
+suite exacte longue sur \(V(E)^*\)</p>
+<p>
+\[(1.1.5)\qquad \cdots\longrightarrow a'^*\mathop{\bigwedge}\nolimits^iE
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}a'^*\mathop{\bigwedge}\nolimits^{i-1}E
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}a'^*\mathop{\bigwedge}\nolimits^{i-2}E
+\longrightarrow\cdots.\]
+
+</p>
+<p>Cette suite exacte longue n'est autre que la restriction à \(V(E)^*\) de la
+résolution de Kozul de \(\mathcal O_e(S)\) sur \(V(E)\).</p>
+<p>Projetons la suite exacte longue (1.1.5) sur \(\mathbb P(E)\) par le morphisme
+affine \(q\). En vertu de (1.1.1) et de la formule \(q_*a'^*=q_*q^*p^*\), on obtient
+une suite exacte longue</p>
+<p>
+\[(1.1.6)\qquad \cdots\longrightarrow\sum_{n\in\mathbb Z}p^*\mathop{\bigwedge}\nolimits^iE(n)
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}
+\sum_{n\in\mathbb Z}p^*\mathop{\bigwedge}\nolimits^{i-1}E(n)\longrightarrow\cdots.\]
+</p>
+<p>Celle-ci se fractionne en suites exactes courtes, images de (1.1.3),</p>
+<p>
+\[(1.1.7)\qquad 0\longrightarrow\sum_{n\in\mathbb Z}\Omega^i_{\mathbb P(E)/S}(n)
+\longrightarrow\sum_{n\in\mathbb Z}p^*\mathop{\bigwedge}\nolimits^iE(n)
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}
+\sum_{n\in\mathbb Z}\Omega^{i-1}_{\mathbb P(E)/S}(n)\longrightarrow0.\]
+
+</p>
+<p>Les suites exactes (1.1.7) sont sommes de suites exactes</p>
+<p>
+\[(1.1.8)\qquad 0\longrightarrow\Omega^i_{\mathbb P(E)/S}(n)
+\longrightarrow p^*\mathop{\bigwedge}\nolimits^iE(n-i)
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}\Omega^{i-1}_{\mathbb P(E)/S}(n)
+\longrightarrow0.\]
+
+</p>
+<p>Rappelons (EGA III 2.1.15 ou FAC) que les \(R^ip_*\mathcal O(k)\) sont localement libres
+de formation compatible à tout changement de base, et que</p>
+<p>
+\[(1.1.9)\qquad R^ip_*\mathcal O(k)=0\quad\text{si }i\ne0,r,\text{ ou si }i=0,\ k&lt;0,
+\text{ ou si }i=r,\ k&gt;-r-1,\]
+</p>
+<p>et que \(R^ip_*p^*\mathop{\bigwedge}\nolimits^jE(k)\) est donc nul sous ces mêmes conditions.</p>
+<p>Les suites exactes (1.1.8) fournissent une résolution</p>
+<p>
+\[(1.1.10)\qquad 0\longrightarrow\Omega^i_{\mathbb P(E)/S}(n)
+\mathop{\longrightarrow}^{E}p^*\mathop{\bigwedge}\nolimits^iE(n-i)
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}\cdots
+\longrightarrow p^*\mathop{\bigwedge}\nolimits^0E(n-0)\longrightarrow0\]
+</p>
+<p>de \(\Omega^i_{\mathbb P(E)/S}(n)\). La suite spectrale définie par cette résolution dégénère
+(\(E_1=E_\infty\)) pour des raisons de degré (1.1.9) ; pour \(0&lt;j&lt;r\), elle fournit</p>
+<p>
+\[(1.1.11)\qquad R^jp_*\Omega^i_{\mathbb P(E)/S}(n)=
+\mathcal H\{\cdots\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}
+p_*\mathop{\bigwedge}\nolimits^{i-j}E(n-i+j)
+\mathop{\longrightarrow}^{X\mathbin{\lrcorner}}\cdots\}.\]
+
+</p>
+<p>Puisque \(r\geq1\), un argument de profondeur montre que</p>
+<p>
+\[(1.1.12)\qquad \sum_{n\in\mathbb Z}p_*p^*\mathop{\bigwedge}\nolimits^iE(n)
+=p_*q_*q^*p^*\mathop{\bigwedge}\nolimits^iE
+=a'_*a'^*\mathop{\bigwedge}\nolimits^iE
+=a_*a^*\mathop{\bigwedge}\nolimits^iE.\]
+
+</p>
+<p>de sorte que \(p_*p^*\mathop{\bigwedge}\nolimits^iE(n)\) est la partie homogène de poids \(n+i\) de
+\(a_*a^*\mathop{\bigwedge}\nolimits^iE\), soit \(\operatorname{Sym}^n(E)\otimes\mathop{\bigwedge}\nolimits^iE\). Si on se rappelle que
+(1.1.5) provient de la résolution de Koszul, on trouve par (1.1.11) que, pour
+\(0&lt;j&lt;r\), \(R^jp_*\Omega^i_{\mathbb P(E)/S}(n)\) n'est non nul que si \(i-j=0\) et
+\(n-i+j=0\), i.e. si \(n=0\) et \(i=j\). Dans ce cas, de plus,
+\(R^ip_*\Omega^i_{\mathbb P(E)/S}\) est isomorphe à \(\mathcal O_S\).</p>
+<p>Pour \(j=0\), on déduit encore de (1.1.10) que</p>
+<p>
+\[(1.1.13)\qquad p_*\Omega^i_{\mathbb P(E)/S}(n)=
+\operatorname{Ker}\bigl(X\mathbin{\lrcorner}:p_*\mathop{\bigwedge}\nolimits^iE(n-i)
+\longrightarrow p_*\mathop{\bigwedge}\nolimits^{i-1}E(n-i+1)\bigr),\]
+</p>
+<p>et le même argument montre que \(X\mathbin{\lrcorner}\) est injectif lorsque \(n-i\leq0\).</p>
+<p>En vertu de (1.1.8) pour \(n=0\), \(i=r+1\), on a
+\(\Omega^r_{\mathbb P(E)/S}\simeq p^*\mathop{\bigwedge}\nolimits^{r+1}E(-r-1)\). Lorsque \(S\) est le spectre d'un corps, les assertions
+de nullité de groupes de cohomologie de 1.1 (ii) et (iii) résultent de ce qui
+précède pour \(j\ne r\), et s'en déduisent par dualité ([2] V 11.2 p. 211) pour \(j=r\).
+En particulier, quels que soient \(j\) et \(n\), il existe au plus un \(i\) tel que
+\(R^ip_*\Omega^j_{\mathbb P(E)/S}(n)\ne0\), ce qui implique (i) puisque \(\Omega^j_{\mathbb P(E)/S}\) est plat sur \(S\)
+(le plus dur est de trouver la référence dans EGA III ; je suggère :
+6.10.5 + 7.4.1 + 7.5.5 + un passage à la limite).</p>
+<p>Sachant que les \(R^ip_*\Omega^j_{\mathbb P(E)/S}\) sont des faisceaux inversibles pour
+\(0\leq i\leq r\), il reste seulement à prouver que, pour \(S\) le spectre d'un corps,
+on a \(\eta^i\ne0\). En effet \(\eta^r\) est la classe de cohomologie d'un point rationnel
+(intersection de \(r\) hyperplans), donc une base de \(H^r(\mathbb P^r,\Omega^r)\) (FGA exp. 149 n°4).</p>
+<p id="11.1.2"><strong>1.2.</strong> Il est possible de calculer, directement à partir de (1.1.10) ou (1.1.13),
+les caractéristiques d'Euler–Poincaré des \(\Omega^i(n)\). Le résultat, peu appétissant,
+est</p>
+<p>
+\[\chi(\mathbb P_k^r,\Omega^j_{\mathbb P_k^r}(n))=
+\sum_{a\leq i\leq j}(-1)^{i-j}\binom{r+1}{i}\binom{r+n-i}{r}.\]
+
+</p>
+<div class="thm proposition" id="11.1.3"><div class="thm-head"><span class="thm-name"><u>Proposition 1.3.</u></span>
+<u>Soient \(f:X\longrightarrow S\) un morphisme propre et lisse, \(W\) un
+faisceau localement libre de rang \(c\) sur \(X\), \(F\) un faisceau cohérent sur \(X\),
+\(d\) un entier \(&gt;0\) et \(s:W\longrightarrow\mathcal O_X\) une section de \(W^\vee\). On suppose que \(S\) est
+noethérien et que</u></div>
+<div class="thm-body">
+<p><u>\(a\) Le sous-schéma \(H\) de \(X\) défini par l'annulation de \(s\) est lisse sur \(S\).</u></p>
+<p><u>\(b\) Localement sur \(X\), si les \(s_i\) sont les coordonnées de \(s\) dans une base
+de \(W^\vee\), les \(s_i\) forment une suite \(\mathcal O_X\)-régulière et \(F\)-régulière.</u></p>
+<p><u>\(c\) Quelle que soit la suite d'entiers \(k_i\), non tous nuls, on a</u></p>
+\[R^if_*\left(\bigotimes_i\mathop{\bigwedge}\nolimits^{k_i}W\otimes\Omega^j_{X/S}\otimes F\right)=0
+\quad\text{pour }i+j&lt;d.\]
+<p><u>Alors on a :</u></p>
+\[(i)\qquad R^if_*\bigl(\Omega^j_{H/S}\otimes F\bigr)
+\mathop{\longrightarrow}^{\sim}R^if_*\bigl(\Omega^j_{X/S}\otimes F\bigr)
+\quad\text{pour }i+j&lt;d-c,\]
+\[(ii)\qquad R^if_*\bigl(\Omega^j_{H/S}\otimes F\bigr)
+\longrightarrow R^if_*\bigl(\Omega^j_{X/S}\otimes F\bigr)
+\quad\text{pour }i+j=d-c.\]
+</div></div>
+<p>Le faisceau conormal \(N_{H/X}\) de \(H\) dans \(X\) est isomorphe à la restric-
+tion de \(W\) à \(H\), de sorte que la suite exacte</p>
+<p>
+\[(1.3.1)\qquad0\longrightarrow N_{H/X}\longrightarrow\Omega^1_{X/S}\otimes\mathcal O_H
+\longrightarrow\Omega^1_{H/S}\longrightarrow0\]
+</p>
+<p>définit une filtration décroissante de \(\Omega^j_{X/S}\otimes\mathcal O_H\) dont les quotients successifs
+sont donnés par</p>
+<p>
+\[(1.3.2)\qquad \operatorname{Gr}^k(\Omega^j_{X/S}\otimes\mathcal O_H)
+\simeq\mathop{\bigwedge}\nolimits^kW\otimes\Omega^{j-k}_{H/S}.\]
+
+</p>
+<p>Il résulte de \(b\) que l'on a encore</p>
+<p>
+\[(1.3.3)\qquad \operatorname{Gr}^k(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F)
+=\mathop{\bigwedge}\nolimits^kW\otimes\Omega^{j-k}_{H/S}\otimes F.\]
+
+</p>
+<p>On prouvera (i) et (ii) par récurrence sur \(j\), simultanément pour
+tous les \(F\) vérifiant \(b\) et \(c\). Ces assertions sont vides pour \(j&lt;0\) ;</p>
+<p>supposons donc (i) et (ii) prouvés pour \(j'&lt;j\). L'hypothèse de récurrence
+s'applique aux faisceaux \(\bigwedge^kW\otimes F\) ; elle fournit, par \(c\) :</p>
+<p>
+\[(1.3.4)\qquad R^if_*\bigl(\mathop{\bigwedge}\nolimits^kW\otimes\Omega^{j-k}_{H/S}\otimes F\bigr)=0
+\quad\text{pour }k&gt;0\text{ et }i+j&lt;d-c+k.\]
+</p>
+<p>La filtration considérée plus haut du \(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F\) définit une suite spectrale</p>
+<p>
+\[E_1^{p,i-p}=R^if_*\bigl(\mathop{\bigwedge}\nolimits^pW\otimes\Omega^{j-p}_{H/S}\otimes F\bigr)
+\Longrightarrow R^if_*\bigl(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F\bigr).\]
+</p>
+<p>Par (1.3.4), on a \(E_1^{p,i-p}=0\) si \(p&gt;0\) et \(i+j\leq d-c\) d'où l'on tire que</p>
+<p>
+\[(1.3.5)\quad\left\{\begin{aligned}
+R^if_*(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F)&amp;\mathop{\longrightarrow}^{\sim}R^if_*(\Omega^j_{H/S}\otimes F)&amp;\quad&amp;i+j&lt;d-c,\\
+R^if_*(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F)&amp;\longrightarrow R^if_*(\Omega^j_{H/S}\otimes F)&amp;&amp;i+j=d-c.
+\end{aligned}\right.\]
+</p>
+<p>D'après l'hypothèse \(b\), pour une différentielle convenable, les
+\(\bigwedge^kW\otimes\Omega^j_{X/S}\otimes F\) forment une résolution à gauche (de Koszul) de
+\(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F\). Cette filtration définit une suite spectrale</p>
+<p>
+\[(1.3.6)\qquad E_1^{-p,q}=R^qf_*(\mathop{\bigwedge}\nolimits^pW\otimes\Omega^j_{X/S}\otimes F)
+\Longrightarrow R^{q-p}f_*(\Omega^j_{X/S}\otimes\mathcal O_H\otimes F).\]
+</p>
+<p>D'après l'hypothèse \(c\), on a \(E_1^{-p,q}=0\) pour \(p&gt;0\) et \(q+j&lt;d\),
+ou, trivialement, pour \(p\notin[0,c]\). Dès lors,</p>
+<p>
+\[(1.3.7)\quad\left\{\begin{aligned}
+R^if_*(\Omega^j_{X/S}\otimes F)&amp;\mathop{\longrightarrow}^{\sim}R^if_*(\Omega^j_{H/S}\otimes F)&amp;\quad&amp;i+j&lt;d-c,\\
+R^if_*(\Omega^j_{X/S}\otimes F)&amp;\longrightarrow R^if_*(\Omega^j_{H/S}\otimes F)&amp;&amp;i+j=d-c.
+\end{aligned}\right.\]
+</p>
+<p>Les assertions (i) et (ii) résultent maintenant de (1.3.5) et (1.3.7).</p>
+<p id="11.1.4"><strong>1.4.</strong> Soient \(E\) un faisceau de modules localement libres de rang \(r+1\) sur
+un schéma \(S\), \(\mathbb P(E)\) le fibré projectif correspondant, \(d\) un entier \(\leq r\) et
+\(\underline a=(a_1,\ldots,a_d)\) une suite d'entiers. Une <u>intersection complète</u> relative
+dans \(\mathbb P(E)\), de multidegré \(\underline a\), est un sous-schéma de \(\mathbb P(E)\), fibre par fibre
+de codimension \(d\), qui, localement sur \(S\) pour la topologie étale, est inter-
+section de \(d\) hypersurfaces de degrés respectifs \(a_1\cdots a_d\).</p>
+<p>En vertu de 1.1, les hypothèses \(b\) et \(c\) de 1.3 sont vérifiées
+pour \(X/S=\mathbb P(E)/S\), \(F=\mathcal O_X\), \(W=\sum_i\mathcal O(-a_i)\) et pour \(s\) une section de \(W^\vee\) définis-
+sant une intersection complète relative \(Y\subset\mathbb P(E)\) de multidegré \(\underline a\).</p>
+<div class="thm theorem" id="11.1.5"><div class="thm-head"><span class="thm-name"><u>Théorème 1.5.</u></span>
+<u>Sous les hypothèses 1.4, soit \(n=r-d\) la dimension relative
+de \(Y\) et \(\eta\in H^0(S,R^1f_*\Omega^1_{Y/S})\) la première classe de Chern de \(\mathcal O(1)\)</u></div>
+<div class="thm-body">
+\[\begin{xy}\xymatrix{Y\ar[r]\ar[dr]_f&amp;\mathbb P(E)\ar[dl]^g\\&amp;S}\end{xy}\]
+<p><u>Si \(Y\) est lisse sur \(S\), alors :</u></p>
+<p><u>(i) Les \(R^if_*\Omega^j_{Y/S}\) sont localement libres, et leur formation est compatible
+à tout changement de base.</u></p>
+<p><u>(ii) La suite spectrale \(E_1^{pq}=R^qf_*\Omega^p_{Y/S}\Longrightarrow R^{p+q}f_*(\Omega^\bullet_{Y/S})\) reliant les
+cohomologie de Hodge et de De Rham dégénère (\(E_1=E_\infty\)), son aboutissement
+est localement libre et sa formation est compatible à tout changement de base.</u></p>
+<p><u>(iii)<sub>a</sub> On a</u></p>
+\[R^if_*\Omega^j_{Y/S}=0\quad\text{si }i\ne j\text{ et }i+j\ne n.\]
+
+
+<p><u>(iii)<sub>b</sub> \(\eta^i\) est une base de \(R^if_*\Omega^i_{Y/S}\) si \(2i&lt;n\).</u></p>
+<p><u>(iii)<sub>c</sub> si \(n&lt;2i\leq2n\) et si \(\alpha_i\) est la base de \(R^if_*\Omega^i_{Y/S}\) duale de la base
+\(\eta^{n-i}\) de \(R^{n-i}f_*\Omega^{n-i}_{Y/S}\), alors</u></p>
+\[\eta^i=\left(\prod_1^d a_i\right)\alpha_i.\]
+<p><u>(iii)<sub>d</sub> Si \(n=2m\), alors \(\eta^m\ne0\) (si \(S\ne\varnothing\)) et le quotient \(R^mf_*\Omega^m_{Y/S}/\mathcal O_S\cdot\eta^m\)
+est localement libre.</u></p>
+</div></div>
+<p>Il suffit de prouver 1.5 dans un cas « universel », ce qui permet
+de supposer \(S\) lisse sur \(\operatorname{Spec}(\mathbb Z)\). Dans ce cas, l'assertion (ii) résulte
+de (i), car elle est vraie sur \(\mathbb C\), donc sur tout corps de caractéristique 0,
+d'après la théorie de Hodge. De plus, \(S\) étant réduit, (i) résulte de (iii),
+supposé démontré pour \(S\) le spectre d'un corps : en effet, d'après (iii),
+pour chaque \(j\) les fonctions</p>
+<p>
+\[s\longmapsto\dim_{k(s)}\bigl(H^i(Y_s,\Omega^j_{Y_s})\bigr)\]
+</p>
+<p>sont constantes sur \(S\), sauf peut-être pour \(i=j\), donc sont toutes constantes
+puisque leur somme alternée l'est (EGA III 7.9.2) et on conclut par EGA III
+6.10.5 + 7.6.9 + 7.7.5.</p>
+<p>En vertu de (1.4) et (1.3), on a</p>
+<p>
+\[(1.5.1)\quad\left\{\begin{aligned}
+R^if_*\Omega^j_{Y/S}&amp;\mathop{\longrightarrow}^{\sim}R^ig_*\Omega^j_{\mathbb P(E)/S}&amp;\quad&amp;i+j&lt;n,\\
+R^if_*\Omega^j_{Y/S}&amp;\longrightarrow R^ig_*\Omega^j_{\mathbb P(E)/S}&amp;&amp;i+j=n.
+\end{aligned}\right.\]
+</p>
+<p>Si \(S\) est le spectre d'un corps, les assertions (iii)<sub>a</sub>, (iii)<sub>b</sub>, (iii)<sub>d</sub> résul-
+tent de (1.5.1) et de la dualité de Serre ([2] V 11.2 p. 211). La classe de
+cohomologie \(\eta^n\) est la classe de cohomologie d'un 0-cycle de degré \(\prod_1^d a_i\)
+(le degré de l'intersection complète), de sorte que</p>
+<p>
+\[\eta^n=\left(\prod_1^d a_i\right)\alpha_n.\]
+</p>
+<p>Par définition, on a \(\eta^{n-i}\alpha_i=\alpha_n\), et (iii)<sub>c</sub> en résulte.</p>
+<p>Les assertions (i) et (ii) sont donc vraies, et les assertions
+(iii), dans le cas universel, résultent de (i) et de (iii) supposé prouvé
+pour \(S\) le spectre d'un corps.</p>
+<div class="thm theorem" id="11.1.6"><div class="thm-head"><span class="thm-name"><u>Théorème 1.6.</u></span>
+<u>Gardons les hypothèses et notations de 1.4, 1.5, supposons \(Y\) lisse,
+soit \(\ell\) un nombre premier premier aux caractéristiques résiduelles de \(S\),
+et désignons par \(\eta_\ell\in H^0(S,R^2f_*(\mathbb Z_\ell(1)))\) la première classe de Chern \(\ell\)-adique
+de \(\mathcal O(1)\) (SGA 5 VII). Alors</u></div>
+<div class="thm-body">
+<p><u>(i) \(R^if_*\mathbb Z_\ell=0\) si \(i\) est impair et distinct de \(n\).</u></p>
+<p><u>(ii) Si \(2i&lt;n\), alors \(R^{2i}f_*\mathbb Z_\ell(i)\) est isomorphe à \(\mathbb Z_\ell\), et admet \(\eta_\ell^i\) pour base.</u></p>
+<p><u>(iii) Si \(n&lt;2i\leq2n\), alors \(R^{2i}f_*\mathbb Z_\ell(i)\) est isomorphe à \(\mathbb Z_\ell\), et admet
+\(\eta_\ell^i/\prod_1^d a_i\) pour base.</u></p>
+<p><u>(iv) Le \(\mathbb Z_\ell\)-faisceau \(R^nf_*\mathbb Z_\ell\) est constant tordu constructible sans torsion
+et, si \(n\) est pair, alors \(\eta_\ell^{n/2}\ne0\) (si \(S\ne\varnothing\)) et \(R^nf_*\mathbb Z_\ell(n/2)/\mathbb Z_\ell\cdot\eta_\ell^{n/2}\) est
+sans torsion.</u></p>
+</div></div>
+<p>Les \(\mathbb Z_\ell\)-faisceaux \(R^if_*\mathbb Z_\ell\) sont constants tordus constructibles,
+et leur formation est compatible à tout changement de base, d'après SGA
+4 XVI 2.2. Il suffit donc de prouver 1.6 pour \(S\) le spectre d'un corps algé-
+briquement clos. Une application itérée de SGA 4 XIV 3.3 montre alors, pour
+tout \(m\), que la flèche canonique</p>
+<p>
+\[H^q_Y\bigl(\mathbb P(E),\mathbb Z/\ell^m\bigr)\longrightarrow H^q\bigl(Y,\mathbb Z/\ell^m\bigr)\]
+
+
+</p>
+<p>est bijective pour \(q&gt;r+d\) et surjective pour \(q=r+d\). De là, et de
+la dualité de Poincaré (SGA 4 XVIII) on déduit (SGA 5 VII) que la flèche
+de restriction</p>
+<p>
+\[H^q\bigl(\mathbb P(E),\mathbb Z_\ell\bigr)\longrightarrow H^q(Y,\mathbb Z_\ell)\]
+</p>
+<p>est bijective pour \(q&lt;n\), injective et de conoyau sans torsion pour \(q=n\).
+Ceci prouve (i) pour \(i&lt;n\), (ii) et (iv). On vérifie comme en 1.5 que \(\eta_\ell^n\)
+est \(\prod_1^d a_i\) fois la classe canonique, et (i) et (iii) s'obtiennent dès lors
+par dualité de Poincaré (SGA 4 XVIII).</p>
+<p id="11.1.7"><strong>1.7.</strong> Si \(Y\) est une intersection complète de dimension au moins 3 dans un
+espace projectif \(\mathbb P^r(k)\) sur un corps \(k\), on sait que \(\operatorname{Pic}(Y)\) est isomorphe à \(\mathbb Z\),
+et est engendré par \(\mathcal O(1)\) (SGA 2 XII 3.7). En dimension 2, et si \(Y\) est lisse,
+on sait encore prouver :</p>
+<div class="thm theorem" id="11.1.8"><div class="thm-head"><span class="thm-name"><u>Théorème 1.8.</u></span>
+<u>Soit \(Y\) une surface lisse intersection complète dans l'espace
+projectif \(\mathbb P^r(k)\) sur un corps algébriquement clos \(k\). Alors, \(\operatorname{Pic}^\tau(Y)=0\),
+et la classe de \(\mathcal O(1)\) n'est pas divisible dans le groupe de Néron–Severi \(\operatorname{NS}(Y)\).</u></div></div>
+<p>Puisque \(H^1(Y,\mathcal O)=0\) (1.5 (iii)<sub>a</sub>), on sait que \(\operatorname{Pic}^0(Y)=0\). La
+nullité de \(\operatorname{Pic}^\tau(Y)\) résulte alors du lemme bien connu suivant, du fait
+que \(H^2(Y,\mathbb Z_\ell(1))\) est sans torsion (1.6 (iv)) et du fait que \(H^0(Y,\Omega^1_Y)=0\)
+(1.5 (iii)<sub>a</sub>).</p>
+<div class="thm lemma" id="11.1.9"><div class="thm-head"><span class="thm-name"><u>Lemme 1.9.</u></span>
+<u>Soit \(Y\) une variété algébrique complète sur un corps algébriquement
+clos \(k\).</u></div><div class="thm-body">
+<p><u>(i) Si \(\ell\) est premier à la caractéristique de \(k\), alors la \(\ell\)-torsion de \(\operatorname{NS}(Y)\)
+s'identifie à la \(\ell\)-torsion de \(H^2(Y,\mathbb Z_\ell(1))\).</u></p>
+<p><u>(ii) Si \(k\) est de caractéristique non nulle \(p\) et si \(Y\) est lisse, alors le
+noyau de la multiplication par \(p\) dans \(\operatorname{Pic}(Y)\) s'identifie au sous-groupe de
+\(H^0(Y,\Omega_Y^1)\) formé des différentielles localement logarithmiques.</u></p>
+</div></div>
+<p>Les suites exactes de Kummer</p>
+<p>
+\[0\longrightarrow\mu_{\ell^n}\longrightarrow\mathbb G_m
+\mathop{\longrightarrow}^{x\mapsto x^{\ell^n}}\mathbb G_m\longrightarrow0\]
+</p>
+<p>définissent des suites exactes</p>
+<p>
+\[0\longrightarrow\operatorname{Pic}(Y)/\ell^n\operatorname{Pic}(Y)
+\longrightarrow H^2(Y,\mu_{\ell^n})\longrightarrow
+(H^2(\mathbb G_m))_{\ell^n}\longrightarrow0,\]
+</p>
+<p>où \(\operatorname{Pic}(Y)/\ell^n\operatorname{Pic}(Y)=\operatorname{NS}(Y)\otimes\mathbb Z/\ell^n\). Par passage à la limite projective, on trouve</p>
+<p>
+\[0\longrightarrow\operatorname{NS}(Y)\otimes\mathbb Z_\ell
+\longrightarrow H^2(Y,\mathbb Z_\ell(1))\longrightarrow
+\operatorname{Hom}(\mathbb Q_\ell/\mathbb Z_\ell,H^2(\mathbb G_m))\longrightarrow0,\]
+</p>
+<p>et le conoyau est sans torsion puisque \(\mathbb Q_\ell/\mathbb Z_\ell\) est divisible. L'assertion (i) en résulte.</p>
+<p>Pour prouver (ii), il suffit de noter que la suite exacte</p>
+<p>
+\[0\longrightarrow\mathcal O_Y^*\mathop{\longrightarrow}^{x\mapsto x^p}
+\mathcal O_Y^*\mathop{\longrightarrow}^{df/f}\Omega_Y^1\]
+</p>
+<p>définit une suite exacte courte</p>
+<p>
+\[0\longrightarrow\mathcal O_Y^*\longrightarrow\mathcal O_Y^*
+\longrightarrow\Omega^1_{Y\,\mathrm{loc\ log}}\longrightarrow0\]
+</p>
+<p>et de prendre la suite exacte longue de cohomologie correspondante. Ce raisonnement est dû à Cartier, qui prouve de plus que, si l'on désigne par
+\(C\) l'opération de Cartier sur \(H^0(Y,\Omega_Y^1)\), alors les différentielles localement
+logarithmiques forment le noyau de \(C-\operatorname{Id}\).</p>
+<p>Supposons par l'absurde que la classe de \(\mathcal O(1)\) dans \(\operatorname{NS}(Y)\) soit de
+la forme \(nu\), avec \(n&gt;1\). Si \(\ell\) divise \(n\) et est premier à la caractéristique,
+on a encore, en cohomologie \(\ell\)-adique</p>
+<p>
+\[\eta_\ell=n\,c_1(u)\]
+</p>
+<p>ce qui contredit 1.6 (iv).</p>
+<p>Enfin, si la caractéristique \(p\) de \(k\) est différente de 0, et si
+\(p\) divise \(n\), on a encore, en cohomologie de Hodge</p>
+<p>
+\[\eta=n\,c_1(u)=0,\]
+</p>
+<p>ce qui contredit 1.5 (iii)<sub>d</sub> et achève la démonstration.</p>
+<nav class="pager"><span><a href="11.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="11-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#11-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

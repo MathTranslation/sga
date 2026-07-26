@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 8. Appendix. Local inductive limits. (by P. Deligne) — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 8. Appendix. Local inductive limits. (by P. Deligne). The editor recommends that the reader avoid, in principle, reading this appendix. It sets out a technique that sometimes makes…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/V-8.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-8.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 8. Appendix. Local inductive limits. (by P. Deligne) — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 8. Appendix. Local inductive limits. (by P. Deligne). The editor recommends that the reader avoid, in principle, reading this appendix. It sets out a technique that sometimes makes…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/V-8.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 8. Appendix. Local inductive limits. (by P. Deligne) — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/V-8.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J. L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/V-8.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.8">8. Appendix. Local inductive limits. (by P. Deligne)</h2>
+<p>The editor recommends that the reader avoid, in principle, reading this appendix. It sets out a technique that
+sometimes makes it possible to extend to topoi not having enough points assertions that the existence of points
+renders trivial. This technique yields a sheaf-theoretic variant of D. Lazard's theorem, which states that
+flat modules over a ring are the inductive limits of finitely generated free modules.</p>
+<h3 id="V.8.1">8.1. Locally filtered categories</h3>
+<h3 id="V.8.1.0">8.1.0</h3>
+<p>If \(\mathcal{B}\) is a category and if \(p : \mathcal{A} \longrightarrow \mathcal{B}\) is a category over
+\(\mathcal{B}\), we shall use the following notation</p>
+<p>– For \(U \in \operatorname{Ob} \mathcal{B}\), \(\mathcal{A}_U\) is the fibre category \(p^{-1}(U)\)</p>
+<p>– For \(f : U \longrightarrow V\) in \(\mathcal{B}\) and \(\lambda, \mu \in \operatorname{Ob} \mathcal{A}\)
+such that \(p(\lambda) = U\) and \(p(\mu) = V\), we set
+\[
+\operatorname{Hom}_f(\lambda, \mu) = p^{-1}(f) , \quad \text{where } p : \operatorname{Hom}(\lambda, \mu) \longrightarrow
+\operatorname{Hom}(U, V) .
+\]</p>
+<div class="thm thm-remark definition" id="V.8.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">8.1.1</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{B}\) be a site. We call a <u>locally cofiltered category</u> (or <u>locally filtered
+on the left</u>) <u>over</u> \(\mathcal{B}\) a category \(p : \mathcal{L} \longrightarrow \mathcal{B}\) over
+\(\mathcal{B}\) such that:</p>
+  <p>(\(\mathcal{L}\)0) For every \(f : U \longrightarrow V\) in \(\mathcal{B}\) and \(\mu \in
+\operatorname{Ob} \mathcal{L}_V\), there exists \(\lambda \in \operatorname{Ob} \mathcal{L}_U\) such that
+\(\operatorname{Hom}_f(\lambda, \mu) \neq \emptyset\),</p>
+  <p>(\(\mathcal{L}\)1) For every \(U \in \operatorname{Ob} \mathcal{B}\) and every finite family
+\((\lambda_i)\) of objects of \(\mathcal{L}_U\), there exists a covering \(f_j : U_j \longrightarrow U\) of \(U\) and
+objects \(\mu_j \in \operatorname{Ob} \mathcal{L}_{U_j}\) such that for every \(i\) and \(j\), we have
+\(\operatorname{Hom}_{f_j}(\mu_j, \lambda_i) \neq \emptyset\),</p>
+  <p>(\(\mathcal{L}\)2) For every \(f : U \longrightarrow V\) in \(\mathcal{B}\) and every double arrow
+\((\phi_0, \phi_1) : \lambda \rightrightarrows \mu\) over \(f\), there exists a covering
+\(f_j : V_j \longrightarrow V\) of \(V\) and arrows \(\psi_j\) with target \(\lambda\) such that \(p(\psi_j) = f_j\) and
+\(\phi_0 \psi_j = \phi_1 \psi_j\).</p>
+  </div>
+</div>
+<h3 id="V.8.1.1.1">8.1.1.1</h3>
+<p>This definition simplifies when \(\mathcal{L}\) is fibred over \(\mathcal{B}\): axiom
+(\(\mathcal{L}\)0) is then satisfied, and (\(\mathcal{L}\)1), (\(\mathcal{L}\)2) can be stated as:</p>
+<p>(\(\mathcal{L}\)'1) For every \(U \in \operatorname{Ob} \mathcal{B}\) and every finite family \(\lambda_i\)
+of objects of \(\mathcal{L}_U\), locally on \(U\), there exists \(\mu\) mapping to all the \(\lambda_i\).</p>
+<p>(\(\mathcal{L}\)'2) For every \(U \in \operatorname{Ob} \mathcal{B}\), every double arrow
+\((\phi_0, \phi_1) : \lambda \rightrightarrows \mu\) in \(\mathcal{L}_U\) can, locally on \(U\), be equalized
+by an arrow with target \(\lambda\).</p>
+<h3 id="V.8.1.2">8.1.2</h3>
+<p>Let \(\mathcal{B}\) be a site, \(\mathcal{L}\) a category over \(\mathcal{B}\) and \(\mathcal{C}\) a stack over
+\(\mathcal{B}\). We denote by \(\Gamma\mathcal{C}\) the category of global sections
+\(\operatorname{Hom}^{\mathrm{cart}}_{\mathcal{B}}(\mathcal{B}, \mathcal{C})\) of \(\mathcal{C}\). If \(\mathcal{B}\) has
+a final object \(S\), \(\Gamma\mathcal{C}\) is "nothing other than" \(\mathcal{C}_S\).</p>
+<div class="thm thm-remark definition" id="V.8.1.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">8.1.2.1</span></div>
+  <div class="thm-body"><p>The category of <u>local projective systems</u> of objects of \(C\), indexed by
+\(\mathcal{L}\), is the category \(\operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C})\).</p></div>
+</div>
+<p>Let us denote by \(c\) ("associated constant local projective system") the composite functor
+\[
+\Gamma\mathcal{C} = \operatorname{Hom}^{\mathrm{cart}}_{\mathcal{B}}(\mathcal{B}, \mathcal{C}) \hookrightarrow
+\operatorname{Hom}_{\mathcal{B}}(\mathcal{B}, \mathcal{C}) \xrightarrow{u \mapsto u \circ p}
+\operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C})
+\]
+When it is necessary to make the dependence on \(\mathcal{L}\) explicit, we shall instead write \(c_{\mathcal{L}}\).</p>
+<div class="thm thm-remark definition" id="V.8.1.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">8.1.3</span></div>
+  <div class="thm-body"><p>The <u>local projective limit</u> functor, denoted \(\varprojlim_{\lambda \in \mathcal{L}}\),
+is the partially defined functor right adjoint to the functor \(c\).</p></div>
+</div>
+<p>The functor
+\[
+\varprojlim_{\mathcal{L}} : \operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C}) \longrightarrow \Gamma\mathcal{C}
+\]
+therefore satisfies
+\[
+\operatorname{Hom}(X, \varprojlim_{\lambda \in \mathcal{L}} X_\lambda) \simeq \operatorname{Hom}(cX,
+(X_\lambda))_{\lambda \in \mathcal{L}}
+\]</p>
+<div class="thm thm-remark definition" id="V.8.1.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">8.1.4</span></div>
+  <div class="thm-body"><p>A \(\mathcal{B}\)-functor \(F : \mathcal{L} \longrightarrow \mathcal{M}\) between locally
+cofiltered categories over \(\mathcal{B}\) is said to be <u>cofinal</u> if it satisfies the following two
+conditions:</p></div>
+</div>
+<p>(C\(\mathcal{F}\)1) For every \(U \in \operatorname{Ob} \mathcal{B}\) and \(\mu \in \operatorname{Ob}
+\mathcal{M}_U\), there exists a covering \(f_j : U_j \longrightarrow U\) of \(U\) and objects
+\(\lambda_j \in \operatorname{Ob} \mathcal{L}_{U_j}\) such that \(\operatorname{Hom}_{f_j}(F(\lambda_j), \mu) \neq
+\emptyset\)</p>
+<p>(C\(\mathcal{F}\)2) For every \(f : U \longrightarrow V\) in \(\mathcal{B}\) and every double arrow
+\((\phi_0, \phi_1) : F(\lambda) \rightrightarrows \mu\) over \(f\), there exists a covering
+\(f_j : U_j \longrightarrow U\) of \(U\) and arrows \(\psi_j\) with target \(\lambda\) in \(\mathcal{L}\) such that
+\(p(\psi_j) = f_j\) and \(\phi_0 F(\psi_j) = \phi_1 F(\psi_j)\).</p>
+<p>The composite of two cofinal functors is a cofinal functor; equivalences of locally
+filtered categories are cofinal (the proof is left to the reader).</p>
+<div class="thm thm-plain proposition" id="V.8.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.5</span></div>
+  <div class="thm-body"><p>Let \(F : \mathcal{L} \longrightarrow \mathcal{M}\) be a cofinal functor of
+locally cofiltered categories over \(\mathcal{B}\), \(\mathcal{C}\) a stack over \(\mathcal{B}\), and
+\((X_\mu)_{\mu \in \mathcal{M}}\) a local projective system indexed by \(\mathcal{M}\). Then the morphism of
+functors in \(X\) from \(\Gamma\mathcal{C}\) to (Ens):
+\[
+F^* : \operatorname{Hom}(c_{\mathcal{M}}(X), (X_\mu)_{\mu \in \mathcal{M}}) \longrightarrow
+\operatorname{Hom}(c_{\mathcal{L}}(X), X_{F(\lambda)})_{\lambda \in \mathcal{L}}
+\]
+is an isomorphism, so that
+\[
+F^* : \varprojlim_{\mathcal{M}} X_\mu \longrightarrow \varprojlim_{\mathcal{L}} X_{F(\lambda)}
+\]
+is an isomorphism, the two sides being simultaneously defined or not defined.</p></div>
+</div>
+<p>The proof uses the following lemma, which is left to the reader:</p>
+<div class="thm thm-plain lemma" id="V.8.1.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.1.6</span></div>
+  <div class="thm-body"><p>If \(F : \mathcal{L} \longrightarrow \mathcal{M}\) is cofinal, then, for any
+\(f : U \longrightarrow V\) in \(\mathcal{B}\) and arrows over \(f\) \(\phi_i : F(\lambda') \longrightarrow
+\mu\) (\(i = 1, 2\)), there exists a covering \(f_j : U_j \longrightarrow U\) of \(U\), objects \(\lambda'_j \in
+\operatorname{Ob} \mathcal{L}_{U_j}\), and commutative diagrams</p>
+  <p>
+\[
+\xymatrix@R=1.5em{
+&amp; F(\lambda_1) \ar[dr]^-{\phi_1} &amp; \\
+F(\lambda'_j) \ar@{--&gt;}[ur] \ar@{--&gt;}[dr] &amp; &amp; \mu \\
+&amp; F(\lambda_2) \ar[ur]_-{\phi_2} &amp;
+}
+\]</p>
+  </div>
+</div>
+<p>
+\[
+\xymatrix@C=3em{U_j \ar[r]^-{f_j} &amp; U \ar[r] &amp; V}
+\]</p>
+<p>with projection \((f_j, f)\) in \(\mathcal{B}\).</p>
+<p>For any \(U \in \operatorname{Ob} \mathcal{B}\) and \(\mu \in \mathcal{M}_U\), there exists by
+(C\(\mathcal{F}\)1) a covering \(f_j : U_j \longrightarrow U\) of \(U\) and arrows \(\phi_j : F(\lambda_j)
+\longrightarrow \mu\) over the \(f_j\). If
+\[
+\psi = (\psi_\lambda) \in \operatorname{Hom}(c_{\mathcal{L}} X, (X_{F(\lambda)})_{\lambda \in \mathcal{L}}) : \psi_\lambda
+: X | p(\lambda) \longrightarrow X_{F(\lambda)}
+\]
+is the image of
+\[
+\phi = (\phi_\mu) \in \operatorname{Hom}(c_{\mathcal{M}} X, (X_\mu)_{\mu \in \mathcal{M}}) \quad \phi_\mu : X | p(\mu)
+\longrightarrow X_\mu ,
+\]
+the diagrams
+\[
+\xymatrix@R=2em@C=3em{
+&amp; X_{F(\lambda_j)} \ar[dr]^-{\phi_j} &amp; \\
+X|U_j \ar[ur]^-{\psi_{\lambda_j}} \ar[rr]_-{\phi_\mu|U_j} &amp; &amp; X_\mu|U_j
+}
+\]
+are commutative, so that the \(\phi_\mu\) are determined, locally, by \(\psi\); since
+\(\mathcal{C}\) is a stack, we conclude that \(F^*\) is injective. To prove that \(F^*\) is surjective, let us start from
+\(\psi\) and construct \(\phi\) such that \(\psi = F^* \phi\). The preceding construction furnishes the
+composite arrows:
+\[
+\phi_{\mu, j} : \phi_j \circ \psi_{\lambda_j} : X | U_j \longrightarrow X_\mu | U_j .
+\]
+Let us check that these arrows glue, so that there exists \(\phi_\mu : X | U \longrightarrow X_\mu\) such that
+\(\phi_\mu | U_j = \phi_{\mu, j}\). Consider a commutative diagram in</p>
+<p>
+\[
+\xymatrix@R=2em@C=2em{
+&amp; U_{ij} \ar[dl]_-{g_i} \ar[dr]^-{g_j} &amp; \\
+U_i \ar[dr]_-{f_i} &amp; &amp; U_j \ar[dl]^-{f_j} \\
+&amp; U &amp;
+}
+\]</p>
+<p>To check that \(\phi_{\mu, j} | U_{ij} = \phi_{\mu, i} | U_{ij}\), it suffices to do so locally on
+\(U_{ij}\), which allows us, by 8.1.6 and (\(\mathcal{L}\)2), to restrict to the case where there exists a commutative
+diagram</p>
+<p>
+\[
+\xymatrix@R=2em@C=2em{
+&amp; F(\lambda_{ij}) \ar[dl]_-{F(a_{ij})} \ar[dr]^-{F(a_{ji})} &amp; \\
+F(\lambda_i) \ar[dr]_-{\phi_i} &amp; &amp; F(\lambda_j) \ar[dl]^-{\phi_j} \\
+&amp; \mu &amp;
+}
+\]</p>
+<p>lying over the preceding one. The diagram</p>
+<p>
+\[
+\xymatrix@R=2.5em@C=2.5em{
+&amp; X_{F(\lambda_{ij})} \ar[dl] \ar[dr] &amp; \\
+X_{F(\lambda_i)} \ar[dr] &amp; X|U_{ij} \ar[u] \ar[l] \ar[r] &amp; X_{F(\lambda_j)} \ar[dl] \\
+&amp; X_\mu &amp;
+}
+\]</p>
+<p>is then commutative, and there exists \((\phi_\mu)\) such that, for every \(\phi : F(\lambda) \longrightarrow \mu\)
+over \(f : V \longrightarrow U\), the diagram</p>
+<p>
+\[
+\xymatrix@R=2em@C=3em{
+&amp; X_{F(\lambda)} \ar[dr]^-{\phi} &amp; \\
+X|V \ar[ur]^-{\psi_\lambda} \ar[rr]_-{\phi_\mu|V} &amp; &amp; X_\mu|V
+}
+\]</p>
+<p>is commutative. If \(\sigma : \mu \longrightarrow \mu'\) is an arrow of \(\mathcal{M}\), we will have
+\((\sigma | V)(\phi_\mu | V) = (\sigma | V) \phi \cdot \psi_\lambda = (\sigma \phi | V) \cdot \psi_\lambda =
+\phi_{\mu'} | V\), and hence \(\phi = (\phi_\mu)\) is a morphism of functors such that \(\psi = F^*\) as
+required.</p>
+<p>If \(E\) is an ordered set, we shall also denote by \(E\) the category, having \(E\) as its set
+of objects, such that \(\operatorname{Hom}(i, j)\) reduces to \(1\) element or is empty according as \(i \leq j\) or not.</p>
+<div class="thm thm-plain proposition" id="V.8.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.7</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{L}\) be a locally cofiltered category over a site \(\mathcal{B}\). There exists an ordered
+set \(E\) and a functor \(F\) from \(E\) to \(\mathcal{L}\) such that</p>
+  <p>(i) \(E\), regarded as a category over \(\mathcal{B}\) by means of \(p^F : E \longrightarrow \mathcal{B}\), is
+locally cofiltered.</p>
+  <p>(ii) The functor \(F\) is cofinal.</p>
+  </div>
+</div>
+<p>Let \(\mathcal{L}'\) be the locally cofiltered category that is the product of \(\mathcal{L}\) and the category
+defined by the ordered set \(\mathbf{Z}\). The projection of \(\mathcal{L}'\) onto \(\mathcal{L}\) is cofinal, so
+that it suffices to prove (8.1.7) for \(\mathcal{L}'\).</p>
+<p>If \(X\) is a finite set of arrows in \(\mathcal{L}'\), we shall denote by \(X^\circ\) the set of the
+endpoints of the arrows in \(X\). Let \(E\) be the set of finite nonempty subsets of
+\(\operatorname{Fl}(\mathcal{L}')\), such that there exists \(\lambda_X \in \operatorname{Ob} \mathcal{L}'\)
+satisfying</p>
+<p>a) no arrow of \(X\), except \(1_{\lambda_X}\), has \(\lambda_X\) as endpoint,</p>
+<p>b) if \(\mu \in X^\circ\), then \(1_\mu \in X\) and \(\operatorname{Hom}(\lambda_X, \mu) \cap X \neq \emptyset\),</p>
+<p>c) Every diagram of the type</p>
+<p>
+\[
+\xymatrix@R=2em{
+\lambda_X \ar[r] \ar[dr] &amp; \mu \ar[d] \\
+&amp; \mu'
+}
+\]</p>
+<p>of arrows of \(X\) is commutative.</p>
+<p>We order \(E\) by the relation opposite to inclusion. If \(X \in E\), and if \(\mu \in X^\circ\), there
+exists one and only one arrow from \(\lambda_X\) to \(\mu\) lying in \(X\). If \(X, Y \in E\) and
+\(X \supset Y\), let \(\lambda_{X,Y}\) be the unique arrow in \(X\) from \(\lambda_X\) to \(\lambda_Y\). The functions
+\(X \longmapsto \lambda_X\) and \((X \supset Y) \longmapsto \lambda_{X,Y}\) form a functor from \(E\) to
+\(\mathcal{L}'\).</p>
+<div class="thm thm-plain lemma" id="V.8.1.8">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.1.8</span></div>
+  <div class="thm-body"><p>The category \(E\) is locally cofiltered over \(\mathcal{B}\) and the functor
+\(\lambda : E \longrightarrow \mathcal{L}'\) is cofinal.</p></div>
+</div>
+<p>We must check the axioms in turn:</p>
+<p>(i) <u>axiom</u> (\(\mathcal{L}\)0). Let \(f : V \longrightarrow U\) and \(X \in E_U\). There exists \(\lambda \in
+\operatorname{Ob} \mathcal{L}'_V\) and \(\phi \in \operatorname{Hom}_f(\lambda, \lambda_X)\). Moreover, we can choose
+\(\lambda\) such that \(\lambda \notin X^\circ\) (this is where \(\mathcal{L}' = \mathcal{L} \times \mathbf{Z}\) is used). Let
+\(X' = X \cup \{1_\lambda\} \cup Y\) where \(Y\) is the set of composite arrows
+\[
+\lambda \overset{\phi}{\longrightarrow} \lambda_X \overset{\psi}{\longrightarrow} \mu \quad (\psi \in X) .
+\]
+Then \(X' \in E\), \(\lambda_{X'} = \lambda\), and \(\operatorname{Hom}(X', X) \neq \emptyset\).</p>
+<p>(ii) <u>axiom</u> (\(\mathcal{L}\)1). Let \(X_i\) be a finite family of objects of \(E_U\). There exists a
+covering \(f_j : U_j \longrightarrow U\), objects \(\lambda_j \in \operatorname{Ob} \mathcal{L}'_{U_j}\), and
+arrows \(\phi_{ji} \in \operatorname{Hom}_{f_j}(\lambda_j, \lambda_{X_i})\). If \(x \in X_a \cap X_b^\circ\), there
+exists for each \(j\) a covering \(g_{jk} : U_{jk} \longrightarrow U_j\) and arrows \(\psi_{jk} :
+\lambda_{jk} \longrightarrow \lambda_j\) such that \(p(\psi_{jk}) = g_{jk}\) and which equalize the double arrow
+\(\lambda_j \rightrightarrows x\), where one arrow belongs to \(X_a\), the other to \(X_b\). We can arrange that
+the \(\lambda_{jk}\) belong to none of the \(X_i^\circ\). Let us replace the \((f_j, \lambda_j, \phi_{ji})\) by
+the \((f_j g_{jk}, \lambda_{jk}, \phi_{ji} \psi_{jk})\), and repeat this construction for all the \(x\) in an
+intersection of \(X_i\). We obtain a new system \((f_j, \lambda_j, \phi_{ji})\); let us set
+\[
+X_j = \bigcup_i X_i \cup \{1_{\lambda_j}\} \cup Y_j
+\]
+where \(Y_j\) is the set of composite arrows
+\[
+\lambda_j \overset{\phi_{ji}}{\longrightarrow} \lambda_{X_i} \overset{\psi}{\longrightarrow} x \quad (\psi \in X_i) .
+\]
+Then \(X_j \in E_{V_j}\), and these \(X_j\) satisfy (\(\mathcal{L}\)1).</p>
+<p>(iii) <u>axiom</u> (\(\mathcal{L}\)2). Trivial, for lack of nontrivial double arrows!</p>
+<p>(iv) <u>axiom</u> (C\(\mathcal{F}\)1). Trivial, since the functor \(\lambda\) is surjective.</p>
+<p>(v) <u>axiom</u> (C\(\mathcal{F}\)2). Let \(f : U \longrightarrow V\) and a double arrow
+\((\phi_0, \phi_1) : \lambda_X \rightrightarrows \lambda\) over \(f\). There exists a covering
+\(f_j : U_j \longrightarrow U\) of \(U\) and arrows \(\psi_j : \lambda_j \longrightarrow \lambda_X\) such that
+\(p(\psi_j) = f_j\), \(\phi_0 \psi_j = \phi_1 \psi_j\), and \(\lambda_j \notin X^\circ\). Let \(X_j = X \cup
+\{1_{\lambda_j}\} \cup Y_j\), where \(Y_j\) is the set of composite arrows
+\[
+\lambda_j \overset{\psi_j}{\longrightarrow} \lambda_X \overset{\psi}{\longrightarrow} \mu \quad (\psi \in X)
+\]
+Then \(X_j \in E_{V_j}\), and \(F(\lambda_{X_j, \lambda}) = \psi_j\) equalizes \((\phi_0, \phi_1)\).</p>
+<h3 id="V.8.1.9.0">8.1.9.0</h3>
+<p>Suppose that \(\mathcal{B}\) is (the site of nonempty opens of) the topological space reduced to a point.
+A locally cofiltered category over \(\mathcal{B}\) is then nothing other than a left filtered category
+(i.e. such that \(\mathcal{B}^\circ\) is filtered in the sense of I 2.7), the cofinal functors corresponding to
+cofinal functors of left filtered categories (I 8). Proposition 8.1.7 can be restated as</p>
+<div class="thm thm-plain proposition" id="V.8.1.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.9</span></div>
+  <div class="thm-body"><p>For every cofiltered category \(\mathcal{L}\) there exists a cofiltered ordered set
+\(E\) and a cofinal functor from \(E\) to \(\mathcal{L}\).</p></div>
+</div>
+<p>In this particular case, the proof of 8.1.7 essentially reduces to the proof of (8.1.9)
+given in I 8.</p>
+<h3 id="V.8.1.10">8.1.10</h3>
+<p>Let \(q : \mathcal{C} \longrightarrow \mathcal{B}\) be a morphism of sites and \(p : \mathcal{L} \longrightarrow
+\mathcal{B}\) a locally cofiltered category over \(\mathcal{B}\). Let us denote by \(\mathcal{L}^*\) the following
+category:</p>
+<p>(i) an object of \(\mathcal{L}^*\) is a quadruple \((V, U, \phi, \lambda)\) such that \(V \in \operatorname{Ob}
+\mathcal{C}\), \(U \in \operatorname{Ob} \mathcal{B}\), \(\phi \in \operatorname{Hom}(V, q^* U)\), and \(\lambda \in
+\operatorname{Ob} \mathcal{L}_U\)</p>
+<p>(ii) an arrow \(f : V, U, \phi, \lambda \longrightarrow V', \phi', U', \lambda'\) is a triple
+\((f_1, f_2, F_3)\) with \(f_1 \in \operatorname{Hom}(V, V')\), \(f_2 \in \operatorname{Hom}(U, U')\), \(f_3 \in
+\operatorname{Hom}(\lambda, \lambda')\), and \(q^* f_2 \circ \phi = \phi' \circ f_1\), \(p(f_3) = f_2\).</p>
+<p>The functor \(f \longmapsto f_1\) makes \(\mathcal{L}^*\) a category over \(\mathcal{C}\).</p>
+<div class="thm thm-plain lemma" id="V.8.1.11">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.1.11</span></div>
+  <div class="thm-body"><p>The category \(\mathcal{L}^*\) is locally cofiltered over \(\mathcal{C}\).</p></div>
+</div>
+<p>Axiom (\(\mathcal{L}\)0) is trivial. Let us verify (\(\mathcal{L}\)1):</p>
+<p>Let \(L_i = (V, U_i, \phi_i, \lambda_i)\) be a finite family. The \(\phi_i\) define a morphism from \(V\)
+to the sheaf \(q^* a \prod U_i = a \prod q^* U_i\), so that there exist commutative diagrams</p>
+<p>
+\[
+\xymatrix@R=2em@C=3em{
+V_j \ar[r]^-{f_j} \ar[d]_-{\psi_j} &amp; V \ar[d]^-{\phi_i} \\
+q^* U_j \ar[r]_-{q^*(P_{ij})} &amp; q^* U_i
+}
+\]</p>
+<p>such that the \(f_j\) cover \(V\).</p>
+<p>Let \(\lambda_{ji}\) satisfy \(\operatorname{Hom}_{P_{ij}}(\lambda_{ji}, \lambda_i) \neq \emptyset\). By
+(\(\mathcal{L}\)1), after possibly refining \(U_j\) (and \(V_j\)), we can take \(\lambda_{ji} = \lambda_j\) independent
+of \(i\), and the \(L_j = (V_j, U_j, \psi_j, \lambda_j)\) satisfy (\(\mathcal{L}\)1).</p>
+<p>Let us verify (\(\mathcal{L}\)2). Let \((f_1, f_2) : L^1 \rightrightarrows L^2\), with \(L^i = (V^i, U^i, \phi^i,
+\lambda^i)\) and \(f_i = (f, g_i, h_i)\). The \(\phi_i\) define a morphism from \(V\) to the sheaf
+\(q^* a \operatorname{Ker}(U^1 \rightrightarrows U^2) = a \operatorname{Ker}(q^* U^1 \rightrightarrows q^* U_2)\), so
+that there exist commutative diagrams</p>
+<p>
+\[
+\xymatrix@R=2.5em@C=3em{
+V_j \ar[r]^-{f_j} \ar[d]_-{\psi_j} &amp; V^1 \ar[r] \ar[d]^-{\phi^1} &amp; V^2 \ar[d]^-{\phi^2} \\
+q^* U_j \ar[r]_-{p_j} &amp; q^* U^1 \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; U^2
+}
+\qquad (g_1 p_j = g_2 p_j) ,
+\]</p>
+<p>such that the \(f_j\) cover \(V\). Let \(\chi_j : \lambda_j \longrightarrow \lambda^1\) be such that
+\(p(\chi_j) = p_j\). By (\(\mathcal{L}\)2) applied to \((\lambda_1 \chi_j, h_2 \chi_j)\), after possibly refining
+\(U_j\) (and \(V_j\)), we can arrange for \(h_1 \chi_j = h_2 \chi_j\), and the \(L_j = (V_j, U_j, \psi_j,
+\lambda_j)\) satisfy (\(\mathcal{L}\)2).</p>
+<div class="thm thm-plain proposition" id="V.8.1.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.12</span></div>
+  <div class="thm-body"><p>Let \(t^* : \mathcal{A} \longrightarrow \mathcal{B}\) be a locally cofiltered category
+over \(\mathcal{B}\), and let us equip \(\mathcal{A}\) with the topology induced by that of \(\mathcal{B}\) by means of
+\(t^*\). Then \(t^*\) is an equivalence of sites \(t : \mathcal{B} \longrightarrow \mathcal{A}^*\).</p></div>
+</div>
+<p>By construction, \(t_* : \mathcal{F} \longmapsto \mathcal{F} \circ t^*\) carries sheaves on \(\mathcal{B}\)
+to sheaves on \(\mathcal{A}^*\). By (\(\mathcal{L}\)0), and (\(\mathcal{L}\)1) applied to the empty family, every
+"sufficiently small" object of \(\mathcal{B}\) is in the image of \(t^*\) (i.e. the image of \(t^*\) is a <u>covering
+sieve</u> in \(\mathcal{B}\)), hence by the "comparison lemma" (III 4) the inclusion in \(\mathcal{B}\) of its
+<u>full</u> subcategory defined by \(t^*(\operatorname{Ob} \mathcal{A}^*)\) is an equivalence of sites, which
+allows us to assume \(t^*\) surjective on objects.</p>
+<p>Let \(\mathcal{F}\) be a sheaf on \(\mathcal{A}^*\).</p>
+<p>(i) Let \(f_j : U_j \longrightarrow U\) be a covering in \(\mathcal{B}\), \(\lambda^1\) and \(\lambda^2\) in
+\(\mathcal{A}^*_U\), and \(f_j^i \in \operatorname{Hom}_{f_j}(\mu_j, \lambda^i)\) for \(i = 1, 2\). Then
+\(\mathcal{F}(\lambda^1)\) and \(\mathcal{F}(\lambda^2)\) have the same image in \(\prod_j \mathcal{F}(\mu_j)\).</p>
+<p>Indeed, let \(x = (x_j)\) be in the image of \(\mathcal{F}(\lambda^1)\). For \(x\) to be in that of
+\(\mathcal{F}(\lambda^2)\), it suffices that for every commutative diagram
+\[
+\xymatrix@R=2em{
+\mu \ar[r] \ar[d] &amp; \mu_j \ar[d] \\
+\mu_k \ar[r] &amp; \lambda^2
+}
+\]
+\(x_j\) and \(x_k\) have the same image in \(\mathcal{F}(\mu)\). Since \(\mathcal{F}\) is a sheaf, it suffices to
+verify this after replacing \(\mu\) by the various objects of one of its coverings; by
+(\(\mathcal{L}\)2), this allows us to assume the diagrams analogous to the preceding one, with \(\lambda^2\) replaced by
+\(\lambda^1\), likewise commutative, in which case the assertion is obvious.</p>
+<p>(ii) Let \(f : U \longrightarrow V\) in \(\mathcal{A}^*\), \(\lambda \in \operatorname{Ob} \mathcal{A}^*_U\), and
+\(\mu \in \operatorname{Ob} \mathcal{A}^*_V\). There then exists a covering \(f_j : U_j \longrightarrow U\), an object
+\(\mu' \in \operatorname{Ob} \mathcal{A}^*_U\), and arrows
+\[
+\xymatrix@R=2em@C=3em{
+\lambda_j \ar[r]^-{\phi_j} \ar[d]_-{\psi_j} &amp; \lambda \\
+\mu \ar[r]_-{\psi} &amp; \mu'
+}
+\]
+over
+\[
+\xymatrix@C=3em{U_j \ar[r]^-{f_j} &amp; U \ar[r]^-{f} &amp; V}
+\]</p>
+<p>By (i), there exists one and only one arrow \(\bar{f}\) making the following diagram commutative:
+\[
+\xymatrix@R=2em@C=3em{
+\mathcal{F}(\mu) \ar[r]^-{\bar{f}} \ar[d]_-{\phi} &amp; \mathcal{F}(\lambda) \ar[d]^-{\phi_j} \\
+\mathcal{F}(\mu') \ar[r]_-{\psi_j} &amp; \mathcal{F}(\lambda_j)
+}
+\]
+The arrow \(\bar{f}\) does not change when we replace \((f_j)\) by a finer covering given by \(f_k : U_k
+\longrightarrow U_{j(k)}\), replace \(\lambda_j\) by \(\lambda_k\), equipped with \(\phi_k \in
+\operatorname{Hom}_{f_k}(\lambda_k, \lambda_{j(k)})\), and replace \(\phi_j(\psi_j)\) by \(\phi_{j(k)} \circ
+\phi_k\) (\(\psi_{j(k)} \circ \phi_k\)).</p>
+<p>We leave it to the reader to deduce that \(\bar{f}\) depends only on \(f\).</p>
+<p>(iii) Let us prove that \(\bar{f}\) is functorial in \(f\). Let then
+\[
+\xymatrix@C=3em{W \ar[r]^-{h} &amp; V \ar[r]^-{g} &amp; U}
+\]
+be in \(\mathcal{A}\) and \(\lambda^\circ, \mu^\circ, \nu^\circ\) in \(\operatorname{Ob} \mathcal{A}_U\),
+\(\operatorname{Ob} \mathcal{A}_V\), and \(\operatorname{Ob} \mathcal{A}_W\) respectively. There exists a commutative
+diagram
+\[
+\xymatrix@R=1.8em@C=2em{
+&amp; \nu^\circ \ar[r] &amp; \mu^\circ \ar[r] &amp; \lambda^\circ \\
+\nu^1 \ar[ur] &amp; &amp; &amp; \\
+\nu^2 \ar[u] &amp; &amp; \mu_j \ar[uur]_-{f_j^i} &amp; \\
+&amp; \nu_{jk} \ar[ul] \ar[uul]^-{e_{jk}^i} \ar[ur] &amp; &amp;
+}
+\]
+such that</p>
+<p>a) \(t^*(\nu^i)\), \(t^*(\mu^i)\), \(t^*(e_{jk}^i)\), \(t^*(f_j^i)\) do not depend on \(i\),</p>
+<p>b) with \(i\) fixed, the \(e_{jk}^i\) cover \(W\) and the \(f_j^i\) cover \(V\).</p>
+<p>We first construct \(\mu^1\), \(\nu^1\), and \(\nu^2\) by (\(\mathcal{L}\)0), and the \(\mu_j\) as in (ii).
+Let \(W'_{jk}\) be a covering of \(W\) mapping into the covering \(V_j = t^*(\mu_j)\) as required for the
+diagram. Refining \(W'_{jk}\) and applying (\(\mathcal{L}\)0) and (\(\mathcal{L}\)1), we obtain a diagram not
+necessarily commutative, of the required type, satisfying a) and b). Refining further and applying (\(\mathcal{L}\)2),
+we make it commutative.</p>
+<p>It remains then to contemplate the following commutative diagram:
+\[
+\xymatrix@R=2em@C=2.5em{
+\mathcal{F}(\lambda^\circ) \ar[r]^-{\bar{g}} &amp; \mathcal{F}(\mu^\circ) \ar[r]^-{\bar{h}} \ar[d] &amp;
+\mathcal{F}(\nu^\circ) \ar[d] \\
+\mathcal{F}(\mu^1) \ar[r] &amp; \prod \mathcal{F}(\mu_j) \ar[r] &amp; \mathcal{F}(\nu^1) \ar[d] \\
+\mathcal{F}(\nu^2) \ar[rr] &amp; &amp; \prod \mathcal{F}(\nu_{jk})
+}
+\]</p>
+<p>(iv) It is clear that \(\bar{g}\) is functorial in \(\mathcal{F}\): every sheaf \(\mathcal{F}\) on
+\(\mathcal{A}^*\) is therefore the direct image under \(t\) of a (uniquely determined) presheaf \(\mathcal{F}_0\) on
+\(\mathcal{A}\), and every morphism of sheaves \(f : \mathcal{F} \longrightarrow \mathcal{G}\) is the image of one and
+only one morphism of presheaves \(f_0 : \mathcal{F}_0 \longrightarrow \mathcal{G}_0\).</p>
+<p>It already follows that \(t_*\) is fully faithful; it remains to prove that \(\mathcal{F}_0\) is a
+sheaf. If \(f_j : U_j \longrightarrow U\) is a covering, this covering is the image of a covering in
+\(\mathcal{A}^*\), so that \(\mathcal{F}_0(U)\) injects into \(\prod_j \mathcal{F}_0(U_j)\). If elements \(x_j \in
+\mathcal{F}_0(U_j)\) glue, then, a fortiori, they glue in \(\mathcal{A}^*\) and hence come from an
+element of \(\mathcal{F}_0(U)\). This completes the proof of (8.1.12).</p>
+<h3 id="V.8.1.13.0">8.1.13.0</h3>
+<p>Let \(q : \mathcal{C} \longrightarrow \mathcal{B}\), \(p : \mathcal{L} \longrightarrow \mathcal{B}\), and
+\(\mathcal{L}^*\) be as in (8.1.10), and \(\mathcal{D}\) a stack on \(\mathcal{C}\). The stack \(q_* \mathcal{D}\) on
+\(\mathcal{B}\) is the stack "defined" by \((q_* \mathcal{D})_U = \mathcal{D}_{q^* U}\).</p>
+<p>If \((X_\lambda)_{\lambda \in \mathcal{L}}\) is a local projective system indexed by \(\mathcal{L}\) with values
+in \(q_* \mathcal{D}\), we define a local projective system indexed by \(\mathcal{L}^*\) and with values in
+\(\mathcal{D} : (X_L)_{L \in \mathcal{L}^*}\) by the formula
+\[
+X_L = \phi^* X_\lambda \quad \text{for } L = (V, U, \phi, \lambda) .
+\]
+We leave it to the reader to verify that:</p>
+<div class="thm thm-plain proposition" id="V.8.1.13.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.13.1</span></div>
+  <div class="thm-body"><p>With the preceding notation, we have
+\[
+\varprojlim_{\lambda \in \mathcal{L}} X_\lambda \overset{\sim}{\longrightarrow} \varprojlim_{L \in \mathcal{L}^*} X_L ,
+\]
+the two sides being simultaneously defined or not.</p></div>
+</div>
+<p>Let \(\mathcal{B}\) be a site and \(p^* : \mathcal{B}^* \longrightarrow \mathcal{B}\) a locally
+filtered category over \(\mathcal{B}\). If \(\mathcal{C}\) is a stack on \(\mathcal{B}\), then \(p_* \mathcal{C}\) is a
+stack on \(\mathcal{B}^*\) (8.1.13.0); moreover, the identity functor \(\mathcal{B}^* \longrightarrow
+\mathcal{B}^*\) is a locally filtered category over \(\mathcal{B}^*\), equipped with the induced topology, and every
+local inductive system \((X_\lambda)\) indexed by \(\mathcal{B}^*\) defines a local inductive system, indexed by
+\(\mathcal{B}^*\), on \(\mathcal{B}^*\).</p>
+<p>One easily verifies:</p>
+<div class="thm thm-plain proposition" id="V.8.1.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.14</span></div>
+  <div class="thm-body"><p>With the preceding notation, we have
+\[
+\varinjlim_{\lambda \in \mathcal{B}^*/\mathcal{B}} X_\lambda = \varinjlim_{\lambda \in \mathcal{B}^*/\mathcal{B}^*} X_\lambda ,
+\]
+the two sides being simultaneously defined or not.</p></div>
+</div>
+<h3 id="V.8.2">8.2. Local inductive limits in categories of sheaves</h3>
+<h3 id="V.8.2.0">8.2.0</h3>
+<p>Let \(p : T \longrightarrow S\) be a morphism of sites. Let \(\mathcal{C}\) be the following stack on \(S\)</p>
+<p>(i) An object of \(\mathcal{C}\) is a pair \((U, \mathcal{F})\) consisting of an object of \(S\) and a sheaf
+\(\mathcal{F}\) on \(p^* U\).</p>
+<p>(ii) An arrow \(f : (U, \mathcal{F}) \longrightarrow (V, \mathcal{G})\) is a pair consisting of an arrow
+\(f_0 : U \longrightarrow V\) and a morphism of \(T/U\)-sheaves:
+\[
+f_1 : p^*(f_0)^* \mathcal{G} \longrightarrow \mathcal{F}
+\]</p>
+<p>(iii) The functor from \(\mathcal{C}\) to \(S\) is given by \(f \longmapsto f_0\).</p>
+<p>Note carefully that \(\mathcal{C}_U\) is the <u>opposite category</u> of the category of sheaves on
+\(p^* U\).</p>
+<p>Let \(\mathcal{L}\) be a locally left-cofiltered category over \(S\).</p>
+<div class="thm thm-remark definition" id="V.8.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">8.2.1</span></div>
+  <div class="thm-body"><p>With the preceding notation, the category of <u>local inductive systems</u>,
+indexed by \(\mathcal{L}\), of sheaves on \(T\), is the category \(\operatorname{Hom}_S(\mathcal{L},
+\mathcal{C})^\circ\).</p></div>
+</div>
+<p>The "projective limit" functor of 8.1.3 is here called the <u>"local inductive limit" functor</u>. It is a
+functor from \(\operatorname{Hom}_S(\mathcal{L}, \mathcal{C})^\circ\) to \((\Gamma\mathcal{C})^\circ =
+\widetilde{T}\).</p>
+<div class="thm thm-plain theorem" id="V.8.2.2">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">8.2.2</span></div>
+  <div class="thm-body"><p>The "local inductive limit" functor from the category of inductive systems of
+sheaves on \(T\), indexed by \(\mathcal{L}\), to the category of sheaves on \(T\), is everywhere defined,
+commutes with finite projective limits, and commutes with arbitrary inductive limits.</p></div>
+</div>
+<p>Propositions 8.1.13, 8.1.14, and 8.1.12 allow us to reduce to the case where \(S = T = \mathcal{L}\). A local
+inductive system is then given, for each \(U \in \operatorname{Ob} S\), by a sheaf \(\mathcal{F}_U\) on
+\(S_{/U}\), and, for each arrow \(f : V \longrightarrow U\) in \(S\), by an arrow, functorial in \(f\), from
+\(f^* \mathcal{F}_U\) to \(\mathcal{F}_V\).</p>
+<p>For such inductive systems, the \(\varinjlim\) are computed as follows:</p>
+<div class="thm thm-plain lemma" id="V.8.2.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.2.3</span></div>
+  <div class="thm-body"><p>Let \(U \longmapsto \mathcal{F}_U\) be a section of the category of presheaves over the
+objects of \(S\). We have
+\[
+a(U \longmapsto \Gamma(U, \mathcal{F}_U)) \simeq \varinjlim_U a \mathcal{F}_U
+\]</p></div>
+</div>
+<p>By definition, the right-hand side represents the functor which, to each sheaf \(\mathcal{F}\) on \(S\),
+associates the set of coherent systems of arrows \(\phi_U : \mathcal{F}_U \longrightarrow \mathcal{F}|U\). In
+turn, an arrow \(\phi_U\) is a coherent system of arrows \(\phi_g\), one for each \(g : V \longrightarrow
+U\), \(\phi_g : \mathcal{F}_U(V) \longrightarrow \mathcal{F}(V)\). Let us apply 8.1.11 to the identity functor of \(S\),
+thus obtaining \(S^*\) locally filtered over \(S\). We have seen that
+\[
+\varinjlim_{g \in S} \mathcal{F}_U(V_g)^\sim \simeq \varinjlim_U a \mathcal{F}_U ,
+\]
+where \(V_g\) is the source of \(g\) and \(\sim\) is the "generated constant sheaf" functor. The functor \(U \longmapsto
+1_U\) from \(S\) to \(S^*\) is cofinal, whence again by 8.1.5
+\[
+\varinjlim_U \mathcal{F}_U(U)^\sim \simeq \varinjlim_U a \mathcal{F}_U .
+\]
+Returning to the definitions, we finally find
+\[
+\varinjlim_U \mathcal{F}_U(U)^\sim \simeq a (U \longmapsto \Gamma(U, \mathcal{F}_U)) .
+\]
+This shows that in the case to which we have reduced, the functor \(\varinjlim\) is everywhere defined, and that it is
+computed as the composite of the "sheaf generated by a presheaf" functor and the functor \((\mathcal{F}_U)
+\longmapsto (U \longmapsto \Gamma(U, \mathcal{F}_U))\). These two functors commute with finite projective limits,
+and the functor \(\varinjlim\) moreover commutes with arbitrary inductive limits by virtue of its definition as an
+adjoint functor.</p>
+<p>Lemma 8.2.3 provides a systematic procedure for proving properties of the local inductive limit
+functor from analogous properties of the "sheaf associated to a presheaf" functor. In this way one finds:</p>
+<div class="thm thm-plain proposition" id="V.8.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.4</span></div>
+  <div class="thm-body"><p>Let \(T\), \(S\), and \(\mathcal{L}\) be as before, \(\mathcal{A}_\lambda\) a local
+inductive system of rings on \(T\), \(\mathcal{L}_\lambda\) (resp. \(\mathcal{M}_\lambda\)) a local inductive system
+of sheaves of right (resp. left) modules over \(\mathcal{A}_\lambda\), all three indexed by
+\(\mathcal{L}\). We have
+\[
+\varinjlim_\lambda (\mathcal{L}_\lambda \otimes_{\mathcal{A}_\lambda} \mathcal{M}_\lambda) = \varinjlim_\lambda
+\mathcal{L}_\lambda \otimes_{\varinjlim_\lambda \mathcal{A}_\lambda} \varinjlim_\lambda \mathcal{M}_\lambda .
+\]</p></div>
+</div>
+<p>(Reduce to the case \(T = S = \mathcal{L}\), and note that the two sides coincide with the sheaf generated
+by the presheaf of
+\[
+\mathcal{L}_U(U) \otimes_{\mathcal{A}_U(U)} \mathcal{M}_U(U) ) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.8.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.5</span></div>
+  <div class="thm-body"><p>Let \(T_1 \overset{q}{\longrightarrow} T_2 \longrightarrow S\) be two morphisms of sites,
+and \((F_\lambda)\) a local inductive system of sheaves on \(T_2\) indexed by a locally cofiltered category
+\(\mathcal{L}\) over \(S\). We have
+\[
+q^* \varinjlim_{\lambda \in \mathcal{L}} F_\lambda \overset{\sim}{\longrightarrow} \varinjlim_{\lambda \in
+\mathcal{L}} q^* F_\lambda .
+\]</p></div>
+</div>
+<p>This follows immediately from the fact that \(q^*\) admits a right adjoint \(q_*\).</p>
+<p>Let \(S\) and \(T\) be two sites in which the finite \(\varprojlim\) are representable, let \(p : T
+\longrightarrow S\) be a morphism of sites such that \(p^* : S \longrightarrow T\) commutes with finite \(\varprojlim\), and
+let \(\mathcal{L}\) be the locally cofiltered category over \(T\) having as objects the triples \((V, U, \phi)\) where
+\(V \in \operatorname{Ob} T\), \(U \in \operatorname{Ob} S\), and \(\phi \in \operatorname{Hom}(V, p^* U)\). We
+obtain it by applying 8.1.11 to \(1_S : S \longrightarrow S\).</p>
+<div class="thm thm-plain proposition" id="V.8.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.6</span></div>
+  <div class="thm-body"><p>For every sheaf \(\mathcal{F}\) on \(T\), we have
+\[
+\mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} \phi^* \phi_* \mathcal{F}
+\]
+where, by abuse of notation, \(\phi\) denotes the morphism induced by \(p\) from \(T/V\) to \(S/U\).</p></div>
+</div>
+<p>Let \(\phi'\) be the inverse image functor in the sense of presheaves; from 8.2.3, we deduce
+\[
+\varinjlim_{\lambda \in \mathcal{L}} \phi^* \phi_* \mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} a \phi' \phi_*
+\mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} \mathcal{F}(V)^\sim = \mathcal{F} .
+\]</p>
+<div class="thm thm-plain proposition" id="V.8.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.7</span></div>
+  <div class="thm-body"><p>Let \(p : T \longrightarrow S\) be a morphism of topoi, \(\mathcal{O}_S\) a sheaf
+of rings on \(S\), and \(\mathcal{O}_T\) its inverse image on \(T\). For a right \(\mathcal{O}_T\)-Module
+\(\mathcal{M}\) to be flat over \(\mathcal{O}_T\), it is necessary and sufficient that the functor
+\[
+(8.2.7.1) \qquad \mathcal{N} \longrightarrow \mathcal{M} \otimes_{\mathcal{O}_T} p^* \mathcal{N}
+\]
+from the category of left \(\mathcal{O}_S\)-Modules to that of abelian sheaves on \(T\) be exact.</p></div>
+</div>
+<p>The "necessary" assertion is trivial; let us therefore suppose the functor (8.2.7.1) exact, and prove that
+\(\mathcal{M}\) is flat.</p>
+<p>We can assume \(p\) is defined by a morphism of sites \(p : T \longrightarrow S\) satisfying the hypotheses
+made in 2.6. Let \(V \in \operatorname{Ob} T\), \(U \in \operatorname{Ob} S\), and \(\phi : V \longrightarrow p^*
+U\). We again denote by \(\phi\) the induced morphism of sites: \(\phi : T/V \longrightarrow S/U\).</p>
+<div class="thm thm-plain lemma" id="V.8.2.8">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.2.8</span></div>
+  <div class="thm-body"><p>The functor \(\mathcal{N} \longmapsto \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^*
+\mathcal{N}\), from the category of \(\mathcal{O}_S|U\)-modules on \(S/U\) to that of \(\mathcal{O}_T|V\)-modules
+on \(T/V\), is exact.</p></div>
+</div>
+<p>We reduce to taking \(V = p^* U\). Let \(j\) and \(j'\) be the "inclusion morphisms": \(j : S/U
+\longrightarrow S\) and \(j' : T/p^* U \longrightarrow T\). We have:
+\[
+j'_!(\mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^* \mathcal{N}) = \mathcal{M} \otimes_{\mathcal{O}_T} p^* j_!
+\mathcal{N} ,
+\]
+whence 8.2.8, since \(j_!\) and \(j'_!\) are exact and faithful.</p>
+<p>Let then \(Q\) be an \(\mathcal{O}_T\)-Module. We have (8.2.6)
+\[
+Q = \varinjlim_{\phi : V \to p^* U} \phi^* \phi_* Q|V
+\]
+so that (8.2.4)
+\[
+\mathcal{M} \otimes_{\mathcal{O}_T} Q = \varinjlim_{\phi : V \to p^* U} \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^*
+\phi_* Q|V
+\]
+By 8.2.8, the functors \(Q \longmapsto \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^* \phi_* Q|V\) are left
+exact, so that \(\mathcal{M} \otimes_{\mathcal{O}_T} Q\) is left exact in \(Q\), hence exact.</p>
+<div class="thm thm-plain corollary" id="V.8.2.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">8.2.9</span></div>
+  <div class="thm-body"><p>Let \(f : (T, \mathcal{O}_T) \longrightarrow (S, \mathcal{O}_S)\) be a morphism of ringed
+topoi. Then the inverse image under \(f\) of a sheaf of flat (right) modules is a sheaf of flat
+modules.</p></div>
+</div>
+<p>Factoring \(f\) through \((T, f^* \mathcal{O}_S)\), we reduce to the case \(\mathcal{O}_T = f^* \mathcal{O}_S\). Let
+then \(\mathcal{M}\) be a sheaf of flat modules on \(S\). By 8.2.7, to check that \(f^* \mathcal{M}\)
+is flat, it suffices to check the exactness of the functor
+\[
+\mathcal{N} \longmapsto f^* \mathcal{M} \otimes_{\mathcal{O}_T} f^* \mathcal{N} = f^*(\mathcal{M}
+\otimes_{\mathcal{O}_S} \mathcal{N})
+\]
+whence the assertion, since \(f^*\) is exact.</p>
+<div class="thm thm-plain lemma" id="V.8.2.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.2.10</span></div>
+  <div class="thm-body"><p>Let \((S, \mathcal{O}_S)\) be a ringed topos, \(\mathcal{F}\) a sheaf of left modules
+locally of finite presentation, \(\mathcal{G}\) a sheaf of bimodules, and \(\mathcal{H}\) a flat sheaf
+of left modules. Then the canonical arrow
+\[
+\underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G}) \otimes \mathcal{H} \longrightarrow
+\underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G} \otimes \mathcal{H})
+\]
+is an isomorphism.</p></div>
+</div>
+<p>The question is local on \(S\), which allows us to assume that \(\mathcal{F}\) admits a finite presentation
+\[
+\mathcal{F}_1 \longrightarrow \mathcal{F}_0 \longrightarrow \mathcal{F} \longrightarrow 0
+\]
+The first row of the following diagram is exact, since \(\mathcal{H}\) is flat:
+\[
+\xymatrix@R=2.5em@C=1.6em{
+0 \ar[r] &amp; \underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G}) \otimes \mathcal{H} \ar[r] \ar[d] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_1, \mathcal{G}) \otimes \mathcal{H} \ar[r] \ar[d]^-{S} &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_2, \mathcal{G}) \otimes \mathcal{H} \ar[d]^-{S} \\
+0 \ar[r] &amp; \underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G} \otimes \mathcal{H}) \ar[r] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_1, \mathcal{G} \otimes \mathcal{H}) \ar[r] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_2, \mathcal{G} \otimes \mathcal{H})
+}
+\]
+whence the assertion. Taking \(\mathcal{G} = \mathcal{A}\), we deduce from 8.2.10:</p>
+<div class="thm thm-plain lemma" id="V.8.2.11">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">8.2.11</span></div>
+  <div class="thm-body"><p>Every morphism from a sheaf of modules locally of finite presentation to a
+sheaf of flat modules factors, locally on \(S\), through a free sheaf \(\mathcal{O}_S^n\) (\(n \in
+\mathbf{N}\)).</p></div>
+</div>
+<div class="thm thm-plain theorem" id="V.8.2.12">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">8.2.12</span> (D. Lazard)</div>
+  <div class="thm-body"><p>For a sheaf of modules \(\mathcal{M}\) on a ringed site \((S, \mathcal{O}_S)\)
+to be flat, it is necessary and sufficient that it be a local inductive limit of free modules of finite type.</p></div>
+</div>
+<p>The "sufficiency" follows from 8.2.2, 8.2.4.</p>
+<p>For every \(U \in \operatorname{Ob} S\), let \(\mathcal{L}_0(U)\) (resp. \(\mathcal{L}_1(U)\)) be the category
+of sheaves of free modules of finite type (resp. of finite presentation) on \(U\), equipped with a
+linear map to \(\mathcal{M}|U\). For every arrow \(f : V \longrightarrow U\) in \(S\), let \(f^*\) be the restriction
+functor from \(\mathcal{L}_i(U)\) to \(\mathcal{L}_i(V)\). These functors define a category
+\(\mathcal{L}_i\), fibred over \(S\), whose fibres are the opposite categories of the categories
+\(\mathcal{L}_i(U)\).</p>
+<p>The reader will verify that the category \(\mathcal{L}_1\) is locally filtered over \(S\), and that
+\[
+\mathcal{M} = \varinjlim_{(M, f) \in \mathcal{L}_1} M
+\]
+If \(\mathcal{M}\) is flat, the inclusion of \(\mathcal{L}_0\) in \(\mathcal{L}_1\) is fully faithful and,
+by 8.2.11, satisfies (C\(\mathcal{F}\)1) of 8.1.4. It then automatically satisfies (C\(\mathcal{F}\)2), and
+\(\mathcal{L}_0\) is locally filtered. By 8.1.5, we have
+\[
+\mathcal{M} = \varinjlim_{(M, f) \in \mathcal{L}_0} M ,
+\]
+whence the assertion 8.2.12.</p>
+<nav class="pager"><span><a href="V-7.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-bibliographie.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-8">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

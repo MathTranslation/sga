@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 6. Local Ext&#x27;s and cohomology with supports — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 6. Local Ext&#x27;s and cohomology with supports. Let (E, A) be a ringed topos, M an A-Module, a left Module to fix ideas. The functor N \longmapsto \mathscr{H}om_A(M, N), on the…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/V-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 6. Local Ext&#x27;s and cohomology with supports — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 6. Local Ext&#x27;s and cohomology with supports. Let (E, A) be a ringed topos, M an A-Module, a left Module to fix ideas. The functor N \longmapsto \mathscr{H}om_A(M, N), on the…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/V-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 6. Local Ext's and cohomology with supports — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/V-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J. L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/V-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.6">6. Local Ext's and cohomology with supports</h2>
+<h3 id="V.6.0">6.0.</h3>
+<p>Let \((E, A)\) be a ringed topos, \(M\) an \(A\)-Module, a left Module to fix ideas. The functor
+\(N \longmapsto \mathscr{H}om_A(M, N)\), on the category of left \(A\)-Modules and with values in the category
+of abelian Groups, is left exact (IV 12). Its right derived functors are denoted:</p>
+<p>(6.0.1)
+\[
+\mathscr{E}xt^q_A(M, N) .
+\]</p>
+<p>In particular, we have</p>
+<p>(6.0.2)
+\[
+\mathscr{E}xt^0_A(M, N) = \mathscr{H}om_A(M, N) .
+\]</p>
+<p>By definition, we have canonical isomorphisms (2.1 and IV 12).</p>
+<p>(6.0.3)
+\[
+H^0(E, \mathscr{E}xt^0_A(M, N)) = \operatorname{Ext}^0_A(E; M, N) = \operatorname{Hom}_A(M, N) .
+\]</p>
+<p>More generally, for every object \(X\) of \(E\), we have (2.2)</p>
+<p>(6.0.4)
+\[
+H^0(X, \mathscr{E}xt^0_A(M, N)) = \operatorname{Ext}^0_A(X; M, N) = \operatorname{Hom}_{A|X}(M|X, N|X) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The formation of the functors \(\mathscr{E}xt^q_A\) commutes with
+localization. More precisely, for every object \(X\) of \(E\), we have functorial isomorphisms:</p>
+  <p>(6.1.1)
+\[
+\mathscr{E}xt^q_A(M, N)|X \simeq \mathscr{E}xt^q_{A|X}(M|X, N|X) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>The sheaf \(\mathscr{E}xt^q_A(M, N)\) is isomorphic to the sheaf
+associated to the presheaf \(X \longmapsto \operatorname{Ext}^q_A(X; M, N)\).</p></li>
+  <li><span class="item-label">3)</span> <p>There is a spectral sequence</p>
+  <p>(6.1.2)
+\[
+\operatorname{Ext}^{p+q}_A(E; M, N) \Longleftarrow E_2^{p,q} = H^p(E, \mathscr{E}xt^q_A(M, N)) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>More generally, for every object \(X\) of \(E\), we have a spectral sequence functorial in \(X\) and in the
+arguments \(M\) and \(N\)</p>
+<p>(6.1.3)
+\[
+\operatorname{Ext}^{p+q}_A(X; M, N) \Longleftarrow E_2^{p,q} = H^p(X, \mathscr{E}xt^q_A(M, N)) .
+\]</p>
+<p>By definition, we have an isomorphism (6.1.1) when \(q = 0\) (IV 12). The general case follows, taking into
+account the fact that the localization functors are exact and carry injective Modules to injective Modules
+(2.2). The functor \(N \longmapsto \mathscr{H}om_A(M, N) = \mathscr{E}xt^0_A(M, N)\) carries injective Modules
+to flasque sheaves, hence to sheaves acyclic for \(H^0(X, \cdot)\) (4.10). The spectral sequences (6.1.2) and
+(6.1.3) are spectral sequences of composite functors, taking (6.0.3) and (6.0.4) into account. As \(X\) varies
+in \(E\), the spectral sequence (6.1.3) yields a spectral sequence of presheaves, whence, upon passing to
+associated sheaves, a spectral sequence of sheaves. Since the sheaves associated to the presheaves
+\(X \longmapsto H^p(X, \cdot)\) are zero when \(p \neq 0\) (3.1), this spectral sequence degenerates and yields
+the isomorphism announced in 2).</p>
+<div class="thm thm-plain proposition" id="V.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>The functors \((M, N) \longmapsto \mathscr{E}xt^q_A(M, N)\), \(q \geq 0\), form a
+\(\delta\)-functor in the variable \(M\) and in the variable \(N\). Explicitly, for every exact sequence
+\(0 \longrightarrow N' \longrightarrow N \longrightarrow N'' \longrightarrow 0\) (resp.
+\(0 \longrightarrow M' \longrightarrow M \longrightarrow M'' \longrightarrow 0\)) we have long exact
+sequences:</p></div>
+</div>
+<p>(6.2.1)
+\[
+\dots \longrightarrow \mathscr{E}xt^q_A(M, N') \longrightarrow \mathscr{E}xt^q_A(M, N) \longrightarrow
+\mathscr{E}xt^q_A(M, N'') \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_A(M, N') \longrightarrow \dots
+\]</p>
+<p>(resp.</p>
+<p>(6.2.2)
+\[
+\dots \longrightarrow \mathscr{E}xt^q_A(M'', N) \longrightarrow \mathscr{E}xt^q_A(M, N) \longrightarrow
+\mathscr{E}xt^q_A(M', N) \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_A(M'', N) \longrightarrow \dots ) .
+\]</p>
+<p>It follows from the general properties of the functors \(\operatorname{Ext}^q\) that for every object \(X\) of
+\(E\), the functors \((M, N) \longmapsto \operatorname{Ext}^q_A(X; M, N)\), \(q \geq 0\), form a \(\delta\)-functor in
+each of the arguments, whence the assertion, by letting \(X\) vary and passing to the associated sheaf (6.1).</p>
+<h3 id="V.6.3">6.3.</h3>
+<p>Let \((E, A)\) be a ringed topos, \(M\) an \(A\)-Module, \(Z\) a closed subset of \(E\) (IV 9), \(U\) the
+complementary open subset. We denote by \(H^0_Z(E, M)\) the group of sections of \(M\) whose support is contained
+in \(Z\) (IV 14) and by \(\underline{H}^0_Z(M)\) the subsheaf of \(M\) defined by the sections of \(M\) "with
+support in \(Z\)" (IV 14). The functors \(H^0_Z(E, \cdot)\) and \(\underline{H}^0_Z(\cdot)\) are left exact (IV
+14). The derived functors are denoted \(H^q_Z(E, \cdot)\) and \(\underline{H}^q_Z(\cdot)\) respectively and called
+the <u>groups</u> (resp. <u>sheaves</u>) <u>of cohomology of</u> \(M\) <u>with support in</u>
+\(Z\)<sup class="footnote-ref"><a id="V-fn1ref" href="#V-fn1">(∗)</a></sup>.</p>
+<p>We have canonical isomorphisms (IV 14)</p>
+<p>(6.3.1)
+\[
+H^0_Z(E, M) \simeq \operatorname{Hom}_A(A_Z, M) \simeq \operatorname{Ext}^0_A(E; A_Z, M) ,
+\]</p>
+<p>(6.3.2)
+\[
+\underline{H}^0_Z(M) \simeq \mathscr{H}om_A(A_Z, M) \simeq \mathscr{E}xt^0_A(A_Z, M) ,
+\]</p>
+<p>whence isomorphisms for every \(q \geq 0\)</p>
+<p>(6.3.3)
+\[
+H^q_Z(E, M) \simeq \operatorname{Ext}^q_A(E; A_Z, M) ,
+\]</p>
+<p>(6.3.4)
+\[
+\underline{H}^q_Z(M) \simeq \mathscr{E}xt^q_A(A_Z, M) .
+\]</p>
+<p>Note that, since \(A_Z\) is a biModule, the sheaves
+\(\mathscr{E}xt^q_A(A_Z, M) \simeq \underline{H}^q_Z(M)\) are canonically equipped with \(A\)-Module structures.</p>
+<p>For every object \(X\) of \(E\), let us denote by \(Z_{/X}\) the closed subtopos of \(E_{/X}\) deduced from
+\(Z\) by localization (it is the complement of \(U \times X\)). By definition, we have canonical isomorphisms</p>
+<p>(6.3.5)
+\[
+H^0(X, \underline{H}^0_Z(M)) \simeq H^0_{Z_{/X}}(E_{/X}, M|X) .
+\]</p>
+<p>We set</p>
+<p>(6.3.6)
+\[
+H^q_Z(X, M) \simeq H^q_{Z_{/X}}(E_{/X}, M|X) .
+\]</p>
+<p>Taking (6.3.2) into account, we have canonical isomorphisms</p>
+<p>(6.3.7)
+\[
+H^q_Z(X, M) \simeq \operatorname{Ext}^q_A(X; A_Z, M) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The formation of the functors \(\underline{H}^q_Z\) commutes with
+localization. More precisely, for every object \(X\) of \(E\), and every \(A\)-Module \(M\), we have canonical
+isomorphisms</p>
+  <p>(6.4.1)
+\[
+\underline{H}^q_Z(M)|X \simeq \underline{H}^q_{Z_{/X}}(M|X) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>The sheaf \(\underline{H}^q_Z(M)\) is the sheaf associated to the
+presheaf \(X \longmapsto H^q_Z(X, M)\).</p></li>
+  <li><span class="item-label">3)</span> <p>There is a spectral sequence:</p>
+  <p>(6.4.2)
+\[
+H^{p+q}_Z(E, M) \Longleftarrow H^p(E, \underline{H}^q_Z(M)) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>More generally, for every object \(X\) of \(E\), there is a spectral sequence</p>
+<p>(6.4.3)
+\[
+H^{p+q}_Z(X, M) \Longleftarrow H^p(X, \underline{H}^q_Z(M)) .
+\]</p>
+<p>This is merely a translation of Proposition 6.1 by means of the dictionary 6.3.</p>
+<div class="thm thm-plain proposition" id="V.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body"><p>With the notation of 6.3, let us denote by \(j : U \to E\) the canonical morphism. For
+every \(A\)-Module \(M\), there is an exact sequence of sheaves:</p></div>
+</div>
+<p>(6.5.1)
+\[
+0 \longrightarrow \underline{H}^0_Z(M) \longrightarrow M \longrightarrow j_*(M|U) \longrightarrow
+\underline{H}^1_Z(M) \longrightarrow 0 ,
+\]</p>
+<p>and isomorphisms for \(q \geq 2\):</p>
+<p>(6.5.2)
+\[
+\underline{H}^q_Z(M) \simeq \mathscr{E}xt^{q-1}_A(A_U, M) \simeq R^{q-1} j_*(M|U) .
+\]</p>
+<p>Moreover, we have a long exact sequence</p>
+<p>(6.5.3)
+\[
+\dots \longrightarrow H^q_Z(E, M) \longrightarrow H^q(E, M) \longrightarrow H^q(U, M) \longrightarrow
+H^{q+1}_Z(E, M) \longrightarrow \dots
+\]<sup class="footnote-ref"><a id="V-fn2ref" href="#V-fn2">(∗)</a></sup>,</p>
+<p>and more generally, for every object \(X\) of \(E\), we have a long exact sequence</p>
+<p>(6.5.4)
+\[
+\dots \longrightarrow H^q_Z(X, M) \longrightarrow H^q(X, M) \longrightarrow H^q(X \times U, M) \longrightarrow
+H^{q+1}_Z(X, M) \longrightarrow \dots
+\]</p>
+<p>By the definition of \(A_Z\), we have an exact sequence (IV 14)</p>
+<p>(6.5.5)
+\[
+0 \longrightarrow A_U \longrightarrow A \longrightarrow A_Z \longrightarrow 0 .
+\]</p>
+<p>The functors \(\mathscr{E}xt^q_A(A, \cdot)\) vanish for \(q &gt; 0\). We have
+\(\mathscr{H}om_A(A_U, M) \simeq j_*(M|U)\) (IV 14) and hence (2.2)
+\(\mathscr{E}xt^q_A(A_U, M) \simeq R^q j_*(M|U)\). Finally \(\mathscr{E}xt^q_A(A_Z, M) \simeq \underline{H}^q_Z(M)\)
+(6.3.4). The long exact sequence (6.2.2) yields in this case (6.5.1) and (6.5.2). The exact sequences (6.5.3) and
+(6.5.4) follow from the dictionary 6.3 and from the long exact sequence of the \(\delta\)-functor
+\(\operatorname{Ext}^q_A(X; \cdot, M)\), \(q \geq 0\), associated to (6.5.5).</p>
+<div class="thm thm-plain proposition" id="V.6.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Flasque sheaves are acyclic for the functors
+\(\underline{H}^0_Z\) and \(H^0_Z(X, \cdot)\).</p></li>
+  <li><span class="item-label">2)</span> <p>The functors \(\underline{H}^q_Z\) and \(H^q_Z(X, \cdot)\) commute
+with restriction of scalars.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Let \(M\) be a flasque sheaf. The exact sequence (6.5.4) yields the equalities \(H^q_Z(X, M) = 0\) for every
+\(X\) and every \(q \geq 2\) and an exact sequence
+\[
+0 \longrightarrow H^0_Z(X, M) \longrightarrow H^0(X, M) \longrightarrow H^0(X \times U, M) \longrightarrow
+H^1_Z(X, M) \longrightarrow 0 .
+\]
+But since the sheaf \(M\) is flasque, the morphism \(H^0(X, M) \longrightarrow H^0(X \times U, M)\) is surjective
+(4.). Hence \(H^1_Z(X, M) = 0\) and \(M\) is acyclic for \(H^0_Z(X; M)\). Passing to associated sheaves,
+we deduce that \(M\) is acyclic for the functor \(\underline{H}^0_Z\) (6.4). It is clear that the functors
+\(\underline{H}^0_Z\) and \(H^0_Z(X, \cdot)\) commute with restriction of scalars, and since flasque sheaves are
+acyclic for these two functors, property 2) follows.</p>
+<div class="thm thm-plain proposition" id="V.6.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p>Let \((E, A)\) be a ringed topos, \(Z\) a closed subset of \(E\), \(U\) the complementary
+open subset, \(M\) and \(N\) two \(A\)-Modules. There are isomorphisms, functorial in \(M\) and \(N\), compatible
+with changes of closed subset:</p></div>
+</div>
+<p>
+\[
+\underline{H}^0_Z(\mathscr{H}om_A(M, N)) \overset{\sim}{\longrightarrow} \mathscr{H}om_A(M, \underline{H}^0_Z(N))
+\overset{\sim}{\longrightarrow} \mathscr{H}om_A(M \otimes_A A_Z, N) .
+\]</p>
+<p>This follows from (IV 14), taking (6.3.2) into account.</p>
+<h3 id="V.6.8">6.8</h3>
+<p>We set</p>
+<p>(6.8.1)
+\[
+\mathscr{H}om_{A, Z}(M, N) = \underline{H}^0_Z(\mathscr{H}om_A(M, N)) .
+\]</p>
+<p>The functor \(N \longmapsto \mathscr{H}om_{A, Z}(M, N)\) is left exact. Its derived functors are denoted
+\(\mathscr{E}xt^q_{A, Z}(M, N)\): these are the <u>\(\mathscr{E}xt\) sheaves with supports in</u> \(Z\). We thus
+have</p>
+<p>(6.8.2)
+\[
+\mathscr{E}xt^0_{A, Z}(M, N) = \mathscr{H}om_{A, Z}(M, N) .
+\]</p>
+<p>Let \(M_Z = M \otimes_A A_Z\). It follows from IV 14 that \(M_Z\) is the direct image on \(E\) of the inverse
+image on \(Z\) of \(M\). Taking 6.7 into account, we thus have isomorphisms</p>
+<p>(6.8.3)
+\[
+\mathscr{E}xt^q_{A, Z}(M, N) \simeq \mathscr{E}xt^q_A(M_Z, N) .
+\]</p>
+<p>Let us now turn to global invariants. We set</p>
+<p>(6.8.4)
+\[
+\operatorname{Hom}_{A, Z}(M, N) = \operatorname{Ext}^0_{A, Z}(E; M, N) = H^0_Z(E, \mathscr{H}om_A(M, N)) .
+\]</p>
+<p>The group \(\operatorname{Hom}_{A, Z}(M, N)\) is the subgroup of the group of morphisms of \(M\) into \(N\)
+whose support is in \(Z\) (IV 14), i.e. which vanish on \(U\). More generally, for every object \(X\) of \(E\),
+we set</p>
+<p>(6.8.5)
+\[
+\operatorname{Ext}^0_{A, Z}(X; M, N) = H^0_Z(X, \mathscr{H}om_A(M, N)) .
+\]</p>
+<p>The functors \(N \longmapsto \operatorname{Ext}^0_{A, Z}(X; M, N)\) are left exact. The derived functors are
+denoted \(\operatorname{Ext}^q_{A, Z}(X; M, N)\). These are the <u>\(\operatorname{Ext}\) groups with supports in</u>
+\(Z\). The definitions 6.3.6, 6.8.1 and 6.8.5, together with the isomorphisms 6.7, provide isomorphisms</p>
+<p>(6.8.6)
+\[
+\operatorname{Ext}^0_{A, Z}(X; M, N) \simeq
+\begin{cases}
+H^0(X, \mathscr{H}om_{A, Z}(M, N)) , \\
+\operatorname{Ext}^0_A(X; M, \underline{H}^0_Z(N)) , \\
+\operatorname{Ext}^0_A(X; M_Z, N) .
+\end{cases}
+\]</p>
+<p>The last isomorphism in (6.8.6) provides isomorphisms</p>
+<p>(6.8.7)
+\[
+\operatorname{Ext}^q_{A, Z}(X; M, N) \simeq \operatorname{Ext}^q_A(X; M_Z, N) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>There are two spectral sequences, functorial in \(M\) and \(N\),
+compatible with changes of closed subset</p>
+  <p>(6.9.1)
+\[
+\mathscr{E}xt^{p+q}_{A, Z}(M, N) \Longleftarrow
+\begin{cases}
+E_2^{p,q} = \underline{H}^p_Z(\mathscr{E}xt^q_A(M, N)) , \\
+{}'E_2^{p,q} = \mathscr{E}xt^p_A(M, \underline{H}^q_Z(N)) .
+\end{cases}
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>There are three spectral sequences, functorial in \(X\), \(M\) and
+\(N\), compatible with changes of closed subset</p>
+  <p>(6.9.2)
+\[
+\operatorname{Ext}^{p+q}_{A, Z}(X; M, N) \Longleftarrow
+\begin{cases}
+E_2^{p,q} = H^p_Z(X, \mathscr{E}xt^q_A(M, N)) , \\
+{}'E_2^{p,q} = H^p(X, \mathscr{E}xt^q_{A, Z}(M, N)) , \\
+{}''E_2^{p,q} = \operatorname{Ext}^p_A(X; M, \underline{H}^q_Z(N)) .
+\end{cases}
+\]</p></li>
+  <li><span class="item-label">3)</span> <p>The sheaves \(\mathscr{E}xt^q_{A, Z}(M, N)\) are canonically
+isomorphic to the sheaves associated to the presheaves \(X \longmapsto \operatorname{Ext}^q_{A, Z}(X; M, N)\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>When \(N\) is injective, the sheaf \(\mathscr{H}om_A(M, N)\) is flasque 4.10, hence acyclic for
+\(\underline{H}^0_Z\) (6.6). The first spectral sequence of 6.9.1 is a spectral sequence of composite functors
+(6.8.1). Likewise, when \(N\) is injective, \(\underline{H}^0_Z(N)\) is injective (4.11) and the second spectral
+sequence of 6.9.1 is a spectral sequence of composite functors deduced from 6.7. The spectral sequences of 6.9.2
+are spectral sequences of composite functors deduced from the definition 6.8.5 and the first two
+isomorphisms of 6.8.6. Finally, letting \(X\) vary in the second spectral sequence of 6.9.2 and passing to the
+associated sheaves, we obtain a spectral sequence of sheaves which degenerates by virtue of 3.1 and which yields
+the isomorphisms of 3).</p>
+<div class="thm thm-plain proposition" id="V.6.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.10</span></div>
+  <div class="thm-body"><p>The functors \((M, N) \longmapsto \mathscr{E}xt^q_{A, Z}(M, N)\), \(q \geq 0\), and
+\((M, N) \longmapsto \operatorname{Ext}^q_{A, Z}(X; M, N)\), \(q \geq 0\), are \(\delta\)-functors in each of the
+variables \(M\) and \(N\). Denoting by \(M_U\) the sheaf \(M \otimes_A A_U\) (cf. IV 11), we have a long exact
+sequence</p></div>
+</div>
+<p>(6.10.1)
+\[
+\dots \overset{\delta}{\longrightarrow} \mathscr{E}xt^q_{A, Z}(M, N) \longrightarrow \mathscr{E}xt^q_A(M, N)
+\longrightarrow \mathscr{E}xt^q_A(M_U, N) \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_{A, Z}(M, N)
+\longrightarrow \dots
+\]</p>
+<p>and an analogous exact sequence for the groups \(\operatorname{Ext}\).</p>
+<p>The functors \(\mathscr{E}xt^q_A(\cdot, \cdot)\) and \(\operatorname{Ext}^q_A(X; \cdot, \cdot)\) form
+\(\delta\)-functors with respect to each variable (6.2), and the functor \(M \longmapsto M_Z\) is exact because
+\(A_Z\) is flat (1.3.3). The first assertion therefore follows from the isomorphisms 6.8.3 and 6.8.7. The exact
+sequence 6.10.1, and the analogous exact sequence for the groups \(\operatorname{Ext}\), is the long exact sequence
+of the \(\delta\)-functor
+\[
+\mathscr{E}xt^q_A(\cdot, N) , \quad q \geq 0 \quad (\text{resp. } \operatorname{Ext}^q_A(X; \cdot, N) , \quad q \geq 0)
+\]
+relative to the exact sequence \(0 \longrightarrow M_U \longrightarrow M \longrightarrow M_Z \longrightarrow 0\), taking
+6.8.3 and 6.8.7 into account.</p>
+<h3 id="V.6.11">6.11.</h3>
+<p>Let us briefly indicate how these results can be extended to the case of families of supports. Let \(E\) be a
+topos. For every object \(X\) of \(E\) let us denote by \(\operatorname{Fer}(X)\) the set of closed subsets of the
+topos \(E_{/X}\). This set is in one-to-one correspondence, by passage to the complement, with the set of open
+subsets of the topos \(E_{/X}\), i.e. with the set of subobjects of \(X\) (IV 8). The presheaf
+\(\operatorname{Fer} : X \longmapsto \operatorname{Fer}(X)\) is in fact a \(\mathcal{U}\)-sheaf, as one immediately
+verifies, and is therefore representable. In other words, there is an object of \(E\), again denoted
+\(\operatorname{Fer}\), and a closed subset \(Z_{\operatorname{Fer}}\) of \(E_{/\operatorname{Fer}}\) such that for
+every \(X\), every element of \(\operatorname{Fer}(X)\) is deduced from \(Z_{\operatorname{Fer}}\) by base change
+along a morphism \(u_Z : X \longrightarrow \operatorname{Fer}\) uniquely determined by \(Z\).</p>
+<div class="thm thm-remark definition" id="V.6.12">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.12</span></div>
+  <div class="thm-body">
+  <p>We call a <u>family of supports of</u> \(E\) a subset \(\Phi\) of the set of closed subsets of \(E\) which
+possesses the following properties:</p>
+  <p>(S1) The union of a finite family of elements of \(\Phi\) belongs to \(\Phi\).</p>
+  <p>(S2) Every closed subset of \(E\) contained in an element of \(\Phi\) is an element of \(\Phi\).</p>
+  </div>
+</div>
+<h3 id="V.6.12.1">6.12.1</h3>
+<p>Let \(E\) be a topos, \(\Phi\) a family of supports of \(E\), \(X\) an object of \(E\). We denote by
+\(\Phi(X)\) the smallest family of supports of \(E_{/X}\) containing the closed subsets of \(E_{/X}\) deduced from
+closed subsets of \(\Phi\) by the base change \(X \longrightarrow e\) (\(e\) the final object of \(E\)). The functor
+\(X \longmapsto \Phi(X)\) is a subpresheaf of the sheaf \(\operatorname{Fer}\). It is therefore separated.</p>
+<h3 id="V.6.12.2">6.12.2</h3>
+<p>We say that a family \(\Phi\) of supports of \(E\) is <u>of local character</u> if it possesses the following
+property:</p>
+<p>(CL) For every epimorphic family \((X_i \longrightarrow e)\), \(i \in I\) (where \(e\) is the final object of
+\(E\)) the sequence of sets
+\[
+\Phi \longrightarrow \prod_i \Phi(X_i) \rightrightarrows \prod_{i,j} \Phi(X_i \times X_j)
+\]
+is exact.</p>
+<p>Let \(a\Phi\) be the sheaf associated to the presheaf \(X \longmapsto \Phi(X)\) (6.12.1). Condition (CL) is
+equivalent to the condition that the canonical morphism \(\Phi \longrightarrow a\Phi(e)\) be a bijection. (cf.
+the construction of the associated sheaf in II in the case of a separated presheaf). To verify (CL) one may
+therefore restrict to a cofinal family of epimorphic families \((X_i \longrightarrow e)\), \(i \in I\).</p>
+<div class="thm thm-remark example" id="V.6.12.3">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">6.12.3</span></div>
+  <div class="thm-body">
+  <p>1) Let \(Z\) be a closed subset of \(E\). The set of closed subsets of \(E\) contained in \(Z\) is a family of
+supports of \(E\). It is of local character.</p>
+  <p>2) Let \(T\) be a topological space and \(\Phi\) a paracompactifying family of supports of \(T\) [7]. The
+family \(\Phi\) is not, in general, of local character.</p>
+  <p>3) Let \(T\) be a topological space and \(p\) an integer. The family \(\Phi_p\) of closed subsets of \(T\) of
+Krull codimension \(\geq p\) is a family of supports of \(T\). It is of local character.</p>
+  <p>4) Let \(E\) be a topos possessing the following property: every epimorphic family
+\((X_i \longrightarrow e)\), \(i \in I\), is dominated by a finite epimorphic family. Then every family of
+supports of \(E\) is of local character. Indeed, using example 1), it suffices to show that a filtered inductive
+limit \(\Phi_\lambda\) of families of local character is a family of local character, which follows immediately
+from passing to the inductive limit in the sequence of sets
+\[
+\Phi_\lambda \longrightarrow \prod_i \Phi_\lambda(X_i) \rightrightarrows \prod_{i,j} \Phi_\lambda(X_i \times X_j) ,
+\]
+where \((X_i \longrightarrow e)\), \(i \in I\), is a finite epimorphic family. Indeed, by 6.12.2 and
+the hypothesis on \(E\), one may restrict to finite epimorphic families to verify conditions (CL)
+and, since filtered inductive limits commute with finite projective limits (I 2), the exactness of these
+sequences of sets is preserved under passage to the inductive limit.</p>
+  <p>5) Let \(E\) be a coherent topos (VI 2.3). Then, by what precedes, every family of supports of \(E\) is
+of local character.</p>
+  </div>
+</div>
+<h3 id="V.6.13">6.13</h3>
+<p>Let \((E, A)\) be a ringed topos, \(\Phi\) a family of supports of \(E\), \(N\) an \(A\)-Module (a left Module,
+to fix ideas), \(X\) an object of \(E\). We set</p>
+<p>(6.13.1)
+\[
+\underline{H}^0_\Phi(N) = \varinjlim_{Z \in \Phi} \underline{H}^0_Z(N) ,
+\]</p>
+<p>(6.13.2)
+\[
+H^0_\Phi(E, N) = \varinjlim_{Z \in \Phi} H^0_Z(E, N) .
+\]</p>
+<p>Let \(M\) be a left \(A\)-Module; we set:</p>
+<p>(6.13.3)
+\[
+\mathscr{E}xt^0_{A, \Phi}(M, N) = \mathscr{H}om_{A, \Phi}(M, N) = \varinjlim_{Z \in \Phi} \mathscr{E}xt^0_{A, Z}(M, N) ,
+\]</p>
+<p>(6.13.4)
+\[
+\operatorname{Ext}^0_{A, \Phi}(X; M, N) = \operatorname{Hom}_{A|X, \Phi(X)}(M|X, N|X) =
+\varinjlim_{Z \in \Phi} \operatorname{Ext}^0_{A, Z}(X; M, N) .
+\]</p>
+<p>We have canonical isomorphisms:</p>
+<p>(6.13.5)
+\[
+\mathscr{E}xt^0_{A, \Phi}(M, N) \simeq \underline{H}^0_\Phi(\mathscr{E}xt^0_A(M, N)) ,
+\]</p>
+<p>(6.13.6)
+\[
+\operatorname{Ext}^0_{A, \Phi}(X; M, N) \simeq H^0_\Phi(X, \mathscr{E}xt^0_A(M, N)) .
+\]</p>
+<p>When \(\Phi\) is the family of closed subsets contained in a closed subset \(Z\), we have isomorphisms:</p>
+<p>(6.13.7)
+\[
+\begin{cases}
+\underline{H}^0_\Phi \simeq \underline{H}^0_Z , \\
+H^0_\Phi \simeq H^0_Z , \\
+\mathscr{E}xt^0_{A, \Phi}(\cdot, \cdot) \simeq \mathscr{E}xt^0_{A, Z}(\cdot, \cdot) , \\
+\operatorname{Ext}^0_{A, \Phi}(X; \cdot, \cdot) \simeq \operatorname{Ext}^0_{A, Z}(X; \cdot, \cdot) .
+\end{cases}
+\]</p>
+<p>The inductive limits defining the preceding functors are filtered. Consequently these functors are left
+exact. Their right derived functors are denoted:</p>
+<p>(6.13.8)
+\[
+\underline{H}^q_\Phi , \quad H^q_\Phi , \quad \mathscr{E}xt^q_{A, \Phi}(\cdot, \cdot) , \quad
+\operatorname{Ext}^q_{A, \Phi}(X; \cdot, \cdot) .
+\]</p>
+<p>They too are computed as inductive limits of the functors \(\underline{H}^q_Z\), \(H^q_Z\), etc., for \(Z\)
+ranging over \(\Phi\).</p>
+<p>From the isomorphisms 6.13.5 and 6.13.6, we obtain two spectral sequences by passing to the inductive limit
+in the first spectral sequence of 6.9.1 and the first spectral sequence of 6.9.2:</p>
+<p>(6.13.9)
+\[
+\mathscr{E}xt^{p+q}_{A, \Phi}(M, N) \Longleftarrow E_2^{p,q} = \underline{H}^p_\Phi(\mathscr{E}xt^q_A(M, N)) ,
+\]</p>
+<p>(6.13.10)
+\[
+\operatorname{Ext}^{p+q}_{A, \Phi}(X; M, N) \Longleftarrow E_2^{p,q} = H^p_\Phi(X, \mathscr{E}xt^q_A(M, N)) .
+\]</p>
+<h3 id="V.6.14">6.14</h3>
+<p>With the notation of 6.13, we have, without any hypothesis on \(\Phi\), a functorial morphism</p>
+<p>(6.14.1)
+\[
+\theta : H^0_\Phi(N) \longrightarrow H^0(E, \underline{H}^0_\Phi(N)) .
+\]</p>
+<p>This morphism is always injective but is not in general an isomorphism. However, if \(\Phi\) is of
+<u>local character</u>, the morphism \(\theta\) is an isomorphism, as is immediately verified. Likewise, if
+\(\Phi\) is of local character, we have an isomorphism</p>
+<p>(6.14.2)
+\[
+\theta' : \operatorname{Ext}^0_{A, \Phi}(E; M, N) \simeq H^0(E, \mathscr{E}xt^0_{A, \Phi}(M, N)) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.15">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.15</span></div>
+  <div class="thm-body"><p>Let \((E, A)\) be a ringed topos such that \(E\) is coherent (VI 2.3), \(\Phi\) a family
+of supports of \(E\), \(M\) and \(N\) two \(A\)-Modules. There are two spectral sequences:</p></div>
+</div>
+<p>(6.15.1)
+\[
+H^{p+q}_\Phi(E, N) \Longleftarrow E_2^{p,q} = H^p_\Phi(E, \underline{H}^q_\Phi(N)) ,
+\]</p>
+<p>(6.15.2)
+\[
+\operatorname{Ext}^{p+q}_{A, \Phi}(E; M, N) \Longleftarrow E_2^{p,q} = H^p(E, \mathscr{E}xt^q_{A, \Phi}(M, N)) .
+\]</p>
+<p>These spectral sequences are deduced from the spectral sequence 6.4.2 and from the second spectral sequence
+6.9.2 by passing to the inductive limit over the closed subsets \(Z\) of \(\Phi\), taking into account that the
+cohomology of a coherent topos commutes with inductive limits of sheaves (IV 5).</p>
+<h3 id="V.6.16">6.16</h3>
+<p>Let us mention, without proof, that the second spectral sequence of 6.9.1 and the third spectral sequence of
+6.9.2 (with \(X\) = the final object of \(E\)) can be extended to the case of families of supports, assuming that
+the topos \(E\) is coherent and that the Module \(M\) is perfect [13].</p>
+<p>Finally, one can also generalize the notion of families of supports by introducing presheaves of families of
+supports, sheaves of families of supports, and the corresponding groups and sheaves of
+cohomology<sup class="footnote-ref"><a id="V-fn3ref" href="#V-fn3">(∗)</a></sup>.</p>
+<section id="footnotes"><ol><li id="V-fn1"><p>(∗) Compare with SGA 2 I for the case of ordinary topological spaces, as well as HARTSHORNE's account cited p.80 below. </p> <a class="backref" href="#V-fn1ref">↩</a></li><li id="V-fn2"><p>(∗) this exact sequence makes precise the role of the global cohomological invariants \(H^q_Z(E, N)\) as "cohomology groups of \(E\) modulo the open subset \(U\), with coefficient in \(M\)". </p> <a class="backref" href="#V-fn2ref">↩</a></li><li id="V-fn3"><p>(∗) cf. [12] chap. IV, § 1 (Lecture Notes 20, Springer) for the development of these notions in the form of a fugue with variations. </p> <a class="backref" href="#V-fn3ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="V-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

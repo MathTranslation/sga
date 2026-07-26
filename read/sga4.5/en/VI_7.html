@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>6 · Generalized Kloosterman sums — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 6, Generalized Kloosterman sums. Let \mathbb{F}_q be a finite field with q elements, and \psi a nontrivial additive character. In this section, we make a cohomological study of the generalized Kloosterman sums">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VI_7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VI_7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VI_7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VI_7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6 · Generalized Kloosterman sums — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 6, Generalized Kloosterman sums. Let \mathbb{F}_q be a finite field with q elements, and \psi a nontrivial additive character. In this section, we make a cohomological study of the generalized Kloosterman sums">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VI_7.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"6 · Generalized Kloosterman sums — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VI_7.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VI_7.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 6</nav>
+<main>
+<h2 id="VI:7">7 Generalized Kloosterman sums</h2>
+<h3 id="VI:7-1">7.1 </h3>
+<p>Let \(\mathbb{F}_q\) be a finite field with \(q\) elements, and \(\psi\) a
+nontrivial additive character. In this section, we make a cohomological study
+of the generalized Kloosterman sums</p>
+<div class="equation" id="VI;eq:7-1-1">
+\[
+\tag{7.1.1}
+  \mathrm{K}_{n,a} = \sum_{x_1\dotsm x_n = a} \psi(x_1+\cdots + x_n) \qquad (n\geqslant 1) \text{.}
+\]
+</div>
+<p>For \(a=0\), this sum is elementary (cf. <a class="ref" href="#VI:7-7">7.7</a>):</p>
+<div class="equation" id="VI:eq:7-1-2">
+\[
+\tag{7.1.2}
+  \mathrm{K}_{n,0} = (-1)^{n-1} \text{.}
+\]
+</div>
+<p>The interesting case is that where \(a\ne 0\). The \(x_i\) are then in
+\(\mathbb{F}_q^\times\). In this case we shall prove an upper bound</p>
+<div class="equation" id="VI:eq:7-1-3">
+\[
+\tag{7.1.3}
+  \left|K_{n,a}\right| \leqslant n q^{\frac{n-1}{2}} \text{.}
+\]
+</div>
+<p>Our essential tools will be the cohomological statements reflected in the
+following identities</p>
+<div class="equation" id="VI:eq:7-1-4">
+<span class="label-anchor" id="VI:eq:7-1-5"></span>\begin{align*}
+\tag{7.1.4}
+  \mathrm{K}_{n,a} &amp;= \sum_{x_1} \psi(x_i) \sum_{x_2\dotsm x_n = a/x_1} \psi(x_2+\cdots + x_n) \\ \notag
+    &amp;= \sum_{x\in \mathbb{F}_q^\times} \psi(x) \mathrm{K}_{n-1,a/x} \qquad (a\ne 0,n\geqslant 2) \\ \tag{7.1.5}
+  \sum_a \mathrm{K}_{n,a} &amp;= \sum_a \sum_{x_1 \dotsm x_n = a} \psi\left(\sum x_i\right) = \sum_{x_1,\dots,x_n} \psi\left(\sum x_i\right) = 0
+\end{align*}
+</div>
+<p>For \(\chi\) a nontrivial character of \(\mathbb{F}_q^\times\),</p>
+<div class="equation" id="VI:eq:7-1-6">
+\[
+\tag{7.1.6}
+  \sum \chi(a) \mathrm{K}_{n,a} = \sum_{x_1,\dots,x_n} \chi\left(\prod x_i\right) \cdot \psi\left(\sum x_i\right) = (-\tau(\chi^{-1},\psi))^n
+\]
+</div>
+<p>(Gauss sum).</p>
+<h3 id="VI:7-2">7.2 </h3>
+<p>Let \(k\) be an étale algebra of degree \(n\) over \(\mathbb{F}_q\), and \(\varepsilon(k)\)
+as in (<a class="ref" href="#VI:eq:4-5-1">4.5.1</a>). Set</p>
+<div class="displaymath" id="disp-VI:7-1">
+\[
+\mathrm{K}_{k,a} = \sum_{N_{k/\mathbb{F}_q}(x)=a} \psi \operatorname{tr}(x) \text{.}
+\]
+</div>
+<p>One still has</p>
+<div class="equation" id="VI:eq:7-2-1">
+<span class="label-anchor" id="VI:eq:7-2-2"></span><span class="label-anchor" id="VI:eq:7-2-3"></span>\begin{align*}
+\tag{7.2.1}
+  \mathrm{K}_{k,0} &amp;= (-1)^{n-1} \cdot \varepsilon(k) \\ \tag{7.2.2}
+  \sum_a \mathrm{K}_{k,a} &amp;= 0 \\ \tag{7.2.3}
+  \sum_a \chi(a) \mathrm{K}_{k,a} &amp;= (-1)^n \tau_{\mathbb{F}_q}\left(\chi^{-1}\circ N_{k/\mathbb{F}_q},\psi\right) \text{.}
+\end{align*}
+</div>
+<p>By Fourier inversion on \(\mathbb{F}_q^\times\), one deduces from it an expression of
+\(\mathrm{K}_{k,a}\) in terms of Gauss sums:</p>
+<div class="equation" id="VI:eq:7-2-4">
+\begin{align*}
+\mathrm{K}_{k,a} &amp;= \frac{1}{q-1} \sum_\chi \chi(a) \sum_{b\in \mathbb{F}_q^\times} \chi^{-1}(b) \mathrm{K}_{k,b} \\ \tag{7.2.4}
+  (-1)^n \mathrm{K}_{k,a} &amp;= \frac{1}{q-1} \left(\varepsilon(k) + \sum_{\chi\ne 1} \chi(a) \tau_{\mathbb{F}_q}\left(\chi\circ N_{k/\mathbb{F}_q},\psi\right) \right) \text{.}
+\end{align*}
+</div>
+<p>The Hasse-Davenport identity now allows one to compare \(\mathrm{K}_{k,a}\)
+to \(\mathrm{K}_{n,a} = \mathrm{K}_{\mathbb{F}_{q^n},a}\):</p>
+<div class="equation" id="VI:eq:7-2-5">
+\[
+\tag{7.2.5}
+  \mathrm{K}_{k,a} = \varepsilon(k) \mathrm{K}_{n,a} \text{.}
+\]
+</div>
+<p>I do not know a cohomological interpretation of (<a class="ref" href="#VI:eq:7-2-4">7.2.4</a>), but
+I shall give one of (<a class="ref" href="#VI:eq:7-2-5">7.2.5</a>). Let us return to the sums \(\mathrm{K}_{n,a}\).</p>
+<h3 id="VI:7-3">7.3 </h3>
+<p>Let \(\mathbb{F}\) be an algebraic closure of \(\mathbb{F}_q\) and, for \(a\in \mathbb{F}\), let
+\(V_a^{n-1}\), or simply \(V_a\), be the hypersurface of \(\mathbb{A}^n\) with equation
+\(x_1 \dotsm x_n=a\). As usual, we shall regard \(\psi\) as taking
+\(\ell\)-adic rather than complex values. With the notation
+<a class="ref" href="#VI:1-8">1.8</a>(ii), (<a class="ref" href="#VI:eq:7-1-3">7.1.3</a>) is deduced from the</p>
+<div class="thm thm-plain theorem_" id="VI:7-4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">7.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-4"></span>
+The cohomology of \(V_a^{n-1}\) with values in \(\mathscr{F}(\psi(\sum x_i))\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i=0\) for \(i\ne n-1\);</p></li>
+<li><p>\(\underline{\operatorname{H}}_c^\bullet{} \xrightarrow{\sim} \underline{\operatorname{H}}^\bullet{}\);</p></li>
+<li><p>for \(a\ne 0\), \(\dim \underline{\operatorname{H}}_c^{n-1}{}=n\);</p></li>
+<li><p>for \(a=0\), \(\underline{\operatorname{H}}_c^{n-1}{}\) is canonically isomorphic to \(E_\lambda\).</p></li>
+</ol></div>
+</div>
+<h3 id="VI:7-5">7.5 </h3>
+<p>As usual, this theorem also controls the dependence of
+\(\mathrm{K}_{n,a}\) on \(q\): for each \(a\in \mathbb{F}_q^\times\), there exist \(n\) eigenvalues
+of Frobenius \(\alpha_1,\dots,\alpha_n\), of complex absolute value
+\(q^{\frac{n-1}{2}}\), such that</p>
+<div class="displaymath" id="disp-VI:7-2">
+\[
+\sum_{\substack{x_1\dotsm x_n = a \\ x_i\in \mathbb{F}_{q^m}}} \psi\circ \operatorname{tr}\left(\sum x_i\right) = (-1)^{n-1} \left(\alpha_1^m + \cdots + \alpha_n^m \right) \text{.}
+\]
+</div>
+<p>For \(n\) even, \(x\mapsto -x\) is an involution of \(V_a\), which transforms
+\(\mathscr{F}(\psi)\) into its dual. Reasoning as in <a class="ref" href="#VI:3-6">3.6</a>, one deduces from it a
+canonical non-degenerate alternating form on \(\underline{\operatorname{H}}_c^{n-1}(V_a,\mathscr{F}(\psi))\),
+with values in \(\mathbb{Q}_\ell(-(n-1))\) and the</p>
+<div class="thm thm-plain corollary_" id="VI:7-6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">7.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-6"></span>
+With the notations of <a class="ref" href="#VI:7-5">7.5</a>, if \(n\) is even, the \(\alpha_i\) group
+into \(\frac n 2\) pairs of roots \(\alpha,\overline{\alpha}\) with product equal to
+\(q^{n-1}\).</p></div>
+</div>
+<h3 id="VI:7-7">7.7 </h3>
+<p>Let us verify the case \(a=0\) of <a class="ref" href="#VI:7-5">7.5</a>. The hypersurface \(V_0\) is the union
+of the coordinate hyperplanes \(x_i=0\). Let us compute the Leray spectral sequence
+(<a class="ref" href="#VI:eq:2-6-1*">2.6.1*</a>) of this covering of \(V_0\), for the cohomology with or
+without support with coefficients in \(\mathscr{F}(\psi)\). By <a class="ref" href="#VI:2-7*">2.7</a>*, all
+the initial terms vanish, except the cohomology of the intersection \(\{0\}\) of
+all the coordinate hyperplanes. There remains an isomorphism
+\(\underline{\operatorname{H}}_c^0{}\xrightarrow{\sim} \underline{\operatorname{H}}^0{}=E_\lambda\) which justifies <a class="ref" href="#VI:7-4">7.4</a>.</p>
+<p>We shall prove <a class="ref" href="#VI:7-4">7.4</a> and <a class="ref" href="#VI:7-8">7.8</a> below by a simultaneous induction
+on \(n\), relying on the spectral sequence of which
+(<a class="ref" href="#VI:eq:7-1-4">7.1.4</a>) is the reflection. This requires a control of the dependence
+on \(a\) of \(\mathrm{K}_{n,a}\).</p>
+<p>Let \(\pi:\mathbb{A}^n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{A}\) be the map “product of the coordinates,” and
+\(\sigma\) the sum of the coordinates. The hypersurfaces \(V_a\) are the fibres of
+\(\pi\).</p>
+<div class="thm thm-plain theorem_" id="VI:7-8">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">7.8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-8"></span></p>
+<ol class="enumerate">
+<li><p>The sheaf \(\mathsf{R}^{n-1}\pi_! \mathscr{F}(\psi\sigma)\) is smooth of rank \(n\) on
+    \(\mathbb{A}^1\setminus \{0\}\).</p></li>
+<li><p>its extension by \(0\) to \(\mathbb{P}^1\) is the direct image of its
+    restriction to \(\mathbb{A}^1\setminus \{0\}\).</p></li>
+<li><p>at \(0\), the monodromy is unipotent, with a single Jordan block</p></li>
+<li><p>at \(\infty\), the wild inertia acts without fixed point \(\ne 0\), and the
+    Swan conductor equals \(1\),</p></li>
+<li><p>one has \(\mathsf{R}^i \pi_! \mathscr{F}(\psi\sigma) \xrightarrow{\sim} \mathsf{R}^i \pi_\ast \mathscr{F}(\psi\sigma)\)
+    (zero for \(i\ne n-1\)).</p></li>
+</ol></div>
+</div>
+<div class="proof" id="proof-VI:7-3">
+  <div class="proof-head"><span class="proof-name">Proof</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>that <a class="ref" href="#VI:7-4">7.4</a> (for a given value of \(n\)) implies <a class="ref" href="#VI:7-8">7.8</a>
+(for the same value of \(n\)).</p>
+<p>The fibre of \(\mathsf{R}^i \pi_! \mathscr{F}(\psi\sigma)\) at \(a\) is
+\(\underline{\operatorname{H}}_c^i(V_a,\mathscr{F}(\psi\sigma))\), and on the dense open set \(\mathbb{A}^1\) where the
+\(\mathsf{R}^i \pi_!\mathscr{F}(\psi^{-1}\sigma)\) are locally constant that of
+\(\mathsf{R}^i \pi_\ast \mathscr{F}(\psi\sigma)\) is \(\underline{\operatorname{H}}^i(V_a,\mathscr{F}(\psi\sigma))\)
+([VII]Th. Finitude <a class="ref" href="#VII:2-1">2.1</a>). The hypothesis <a class="ref" href="#VI:7-4">7.4</a>(\(n\))
+thus provides us with the</p>
+<div class="thm thm-plain lemma_" id="VI:7-9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">7.9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-9"></span></p>
+<ol class="enumerate">
+<li><p>\(\mathsf{R}^i \pi_! \mathscr{F}(\psi\sigma)=0\) for \(i\ne n-1\).</p></li>
+<li><p>For \(i=n-1\), the fibre of this sheaf at every point \(a\ne 0\) is of constant rank
+    \(n\). At \(0\), it is of rank \(1\).</p></li>
+<li><p>On a dense open set \(U\), one has
+    \(\mathsf{R}^i \pi_! \mathscr{F}(\psi) \xrightarrow{\sim} \mathsf{R}^i \pi_\ast \mathscr{F}(\psi)\).</p></li>
+</ol></div>
+</div>
+<h4 id="VI:7-10"></h4>
+<p>We shall now use the Leray spectral sequence of \(\pi\), for cohomology with or
+without support, with coefficients in \(\mathscr{F}(\psi\sigma)\).
+The abutment is known:
+\(\underline{\operatorname{H}}_c^\bullet(\mathbb{A}^n,\mathscr{F}(\psi\sigma))=\underline{\operatorname{H}}^\bullet(\mathbb{A}^n,\mathscr{F}(\psi\sigma)) = 0\)
+(<a class="ref" href="#VI:2-7*">2.7</a>*). In cohomology with proper support, <a class="ref" href="#VI:7-9">7.9</a>(i) ensures that
+\(E_2^{pq}=0\) for \(q\ne n-1\). The \(E_2\) terms are therefore all zero:</p>
+<div class="equation" id="VI:eq:7-10-1">
+\[
+\tag{7.10.1}
+  \underline{\operatorname{H}}_c^p(\mathbb{A}^1,\mathsf{R}^{n-1} \pi_!\mathscr{F}(\psi\sigma)) = 0 \text{.}
+\]
+</div>
+<p>For \(p=0\), this means that \(\mathsf{R}^{n-1}\pi+! \mathscr{F}(\psi\sigma)\) has no section
+with punctual support. In view of the constancy of rank <a class="ref" href="#VI:7-9">7.9</a>(ii), we deduce</p>
+<div class="equation" id="VI:eq:7-10-2">
+\[
+\tag{7.10.2}
+  \begin{array}{c}
+    \text{The sheaf } \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma) \text{ on } \mathbb{A}^1 \text{ is smooth on } \mathbb{A}^1\setminus \{0\} \text{, and is } \\ 
+    \text{a subsheaf of the direct image } \mathscr{G} \text{ of its restriction to } \mathbb{A}^1\setminus \{0\} \text{.}
+  \end{array}
+\]
+</div>
+<p>The long exact cohomology sequence of</p>
+<div class="displaymath" id="disp-VI:7-4">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma) \ar[r] 
+    &amp; \mathscr{G} \ar[r] 
+    &amp; \mathscr{Q} \ar[r] 
+    &amp; 0 . 
+}
+\]
+</div>
+<p>where the support of \(\mathscr{Q}\) is concentrated at \(0\), gives</p>
+<div class="displaymath" id="disp-VI:7-5">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}_c^0(\mathbb{A}^1,\mathscr{G}) \ar[r] 
+    &amp; \mathscr{Q}_0 \ar[r] 
+    &amp; \underline{\operatorname{H}}_c^1(\mathbb{A}^1,\mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma)) . 
+}
+\]
+</div>
+<p>The extreme terms being zero, \(\mathscr{Q}=0\) and</p>
+<div class="equation" id="VI:eq:7-10-3">
+\[
+\tag{7.10.3}
+  \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma) \text{ is the direct image of its restriction to } \mathbb{A}^1\setminus \{0\} \text{.}
+\]
+</div>
+<p>Let \(j\) be the inclusion of \(\mathbb{A}^1\) into \(\mathbb{P}^1\). The “derived
+category” version of the Leray spectral sequences is</p>
+<div class="displaymath" id="disp-VI:7-6">
+\begin{align*}
+\mathsf{H}^\bullet(\mathbb{P}^1,j_! \mathsf{R}\pi_! \mathscr{F}(\psi\sigma)) &amp;= \mathsf{H}_c^\bullet(\mathbb{A}^1,\mathsf{R} \pi_! \mathscr{F}(\psi\sigma)) = \underline{\operatorname{H}}_c^\bullet(\mathbb{A}^n,\mathscr{F}(\psi\sigma)) = 0 \\
+  \mathsf{H}^\bullet(\mathbb{P}^1,\mathsf{R} j_\ast \mathsf{R} \pi_\ast \mathscr{F}(\psi\sigma)) &amp;= \mathsf{H}^\bullet(\mathbb{A}^1,\mathsf{R} \pi_\ast \mathscr{F}(\psi\sigma)) = \underline{\operatorname{H}}^\bullet(\mathbb{A}^n,\mathscr{F}(\psi\sigma)) = 0 \text{.}
+\end{align*}
+</div>
+<p>Let \(\Delta\) be the mapping cylinder of
+\(j_! \mathsf{R}\pi_! \mathscr{F}(\psi\sigma) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R} j_\ast \mathsf{R} \pi_\ast \mathscr{F}(\psi\sigma)\).
+By <a class="ref" href="#VI:7-9">7.9</a>(iii), the cohomology sheaves of this complex of
+sheaves have finite support. On the other hand, the long exact cohomology
+sequence of the triangle
+\((j_!\mathsf{R} \pi_! \mathscr{F}(\psi\sigma),\mathsf{R} j_\ast \mathsf{R} \pi_\ast \mathscr{F}(\psi\sigma),\Delta)\)
+shows that \(\mathsf{H}^\bullet(\mathbb{P}^1,\Delta)=0\). One has
+\(\mathsf{H}^\bullet(\mathbb{P}^1,\Delta) = \underline{\operatorname{H}}^0(\mathbb{P}^1,\mathscr{H}^\bullet(\Delta))\), and finally
+\(\Delta=0\):</p>
+<div class="displaymath" id="disp-VI:7-7">
+\[
+\xymatrix{
+  j_! \mathsf{R}\pi_! \mathscr{F}(\psi\sigma) \ar[r]^-\sim 
+    &amp; \mathsf{R} j_\ast \mathsf{R} \pi_\ast \mathscr{F}(\psi\sigma) . 
+}
+\]
+</div>
+<p>In particular, \(\mathsf{R}\pi_! \mathscr{F}(\psi\sigma)\xrightarrow{\sim} \mathsf{R}\pi_\ast \mathscr{F}(\psi\sigma)\) and,
+these complexes of sheaves having only one nonzero cohomology sheaf,</p>
+<div class="equation" id="VI:eq:7-10-4">
+\[
+\tag{7.10.4}
+\xymatrix{
+  j_! \mathsf{R} \pi_! \mathscr{F}(\psi\sigma) \ar[r]^-\sim 
+    &amp; j_\ast \mathsf{R} \pi_! \mathscr{F}(\psi\sigma) . 
+}
+\]
+</div>
+<p>This completes the proof of (i) (ii) (v).</p>
+<h4 id="VI:7-11"></h4>
+<p>Let \(\operatorname{Sw}_0\) and \(\operatorname{Sw}_\infty\) be the Swan conductors at \(0\) and at
+\(\infty\) of \(\mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma)\). One has
+\(\chi_c(\mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma))=0\) (<a class="ref" href="#VI:eq:7-10-1">7.10.1</a>) and the
+Euler-Poincaré formula (<a class="ref" href="#VI:eq:3-2-1">3.2.1</a>) reduces to</p>
+<div class="equation" id="VI:eq:7-11-1">
+\[
+\tag{7.11.1}
+  \operatorname{Sw}_0 + \operatorname{Sw}_\infty =1 \text{:}
+\]
+</div>
+<p>one of these conductors equals \(0\) (tame ramification), the other equals \(1\).</p>
+<h4 id="VI:7-12"></h4>
+<p>Let \(\mathscr{G}\) be a sheaf of rank \(1\) on \(\mathbb{G}_m\), of Kummer type
+<a class="ref" href="#VI:4-7">4.7</a> (\(\mathscr{G}=\mathscr{K}_n(\chi)\)) and non-constant (\(\chi\ne 1\)). The sheaf
+\(\mathscr{F}(\psi\sigma)\otimes \pi^\ast \mathscr{G}\) on
+\(V^\ast=\pi^{-1}(\mathbb{G}_m) = \mathbb{A}^n\setminus \pi^{-1}(0)\) is then of the type
+encountered in the study of Gauss sums, and <a class="ref" href="#VI:4-11">4.11</a>(ii) gives us</p>
+<div class="equation" id="VI:eq:7-12-1">
+\[
+\tag{7.12.1}
+\xymatrix{
+  \underline{\operatorname{H}}_c^\bullet(V^\ast,\pi^\ast\mathscr{G}\otimes \mathscr{F}(\psi\sigma)) \ar[r]^-\sim 
+    &amp; \underline{\operatorname{H}}^\bullet(V^\ast,\pi^\ast \mathscr{G}\otimes \mathscr{F}(\psi\sigma)) . 
+}
+\]
+</div>
+<p>The Leray spectral sequence of \(\pi\) transforms this statement into</p>
+<div class="equation" id="VI:eq:7-12-2">
+\[
+\tag{7.12.2}
+\xymatrix{
+  \underline{\operatorname{H}}_c^\bullet(\mathbb{G}_m,\mathscr{G}\otimes \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma)) \ar[r]^-\sim 
+    &amp; \underline{\operatorname{H}}^\bullet(\mathbb{G}_m,\mathscr{G}\otimes \mathsf{R}^{n-1} \pi_\ast \mathscr{F}(\psi\sigma)) . 
+}
+\]
+</div>
+<p>Let \(i\) be the inclusion of \(\mathbb{G}_m\) into \(\mathbb{P}^1\), and \(\Delta\) the mapping cylinder
+of
+\(\delta:i_!(\mathscr{G}\otimes \mathsf{R}^{n-1}\pi_! \mathscr{F}(\psi))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R} i_\ast (\mathscr{G}\otimes \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma))\)
+(where \(\mathsf{R}^{n-1} \pi_! = \mathsf{R}^{n-1}\pi_\ast\)). Reasoning as in
+<a class="ref" href="#VI:7-10">7.10</a>, we deduce from (<a class="ref" href="#VI:eq:7-12-2">7.12.2</a>) that \(\Delta=0\). In
+particular</p>
+<div class="equation" id="VI:eq:7-12-3">
+\[
+\tag{7.12.3}
+  \text{At } 0 \text{ and at } \infty \text{, the inertia acts without fixed point } \ne 0 \text{ on } \mathscr{G}\otimes \mathsf{R}^{n-1}\pi_! \mathscr{F}(\psi\sigma) \text{.}
+\]
+</div>
+<p>At \(\infty\), this holds even if \(\mathscr{G}\) is trivial (<a class="ref" href="#VI:eq:7-10-4">7.10.4</a>), so
+that the wild inertia acts without fixed point. In particular, the
+ramification is wild: by <a class="ref" href="#VI:7-11">7.11</a>, one has \(\operatorname{Sw}_\infty=1\), and the
+ramification at \(0\) is tame.</p>
+<p>At \(0\), (<a class="ref" href="#VI:eq:7-12-3">7.12.3</a>) forces the ramification – tame – of
+\(\mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma)\) to be unipotent. By
+(<a class="ref" href="#VI:eq:7-10-3">7.10.3</a>) and <a class="ref" href="#VI:7-9">7.9</a>(ii), there is a single Jordan block. This
+completes the proof of <a class="ref" href="#VI:7-8">7.8</a>(\(n\)).</p>
+<h4 id="VI:7-13"></h4>
+<p>For \(n=1\), <a class="ref" href="#VI:7-4">7.4</a> is trivial. To complete the proof of <a class="ref" href="#VI:7-4">7.4</a> and
+<a class="ref" href="#VI:7-8">7.8</a>, it remains for us to prove that <a class="ref" href="#VI:7-8">7.8</a>, for a given
+value of \(n\), implies <a class="ref" href="#VI:7-4">7.4</a>, for \(n+1\). The case \(a=0\) having been
+treated (<a class="ref" href="#VI:7-7">7.7</a>), we assume that \(a=0\). We shall write \(x_0,\dots,x_n\) for
+the coordinates of \(\mathbb{A}^{n+1}\). Let \(g=x_0:V_a\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m\), let \(\tau\) be
+the involution \(x\mapsto a x^{-1}\) of \(\mathbb{G}_m\), and, as above, let \(\pi\) be the
+product of the coordinates: \(\mathbb{A}^{n+1} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{A}^1\), and \(\sigma\) their sum. We
+shall denote by \(\mathscr{F}(\psi\sigma)\) the sheaf \(\mathscr{F}(\psi(\sum x_i))\) both on \(\mathbb{A}^{n+1}\)
+and on \(\mathbb{A}^n\).</p>
+<h4 id="VI:7-14"></h4>
+<p>Let us write the Leray spectral sequence of \(g\). Since the sheaf \(\mathscr{F}(\psi\sigma)\) on
+\(\mathbb{A}^{n+1}\) is the external tensor product of the sheaves \(\mathscr{F}(\psi)\) on
+\(\mathbb{A}^1\) and \(\mathscr{F}(\psi\sigma)\) on \(\mathbb{A}^n\), one finds (cf. (<a class="ref" href="#VI:eq:7-1-4">7.1.4</a>)).</p>
+<div class="displaymath" id="disp-VI:7-8">
+\begin{align*}
+'E_2^{p q} &amp;= \underline{\operatorname{H}}_c^p(\mathbb{G}_m,\mathscr{F}(\psi)\otimes \tau^\ast \mathsf{R}^q \pi_! \mathscr{F}(\psi\sigma)) \Rightarrow \underline{\operatorname{H}}_c^{p+q}(V_a,\mathscr{F}(\psi\sigma)) \\
+  ''E_2^{p q} &amp;= \underline{\operatorname{H}}^p(\mathbb{G}_m,\mathscr{F}(\psi)\otimes \tau^\ast \mathsf{R}^q \pi_\ast \mathscr{F}(\psi\sigma)) \Rightarrow \underline{\operatorname{H}}^{p+q}(V_a,\mathscr{F}(\psi\sigma)) \text{.}
+\end{align*}
+</div>
+<p>By hypothesis,
+\(\mathsf{R}^q \pi_! \mathscr{F}(\psi\sigma) \xrightarrow{\sim} \mathsf{R}^q \pi_\ast \mathscr{F}(\psi\sigma)\), and this
+sheaf is zero for \(q\ne n-1\). The sheaf \(\mathscr{F}(\psi)\) on \(\mathbb{G}_m\) is
+wildly ramified at \(\infty\) and unramified at \(0\), whereas
+\(\tau^\ast \mathsf{R}^q \pi_! \mathscr{F}(\psi\sigma)\) is wildly ramified at \(0\) (without
+invariant under the wild inertia, with Swan conductor \(1\)) and tamely
+ramified at \(\infty\). Their tensor product is therefore</p>
+<ol class="enumerate">
+<li><p>wildly ramified at \(0\) and \(\infty\), without invariant under the wild
+    inertia;</p></li>
+<li><p>with Swan conductor \(1\) at \(0\) and \(n\) (the rank of
+    \(\mathsf{R}^q \pi_! \mathscr{F}(\psi))\) at \(\infty\).</p></li>
+</ol>
+<p>One has \('E_2^{p q} \xrightarrow{\sim} ''E_2^{p q}\), and \('E_2^{p q}=0\) except for \(p=1\) and
+\(q=n-1\). The Euler-Poincaré formula finally gives</p>
+<div class="displaymath" id="disp-VI:7-9">
+\[
+\dim{'E_2^{p q}} = 1+n \text{;}
+\]
+</div>
+<p>this completes the proof.</p><span class="qed">Q.E.D.</span></div>
+</div>
+<h3 id="VI:7-15">7.15 Remark</h3>
+<p>The isomorphism obtained in <a class="ref" href="#VI:7-14">7.14</a></p>
+<div class="equation" id="VI:eq:7-15-1">
+\[
+\tag{7.15.1}
+  \underline{\operatorname{H}}_c^n(V_a^n,\mathscr{F}(\psi\sigma)) = \underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\psi)\otimes \tau^\ast \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma))
+\]
+</div>
+<p>allows, with the notation of <a class="ref" href="#VI:7-5">7.5</a>, the computation of the product \(\det(F)\)
+of the eigenvalues \(\alpha_i\) of Frobenius. The formalism of <span class="cite">[<a class="cite-src" id="de73-cite-3" href="#de73">13</a>]</span>
+applies, since \(\mathscr{F}(\psi)\) and \(\mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi\sigma)\)
+belong to infinite compatible systems of \(\ell\)-adic representations. This
+reduces us to local problems, which can be simplified by noting that (cf. <span class="cite">[<a class="cite-src" id="de73-cite-4" href="#de73">13</a>]</span>)</p>
+<ol class="enumerate">
+<li><p>the global constants for
+    \(\mathscr{F}(\psi)\) and \(\tau^\ast \mathsf{R}^{n-1} \pi_! \mathscr{F}(\psi)\) are easy to
+    compute, the cohomology of these sheaves being of trivial nature.</p></li>
+<li><p>at every point, for either of these sheaves, the
+    corresponding \(\ell\)-adic representation of the decomposition group
+    has an unramified semisimplification.</p></li>
+</ol>
+<p>The result, for the sum in \(n\) variables, is that</p>
+<div class="equation" id="VI:eq:7-15-2">
+\[
+\tag{7.15.2}
+  \det\left(F,\underline{\operatorname{H}}_c^{n-1}(V_a^{n-1},\mathscr{F}(\psi))\right) = q^{\frac{n(n-1)}{2}} \text{.}
+\]
+</div>
+<h3 id="VI:7-16">7.16 Remark</h3>
+<p>For \(p=2\), the sheaf \(\sf(\psi)\) is orthogonal. For \(a\ne 0\) and \(n\)
+odd, one deduces from it, by <a class="ref" href="#VI:7-4">7.4</a>(ii) and Poincaré duality, a
+symmetric bilinear form on \(\underline{\operatorname{H}}_c^{n-1}(V_a^{n-1},\mathscr{F}(\psi))\), with
+values in \(\overline{\mathbb{Q}}_\ell(1-n)\). Relative to this form, \(F\) is an
+orthogonal similitude with multiplier \(q^{n-1}\), and \(q^{\frac{1-n}{2}} F\)
+belongs to the special orthogonal group, by (<a class="ref" href="#VI:eq:7-15-2">7.15.2</a>). One
+of the eigenvalues of \(F\) is therefore \(q^{\frac{1-n}{2}}\), and the others fall
+into pairs of roots \(\alpha\), \(\overline{\alpha}\) with product \(q^{n-1}\).</p>
+<p>For \(n=3\), L. Carlitz <span class="cite">[<a class="cite-src" id="ca69-2-cite-1" href="#ca69-2">8</a>]</span> obtained a more precise result,
+equivalent to the following proposition.</p>
+<div class="thm thm-plain proposition_" id="VI:7-17">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.17</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-17"></span>
+For \(p=2\), and \(\psi(x)=(-1)^{\operatorname{tr}_{\mathbb{F}_q/\mathbb{F}_q}(x)}\), one has an isomorphism</p>
+<div class="displaymath" id="disp-VI:7-10">
+\[
+\underline{\operatorname{H}}_c^2(V_a^2,\mathscr{F}(\psi\sigma)) = \operatorname{Sym}^2 \underline{\operatorname{H}}_c^1(V_a^1,\mathscr{F}(\psi\sigma)) \text{.}
+\]
+</div></div>
+</div>
+<p>The second tensor power of \(\underline{\operatorname{H}}_c^1(V_a^1,\mathscr{F}(\psi\sigma))\) is
+\(\underline{\operatorname{H}}_c^1(V_a^1\times V_a^1,\mathscr{F}(\psi\sigma)\boxtimes \mathscr{F}(\psi\sigma))\)
+(Künneth), the symmetry \(x\otimes y\mapsto y\otimes x\) being represented
+geometrically as \(-\tau^\ast\), where \(\tau\) is the automorphism
+\((x,y)\mapsto (y,x)\) of \(V_a\times V_a\). If \(X'\) is the quotient of
+\(V_a^1\times V_a^1\) by \(\{\operatorname{id}{},\tau\}\) and \(\pi\) is the
+projection of \(V_a^1\times V_a^1\) onto \(X'\), the group
+\(\operatorname{Sym}^2 \underline{\operatorname{H}}_c^1(V_a^1,\mathscr{F}(\psi\sigma))\) is therefore identified with the
+cohomology of \(X'\) with coefficients in the part of
+\(\pi_\ast(\mathscr{F}(\psi\sigma)\boxtimes \mathscr{F}(\psi\sigma))\) anti-invariant under \(\tau\). Let us denote by \(s\) the function
+on \(X'\) such that \(s\pi =\sigma\mathrm{pr}_1+\sigma\mathrm{pr}_2\). One has
+\(\mathscr{F}(\psi\sigma)\boxtimes \mathscr{F}(\psi\sigma) = \mathscr{F}(\psi(\sigma\mathrm{pr}_1+\sigma\mathrm{pr}_2)) = \mathscr{F}(\psi s \pi) = \pi^\ast \mathscr{F}(\psi s)\)
+(isomorphism compatible with \(\tau\)). On the image \(\pi(\Delta)\) of the
+diagonal, the sheaf of anti-invariants sought is therefore zero, whereas on
+the complement \(X=X'\setminus \pi(\Delta)\), it is the tensor product of
+\(\mathscr{F}(\psi s)\) by \(\varepsilon(P)\), for \(\varepsilon\) the unique character
+of order \(2\) of \(\{1,\tau\}\), and \(P\) the \(\{1,\tau\}\)-torsor on \(X\) that is the
+double covering induced by \(V_a^1\times V_a^1\). One has</p>
+<div class="equation" id="VI:eq:7-17-1">
+\[
+\tag{7.17.1}
+  \operatorname{Sym}^2 \underline{\operatorname{H}}_c^1(V_a^1,\mathscr{F}(\psi\sigma)) = \underline{\operatorname{H}}_c^2(X,\mathscr{F}(\psi\sigma)\otimes \varepsilon(P)) \text{.}
+\]
+</div>
+<p>Let us compute \(X\), \(s\) and \(\varepsilon(P)\). On \(V_a^1\times V_a^1\), set
+\(x_1=x_1\circ\mathrm{pr}_1\), \(x_2=x_2\circ\mathrm{pr}_2\), \(x_1'=x_1\circ \mathrm{pr}_2\),
+\(x_2'=x_2\circ \mathrm{pr}_2\). One has \(x_1 x_2=x_1'x_2'=a\). Let us identify functions on
+\(X'\) with functions on \(X\) invariant under \(\tau\). Let \(s_1=x_1+x_1'\),
+\(s_2=x_2+x_2'\), \(p_1=x_1 x_1'\), \(p_2=x_2 x_2'\). One has \(s_1 p_2 = a s_2\),
+\(s_2 p_1 = a s_1\) and \(X\) is defined in \(X'\) by \(s_1\ne 0\), \(s_2\ne 0\). On
+\(X\), one therefore has \(p_1 = a s_1 s_2^{-1}\), and \((s_1,s_2)\) identifies \(x\) with
+\(\mathbb{G}_m\times \mathbb{G}_m\). On \(X\), the covering \(P\) has equation
+\(T^2-s_1 T+a s_1 s_2^{-1}\) (take for \(T\) the coordinate \(x_1\)). If
+\(T=s_1 t\), this rewrites as \(t^2-t+a s_1^{-1} s_2^{-1}\). One therefore has
+\(\varepsilon(P) = \mathscr{F}(\psi(a s_1^{-1} s_2^{-1}))\). Since \(s=s_1+s-2\), one has
+\(\mathscr{F}(\psi s)\otimes \varepsilon(P) = \mathscr{F}(\psi(s_1+s_2+ a s_1^{-1} s_2^{-1}))\)
+and the right-hand side of (<a class="ref" href="#VI:eq:7-17-1">7.17.1</a>) is identified with the left-hand side of
+<a class="ref" href="#VI:7-17">7.17</a>.</p>
+<h3 id="sub-VI:7-11">Remark</h3>
+<p>\(\underline{\operatorname{H}}_c^1(V_a^1,\mathscr{F}(\psi\sigma))\) is also the first cohomology group of
+the elliptic curve obtained by completing the affine curve with equation</p>
+<div class="displaymath" id="disp-VI:7-12">
+\begin{align*}
+y^2-y &amp;= x_1+x_2 \\
+  x_1 x_2 &amp;= a \text{;}
+\end{align*}
+</div>
+<p>its modular invariant is \(j=a^{-2}\).</p>
+<h3 id="VI:7-18">7.18 Remark</h3>
+<p>For \(\chi\) a multiplicative character of \(\mathbb{F}_q^\times\), and \(a\ne 0\), the
+method of <a class="ref" href="#VI:7-14">7.14</a> applies to the study of the sum</p>
+<div class="displaymath" id="disp-VI:7-13">
+\[
+s = \sum_{x_0\dotsm x_n = a} \chi(x_0) \psi(x_0+\cdots + x_n)
+\]
+</div>
+<p>(replace the sheaf \(\mathscr{F}(\psi)\) on \(\mathbb{G}_m\) by \(\mathscr{F}(\chi\cdot \psi)\)). One
+again finds a cohomology of dimension \(n+1\), and
+\(|S|\leqslant (n+1)q^{n/2}\). Such sums have been considered by
+Salie and Mordell <span class="cite">[<a class="cite-src" id="mo73-cite-1" href="#mo73">28</a>]</span>.</p>
+<p>One may hope that our methods allow the study of the sums</p>
+<div class="displaymath" id="disp-VI:7-14">
+\[
+S_{k,\chi,a} = \sum_{N(x)=a} \chi(x) \psi \operatorname{tr}(x)
+\]
+</div>
+<p>(\(k\) an étale algebra over \(\mathbb{F}_q\), \(a\in \mathbb{F}_q^\times\), \(\chi\) a character of
+\(k^\times\)). The analogue of <a class="ref" href="#VI:7-4">7.4</a> (for \(a\ne 0\)) should be true.</p>
+<h3 id="VI:7-19">7.19 </h3>
+<p>The symmetric group \(S_n\) acts on \(\mathbb{A}^n\) respecting \(V_a\) and
+the map \(\sigma\), hence also the sheaf \(\sf(\psi\sigma)\), the inverse
+image under \(\sigma\) of the sheaf \(\sf(\psi)\) on \(\mathbb{G}_a\). It therefore acts
+on \(\underline{\operatorname{H}}_c^{n-1}(V_a,\mathscr{F}(\psi\sigma))\). The formula (<a class="ref" href="#VI:eq:7-2-5">7.2.5</a>) admits
+the following cohomological interpretation</p>
+<div class="thm thm-plain proposition_" id="VI:7-20">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.20</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:7-20"></span>
+The action of \(S_n\) on \(\underline{\operatorname{H}}_c^{n-1}(V_a,\mathscr{F}(\psi\sigma))\) is multiplication
+by the sign character.</p></div>
+</div>
+<p>This amounts to showing that a transposition \(\tau\) acts by multiplication
+by \(-1\). Since \(\tau^2=1\), \(\tau\) can only have \(\pm 1\) as eigenvalues. Let
+\(V_a/\tau\) be the quotient of \(V_a\) for
+\(\{\operatorname{id},\tau\}\). The map \(\sigma\), hence the sheaf
+\(\sf(\psi\sigma)\), pass to the quotient, and the subspace of
+\(\underline{\operatorname{H}}_c^{n-1}(V_a,\mathscr{F}(\psi))\) fixed by
+\(\tau\) is \(\underline{\operatorname{H}}_c^{n-1}(V_a/\tau,\mathscr{F}(\psi\sigma))\). We must prove that
+this cohomology is zero.</p>
+<p>Suppose that \(a\ne 0\). For \(\tau=(1,2)\) the quotient \(V_a/\tau\) is identified
+with \(\mathbb{G}_a\times \mathbb{G}_m^{n-2}\), the quotient map being
+\((x_1,x_2,x_3,\dots,x_n)\mapsto (x_1+x_2,x_3,\dots,x_n)\). Indeed, \(x_1\) and
+\(x_2\) are determined up to order by \(x_1+x_2\) and
+\(x_1x_2 = a/x_3\dotsm x_n\). In these coordinates \((t,x_3,\dots,x_n)\), the
+sheaf is written
+\(\mathscr{F}(\psi(t+x_3+\cdots + x_n)) = \mathscr{F}(\psi(t))\otimes \mathscr{F}(\psi(x_3+\cdots + x_n))\).
+The Künneth formula, and \(\underline{\operatorname{H}}_0^\bullet(\mathbb{G}_a,\mathscr{F}(\psi)) = 0\), therefore provide
+the required vanishing.</p>
+<p>For \(a=0\), one can deduce <a class="ref" href="#VI:7-20">7.20</a> from the computation <a class="ref" href="#VI:7-7">7.7</a>.</p>
+<h3 id="VI:7-21">7.21 </h3>
+<p>The sums \(\mathrm{K}_{n,a}\) of this section have been studied by
+S. Sperber, in his thesis, and in <span class="cite">[<a class="cite-src" id="sp77-cite-1" href="#sp77">38</a>]</span> by
+\(p\)-adic methods inspired by Dwork and by Bombieri's article <span class="cite">[<a class="cite-src" id="bo66-cite-1" href="#bo66">6</a>]</span>.
+For \(p\ne 2\), these methods give him the dependence on \(q\) <a class="ref" href="#VI:7-5">7.5</a>,
+the functional equation \(\alpha_i = q^{n-1} \beta_i^{-1}\) between the
+eigenvalues of Frobenius for the sums \(\mathrm{K}_{n,a}\) and
+\(\mathrm{K}_{n,b}\) if \(b=(-1)^n a\) (cf. <a class="ref" href="#VI:7-6">7.6</a>), and the value <a class="ref" href="#VI:7-15">7.15</a>
+of the product of the roots. For \(p\geqslant n+3\), he moreover determines the
+\(p\)-adic valuations of the roots. The result is very beautiful: if the
+roots \(\alpha_i\) are arranged in a suitable order, with
+\(0\leqslant i\leqslant n\), the \(\alpha_i q^{-i}\) are units. The
+restrictions on \(p\) are doubtless not essential.</p>
+<nav class="pager"><span><a href="VI_6.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VI_8.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VI:7">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

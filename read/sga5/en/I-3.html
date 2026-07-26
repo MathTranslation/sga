@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 3. Existence of dualizing complexes — SGA 5</title>
+<meta name="description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé I, 3. Existence of dualizing complexes. As was said in the introduction, the object of this paragraph is to prove that, on a &quot;good&quot; regular prescheme X, the sheaf A_X is dualizing, n being assumed…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/en/I-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/I-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/I-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/I-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 3. Existence of dualizing complexes — SGA 5">
+<meta property="og:description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé I, 3. Existence of dualizing complexes. As was said in the introduction, the object of this paragraph is to prove that, on a &quot;good&quot; regular prescheme X, the sheaf A_X is dualizing, n being assumed…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/en/I-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 3. Existence of dualizing complexes — SGA 5","url":"https://grothendiecksga.com/read/sga5/en/I-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 5 — ℓ-adic Cohomology and L-functions","url":"https://grothendiecksga.com/read/sga5/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck (rédaction de L. Illusie)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga5/fr/I-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 5</a> › Exposé I</nav>
+<main>
+<h2 id="I.3">3. Existence of dualizing complexes</h2>
+<h3 id="I.3.1">3.1. Preliminaries</h3>
+<p>As was said in the introduction, the object of this paragraph is to
+prove that, on a "good" regular prescheme \(X\), the sheaf \(A_X\) is
+dualizing, \(n\) being assumed prime to the residue characteristics.
+Actually, one would like this to be the case on excellent regular
+preschemes of equal characteristics, but there is no doubt that the
+proof given below will extend to these once resolution of
+singularities and the purity theorem are available in that case.</p>
+<p>We shall first present the various ingredients that we shall have to
+use.</p>
+<p id="I.3.1.1"><strong>3.1.1.</strong> <u>Singular locus.</u> Let \(X\) be a
+(locally noetherian) prescheme. We shall say that \(X\) satisfies
+<u>condition (reg)</u> if the following equivalent properties are satisfied
+(EGA IV 6.12.3):</p>
+<p>(i) for every subprescheme \(Y\) of \(X\), the set
+\(\operatorname{Reg}(Y)\) of regular points of \(Y\) is open in
+\(Y\);</p>
+<p>(ii) for every integral closed subprescheme \(Y\) of \(X\),
+\(\operatorname{Reg}(Y)\) contains a nonempty open subset of \(Y\).</p>
+<p>Condition (reg) is satisfied if \(X\) is locally of finite type over
+a complete noetherian local ring (for example a field) (EGA IV 6.12.8),
+or over a Dedekind ring whose field of fractions is of
+\(\operatorname{car}.0\) (for example \(\mathbb{Z}\)) (EGA IV 6.12.6), more
+generally if \(X\) is excellent (EGA IV 7.8.6).</p>
+<p id="I.3.1.2"><strong>3.1.2.</strong> <u>Dévissage of constructible
+sheaves.</u> Let \(X\) be a noetherian prescheme, and let \(C\) be a
+strictly full subcategory of the category
+\(\operatorname{Cons}(X)\) of constructible \(A_X\)-Modules. We assume
+\(C\) stable under direct factors and extensions. The following conditions are equivalent:</p>
+<p>(i) \(C=\operatorname{Cons}(X)\);</p>
+<p>(ii) \(C\) contains the sheaves of the type \(i_!(F)\), where
+\(i:Y\longrightarrow X\) is the immersion of an integral subprescheme, and
+\(F\) is locally constant on \(Y\);</p>
+<p>(iii) \(C\) contains the sheaves of the type \(f_*i_!(A'_U)\), where
+\(i:U\longrightarrow Y\) is an open subset of an integral prescheme,
+\(f:Y\longrightarrow X\) is a finite morphism such that the generic point
+of \(Y\) is separable over its image and
+\(A'=\mathbb{Z}/\ell\mathbb{Z}\), for \(\ell\) a prime divisor of \(n\).</p>
+<p>If \(X\) satisfies (reg) (3.1.1.), these conditions are also equivalent
+to the following:</p>
+<p>(ii bis): analogous to (ii), \(Y\) being moreover regular;</p>
+<p>(iii bis): analogous to (iii), with \(U\) regular.</p>
+<p>If moreover \(X\) is affine, we may assume in (ii) (resp. (ii bis))
+that \(Y\) is closed in an open subset of the type \(D(f)\),
+\(f\in\Gamma(X;\mathcal{O}_X)\).</p>
+<p><u>Proof</u>: The equivalence of (i)–(iii) was proved in (SGA A IX
+2.5 and 5.8). The other assertions are deduced from it by noetherian
+induction.</p>
+<p id="I.3.1.3"><strong>3.1.3.</strong> <u>Cohomological dimension.</u> Let
+\(X\) be a (locally noetherian) prescheme. We shall denote by
+\((\mathrm{cdloc})_n\) the following condition:</p>
+<p>For every subprescheme \(Y\) of \(X\), every geometric point
+\(\bar{y}\) of \(Y\), and every
+\(f\in\Gamma(\bar{Y}(\bar{y});\mathcal{O}_{\bar{Y},\bar{y}})\) (where
+\(\bar{Y}(\bar{y})\) denotes (cf. SGA A VIII 7.1.) the strict localization of
+\(Y\) at \(\bar{y}\)) we have
+\[\operatorname{cd}_{L}\bigl(\bar{Y}(\bar{y})-V(f)\bigr)
+\leq\dim\mathcal{O}_{\bar{Y},\bar{y}}
+\;(=\dim\mathcal{O}_{Y,y}\text{ by EGA IV 6.1.3}),\]
+where \(L\) is the set of prime numbers dividing \(n\).</p>
+<p>Condition \((\mathrm{cdloc})_n\) is satisfied if \(X\) is locally
+of finite type over a field (SGA A XIV 3.5), or is an excellent prescheme of
+characteristic zero (SGA A XIX 6.2.)<sup class="footnote-ref"><a id="I-fn5ref" href="#I-fn5">(*)</a></sup>.</p>
+<p id="I.3.1.4"><strong>3.1.4.</strong> <u>Absolute cohomological purity.</u>
+Let \(X\) be a regular prescheme, and let \(Y\) be a regular closed
+subprescheme of \(X\) of codimension \(d\) at every point. We say that the pair
+\((X,Y)\) satisfies the absolute cohomological purity theorem
+(relative to \(n\)) if we have:
+\[\underline{H}^{\,i}_Y(A_X)=0\quad\text{for }i\ne2d,\]
+and if the "local fundamental class" homomorphism
+(SGA 4<sup>1/2</sup> Cycle 2.2)
+\[A_Y\longrightarrow
+\underline{H}^{\,2d}_Y\bigl((\mu_n)_X^{\otimes d}\bigr)\]
+is an isomorphism.</p>
+<p>We say that the absolute (cohomological) purity theorem is true on
+\(X\) if every pair \((U,Y)\) as above satisfies it, where \(U\) is an
+open subset of \(X\).</p>
+<p>The absolute purity theorem is true on \(X\) if \(X\) is smooth over
+a perfect field of char. prime to \(n\), (SGA A XVI 3.9), or is an
+excellent prescheme of characteristic zero (SGA A XIX 3.2), or is a
+regular prescheme of dimension 1 (cf. 5.1)<sup class="footnote-ref"><a href="#I-fn5" id="I-fn5ref">(*)</a></sup>.</p>
+<p id="I.3.1.5"><strong>3.1.5.</strong> <u>Resolution of singularities à la
+Hironaka.</u></p>
+<p>a) Let \(X\) be a regular prescheme, and let \(D\) be a
+\(\geq0\) divisor on \(X\). We say that \(D\) has <u>strict normal
+crossings</u> if there exists a finite family
+\((f_i)_{i\in I}\) of elements of \(\Gamma(X;\mathcal{O}_X)\) such that
+\(D=\sum_{i\in I}\operatorname{div}(f_i)\) (EGA IV 21) and that for every
+\(x\in\operatorname{Supp}(D)\) the \((f_i)_x\) such that
+\((f_i)_x\in\mathfrak{m}_x\) form part of a system of regular
+parameters. We say that \(D\) has <u>normal crossings</u> if \(D\) has,
+locally for the étale topology, strict normal crossings.</p>
+<p>The typical example of a divisor with normal crossings is furnished by a
+locally finite union of coordinate hyperplanes in the standard affine
+space.</p>
+<p>b) Let \(X\) be a locally noetherian prescheme. We shall say that \(X\)
+is <u>strongly desingularizable</u> if the following condition is satisfied:
+For every finite morphism \(f:Y\longrightarrow X\), where \(Y\) is integral and
+with generic point separable over its image, and every regular open subset \(U\) of
+\(Y\), there exists a proper birational morphism
+\(h:Y'\longrightarrow Y\), where \(Y'\) is regular, \(h\) induces an
+isomorphism of \(U'=h^{-1}(U)\) onto \(U\), and \(Y'-U'\) is a divisor with
+normal crossings.</p>
+<p>Here are some cases where \(X\) is strongly desingularizable:</p>
+<p>a) \(X\) is excellent, of characteristic zero ([2]);</p>
+<p>b) \(X\) is locally noetherian, regular, and of dimension
+\(\leq1\);</p>
+<p>c) \(X\) is of finite type over \(\mathbb{Z}\) or over a perfect field,
+and of dimension \(\leq2\) ([1])<sup class="footnote-ref"><a id="I-fn6ref" href="#I-fn6">(*)</a></sup>.</p>
+<p id="I.3.1.6"><strong>3.1.6.</strong> <u>Cohomological finiteness.</u> Let
+\(f:X\longrightarrow Y\) be a morphism of preschemes, and let
+\(F\in\operatorname{ob}D_c^+(X)\). We have
+\(Rf_*(F)\in\operatorname{ob}D_c^+(Y)\) in the following cases:</p>
+<p>a) \(f\) is proper and of finite presentation (SGA A XIV 1.1);</p>
+<p>b) "when resolution of singularities and the purity theorem are
+available", in particular</p>
+<p>(i) if \(X\) and \(Y\) are locally of finite type over a field \(k\) of
+characteristic 0 and \(f\) is a \(k\)-morphism of finite type (SGA A XVI 5.1);</p>
+<p>(ii) if \(Y\) is excellent of characteristic zero and \(f\) of finite
+type (SGA A XIX 5.1);</p>
+<p>(iii) if \(X\) is locally of finite type over a field and
+\(\dim(X)\leq2\) (SGA A XIX 5.1).</p>
+<h3 id="I.3.2">3.2. Quasi-injective dimension of \(A_X\)</h3>
+<div class="thm thm-plain proposition" id="I.3.2.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2.1.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a regular prescheme, with
+  residue characteristics prime to \(n\). We suppose that \(X\)
+  satisfies conditions (reg) (3.1.1) and \((\mathrm{cdloc})_n\) (3.1.3)
+  and that the absolute purity theorem is true on \(X\) (3.1.4). Then,
+  for every constructible \(A_X\)-Module \(F\) and every \(x\in X\), we have
+  \[\tag{*}
+  \underline{\operatorname{Ext}}^{\,i}(F,A_X)_{\bar{x}}=0
+  \quad\text{for }i&gt;2\dim\mathcal{O}_{X,x}.\]</p></div>
+</div>
+<p><u>Proof</u>: The question being local, we may assume \(X\) affine.
+By dévissage (3.1.2), we may restrict to checking (*) for \(F=i_!(G)\),
+where \(i:Y\longrightarrow X\) is the immersion of an integral regular subprescheme
+closed in an open subset \(D(f)\) (\(f\in A(X)\)), and \(G\) is a
+locally constant constructible sheaf on \(Y\). We must compute
+\[\underline{\operatorname{Ext}}^{\,q}(F,A_X)
+=\underline{H}^{\,q}(R\underline{\operatorname{Hom}}(F,A_X)).\]
+The projection formula for \(i\) (SGA A XVIII) gives
+\[R\underline{\operatorname{Hom}}(i_!(G),A_X)
+\simeq Ri_*R\underline{\operatorname{Hom}}(G,R^!iA_X).\]
+By the purity theorem, we have
+\[R^!i(A_X)\simeq(\mu_n)_Y^{\otimes-d}[-2d],
+\quad\text{where }d=\operatorname{codim}(Y,X).\]
+Set \((\mu_n)_Y^{\otimes-d}=T\). Since \(G\) is locally constant
+constructible, we have
+\[\underline{\operatorname{Ext}}^{\,p}(G,T)_{\bar{y}}
+\simeq\operatorname{Ext}^p(G_{\bar{y}},T_{\bar{y}})\]
+for every geometric point \(\bar{y}\) of \(Y\) and every \(p\). Now
+\(T_{\bar{y}}\) is injective, being isomorphic to \(A=\mathbb{Z}/n\mathbb{Z}\).
+Consequently \(\underline{\operatorname{Ext}}^{\,p}(G,T)=0\) for \(p\ne0\),
+hence
+\(R\underline{\operatorname{Hom}}(G,T)\simeq
+\underline{\operatorname{Hom}}(G,T)\), whence finally
+\[R\underline{\operatorname{Hom}}(F,A_X)
+\simeq Ri_*(H)[-2d],\quad\text{with }H=\underline{\operatorname{Hom}}(G,T).\]
+Let \(Z\) be the schematic closure of \(Y\) in \(X\) (EGA I 9.5.10). We
+have \(Y=Z\cap D(f)\) (EGA 0<sub>I</sub> 2.1.6). Denote by
+\(j:Y\longrightarrow Z\), \(k:Z\longrightarrow X\) the canonical immersions.
+We have \(Ri_*=k_*Rj_*\), so we are reduced to computing \(Rj_*(H)\). Let
+\(\bar{x}\) be a geometric point of \(Z\),
+\(\bar{Z}=\operatorname{Spec}(\mathcal{O}_{Z,\bar{x}})\) the strict localization
+of \(Z\) at \(\bar{x}\), \(\bar{f}\) the image of \(f\) in
+\(\mathcal{O}_{Z,\bar{x}}\), \(\bar{Y}=\bar{Z}\times_ZY=\bar{Z}-V(\bar{f})\),
+\(\bar{H}\) the inverse image of \(H\) on \(\bar{Y}\). By (SGA A VIII
+5.2), we have
+\[R^qj_*(H)_{\bar{x}}\simeq H^q(\bar{Y},\bar{H}),\]
+whence
+\[\underline{\operatorname{Ext}}^{\,q}(F,A_X)_{\bar{x}}
+\simeq H^{q-2d}(\bar{Y},\bar{H}).\]
+Condition \((\mathrm{cdloc})_n\) then implies
+\(\underline{\operatorname{Ext}}^{\,q}(F,A_X)_{\bar{x}}=0\) for
+\(q-2d&gt;\dim\mathcal{O}_{Z,x}\). From the relations
+\[d=\operatorname{codim}_x(Y,X)\leq\dim\mathcal{O}_{X,x}
+\quad\text{(EGA IV 5.1.3)}\]
+and
+\[\dim\mathcal{O}_{Z,x}
+=\dim\mathcal{O}_{X,x}-\operatorname{codim}_x(Z,X)
+\quad\text{(EGA 0}_{\mathrm{IV}}\text{ 16.5.12 and IV 5.1.9)},\]
+we deduce
+\(\underline{\operatorname{Ext}}^{\,q}(F,A_X)_{\bar{x}}=0\) for
+\(q&gt;2\dim\mathcal{O}_{X,x}\), qed.</p>
+<p id="I.3.2.2"><u>Remark 3.2.2.</u> The bound obtained in (3.2.1)
+is the best possible. Indeed, let \(x\) be a point of \(X\) and \(Y\)
+the integral closed subprescheme of \(X\) having \(x\) as generic point.
+Since \(X\) satisfies condition (reg), there exists a regular open subset
+\(U\) of \(Y\) containing \(x\). And by the purity theorem, we have
+\[\underline{\operatorname{Ext}}^{\,2d}(A_U,A_X)|U
+\simeq(\mu_n)_U^{\otimes d},\quad
+\text{where }d=\dim\mathcal{O}_{X,x}=\operatorname{codim}(Y,X).\]</p>
+<div class="thm thm-plain corollary" id="I.3.2.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.2.3.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a regular prescheme of dimension
+  \(d\). If \(X\) is smooth over a field \(k\) of char. prime to \(n\), or
+  is excellent of characteristic zero, then \(X\) satisfies the conclusion
+  of (3.2.1) and we consequently have
+  \[\dim.\mathrm{q.inj}(A_X)\leq2d.\]</p></div>
+</div>
+<p><u>Proof</u>: When \(X\) is excellent of char. 0, or when \(k\)
+is perfect of char. prime to \(n\), and \(X\) smooth over \(k\), the hypotheses
+of (3.2.1) are satisfied by virtue of (3.1.1), (3.1.3) and (3.1.4). The
+conclusion is still valid if \(X\) is smooth over an arbitrary field \(k\),
+as one sees at once by base change
+\(\operatorname{Spec}(k')\longrightarrow\operatorname{Spec}(k)\), where \(k'\)
+is a perfect closure of \(k\) (SGA A VIII 1.1).</p>
+<div class="thm thm-plain lemma" id="I.3.2.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.2.4.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a prescheme satisfying the conclusion
+  of (3.2.1) and of dimension \(\leq d\). If there exists an integer \(N\) such that
+  \(X\) is of cohomological dimension \(\leq N\), we have
+  \[\dim.\mathrm{inj}(A_X)\leq2d+N.\]
+  If moreover, for every closed subset \(Y\) of \(X\),
+  \(\operatorname{codim}(Y,X)\geq p\) implies
+  \(\operatorname{cd}_L(Y)\leq N-2p\), then we have
+  \[\dim.\mathrm{inj}(A_X)\leq N.\]</p></div>
+</div>
+<p><u>Proof</u>: The first assertion follows at once from (1.5). For the
+second, we argue as in (1.5). We are reduced to proving, for \(F\)
+constructible on \(X\), the relation
+\(\operatorname{Ext}^i(X;F,A_X)=0\) for \(i&gt;N\). For this, we examine the
+spectral sequence
+\[E_2^{pq}=H^p(X;\underline{\operatorname{Ext}}^{\,q}(F,A_X))
+\;\Longrightarrow\;\operatorname{Ext}^{p+q}(X;F,A_X).\]
+By (3.2.1), the sheaves
+\(\underline{\operatorname{Ext}}^{\,2i}(F,A_X)\) and
+\(\underline{\operatorname{Ext}}^{\,2i-1}(F,A_X)\) are concentrated in
+codimension \(\geq i\). Hence \(E_2^{p,2i}=E_2^{p,2i-1}=0\) for
+\(p&gt;N-2i\) by hypothesis. Hence \(E_2^{pq}=0\) for \(p+q&gt;N\), whence
+the assertion.</p>
+<div class="thm thm-plain corollary" id="I.3.2.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.2.5.</span></div>
+  <div class="thm-body"><p>If \(X\) is a smooth prescheme of dimension \(d\)
+  over a separably closed field \(k\) of char. prime to \(n\), we have
+  \(\dim.\mathrm{inj}(A_X)=2d\).</p></div>
+</div>
+<p><u>Proof</u>: By (3.2.3) and (SGA A X 4.2), we are indeed within the
+conditions of application of (3.2.4) (note that the hypotheses of (SGA A X
+4.2) are satisfied by virtue of (SGA A X 2.1 and 3.2)), which implies
+\(\dim.\mathrm{inj}A_X\leq2d\). The relation
+\(\dim.\mathrm{inj}(A_X)=2d\) comes from the purity theorem (cf. 3.2.2):
+if \(x\) is a closed point of codim. \(d\) of \(X\), we have indeed
+\[\operatorname{Ext}^{2d}(x,A_X;A_X)
+=H_x^{2d}(A_X)\simeq\mu_n^{\otimes d}(k)\ne0.\]</p>
+<h3 id="I.3.3">3.3. Constructibility of the
+\(\underline{\operatorname{Ext}}^{\,i}(F,A_X)\)</h3>
+<div class="thm thm-plain proposition" id="I.3.3.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3.1</span></div>
+  <div class="thm-body"><p>Let \(X\) be a prescheme.</p>
+  <p>a) The following conditions are equivalent:</p>
+  <p>(i) for \(F\in\operatorname{ob}D_c^-(X)\) and
+  \(G\in\operatorname{ob}D_c^+(X)\),
+  \(R\underline{\operatorname{Hom}}(F,G)\in\operatorname{ob}D_c^+(X)\);</p>
+  <p>(i bis) for every pair \([F,G]\) of constructible \(A_X\)-Modules,
+  \(R\underline{\operatorname{Hom}}(F,G)\in\operatorname{ob}D_c^+(X)\),
+  i.e. the \(\underline{\operatorname{Ext}}^{\,i}(F,G)\) are constructible
+  for every \(i\);</p>
+  <p>(ii) for every open immersion \(i:U\longrightarrow X\) and every
+  constructible \(A_U\)-Module \(F\), \(R^pi_*(F)\) is constructible for
+  every \(p\);</p>
+  <p>(ii bis) for every immersion \(i:Y\longrightarrow X\) and every
+  constructible \(A_Y\)-Module \(F\), \(R^pi_*(F)\) is constructible for
+  every \(p\);</p>
+  <p>(ii ter) for every immersion \(i:Y\longrightarrow X\) and every
+  locally constant constructible \(A_Y\)-Module \(F\), \(R^pi_*(F)\) is
+  constructible for every \(p\);</p>
+  <p>(iii) for every finite morphism (resp. every closed immersion)
+  \(f:Y\longrightarrow X\), and every \(F\in\operatorname{ob}D_c^+(X)\),
+  \(R^!f(F)\in\operatorname{ob}D_c^+(Y)\).</p>
+  <p>b) These conditions are satisfied in the following two cases:</p>
+  <p>(i) \(\dim(X)\leq1\);</p>
+  <p>(ii) "resolution of singularities and purity are available on
+  \(X\)" (cf. 3.1.6 b)).</p></div>
+</div>
+<p><u>Proof</u>: The equivalence of (i) and (i bis) follows from the standard
+spectral sequence from the \(\operatorname{Ext}\) to the hyper
+\(\operatorname{Ext}\).</p>
+<p>(i bis) \(\Longrightarrow\) (ii). Let \(\bar{F}\) be a
+constructible \(A_X\)-Module extending \(F\), for example
+\(\bar{F}=i_!(F)\). By duality (SGA A XVIII 3.1.10), we have
+\[Ri_*(F)=Ri_*R\underline{\operatorname{Hom}}(A_U,i^*\bar{F})
+\simeq R\underline{\operatorname{Hom}}(i_!(A_U),\bar{F}),\]
+and we are done.</p>
+<p>(ii) \(\Longrightarrow\) (ii bis). Factor \(i\) as a closed immersion
+followed by an open immersion.</p>
+<p>(ii bis) \(\Longrightarrow\) (i bis). The question being local, we may
+assume \(X\) affine, and, by the usual dévissage (SGA A IX 2.5), we may
+restrict to checking (ii) for \(F=i_!(M)\), where
+\(i:Y\longrightarrow X\) is the immersion of a subprescheme, and \(M\) is
+a locally constant (constructible) \(A_Y\)-Module. By the projection
+formula (SGA A XVIII)
+\[R\underline{\operatorname{Hom}}(i_!(M),G)
+\simeq Ri_*R\underline{\operatorname{Hom}}(M,Ri^!(G))\]
+and a spectral sequence, we are reduced to proving that
+\(R\underline{\operatorname{Hom}}(M,Ri^!(G))
+\in\operatorname{ob}D_c^+(Y)\).</p>
+<p>Let us first show that \(Ri^!(G)\in\operatorname{ob}D_c^+(Y)\). After
+factoring \(i\) if necessary, we may assume \(Y\) closed. Let
+\(j:U=X-Y\) be the complementary immersion. Applying the functor
+\(R\underline{\operatorname{Hom}}(\ ,G)\) to the exact sequence
+\[0\longrightarrow A_{U,X}\longrightarrow A_X\longrightarrow A_Y
+\longrightarrow0\]
+we obtain a distinguished triangle
+\[\xymatrix@C=4em@R=2.5em{
+&amp; R\underline{\operatorname{Hom}}(A_{U,X},G) \ar[dl] &amp; \\
+R\underline{\operatorname{Hom}}(A_X,G) \ar[rr] &amp;&amp;
+R\underline{\operatorname{Hom}}(A_Y,G) \ar[ul]
+}\]
+Now we have \(R\underline{\operatorname{Hom}}(A_X,G)=G\). On the other hand,
+\(R\underline{\operatorname{Hom}}(A_{U,X},G)\simeq Rj_*j^!(G)\) belongs
+to \(D_c^+(X)\) by hypothesis. Hence
+\(R\underline{\operatorname{Hom}}(A_Y,G)\simeq i_*Ri^!(G)\) belongs to
+\(D_c^+(X)\). Resolving \(M\) on the left locally, for the étale topology,
+by free \(A_Y\)-Modules, we deduce from this, by a new dévissage, that
+\(R\underline{\operatorname{Hom}}(M,Ri^!(G))
+\in\operatorname{ob}D_c^+(Y)\), qed.</p>
+<p>(ii bis) \(\Longrightarrow\) (ii ter) is trivial.</p>
+<p>(ii ter) \(\Longrightarrow\) (ii). Let \(i:U\longrightarrow X\) be an
+open immersion, \(F\) a constructible \(A_U\)-Module. We must prove that
+\(Ri_*(F)\in\operatorname{ob}D_c^+(X)\). The question being local, we may
+assume \(X\) noetherian, and we proceed by noetherian induction on
+\(X\). We may assume \(U\ne\varnothing\), so there exists
+a nonempty open subset \(j:V\longrightarrow U\) of \(U\) such that \(j^*(F)\)
+is locally constant (SGA A IX 2.4). Let \(M\) be the mapping-cylinder of
+\(F\longrightarrow Rj_*j^*(F)\). Applying \(Ri_*\), we thus obtain a
+distinguished triangle
+\[\xymatrix@C=4em@R=2.5em{
+&amp; Ri_*(M) \ar[dl]_{(+1)} &amp; \\
+Ri_*(F) \ar[rr] &amp;&amp; Ri_*Rj_*j^*(F) \ar[ul]
+}\]
+Condition (ii ter) implies that we have
+\[Ri_*Rj_*j^*(F)\simeq R(ij)_*j^*(F)\in\operatorname{ob}D_c^+(X).\]
+We consequently have
+\[Rj_*j^*(F)\simeq i^*R(ij)_*j^*(F)\in\operatorname{ob}D_c^+(U).\]
+Hence \(M\in\operatorname{ob}D_c^+(U)\), since
+\(F\in\operatorname{ob}D_c^+(U)\). Moreover, the cohomology of \(M\) is
+supported in a closed subset \(Z\) of \(U\) distinct from \(U\). Applying
+the induction hypothesis to \(U\cap\bar{Z}\longrightarrow\bar{Z}\), we deduce
+that \(Ri_*(M)\in\operatorname{ob}D_c^+(X)\), and consequently that
+\(Ri_*(F)\in\operatorname{ob}D_c^+(X)\).</p>
+<p>The equivalence of conditions (i)–(ii ter) with condition (iii) is
+left to the reader (use 1.14).</p>
+<p>b) (i) By normalization, we reduce to the case where \(X\) is regular and
+we use purity (which will be proved in (5.1)).</p>
+<p>b) (ii) see 3.1.6 b).</p>
+<h3 id="I.3.4">3.4. The biduality theorem on regular preschemes</h3>
+<div class="thm thm-plain theorem" id="I.3.4.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">3.4.1.</span> (cf. [H] V 2.2.)</div>
+  <div class="thm-body"><p>Let \(X\) be a (locally noetherian) regular
+  prescheme of finite dimension. We suppose that \(X\) is strongly
+  desingularizable (3.1.5), satisfies conditions (reg) (3.1.1) and
+  \((\mathrm{cdloc})_n\) (3.1.3), and that the absolute purity theorem
+  (3.1.4) is true on every prescheme smooth over \(X\). Then \(A_X\) is
+  dualizing (1.6).</p></div>
+</div>
+<p><u>Proof</u>: We must prove that \(A_X\) satisfies
+conditions (i) to (iii) of (1.6). Condition (i) is satisfied by virtue of
+(3.2.1). Moreover \(A_X\) satisfies (ii) by virtue of (3.3.1 b)). There remains
+condition (iii). In other words, it remains to prove, by (1.7), that, for
+every constructible \(A_X\)-Module \(F\), the canonical homomorphism
+\(F\longrightarrow D_XD_XF\) (where we have set
+\(D_X=R\underline{\operatorname{Hom}}(\ ,A_X)\)) is an isomorphism. The
+question being local, we may assume \(X\) noetherian, and by dévissage
+(3.1.2 (iii bis)), we may restrict to the \(F\) of the form
+\(F=f_*i_!(A'_U)\), where \(i:U\longrightarrow Y\) is the inclusion of a regular open subset
+in an integral prescheme, \(f:Y\longrightarrow X\) is a finite morphism
+such that the generic point of \(Y\) is separable over its image,
+\(A'=\mathbb{Z}/\ell\mathbb{Z}\), \(\ell\) a prime divisor of \(n\).</p>
+<p>Since \(X\) is strongly desingularizable, there then exists (3.1.6) a
+proper birational morphism \(h:Y'\longrightarrow Y\), where \(Y'\) is
+regular, \(h\) induces an isomorphism of \(U'=h^{-1}(U)\) onto \(U\), and
+\(Y'-U'\) is a divisor with normal crossings (3.1.6). Thanks to the base
+change th. (cf. SGA A XVII) we have
+\[i_!(A'_U)\simeq Rh_*i'_!(A'_{U'}),\]
+where \(i'\) is the inclusion \(U'\longrightarrow Y'\), whence
+\[f_*i_!(A'_U)\simeq f_*Rh_*i'_!(A'_{U'})
+\simeq Rg_*i'_!(A'_{U'}),\]
+with \(g=fh\). By virtue of (1.11), it suffices to prove that the pair</p>
+<p>\((i'_!(A'_{U'}),R^!g(A_X))\) is bidualizing. Embedding
+\(Y'\) locally in a prescheme \(X'\) smooth over \(X\), and applying the purity theorem
+on \(X'\), we see that \(R^!g(A_X)\) is locally isomorphic to
+\(A_{Y'}\), up to translation. We are thus reduced to proving the following
+special case of (3.4.1):</p>
+<div class="thm thm-plain lemma" id="I.3.4.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.4.2</span></div>
+  <div class="thm-body"><p>Let \(X\) be a locally noetherian regular
+  prescheme on which the absolute purity theorem is true (3.1.4). Let
+  \(Y=Y_1\cup\cdots\cup Y_p\) be a divisor with strict normal crossings
+  on \(X\) (3.1.6), and let \(U=X-Y\). Then the pair
+  \((A'_{U,X},A_X)\) is bidualizing (1.4).</p></div>
+</div>
+<p><u>Proof</u>: Thanks to the exact sequence
+\[0\longrightarrow A'_{U,X}\longrightarrow A'_X
+\longrightarrow A'_Y\longrightarrow0,\]
+it amounts to the same to check that the pair \((A'_Y,A_X)\) is bidualizing.
+We argue by induction on \(p\).</p>
+<p>a) \(p=1\). Denote by \(i\) the immersion \(Y\longrightarrow X\). By (1.11),
+it suffices to check that \((A'_Y,R^!i(A_X))\) is bidualizing. Now, by virtue
+of the purity theorem,
+\[R^!i(A_X)\simeq(\mu_n)_Y^{\otimes-1}[-2].\]
+Consequently, the canonical homomorphism
+\(A'_Y\longrightarrow D_YD_Y(A'_Y)\) is an isomorphism, as one checks
+trivially stalk by stalk (Pontryagin duality for
+\(A\)-modules).</p>
+<p>b) \(p\geq2\). Set \(Y'=Y_1\cup\cdots\cup Y_{p-1}\). We have the exact
+sequence
+\[0\longrightarrow A'_{(Y-Y'),X}\longrightarrow A'_Y
+\longrightarrow A'_{Y'}\longrightarrow0.\]
+The pair \((A'_{Y'},A_X)\) being bidualizing by the induction hypothesis,
+we are reduced by the five lemma to checking biduality for
+\((A'_{(Y-Y'),X},A_X)\). Now, we again have an exact sequence:
+\[0\longrightarrow A'_{(Y-Y'),X}\longrightarrow A'_{Y_p}
+\longrightarrow A'_{Y_p\cap Y'}\longrightarrow0.\]
+Since \((A'_{Y_p},A_X)\) is bidualizing, we must therefore check that the same is
+true of \((A'_{Y_p\cap Y'},A_X)\). Applying (1.11) and purity
+once more, we are finally reduced to checking biduality for
+\((A'_{Y_p\cap Y'},A_{Y_p})\) on \(Y_p\), and we are done by the induction
+hypothesis.</p>
+<div class="thm thm-plain corollary" id="I.3.4.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.4.3</span></div>
+  <div class="thm-body"><p>Let \(S\) be a noetherian regular
+  excellent prescheme of characteristic zero. Then \(A_S\) is dualizing. Moreover,
+  if \(f:X\longrightarrow S\) is a morphism of finite type,
+  \(R^!f(A_S)\) is dualizing.</p></div>
+</div>
+<p><u>Proof</u>: The first assertion follows from the fact that \(S\) satisfies the
+hypotheses of (3.4.1) (see 3.1). For the second, we must first check
+that \(R^!f(A_S)\) is of finite quasi-injective dimension. For this, we cover
+\(S\) by a finite number of affine open subsets \(S_i\) such that
+\(X_i=f^{-1}(S_i)\) is a finite union of affine open subsets \(X_{ij}\) embedded
+as closed subpreschemes in preschemes \(X'_{ij}\) smooth of finite dimension over \(S_i\).
+From (3.2.3) and (1.6), we then deduce that
+\[\dim.\mathrm{q.inj}(R^!f(A_S))\leq2\sup(\dim X'_{ij}).\]
+It remains to check conditions (ii) and (iii) of (1.7). Since these
+are of a local nature on \(X\) for the étale topology, we may assume
+that \(f\) factors as \(f=f'i\), where \(f':X'\longrightarrow S\) is a
+smooth morphism of relative dimension \(d\) and \(i:X\longrightarrow X'\)
+a closed immersion. We have
+\[R^!f(A_S)\simeq R^!i\,R^!f'(A_S).\]
+Now \(R^!f'(A_S)\) is locally isomorphic to \(A_{X'}\) (up to translation
+by \(2d\)), hence dualizing by virtue of the first assertion. Consequently, by
+virtue of (1.15), \(R^!f(A_S)\) is dualizing, hence in particular satisfies
+conditions (ii) and (iii) of (1.7), qed.</p>
+<div class="thm thm-plain corollary" id="I.3.4.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.4.4</span></div>
+  <div class="thm-body"><p>Let \(k\) be a field, and let
+  \(f:X\longrightarrow S=\operatorname{Spec}(k)\) be a morphism locally
+  of finite type, with \(\dim(X)\leq2\). Then \(R^!f(A_S)\) is
+  dualizing.</p></div>
+</div>
+<p><u>Proof</u>: Replacing \(k\) if necessary by its perfect closure,
+a harmless operation for the étale topology (VIII 1.1), we may assume
+\(k\) perfect. We cover \(X\) by affine open subsets \(X_i\) of finite
+type over \(k\). Since \(\dim(X_i)\leq2\), \(X_i\) is finite over a \(X'_i\)
+smooth over \(S\) and of dimension \(\leq2\) (normalization lemma). By
+(1.15) we are then reduced to the case where \(f\) is smooth, hence
+\(R^!f(A_S)\simeq A_X[2d]\) (locally), i.e. to showing that in this case
+\(A_X\) is dualizing; but this follows from (3.4.1), since the hypotheses
+are indeed satisfied (see 3.1).</p>
+<p id="I.3.4.5"><u>Remark 3.4.5.</u> We shall see below that if \(X\) is
+regular of dimension \(\leq1\), \(A_X\) is dualizing.</p>
+<section id="footnotes"><ol><li id="I-fn5">(Added in 1977) or, by a
+recent result of G. Ofer, if \(X\) is excellent, regular, and of
+dimension 2. <a class="backref" href="#I-fn5ref">↩</a></li><li id="I-fn6">(Added in 1977) more
+generally, if \(X\) is excellent noetherian of dimension \(\leq2\),
+by H. Hironaka, <i>Desingularization of excellent surfaces</i>,
+notes by B. Bennett, Bowdoin college, 1967 (to be supplemented if necessary
+by H. Hironaka, <i>Certain numerical characters of singularities</i>,
+J. of Math. of Kyoto Univ., 10, 1970, p. 151–187). <a class="backref" href="#I-fn6ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#I-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

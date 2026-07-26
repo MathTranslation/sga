@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 2. Projective and inductive limits — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 2. Projective and inductive limits. Let C be a \mathcal{U}-category and I a small category. Let us denote by \mathrm{Fonct}(I,C) the category of functors from I to C. The category…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/I-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 2. Projective and inductive limits — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 2. Projective and inductive limits. Let C be a \mathcal{U}-category and I a small category. Let us denote by \mathrm{Fonct}(I,C) the category of functors from I to C. The category…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/I-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 2. Projective and inductive limits — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/I-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/I-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.2">2. Projective and inductive limits</h2>
+<p>Let \(C\) be a \(\mathcal{U}\)-category and \(I\) a small category. Let us denote by \(\mathrm{Fonct}(I,C)\) the
+category of functors from \(I\) to \(C\). The category \(\mathrm{Fonct}(I,C)\) is a \(\mathcal{U}\)-category.
+To every object \(X\) of \(C\) let us associate the subcategory \(\underline{X}\) of \(C\) having as sole object the object
+\(X\) and as sole arrow the identity of \(X\). Let us denote by \(i_X : \underline{X} \to C\) the inclusion
+functor. There exists one and only one functor \(e_X : I \to \underline{X}\), and we will denote by
+\(k_X : I \to C\) the functor \(i_X \circ e_X\). (One says that \(k_X\) is the constant functor with value
+\(X\)). The correspondence \(X \mapsto k_X\) is visibly functorial in \(X\), which allows us
+to define, for every functor \(G : I \to C\), the presheaf
+\[
+X \mapsto \mathrm{Hom}_{\mathrm{Fonct}(I,C)}(k_X, G).
+\]</p>
+<div class="thm thm-remark definition" id="I.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>One calls <em>projective limit of \(G\)</em> and denotes by \(\varprojlim_I G\) the
+presheaf:
+\[
+X \mapsto \mathrm{Hom}_{\mathrm{Fonct}(I,C)}(k_X, G) .
+\]
+When the presheaf \(\varprojlim_I G\) is representable, one denotes again by \(\varprojlim_I G\)
+an object of \(C\) that represents it. The object \(\varprojlim_I G\) is thus defined only up to isomorphism.
+When no confusion results, one uses the abbreviated notation \(\varprojlim G\).</p></div>
+</div>
+<p>For variable \(G\), \(\varprojlim G\) is a functor from the category \(\mathrm{Fonct}(I,C)\) with values
+in \(\widehat{C}\).</p>
+<h3 id="I.2.1.1">2.1.1.</h3>
+<p>One likewise defines, by symmetry (reversing the direction of the arrows in \(C\)), the
+<em>inductive limit</em> of a functor: it is a covariant functor on \(C\) with values in the
+category of \(\mathcal{U}\)-sets. We will use the notations \(\varinjlim_I G\) or else \(\varinjlim G\).</p>
+<p>One will note that products, fibre products, and kernels are projective limits. Likewise
+sums, amalgamated sums, and cokernels are inductive limits.</p>
+<div class="thm thm-remark definition" id="I.2.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body">
+  <p>Let \(I\) and \(C\) be two categories and \(G : I \to C\) a functor. One says that the
+projective limit of \(G\) is <em>representable</em> if there exists a universe \(\mathcal{U}\) such that:</p>
+  <p>1) The category \(I\) is \(\mathcal{U}\)-small.</p>
+  <p>2) The category \(C\) is a \(\mathcal{U}\)-category.</p>
+  <p>3) The presheaf \(\varprojlim G\) with values in the category of \(\mathcal{U}\)-sets is
+representable.</p>
+  </div>
+</div>
+<p>It follows from section 1 that the object \(\varprojlim G\) representing the presheaf \(\varprojlim G\) does
+not depend, up to isomorphism, on the universe \(\mathcal{U}\). Let us also note that there exists a smallest
+universe \(\mathcal{U}'\) possessing the properties (1) and (2), and that the presheaf \(\varprojlim G\) is
+necessarily with values in the category of \(\mathcal{U}'\)-sets.</p>
+<h3 id="I.2.2.1">2.2.1.</h3>
+<p>Let \(I\) and \(C\) be two categories. One says that the <em>\(I\)-projective limits in \(C\)
+are representable</em> if for every functor \(G : I \to C\), the projective limit of \(G\) is
+representable. Finally, let \(C\) be a category and \(\mathcal{U}\) a universe. One says that the
+<em>\(\mathcal{U}\)-projective limits in \(C\) are representable</em> if for every \(\mathcal{U}\)-small category \(I\)
+and every functor \(G : I \to C\), the projective limit of \(G\) is representable.</p>
+<div class="thm thm-plain proposition" id="I.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a category and \(\mathcal{U}\) a non-empty universe. The following
+assertions are equivalent:</p>
+  <p>i) The \(\mathcal{U}\)-projective limits in \(C\) are representable.</p>
+  <p>ii) Products indexed by a small set are representable, and the kernels of
+pairs of arrows are representable.</p>
+  <p>iii) Products indexed by a small set are representable, and the fibre
+products are representable.</p>
+  </div>
+</div>
+<p>Proof. It suffices to note that there exists an isomorphism functorial in \(G\)
+\[
+\varprojlim G \simeq \mathrm{Ker}\left( \prod_{i\in\mathrm{ob}(I)} G(i) \rightrightarrows \prod_{u\in\mathrm{Fl}(I)} G(\mathrm{but}(u))\right),
+\]
+the pair of arrows being defined by the morphisms
+\[
+\prod_{i\in\mathrm{ob}(I)} G(i) \xrightarrow{\ \mathrm{pr}_{\mathrm{but}(u)}\ } G(\mathrm{but}(u))
+\]
+\[
+\prod_{i\in\mathrm{ob}(I)} G(i) \xrightarrow{\ \mathrm{pr}_{\mathrm{source}(u)}\ } G(\mathrm{source}(u)) \xrightarrow{\ G(u)\ } G(\mathrm{but}(u)) .
+\]
+Moreover, it is clear that \(\mathrm{Ker}\bigl(X \underset{v}{\overset{u}{\rightrightarrows}} Y\bigr) = X \underset{X\times Y}{\times} X\), the two
+morphisms from \(X\) to \(X\times Y\) being \(\mathrm{id}_X\times u\) and \(\mathrm{id}_X\times v\).</p>
+<h3 id="I.2.3.1">2.3.1.</h3>
+<p>There obviously exist analogous definitions and assertions for inductive
+limits, which we will not make explicit. Likewise for <em>finite</em> projective and
+inductive limits (i.e. relative to a finite category \(I\)).</p>
+<div class="thm thm-plain corollaire" id="I.2.3.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.3.2</span></div>
+  <div class="thm-body"><p>Let us denote by \(\mathcal{U}\)-Ens the category of \(\mathcal{U}\)-sets and by \(\mathcal{U}\)-Ab
+the category of abelian group objects of \(\mathcal{U}\)-Ens. The \(\mathcal{U}\)-projective and
+inductive limits in \(\mathcal{U}\)-Ens and in \(\mathcal{U}\)-Ab are representable.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.2.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3.3</span></div>
+  <div class="thm-body"><p>Let \(I\) be a small category, \(F : I \to \mathcal{U}\text{-Ens}\) a functor and
+\(G \subset \mathrm{ob}\, I\) a small set of objects of \(I\) such that for every object \(X\) of \(I\) there exists
+an object \(Y \in G\) and a morphism \(Y \to X\) (resp. \(X \to Y\)). Then \(\varprojlim_I F\) (resp.
+\(\varinjlim_I F\)) is representable and one has \(\mathrm{card}(\varprojlim_I F) \leq \prod_{Y\in G} \mathrm{card}(F(Y))\)
+(resp. \(\mathrm{card}(\varinjlim_I F) \leq \sum_{Y\in G} \mathrm{card}(F(Y))\)).</p></div>
+</div>
+<p>Proof. One verifies immediately that \(\varprojlim_I F\) (resp. \(\varinjlim_I F\)) is isomorphic
+to a subobject (resp. a quotient of \(\prod_{Y\in G} F(Y)\) (resp. \(\coprod_{Y\in G} F(Y)\)));
+whence the proposition.</p>
+<div class="thm thm-remark definition" id="I.2.4.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.4.1</span></div>
+  <div class="thm-body"><p>Let \(C\) be a category in which the finite projective (resp.
+inductive) limits are representable and \(u : C \to C'\) a functor. One says that \(u\) is
+<em>left exact</em> (resp. <em>right exact</em>) if it "commutes" with finite projective (resp.
+inductive) limits. A functor that is left and right exact is called an <em>exact functor</em>.</p></div>
+</div>
+<h3 id="I.2.4.2">2.4.2.</h3>
+<p>It follows from 2.3 that, for a functor to be exact, it is necessary and sufficient that it
+transform the final object (= empty product) into the final object, the product of two objects into the
+product of the two image objects, and the kernel of a pair of two arrows into the kernel of the
+image pair, or again, that it transform the final object into the final object and the fibre
+products into fibre products. (One assumes that in \(C\) the finite \(\varprojlim\) are representable.)</p>
+<h3 id="I.2.5.0">2.5.0.</h3>
+<p>Let \(I, J\) and \(C\) be three categories, \(G : I \times J \to C\) a functor (i.e. a
+functor from \(I\) with values in the category of functors from \(J\) to \(C\)). Suppose that the
+projective limits of the functors
+\[
+G_i : J \to C \qquad i \in \mathrm{ob}(I)
+\]
+\[
+j \mapsto G(i \times j)
+\]
+are representable, and that the functor:
+\[
+i \mapsto \varprojlim G_i
+\]
+admits a representable projective limit. It is clear that then the functor \(G\) admits a
+representable projective limit and that one has a canonical isomorphism:
+\[
+\varprojlim_{I\times J} G \xrightarrow{\ \sim\ } \varprojlim_I \varprojlim_J G_i,
+\]
+and that consequently one has a canonical isomorphism
+\[
+\varprojlim_I \varprojlim_J G_i \xrightarrow{\ \sim\ } \varprojlim_J \varprojlim_I G_j .
+\]
+We will say in what follows, more briefly, that projective limits commute with projective
+limits. One sees likewise that inductive limits commute with inductive limits.
+But it is not true in general that inductive limits commute with projective
+limits.</p>
+<div class="thm thm-remark definition" id="I.2.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a category with representable fibre products, \(I\) a category,
+\(G : I \to C\) a functor, \(g : G \to X\) a morphism from \(G\) to an object of \(C\) (i.e. a
+morphism from \(G\) to the constant functor associated with \(X\)), \(m : Y \to X\) a morphism of
+\(C\). Let \(G \times_X Y : I \to C\) be the functor
+\[
+i \mapsto G(i) \times_X Y .
+\]
+One says that the inductive limit of \(G\) is <em>universal</em> if for every object \(X\), every
+morphism \(g : G \to X\), every morphism \(m : Y \to X\),</p>
+  <p>a) the inductive limit of the functor \(G \times_X Y\) is representable,</p>
+  <p>b) the canonical morphism \(\varinjlim(G \times_X Y) \to (\varinjlim G) \times_X Y\) is an
+isomorphism.</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="I.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{U}\) be a universe. The inductive limits in \(\mathcal{U}\)-Ens that are
+representable (in particular, the \(\mathcal{U}\)-inductive limits (2.2.1) in \(\mathcal{U}\)-Ens) are
+universal.</p></div>
+</div>
+<p>We will also use another commutation result between projective and inductive
+limits, which we now present.</p>
+<div class="thm thm-remark definition" id="I.2.7">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body">
+  <p>A category \(I\) is <em>pseudo-filtered</em> when it possesses the following
+properties:</p>
+  <p>PS 1) Every diagram of the form:
+  \[
+  \xymatrix{ &amp; j \\ i \ar[ur] \ar[dr] &amp; \\ &amp; j' }
+  \]
+  can be inserted into a commutative diagram:
+  \[
+  \xymatrix{ &amp; j \ar[dr] &amp; \\ i \ar[ur] \ar[dr] &amp; &amp; k \\ &amp; j' \ar[ur] &amp; }
+  \]</p>
+  <p>PS 2) Every diagram of the form:
+  \[
+  \xymatrix{ i \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; j }
+  \]
+  can be inserted into a diagram:
+  \[
+  \xymatrix{ i \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; j \ar[r]^-{w} &amp; k }
+  \]
+  such that
+  \[
+  w \circ u = w \circ v .
+  \]</p>
+  </div>
+</div>
+<p>A category \(I\) is said to be <em>filtered</em> if it is pseudo-filtered, non-empty and connected,
+i.e. if any two objects of \(I\) can be joined by a chain of arrows (one
+imposes no condition on the direction of the arrows); this also means, in the presence of
+PS 2, that \(I \neq \varnothing\) and that for two objects \(a, b\) of \(I\), there always exist an object \(c\)
+of \(I\) and arrows \(a \to c\) and \(b \to c\). One also says that a category \(I\) is <em>cofiltered</em> if
+\(I^\circ\) is filtered.</p>
+<div class="thm thm-remark exemple" id="I.2.7.1">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">2.7.1</span></div>
+  <div class="thm-body"><p>If in \(I\) the amalgamated sums (resp. the sums of two objects)
+and the cokernels of double arrows are representable, then \(I\) is pseudo-filtered
+(resp. filtered).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.2.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{U}\) be a universe. The filtered \(\mathcal{U}\)-inductive limits in
+\(\mathcal{U}\)-Ens commute with finite projective limits.</p></div>
+</div>
+<p>One reduces immediately to proving that the filtered \(\mathcal{U}\)-limits commute with
+fibre products. The proof is left to the reader. One may use the description
+of the limit given by the</p>
+<div class="thm thm-plain lemme" id="I.2.8.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.8.1</span></div>
+  <div class="thm-body">
+  <p>Let \(I\) be a small filtered category, \(i \mapsto X_i\) a functor from \(I\) to
+\(\mathcal{U}\)-Ens. On the sum set \(\coprod_{i\in\mathrm{ob}(I)} X_i\), let \(R\) be the relation:</p>
+  <p>(R) Two elements \(x_i \in X_i\) and \(x_j \in X_j\) are related if there exists an object
+\(k \in \mathrm{ob}(I)\) and two morphisms \(u : i \to k\) and \(v : j \to k\) such that the images in \(X_k\)
+of \(x_i\) and of \(x_j\) under the transition maps \(u\) and \(v\) respectively are equal.</p>
+  <p>Then:</p>
+  <p>1) \(R\) is an equivalence relation.</p>
+  <p>2) The quotient \(\coprod_{i\in\mathrm{ob}(I)} X_i / R\) is canonically isomorphic to \(\varinjlim_I X_i\).</p>
+  <p>3) Two elements \(x_i \in X_i\) and \(x_j \in X_j\) are respectively equivalent, under \(R\),
+to two elements of one and the same \(X_k\).</p>
+  <p>4) For every \(i \in \mathrm{ob}(I)\), two elements \(\alpha\) and \(\beta\) of \(X_i\) are equivalent
+under \(R\) if and only if there exists a morphism \(u : i \to j\) such that \(u(\alpha) = u(\beta)\).</p>
+  </div>
+</div>
+<p>Assertion 1) follows from (PS 1) (2.7). To prove 2), one verifies that
+\(\coprod_{i\in\mathrm{ob}(I)} X_i / R\) possesses the universal property of the inductive limit (one
+uses only (PS 1)). Assertion 3) follows from the fact that \(I\) is connected. Assertion 4)
+follows from (PS 2).</p>
+<div class="thm thm-plain corollaire" id="I.2.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Let \(\gamma\) be a species of algebraic structure "defined by finite
+projective limits". (The reader is asked to give a mathematical meaning to the preceding
+sentence. Let us only note that the structures of groups, abelian groups, rings,
+modules, etc... are such structures). Let us denote by \(\mathcal{U}\text{-}\gamma\) the category of
+\(\gamma\)-objects of \(\mathcal{U}\)-Ens. The functor that to each object of \(\mathcal{U}\text{-}\gamma\) associates the underlying set
+commutes with filtered \(\mathcal{U}\)-limits. Consequently the filtered \(\mathcal{U}\)-limits in
+\(\mathcal{U}\text{-}\gamma\) commute with finite projective limits.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="I.2.10">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>The pseudo-filtered \(\mathcal{U}\)-limits in \(\mathcal{U}\)-Ab commute with finite
+projective limits.</p></div>
+</div>
+<p>(One reduces to filtered limits by decomposing the index category into
+connected components).</p>
+<p>Let us now note a result that we will use constantly: Let \(C\) and \(C'\) be
+two \(\mathcal{U}\)-categories, \(u\) and \(v\) two functors \(C \underset{u}{\overset{v}{\rightleftarrows}} C'\), \(u\) <em>left adjoint</em> of \(v\).
+Let us recall that this means that there exists an isomorphism between the bifunctors with values
+in \(\mathcal{U}\)-Ens:
+\[
+\mathrm{Hom}_{C'}(u(X),X') \xrightarrow{\ \sim\ } \mathrm{Hom}_C(X,v(X')) .
+\]</p>
+<div class="thm thm-plain proposition" id="I.2.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>The functor \(u\) commutes with representable inductive limits; the
+functor \(v\) commutes with representable projective limits.</p></div>
+</div>
+<p>This assertion means that for every category \(I\) and every functor \(G : I \to C'\) such
+that the projective limit of \(G\) is representable, the functor \(v \circ G\) admits a
+representable projective limit and one has a canonical isomorphism:
+\[
+v(\varprojlim G) \longrightarrow \varprojlim(v \circ G) .
+\]
+The reader will make explicit for himself the assertion concerning the functor \(u\).</p>
+<p>Let us finally point out a computation of projective limits in the case where the index category
+admits products.</p>
+<div class="thm thm-plain proposition" id="I.2.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body">
+  <p>Let \(I\) and \(C\) be two categories, \(\mathcal{V}\) a universe. Suppose that the
+\(\mathcal{V}\)-projective limits in \(C\) are representable and that there exists in \(I\) a family
+of objects \((i_\alpha)_{\alpha\in A}\), where \(A\) is an element of \(\mathcal{V}\), such that:</p>
+  <p>1) the products \(i_\alpha \times i_\beta\) are representable for every pair \((\alpha,\beta) \in A\times A\),</p>
+  <p>2) every object of \(I\) maps into at least one of the \(i_\alpha\).</p>
+  <p>Then for every contra-functor \(F\) from \(I\) to \(C\)
+  \[
+  F : I^\circ \to C,
+  \]
+  the projective limit of \(F\) exists and there exists an isomorphism functorial in \(F\):
+  \[
+  \varprojlim F \xrightarrow{\ \sim\ } \mathrm{Ker}\left( \prod_{\alpha\in A} F(i_\alpha) \rightrightarrows \prod_{(\alpha,\beta)\in A\times A} F(i_\alpha \times i_\beta)\right),
+  \]
+  the two arrows being defined by the projections of the products \(i_\alpha \times i_\beta\) onto the
+factors.</p>
+  </div>
+</div>
+<nav class="pager"><span><a href="I-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

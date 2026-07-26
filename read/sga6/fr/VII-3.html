@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VII · 3. Calcul du K&#x27; d&#x27;un schéma éclaté — SGA 6</title>
+<meta name="description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VII, 3. Calcul du K&#x27; d&#x27;un schéma éclaté. 3.1. Dans ce paragraphe, on désigne par i:Y\longrightarrow X une immersion fermée régulière. On note X&#x27; le schéma obtenu en faisant…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/fr/VII-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/VII-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/VII-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/VII-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VII · 3. Calcul du K&#x27; d&#x27;un schéma éclaté — SGA 6">
+<meta property="og:description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VII, 3. Calcul du K&#x27; d&#x27;un schéma éclaté. 3.1. Dans ce paragraphe, on désigne par i:Y\longrightarrow X une immersion fermée régulière. On note X&#x27; le schéma obtenu en faisant…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/fr/VII-3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VII · 3. Calcul du K' d'un schéma éclaté — SGA 6","url":"https://grothendiecksga.com/read/sga6/fr/VII-3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 6 — Théorie des intersections et théorème de Riemann-Roch","url":"https://grothendiecksga.com/read/sga6/fr/","author":"A. Grothendieck et al."},"author":"Pierre BERTHELOT"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 6</a> › Exposé VII</nav>
+<main>
+<h2 id="VII.3">3. Calcul du \(K'\) d'un schéma éclaté</h2>
+<p><strong>3.1.</strong> Dans ce paragraphe, on désigne par \(i:Y\longrightarrow X\) une immersion fermée régulière. On note \(X'\) le schéma obtenu en faisant éclater \(Y\), et \(Y'=Y\times_X X'\).</p>
+<p>On sait (EGA II 8.1.8) que \(Y'\) est un sous-schéma fermé de \(X'\) défini par un idéal de \(\mathcal O_{X'}\) canoniquement isomorphe à \(\mathcal O_{X'}(1)\) ; l'immersion \(j:Y'\longrightarrow X'\) étant définie par un idéal inversible, est une immersion fermée régulière de codimension 1. On note \(J\) l'idéal de \(\mathcal O_X\) qui définit \(Y\), et \(J'\) l'idéal de \(\mathcal O_{X'}\) qui définit \(Y'\) ; on a donc \(J'=J.\mathcal O_{X'}\mathrel{\widetilde\longrightarrow}\mathcal O_{X'}(1)\). Enfin, on note \(f:X'\longrightarrow X\), et \(g:Y'\longrightarrow Y\) les morphismes structuraux. On a donc le diagramme commutatif :</p>
+<div class="display-formula">\[(3.1.1)\qquad \begin{CD}Y' @&gt;{j}&gt;&gt; X'\\ @V{g}VV @VV{f}V\\ Y @&gt;{i}&gt;&gt; X.\end{CD}\]</div>
+<p>Par définition, \(X'=\operatorname{Proj}(S)\), où \(S=\bigoplus_{n\geq0}J^n\). Par suite, on a :</p>
+<div class="display-formula">\[Y'=\operatorname{Proj}(i^*(S))=\operatorname{Proj}\!\left((\bigoplus_{n\geq0}J^n)\otimes_{\mathcal O_X}(\mathcal O_X/J)\right)=\operatorname{Proj}(\bigoplus_{n\geq0}J^n/J^{n+1}).\]</div>
+<p>Or, \(i\) étant régulière, \(\bigoplus_{n\geq0}J^n/J^{n+1}\mathrel{\widetilde\longrightarrow}\operatorname{Sym}_{\mathcal O_Y}(J/J^2)\) (1.3). On note \(N\) le faisceau conormal \(J/J^2\) ; on a donc :</p>
+<div class="display-formula">\[Y'\mathrel{\widetilde\longrightarrow}\mathbf P(N).\]</div>
+<p>Sur \(Y'\), on peut écrire la suite exacte :</p>
+<div class="display-formula">\[(3.1.2)\qquad 0\longrightarrow F\longrightarrow g^*(N)\longrightarrow\mathcal O_{Y'}(1)\longrightarrow0.\]</div>
+<p>On remarque que \(\mathcal O_{Y'}(1)=j^*(\mathcal O_{X'}(1))=J'/J'^2\) ; c'est donc le faisceau conormal de l'immersion \(j\), et on le notera \(L\).</p>
+<div class="thm thm-plain lemma" id="VII.3.2"><div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.2.</span></div><div class="thm-body"><p>Avec les hypothèses et les notations de 3.1, on a les isomorphismes suivants :</p>
+<p>i) \(\forall i\geq0,\quad \operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}\bigwedge^i\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\) ;</p>
+<p>ii) \(\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}F\).</p></div></div>
+<p>i) Comme \(\mathcal O_Y\) peut se résoudre localement par un complexe de Koszul, l'algèbre graduée \(\bigoplus_{i\geq0}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\) est alternée (2.2). Il existe donc un homomorphisme d'algèbres et un seul :</p>
+<div class="display-formula">\[(3.2.1)\qquad \bigwedge \operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\longrightarrow\bigoplus_{i\geq0}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y),\]</div>
+<p>prolongeant l'injection de \(\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\) dans \(\bigoplus_{i\geq0}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\). Il suffit de vérifier localement que c'est un isomorphisme.</p>
+<p>On peut donc se placer sur un ouvert affine \(U=\operatorname{Spec}(A)\) de \(X\), \(Y\) étant défini par un idéal \(J\) de \(A\), et se donner un homomorphisme régulier \(u:E\longrightarrow A\), définissant \(J\), avec \(E=(A)^d\). Soient \(f_1,\ldots,f_d\) les images d'une base de \(E\).</p>
+<p>Dans \(\bigoplus_{n\geq0}J^n\), nous noterons, pour \(m\leq p\), \(x^{(m)}\) l'élément \(x\) de \(J^p\) considéré comme étant de degré \(m\). On peut se restreindre à l'ouvert \(V\) de \(X'\) où l'élément \(f_1^{(1)}\) par exemple est inversible.</p>
+<p>Les \(\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\) sont les faisceaux d'homologie du complexe \(K_\bullet(u)\otimes_{\mathcal O_X}\mathcal O_{X'}\). Pour étudier ce complexe sur \(V\), on fait le changement de base suivant dans \(E'=E\otimes_A\Gamma(V,\mathcal O_{X'})\) : si \(e_1,\ldots,e_d\) est la base donnée de \(E\), on pose :</p>
+<div class="display-formula">\[e'_1=e_1\ ;\qquad \text{pour }i\ne1,\quad e'_i=e_i-(f_i^{(1)}/f_1^{(1)})e_1.\]</div>
+<p>Posons \(A'=\Gamma(V,\mathcal O_{X'})\) ; la différentielle du complexe \(K_\bullet(u)\otimes_AA'\) est donnée par</p>
+<div class="display-formula">\[d(e'_1)=f_1^{(0)}\ ;\qquad \text{pour }i\ne1,\quad d(e'_i)=0.\]</div>
+<p>En prenant pour base de \(\bigwedge^k(E')\) les éléments \(e'_{i_1}\wedge\cdots\wedge e'_{i_k}\), avec \(i_1&lt;\cdots&lt;i_k\), on trouve donc :</p>
+<div class="display-formula">\[
+\begin{aligned}
+d(a.e'_{i_1}\wedge\cdots\wedge e'_{i_k})&amp;=0 &amp;&amp;\text{si }i_1\ne1\ ;\\
+d(a.e'_{i_1}\wedge\cdots\wedge e'_{i_k})&amp;=af_1^{(0)}.e'_{i_2}\wedge\cdots\wedge e'_{i_k} &amp;&amp;\text{si }i_1=1.
+\end{aligned}\]</div>
+<p>En notant \(E''\) le sous-module de \(E'\) engendré par \(e'_2,\ldots,e'_d\), on voit donc que l'image de \(d:\bigwedge^kE'\longrightarrow\bigwedge^{k-1}E'\) est \(f_1^{(0)}\bigwedge^{k-1}E''\).</p>
+<p>Par ailleurs, \(f_1^{(0)}\) est régulier dans \(A'\), car sur \(V\) l'idéal inversible \(J'\) est défini par l'équation \(f_1^{(0)}\). Le noyau de \(d:\bigwedge^kE'\longrightarrow\bigwedge^{k-1}E'\) est donc \(\bigwedge^kE''\). Par suite, le \(k\)-ième groupe d'homologie de \(K_\bullet(u)\otimes_AA'\) est \(\bigwedge^kE''/f_1^{(0)}\bigwedge^kE''\) ; on trouve donc sur \(V\) des isomorphismes :</p>
+<div class="display-formula">\[(3.2.2)\qquad
+\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)
+\mathrel{\widetilde\longrightarrow}
+(\mathcal O_{X'}/f_1^{(0)}\mathcal O_{X'})\otimes_{\mathcal O_{X'}}\bigwedge^i(\mathcal O_{X'})^{d-1}
+\mathrel{\widetilde\longrightarrow}\bigwedge^i(\mathcal O_{Y'})^{d-1}.\]</div>
+<p>En particulier, on trouve pour \(i=1\) :</p>
+<div class="display-formula">\[\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}(\mathcal O_{Y'})^{d-1}.\]</div>
+<p>Par suite, on a pour tout \(i\) :</p>
+<div class="display-formula">\[(3.2.3)\qquad \operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}\bigwedge^i\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y).\]</div>
+<p>Or d'après 2.2, l'isomorphisme :</p>
+<div class="display-formula">\[\bigwedge(\mathcal O_{Y'})^{d-1}\mathrel{\widetilde\longrightarrow}\bigoplus_{i\geq0}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\]</div>
+<p>défini par les isomorphismes (3.2.2) est un isomorphisme d'algèbres. Il en est donc de même pour l'isomorphisme :</p>
+<div class="display-formula">\[\bigwedge\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}\bigoplus_{i\geq0}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\]</div>
+<p>défini par les isomorphismes (3.2.3). Pour des raisons d'unicité, c'est alors la restriction à \(V\) de l'homomorphisme (3.2.1), et ce dernier est donc un isomorphisme.</p>
+<p>ii) On considère la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow J\longrightarrow\mathcal O_X\longrightarrow\mathcal O_Y\longrightarrow0,\]</div>
+<p>et la suite exacte des Tor obtenue par tensorisation avec \(\mathcal O_{X'}\) :</p>
+<div class="display-formula">\[0\longrightarrow\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\longrightarrow J\otimes_{\mathcal O_X}\mathcal O_{X'}\longrightarrow\mathcal O_{X'}\longrightarrow\mathcal O_{Y'}\longrightarrow0.\]</div>
+<p>L'image du morphisme : \(J\otimes_{\mathcal O_X}\mathcal O_{X'}\longrightarrow\mathcal O_{X'}\) est \(J.\mathcal O_{X'}=\mathcal O_{X'}(1)\). Par suite, on obtient la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\longrightarrow J\otimes_{\mathcal O_X}\mathcal O_{X'}\longrightarrow\mathcal O_{X'}(1)\longrightarrow0.\]</div>
+<p>On fait alors son produit tensoriel par \(\mathcal O_{Y'}\) ; comme \(\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\) est un \(\mathcal O_{Y'}\)-Module, et que \(\mathcal O_{X'}(1)\) est inversible, on obtient la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\longrightarrow g^*(N)\longrightarrow\mathcal O_{Y'}(1)\longrightarrow0.\]</div>
+<p>On vérifie aisément que le morphisme \(g^*(N)\longrightarrow\mathcal O_{Y'}(1)\) figurant dans cette suite est le morphisme canonique, de sorte qu'elle s'identifie à la suite (3.1.2). Par définition, on a donc :</p>
+<div class="display-formula">\[\operatorname{Tor}_1^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)=F.\]</div>
+<p><strong>3.3.</strong> On suppose maintenant que \(X\) est un schéma ayant un faisceau ample. Alors il en est de même pour \(X'\) qui est projectif sur \(X\), et pour \(Y\) et \(Y'\). Par ailleurs, \(i\) et \(j\) sont des morphismes parfaits, puisque ce sont des immersions régulières ; \(g\) est un morphisme lisse donc parfait car \(Y'=\mathbf P(N)\) ; enfin, \(f\) est parfait d'après 1.9. Ces morphismes étant projectifs, on peut définir les homomorphismes additifs (IV</p>
+<div class="display-formula">\[
+\begin{aligned}
+i_*:K'(Y)&amp;\longrightarrow K'(X)\ ;&amp; j_*:K'(Y')&amp;\longrightarrow K'(X')\ ;\\
+f_*:K'(X')&amp;\longrightarrow K'(X)\ ;&amp; g_*:K'(Y')&amp;\longrightarrow K'(Y).
+\end{aligned}\]</div>
+<div class="thm thm-plain proposition" id="VII.3.4"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.4.</span></div><div class="thm-body"><p>Avec les hypothèses et les notations de 3.1 et 3.3, on a pour tout \(x\in K'(Y)\) la relation :</p>
+<div class="display-formula">\[f^*(i_*(x))=j_*(g^*(x).\lambda_{-1}(F)).\]</div></div></div>
+<p>Comme les deux membres de la relation à démontrer sont additifs, on peut supposer que \(x\) est la classe d'un \(\mathcal O_Y\)-Module localement libre de type fini \(M\). L'élément \(f^*(i_*(x))\) est alors la classe du complexe \(Lf^*(Ri_*(M))\), obtenu en prenant une résolution projective de \(i_*(M)\) et en lui appliquant le foncteur \(f^*\). Les faisceaux d'homologie du complexe ainsi obtenu sont les \(\operatorname{Tor}_i^{\mathcal O_X}(M,\mathcal O_{X'})\). Or d'après 2.4 et 3.2, on a :</p>
+<div class="display-formula">\[\operatorname{Tor}_i^{\mathcal O_X}(M,\mathcal O_{X'})\mathrel{\widetilde\longrightarrow}M\otimes_{\mathcal O_Y}\operatorname{Tor}_i^{\mathcal O_X}(\mathcal O_{X'},\mathcal O_Y)\mathrel{\widetilde\longrightarrow}M\otimes_{\mathcal O_Y}\bigwedge^iF.\]</div>
+<p>Il en résulte que ces faisceaux d'homologie sont localement libres de type fini sur \(\mathcal O_{Y'}\), donc parfaits sur \(\mathcal O_{X'}\) ; par suite, la classe dans \(K'(X')\) du complexe \(Lf^*(Ri_*(M))\) est la somme alternée des classes de ses faisceaux d'homologie, soit :</p>
+<div class="display-formula">\[f^*(i_*(x))=\sum_{i\geq0}(-1)^i\operatorname{cl}\!\left(j_*\left(M\otimes_{\mathcal O_Y}\bigwedge^iF\right)\right)=\sum_{i\geq0}(-1)^ij_*(g^*(x)\lambda^i(F)).\]</div>
+<div class="thm thm-plain lemma" id="VII.3.5"><div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.5.</span></div><div class="thm-body"><p>Avec les hypothèses et les notations de 3.1, on a les isomorphismes suivants :</p>
+<p>i) pour tout \(n\geq0\), et pour tout \(i\geq1\), \(R^if_*(\mathcal O_{X'}(n))=0\) ;</p>
+<p>ii) pour tout \(n\geq0\), \(f_*(\mathcal O_{X'}(n))=J^n\).</p></div></div>
+<p>On peut évidemment supposer \(X\) affine, donc quasi-compact.</p>
+<p>i) Rappelons d'abord le lemme suivant, qui a été démontré dans exp.</p>
+<div class="thm thm-plain lemma"><div class="thm-head"><span class="thm-name">Lemme.</span></div><div class="thm-body"><p>Soit \(X'\xrightarrow{f}X\) un morphisme projectif et parfait, avec \(X\) quasi-compact, et soit \(L^\bullet\) un complexe parfait sur \(\mathcal O_{X'}\), acyclique en degrés \(&gt;0\). Alors il existe un entier \(n_0\) tel que pour \(n\geq n_0\) le complexe \(Rf_*(L^\bullet\otimes_{\mathcal O_{X'}}\mathcal O_{X'}(n))\) soit acyclique en degrés \(&gt;0\).</p></div></div>
+<p>On applique ce lemme au complexe réduit à \(\mathcal O_{X'}\) ; il existe donc un entier \(n_0\) tel que pour \(n\geq n_0\), on ait \(R^if_*(\mathcal O_{X'}(n))=0\) si \(i\geq1\). On redescend alors par récurrence jusqu'à \(n=0\). Pour cela, on considère la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow\mathcal O_{X'}(n+1)\longrightarrow\mathcal O_{X'}(n)\longrightarrow\mathcal O_{Y'}(n)\longrightarrow0,\]</div>
+<p>et on lui applique le foncteur \(f_*\). Or on a \(Rf_*(\mathcal O_{Y'}(n))=i_*Rg_*(\mathcal O_{Y'}(n))\). Comme \(Y'=\mathbf P(N)\), \(\mathcal O_{Y'}(n)\) est \(g_*\)-acyclique pour \(n\geq0\). On a donc pour tout \(n\geq0\), et tout \(i\geq1\) :</p>
+<div class="display-formula">\[R^if_*(\mathcal O_{Y'}(n))=0,\]</div>
+<p>et par conséquent les suites exactes :</p>
+<div class="display-formula">\[R^if_*(\mathcal O_{X'}(n+1))\longrightarrow R^if_*(\mathcal O_{X'}(n))\longrightarrow0,\]</div>
+<p>ce qui permet d'achever la récurrence.</p>
+<p>ii) Il s'agit de montrer que le morphisme canonique :</p>
+<div class="display-formula">\[\bigoplus_{n\geq0}J^n\longrightarrow\bigoplus_{n\geq0}f_*(\mathcal O_{X'}(n))\]</div>
+<p>est un isomorphisme. La propriété étant locale, on peut supposer \(J\) défini par une suite \(f_1,\ldots,f_d\) de sections de \(\mathcal O_X\), telles que l'homomorphisme \((\mathcal O_X)^d\longrightarrow\mathcal O_X\) correspondant soit régulier. Posons : \(S=\bigoplus_{n\geq0}J^n\) ; on définit un homomorphisme d'algèbres : \(\mathcal O_X[T_1,\ldots,T_d]\xrightarrow{v}S\), surjectif, en envoyant
+
+<!-- Source PDF page 27 (printed page 442), continued -->
+\(T_i\) sur \(f_i^{(1)}\). Cet homomorphisme définit une immersion fermée \(X'\longrightarrow\mathbf P_X^{d-1}\), régulière d'après 1.8 ii).</p>
+<p>D'après 1.8 iii), \(S\) est parfait en tant que \(\mathcal O_X[T_1,\ldots,T_d]\)-Module gradué. En particulier, \(S\) est de présentation finie comme Module gradué. Soit donc :</p>
+<div class="display-formula">\[L''\longrightarrow L'\longrightarrow S\longrightarrow0\]</div>
+<p>une présentation finie graduée de \(S\) sur \(\mathcal O_X[T_1,\ldots,T_d]\). On obtient sur \(\mathbf P_X^{d-1}\) la suite exacte :</p>
+<div class="display-formula">\[M''\longrightarrow M'\longrightarrow\mathcal O_{X'}\longrightarrow0,\]</div>
+<p>où \(M''=\operatorname{Proj}(L'')\), \(M'=\operatorname{Proj}(L')\), et sont donc libres de type fini sur \(\mathbf P_X^{d-1}\). On peut donc écrire pour tout \(n\) le diagramme commutatif :</p>
+<div class="display-formula">\[
+\begin{array}{ccccc}
+L''_n&amp;\longrightarrow&amp;L'_n&amp;\longrightarrow&amp;J^n\longrightarrow0\\
+\downarrow\wr&amp;&amp;\downarrow\wr&amp;&amp;\downarrow\\
+p_*(M''(n))&amp;\longrightarrow&amp;p_*(M'(n))&amp;\longrightarrow&amp;p_*(\mathcal O_{X'}(n))\longrightarrow0,
+\end{array}
+\]</div>
+<p>où \(p\) est le morphisme structural : \(\mathbf P_X^{d-1}\longrightarrow X\), et \(L''_n\), \(L'_n\) les composantes de degré \(n\) de \(L'',L'\). La ligne supérieure est exacte par hypothèse ; les deux premières flèches verticales sont des isomorphismes à cause des résultats classiques pour les images directes dans \(\mathcal O_P(n)\), \(P\) étant un fibré projectif (EGA III, 2.1.15) ; enfin, la dernière ligne est exacte si \(n\) est assez grand, car le noyau de \(M'\longrightarrow\mathcal O_{X'}\) est un \(\mathcal O_P\)-Module parfait, et on peut appliquer le lemme rappelé plus haut, qui montre que ce noyau, tensorisé par \(\mathcal O_P(n)\) pour \(n\) assez grand, est \(p_*\)-acyclique ; de même pour le noyau de \(M''\longrightarrow M'\). Il en résulte alors que pour \(n\) assez grand, \(J^n\longrightarrow p_*(\mathcal O_{X'}(n))\) est un isomorphisme. Or \(p_*(\mathcal O_{X'}(n))=f_*(\mathcal O_{X'}(n))\) ; on a</p>
+<p>donc le résultat pour \(n\geq n_0\).</p>
+<p>Il reste à redescendre jusqu'à \(n=0\). On procède par récurrence descendante, grâce au diagramme commutatif :</p>
+<div class="display-formula">\[
+\begin{array}{ccccccccc}
+0&amp;\longrightarrow&amp;J^{n+1}&amp;\longrightarrow&amp;J^n&amp;\longrightarrow&amp;J^n/J^{n+1}&amp;\longrightarrow&amp;0\\
+\downarrow&amp;&amp;\downarrow\wr&amp;&amp;\downarrow&amp;&amp;\downarrow\wr&amp;&amp;\downarrow\\
+0&amp;\longrightarrow&amp;f_*(\mathcal O_{X'}(n+1))&amp;\longrightarrow&amp;f_*(\mathcal O_{X'}(n))&amp;\longrightarrow&amp;f_*(\mathcal O_{Y'}(n))&amp;\longrightarrow&amp;0.
+\end{array}
+\]</div>
+<p>La ligne du bas est exacte car \(R^1f_*(\mathcal O_{X'}(n+1))=0\) pour tout \(n\geq0\) d'après i) déjà prouvé. Par ailleurs, on a :</p>
+<div class="display-formula">\[f_*(\mathcal O_{Y'}(n))=i_*\bigl(g_*(\mathcal O_{Y'}(n))\bigr)=i_*(S(N)_n)=J^n/J^{n+1}.\]</div>
+<p>La flèche de droite est donc un isomorphisme ; celle de gauche en est un d'après l'hypothèse de récurrence ; celle du milieu en est donc un également.</p>
+<div class="thm proposition" id="VII.3.6"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.6.</span></div><div class="thm-body"><p>Avec les hypothèses et les notations de 3.1 et 3.3, on a la relation :</p>
+<div class="display-formula">\[f_*\circ f^*=\operatorname{Id}_{K'(X)}.\]</div></div></div>
+<p>Soit \(x\in K'(X)\) ; on peut écrire, d'après la formule de projection :</p>
+<div class="display-formula">\[f_*(f^*(x))=f_*(1.f^*(x))=x.f_*(1).\]</div>
+<p>Il suffit donc de montrer que \(f_*(1)=1\).</p>
+<p>Or 3.5 montre que la cohomologie de \(Rf_*(\mathcal O_{X'})\) est nulle en degrés \(&gt;0\), et égale à \(\mathcal O_X\) en degré 0. La proposition en résulte aussitôt.</p>
+<div class="thm theorem" id="VII.3.7"><div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">3.7.</span></div><div class="thm-body"><p>Soient \(i:Y\longrightarrow X\) une immersion fermée régulière, \(X'\) le schéma obtenu en faisant éclater \(Y\), et \(Y'=i^*X'\), de sorte qu'on a le diagramme commutatif</p>
+
+<!-- Source PDF page 30 (printed page 445) -->
+<div class="display-formula">\[
+\begin{array}{ccc}
+Y'&amp;\xrightarrow{j}&amp;X'\\
+\downarrow g&amp;&amp;\downarrow f\\
+Y&amp;\xrightarrow{i}&amp;X.
+\end{array}
+\]</div>
+<p>On suppose que \(X\) est quasi-compact et a un faisceau ample. Alors, on a la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow K'(Y)\xrightarrow{u}K'(Y')\times K'(X)\xrightarrow{v}K'(X'),\]</div>
+<p>où on pose, pour \(y\in K'(Y)\) :</p>
+<div class="display-formula">\[u(y)=\bigl(g^*(y).\lambda_{-1}(F),-i_*(y)\bigr),\]</div>
+<p>et pour \(y'\in K'(Y')\), \(x\in K'(X)\) :</p>
+<div class="display-formula">\[v(y',x)=j_*(y')+f^*(x),\]</div>
+<p>les notations étant celles de 3.1 et 3.3. En outre, \(u\) admet un inverse à gauche \(u'\), défini par \(u'(y',x)=g_*(y')\).</p>
+<p>Si de plus \(X\) est noethérien, et \(Y\) régulier, alors \(v\) est surjectif, donc on a la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow K'(Y)\xrightarrow{u}K'(Y')\times K'(X)\xrightarrow{v}K'(X')\longrightarrow0.\]</div></div></div>
+<p>Tout d'abord, \(u\) admet l'inverse à gauche \(u'\), et a fortiori est injectif. En effet, on a :</p>
+<div class="display-formula">\[g_*\bigl(g^*(y).\lambda_{-1}(F)\bigr)=y.g_*(\lambda_{-1}(F))\]</div>
+<p>d'après la formule de projection. Par ailleurs, \(g_*(\lambda_{-1}(F))=1\) (VI 5.9) d'où le résultat.</p>
+<p>Ensuite, \(v\circ u=0\). Si \(y\in K'(Y)\), on a en effet :</p>
+<div class="display-formula">\[v\circ u(y)=v\bigl(g^*(y)\lambda_{-1}(F),-i_*(y)\bigr)=j_*\bigl(g^*(y)\lambda_{-1}(F)\bigr)-f^*(i_*(y))=0,\]</div>
+<p>d'après 3.4.</p>
+<p>Il reste donc à montrer que \(\operatorname{Ker}(v)\subset\operatorname{Im}(u)\). Soient donc \(x\in K'(X)\), \(y'\in K'(Y')\), tels que :</p>
+<div class="display-formula">\[j_*(y')+f^*(x)=0.\]</div>
+<p>Il faut trouver \(y\in K'(Y)\) tel que :</p>
+<div class="display-formula">\[(3.7.1)\qquad x=-i_*(y)\quad;\qquad y'=g^*(y).\lambda_{-1}(F).\]</div>
+<p>Comme \(u\) admet un inverse à gauche \(u'\), on a nécessairement</p>
+<div class="display-formula">\[y=u'(y',x)=g_*(y').\]</div>
+<p>Il faut donc montrer que \(y\) vérifie les relations (3.7.1).</p>
+<p>Pour montrer que \(x=-i_*(y)\), on part de la relation \(f^*(x)=-j_*(y')\) et on lui applique \(f_*\). On obtient donc :</p>
+<div class="display-formula">\[f_*(f^*(x))=-f_*(j_*(y'))=-i_*(g_*(y'))=-i_*(y)\]</div>
+<p>par définition de \(y\). Or d'après la proposition 3.6, \(f_*(f^*(x))=x\) ; d'où la relation voulue.</p>
+<p>Pour achever la démonstration, il faut montrer que</p>
+<div class="display-formula">\[y'=g^*(g_*(y')).\lambda_{-1}(F).\]</div>
+<p>Posons \(z=y'-g^*(g_*(y')).\lambda_{-1}(F)\). On obtient :</p>
+<div class="display-formula">\[g_*(z)=g_*(y')-g_*(y')g_*(\lambda_{-1}(F))=0.\]</div>
+<p>D'autre part, on a par hypothèse : \(j_*(y')=-f^*(x)\), d'où d'après ce qui précède \(j_*(y')=f^*(i_*(y))\), et d'après la proposition 3.4 : \(j_*(y')=j_*\bigl(g^*(y)\lambda_{-1}(F)\bigr)\) ; par suite, on a également \(j_*(z)=0\). Or \(\operatorname{Ker}(j_*)\cap\operatorname{Ker}(g_*)=0\). En effet, si \(j_*(z)=0\), \(j^*(j_*(z))=0\) ; or \(j^*(j_*(z))=z(1-L)\) (prop. 2.7), et pour que \(z(1-L)=0\), il faut qu'il existe \(z'\in K'(Y)\) tel que \(z=z'\lambda_{-1}(F)\) (VI, 5.10) ; en appliquant \(g_*\) ceci entraîne \(z'=g_*(z)=0\), donc \(z=0\).</p>
+<p>Supposons maintenant \(X\) noethérien et \(Y\) régulier. Alors \(Y'\) est aussi régulier puisque c'est un fibré projectif sur \(Y\), et pour tout point \(y'\) de \(Y'\), l'anneau local \(\mathcal O_{X',y'}\) de \(X'\) en \(y'\) est un anneau régulier, car \(\mathcal O_{Y',y'}\) est quotient de \(\mathcal O_{X',y'}\) par un élément régulier (voir EGA O<sub>IV</sub> 17.1.8).</p>
+<p>On sait que pour tout schéma régulier ayant un faisceau ample, les groupes de Grothendieck formés avec les faisceaux localement libres de type fini et les faisceaux cohérents sont identiques. C'est donc en particulier le cas pour \(Y'\).</p>
+<p>Soit \(\underline E\) un \(\mathcal O_{X'}\)-Module cohérent à support dans \(Y'\) ; alors \(\underline E\) est un \(\mathcal O_{X'}\)-Module parfait. En effet, il l'est aux points de \(Y'\), puisque \(X'\) est régulier en ces points, et aux points de \(X'-Y'\) puisqu'il y est nul.</p>
+<p>Si \(E\) est la classe de \(\underline E\) dans \(K'(X')\), \(E\) appartient à l'image de \(j_*\). En effet, on peut filtrer \(\underline E\) par les \(\underline J'{}^n.\underline E\). Cette filtration est finie, car, \(X'\) étant noethérien, il existe un entier \(n_0\) tel que \(\underline J'{}^{n_0}.\underline E=0\) ; les quotients de cette filtration sont alors des \(\mathcal O_{Y'}\)-Modules, donc leur classe dans \(K'(X')\) appartient à l'image de \(j_*\). Comme \(E\) est la somme des classes de ces quotients, \(E\) y appartient aussi.</p>
+<p>Soit maintenant \(x\in K'(X')\). On peut trouver un complexe parfait \(M^{\bullet}\) dont la classe soit \(x\). Considérons le triangle distingué :</p>
+<div class="display-formula">\[
+\xymatrix{
+&amp;N^{\bullet}\ar[dl]\ar[dr]&amp;\\
+M^{\bullet}\ar[rr]&amp;&amp;Lf^*(Rf_*(M^{\bullet})),
+}
+\]</div>
+<p>la flèche horizontale étant l'homomorphisme canonique. Cette flèche est un isomorphisme sur le complémentaire de \(Y'\), et par conséquent les faisceaux de cohomologie de \(N^{\bullet}\) sont des faisceaux cohérents à support dans \(Y'\). D'après ce qui précède, ce sont des \(\mathcal O_{X'}\)-Modules parfaits, et leur classe appartient à l'image de \(j_*\). On a donc :</p>
+<div class="display-formula">\[x-f^*(f_*(x))\in\operatorname{Im}(j_*)\ ;\]</div>
+<p>par suite, l'homomorphisme \(v\) est surjectif.</p>
+<div class="thm thm-remark remarque" id="VII.3.8">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">3.8.</span></div>
+  <div class="thm-body"><p>Dans le cas \(X\) noethérien et \(Y\) régulier, 3.7 détermine entièrement le groupe abélien \(K'(X')\) à partir des \(\lambda\)-anneaux \(K'(X)\), \(K'(Y)\), des applications \(i_*\), \(i^*\) entre ces anneaux, et de l'élément \(N\) de \(K'(Y)\) ; en effet, \(K'(Y')\) peut se calculer en fonction de \(K'(Y)\) et de \(N\) d'après (VI 1.1). Nous verrons au paragraphe suivant que la structure multiplicative de \(K'(X')\) est déterminée par les mêmes données, de même que la \(\lambda\)-structure si l'on tensorise par \(\mathbb Q\) (cette restriction étant sans doute inutile : voir 4.5).</p></div>
+</div>
+<nav class="pager"><span><a href="VII-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VII-4.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#VII-3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

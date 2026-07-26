@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 6. Limites inductive et projective d&#x27;une catégorie fibrée — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 6. Limites inductive et projective d&#x27;une catégorie fibrée. Nous supposons que le lecteur est familier avec la théorie des catégories fibrées [3]. Ce numéro a essentiellement…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 6. Limites inductive et projective d&#x27;une catégorie fibrée — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 6. Limites inductive et projective d&#x27;une catégorie fibrée. Nous supposons que le lecteur est familier avec la théorie des catégories fibrées [3]. Ce numéro a essentiellement…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 6. Limites inductive et projective d'une catégorie fibrée — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/VI-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.6">6. Limites inductive et projective d'une catégorie fibrée</h2>
+<h3 id="VI.6.0">6.0</h3>
+<p>Nous supposons que le lecteur est familier avec la théorie des catégories
+fibrées [3]. Ce numéro a essentiellement pour but de fixer la terminologie et les notations
+concernant les catégories fibrées. Toutes les catégories considérées dans ce
+numéro appartiendront, sauf mention contraire, à un univers fixé \(\mathcal{U}\).</p>
+<p>Soient \(\mathscr{F}\), \(\mathscr{G}\), \(\mathscr{E}\) trois catégories, \(\pi : \mathscr{F} \to \mathscr{E}\) et \(\pi': \mathscr{G} \to \mathscr{E}\)
+deux foncteurs. On désigne par \(\underline{\mathrm{Hom}}_{\mathscr{E}}(\mathscr{F},\mathscr{G})\) la catégorie dont les objets sont les
+foncteurs \(u : \mathscr{F} \to \mathscr{G}\) tels que le diagramme
+\[
+\xymatrix{
+\mathscr{F} \ar[rr]^-{u} \ar[dr]_-{\pi} &amp; &amp; \mathscr{G} \ar[dl]^-{\pi'} \\
+&amp; \mathscr{E} &amp;
+}
+\]
+soit commutatif, et dont les morphismes sont les \(\mathscr{E}\)-morphismes de foncteurs, i.e. les
+morphismes de foncteurs transformés par \(\pi'\) en morphismes identiques.</p>
+<p>Soit \(\xi\) un objet de \(\mathscr{E}\). Les objets \(X\) de \(\mathscr{F}\) tels que \(\pi(X) = \xi\) sont
+appelés <u>les objets de</u> \(\mathscr{F}\) <u>au-dessus de</u> \(\xi\). Soit \(f : \xi \to \eta\), un morphisme de \(\mathscr{E}\).
+Les morphismes \(m\) de \(\mathscr{F}\) tels que \(\pi(m) = f\) sont appelés les morphismes de \(\mathscr{F}\)
+<u>au-dessus de</u> \(f\). Soient \(f : \xi \to \eta\) un morphisme de \(\mathscr{E}\) et \(X\) un objet de \(\mathscr{F}\)
+au-dessus de \(\xi\), \(Y\) un objet de \(\mathscr{F}\) au-dessus de \(\eta\) ; on désigne par \(\mathrm{Hom}_f(X,Y)\)
+l'ensemble des morphismes de \(X\) dans \(Y\) au-dessus de \(f\).</p>
+<div class="thm thm-remark definition" id="VI.6.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Un morphisme \(m : X \to Y\) de \(\mathscr{F}\) est dit <u>cartésien</u> si pour tout morphisme
+\(p : Z \to Y\) au-dessus de \(\pi(m)\), il existe un unique morphisme \(q : Z \to X\)
+au-dessus de l'identité de \(\pi(X)\) tel que \(mq = p\).</p></li>
+  <li><span class="item-label">2)</span> <p>La catégorie \(\mathscr{F}\) est dite <u>préfibrée</u> par \(\pi\) au-dessus de \(\mathscr{E}\) si pour tout
+morphisme \(f : \xi \to \eta\) de \(\mathscr{E}\) tout objet de \(\mathscr{F}\) au-dessus de \(\eta\) est but d'un
+morphisme cartésien au-dessus de \(f\).</p></li>
+  <li><span class="item-label">3)</span> <p>La catégorie \(\mathscr{F}\) est dite <u>fibrée</u> par \(\pi\) au-dessus de \(\mathscr{E}\) si elle est préfibrée
+et si le composé de deux morphismes cartésiens composables de \(\mathscr{F}\) est un morphisme
+cartésien.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.6.1.1">6.1.1</h3>
+<p>Soit \(\xi\) un objet de \(\mathscr{E}\). On appelle <u>catégorie fibre</u> de \(\mathscr{F}\) en \(\xi\), et on
+désigne par \(\mathscr{F}_\xi\), la sous-catégorie de \(\mathscr{F}\) dont les objets sont les objets de \(\mathscr{F}\) au-dessus
+de \(\xi\) et les morphismes sont les morphismes de \(\mathscr{F}\) au-dessus de \(\mathrm{id}_\xi\). Soient
+deux objets \(X\) et \(Y\) de \(\mathscr{F}_\xi\), on désigne par \(\mathrm{Hom}_\xi(X,Y)\) l'ensemble des morphismes
+de \(X\) dans \(Y\) dans \(\mathscr{F}_\xi\).</p>
+<h3 id="VI.6.1.2">6.1.2</h3>
+<p>Soit \(f : \xi \to \eta\) un morphisme de \(\mathscr{E}\). Un objet de \(Y\) au-dessus de \(\eta\)
+est but d'un morphisme cartésien au-dessus de \(f\), si et seulement si le foncteur
+défini sur la fibre \(\mathscr{F}_\xi\) à valeur dans les ensembles
+\[
+Z \mapsto \mathrm{Hom}_f(Z,Y) \qquad Z \in \mathrm{ob}(\mathscr{F}_\xi) ,
+\]
+est représentable. Lorsque la catégorie \(\mathscr{F}\) est préfibrée, le foncteur
+\[
+Y \mapsto \mathrm{Hom}_f(\,\cdot\,,Y) \qquad Y \in \mathrm{ob}(\mathscr{F}_\eta) ,
+\]
+à valeurs dans la catégorie des préfaisceaux d'ensembles sur \(\mathscr{F}_\xi\), est en fait à valeurs
+dans la catégorie des foncteurs représentables sur \(\mathscr{F}_\xi\), et définit donc, à
+isomorphisme unique près, un foncteur \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\), qui est appelé le foncteur
+<u>image réciproque pour</u> \(f\). Supposons que la catégorie \(\mathscr{F}\) soit préfibrée et choisissons
+pour tout morphisme \(f\) de \(\mathscr{E}\) un foncteur changement de base \(f^*\). La catégorie
+\(\mathscr{F}\) est alors fibrée au-dessus de \(\mathscr{E}\) si et seulement si pour tout couple \(f\) et \(g\)
+de morphismes composables de \(\mathscr{E}\) le foncteur composé \(f^* g^*\) est un foncteur image
+réciproque. Soit alors
+\[
+\text{(6.1.2.1)} \qquad C_{f,g} : f^* g^* \to (gf)^*
+\]
+l'isomorphisme canonique. Les isomorphismes \(C_{f,g}\) vérifient une condition de cocycles,
+provenant de l'associativité de la composition des morphismes dans \(\mathscr{E}\) :
+\[
+\text{(6.1.2.2)} \qquad C_{f,hg}(f^* \circ C_{g,h}) = C_{gh,f}(C_{f,g} \circ h^*)
+\]</p>
+<h3 id="VI.6.1.3">6.1.3</h3>
+<p>Réciproquement lorsqu'on se donne pour tout objet \(\xi\) de \(\mathscr{E}\) une catégorie
+\(\mathscr{F}_\xi\), pour tout morphisme \(f : \xi \to \eta\) un foncteur \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\), et pour
+tout couple \((f,g)\) de morphismes de \(\mathscr{E}\) un isomorphisme de foncteurs
+\(C_{f,g} : f^* g^* \to (fg)^*\), tels que les \(C_{f,g}\) vérifient la condition (6.1.2.1), on
+peut construire de manière essentiellement unique une catégorie \(\mathscr{F}\) fibrée au-dessus
+de \(\mathscr{E}\) dont les fibres "sont" les catégories \(\mathscr{F}_\xi\) et dont les foncteurs changement de
+base peuvent être choisis "égaux" aux foncteurs donnés à l'avance [5].</p>
+<h3 id="VI.6.1.4">6.1.4</h3>
+<p>Soient \(\mathscr{F}\) et \(\mathscr{G}\) deux catégories au-dessus de \(\mathscr{E}\). On désigne par
+\[
+\underline{\mathrm{Hom}}_{\mathrm{cart}/\mathscr{E}}(\mathscr{F},\mathscr{G})
+\]
+la sous-catégorie pleine de \(\underline{\mathrm{Hom}}_{\mathscr{E}}(\mathscr{F},\mathscr{G})\) définie par les foncteurs qui transforment
+les morphismes cartésiens de \(\mathscr{F}\) en morphismes cartésiens de \(\mathscr{G}\). Les objets de
+\(\underline{\mathrm{Hom}}_{\mathrm{cart}/\mathscr{E}}(\mathscr{F},\mathscr{G})\) sont appelés <u>foncteurs cartésiens</u>.</p>
+<p>Soient \(C\) et \(C'\) deux catégories et \(S\) un ensemble de morphismes de la
+catégorie \(C\). On désigne par \(\mathrm{Hom}_{S^{-1}}(C,C')\) l'ensemble des foncteurs de \(C\) dans
+\(C'\) qui transforment les morphismes de \(S\) en isomorphismes.</p>
+<p>Désignons par \((\mathrm{Cat})\) la catégorie dont les objets sont les catégories appartenant
+à l'univers et dont les morphismes sont les foncteurs entre ces catégories
+(la catégorie \((\mathrm{Cat})\) n'appartient pas à l'univers).</p>
+<p>Soient \(\mathscr{F}\) une catégorie au-dessus de \(\mathscr{E}\) et \(S\) l'ensemble des morphismes
+cartésiens de \(\mathscr{F}\). La catégorie \(\mathscr{F}\) définit deux foncteurs sur \((\mathrm{Cat})\) à valeur dans
+la catégorie des ensembles appartenant à l'univers :
+\[
+C \mapsto \mathrm{Hom}_{S^{-1}}(\mathscr{F},C) \qquad C \in \mathrm{ob}(\mathrm{Cat})
+\]
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{F},C \times \mathscr{E}) = \{\text{Foncteurs cartésiens de } \mathscr{F} \text{ dans } C \times \mathscr{E} \}
+\]
+(la catégorie \(C \times \mathscr{E}\) est considérée comme une catégorie au-dessus de \(\mathscr{E}\) par le
+foncteur deuxième projection).</p>
+<div class="thm thm-plain proposition" id="VI.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body">
+  <p>Les foncteurs \((\mathrm{Cat}) \to (\mathrm{Ens})\) :
+\[
+C \mapsto \mathrm{Hom}_{S^{-1}}(\mathscr{F},C)
+\]
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{F},C \times \mathscr{E})
+\]
+sont canoniquement isomorphes. Ils sont représentables.</p>
+  </div>
+</div>
+<p><strong>Preuve :</strong> Pour prouver la première assertion, il suffit de remarquer que les morphismes
+cartésiens de \(C \times \mathscr{E}\) sont les morphismes de la forme \(m \times f\), où \(m\) est un isomorphisme
+de \(C\). Pour prouver la seconde assertion, il suffit de prouver que le foncteur
+\(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\) est représentable. Ceci résulte de [1]. Indiquons simplement l'idée de
+la démonstration. On adjoint formellement aux morphismes de \(\mathscr{F}\) les inverses des morphismes
+de \(S\). On considère la catégorie libre engendrée par les objets de \(\mathscr{F}\), les
+morphismes de \(\mathscr{F}\) et les inverses formels des morphismes de \(S\) (catégorie des chemins).
+On passe au quotient par les relations provenant des relations entre morphismes de \(\mathscr{F}\)
+et les relations du type
+\[
+s^{-1}s = \mathrm{id} , \qquad ss^{-1} = \mathrm{id} \qquad s \in S .
+\]
+La catégorie ainsi obtenue est notée \(\mathscr{F}(S^{-1})\). La catégorie \(\mathscr{F}(S^{-1})\) munie du foncteur
+canonique \(Q : \mathscr{F} \to \mathscr{F}(S^{-1})\) représente le foncteur \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\).</p>
+<div class="thm thm-remark definition" id="VI.6.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body"><p>Lorsque \(\mathscr{F}\) est fibrée au-dessus de \(\mathscr{E}\) le foncteur \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\)
+est noté \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) et est appelé le <u>foncteur limite inductive de</u> \(\mathscr{F}\) <u>au-dessus de</u> \(\mathscr{E}^\circ\).
+La catégorie qui le représente est encore notée \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) et est appelée la <u>catégorie
+limite inductive de</u> \(\mathscr{F}\) <u>au-dessus de</u> \(\mathscr{E}^\circ\).</p></div>
+</div>
+<h3 id="VI.6.4.0">6.4.0</h3>
+<p>Supposons \(\mathscr{F}\) fibrée au-dessus de \(\mathscr{E}\) ; choisissons pour tout morphisme \(f\)
+de \(\mathscr{E}\) un foncteur changement de base au-dessus de \(f\) et soit</p>
+<p>
+
+\[
+Q : \mathscr{F} \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+</p>
+<p>le foncteur canonique. Les foncteurs d'inclusions des fibres de \(\mathscr{F}\) dans \(\mathscr{F}\) composés
+avec le foncteur \(Q\) fournissent, pour tout objet \(\xi\) de \(\mathscr{E}\), un foncteur
+\[
+u_\xi : \mathscr{F}_\xi \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+et pour tout morphisme \(f : \xi \to \eta\) de \(\mathscr{E}\) un diagramme commutatif à isomorphisme
+canonique près :
+\[
+\xymatrix{
+\mathscr{F}_\eta \ar[dr]^-{u_\eta} \ar[d]_-{f^*} &amp; \\
+\mathscr{F}_\xi \ar[r]_-{u_\xi} &amp; \varinjlim_{\mathscr{E}^*} \mathscr{F}
+}
+\]
+La catégorie \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) apparaît alors comme la limite inductive <u>au sens des pseudo-foncteurs</u>
+[5] du pseudo-foncteur \(\mathscr{E}^\circ \to \mathrm{Cat}\) qui associe à tout \(\xi \in\) ob,
+\(\mathscr{F}_\xi\) et à tout \(f : \xi \to \eta\), le foncteur \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\). On notera toutefois
+que même lorsque \(\xi \mapsto \mathscr{F}_\xi\) est un véritable foncteur, la catégorie \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\)
+n'est pas en général la limite inductive au sens de I 2 du foncteur \(\xi \mapsto \mathscr{F}_\xi\)
+(cf. 6.8).</p>
+<div class="thm thm-plain proposition" id="VI.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body">
+  <p>Soit \(\mathscr{F}\) une catégorie fibrée au-dessus de \(\mathscr{E}\). On suppose que la
+catégorie \(\mathscr{E}\) possède les propriétés suivantes :</p>
+  <p>L1) Tout diagramme
+\[
+\xymatrix@R=1em{
+\bullet \ar[dr] &amp; \\
+&amp; \bullet \\
+\bullet \ar[ur] &amp;
+}
+\]
+s'insère dans un diagramme commutatif :
+\[
+\xymatrix{
+&amp; \bullet \ar[dr] &amp; \\
+\bullet \ar[ur] \ar[dr] &amp; &amp; \bullet \\
+&amp; \bullet \ar[ur] &amp;
+}
+\]</p>
+  <p>L2) Pour tout couple de morphismes \(u,v : \bullet \rightrightarrows \bullet\) tel qu'il existe un morphisme
+\(t\) vérifiant la relation \(tu = tv\), il existe un morphisme \(w\) vérifiant la
+relation \(uw = vw\).</p>
+  <p>(Notons que si la catégorie \(\mathscr{E}^\circ\) est pseudo-filtrante (I 2.7), elle possède les
+propriétés L1) et L2)). L'ensemble \(S\) des morphismes cartésiens de \(\mathscr{F}\) possède alors
+les propriétés :</p>
+  <p>Fr1) L'ensemble \(S\) est stable par composition. Les isomorphismes appartiennent
+à \(S\).</p>
+  <p>Fr2) Tout diagramme
+\[
+\xymatrix@R=1em{
+\bullet \ar[dr]^-{s} &amp; \\
+&amp; \bullet \\
+\bullet \ar[ur] &amp;
+}
+\]
+où \(s\) appartient à \(S\), peut se compléter en un diagramme commutatif
+\[
+\xymatrix{
+&amp; \bullet \ar[dr]^-{s} &amp; \\
+\bullet \ar[ur]^-{t} \ar[dr] &amp; &amp; \bullet \\
+&amp; \bullet \ar[ur] &amp;
+}
+\]
+où \(t\) appartient à \(S\).</p>
+  <p>Fr3) Pour tout couple de morphismes \(u,v : \bullet \rightrightarrows \bullet\) tel qu'il existe un morphisme
+\(s \in S\) vérifiant la relation \(su = sv\), il existe un morphisme \(t \in S\) tel que
+\(ut = vt\).</p>
+  </div>
+</div>
+<p><strong>Preuve :</strong> Laissée au lecteur à titre d'exercice.</p>
+<div class="thm thm-plain proposition" id="VI.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body">
+  <p>Soient \(\mathscr{F}\) une catégorie, \(S\) un ensemble de morphismes de \(\mathscr{F}\)
+possédant les propriétés Fr1), Fr2) et Fr3) (6.4). Pour tout objet \(X\) de \(\mathscr{F}\), désignons
+par \(S(X)\) la catégorie des morphismes de \(S\) de but \(X\). La catégorie \(S(X)\) est cofiltrante
+(I 2.7). La catégorie \(\mathscr{F}(S^{-1})\) (qui représente le foncteur \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\))
+peut alors se décrire comme suit :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Les objets de \(\mathscr{F}(S^{-1})\) sont les objets de \(\mathscr{F}\).</p></li>
+  <li><span class="item-label">b)</span> <p>Soient \(X\) et \(Y\) deux objets de \(\mathscr{F}(S^{-1})\). On a
+\[
+\mathrm{Hom}_{\mathscr{F}(S^{-1})}(X,Y) = \varinjlim_{S(X)} \mathrm{Hom}_{\mathscr{F}}(\,\cdot\,,Y) .
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>Soient \(f : X \to Y\) et \(g : Y \to Z\) deux morphismes de \(\mathscr{F}(S^{-1})\). Soit
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{t} \ar[dr]^-{f'} &amp; \\
+X &amp; &amp; Y
+} \qquad t \in S
+\]
+(resp.
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{t'} \ar[dr]^-{g'} &amp; \\
+Y &amp; &amp; Z
+} \qquad t' \in S \;)
+\]
+un diagramme dans \(\mathscr{F}\) dont l'image est \(f\) (resp. \(g\)). Soit
+\[
+\xymatrix{
+\bullet \ar[r]^-{f''} \ar[d]_-{t''} &amp; \bullet \ar[d]^-{t'} \\
+\bullet \ar[r]_-{f'} &amp; Y
+} \qquad t'' \in S
+\]
+un diagramme commutatif dont l'existence est assurée par Fr2). L'image dans
+\(\mathrm{Hom}_{\mathscr{F}(S^{-1})}(X,Z)\) du diagramme
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{tt''} \ar[dr]^-{g'f''} &amp; \\
+X &amp; &amp; Z
+}
+\]
+est le morphisme composé \(gf\).</p></li>
+  </ol>
+  <p>Soit
+\[
+Q : \mathscr{F} \to \mathscr{F}(S^{-1})
+\]
+le foncteur canonique.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">d)</span> <p>Le foncteur \(Q^* : \widehat{\mathscr{F}(S^{-1})} \to \widehat{\mathscr{F}}\) (\(F \mapsto F \circ Q\) I 5.0) est pleinement
+fidèle et injectif sur les objets.</p></li>
+  <li><span class="item-label">e)</span> <p>Le foncteur \(Q_! : \widehat{\mathscr{F}} \to \widehat{\mathscr{F}(S^{-1})}\) (adjoint à gauche au foncteur \(Q^*\)
+(I 5.1) est exact à gauche. (Il en est donc de même du foncteur \(Q\) lorsque dans \(\mathscr{F}\)
+les limites projectives finies sont représentables).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve :</strong> Nous renvoyons pour la preuve à [1].</p>
+<div class="thm thm-remark exercise" id="VI.6.6">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body">
+  <p>Soient \(\mathscr{F}\) une catégorie, \(S\) un ensemble de morphismes de \(\mathscr{F}\) possédant
+les propriétés Fr1), Fr2) et Fr3). Pour tout objet \(X\) de \(\mathscr{F}\), on note \(S(X)\)
+la catégorie des morphismes de but \(X\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>La catégorie \(S(X)\) est cofiltrante (I 2)</p></li>
+  <li><span class="item-label">b)</span> <p>Pour tout objet \(X\) de \(\mathscr{F}\), désignons par \(J_S(X)\) l'ensemble des cribles de
+\(X\) qui contiennent un crible engendré par un morphisme de \(S\). Les \(J_S(X)\) définissent
+sur \(\mathscr{F}\) une topologie \(T\).</p></li>
+  <li><span class="item-label">c)</span> <p>Pour la topologie \(T\), les morphismes de \(S\) sont bicouvrants (II 5.2).</p></li>
+  <li><span class="item-label">d)</span> <p>Pour tout objet \(X\) de \(\mathscr{F}\), désignons par \(J^2(X)\) la catégorie des morphismes
+bicouvrants de but \(X\). La catégorie \(S(X)\) est cofinale dans \(J^2(X)\) (I 8).</p></li>
+  <li><span class="item-label">e)</span> <p>Soit \(G\) un préfaisceau d'ensemble sur \(\mathscr{F}\). Soit \(\underline{a}\) le foncteur associé pour
+la topologie \(T\). Pour tout objet \(X\) de \(\mathscr{F}\), on a un isomorphisme canonique
+\[
+\underline{a}G(X) \xrightarrow{\ \sim\ } \varinjlim_{S(X)} G(\,\cdot\,)
+\]
+Un préfaisceau est un faisceau si et seulement s'il transforme tout morphisme de \(S\)
+en isomorphisme.</p></li>
+  <li><span class="item-label">f)</span> <p>On choisit le foncteur faisceau associé de façon que sa restriction à \(\mathscr{F}\) soit
+injective sur les objets. Désignons par \(\mathscr{F}_{\to}\) la sous-catégorie pleine de la catégorie
+des faisceaux d'ensembles sur \(\mathscr{F}\) définie par les faisceaux associés aux préfaisceaux
+représentés. La catégorie \(\mathscr{F}_{\to}\) est isomorphe à la catégorie \(\mathscr{F}(S^{-1})\) décrite dans 6.5.
+Les objets de \(\mathscr{F}_{\to}\) forment une famille de générateurs du topos \(\widetilde{\mathscr{F}}\) des faisceaux d'ensembles
+sur \(\mathscr{F}\). La topologie induite sur \(\mathscr{F}_{\to}\) par la topologie canonique de \(\widetilde{\mathscr{F}}\) est
+la topologie grossière (II 1.1.4).</p></li>
+  <li><span class="item-label">g)</span> <p>Soit \(Q : \mathscr{F} \to \mathscr{F}_{\to}\) le foncteur canonique. Le foncteur \(Q\) est un morphisme
+du site \(\mathscr{F}_{\to}\) (topologie grossière) dans le site \(\mathscr{F}\) (topologie \(T\) de b)) (IV 5.9) et
+induit un isomorphisme sur les topos correspondants.</p></li>
+  <li><span class="item-label">h)</span> <p>Soit \(u : \mathscr{F} \to C\) un foncteur. Le foncteur \(u\) est continu, si et seulement
+s'il transforme les morphismes de \(S\) en isomorphismes (III 1.1)</p></li>
+  <li><span class="item-label">i)</span> <p>Soit \(u : \mathscr{F} \to C\) un foncteur transformant les morphismes de \(S\) en isomorphismes.
+Le foncteur \(u\) se factorise d'une manière unique en
+\[
+\xymatrix{
+\mathscr{F} \ar[rr]^-{u} \ar[dr]_-{Q} &amp; &amp; C \\
+&amp; \mathscr{F}_{\to} \ar[ur]_-{v} &amp;
+}
+\]
+(On utilisera III 1.4).</p></li>
+  <li><span class="item-label">j)</span> <p>Soit \(\mathrm{Pro}_S \mathscr{F}\) la sous-catégorie pleine de \(\mathrm{Pro}\, \mathscr{F}\) (I 8) définie par les pro-objets
+dont les morphismes de transition sont dans \(S\). Montrer que le foncteur \(Q\) se
+factorise en
+\[
+\mathscr{F} \xrightarrow{\ i\ } \mathrm{Pro}_S \mathscr{F} \xrightarrow{\ j\ } \mathscr{F}_{S^{-1}}
+\]
+où \(j\) est la restriction à \(\mathrm{Pro}_S \mathscr{F}\) de \(\mathrm{Pro}\, Q\). Montrer que le foncteur \(j\) admet un
+adjoint à gauche pleinement fidèle
+\[
+A : \mathscr{F}_{S^{-1}} \to \mathrm{Pro}_S \mathscr{F}
+\]
+Montrer que pour tout objet \(X\) de \(\mathscr{F}\), \(AQ(X)\) est le pro-objet
+\[
+Y \to X \in S(X) \mapsto Y .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="VI.6.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body">
+  <p>Soient \(\mathscr{E}\) une catégorie cofiltrante (I 8.7) et \(\mathscr{F} \to \mathscr{E}\) une
+catégorie fibrée (6.1.3).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Soient \(\xi\) un objet de \(\mathscr{E}\) et \(\mathscr{F}/\xi\) la catégorie fibrée sur \(\mathscr{E}/\xi\) obtenue
+par le changement de base \(\mathscr{E}/\xi \to \mathscr{E}\). Le foncteur canonique
+\(\varinjlim_{\mathscr{E}/\xi} \mathscr{F}/\xi \to \varinjlim_{\mathscr{E}^*} \mathscr{F}\) est une équivalence de catégorie.</p></li>
+  <li><span class="item-label">2)</span> <p>Soit plus généralement \(\mathscr{E}' \to \mathscr{E}\) un foncteur cofinal (I 8). Soit
+\(\mathscr{F}' \to \mathscr{E}'\) la catégorie fibrée déduite de \(\mathscr{F} \to \mathscr{E}\) par le changement de base
+\(\mathscr{E}' \to \mathscr{E}\). Le foncteur canonique :
+\[
+\varinjlim_{\mathscr{E}'} \mathscr{F}' \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+est une équivalence de catégories.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve.</strong> Exercice.</p>
+<div class="thm thm-remark exercise" id="VI.6.8">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Soient \(g : \mathscr{E}^\circ \to \mathrm{Cat}\) un foncteur et \(\mathscr{G} \to \mathscr{E}\) la catégorie fibrée
+correspondante [5]. Montrer qu'il existe un foncteur canonique \(\varinjlim_{\mathscr{E}^*} \mathscr{G} \to \varinjlim_{\mathscr{E}} g\).
+Montrer que ce foncteur n'est pas nécessairement une équivalence de catégories. (On
+pourra prendre pour \(g\) le foncteur constant dont la valeur est l'objet final de \(\mathrm{Cat}\)
+et pour \(\mathscr{E}\) la catégorie associée à un groupe).</p></li>
+  <li><span class="item-label">2)</span> <p>On suppose que la catégorie \(\mathscr{E}^\circ\) est pseudo-filtrante. Montrer qu'alors
+le foncteur canonique \(\varinjlim_{\mathscr{E}^*} \mathscr{G} \to \varinjlim_{\mathscr{E}} g\) est une équivalence de catégories.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="VI.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body">
+  <p>Soit \(\mathscr{F} \to \mathscr{E}\) une catégorie fibrée (6.1). Le foncteur
+\((\mathrm{Cat}) \to (\mathrm{Ens})\) :
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(C \times \mathscr{E}, \mathscr{F})
+\]
+est représentable par la catégorie \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E}, \mathscr{F})\).</p>
+  </div>
+</div>
+<p>Soient \(C\) une catégorie, \(F : C \times \mathscr{E} \to \mathscr{F}\) un \(\mathscr{E}\)-foncteur cartésien (6.1.4),
+\(X\) un objet de \(C\). Le foncteur \(\xi \mapsto F((X,\xi))\) est un foncteur cartésien noté
+\(F'(X)\) de \(\mathscr{E}\) dans \(\mathscr{F}\) qui dépend fonctoriellement de \(X\). D'où une application
+\(F \mapsto F'\) de \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(C \times \mathscr{E},\mathscr{F})\) dans \(\mathrm{Hom}(C,\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E},\mathscr{F}))\) fonctorielle en \(C\)
+dont on vérifie immédiatement que c'est une bijection.</p>
+<h3 id="VI.6.10">6.10</h3>
+<p>La catégorie \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E},\mathscr{F})\) est appelée la catégorie des <u>sections cartésiennes</u>
+de la catégorie fibrée \(\mathscr{F}\). Elle est aussi appelée parfois la catégorie <u>limite projective</u>
+de \(\mathscr{F}\) suivant \(\mathscr{E}^\circ\). Elle est alors notée \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) [2].</p>
+<h3 id="VI.6.11">6.11</h3>
+<p>Choisissons un scindage de la catégorie fibrée \(\mathscr{F} \to \mathscr{E}\), i.e. choisissons pour
+toute flèche \(f : \xi \to \eta\) de \(\mathscr{E}\) un foncteur changement de base \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\).
+Pour tout objet \(\xi\) de \(\mathscr{E}\), notons
+\[
+v_\xi : \varprojlim_{\mathscr{E}^*} \mathscr{F} \to \mathscr{F}_\xi
+\]
+le foncteur d'évaluation en \(\xi\). Pour tout morphisme \(f : \xi \to \eta\), on a un diagramme
+de foncteurs commutatif à isomorphisme canonique près :
+\[
+\xymatrix{
+\varprojlim_{\mathscr{E}^*} \mathscr{F} \ar[r]^-{v_\xi} \ar[dr]_-{v_\eta} &amp; \mathscr{F}_\xi \ar[d]^-{f^*} \\
+&amp; \mathscr{F}_\eta
+}
+\]
+La catégorie \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) apparaît ainsi comme la limite projective au <u>sens des pseudo-foncteurs</u>
+de \(\xi \mapsto \mathscr{F}_\xi\). Même lorsque \(\xi \mapsto \mathscr{F}_\xi\) est un véritable foncteur (i.e.
+même lorsque le scindage choisi est un clivage [5]) les catégories \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) (6.10) et
+\(\varprojlim_{\mathscr{E}^*} \mathscr{F}_\xi\) (I 2) ne sont pas, en général, équivalentes.</p>
+<nav class="pager"><span><a href="VI-5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-7.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

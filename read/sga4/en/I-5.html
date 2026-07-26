@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 5. Functoriality of categories of presheaves — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 5. Functoriality of categories of presheaves. Let C, C&#x27;, D be three categories and u : C \to C&#x27; a functor. We denote by u^* the functor: u^* : \underline{\mathrm{Hom}}(C&#x27;^\circ,D)…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/I-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 5. Functoriality of categories of presheaves — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 5. Functoriality of categories of presheaves. Let C, C&#x27;, D be three categories and u : C \to C&#x27; a functor. We denote by u^* the functor: u^* : \underline{\mathrm{Hom}}(C&#x27;^\circ,D)…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/I-5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 5. Functoriality of categories of presheaves — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/I-5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/I-5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.5">5. Functoriality of categories of presheaves</h2>
+<h3 id="I.5.0">5.0.</h3>
+<p>Let \(C, C', D\) be three categories and \(u : C \to C'\) a functor. We denote
+by \(u^*\) the functor:
+\[
+u^* : \underline{\mathrm{Hom}}(C'^\circ,D) \to \underline{\mathrm{Hom}}(C^\circ,D), \qquad G \mapsto G \circ u,
+\]
+obtained by composition with the functor \(u\). The functor \(u^*\) commutes with inductive
+and projective limits.</p>
+<div class="thm thm-plain proposition" id="I.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.1</span></div>
+  <div class="thm-body"><p>Suppose that \(C\) is small, and that, in \(D\), the inductive
+(resp. projective) \(\mathcal{U}\)-limits are representable. The functor \(u^*\) admits a left adjoint
+\(u_!\) (resp. a right adjoint \(u_*\)). We thus have an isomorphism:
+\[
+\mathrm{Hom}_{\underline{\mathrm{Hom}}(C^\circ,D)}(F, u^*G) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C'^\circ,D)}(u_! F, G)
+\]
+\[
+(\text{resp. } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C^\circ,D)}(u^*G, F) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C'^\circ,D)}(G, u_* F) ) .
+\]</p></div>
+</div>
+<p>Proof. We shall indicate only the proof of the existence of the left adjoint functor. The
+resp. part of the proposition then follows formally by means of the
+isomorphisms:
+\[
+\underline{\mathrm{Hom}}(C^\circ,D) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}(C,D^\circ)^\circ \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}((C^\circ)^\circ, D^\circ)^\circ .
+\]</p>
+<p>Let \(Y\) be an object of \(C'\). We denote by \(I_u^Y\) the following category: The objects of
+\(I_u^Y\) are the pairs \((X,m)\) where \(X\) is an object of \(C\) and \(m\) a morphism \(Y \to u(X)\).
+Let \((X,m)\) and \((X',m')\) be two objects of \(I_u^Y\). A morphism from \((X,m)\) to \((X',m')\) is
+a morphism \(\xi : X \to X'\) such that \(m' = u(\xi)m\). The composition of morphisms is
+defined in the obvious manner.</p>
+<p>Let \(f : Y \to Y'\) be a morphism of \(C'\). The morphism \(f\) defines by composition a
+functor \(I_u^f : I_u^Y \to I_u^{Y'}\).</p>
+<p>We have moreover a functor \(\mathrm{pr}_Y : I_u^Y \to C\) which associates to the object \((X,m)\) the object \(X\).
+Note that then the diagram:
+\[
+\xymatrix{
+I_u^Y \ar[rr]^-{I_u^f} \ar[dr]_-{\mathrm{pr}_Y} &amp; &amp; I_u^{Y'} \ar[dl]^-{\mathrm{pr}_{Y'}} \\
+&amp; C &amp;
+} \tag{\(*\)}
+\]
+is commutative.</p>
+<p>Now let \(F\) be a presheaf on \(C\) and set:
+\[
+u_! F(Y) = \varinjlim_{I_u^Y} F\, \mathrm{pr}_Y(.) . \tag{5.1.1}
+\]
+The commutativity of the diagram (\(*\)) and the functoriality of the inductive limit make \(u_! F\)
+a presheaf on \(C'\). Let us show that the functor \(u_!\) is a left adjoint of the functor
+\(u^*\). To this end let us show that for every presheaf \(G\) on \(C'\), there exists a functorial
+isomorphism \(\mathrm{Hom}(u_! F,G) \xrightarrow{\ \sim\ } \mathrm{Hom}(F,u^*G)\). Let \(\xi \in \mathrm{Hom}(u_! F,G)\). For every object
+\(X\) of \(C\), we therefore have a morphism:
+\[
+\xi_X : u_! F(u(X)) \to G(u(X)) .
+\]</p>
+<p>But \((u(X), \mathrm{id}_{u(X)})\) is an object of \(I_u^{u(X)}\), and by definition of the inductive
+limit, we have a canonical morphism:
+\[
+F(X) \to u_! F(u(X)).
+\]
+We deduce from this, for every object \(X\) of \(C\), a morphism:
+\[
+\eta_X : F(X) \to G(u(X))
+\]
+which is visibly functorial in \(X\). Whence a morphism
+\[
+\eta : F \to u^*G .
+\]</p>
+<p>Conversely, let \(\eta \in \mathrm{Hom}(F,u^*G)\). We deduce from this, for every object \(Y\) of \(C'\),
+a morphism of functors:
+\[
+\eta_Y : F\,\mathrm{pr}_Y \to (u^*G)\,\mathrm{pr}_Y ,
+\]
+whence, by composing with the obvious morphism from the functor \((u^*G)\,\mathrm{pr}_Y\) into the
+constant functor \(G(Y)\), a morphism:
+\[
+\xi_Y : u_! F(Y) \to G(Y)
+\]
+which is functorial in \(Y\). Whence a morphism:
+\[
+\xi : u_! F \to G .
+\]</p>
+<p>The reader will verify that the two maps thus defined are inverse to one
+another, and will thereby complete the proof.</p>
+<div class="thm thm-plain proposition" id="I.5.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.2</span></div>
+  <div class="thm-body"><p>Suppose that in \(D\), the inductive \(\mathcal{U}\)-limits are
+representable, the finite projective limits are representable, and that the filtered inductive
+\(\mathcal{U}\)-limits commute with finite projective limits. Suppose moreover that in
+\(C\) the finite projective limits are representable and that the functor \(u\) is left exact
+(2.3.2). Then the finite projective limits are representable in \(\underline{\mathrm{Hom}}(C^\circ,D)\)
+and in \(\underline{\mathrm{Hom}}(C'^\circ,D)\), and the functor \(u_!\) is left exact.</p></div>
+</div>
+<p>Proof. The first assertion is trivial. Let us prove the second. By the
+proof of 5.1, for every presheaf \(F\) on \(C\) and every object \(Y\) of \(C'\) we have:
+\[
+u_! F(Y) \xrightarrow{\ \sim\ } \varinjlim_{I_u^Y} F\,\mathrm{pr}_Y .
+\]
+It therefore suffices to show that the category \((I_u^Y)^\circ\) satisfies the axioms (PS 1) and (PS 2)
+(2.7) and that this category is connected. The verification is left to the reader.</p>
+<h3 id="I.5.3">5.3.</h3>
+<p>By specializing these results to the case where \(D\) is the category of \(\mathcal{U}\)-sets,
+we obtain a sequence of three functors:
+\[
+u_! , \quad u^* , \quad u_* ,
+\]
+which is a "sequence of adjoint functors" in the sense that for two consecutive functors
+of the sequence the one on the right is a right adjoint of the other.</p>
+<p>Their essential properties are summarized in the following:</p>
+<div class="thm thm-plain proposition" id="I.5.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.4</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a small category, \(C'\) a \(\mathcal{U}\)-category, and \(u : C \to C'\) a
+functor.</p>
+  <p>1) The functor \(u^* : \widehat{C'} \to \widehat{C}\) commutes with inductive and projective limits.</p>
+  <p>2) The functor \(u_* : \widehat{C} \to \widehat{C'}\) commutes with projective limits. For every
+presheaf \(F\) on \(C\) and every object \(Y\) of \(C'\), we have
+  \[
+  u_* F(Y) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\widehat{C}}(u^*(Y),F) .
+  \]</p>
+  <p>3) The functor \(u_! : \widehat{C} \to \widehat{C'}\) commutes with inductive limits. The functor \(u_!\)
+is defined only up to isomorphism, but it can always be chosen such that the diagram
+  \[
+  \xymatrix{
+  C \ar[rr]^-{u} \ar[d]_-{h} &amp; &amp; C' \ar[d]^-{h'} \\
+  \widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+  }
+  \]
+  (\(h\) and \(h'\) are the canonical inclusion functors) is commutative. For every presheaf
+\(F\) on \(C\), we have:
+  \[
+  u_! F \xrightarrow{\ \sim\ } \varinjlim_{C/F} h'u .
+  \]</p>
+  <p>4) If the finite projective limits are representable in \(C\) and if \(u\) is left exact
+(2.3.2), the functor \(u_!\) is left exact.</p>
+  </div>
+</div>
+<p>Proof. Assertion (1) is trivial. Assertion (2) follows from the fact that \(u_*\) is a
+right adjoint functor, by (2.11) and (1.4). The same holds for assertion (3), but
+one applies in addition (3.4). Finally assertion (4) is none other than 5.2, which can be applied
+thanks to (2.7).</p>
+<div class="thm thm-plain proposition" id="I.5.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.5</span></div>
+  <div class="thm-body"><p>Let \(C\) and \(C'\) be two small categories and \(C \underset{u}{\overset{v}{\rightleftarrows}} C'\) a pair
+of functors, where \(v\) is a left adjoint of \(u\). Then there exist isomorphisms,
+compatible with the adjunction isomorphisms:
+\[
+v^* \xrightarrow{\ \sim\ } u_!
+\]
+\[
+v_* \xrightarrow{\ \sim\ } u^* .
+\]</p></div>
+</div>
+<p>Proof. It suffices to exhibit an isomorphism \(v^* \xrightarrow{\ \sim\ } u_!\); the other isomorphism
+follows from it by adjunction. Let \(F\) be a presheaf on \(C\) and \(Y\) an object of \(C'\). We then have:
+\[
+v^* F(Y) \xrightarrow{\ \sim\ } \mathrm{Hom}(v(Y),F) .
+\]
+Then, using (3.4):
+\[
+\mathrm{Hom}(v(Y),F) \xrightarrow{\ \sim\ } \varprojlim_{C/F} \mathrm{Hom}(v(Y),.) .
+\]
+But \(v\) is a left adjoint of \(u\) and consequently:
+\[
+\varprojlim_{C/F} \mathrm{Hom}(v(Y),.) \xrightarrow{\ \sim\ } \varprojlim_{C/F} \mathrm{Hom}(Y,u(\,.\,)) .
+\]
+Then, using 5.4 3), it follows that:
+\[
+\varprojlim_{C/F} \mathrm{Hom}(Y,u(\,.\,)) \xrightarrow{\ \sim\ } \mathrm{Hom}(Y,u_! F) \xrightarrow{\ \sim\ } u_! F(Y) .
+\]
+We have thus determined, for every object \(Y\) of \(C'\), an isomorphism \(v^* F(Y) \xrightarrow{\ \sim\ } u_! F(Y)\)
+which is visibly functorial in \(Y\) and in \(F\), q.e.d.</p>
+<div class="thm thm-plain corollaire" id="I.5.5.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.5.1</span></div>
+  <div class="thm-body"><p>Let \(u : C \to C'\) be a functor that admits a left adjoint. The
+functor \(u_! : \widehat{C} \to \widehat{C'}\) commutes with projective limits (recall that it commutes with
+inductive limits by (1.4, 3)).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="I.5.5.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">5.5.2</span></div>
+  <div class="thm-body"><p>We thus find a "sequence of <em>four</em> adjoint functors"
+(cf. 5.3):
+\[
+v_! , \quad v^* = u_! , \quad v_* = u^* , \quad u_* ,
+\]
+of which the first three (resp. last three) therefore commute with \(\varinjlim\) (resp. \(\varprojlim\)).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.5.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.6</span></div>
+  <div class="thm-body">
+  <p>The hypotheses are those of 5.4. The following conditions are
+equivalent:</p>
+  <p>i) The functor \(u\) is fully faithful.</p>
+  <p>ii) The functor \(u_!\) is fully faithful.</p>
+  <p>iii) The adjunction morphism \(\mathrm{id}_{\widehat{C}} \to u^*u_!\) is an isomorphism.</p>
+  <p>iv) The functor \(u_*\) is fully faithful.</p>
+  <p>v) The adjunction morphism \(u^*u_* \to \mathrm{id}_{\widehat{C}}\) is an isomorphism.</p>
+  </div>
+</div>
+<p>Proof. It is clear that ii) ⟺ iii) and iv) ⟺ v) (general properties of adjoint
+functors) and that (5.4 3)). Let us show that i) ⟹ iii). The functors \(\mathrm{id}_{\widehat{C}}\), \(u^*\) and \(u_!\)
+commute with inductive limits. By (3.4), it therefore suffices to prove that
+\(H \to u^*u_! H\) is an isomorphism when \(H\) is representable, which is obvious.
+Let us show that iii) is equivalent to v). For every object \(H\) (resp. \(K\)) of \(\widehat{C}\) denote by
+\(\Phi(H) : H \to u^*u_! H\) (resp. by \(\Psi(K) : u^*u_* \to K\)) the adjunction morphism. We then have
+a commutative diagram:
+\[
+\xymatrix{
+\mathrm{Hom}_{\widehat{C}}(H,u^*u_*K) \ar[rr]^-{\mathrm{Hom}(H,\Psi(K))} \ar@{-}[d]|-{\wr} &amp; &amp; \mathrm{Hom}_{\widehat{C}}(H,K) \\
+\mathrm{Hom}_{\widehat{C'}}(u_!H,u_*K) \ar@{-}[d]|-{\wr} &amp; &amp; \\
+\mathrm{Hom}_{\widehat{C}}(u^*u_!H,K) \ar[uurr]_-{\mathrm{Hom}(\Phi(H),K)} &amp; &amp;
+}
+\]
+Consequently \(\Phi(H)\) is an isomorphism for every \(H\) if and only if \(\Psi(K)\) is an
+isomorphism for every \(K\), q.e.d.</p>
+<div class="thm thm-remark remarque" id="I.5.7">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">5.7</span></div>
+  <div class="thm-body">
+  <p>a) The equivalences ii) ⟺ iii) ⟺ iv) ⟺ v) are general results on
+adjoint functors.</p>
+  <p>b) The explicit form of \(u_!\), resp. \(u_*\), given in the proof of 1.4 shows
+at once that, under the general hypotheses of 1.1, if \(u\) is fully faithful, then the
+adjunction morphism \(\mathrm{id} \to u^*u_!\) (resp. \(u^*u_* \to \mathrm{id}\)) is an isomorphism, i.e. that
+\(u_!\) (resp. \(u_*\)) is fully faithful.</p>
+  </div>
+</div>
+<h3 id="I.5.8.0">5.8.0.</h3>
+<p>Let \(\gamma\) be a species of algebraic structure defined by finite projective
+limits, \(\mathcal{U}\text{-}\gamma\text{-Ens}\) the category of \(\gamma\)-objects of \(\mathcal{U}\)-Ens, \(\mathrm{esj} : \mathcal{U}\text{-}\gamma\text{-Ens} \to \mathcal{U}\text{-Ens}\)
+the underlying-set functor (for simplicity we assume that the species of structure
+under consideration has a single base set). Let \(C\) be a category. Composition with \(\mathrm{esj}\)
+yields a functor denoted
+\[
+\widehat{\mathrm{esj}} : \underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens}) \to \widehat{C}.
+\]
+Since in \(\widehat{C}\) the projective limits are computed argument by argument, the functor
+\(\widehat{\mathrm{esj}}\) factors through an equivalence.
+\[
+\underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens}) \xrightarrow{\ \approx\ } \widehat{C}_\gamma , \tag{5.8.1}
+\]
+where \(\widehat{C}_\gamma\) is the category of \(\gamma\)-objects of \(\widehat{C}\), and a functor again denoted
+\[
+\widehat{\mathrm{esj}} : \widehat{C}_\gamma \to \widehat{C},
+\]
+and called the "underlying presheaf of sets" functor.</p>
+<h3 id="I.5.8.2">5.8.2.</h3>
+<p>Suppose that the functor \(\mathrm{esj} : \mathcal{U}\text{-}\gamma\text{-Ens} \to \mathcal{U}\text{-Ens}\) admits a left adjoint
+\(\mathrm{Lib} : \mathcal{U}\text{-Ens} \to \mathcal{U}\text{-}\gamma\text{-Ens}\)<sup class="footnote-ref"><a id="I-fn3ref" href="#I-fn3">∗</a></sup> (one can in fact show that this
+condition is always satisfied). Composition with \(\mathrm{Lib}\) yields a functor
+\[
+\widehat{\mathrm{Lib}} : \widehat{C} \to \underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens})
+\]
+and, by composing with the equivalence (5.8.1), a functor again denoted
+\[
+\widehat{\mathrm{Lib}} : \widehat{C} \to \widehat{C}_\gamma ,
+\]
+and called the "generated presheaf of free \(\gamma\)-objects" functor. The functor \(\widehat{\mathrm{Lib}}\) is
+a left adjoint of the functor \(\widehat{\mathrm{esj}}\).</p>
+<div class="thm thm-plain proposition" id="I.5.8.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.8.3</span></div>
+  <div class="thm-body">
+  <p>Let \(\gamma\) be a species of algebraic structure defined by finite projective
+limits such that in the category of \(\gamma\)-objects of \(\mathcal{U}\)-Ens the inductive \(\mathcal{U}\)-limits
+are representable<sup class="footnote-ref"><a id="I-fn4ref" href="#I-fn4">∗∗</a></sup>, \(C\) a category belonging to \(\mathcal{U}\), \(C'\)
+a \(\mathcal{U}\)-category, \(u : C \to C'\) a functor. Denote by \(\widehat{C}_\gamma\) (resp. \(\widehat{C'}_\gamma\)) the
+category of \(\gamma\)-objects of \(\widehat{C}\) (resp. \(\widehat{C'}\)) and by \(u^{*\gamma}\) the functor on the \(\gamma\)-objects
+deduced from the functor \(u^*\). It follows from 5.1 and from the equivalence 5.8.1 that there exists a functor
+left adjoint (resp. right adjoint) to the functor \(u^{*\gamma}\). This functor is denoted \(u_{!\gamma}\) (resp.
+\(u_{*\gamma}\)).</p>
+  <p>1) The functor \(u^{*\gamma}\) commutes with inductive and projective limits. The diagram
+  \[
+  \xymatrix{
+  \widehat{C'}_\gamma \ar[rr]^-{u^{*\gamma}} \ar[d]_-{\widehat{\mathrm{esj}'}} &amp; &amp; \widehat{C}_\gamma \ar[d]^-{\widehat{\mathrm{esj}}} \\
+  \widehat{C'} \ar[rr]_-{u^*} &amp; &amp; \widehat{C}
+  } \tag{\(*\)}
+  \]
+  is commutative (\(\widehat{\mathrm{esj}'}\) and \(\widehat{\mathrm{esj}}\) denote the "underlying set" functors).</p>
+  <p>2) The functor \(u_{*\gamma}\) commutes with projective limits. The diagram
+  \[
+  \xymatrix{
+  \widehat{C}_\gamma \ar[rr]^-{u_{*\gamma}} \ar[d]_-{\widehat{\mathrm{esj}}} &amp; &amp; \widehat{C'}_\gamma \ar[d]^-{\widehat{\mathrm{esj}'}} \\
+  \widehat{C} \ar[rr]_-{u_*} &amp; &amp; \widehat{C'}
+  } \tag{\(**\)}
+  \]
+  is commutative up to isomorphism.</p>
+  <p>3) The functor \(u_{!\gamma}\) commutes with inductive limits. Suppose that \(\widehat{\mathrm{esj}}\) (resp.
+\(\widehat{\mathrm{esj}'}\)) admits a left adjoint \(\widehat{\mathrm{Lib}}\) (resp. \(\widehat{\mathrm{Lib}'}\)) (5.8.2). The diagram
+  \[
+  \xymatrix{
+  \widehat{C} \ar[rr]^-{u_!} \ar[d]_-{\widehat{\mathrm{Lib}}} &amp; &amp; \widehat{C'} \ar[d]^-{\widehat{\mathrm{Lib}'}} \\
+  \widehat{C}_\gamma \ar[rr]_-{u_{!\gamma}} &amp; &amp; \widehat{C'}_\gamma
+  } \tag{\(***\)}
+  \]
+  is commutative up to isomorphism.</p>
+  <p>Suppose that \(u_!\) commutes with finite projective limits (5.4 4) and 5.6). Then the
+diagram
+  \[
+  \xymatrix{
+  \widehat{C}_\gamma \ar[rr]^-{u_{!\gamma}} \ar[d]_-{\widehat{\mathrm{esj}}} &amp; &amp; \widehat{C'}_\gamma \ar[d]^-{\widehat{\mathrm{esj}'}} \\
+  \widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+  } \tag{\(****\)}
+  \]
+  is commutative up to isomorphism, and \(u_{!\gamma}\) commutes with finite projective limits.</p>
+  </div>
+</div>
+<p>Proof. Assertion (1) is obvious. Assertion (2) too, since \(u_*\) is a right
+adjoint and consequently (2.11) commutes with projective limits and, in particular, with finite
+projective limits; whence the commutativity of diagram (\(**\)). The commutativity of
+diagram (\(***\)) follows from the uniqueness, up to isomorphism, of the left adjoint functor,
+and finally the commutativity of diagram (\(****\)) follows immediately from the fact that \(u_!\)
+commutes with finite projective limits.</p>
+<div class="thm thm-remark notation" id="I.5.9">
+  <div class="thm-head"><span class="thm-name">Notation</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body"><p>By abuse of notation, the functors \(u^{*\gamma}\) and \(u_{*\gamma}\) will often be
+denoted \(u^*\) and \(u_*\), which cannot give rise to any confusion by virtue of the
+commutativity of diagrams (\(*\)) and (\(**\)). On the other hand, when \(u_!\) does not commute with
+finite projective limits, diagram (\(****\)) is not commutative up to isomorphism,
+and the notations \(u_!\) and \(u_{!\gamma}\) will have to be used in order to avoid confusion.</p></div>
+</div>
+<h3 id="I.5.10">5.10.</h3>
+<p>Let \(C\) be a small category. For every object \(X\) of \(\widehat{C}\), we denote by \(C/X\)
+the category of arrows with target \(X\) and source an object of \(C\). The source functor defines
+a functor \(j_X : C/X \to C\). Let \(m : Y \to X\) be a morphism of \(\widehat{C}\). The composition of
+morphisms defines a functor \(j_m : C/Y \to C/X\). The diagram:
+\[
+\xymatrix{
+C/Y \ar[rr]^-{j_m} \ar[dr]_-{j_Y} &amp; &amp; C/X \ar[dl]^-{j_X} \\
+&amp; C &amp;
+}
+\]
+is commutative. It follows from 5.1 that for every object \(F\) of \(\widehat{C/X}\) and every object \(Y\) of \(C\),
+we have:
+\[
+j_{X!} F(Y) = \coprod_{u\in\mathrm{Hom}_C(Y,X)} F(u) . \tag{5.10.1}
+\]</p>
+<p>Formula (5.10.1) allows one to define \(j_{X!}\) when \(C\) is a \(\mathcal{U}\)-category, and one
+verifies that the functor \(j_{X!}\) thus defined is always a left adjoint of the functor
+\(j_X^* : \widehat{C} \to \widehat{C/X}\) (5.0).</p>
+<div class="thm thm-plain proposition" id="I.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category, \(X\) a presheaf on \(C\).</p>
+  <p>1) The functor
+  \[
+  j_{X!} : \widehat{C/X} \to \widehat{C}
+  \]
+  factors through the category \(\widehat{C}/X\):
+  \[
+  \widehat{C/X} \xrightarrow{\ e_X\ } \widehat{C}/X \to \widehat{C} .
+  \]
+  The functor \(e_X\) is an equivalence of categories.</p>
+  <p>2) The functor \(e_X \circ j_X^* : \widehat{C} \to \widehat{C}/X\) is canonically isomorphic to the functor
+\(H \mapsto (H\times X \xrightarrow{\mathrm{pr}_2} X)\).</p>
+  </div>
+</div>
+<p>Proof. 1) Let \(f\) be the final object of \(\widehat{C/X}\). We have a canonical isomorphism
+\(f \xrightarrow{\ \sim\ } \varinjlim_{Y\in\mathrm{ob}\,C/X} Y\) and consequently \(j_{X!}(f) = \varinjlim_{Y\in\mathrm{ob}\,C/X} j_X(Y)\) (5.4). But
+\(j_{X!}(f) \xrightarrow{\ \sim\ } X\); whence the factorization. To show that \(e_X\) is an equivalence we
+shall content ourselves with exhibiting a quasi-inverse functor: To every object \(H \to X\) of \(\widehat{C}/X\)
+we associate the presheaf on \(C/X\):
+\[
+(Y \to X) \mapsto \mathrm{Hom}_{\widehat{C}/X}((Y \to X), (H \to X)) .
+\]</p>
+<p>2) The functor \(e_X \circ j_X^*\) is a right adjoint of the forgetful functor and consequently the
+functor \(e_X \circ j_X^*\) is canonically isomorphic to the functor \(H \mapsto (H\times X \xrightarrow{\mathrm{pr}_2} X)\).</p>
+<h3 id="I.5.12">5.12.</h3>
+<p>Let \(m : Y \to X\) be a morphism of \(\widehat{C}\). By (5.11), the morphism \(m\) is
+canonically isomorphic to the image under \(e_X\) of an object of \(\widehat{C/X}\) which we shall denote \([m]\).
+The functor \(e_X\) defines, by restriction to the subcategories, an equivalence
+\[
+(C/X)/[m] \xrightarrow{\ e_m\ } C/Y .
+\]
+The diagram
+\[
+\xymatrix{
+(C/X)/[m] \ar[rr]^-{e_m} \ar[dr]_-{j_{[m]}} &amp; &amp; C/Y \ar[dl]^-{j_m} \\
+&amp; C/X &amp;
+}
+\]
+is commutative up to canonical isomorphism.</p>
+<h3 id="I.5.13">5.13.</h3>
+<p>Let us point out a result that will be useful to us in Exp. VI. Let \(u : C \to C'\) be a
+functor between small categories. For every object \(H\) of \(\widehat{C}\) denote by
+\(u/H : C/H \to C'/u_! H\) the functor which associates to every morphism \(m : X \to H\) the
+morphism \(u_! X \xrightarrow{\ u_! m\ } u_! H\) (we know (5.4) that one can always set \(u_! X = uX\)). The
+diagram below is commutative:
+\[
+\xymatrix{
+C/H \ar[rr]^-{u/H} \ar[d]_-{j_H} &amp; &amp; C'/u_! H \ar[d]^-{j_{u_! H}} \\
+C \ar[rr]_-{u} &amp; &amp; C'
+} \tag{5.13.1}
+\]
+We thus have a diagram, commutative up to isomorphism:
+\[
+\xymatrix{
+\widehat{C/H} \ar[rr]^-{(u/H)_!} \ar[d]_-{(j_H)_!} &amp; &amp; \widehat{C'/u_! H} \ar[d]^-{(j_{u_! H})_!} \\
+\widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+} \tag{5.13.2}
+\]
+and since \((u/H)_!\) transforms the final object of \(\widehat{C/H}\) into the final object of \(\widehat{C'/u_! H}\), the
+diagram:
+\[
+\xymatrix{
+\widehat{C/H} \ar[rr]^-{(u/H)_!} \ar[d]_-{e_H} &amp; &amp; \widehat{C'/u_! H} \ar[d]^-{e_{u_! H}} \\
+\widehat{C}/H \ar[rr]_-{u_!/H} &amp; &amp; \widehat{C'}/u_! H
+} \tag{5.13.3}
+\]
+is commutative up to isomorphism (6.1).</p>
+<div class="thm thm-plain proposition" id="I.5.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.14</span></div>
+  <div class="thm-body">
+  <p>Let \(u : C \to C'\) be a functor between small categories. Suppose that \(u\)
+possesses the following property:</p>
+  <p>(PPF) For every object \(X\) of \(C\) the functor \(u/X : C/X \to C'/uX\) is fully
+faithful.</p>
+  <p>Then:</p>
+  <p>1) Let \(f\) be the final object of \(\widehat{C}\). The functor \(u\) factors as
+  \[
+  C = C/f \xrightarrow{\ u/f\ } C'/u_! f \xrightarrow{\ \overline{j}_{u_! f}\ } C' .
+  \]
+  The functor \(u/f\) is fully faithful.</p>
+  <p>2) The functor \(u_! : \widehat{C} \to \widehat{C'}\) factors as
+  \[
+  \widehat{C} = \widehat{C/f} \xrightarrow{\ (u/f)_!\ } \widehat{C'/u_! f} \xrightarrow{\ e_{u_! f}\ } \widehat{C'}/u_! f \to \widehat{C'} ,
+  \]
+  where the functor \((u/f)_!\) is fully faithful, the functor \(e_{u_! f}\) an equivalence, and the
+functor \(\widehat{C'}/u_! f \to \widehat{C'}\) the forgetful functor.</p>
+  <p>3) In particular the functor \(u_!\) is faithful and consequently the adjunction morphism
+\(\mathrm{id} \xrightarrow{\ \Phi\ } u^*u_!\) is a monomorphism. Moreover, for every morphism \(\alpha : H \to K\) of \(\widehat{C}\),
+the diagram:
+  \[
+  \xymatrix{
+  H \ar@{^{(}-&gt;}[rr]^-{\Phi(H)} \ar[d]_-{\alpha} &amp; &amp; u^*u_! H \ar[d]^-{u^*u_!(\alpha)} \\
+  K \ar@{^{(}-&gt;}[rr]_-{\Phi(K)} &amp; &amp; u^*u_! K
+  }
+  \]
+  is cartesian.</p>
+  </div>
+</div>
+<p>Proof. 1) The factorization comes from the diagram (5.13.1). The functor \(u\) is faithful.
+Hence \(u/f\) is faithful. Let us show that it is fully faithful. Let \(X\) and \(Y\) be two objects of
+\(C\), \(\mathrm{can}_X : uX \to u_! f\) (resp. \(\mathrm{can}_Y : uY \to u_! f\)) the canonical morphisms and
+\[
+\xymatrix{
+uX \ar[rr]^-{m} \ar[dr]_-{\mathrm{can}_X} &amp; &amp; uY \ar[dl]^-{\mathrm{can}_Y} \\
+&amp; u_! f &amp;
+}
+\]
+a morphism of \(C'/u_! f\). We have \(u_! f = \varinjlim_{Z\in\mathrm{ob}\,C} uZ\) and consequently (3.1):
+\[
+\mathrm{Hom}_{\widehat{C'}}(uX, u_! f) = \varinjlim_{Z\in\mathrm{ob}\,C} \mathrm{Hom}_{C'}(uX, uZ) .
+\]
+By definition of the inductive limit, to say that \(\mathrm{can}_Y\, m = \mathrm{can}_X\) is equivalent to saying that there
+exists</p>
+<p>a) a finite sequence of objects of \(C\), \(X_i\), \(i \in [0,n]\), \(X_0 = X\), \(X_n = Y\),</p>
+<p>b) for every \(i\), a morphism \(m_i : uX \to uX_i\) (\(m_0 = \mathrm{id}_{uX}\), \(m_n = m\)),</p>
+<p>c) for every pair \((i,i+1)\) a morphism \(f_i : X_i \to X_{i+1}\) or else \(f_i : X_{i+1} \to X_i\),</p>
+<p>such that the diagrams
+\[
+\xymatrix{
+&amp; uX \ar[dl]_-{m_i} \ar[dr]^-{m_{i+1}} &amp; \\
+uX_i \ar[rr]_-{u(f_i)} &amp; &amp; uX_{i+1}
+}
+\qquad \text{or} \qquad
+\xymatrix{
+&amp; uX \ar[dl]_-{m_i} \ar[dr]^-{m_{i+1}} &amp; \\
+uX_i &amp; &amp; uX_{i+1} \ar[ll]^-{u(f_i)}
+}
+\]
+are commutative.</p>
+<p>One then proves immediately, by induction on \(i\) and using the property
+(PPF), that \(m_i\) is of the form \(u(p_i)\). In particular \(m = u(p)\) and consequently \(u/f\) is
+fully faithful.</p>
+<p>2) The factorization is immediate. The functor \((u/f)_!\) is fully faithful by virtue
+of 5.6. The other assertions follow from 5.11.</p>
+<p>3) The functor \(u_!\) is composed of the forgetful functor, which is faithful, and of
+fully faithful functors. It is consequently faithful. It follows, from the general properties
+of adjoint functors, that the adjunction morphism \(\mathrm{id} \to u^*u_!\) is a monomorphism.
+By 2) the functor \(u_!\) appears as the composite of a fully faithful functor
+\(v : \widehat{C} \to \widehat{C'}/u_! f\) and the forgetful functor. The functor \(u^*\), right adjoint of \(u_!\), is
+therefore the composite of the functor "product by \(u_! f\)", right adjoint of the forgetful functor, and
+of a functor \(w\) right adjoint of \(v\). Moreover, \(v\) being fully faithful, the adjunction
+morphism \(\mathrm{id} \to wv\) is an isomorphism. The last assertion follows from it easily.</p>
+<section id="footnotes"><ol><li id="I-fn3"><p>(∗) The functor Lib is the "generated free \(\gamma\)-objects" functor. Example: free group, free commutative group, free A-module, etc... . </p> <a class="backref" href="#I-fn3ref">↩</a></li><li id="I-fn4"><p>(∗∗) One can show that this condition is always satisfied. </p> <a class="backref" href="#I-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-6.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

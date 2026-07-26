@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XVII · 3. Unipotent groups acting on a vector space — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé XVII, 3. Unipotent groups acting on a vector space. Recall ( Exp. I 4.6.1 ) that if S is a prescheme and M a sheaf of \mathscr{O}_\mathrm{S}-modules, we denote by \mathrm{W}(\mathrm{M}) the S-functor…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/XVII-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XVII-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/XVII-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XVII-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XVII · 3. Unipotent groups acting on a vector space — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé XVII, 3. Unipotent groups acting on a vector space. Recall ( Exp. I 4.6.1 ) that if S is a prescheme and M a sheaf of \mathscr{O}_\mathrm{S}-modules, we denote by \mathrm{W}(\mathrm{M}) the S-functor…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/XVII-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XVII · 3. Unipotent groups acting on a vector space — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/XVII-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Raynaud","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/XVII-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé XVII</nav>
+<main>
+<h2 id="XVII.3">3. Unipotent groups acting on a vector space</h2>
+<p>Recall (<a class="ref" href="#I.4.6">Exp. I 4.6.1</a>) that if S is a prescheme and M a sheaf of \(\mathscr{O}_\mathrm{S}\)-modules, we denote by \(\mathrm{W}(\mathrm{M})\) the S-functor \((\mathbf{Sch}/\mathrm{S})^\circ \to (\mathbf{Ens})\) defined by the condition \(\mathrm{W}(\mathrm{M})(\mathrm{S}') = \Gamma(\mathrm{S}', \mathrm{M} \otimes \mathscr{O}_{\mathrm{S}'})\) for every S-prescheme \(\mathrm{S}'\).</p>
+<p>Furthermore, recall that if an S-group acts on an S-functor \(\mathbf{V}\), one defines the S-functor \(\mathbf{V}^\mathrm{G}\) of <em>invariants</em> of \(\mathbf{V}\) under G as the subfunctor of \(\mathbf{V}\) whose set of points with values in an \(\mathrm{S}'\) over S is the set of \(x \in \mathbf{V}(\mathrm{S}')\) such that \(x_{\mathrm{S}''}\) is fixed under \(\mathrm{G}(\mathrm{S}'')\) for every \(\mathrm{S}''\) over \(\mathrm{S}'\).</p>
+<p>This being said, we have the following lemma:</p>
+<div class="thm thm-plain lemme" id="XVII.3.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.1</span></div>
+  <div class="thm-body"><p>Let S be a prescheme, G an S-group prescheme, affine over S, defined by the quasi-coherent \(\mathscr{O}_\mathrm{S}\)-algebra A. Suppose that G acts on a quasi-coherent sheaf of \(\mathscr{O}_\mathrm{S}\)-modules M, and let \(\mu : \mathrm{M} \to \mathrm{A} \otimes_{\mathscr{O}_\mathrm{S}} \mathrm{M}\) be the comorphism defining the action of G on M (<a class="ref" href="#I.4.7">Exp. I 4.7.2</a>) and \(\nu : \mathrm{M} \to \mathrm{A} \otimes_{\mathscr{O}_\mathrm{S}} \mathrm{M}\) the morphism \(x \mapsto \mu(x) - 1 \otimes x\). Then:</p>
+  <p>i) \(\underline{\mathrm{M}}^\mathrm{G}(\mathrm{S}) = \Gamma \operatorname{Ker}(\nu)\).</p>
+  <p>ii) If S is the spectrum of a field \(k\), \(\underline{\mathrm{M}}^\mathrm{G}\) is of the form \(\mathrm{W}(\mathrm{N})\), where N is a vector subspace of M.</p>
+  <p>iii) If S is the spectrum of a field \(k\), every element \(x\) of M is contained in a vector subspace of M, of finite dimension over \(k\), stable under the action of G.</p></div>
+</div>
+<p><em>Proof.</em> iii) is included for the record and has already been proved in <a class="ref" href="#VIB.11.2">Exp. VI<sub>B</sub> 11.2</a>.</p>
+<p>i) It is clear that \(\underline{\mathrm{M}}^\mathrm{G}(\mathrm{S})\) contains \(\Gamma \operatorname{Ker}(\nu)\). To establish the converse, we may assume S affine with ring B. Let \(m \in \underline{\mathrm{M}}^\mathrm{G}(\mathrm{S})\). Then for every B-algebra \(\mathrm{B}'\) and every element \(u\) of \(\operatorname{Hom}_{\mathrm{B}\text{-alg}}(\mathrm{A}, \mathrm{B}')\) (\(u\) corresponds to an element of \(\mathrm{G}(\operatorname{Spec} \mathrm{B}')\)), we have:
+\[ (u \otimes 1_\mathrm{M})\nu(m) = 0 \text{ in } \mathrm{B}' \otimes_\mathrm{B} \mathrm{M}. \]
+Taking in particular \(\mathrm{B}' = \mathrm{A}\) and \(u\) the identity of A, we indeed find \(\nu(m) = 0\).</p>
+<p>ii) Let N be the kernel of \(\nu\), equal to \(\underline{\mathrm{M}}^\mathrm{G}(k)\) by i). Every \(k\)-prescheme S is flat over \(k\), so we have: \(\underline{\mathrm{M}}^\mathrm{G}(\mathrm{S}) = \Gamma \operatorname{Ker}(\nu \otimes_k \mathrm{S}) = \Gamma(\mathrm{N} \otimes_k \mathrm{S})\). Hence \(\underline{\mathrm{M}}^\mathrm{G}\) is isomorphic to the functor \(\mathrm{W}(\mathrm{N})\).</p>
+<div class="thm thm-plain proposition" id="XVII.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2</span></div>
+  <div class="thm-body"><p>Let G be a unipotent algebraic group, defined over a field \(k\), acting on a \(k\)-vector space V. Then if \(\mathrm{V} \neq 0\), we have \(\mathrm{V}^\mathrm{G} \neq 0\).</p></div>
+</div>
+<p>In view of <a class="ref" href="#XVII.3.1">3.1 ii) and iii)</a>, we may assume \(k\) algebraically closed and V of finite dimension over \(k\). Let \(0 \to \mathrm{G}' \to \mathrm{G} \to \mathrm{G}'' \to 0\) be an exact sequence of algebraic groups and suppose that G acts on a sheaf \(\mathbf{V}\) (for the fpqc topology). We have of course \(\mathbf{V}^\mathrm{G} \subset \mathbf{V}^{\mathrm{G}'}\), and the quotient presheaf \(\mathrm{G}/\mathrm{G}'\) acts in a natural way on \(\mathbf{V}^{\mathrm{G}'}\). But \(\mathbf{V}^{\mathrm{G}'}\) is a sheaf (as the kernel of the well-known pair of morphisms \(\mathbf{V} \rightrightarrows \underline{\operatorname{Hom}}(\mathrm{G}', \mathbf{V})\)); consequently, the sheaf associated with \(\mathrm{G}/\mathrm{G}'\), that is \(\mathrm{G}''\), acts on \(\mathbf{V}^{\mathrm{G}'}\), and it is immediate to check that \((\mathbf{V}^{\mathrm{G}'})^{\mathrm{G}''} = \mathbf{V}^\mathrm{G} = (\mathbf{V}^{\mathrm{G}'})^{\mathrm{G}/\mathrm{G}'}\). This remark allows us to reduce, in order to prove <a class="ref" href="#XVII.3.2">3.2</a>, to the case where G is an elementary unipotent group (<a class="ref" href="#XVII.1.7">1.7</a>).</p>
+<p>a) \(\mathrm{G} = \mathbb{G}_a\), \(p = 0\). It follows from (BIBLE 4 prop. 4) that a morphism from \(\mathbb{G}_a\) to the linear group \(\mathrm{GL}(\mathrm{V})\) is given by an exponential map:
+\[ \mathrm{T} \mapsto \sum_{q=0}^{\infty} \mathrm{T}^q \frac{n^q}{q!} \]
+where \(n\) is a nilpotent endomorphism of V. But then \(\mathrm{V} \neq 0 \Rightarrow \operatorname{Ker} n \neq 0\), and it is clear that every vector of V killed by \(n\) is left fixed by G.</p>
+<p>Suppose now \(p &gt; 0\).</p>
+<p>b) \(\mathrm{G} = \boldsymbol{\alpha}_p\). The group \(\boldsymbol{\alpha}_p\) being a radicial group of height 1 (<a class="ref" href="#VIIA.7">Exp. VII<sub>A</sub> §7</a>), giving a representation of \(\boldsymbol{\alpha}_p\) in V amounts to giving a representation of the \(p\)-Lie algebra \(\boldsymbol{\alpha}_p\) in \(\mathfrak{gl}(\mathrm{V})\) (<a class="ref" href="#XVII.AppII.2.2">App. II 2.2</a>), that is, here, to giving an element X of \(\operatorname{End}(\mathrm{V})\) such that \(\mathrm{X}^p = 0\) (<a class="ref" href="#XVII.AppII.2.1">App. II 2.1</a>). But then \(\mathrm{V} \neq 0 \Rightarrow \mathrm{W} = \operatorname{Ker}(\mathrm{X}) \neq 0\), and again by (<a class="ref" href="#XVII.AppII.2.2">App. II 2.2</a>), we have \(\mathrm{W} = \mathrm{V}^{\boldsymbol{\alpha}_p}\).</p>
+<p>c) \(\mathrm{G} = \mathbb{Z}/p\mathbb{Z}\). A representation of G in V is equivalent to the datum of an element \(x\) of \(\operatorname{Aut}(\mathrm{V})\) such that \(x^p = 1\), i.e. \((1 - x)^p = 0\), so \(x\) is of the form \(1 + n\), with \(n\) nilpotent, and \(\mathrm{W} = \operatorname{Ker} n\) is left fixed by \(x\).</p>
+<p>d) \(\mathrm{G} = \mathbb{G}_a\). Let \(\mathrm{G}_i\), \(i \in \mathrm{I}\), be the increasing filtered family of étale algebraic subgroups of \(\mathbb{G}_a\), hence isomorphic to \((\mathbb{Z}/p\mathbb{Z})^{r_i}\) (prop. <a class="ref" href="#XVII.1.5">1.5</a>), and let \(\mathrm{V}_i = \mathrm{V}^{\mathrm{G}_i}\). Since V is of finite nonzero dimension, and \(\mathrm{V}_i\) is nonzero by c), the decreasing filtered family of the \(\mathrm{V}_i\) is stationary, and \(\mathrm{W} = \bigcap_{i \in \mathrm{I}} \mathrm{V}_i \neq 0\). Now we have the lemma:</p>
+<div class="thm thm-plain lemme" id="XVII.3.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.3</span></div>
+  <div class="thm-body"><p>The family of étale subgroups of \((\mathbb{G}_a)_\mathrm{S}\) (S a prescheme of characteristic \(p &gt; 0\)) is schematically dense in G (<a class="ref" href="#IX.4.1">Exp. IX 4.1</a>).</p></div>
+</div>
+<p>By <a class="ref" href="#IX.4.4">Exp. IX 4.4</a>, it suffices to prove the lemma when S is the spectrum of the prime field \(\mathbb{F}_p\). In this case, it suffices to consider the family of étale subgroups \(\mathrm{G}_n\) (\(n \geqslant 1\)) with equation \(\mathrm{X}^{p^n} - \mathrm{X} = 0\), which is schematically dense in \((\mathbb{G}_a)_{\mathbb{F}_p}\) since it contains every closed point.</p>
+<p>This being so, let us return to the proof of <a class="ref" href="#XVII.3.2">3.2 d)</a>. If \(w \in \mathrm{W}\), its stabilizer in G is an algebraic subgroup of \(\mathbb{G}_a\) which dominates \(\mathrm{G}_i\) for every \(i \in \mathrm{I}\), hence is equal to \(\mathbb{G}_a\) (<a class="ref" href="#XVII.3.3">3.3</a>), and consequently \(\mathrm{W} = \mathrm{V}^\mathrm{G}\).</p>
+<p>From <a class="ref" href="#XVII.3.2">3.2</a> we immediately deduce the</p>
+<div class="thm thm-plain corollaire" id="XVII.3.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.4</span></div>
+  <div class="thm-body"><p>Let \(k\) be a field, G a unipotent \(k\)-algebraic group acting on a finite-dimensional \(k\)-vector space V. Then V possesses a chain of vector subspaces \(\mathrm{V}_i\), defined over \(k\), stable under G,
+  \[ 0 = \mathrm{V}_0 \subset \mathrm{V}_1 \subset \ldots \subset \mathrm{V}_n = \mathrm{V}, \]
+  such that G acts trivially on \(\mathrm{V}_{i+1}/\mathrm{V}_i\). One may moreover assume \(\mathrm{V}_{i+1}/\mathrm{V}_i\) of dimension 1.</p></div>
+</div>
+<p>We shall now summarize and complete the properties of unipotent groups already proved, in the following theorem:</p>
+<div class="thm thm-plain theoreme" id="XVII.3.5">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">3.5</span></div>
+  <div class="thm-body"><p>Let G be an algebraic group defined over a field \(k\). The following properties are equivalent:</p>
+  <p>i) G is unipotent.</p>
+  <p>ii) G possesses a composition series, defined over \(k\), whose successive quotients are isomorphic to \(\mathbb{G}_a\) if \(p = 0\) (resp. to \(\boldsymbol{\alpha}_p\), \(\mathbb{G}_a\), or twisted \((\mathbb{Z}/p\mathbb{Z})^r\) (<a class="ref" href="#XVII.1.4">1.4</a>) if \(p &gt; 0\)).</p>
+  <p>iii) As in ii), but the composition series is moreover assumed central.</p>
+  <p>iv) G possesses a characteristic composition series (<a class="ref" href="#VIB">Exp. VI<sub>B</sub></a>) defined over \(k\), whose successive quotients are isomorphic to \((\mathbb{G}_a)^r\) if \(p = 0\) (resp. to \((\boldsymbol{\alpha}_p)^r\), twisted \((\mathbb{G}_a)^s\) or twisted \((\mathbb{Z}/p\mathbb{Z})^t\), taken in that order, if \(p &gt; 0\)).</p>
+  <p>v) G is isomorphic to an algebraic subgroup of the group \(\operatorname{Trigstr}(n)_k\) of strictly upper triangular matrices of the linear group \(\mathrm{GL}(n)_k\), for a suitable integer \(n \geqslant 0\).</p>
+  <p>vi) G is affine and for every linear representation of G in a nonzero finite-dimensional \(k\)-vector space V, we have \(\mathrm{V}^\mathrm{G} \neq 0\).</p></div>
+</div>
+<p><em>Proof.</em></p>
+<p>i) \(\Rightarrow\) vi) by <a class="ref" href="#XVII.2.1">2.1</a> and <a class="ref" href="#XVII.3.2">3.2</a>.</p>
+<p>vi) \(\Rightarrow\) v). The algebraic group G being affine, G is an algebraic subgroup of a suitable linear group \(\mathrm{GL}(\mathrm{V})\) (<a class="ref" href="#VIB.11.3">Exp. VI<sub>B</sub> 11.3</a>). Applying <a class="ref" href="#XVII.3.4">3.4</a> to the representation of G in V defined by this embedding, we obtain v).</p>
+<p>v) \(\Rightarrow\) iii). We know that the algebraic group \(\operatorname{Trigstr}(n)\) possesses a central composition series with successive quotients isomorphic to \(\mathbb{G}_a\). The composition series induced on G gives property iii), in view of <a class="ref" href="#XVII.1.5">1.5</a>.</p>
+<p>iii) \(\Rightarrow\) ii) \(\Rightarrow\) i) and iv) \(\Rightarrow\) i) are clear.</p>
+<p>We shall prove i) \(\Rightarrow\) iv) in a moment, but let us already note some consequences of what has been proved.</p>
+<div class="thm thm-remark definition" id="XVII.3.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.6</span></div>
+  <div class="thm-body"><p>We shall say that a \(p\)-Lie algebra \(\mathfrak{g}\) (\(p &gt; 0\)) (cf. <a class="ref" href="#VIIA.5">Exp. VII<sub>A</sub> §5</a>) is <em>unipotent</em> if the map \(x \mapsto x^{(p)}\) is nilpotent, i.e. if for every \(x \in \mathfrak{g}\) there exists an integer \(n &gt; 0\) such that \(x^{(p^n)} = 0\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XVII.3.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.7</span></div>
+  <div class="thm-body"><p>A unipotent algebraic group G is nilpotent (<a class="ref" href="#VIB.8">Exp. VI<sub>B</sub> §8</a>); its Lie algebra \(\mathfrak{g}\) is nilpotent (Bourbaki, <em>Groupes et algèbres de Lie</em>, Chap. 1 §4) and is isomorphic to a Lie algebra of nilpotent endomorphisms of a finite-dimensional vector space. In characteristic \(p &gt; 0\), \(\mathfrak{g}\) is a unipotent \(p\)-Lie algebra (<a class="ref" href="#XVII.3.6">3.6</a>).</p></div>
+</div>
+<p>Since i) \(\Rightarrow\) v), it suffices to prove <a class="ref" href="#XVII.3.7">3.7</a> when \(\mathrm{G} = \operatorname{Trigstr}(n)\). We have already used the fact that \(\operatorname{Trigstr}(n)\) is a nilpotent algebraic group. Moreover the Lie algebra \(\mathfrak{h}\) of \(\operatorname{Trigstr}(n)\) consists of the upper triangular endomorphisms of V with zeros on the main diagonal. They are therefore nilpotent and consequently \(\mathfrak{h}\) is nilpotent (Bourbaki, <em>loc. cit.</em> Chap. 1 §4. cor. 3). If \(p &gt; 0\), since the \(p^{\text{th}}\) power in the \(p\)-Lie algebra \(\mathfrak{gl}(\mathrm{V}) = \operatorname{End}(\mathrm{V})\) coincides with the \(p^{\text{th}}\) power of endomorphisms of V (<a class="ref" href="#VIIA.6.4">Exp. VII<sub>A</sub> 6.4.4</a>), we see that \(\mathfrak{h}\) is unipotent.</p>
+<div class="thm thm-plain corollaire" id="XVII.3.8">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3.8</span></div>
+  <div class="thm-body"><p>Let \(k\) be an algebraically closed field and let G be a smooth affine algebraic group over \(k\). Then the following properties are equivalent:</p>
+  <p>i) G is unipotent.</p>
+  <p>ii) \(\mathrm{G}(k)\) consists of unipotent elements (BIBLE 4 prop. 4 cor. 1), that is, G is unipotent in the sense of BIBLE.</p></div>
+</div>
+<p>i) \(\Rightarrow\) ii) since G is isomorphic to an algebraic subgroup of a group \(\operatorname{Trigstr}(n)\) by <a class="ref" href="#XVII.3.5">3.5 i) \(\Rightarrow\) v)</a>.</p>
+<p>ii) \(\Rightarrow\) i). So let G be a unipotent algebraic group in the sense of BIBLE and denote by \(\mathrm{G}^0\) its identity component. The maximal tori of \(\mathrm{G}^0\), consisting of unipotent elements, are trivial, so \(\mathrm{G}^0\) is equal to its Cartan subgroups. Consequently, \(\mathrm{G}^0\) is solvable (BIBLE 6 Th. 6), hence is triangularizable (BIBLE 6. Th. 1). In short, \(\mathrm{G}^0\) is an algebraic subgroup of a group \(\operatorname{Trigstr}(n)\), so it is unipotent in the sense of this exposé.</p>
+<p>The group \((\mathrm{G}/\mathrm{G}^0)(k)\) is a finite group consisting of unipotent elements; it is therefore zero if \(p = 0\) and equal to a finite \(p\)-group if \(p &gt; 0\) (BIBLE 4 prop. 4). But then \(\mathrm{G}/\mathrm{G}^0\) is unipotent in the sense of this exposé, being a multiple extension of groups isomorphic to \(\mathbb{Z}/p\mathbb{Z}\). This proves that G is unipotent.</p>
+<p><em>End of the proof of <a class="ref" href="#XVII.3.5">3.5</a>.</em> Let us prove that i) \(\Rightarrow\) iv).</p>
+<p>a) \(p &gt; 0\). Consider the increasing chain of algebraic subgroups of G:
+\[ \{e\} \subset {}_\mathrm{F}(\mathrm{G}) \subset {}_{\mathrm{F}^2}(\mathrm{G}) \subset \cdots \subset {}_{\mathrm{F}^n}(\mathrm{G}) \subset \mathrm{G}^0 \subset \mathrm{G}. \]
+We thus obtain a characteristic composition series of G (<a class="ref" href="#XVII.AppII.1">App. II 1</a>) and for \(n\) large enough, \(\mathrm{G}/{}_{\mathrm{F}^n}(\mathrm{G})\) is smooth (<a class="ref" href="#XVII.AppII.3.1">App. II 3.1</a>), so that the successive quotients are, in order: (1) radicial groups of height 1, (2) a smooth connected group, (3) an étale group.</p>
+<p>To prove i) \(\Rightarrow\) iv) it therefore suffices to prove the:</p>
+<div class="thm thm-plain lemme" id="XVII.3.9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.9</span></div>
+  <div class="thm-body"><p>Let G be a unipotent algebraic group defined over a field \(k\) of characteristic \(p &gt; 0\). Then G possesses a characteristic composition series, defined over \(k\), whose successive quotients are isomorphic to:</p>
+  <p>i) \((\boldsymbol{\alpha}_p)^r\) if G is radicial.</p>
+  <p>ii) twisted \((\mathbb{G}_a)^r\) if G is smooth and connected.</p>
+  <p>iii) twisted \((\mathbb{Z}/p\mathbb{Z})^r\) if G is étale.</p></div>
+</div>
+<p><em>Proof.</em> i) The group G is radicial. Filtering G by the \({}_{\mathrm{F}^n}(\mathrm{G})\), we reduce to the case where G is radicial of height 1. Since G is nilpotent (<a class="ref" href="#XVII.3.5">3.5 i) \(\Rightarrow\) iii)</a>) and the centre of an algebraic group is representable (<a class="ref" href="#VIII.6.5">Exp. VIII 6.5 e)</a>), we may consider the ascending central series of G, obviously characteristic in G, which reduces us to the case where G is moreover commutative. Let \(\mathfrak{g} = \operatorname{Lie}(\mathrm{G})\). The \(p^{\text{th}}\) power morphism \(\pi\) is then additive in \(\mathfrak{g}\) (<a class="ref" href="#VIIA">Exp. VII<sub>A</sub></a>); we shall reduce to the case where it is zero. For every prescheme S over \(k\), set \(\mathfrak{g}_\mathrm{S} = \mathfrak{g} \otimes_k \mathscr{O}_\mathrm{S}\) and let \(\mathfrak{h}_\mathrm{S}\) be the subsheaf of abelian groups of \(\mathfrak{g}_\mathrm{S}\) which is the image of \(\mathfrak{g}_\mathrm{S}\) under \(\pi_\mathrm{S}\). Finally let \(\overline{\mathfrak{h}}_\mathrm{S}\) be the subsheaf of \(\mathscr{O}_\mathrm{S}\)-modules of \(\mathfrak{g}_\mathrm{S}\) generated by \(\mathfrak{h}_\mathrm{S}\). It is clear that \(\overline{\mathfrak{h}}_\mathrm{S} = \overline{\mathfrak{h}}_k \otimes_k \mathscr{O}_\mathrm{S}\) and that \(\overline{\mathfrak{h}}_\mathrm{S}\)<sup class="footnote-ref"><a id="XVII-fn4ref" href="#XVII-fn4">4</a></sup> is a characteristic sub-\(p\)-Lie algebra of \(\mathfrak{g}_\mathrm{S}\) (that is, it is stable under the S-functor \(\underline{\operatorname{Aut}}_{p\text{-Lie}}(\mathfrak{g})\)). It then follows from <a class="ref" href="#XVII.AppII.2.2">App. II 2.2</a> that \(\overline{\mathfrak{h}}_k\) is the Lie algebra of an algebraic subgroup H of G, characteristic in G. Moreover, taking into account <a class="ref" href="#XVII.3.7">3.7</a> and lemma <a class="ref" href="#XVII.3.9bis">3.9 bis</a> below, if \(\mathrm{G} \neq \{e\}\), H is distinct from G, since \(\overline{\mathfrak{h}}_k\) is distinct from \(\mathfrak{g}\). Furthermore, if \(\mathrm{G}/\mathrm{H} = \mathrm{G}''\), we have \(\operatorname{Lie} \mathrm{G}'' = \mathfrak{g}/\overline{\mathfrak{h}}_k\) (<a class="ref" href="#XVII.AppII.2.2">App. II 2.2</a>), and consequently the \(p^{\text{th}}\) power is zero in \(\operatorname{Lie} \mathrm{G}''\). Proceeding by induction on \(\dim \operatorname{Lie} \mathrm{G}\), we are thus reduced to the case where \(\operatorname{Lie} \mathrm{G}\) is a \(p\)-Lie algebra in which the \(p^{\text{th}}\) power is zero. But then \(\operatorname{Lie} \mathrm{G}''\) is isomorphic to \(\operatorname{Lie}(\boldsymbol{\alpha}_p)^r\) for a suitable integer \(r \geqslant 0\) (<a class="ref" href="#XVII.AppII.2.1">App. II 2.1</a>) and consequently (<a class="ref" href="#XVII.AppII.2.2">App. II 2.2</a>), \(\mathrm{G}''\) is isomorphic to \((\boldsymbol{\alpha}_p)^r\). It remains to prove the</p>
+<div class="thm thm-plain lemme" id="XVII.3.9bis">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.9 bis</span></div>
+  <div class="thm-body"><p>Let \(k\) be a field of characteristic \(p &gt; 0\), \(\mathfrak{g}\) a commutative, unipotent (<a class="ref" href="#XVII.3.6">3.6</a>) \(p\)-Lie algebra of finite dimension over \(k\), and \(\mathfrak{h}\) the sub-\(p\)-Lie algebra of \(\mathfrak{g}\) generated by the image of the \(p^{\text{th}}\) power map in \(\mathfrak{g}\). Then if \(\mathfrak{g} \neq 0\), we have \(\mathfrak{h} \neq \mathfrak{g}\).</p></div>
+</div>
+<p>Indeed, since \(\mathfrak{g}\) is commutative, \(\mathfrak{h}\) is simply the \(k\)-vector subspace of \(\mathfrak{g}\) generated by the \(\mathrm{X}^{(p)}\) (\(\mathrm{X} \in \mathfrak{g}\)). If \(\mathfrak{g}\) is \(\neq 0\) and is unipotent, there exists \(\mathrm{X} \in \mathfrak{g}\), \(\mathrm{X} \neq 0\), such that \(\mathrm{X}^{(p)} = 0\). Let \(\mathrm{X}_1, \ldots, \mathrm{X}_n\) be a basis of a complement in \(\mathfrak{g}\) of the line \(k\mathrm{X}\). The Lie algebra \(\mathfrak{h}\) is then the \(k\)-vector subspace of \(\mathfrak{g}\) generated by \(\mathrm{X}_1^{(p)}, \ldots, \mathrm{X}_n^{(p)}\), hence is of dimension at most \(n = \dim \mathfrak{g} - 1\).</p>
+<p><em>Proof of <a class="ref" href="#XVII.3.9">3.9</a> ii)</em> G is smooth and connected. In this case, the descending central series of G is representable by smooth connected characteristic algebraic subgroups \(\mathrm{G}_i\) (<a class="ref" href="#VIB.8.3">Exp. VI<sub>B</sub> 8.3 and 7.4</a>), and \(\mathrm{G}_i = 0\) for \(i\) large enough, since G is nilpotent (<a class="ref" href="#XVII.3.5">3.5 i) \(\Rightarrow\) iii)</a>). It suffices to prove <a class="ref" href="#XVII.3.9">3.9</a> for the groups \(\mathrm{G}_i/\mathrm{G}_{i+1}\), which reduces us to the case where G is moreover commutative. For every integer \(n &gt; 0\), let \(\mathrm{G}^n\) be the algebraic subgroup of G which is the image of G under the morphism of raising to the \(p^n\)-th power. The group \(\mathrm{G}^n\) is thus smooth, connected and characteristic, and it follows from the definition <a class="ref" href="#XVII.1.1">1.1</a> of unipotent groups that \(\mathrm{G}^n = 0\) for \(n\) large enough. Replacing G by \(\mathrm{G}^n/\mathrm{G}^{n+1}\), we may moreover assume that G is killed by raising to the \(p^{\text{th}}\) power. But then, by (J.-P. Serre, <em>Groupes algébriques et corps de classes</em>, chap. VII, prop. 11), G is a form of \((\mathbb{G}_a)^r\), for a suitable integer \(r\).</p>
+<p><em>Proof of <a class="ref" href="#XVII.3.9">3.9</a> iii)</em> G is étale. Proceeding as in ii), we reduce to the case where G is commutative, then to the case where G is killed by \(p\); but then \(\mathrm{G}_{\bar{k}}\) is isomorphic to \((\mathbb{Z}/p\mathbb{Z})^r\).</p>
+<p><em>Proof of <a class="ref" href="#XVII.3.5">3.5</a> i) \(\Rightarrow\) iv) in case b) \(p = 0\).</em> The group G is then smooth and connected, and proceeding as in <a class="ref" href="#XVII.3.9">3.9 ii)</a>, we reduce to the case where G is moreover commutative. We then have the following more precise result:</p>
+<div class="thm thm-plain lemme" id="XVII.3.9ter">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.9 ter</span></div>
+  <div class="thm-body"><p>Let \(k\) be a field of characteristic 0, G a commutative unipotent \(k\)-algebraic group, \(\mathfrak{g} = \operatorname{Lie} \mathrm{G}\). Then there exists a canonical isomorphism:
+  \[ \exp : \mathrm{W}(\mathfrak{g}) \xrightarrow{\ \sim\ } \mathrm{G} \]
+  The morphism \(\exp\) is the unique homomorphism \(\mathrm{W}(\mathfrak{g}) \to \mathrm{G}\) inducing the identity on the Lie algebras.</p></div>
+</div>
+<p>Since G is unipotent, G can be realized as an algebraic subgroup of \(\operatorname{Trigstr}(n)\) for a suitable integer \(n\) (<a class="ref" href="#XVII.3.5">3.5 i) \(\Rightarrow\) v)</a>). The choice of such an embedding allows us to identify \(\mathfrak{g}\) with a Lie subalgebra of \(\mathfrak{gl}(n)\) consisting of nilpotent endomorphisms. Whence a \(k\)-morphism:
+\[ \exp : \mathrm{W}(\mathfrak{g}) \longrightarrow \mathrm{GL}(n), \qquad \mathrm{T} \mapsto \sum_{i \geqslant 0} \frac{\mathrm{T}^i}{i!}. \]
+Since G is commutative, the morphism \(\exp\) is a homomorphism. Let \(\mathrm{G}'\) be the algebraic group image of \(\mathrm{W}(\mathfrak{g})\) under the morphism \(\exp\). If we canonically identify \(\operatorname{Lie} \mathrm{W}(\mathfrak{g})\) with \(\mathfrak{g}\), the tangent linear map to \(\exp\) is simply the injection \(\mathfrak{g} \to \mathfrak{gl}(n)\). Consequently \(\operatorname{Lie}(\mathrm{G} \cap \mathrm{G}') = \mathfrak{g} \cap \mathfrak{g} = \mathfrak{g}\). Since \(\mathrm{G} \cap \mathrm{G}'\) is smooth (<a class="ref" href="#VIB.1.6">Exp. VI<sub>B</sub> 1.6.1</a>) and G connected (being a multiple extension of groups \(\mathbb{G}_a\) (<a class="ref" href="#XVII.3.5">3.5 i) \(\Rightarrow\) ii)</a>)), we necessarily have \(\mathrm{G} = \mathrm{G}'\). The kernel \(\operatorname{Ker}(\exp)\) is an étale unipotent group, hence is the unit group, and consequently \(\exp\) is an isomorphism from \(\mathrm{W}(\mathfrak{g})\) onto G.</p>
+<p>If \(h : \mathrm{W}(\mathfrak{g}) \to \mathrm{G}\) is another homomorphism such that \(\operatorname{Lie}(h)\) is the identity map of \(\mathfrak{g}\), the morphism \(h - \exp\) is a homomorphism (G is commutative), so its tangent linear map is zero. Since \(k\) is of characteristic 0 and \(\mathrm{W}(\mathfrak{g})\) connected, it again follows from Cartier's theorem that we necessarily have \(h = \exp\).</p>
+<div class="thm thm-plain proposition" id="XVII.3.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.10</span></div>
+  <div class="thm-body"><p>Let G be an algebraic group defined over an algebraically closed field \(k\). Then the following properties are equivalent:</p>
+  <p>i) Every morphism from a group of multiplicative type M to G is the zero morphism.</p>
+  <p>i bis) G has no nonzero subgroups of multiplicative type.</p>
+  <p>ii) a) if \(p = 0\): \(\mathrm{G}(k)\) contains no points of finite order other than \(e\);<br>
+  b) if \(p \neq 0\): for every prime number \(q \neq p\), \(x \in \mathrm{G}(k)\) and \(x^q = e\) implies \(x = e\); for every \(\mathrm{X} \in \mathfrak{g} = \operatorname{Lie} \mathrm{G}\) such that \(\mathrm{X}^{(p)} = \mathrm{X}\), we have \(\mathrm{X} = 0\).</p>
+  <p>ii bis) a) if \(p = 0\): as in ii) a);<br>
+  b) if \(p \neq 0\): every finite subgroup of \(\mathrm{G}(k)\) is a \(p\)-group; for every \(\mathrm{X} \in \mathfrak{g} = \operatorname{Lie} \mathrm{G}\) such that \(\mathrm{X}^{(p)} = \mathrm{X}\), we have \(\mathrm{X} = 0\).</p></div>
+</div>
+<p><em>Proof.</em> i) \(\Leftrightarrow\) i bis), since the image of a group of multiplicative type is of multiplicative type (<a class="ref" href="#IX.2.7">Exp. IX 2.7</a>).</p>
+<p>ii) \(\Leftrightarrow\) ii bis). For if an ordinary finite group H has order which is not a power of \(p\), there exist a prime number \(q \neq p\) and an element \(x\) of H distinct from \(e\) such that \(x^q = e\) (Sylow's theorem, cf. J.-P. Serre, <em>Corps locaux</em>, chap. IX §2).</p>
+<p>i) \(\Rightarrow\) ii) follows from the following lemma:</p>
+<div class="thm thm-plain lemme" id="XVII.3.11">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.11</span></div>
+  <div class="thm-body"><p>Let G be an algebraic group defined over a field \(k\).</p>
+  <p>a) If \(k\) contains the \(n^{\text{th}}\) roots of unity, \(n\) an integer prime to \(p\), we have:
+  \[ \operatorname{Hom}_{k\text{-gr}}(\boldsymbol{\mu}_n, \mathrm{G}) \simeq \operatorname{Hom}_{k\text{-gr}}(\mathbb{Z}/n\mathbb{Z}, \mathrm{G}) \simeq {}_n\mathrm{G}(k) \quad \text{(points of order } n \text{ of } \mathrm{G}(k)). \]</p>
+  <p>b) If \(p &gt; 0\), \(\operatorname{Hom}_{k\text{-gr}}(\boldsymbol{\mu}_p, \mathrm{G}) \simeq \{\mathrm{X} \in \mathfrak{g} = \operatorname{Lie} \mathrm{G}, \text{ such that } \mathrm{X}^{(p)} = \mathrm{X}\}\).</p></div>
+</div>
+<p>Indeed, to prove a) we note that \(\boldsymbol{\mu}_n\) is then isomorphic over \(k\) to \((\mathbb{Z}/n\mathbb{Z})\), and b) is a consequence of <a class="ref" href="#XVII.AppII.2.1">App. II 2.1</a>.</p>
+<p>ii) \(\Rightarrow\) i bis). By lemma <a class="ref" href="#XVII.3.11">3.11</a>, ii) is equivalent to the fact that for every prime number \(r\), G contains no subgroups \(\boldsymbol{\mu}_r\), which implies i bis) on account of the:</p>
+<div class="thm thm-plain lemme" id="XVII.3.12">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.12</span></div>
+  <div class="thm-body"><p>Let G be a diagonalizable S-group, of finite type over S and distinct from the unit group. Then there exist a prime number \(r\) and a subgroup of G isomorphic to \((\boldsymbol{\mu}_r)_\mathrm{S}\).</p></div>
+</div>
+<p>Let \(\mathrm{G} = \mathrm{D}_\mathrm{S}(\mathrm{M})\), where M is an abelian group of finite type, hence an extension of a free group \(\mathrm{M}''\) by a finite group \(\mathrm{M}'\). If \(\mathrm{M}'' \neq 0\), it is clear that M admits quotients isomorphic to \(\mathbb{Z}/r\mathbb{Z}\) for every integer \(r\). If \(\mathrm{M}'' = 0\), \(\mathrm{M}'\) admits a quotient isomorphic to \(\mathbb{Z}/r\mathbb{Z}\) for every prime number \(r\) dividing the order of M. The lemma follows by duality.</p>
+<p>We have seen (prop. <a class="ref" href="#XVII.2.4">2.4</a>) that a unipotent group satisfies the equivalent conditions of <a class="ref" href="#XVII.3.10">3.10</a>. The aim of the next section is to prove the converse.</p>
+<section id="footnotes"><ol><li id="XVII-fn4">N.D.E.: we have changed \(\mathfrak{h}\) to \(\overline{\mathfrak{h}}\). <a class="backref" href="#XVII-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XVII-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XVII-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XVII-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

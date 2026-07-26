@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 2. Descent morphisms — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé IV, 2. Descent morphisms. Definition 2.1 Let f : S&#x27; \to S be a morphism such that S&#x27;&#x27; = S&#x27; \times_S S&#x27; exists, and let u&#x27; : X&#x27; \to S&#x27; be an object over S&#x27;. A gluing datum on X&#x27;/S&#x27;, relative to f, is an isomorphism c :…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/IV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/IV-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/IV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/IV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 2. Descent morphisms — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé IV, 2. Descent morphisms. Definition 2.1 Let f : S&#x27; \to S be a morphism such that S&#x27;&#x27; = S&#x27; \times_S S&#x27; exists, and let u&#x27; : X&#x27; \to S&#x27; be an object over S&#x27;. A gluing datum on X&#x27;/S&#x27;, relative to f, is an isomorphism c :…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/IV-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 2. Descent morphisms — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/IV-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure (*)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/IV-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.2">2. Descent morphisms</h2>
+<p>Let us recall the following definitions:</p>
+<div class="thm thm-remark definition" id="IV.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>Let \(f : S' \to S\) be a morphism such that \(S'' = S' \times_S S'\) exists, and
+let \(u' : X' \to S'\) be an object over S'. A <em>gluing datum</em> on X'/S', relative
+to \(f\), is an isomorphism
+\[
+c : X''_1 \xrightarrow{\ \sim\ } X''_2
+\]
+where \(X''_i\) (\(i=1,2\)) denotes the inverse image (assumed to exist) of X'/S' under the projection
+\(\mathrm{pr}_i : S'' \to S'\). We say that the gluing datum \(c\) is a <em>descent datum</em> if
+it satisfies the "cocycle condition"
+\[
+\mathrm{pr}^*_{3,1}(c) = \mathrm{pr}^*_{3,2}(c)\,\mathrm{pr}^*_{2,1}(c)
+\]
+where \(\mathrm{pr}_{i,j}\) (\(1 \leqslant j &lt; i \leqslant 3\)) are the canonical projections from \(S''' = S' \times_S S' \times_S S'\)
+to S'' (N.B. we now suppose that S''' also exists), where \(\mathrm{pr}^*_{i,j}(c)\) is the inverse
+image of \(c\), regarded as an S'''-morphism from \(X''_j\) to \(X''_i\), and where for every
+integer \(k\) between 1 and 3, \(X'''_k\) denotes the inverse image (assumed to exist) of X'/S' under the
+projection of index \(k\), \(q_k : S''' \to S'\).</p>
+<p>In the second part of the definition, we have thus used identifications and abuses
+of notation in common use, which experience shows to be harmless, but which should
+obviously be avoided in a rigorous account of descent theory (which must,
+to a certain extent, make precise and justify these common abuses of language). Such
+a formal account ([D]) has been written by GIRAUD (with a view to justifying and making precise
+SGA 1, VII, which was never written). For a detailed account of the results of
+faithfully flat descent, of which constant use will be made in the present Seminar,
+the reader may consult SGA 1, VIII.</p>
+<p>Let \(f : S' \to S\) still be a morphism such that \(S'' = S' \times_S S'\) exists, and let X be an
+object over S such that \(X' = X \times_S S'\) and \(X'' = X \times_S S''\) exist; then the inverse images
+of X' under \(\mathrm{pr}_i\) (\(i=1,2\)) exist and are canonically isomorphic, and consequently
+X'/S' is equipped with a canonical gluing datum relative to \(f\). When S'''
+and \(X''' = X \times_S S'''\) exist, this is even a descent datum. If Y is another
+object over S satisfying the same conditions as X/S, then for every S-morphism
+\(X \to Y\), the corresponding S'-morphism \(X' \to Y'\) is "compatible with the canonical
+gluing data" on X',Y'. If in particular \(S' \to S\) is a <em>squarable</em>
+morphism, then
+\[
+X \longmapsto X' = X \underset{S}{\times} S'
+\]
+is a functor from the category \(\mathscr{C}_{/S}\) to the "category of objects over S' equipped with a
+descent datum relative to \(f\)" — a category whose definition is left to the
+reader, and which is a full subcategory of the "category of objects over S' equipped
+with a gluing datum relative to \(f\)".</p></div>
+</div>
+<p>This granted:</p>
+<div class="thm thm-remark definition" id="IV.2.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>We say that a morphism \(f : S' \to S\) is a <em>descent morphism</em>
+(resp. an <em>effective descent morphism</em>) if \(f\) is squarable (i.e. for every \(X \to S\),
+the fiber product \(X \times_S S'\) exists), and if the preceding functor \(X \mapsto X' = X \times_S S'\) from
+the category \(\mathscr{C}_{/S}\) of objects over S to the category of objects over S' equipped with a
+descent datum relative to \(f\) is fully faithful (resp. an equivalence of
+categories).</p>
+<p>Note that the first of these two notions can be expressed using only the
+notion of gluing datum (hence without bringing in the triple fiber
+product S'''), \(f\) being a descent morphism if \(f\) is squarable and \(X \mapsto X'\) is a
+fully faithful functor from the category \(\mathscr{C}_{/S}\) to the category of objects over S' equipped
+with a <em>gluing datum</em> relative to \(f\). When we spell out this definition, we
+see that it means that for two objects X, Y over S, the following diagram of sets
+\[
+(\mathrm{x}) \qquad \xymatrix{ \mathrm{Hom}_S(X,Y) \ar[r] &amp; \mathrm{Hom}_{S'}(X',Y') \ar@&lt;0.6ex&gt;[r]^-{p_1} \ar@&lt;-0.6ex&gt;[r]_-{p_2} &amp; \mathrm{Hom}_{S''}(X'',Y'') }
+\]
+is exact, where \(p_i(u')\) denotes the inverse image of \(u' \in \mathrm{Hom}_{S'}(X',Y')\) under the projection
+\(\mathrm{pr}_i : S'' \to S'\), for \(i=1,2\); indeed, the kernel of the pair \((p_1,p_2)\) is by
+definition none other than the set of S'-morphisms \(X' \to Y'\) compatible with the canonical gluing
+data.</p>
+<p>Note that, by the definition of the inverse images Y', Y'', we have canonical bijections
+\[
+\mathrm{Hom}_{S'}(X',Y') \simeq \mathrm{Hom}_S(X',Y) \ , \qquad \mathrm{Hom}_{S''}(X'',Y'') \simeq \mathrm{Hom}_S(X'',Y),
+\]
+so that the exactness of the diagram (x) is equivalent to that of
+\[
+(\mathrm{xx}) \qquad \xymatrix{ \mathrm{Hom}_S(X,Y) \ar[r] &amp; \mathrm{Hom}_S(X',Y) \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; \mathrm{Hom}_S(X'',Y) }
+\]</p>
+<p>obtained by applying \(\mathrm{Hom}_S(-,Y)\) to the diagram in \(\mathscr{C}_{/S}\):
+\[
+(\mathrm{xxx}) \qquad \xymatrix{ X'' \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; X' \ar[r] &amp; X }
+\]
+which is deduced from
+\[
+\xymatrix{ S'' \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; S' \ar[r] &amp; S }
+\]
+by the base change \(X \to S\). This proves, taking <a class="ref" href="#IV.1.6">1.6</a> into account, the first part
+of:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Let \(f : S' \to S\) be a morphism. If it is a universal effective
+epimorphism, it is a descent morphism, and the converse is true if S is a squarable
+object of \(\mathscr{C}\) (i.e. its product with every object of \(\mathscr{C}\) exists).</p>
+  <p>It remains to prove that if \(f\) is a descent morphism, it is a universal effective
+epimorphism, that is, that for every morphism \(X \to S\), the diagram (xxx)
+is exact, i.e. for every object Z of \(\mathscr{C}\), the transform of this diagram under \(\mathrm{Hom}(-,Z)\)
+is an exact diagram of sets. Now by hypothesis \(Z \times S\) exists; let Y be the object of
+\(\mathscr{C}_{/S}\) it defines; then the transform of (xxx) under \(\mathrm{Hom}(-,Z)\) is isomorphic
+to the transform under \(\mathrm{Hom}_S(-,Y)\), and the latter is exact by the hypothesis on
+\(f\).</p>
+  <p>We may therefore apply to universal effective epimorphisms the results on
+descent morphisms, such as the following:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>Let \(f : S' \to S\) be a descent morphism (for example a universal
+effective epimorphism). Then:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>For every S-morphism \(u : X \to Y\), \(u\) is an isomorphism (resp. a monom.)
+if and only if \(u' : X' \to Y'\) is.</p></li>
+  <li><span class="item-label">b)</span> <p>Let X, Y be two subobjects of S, and X' and Y' the subobjects of S' which are the inverse
+images of the former. For X to be dominated by Y (resp. equal to Y), it is necessary and
+sufficient that the same hold for X',Y'.</p></li>
+  </ol>
+  <p>For a), it follows from the definition that if \(u'\) is an isomorphism in the category
+of objects with gluing datum, then \(u\) is an isomorphism; and one sees at once
+that every isomorphism of objects over S' compatible with gluing data
+is an isomorphism of objects with gluing datum, i.e. its inverse is also
+compatible with the gluing data. For b), we reduce to proving that if
+X' is dominated by Y', i.e. if there exists an S'-morphism X' \(\to\) Y', then the same holds
+for X,Y over S. Now since \(Y' \to S'\), and hence also \(Y'' \to S''\), is a monomorphism, we
+see that \(X' \to Y'\) is automatically compatible with the gluing data,
+and hence comes from an S-morphism \(X \to Y\). Note that the proof holds more
+generally when we have two objects X, Y over S, with \(Y \to S\) a monomorphism, and
+we ask whether the morphism \(X \to S\) factors through Y: it suffices that \(X' \to S'\)
+factor through Y'.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.2.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Let \(f : S' \to S\) be a universal effective epimorphism and \(g : S \to T\) a
+morphism such that \(S \times_T S\) exists. Suppose that \(S'' = S' \times_S S'\) is also a fiber
+product of S' with itself over T, i.e. \(S' \times_S S' \xrightarrow{\ \sim\ } S' \times_T S'\). Then \(g : S \to T\) is a
+monomorphism (and conversely, of course).</p>
+  <p>Indeed, consider the cartesian diagram
+\[
+\xymatrix{
+S'\underset{S}{\times}S' \ar[r]^-{\sim} \ar[d] &amp; S'\underset{T}{\times}S' \ar[d]^-{f} \\
+S \ar[r] &amp; S\underset{T}{\times}S
+}
+\]
+where the second horizontal arrow is the diagonal morphism. By virtue of <a class="ref" href="#IV.1.9">1.9</a> the
+second vertical arrow is a universal effective epimorphism; by hypothesis the
+first horizontal arrow is an isomorphism, hence by virtue of <a class="ref" href="#IV.2.4">2.4</a> a) or b), as one
+prefers, so is the first arrow \(S \to S \times_T S\), which means precisely that
+\(g : S \to T\) is a monomorphism.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.2.6">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>The notions introduced in <a class="ref" href="#IV.2.1">2.1</a>, in terms of morphisms between
+certain projective limits, can be spelled out in an obvious way in terms of the contravariant
+functors defined by the objects S, S', X' under consideration: subject to the existence
+of the fiber products considered in <a class="ref" href="#IV.2.1">2.1</a>, there is a one-to-one correspondence between the
+gluing (resp. descent) data on X'/S' relative to \(S' \to S\), and the
+gluing (resp. descent) data for the corresponding objects in
+\(\widehat{\mathscr{C}} = \mathrm{Hom}(\mathscr{C}^{\circ}, (\mathrm{Ens}))\). This allows one, if desired, to extend these notions to the case where no
+existence hypothesis on fiber products in \(\mathscr{C}\) is made.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.2.7">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>The notions introduced in this section generalize to the case of
+families of morphisms. They may moreover be presented in a more
+intrinsic way using the notion of a <em>sieve</em> (<a class="ref" href="#IV.4.1">4.1</a>). For these questions, the reader is
+referred to [D].</p></div>
+</div>
+<nav class="pager"><span><a href="IV-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#IV-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

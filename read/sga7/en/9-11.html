@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 11. Connected components of the Néron model: duality relation, asymptotic behavior — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé IX, 11. Connected components of the Néron model: duality relation, asymptotic behavior. 11.0. The aim of the present section is the study of the finite étale k-group">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/9-11.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/9-11.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/9-11.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/9-11.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 11. Connected components of the Néron model: duality relation, asymptotic behavior — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé IX, 11. Connected components of the Néron model: duality relation, asymptotic behavior. 11.0. The aim of the present section is the study of the finite étale k-group">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/9-11.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 11. Connected components of the Néron model: duality relation, asymptotic behavior — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/9-11.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck (avec un appendice par M. Raynaud)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/9-11.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé IX</nav>
+<main>
+<h2 id="9.11">11. Connected components of the Néron model: duality relation,<br>
+asymptotic behavior</h2>
+<p id="9.11.0"><strong>11.0.</strong> The aim of the present section is the study of the finite étale \(k\)-group</p>
+<p>
+
+\[(11.0.1)\qquad \Phi_o=A_o/A_o^o\]
+
+</p>
+<p>already considered in 1. For every prime number \(\ell\), we denote by
+\(\Phi_o(\ell)\) the \(\ell\)-primary component of the latter, so that the knowledge of
+\(\Phi_o\) is equivalent to that of the \(\Phi_o(\ell)\), thanks to the formula</p>
+<p>
+
+\[(11.0.2)\qquad \Phi_o=\prod_\ell\Phi_o(\ell).\]
+
+</p>
+<p>Let us note that the groups \(\Phi_o\), \(\Phi_o(\ell)\) are determined respectively
+by the knowledge of the ordinary finite groups \(\Phi_o(\bar k)\), \(\Phi_o(\ell)(\bar k)\) and
+of the natural action of \(\pi_o=\operatorname{Gal}(\bar k/k)\) on the latter. On the other
+hand, it is clear that \(\Phi_o(\bar k)\) is also the group of connected components
+of the Néron model of \(A_{\widetilde K}\), where \(\widetilde K\) is the field of fractions of the strict
+henselization of \(S\) relative to the chosen separable closure \(\bar k\) of \(k\). This
+therefore allows us, for the study of \(\Phi_o\), to reduce <u>to the case</u> where \(S\) is
+strictly local, — the actions of \(\pi_o=\operatorname{Gal}(\widetilde K/K)\) on \(\Phi_o(\bar k)\) being
+recovered automatically by transport of structure. One could
+similarly reduce to the case where \(S\) is moreover complete, thanks to the base
+change \(\widehat S\longrightarrow S\), thanks to the fact that the formation of the Néron model
+commutes with it [21, th. 3.4 b)].</p>
+<p id="9.11.1"><strong>11.1.</strong> Suppose then \(S\) strictly local, so that \(\Phi_o\) can be identified with an ordinary finite group \(\Phi_o(k)\), and we find</p>
+<p>
+
+\[(11.1.1)\qquad \Phi_o(k)\simeq A_o(k)/A_o^o(k)\simeq A(S)/A^o(S)\simeq A(K)/A(K)^o,\]
+
+</p>
+<p>where the first equality comes from the fact that \(A_o\) is smooth over \(k\), the
+second from the "Hensel lemma" taking into account the fact that \(A\) is smooth over
+\(S\) and \(S\) henselian, and finally the third comes from the relation \(A(S)\xrightarrow\sim A(K)\)
+and from the fact that we set</p>
+<p>
+
+\[(11.1.2)\qquad A(K)^o\mathrel{\mathop=^{\rm df}} A^o(S),\]
+
+</p>
+<p>so that \(A(K)^o\) appears as a natural subgroup of finite index
+in \(A(K)\) (not to be confused with \(A^o(K)=A(K)\)!). The isomorphisms
+(11.1.1) are obviously functorial in \(A\), and compatible with
+transport of structure in \((S,A_K)\), and in particular with the action of possible Galois groups.</p>
+<p>Suppose now that \(\ell\) is a prime number \(\ne p\), so
+that \(A^o\) is \(\ell\)-divisible, and more precisely \(\ell\,\operatorname{id}_{A^o}\) is an étale and
+surjective morphism, so that this morphism induces a surjective
+endomorphism of \(A^o(S)=A(K)^o\), which is therefore an <u>\(\ell\)-divisible group</u>. It
+follows at once that for every integer \(n&gt;0\) prime to \(p=\operatorname{car}(k)\), we
+have the relation</p>
+<p>
+
+\[(11.1.3)\qquad {}_n\Phi_o(k)\simeq {}_nA(K)/{}_nA(K)^o,
+\qquad\text{for }(n,p)=1.\]
+
+</p>
+<p>Now by definition (2.2.3) of the fixed part of \({}_nA_K\), we have</p>
+<p>
+
+\[(11.1.4)\qquad {}_nA(K)^o={}_n(A_K)^f(\bar K)\simeq T_n(A_K)^f(\bar K)\otimes_{\mathbb Z_n}\mathbb Z/n\mathbb Z.\]
+
+</p>
+<p>Taking for \(n\) a power of \(\ell\), and setting as in (2.5.3)</p>
+<p>
+
+\[(11.1.5)\qquad U=T_\ell(A(\bar K)),\quad\text{whence }T_\ell(A(\bar K))^f=U^I,\]
+
+</p>
+<p>where \(U^I\) denotes the submodule of \(U\) formed by the invariants under the inertia
+group \(I\), we can write (11.1.3) in the form</p>
+<p>
+
+\[(11.1.6)\qquad {}_n\Phi_o(\ell)\simeq (U_n)^I/(U^I)_n,
+\qquad n=\ell^{r+1},\]
+
+</p>
+<p>where the index \(n\) denotes reduction mod. \(n\), i.e. the tensor product
+over \(\mathbb Z_\ell\) with \(\mathbb Z_\ell/n\mathbb Z_\ell\). The transition morphisms between the groups
+appearing in the two members of (11.1.6) being obvious, we deduce
+from (11.1.6), by passage to the inductive limit over the powers of \(\ell\), the</p>
+<div class="thm" id="9.11.2"><span class="thm-head"><u>Proposition 11.2.</u></span>
+<div class="thm-body"><u>Suppose \(S\) strictly local, and let \(\ell\) be a prime
+number \(\ne p\). Then we have a canonical isomorphism</u>
+\[(11.2.1)\qquad \Phi_o(\ell)\simeq (U\otimes D_\ell)^I/U^I\otimes D_\ell,\]
+<u>where \(U\) is defined in (11.1.5) and where we set \(D_\ell=\mathbb Q_\ell/\mathbb Z_\ell\).</u></div></div>
+<p>Thus, the group \(\Phi_o(\ell)\) can be made explicit in terms of the sole
+knowledge of the Tate module \(U=T_\ell(A(\bar K))\) as a Galois module under
+the action of the inertia group \(I\).</p>
+<p id="9.11.3"><strong>11.3.</strong> We are going to use the explicit expression (11.2.1) to sketch
+the definition of a canonical pairing</p>
+<p>
+
+\[(11.3.1)\qquad \Phi_o(\ell)\otimes\Phi'_o(\ell)\longrightarrow\mathbb Q/\mathbb Z,\]
+
+</p>
+<p>which is a perfect duality, — \(\Phi'_o\) denoting as in § 1 the group
+of connected components associated to the Néron model of the <u>dual</u> \(A'_K\) of \(A_K\).
+There is hardly any doubt (but the writer has dispensed with carrying out
+the verification) that this pairing is none other, possibly up to
+sign, than the one defined in (1.2.1), and the reader is invited
+as an exercise to establish the desired compatibility (with the correct sign!).</p>
+<p>Let us set</p>
+<p>
+
+\[U'=T_\ell(A'(\bar K)),\qquad T=T_\ell(1)(\bar K)=T_\ell(\bar K^*).\]
+
+</p>
+<p>We have <u>a perfect pairing</u> of free \(\mathbb Z_\ell\)-modules of finite type,
+compatible with the actions of \(I\):</p>
+<p>
+
+\[(11.3.2)\qquad \varphi:U\otimes U'\longrightarrow T,
+\qquad (T\simeq\mathbb Z_\ell,\text{ non-canonically}),\]
+
+</p>
+<p>and, by virtue of the known structure of \(I\) (I    ), an exact sequence</p>
+<p>
+
+\[(11.3.3)\qquad 1\longrightarrow R\longrightarrow I\longrightarrow T\longrightarrow1,\]
+
+</p>
+<p>with \(R\) a profinite group <u>prime to \(\ell\)</u>. If now we <u>start</u> from
+data (11.3.2) and (11.3.3), and introduce the groups</p>
+<p>
+
+\[(11.3.4)\qquad \Phi=(U\otimes D_\ell)^I/U^I\otimes D_\ell,\quad
+\Phi'=(U'\otimes D_\ell)^I/U'^I\otimes D_\ell,
+\quad(D_\ell=\mathbb Q_\ell/\mathbb Z_\ell)\]
+
+</p>
+<p>we are going to define a perfect duality</p>
+<p>
+
+\[(11.3.5)\qquad \Phi\otimes\Phi'\longrightarrow\mathbb Q/\mathbb Z,\]
+
+</p>
+<p>which will give us in particular the announced pairing (11.3.1).</p>
+<p>Consider the exact sequence of \(I\)-modules</p>
+<p>
+
+\[(11.3.6)\qquad 0\longrightarrow U\mathrel{\mathop\longrightarrow^{i}}U\otimes_{\mathbb Z_\ell}\mathbb Q_\ell
+\mathrel{\mathop\longrightarrow^{j}}U\otimes D_\ell\longrightarrow0,\]
+
+</p>
+<p>and the associated cohomology exact sequence, taking the cohomology
+of \(I\) defined by the <u>continuous cochains</u> with coefficients in the topological
+groups under consideration:</p>
+<p>
+
+\[(11.3.7)\qquad 0\longrightarrow H^0(I,U)\mathrel{\mathop\longrightarrow^{i^o}}H^0(I,U\otimes\mathbb Q_\ell)
+\mathrel{\mathop\longrightarrow^{j^o}}H^0(I,U\otimes D_\ell)\mathrel{\mathop\longrightarrow^{\partial}}H^1(I,U)
+\mathrel{\mathop\longrightarrow^{i^1}}H^1(I,U\otimes\mathbb Q_\ell),\]
+
+</p>
+<p>where the terms are identified respectively with</p>
+<p>
+
+\[U^I,\qquad (U\otimes\mathbb Q_\ell)^I\simeq U^I\otimes_\mathbb Z\mathbb Q,
+\qquad (U\otimes D_\ell)^I,\qquad H^1(I,U)\otimes_\mathbb Z\mathbb Q.\]
+
+</p>
+<p>It is immediate that \(\Phi\) defined by (11.3.4) is none other than \(\operatorname{Coker}j^o\), hence
+is canonically isomorphic to \(\operatorname{Ker}i^1\), i.e. we find a canonical exact
+sequence</p>
+<p>
+
+\[(11.3.8)\qquad 0\longrightarrow\Phi\longrightarrow H^1(I,U)\longrightarrow H^1(I,U)\otimes_\mathbb Z\mathbb Q,\]
+
+</p>
+<p>which shows that \(\Phi\) <u>is canonically isomorphic to the torsion subgroup of</u>
+\(H^1(I,U)\).</p>
+<p>On the other hand, from the exact sequence (11.3.3) we deduce an isomorphism, for every \(n=\ell^r\):</p>
+<p>
+
+\[(11.3.9)\qquad H^1(I,T_n)\simeq\operatorname{Hom}(I,T_n)\xleftarrow\sim
+\operatorname{Hom}(T,T_n)\xleftarrow\sim\mathbb Z/n\mathbb Z\]
+
+</p>
+<p>(NB we let \(I\) act trivially on \(T\), hence on \(T_n=T/nT\)); whence,
+for every finite \(I\)-\(\mathbb Z_\ell\)-module \(M\), if</p>
+<p>
+
+\[(11.3.10)\qquad M'=\operatorname{Hom}(M,T\otimes D_\ell)\]
+
+</p>
+<p>denotes its "Cartier dual", a canonical pairing</p>
+<p>
+
+\[(11.3.11)\qquad H^i(I,M)\otimes H^{1-i}(I,M')\longrightarrow
+H^1(I,T\otimes D_\ell)\simeq D_\ell,\]
+
+</p>
+<p>where the last isomorphism is deduced from the isomorphisms (11.3.9) by
+passage to the inductive limit over the powers \(n\) of \(\ell\). It is well
+known that these pairings are <u>perfect dualities</u> (cf. for example
+SGA 5 I 5). Taking in these pairings \(M\) of the form \(U_n\), hence
+\(M'=U'_n\), we find by passage to the limit a perfect pairing</p>
+<p>
+
+\[(11.3.12)\qquad H^0(I,U\otimes D_\ell)\times H^1(I,U')\longrightarrow D_\ell,\]
+
+</p>
+<p>where the second factor of the first member is a \(\mathbb Z_\ell\)-module of finite type.
+A further passage to the limit in the pairings (11.3.12) (for
+transition morphisms of the form \(\ell^r\operatorname{id}\)) gives us a second
+perfect pairing</p>
+<p>
+
+\[(11.3.13)\qquad H^0(I,U\otimes\mathbb Q_\ell)\times
+H^1(I,U'\otimes\mathbb Q_\ell)\longrightarrow D_\ell\]
+
+</p>
+<p>of finite-dimensional vector spaces over \(\mathbb Q_\ell\). Denoting by \(i'{}^1,j'{}^1\) the
+morphisms defined as in (11.3.6), with \(U\) replaced by \(U'\), one
+then easily finds that the following homomorphisms</p>
+<p>
+
+\[H^0(I,U\otimes\mathbb Q_\ell)\mathrel{\mathop\longrightarrow^{j^0}}
+H^0(I,U\otimes D_\ell)\]
+\[H^1(I,U'\otimes\mathbb Q_\ell)\mathrel{\mathop\longleftarrow^{i'{}^1}}
+H^1(I,U')\]
+
+</p>
+<p>are <u>transposes</u> of each other, via the pairings (11.3.12) and
+(11.3.13). It follows at once that \(\operatorname{coker}j^0\) and \(\operatorname{Ker}i'{}^1\) are dual
+to each other via a canonical pairing with values in \(D_\ell\), which
+is the announced pairing (11.3.5).</p>
+<p id="9.11.4"><strong>11.4.</strong> The preceding description of a pairing (11.3.1), via
+the expression (11.2.1) for the \(\ell\)-primary component of the group of
+connected components, is valid only for \(\ell\ne p\). Assuming now
+that \(A_K\) has <u>semi-stable reduction</u> over \(S\), we are again going to define
+pairings which are perfect dualities</p>
+<p>
+
+\[(11.4.1)\qquad \Phi_o(\ell)\otimes\Phi'_o(\ell)\longrightarrow\mathbb Q/\mathbb Z\]
+
+</p>
+<p>without restriction on \(\ell\). As in 11.4, it would be appropriate to establish
+that we recover (up to a sign perhaps, which it would be advisable to make precise)
+the pairing defined in (1.2.1), which would thus establish Conjecture 1.3 in the case of semi-stable reduction, as in the case
+where we restrict to the \(\ell\)-primary components for \(\ell\ne p\).</p>
+<p>To define (11.4.1), we are going to give, essentially,
+an expression of \(\Phi_o(\ell)\) in terms of the Barsotti-Tate group \(T_\ell(A_K)\)
+over \(K\), which will play in the present case the same role as 11.2 in the
+case treated previously:</p>
+<div class="thm" id="9.11.5"><span class="thm-head"><u>Theorem 11.5.</u></span>
+<div class="thm-body"><u>Suppose \(S\) henselian, and that \(A_K\) has semi-stable reduction
+over \(S\). Let \(\ell\) be a prime number, and consider the monodromy pairing (9.1.2), whence a canonical homomorphism</u>
+\[\widetilde u_\ell:M_\ell\longrightarrow\check M'_\ell.\]
+<u>Let \(\Phi(\ell)=\operatorname{coker}\widetilde u_\ell\); then we have a canonical isomorphism</u>
+\[(11.5.1)\qquad \Phi_o(\ell)\xrightarrow\sim\Phi(\ell)\times_S s.\]</div></div>
+<p>From this statement follows immediately the definition of a perfect pairing (11.4.1), since we find, applying 11.5 to \(A'_K\) instead
+of \(A_K\) and using (10.2.2), that we also have a canonical isomorphism</p>
+<p>
+
+\[\Phi'_o(\ell)\xrightarrow\sim\Phi'(\ell)\times_Ss,
+\quad\text{where }\Phi'(\ell)=\operatorname{coker}({}^t\widetilde u_\ell:\check M'_\ell\longrightarrow\check M_\ell).\]
+
+</p>
+<p id="9.11.5.2"><u>Remarks 11.5.2.</u> a) Theorem 11.5 implies in particular that \(\widetilde u_\ell\) is an
+isogeny, i.e. that \(u_\ell\) is separating, including in the case \(\ell=p\), where
+this assertion is not trivial from the definition of 9.6. One will note
+that we do not use here the (distinctly deeper) theorem 10.4,
+which will be proved in the following section.</p>
+<p>b) Using 10.4, which provides us with a monodromy pairing \(u:M\otimes M'\longrightarrow\mathbb Z_S\), and denoting by \(\Phi\) the cokernel of the corresponding
+homomorphism</p>
+<p>
+
+\[\widetilde u:M\longrightarrow\check M',\]
+
+</p>
+<p>we find an equivalent formulation of 11.5 independent of the choice
+of an \(\ell\), by the canonical isomorphism</p>
+<p>
+
+\[(11.5.3)\qquad \Phi_o\xrightarrow\sim\Phi\times_Ss.\]
+
+</p>
+<p id="9.11.6"><strong>11.6.</strong> To define the isomorphism (11.5.1), we may restrict ourselves
+to the case where \(S\) is strictly local (11.0), so that \(M\) and \(M'\) are
+constant, with values</p>
+<p>
+
+\[(11.6.1)\qquad M=D(T'_o),\qquad M'=D(T_o),\]
+
+</p>
+<p>where \(T_o\) and \(T'_o\) are the maximal tori of \(A_o\) and of \(A'_o\) respectively.
+Similarly identifying \(\Phi_o\) with an ordinary finite group, we must define a
+canonical isomorphism between its component \(\Phi_o(\ell)\) and</p>
+<p>
+
+\[\Phi(\ell)=\operatorname{coker}(\widetilde u_\ell:M_\ell\longrightarrow\check M'_\ell).\]
+
+</p>
+<p>In fact, we are going to define directly a canonical isomorphism</p>
+<p>
+
+\[(11.6.2)\qquad \Phi_o(\ell)\xrightarrow\sim
+\ker(\widetilde u_\ell\otimes D_\ell:M_\ell\otimes D_\ell\longrightarrow\check M'_\ell\otimes D_\ell)\ ;\]
+
+</p>
+<p>as \(\Phi_o(\ell)\) is finite, and \(M_\ell\) and \(\check M'_\ell\) have the same rank, it will follow
+first that \(\widetilde u_\ell:M_\ell\longrightarrow\check M'_\ell\) is an isogeny, whence it then follows
+that the second member of (11.6.2) is canonically isomorphic to \(\Phi(\ell)\):</p>
+<p>
+
+\[(11.6.3)\qquad \Phi(\ell)=\operatorname{coker}\widetilde u_\ell\xrightarrow\sim
+\ker(\widetilde u_\ell\otimes D_\ell),\]
+
+</p>
+<p>since we can write, identifying \(M_\ell\) by \(\widetilde u_\ell\) with a submodule of finite
+index in \(\check M'_\ell\):</p>
+<p>
+
+\[M_\ell\otimes D_\ell=V/M_\ell,\qquad \check M'_\ell\otimes D_\ell=V/\check M'_\ell,\]
+
+</p>
+<p>where \(V=M_\ell\otimes\mathbb Q_\ell\xrightarrow\sim\check M'_\ell\otimes\mathbb Q_\ell\). From (11.6.2) and (11.6.3) the isomorphism to be defined
+(11.5.1) follows at once by composition, so that everything comes down to
+defining the canonical isomorphism (11.6.2).</p>
+<p>Writing \(M_\ell\otimes D_\ell\) (resp. \(\check M'_\ell\otimes D_\ell\)) as the inductive limit of the \(M_n\)
+(resp. of the \(\check M'_n\)), where \(n\) runs over the powers of \(\ell\), it amounts to the same
+to define (11.6.2), or canonical isomorphisms</p>
+<p>
+
+\[(11.6.4)\qquad {}_n\Phi_o\xrightarrow\sim
+\operatorname{Ker}(\widetilde u_n:M_n\longrightarrow\check M'_n),\qquad n=\ell^{r+1},\]
+
+</p>
+<p>compatible with the obvious transition morphisms, for variable \(n\)
+(where \(\widetilde u_n\) now denotes, by abuse of notation, the homomorphism deduced
+from \(\widetilde u_\ell:M_\ell\longrightarrow\check M'_\ell\) by reduction mod. \(n\)).</p>
+<p>For this, consider the group scheme \({}_nA\) over \(S\), which is
+flat and quasi-finite over \(S\) (2.2.1), thanks to the semi-stable reduction
+hypothesis. We have a canonical filtration</p>
+<p>
+
+\[(11.6.5)\qquad {}_nA\longrightarrow({}_nA^o)^f\longrightarrow({}_nA^o)^t\longrightarrow0,\]
+
+</p>
+<p>where the exponent \(f\) (resp. the exponent \(t\)) denotes the "fixed part" (2.2.3)
+(resp. the "toric part" (5.1)) of the group scheme it affects;
+for the definition of the toric part in 5.1, one will note that we had
+assumed \(S\) complete, which is permissible here (11.0). (We have moreover
+seen in 6.1 that the construction generalizes to the case \(S\) henselian, if
+one insists …) Let</p>
+<p>
+
+\[(11.6.6)\qquad {}_nY={}_nA/({}_nA^o)^f,\]
+
+</p>
+<p>this is a flat, separated and quasi-finite group scheme over \(S\) (SGA 3 VI<sub>A</sub> 3.2
+and VI<sub>B</sub> 9.2) with generic fiber</p>
+<p>
+
+\[{}_nY_K=({}_nA_K)/({}_nA_K)^f,\]
+
+</p>
+<p>is a finite open subgroup scheme of \({}_nA\); more precisely, we see immediately that we have</p>
+<p>
+\[(11.6.10)\qquad {}_n\Phi\xrightarrow\sim({}_nY)^f.\]
+</p>
+<p>Composing (11.6.9) and (11.6.8.1), we find an open immersion</p>
+<p>
+\[(11.6.11)\qquad {}_n\Phi\xhookrightarrow{\ \ } M_n.\]
+</p>
+<p>On the other hand, we have \({}_n\Phi\times_Ss={}_nY\times_Ss={}_nA_o/{}_nA_o^o\), and as \(A_o^o\) is \(n\)-divisible (2.2.1), we find an isomorphism</p>
+<p>
+\[(11.6.12)\qquad {}_n\Phi\times_Ss\xrightarrow\sim{}_n\Phi_o.\]
+</p>
+<p id="9.11.6.13"><u>Lemma 11.6.13.</u> The image of the canonical homomorphism (11.6.11) is equal to the kernel of \(\widetilde u_n:M_n\longrightarrow\check M'_n\).</p>
+<p>To prove the lemma, let us note that \(K_n=\ker\widetilde u_n\) is also the left annihilator of the canonical pairing \(u_n:M_n\times M'_n\longrightarrow(\mathbb Z/n\mathbb Z)_S\), whose explicit definition is given in 9.4 and 9.6, in terms of the extensions</p>
+<p>
+\[(11.6.14)\quad0\longrightarrow\check M'_n(1)\longrightarrow F_n\longrightarrow R_n\longrightarrow0,\quad0\longrightarrow\check M_n(1)\longrightarrow F'_n\longrightarrow R'_n\longrightarrow0\]
+</p>
+<p>and of the extension panachée \(X_{n\eta}\) of \(E_{n\eta}\) by \(F_{n\eta}\), where</p>
+<p>
+\[(11.6.15)\qquad E_n=D(F_n),\qquad0\longrightarrow R_n\longrightarrow E_n\longrightarrow M_n\longrightarrow0.\]
+</p>
+<p>It then follows immediately from 9.4.6 that \(K_n\) is the largest of the finite étale subgroups \(K'_n\) of \(M_n\) for which the induced extension panachée extends over \(S\). This condition is fulfilled for \({}_n\Phi\), since we have \(({}_nA)^f\) at our disposal, hence \({}_n\Phi\subset K_n\). Conversely, the extension corresponding to \(K_n\) provides \(\overline X_n\longrightarrow A\), which factors through \(({}_nA)^f\); thus \(K_n\subset{}_n\Phi\), qed.</p>
+<p id="9.11.7"><u>Remarks 11.7.</u> The preceding construction makes it possible to reconstruct, up to unique isomorphism, the extension panachée (11.6.5), and consequently \(({}_nA)^f\), from the extensions (11.6.14) over \(S\) and from \(X_{n\eta}=({}_nA_K)^f\). One then deduces \({}_nA\) by gluing the two extensions along their common open set.</p>
+<p id="9.11.8"><strong>11.8.</strong> Consider, as in 8.3, the separable closure \(\overline K\) of \(K\) as the inductive limit of its finite subextensions \(K'\). For every such \(K'\), let \(A[K']\) be the Néron model of \(A_{K'}\), and</p>
+<p>
+\[(11.8.1)\qquad\Phi_o[K']=A[K']_o/A[K']_o^o.\]
+</p>
+<p>The groups \(\Phi[K']\) form an inductive system; let us set</p>
+<p>
+\[(11.8.2)\qquad\Psi=\underset{K'}{\lim}\,\Phi[K'].\]
+</p>
+<p>For \(K'\) large enough, \(A[K']\) has semi-stable reduction, and (11.6.2) gives</p>
+<p>
+\[(11.8.3)\qquad\Psi[K'](\ell)\xrightarrow\sim\ker(\widetilde u[K']_\ell\otimes D_\ell:M_\ell\otimes D_\ell\longrightarrow\check M'_\ell\otimes D_\ell).\]
+</p>
+<p>By passage to the limit, we obtain</p>
+<p>
+\[(11.8.4)\qquad\Psi(\ell)\xhookrightarrow{\ \ } M_\ell\otimes D_\ell,\qquad(11.8.5)\qquad\Psi\longrightarrow M\otimes\mathbb Q/\mathbb Z.\]
+</p>
+<p id="9.11.9"><u>Theorem 11.9.</u> The canonical homomorphism (11.8.5) is an isomorphism.</p>
+<p>We already know that it is a monomorphism; it remains to use the characterization (11.8.3) and the behavior of \(\widetilde u(K')\) given by (10.3.4).</p>
+<p>Reducing to the case where \(S\) is strictly local, which is permissible,
+we are thus reduced, in order to prove 11.9, to the following well-known statement
+(which will be applied to \(S(K'_o)\)): if \(S\) is a strictly local trait with
+field of fractions \(K\), then for every integer \(n\geq1\), there exists a
+separable extension \(K'\) of \(K\) of degree a multiple of \(n\) (cf. I).</p>
+<div class="thm corollary" id="9.11.10"><div class="thm-head"><u>Corollary 11.10.</u></div>
+<div class="thm-body"><p><u>Under the conditions (\(S\) complete) and with the notations
+of 8.3, the ind-finite group scheme \(A^{b}_{\overline K}/A^{bo}_{\overline K}\) over
+\(\overline K\) of connected components of the group scheme \(A^b_{\overline K}\) is
+canonically isomorphic to \(M_{\overline K}\otimes\mathbb Q/\mathbb Z\), where
+\(M_{\overline K}\) is the twisted constant group over \(\overline K\) defined in (8.1.8).</u></p></div></div>
+<p>This is an immediate consequence of (8.2.4) and of 11.9, taking into account the
+definition of \(M_{\overline K}\).</p>
+<p id="9.11.11"><u>Remarks 11.11.</u>   a) When we restrict to the \(\ell\)-primary
+components for \(\ell\ne p\), Theorem 11.9 is immediate in terms of 11.2,
+and does not require recourse to the more delicate considerations of 11.6 (via 9.4).
+Similarly, when we assume \(K\) of characteristic zero, 11.9 can be proved without
+using (11.8.3), for it is immediate that the image of \({}_n\Phi(K')(\ell)\) in
+\(M_n={}_n(M_\ell\otimes D_\ell)\) contains the image of the group \({}_nA(K')\) of points
+of \({}_nA\) with values in \(K'\), which is equal to \({}_nA(\overline K)\) and hence
+surjects onto \(M_n\) for \(K'\) large enough. When \(\operatorname{car}.K=p\), it
+seems on the contrary that there is no "trivial" proof (i.e. not using
+9.4) of 11.10 for the \(p\)-primary component.</p>
+<p>b) The fact that there is an isomorphism \(\Psi\simeq(\mathbb Q/\mathbb Z)^r\), and the
+correct value of \(r\), had been conjectured in 1954 by J.P. SERRE.</p>
+<nav class="pager"><span><a href="9-10.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="9-12.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#9-11">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

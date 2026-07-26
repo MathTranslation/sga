@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 2. Cocontinuous functors — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé III, 2. Cocontinuous functors. Definition 2.1 Let C and C&#x27; be two \mathcal{U}-sites and u : C \to C&#x27; a functor between the underlying categories. We say that u is cocontinuous if it…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/III-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/III-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/III-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/III-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 2. Cocontinuous functors — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé III, 2. Cocontinuous functors. Definition 2.1 Let C and C&#x27; be two \mathcal{U}-sites and u : C \to C&#x27; a functor between the underlying categories. We say that u is cocontinuous if it…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/III-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 2. Cocontinuous functors — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/III-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/III-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé III</nav>
+<main>
+<h2 id="III.2">2. Cocontinuous functors</h2>
+<div class="thm thm-remark definition" id="III.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) and \(C'\) be two \(\mathcal{U}\)-sites and \(u : C \to C'\) a functor
+between the underlying categories. We say that \(u\) is <em>cocontinuous</em> if it
+possesses the following property:</p>
+  <p>(COC) For every object \(Y\) of \(C\) and for every covering sieve \(R \hookrightarrow u(Y)\),
+the sieve of \(Y\) generated by the arrows \(Z \to Y\) such that \(u(Z) \to u(Y)\)
+factors through \(R\), covers \(Y\).</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.2.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a small site, \(C'\) a \(\mathcal{U}\)-site and \(u : C \to C'\)
+a functor between the underlying categories. We denote by \(\widehat{u}_* : \widehat{C} \to \widehat{C}'\)
+the right adjoint functor of the functor \(F \mapsto F \circ u = \widehat{u}^* F\) (I 5.1). The
+functor \(u\) is cocontinuous if and only if for every sheaf \(G\) on
+\(C\), \(\widehat{u}_* G\) is a sheaf on \(C'\).</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> The condition is sufficient. Suppose that for every sheaf
+\(G\) on \(C\), the presheaf \(\widehat{u}_* G\) is a sheaf. Let \(Y\) be an object of \(C\)
+and \(R \hookrightarrow u(Y)\) a covering sieve. We have an isomorphism
+\(\mathrm{Hom}(u(Y), \widehat{u}_* G) \xrightarrow{\ \sim\ } \mathrm{Hom}(R, \widehat{u}_* G)\), whence by adjunction (I 5.1) an iso-
+morphism \(\mathrm{Hom}(\widehat{u}^* \circ u(Y), G) \xrightarrow{\ \sim\ } \mathrm{Hom}(\widehat{u}^* R, G)\). We deduce (II 5.3) that the
+morphism \(\widehat{u}^* R \to \widehat{u}^* u(Y)\) is bicovering. But the functor \(\widehat{u}^*\) commutes with
+projective limits and consequently the morphism \(\widehat{u}^* R \to \widehat{u}^* u(Y)\) is a
+monomorphism. It is therefore a covering monomorphism. On the other hand we
+have a canonical morphism \(Y \xrightarrow{\ p\ } \widehat{u}^* u(Y)\) deduced from the adjunction morphism
+\(\mathrm{id}_C \to \widehat{u}^* u\), (I 5.4 3)). Let us then make the base change \(Y \xrightarrow{\ p\ } \widehat{u}^* u(Y)\).
+We obtain a sieve covering \(Y\):
+\[
+\widehat{u}^* R \times_{\widehat{u}^* u(Y)} Y \longrightarrow Y ,
+\]
+and when one seeks the arrows \(Z \to Y\) which factor through this sieve,
+one obtains the sieve described by property (COC).</p>
+<p>The condition is necessary: Let \(S\) be an object of \(C'\) and
+\(R \hookrightarrow S\) a sieve covering \(S\). We must show that for every sheaf
+\(G\) on \(C\) we have an isomorphism
+\[
+\mathrm{Hom}(S, \widehat{u}_* G) \xrightarrow{\ \sim\ } \mathrm{Hom}(R, \widehat{u}_* G) .
+\]
+Then, using proposition II 5.3 and the adjunction isomorphisms,
+one sees that it suffices to show that the monomorphism
+\(\widehat{u}^* R \to \widehat{u}^* S\) is covering. For this, it suffices to show (II 5.1)
+that for every base change \(Y \to \widehat{u}^* S\) the sieve \(\widehat{u}^* R \times_{\widehat{u}^* S} Y\) is
+covering, (\(Y\) an object of \(C\)). But, by the properties of adjoint
+functors and I 5.4 3), the morphism \(Y \to \widehat{u}^* S\) factors through
+\(Y \xrightarrow{\ p\ } \widehat{u}^* u(Y) \to \widehat{u}^* S\), and consequently the sieve \(\widehat{u}^* R \times_{\widehat{u}^* S} Y \to Y\) is the
+transform under the base change \(Y \xrightarrow{\ p\ } \widehat{u}^* u(Y)\) of the monomorphism
+\(\widehat{u}^* R \times_{\widehat{u}^* S} \widehat{u}^* u(Y) \xrightarrow{\ q\ } \widehat{u}^* u(Y)\). Now the functor \(\widehat{u}^*\) commutes with projective
+limits, and consequently the monomorphism \(q\) is the transform under \(\widehat{u}^*\)
+of the sieve \(R \times_S u(Y) \hookrightarrow u(Y)\), which is covering. Hypothesis (COC)
+then allows us to say that the sieve \(\widehat{u}^* R \times_{\widehat{u}^* S} Y \to Y\) is covering, q.e.d.</p>
+<div class="thm thm-plain proposition" id="III.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) and \(C'\) be two \(\mathcal{U}\)-sites and \(u : C \to C'\) a cocontinuous
+functor. We denote by \(u^* : \widetilde{C}' \to \widetilde{C}\) the functor \(u^* = a \widehat{u}^* i'\), where \(a\) denotes
+the "associated sheaf" functor for \(C\), \(\widehat{u}^*\) the functor \(F \mapsto F \circ u\), \(i'\) the
+inclusion functor \(\widetilde{C}' \to \widehat{C}'\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The functor \(u^*\) commutes with inductive limits and is exact.</p></li>
+  <li><span class="item-label">2)</span> <p>We have a canonical isomorphism \(u^* a' \simeq a \widehat{u}^*\), where \(a'\) denotes the
+"associated sheaf" functor for \(\widehat{C}'\).</p></li>
+  <li><span class="item-label">3)</span> <p>The functor \(u^*\) admits a right adjoint \(u_* : \widetilde{C} \to \widetilde{C}'\). When \(C\)
+is small, the diagram
+\[
+(2.3.1) \qquad
+\xymatrix{
+\widetilde{C} \ar[r]^-{u_*} \ar@{^{(}-&gt;}[d]_-{i} &amp; \widetilde{C}' \ar@{^{(}-&gt;}[d]^-{i'} \\
+\widehat{C} \ar[r]_-{\widehat{u}_*} &amp; \widehat{C}'
+}
+\]
+where the bottom functor is right adjoint to the functor \(\widehat{u}^*\) (I 5.1), is
+commutative up to canonical isomorphism.</p></li>
+  <li><span class="item-label">4)</span> <p>Let \(\mathcal{V} \supset \mathcal{U}\) be a universe. We denote by \(u_{*\mathcal{U}} : \widetilde{C}_{\mathcal{U}} \to \widetilde{C}'_{\mathcal{U}}\)
+(resp. \(u_{*\mathcal{V}} : \widetilde{C}_{\mathcal{V}} \to \widetilde{C}'_{\mathcal{V}}\)) the right adjoint functor relative to the universe \(\mathcal{U}\) (resp. \(\mathcal{V}\)) whose exis-
+tence is affirmed in 3). The diagram
+\[
+(2.3.2) \qquad
+\xymatrix{
+\widetilde{C}_{\mathcal{U}} \ar[r]^-{u_{*\mathcal{U}}} \ar[d] &amp; \widetilde{C}'_{\mathcal{U}} \ar[d] \\
+\widetilde{C}_{\mathcal{V}} \ar[r]_-{u_{*\mathcal{V}}} &amp; \widetilde{C}'_{\mathcal{V}}
+}
+\]
+is commutative up to isomorphism.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> Assertions 1) and 2) follow immediately from II 3.4. Assertion
+3), when \(C\) is small, follows from 2.2. When \(C\) is a \(\mathcal{U}\)-site, it
+will be proved in 4.4. Assertion 4), when \(C\) is small, follows from
+the analogous commutativity assertion when the topologies on \(C\) and \(C'\)
+are chaotic and from I 3.5. When the topologies on \(C\) and \(C'\) are
+chaotic, the commutativity of (2.3.2) is seen immediately from the
+explicit description of \(u_*\) (I 5.1).</p>
+<h3 id="III.2.4">2.4.</h3>
+<p>We shall not develop here the considerations relating to the
+\(\gamma\)-objects of the categories of sheaves. It will suffice for us to note that
+the functors \(u^*\) and \(u_*\) introduced in this section always commute
+with finite projective limits (contrary to what happened in
+the preceding section for the functor \(u^s\)). Consequently they extend
+naturally to functors defined on the \(\gamma\)-objects, which are adjoint
+to one another and which commute with the "underlying sheaf of sets"
+functors. We shall make the abuses of notation indicated in 1.8, con-
+sisting in denoting by \(u^*\) and \(u_*\) the extensions to the \(\gamma\)-objects.</p>
+<div class="thm thm-plain proposition" id="III.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) and \(C'\) be two \(\mathcal{U}\)-sites and \(C \overset{v}{\underset{u}{\rightleftarrows}} C'\) a pair
+of functors, where \(v\) is left adjoint of \(u\). The following properties
+are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>The functor \(u\) is continuous.</p></li>
+  <li><span class="item-label">ii)</span> <p>The functor \(v\) is cocontinuous.</p></li>
+  </ol>
+  <p>Moreover, under these equivalent conditions, we have canonical isomorphisms
+\(v_* \simeq u_s\), \(v^* \simeq u^s\). In particular, the functor \(u^s\) commutes with finite
+projective limits.</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> The property for a functor of being continuous or cocontinuous does
+not depend on the universe \(\mathcal{U}\) for which \(C\) and \(C'\) are \(\mathcal{U}\)-sites (this
+is immediate in the case of a cocontinuous functor, and it follows from 1.5
+in the case of a continuous functor). We may therefore, at the cost of enlarging
+the universe, suppose that \(C\) and \(C'\) are small. The proposition then follows
+from 2.2 and I 5.6.</p>
+<div class="thm thm-plain proposition" id="III.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body">
+  <p>Let \(u : C \to C'\) be a continuous and cocontinuous functor between
+two \(\mathcal{U}\)-sites. Then the functor \(u^* : \widetilde{C}' \to \widetilde{C}\) (2.3) commutes with \(\mathcal{U}\)-inductive
+and projective limits. We denote by \(u_! : \widetilde{C} \to \widetilde{C}'\) and \(u_* : \widetilde{C} \to \widetilde{C}'\)
+the left and right adjoint functors of \(u^*\) respectively. The
+functor \(u_!\) is fully faithful if and only if the functor \(u_*\) is
+fully faithful. When \(u\) is fully faithful, \(u_!\) is fully
+faithful, and the converse is true when the topologies of \(C\) and \(C'\) are
+coarser than the canonical topology.</p>
+  </div>
+</div>
+<p>The functor \(u^*\) admits a right adjoint \(u_*\) (2.3) and a left adjoint
+\(u_!\) (1.2). The functor \(u^*\) therefore commutes with inductive limits
+and projective limits (I 2.11). The fact that the functor \(u_!\) is
+fully faithful if and only if the functor \(u_*\) is fully faithful is a
+general property of adjoint functors (I 5.7.1). When \(u\) is
+fully faithful, the functor \(\widehat{u}_* : \widehat{C}_{\mathcal{V}} \to \widehat{C}'_{\mathcal{V}}\) relative to \(\mathcal{V}\)-presheaves,
+for a sufficiently large universe \(\mathcal{V}\), is fully faithful (I 5.7). Consequently
+the functor \(u_* : \widetilde{C} \to \widetilde{C}'\) is fully faithful by virtue of the commu-
+tativity of (2.3.1) and (2.3.2), hence \(u_!\) is fully faithful by
+what precedes. The converse follows from the existence of the commutative
+diagram 1.2 iv), taking into account the fact that the functors \(\varepsilon_C\) and \(\varepsilon_{C'}\) are
+fully faithful when the topologies are coarser than the canonical
+topology, q.e.d.</p>
+<div class="thm thm-remark exemple" id="III.2.7">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body">
+  <p>With the notation of 1.9.2, the functor
+\[
+\varphi : \mathrm{Ouv}(Y) \longrightarrow \mathrm{Ouv}(X)
+\]
+is continuous (1.9.2) and cocontinuous (2.2). Moreover, let \(i : Y \to X\)
+be the canonical injection and \(i^{-1} : \mathrm{Ouv}(X) \to \mathrm{Ouv}(Y)\) the functor it
+enables one to define (1.9.1). The functor \(i^{-1}\) is right adjoint to the functor \(\varphi\).
+We thus have a sequence of three adjoint functors:
+\[
+\begin{array}{ccc}
+\varphi^s &amp; , &amp; \varphi_s \\
+ &amp; &amp; \| \\
+ &amp; &amp; \varphi^* \ , \ \varphi_*
+\end{array}
+\]
+and canonical isomorphisms \(\varphi^* \simeq (i^{-1})^s\), \(\varphi_* \simeq i^{-1}_s\).</p>
+  </div>
+</div>
+<nav class="pager"><span><a href="III-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="III-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#III-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

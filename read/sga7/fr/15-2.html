@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XV · §2. Calcul des cycles évanescents dans un cas quadratique ordinaire standard — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XV, §2. Calcul des cycles évanescents dans un cas quadratique ordinaire standard. 2.1.1. Soit Y\subset\mathbb P^r une variété projective sur un corps algébriquement clos k. Posons les…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/15-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/15-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/15-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/15-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XV · §2. Calcul des cycles évanescents dans un cas quadratique ordinaire standard — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XV, §2. Calcul des cycles évanescents dans un cas quadratique ordinaire standard. 2.1.1. Soit Y\subset\mathbb P^r une variété projective sur un corps algébriquement clos k. Posons les…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/15-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XV · §2. Calcul des cycles évanescents dans un cas quadratique ordinaire standard — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/15-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"P. DELIGNE"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XV</nav>
+<main>
+<h2 id="15.2">§2.   <u>Calcul des cycles évanescents dans un cas quadratique ordinaire standard</u></h2>
+<h3 id="15.2.1">2.1.   <u>Préliminaire : la cohomologie d’un cône.</u></h3>
+<p id="15.2.1.1">2.1.1.   Soit \(Y\subset\mathbb P^r\) une variété projective sur un corps algébriquement
+clos \(k\). Posons les notations suivantes.</p>
+<p>\(X\subset\mathbb A^{r+1}\) est le cône projetant affine, d’origine 0 ;<br>
+\(X_{(o)}\) est l’hensélisé de \(X\) en 0 ;<br>
+\(X^*=X-\{0\}\) et \(X^*_{(o)}=X_{(o)}-\{0\}\) ;<br>
+\(X_1\subset\mathbb P^{r+1}\) est le cône projetant projectif de \(Y\) ; on a \(X=X_1-Y\) ;<br>
+\(\widetilde X,\widetilde X_{(o)},\widetilde X_1\) sont les éclatés de \(X,X_{(o)},X_1\) en 0 ;<br>
+\(Y_o\) est l’image réciproque de 0 dans \(\widetilde X,\widetilde X_{(o)}\) ou \(\widetilde X_1\) ;<br>
+\(h:\widetilde X_1\to Y\) est la projection naturelle ;<br>
+\(y_o,y_\infty:Y\to\widetilde X_1\) sont les sections de \(h\) d’image \(Y_o\) et \(Y\) ;<br>
+\(F\) est un groupe abélien de torsion premier à la caractéristique de \(k\) ; tous les
+groupes de cohomologie considérés seront à coefficients dans \(F\), qui ne sera pas
+mentionné.</p>
+<p>Notre but dans ce n° est de relier les cohomologies de \(X^*_{(o)}\) et \(Y\).</p>
+<div class="thm proposition" id="15.2.1.2"><div class="thm-head"><u>Proposition 2.1.2.</u>   <u>On a</u></div>
+\[(i)\qquad H^i(X)\overset\sim\longrightarrow H^i(\{0\})=
+\begin{cases}F&amp;\text{si }i=0,\\0&amp;\text{si }i&gt;0;\end{cases}\]
+\[(ii)\qquad H^i_{\{0\}}(X)\overset\sim\longrightarrow H_c^i(X).\]
+</div>
+<p>Cette proposition se démontre par un argument d’homotopie, qu’il nous va falloir
+formaliser.</p>
+<p>Soit \(k\) un corps algébriquement clos, \(U\) et \(V\) deux schémas sur \(k\),
+\(\Lambda\) un anneau de torsion premier à la caractéristique de \(k\),
+\(K\in\operatorname{Ob}D^+(U,\Lambda)\) et \(L\in\operatorname{Ob}D^+(V,\Lambda)\).</p>
+<p>Appelons «morphisme» \(f\) de \((U,K)\) dans \((V,L)\) un couple formé de
+\(f:U\to V\) et de \(\varphi:f^*L\to K\). Un tel morphisme induit sur la cohomologie</p>
+<p>
+\[f^*:H^*(V,L)\longrightarrow H^*(U,K).\]
+
+</p>
+<p>Disons que deux «morphismes» \(f_o\) et \(f_1\) sont homotopes s’il existe un schéma
+connexe de type fini \(T\) sur \(k\), deux points 0 et 1 de \(T\) et un «morphisme» \(H\)
+de \((U\times T,\operatorname{pr}_1^*K)\) dans \((V,L)\) qui induise \(f_o\) et \(f_1\) en
+prenant les fibres en 0 et 1.</p>
+<div class="thm lemma" id="15.2.1.3"><div class="thm-head"><u>Lemme 2.1.3.</u>  
+<u>Si \(f_o\) est homotope à \(f_1\), alors \(f_o^*\) coïncide avec \(f_1^*\).</u></div></div>
+<p>On sait qu’il existe une suite de points \(0=x_o,x_1,\ldots,x_n=1\) de \(T\), des
+courbes lisses et connexes \(\Gamma_i\) et des morphismes \(a_i:\Gamma_i\to T\) tels que
+\(x_i\) et \(x_{i+1}\) soient dans l’image de \(a_i\). Pour construire les \(\Gamma_i\), on
+normalise un sous-schéma connexe de dimension 1 de \(T\) qui contienne 0 et 1. Ceci nous
+ramène au cas où \(T\) est une courbe lisse. Soient</p>
+<p>
+\[\xymatrix{U\times T\ar[r]^{\operatorname{pr}_1}\ar[d]_{\operatorname{pr}_2}&amp;U\ar[d]^f\\T\ar[r]^t&amp;k.}\]
+
+</p>
+<p>En vertu du théorème de changement de base par un morphisme lisse, appliqué à \(t\),
+on a</p>
+<p>
+\[t^*Rf_*K\overset\sim\longrightarrow R\operatorname{pr}_{2*}(\operatorname{pr}_1^*K).\]
+
+</p>
+<p>L’application \(f_i^*\) \((i=0,1)\) se factorise alors en</p>
+<p>
+\[H^n(V,L)\xrightarrow{H^*}H^n(U\times T,\operatorname{pr}_1^*K)
+\longrightarrow H^0(T,R^n\operatorname{pr}_{2*}(\operatorname{pr}_1^*K))
+\longrightarrow H^n(U,K),\]
+</p>
+<p>et est donc indépendante de \(i\).</p>
+<p id="15.2.1.3a">2.1.3.   Prouvons 2.1.2. L’application identique de \(X\) est homotope (grâce aux
+homothéties) à l’application de \(X\) dans \(X\) constante de valeur 0 ; (i) en résulte.</p>
+<p>Utilisant des homothéties de rapport tendant vers l’infini, on voit que \(Y\) est un
+rétracte par déformation de \(X_1^*\) et (ii) se déduit du lemme des 5 et du diagramme</p>
+<p>
+\[\xymatrix{
+{}\ar[r]^-\partial&amp;{H^i_{\{0\}}(X)}\ar[r]\ar[d]&amp;H^i(X_1)\ar[r]\ar@{=}[d]&amp;H^i(X_1^*)\ar[r]^-\partial\ar[d]&amp;{}\\
+{}\ar[r]^-\partial&amp;H_c^i(X)\ar[r]&amp;H^i(X_1)\ar[r]&amp;H^i(Y)\ar[r]^-\partial&amp;{}}.\]
+
+</p>
+<div class="thm corollary" id="15.2.1.4"><div class="thm-head"><u>Corollaire 2.1.4.</u>  
+\[H^i(X^*)\overset\sim\longrightarrow H^i(X^*_{(o)}).\]</div></div>
+<p>On applique le lemme des 5 au diagramme</p>
+<p>
+\[\xymatrix{
+{}\ar[r]&amp;{H^i_{\{0\}}(X)}\ar[r]\ar[d]^{\sim}&amp;H^i(X)\ar[r]\ar[d]^{\sim}_{(2.1.2(i))}&amp;H^i(X^*)\ar[r]\ar[d]&amp;{}\\
+{}\ar[r]&amp;{H^i_{\{0\}}(X_{(o)})}\ar[r]&amp;H^i(X_{(o)})\ar[r]&amp;H^i(X^*_{(o)})\ar[r]&amp;{}}.\]
+
+</p>
+<p id="15.2.1.5">2.1.5.   Utilisant la suite spectrale de Leray de
+\(h|\widetilde X_1-Y_o\) et \(h|\widetilde X_1-Y\), on trouve que les morphismes de
+restriction</p>
+<p>
+\[H^i(\widetilde X_1-Y_o)\overset\sim\longrightarrow H^i(Y),\]
+\[H^i(\widetilde X)\overset\sim\longrightarrow H^i(Y_o)=H^i(Y)\]
+</p>
+<p>sont des isomorphismes. Via ces isomorphismes, les suites exactes longues de cohomologie
+des couples \((\widetilde X_1-Y_o,Y)\), \((\widetilde X_1-Y,Y_o)\) sont les lignes d’un
+diagramme</p>
+<p>
+\[(2.1.5.1)\qquad
+\xymatrix{
+{H^{i-1}(X^*)}\ar[r]\ar@{=}[d]&amp;{H^{i-2}(Y)(-1)}\ar[r]^-\eta\ar@{=}[d]&amp;H^i(Y)\ar[r]\ar[d]^{-1}&amp;H^i(X^*)\ar[r]\ar@{=}[d]&amp;{}\\
+{H^{i-1}(X^*)}\ar[r]&amp;{H^{i-2}(Y)(-1)}\ar[r]^-{-\eta}&amp;H^i(Y)\ar[r]&amp;H^i(X^*)\ar[r]&amp;{}}.\]
+
+</p>
+<div class="thm lemma" id="15.2.1.6"><div class="thm-head"><u>Lemme 2.1.6.</u>  
+<u>Les flèches notées \(\eta\) et \(-\eta\) de 2.1.5.1 sont les cup-produits avec la
+classe de cohomologie d’une section hyperplane. Le diagramme 2.1.5.1 est commutatif.</u></div></div>
+<p>La première assertion résulte de ce que \(\eta\) (resp. \(-\eta\)) est la restriction
+à \(Y\) (resp. \(Y_o\simeq Y\)) de la classe de cohomologie du faisceau inversible
+\(\mathcal O(Y)\) (resp. \(\mathcal O(Y_o)\)) sur \(\widetilde X_1-Y_o\) (resp.
+\(\widetilde X_1-Y\)).</p>
+<p>Utilisons la suite spectrale de Leray de \(h\) : les deux lignes de (2.1.5.1)
+s’obtiennent en appliquant le foncteur \(H(Y,\ )\) à des triangles distingués</p>
+<p>
+\[y_{\infty *}Ry_\infty^!F\longrightarrow R(h|\widetilde X_1-Y_o)_*F
+\xrightarrow{(1)}R(h|X^*)_*F\xrightarrow{(2)}\]
+</p>
+<p>et</p>
+<p>
+\[y_{o*}Ry_o^!F\longrightarrow R(h|\widetilde X_1-Y)_*F
+\longrightarrow R(h|X^*)_*F\longrightarrow.\]
+
+</p>
+<p>Les faisceaux de cohomologie non nuls des complexes sommets de ces triangles sont
+ceux d’indice (2), (0), (0 et 1), de sorte que les flèches (1) et (2) sont déterminées
+par leur effet sur les faisceaux de cohomologie. Ceci nous ramène au cas où \(Y\) est un
+point. Ce cas est laissé au lecteur.</p>
+<p id="15.2.1.7">2.1.7.   La suite exacte longue du couple \((\widetilde X_{(o)},Y_o)\) est un analogue
+local de la 2<sup>e</sup> ligne de (2.1.5.1). On a</p>
+<p>
+\[H^i(\widetilde X_{(o)})\overset\sim\longrightarrow H^i(Y_o)\]
+</p>
+<p>(théorème de changement de base pour le morphisme propre
+\(\widetilde X_{(o)}\to X_{(o)}\)) ; la suite exacte longue en question s’écrit donc</p>
+<p>
+
+\[(2.1.7.1)\qquad\xymatrix{
+{H^{i-1}(X^*_{(o)})}\ar[r]&amp;{H^{i-2}(Y_o)(-1)}\ar[r]^-{-\eta}&amp;H^i(Y_o)\ar[r]&amp;H^i(X^*_{(o)})\\
+{H^{i-1}(X^*)}\ar[r]\ar[u]^{\sim}&amp;{H^{i-2}(Y)(-1)}\ar[r]^-{-\eta}\ar@{=}[u]&amp;H^i(Y)\ar[r]\ar@{=}[u]&amp;H^i(X^*)\ar[u]_{\sim}},\]
+
+</p>
+<p>la seconde ligne de ce diagramme commutatif étant celle de (2.1.5.1).</p>
+<p>Le lemme technique suivant nous servira en 2.2.7.</p>
+<div class="thm lemma" id="15.2.1.8"><div class="thm-head"><u>Lemme 2.1.8.</u>  
+\[\xymatrix{
+H^{n-1}(Y_o)&amp;H^{n-1}(\widetilde X)\ar[l]_-{\sim}\ar[r]&amp;H^{n-1}(X^*)\ar[r]&amp;H^n_{\{x\}}(X)\ar@{-&gt;&gt;}[r]&amp;H_c^n(X_s)\ar@{=}[d]\\
+H^{n-1}(Y)\ar@{=}[u]\ar[rrrr]^-\partial&amp;&amp;&amp;&amp;H_s^n(X_s)
+}\]
+<u>est anticommutatif.</u></div></div>
+<p>D’après 2.1.7, il revient au même de prouver commutatif le diagramme</p>
+<p>
+\[\xymatrix{
+H^{n-1}(X_1-\{0\})\ar[r]^-\partial\ar[d]&amp;H^n_{\{0\}}(X_1)=H^n_{\{0\}}(X)\ar[d]\\
+H^{n-1}(Y)\ar[r]^-\partial&amp;H_c^n(X).
+}\]
+</p>
+<p>C’est là un general non-sense.</p>
+<h3 id="15.2.2">2.2.   <u>Cycles évanescents.</u></h3>
+<p id="15.2.2.1">2.2.1.   Soient \(S\) un trait hensélien et \(s,\eta,\bar s,\bar\eta\) comme en XIII 0.2.5,
+\(\Lambda=\mathbb Z/k\), avec \(k\) premier à la caractéristique résiduelle de \(S\),
+\(\mathbb E_S^{n+1}\) l’espace affine type de dimension \(n+1\) sur \(S\) et \(X\) le
+sous-schéma fermé de \(\mathbb E_S^{n+1}\) défini par une équation quadratique \(Q=0\),
+non nulle modulo l’uniformisante</p>
+<p>
+\[Q(x)=\sum_{i\leq j}a_{ij}x_ix_j+\sum b_ix_i+c.\]
+
+</p>
+<p>Si \(\mathbb E_S^{n+1}\) est le complément dans \(\mathbb P_S^{n+1}\) de l’hyperplan à
+l’infini \(H\), alors \(X\) se déduit de la quadrique \(X_1\) de \(\mathbb P_S^{n+1}\)
+d’équation homogène</p>
+<p>
+\[(2.2.1.1)\qquad \sum_{i\leq j}a_{ij}x_ix_j+\sum b_ix_iz+cz^2=0\]
+</p>
+<p>par soustraction de \(Y=X_1\cap H\).</p>
+<p>Faisons les hypothèses suivantes.</p>
+<p>\(a\) \(Y\) est une quadrique lisse sur \(S\), ie. la forme quadratique
+\(\sum_{i\leq j}a_{ij}x_ix_j\) est ordinaire ;</p>
+<p>\(b\) la quadrique \(X_s\) est singulière, ie. \(X_s\) est un cône quadratique.</p>
+<p>On désigne par \(x_o\) le point singulier de \(X_s\), et par \(f\) la projection de
+\(X\) sur \(S\).</p>
+<p id="15.2.2.2"><u>Remarque 2.2.2.</u>   Si \(x_o\) est un point rationnel, on peut par translation le
+mettre à l’origine des coordonnées. Si \(x_o=0\), les \(b_i\) et \(c\) sont divisibles
+par l’uniformisante.</p>
+<p>Le sous-schéma \(A\) de \(X_s\) d’équations \(\frac{\partial Q}{\partial x_i}\) est
+concentré en \(x_o\). Sauf dans le cas exceptionnel où \(k(s)\) est de caractéristique
+2 et où \(n+1\) est pair, ce schéma est de degré un sur \(k(s)\), donc \(x_o\) est
+rationnel. Dans le cas exceptionnel, il est ramifié sur \(k(s)\) et de rang 2, de sorte
+que \(k(x_o)\) est soit \(k(s)\), soit une extension quadratique inséparable de \(k(s)\).
+Les assertions faites sur \(A\) se vérifient le plus aisément après passage à la clôture
+algébrique \(k(\bar s)\) de \(k(s)\).</p>
+<div class="thm proposition" id="15.2.2.3"><div class="thm-head"><u>Proposition 2.2.3.</u>  
+<u>Sous les hypothèses de 2.2.1, les morphismes</u></div>
+\[H^i(X_{\bar\eta},\Lambda)\overset\sim\longrightarrow H^i(X_{\bar s},R\psi_{\bar\eta}(\Lambda))
+\overset\sim\longrightarrow R^i\psi_{\bar\eta}(\Lambda)_{x_o},\]
+\[H_c^i(X_{\bar\eta},\Lambda)\overset\sim\longleftarrow H_c^i(X_{\bar s},R\psi_{\bar\eta}(\Lambda))
+\overset\sim\longleftarrow H^i_{\{x_o\}}(X_{\bar s},R\psi_{\bar\eta}(\Lambda))\]
+<div class="thm-head"><u>sont des isomorphismes.</u></div></div>
+<p>Que les flèches de gauche soient des isomorphismes résulte de 2.1.8.6 et 2.1.10.5 ;
+que celles de droite en soient est un corollaire de 2.1.2 ; on dispose en effet d’un
+triangle distingué</p>
+<p>
+\[(\Lambda\text{ sur }X_{\bar s})[0]\longrightarrow R\psi_{\bar\eta}(\Lambda)
+\longrightarrow R\Phi_{\bar\eta}(\Lambda)\]
+</p>
+<p>et 2.1.2 s’applique à \((\Lambda\text{ sur }X_{\bar s})\), tandis que
+\(R\Phi_{\bar\eta}(\Lambda)\) est à support dans \(x_o\).</p>
+<div class="thm corollary" id="15.2.2.4"><div class="thm-head"><u>Corollaire 2.2.4.</u>  
+<u>Si la fibre générale géométrique \(X_{\bar\eta}\) est singulière, ie. est encore un
+cône quadratique, les faisceaux \(R^i\Phi(\Lambda)\) sont tous nuls.</u></div></div>
+<p>D’après 2.1.2, \(\Lambda=H^0(X_{\bar s},\Lambda)\overset\sim\longrightarrow
+H^0(X_{\bar\eta},\Lambda)\), et \(0=H^i(X_{\bar s},\Lambda)=H^i(X_{\bar\eta},\Lambda)\).
+On applique alors la suite exacte longue XIII, 2.1.8.9 (validé par XIII, 2.1.9).</p>
+<p id="15.2.2.5">2.2.5.   Supposons maintenant que</p>
+<p>(*) la fibre générale \(X_{\bar\eta}\) est lisse.</p>
+<p>Pour simplifier nous supposerons aussi \(S\) strictement hensélien. Il est facile de
+calculer les faisceaux de cycles évanescents à l’aide de 2.2.3 et XII 3.7. La cohomologie
+à coefficients dans \(\Lambda\), considérée ici, se déduit de la cohomologie
+\(\ell\)-adique de loc. cit. par la formule des coefficients universels (cf. 2.1.13).
+Voici les résultats.</p>
+<p><u>A. Cohomologie sans support.</u></p>
+<p>On a \(R^i\psi_{\bar\eta}(\Lambda)=0\) si \(i\ne0,n\).</p>
+<p>1) <u>si \(n\ne0\)</u> : on a \(\psi_{\bar\eta}(\Lambda)=\Lambda\). De plus,
+\(R^n\psi_{\bar\eta}(\Lambda)\) est (non canoniquement) isomorphe au faisceau
+\(\Lambda\) sur \(x_o\) prolongé par 0 sur \(X_s\).</p>
+<p>2) <u>\(n\) quelconque</u> : on vérifie que, même pour \(n=0\),
+\(\Phi_{\bar\eta}^i(\Lambda)=0\) pour \(i\ne n\), et que
+\(\Phi_{\bar\eta}^n(\Lambda)\) est (non canoniquement) isomorphe au faisceau
+\(\Lambda\) sur \(x_o\) prolongé par 0 sur \(X_s\).</p>
+<p><u>B. Cohomologie à support dans \(x_o\).</u></p>
+<p>On a \(H^i_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda))=0\) pour \(i\ne n,2n\).
+On dispose de plus d’un morphisme trace</p>
+<p>
+\[(2.2.5.1)\qquad \operatorname{tr}:H^{2n}_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))
+\longrightarrow\Lambda.\]
+</p>
+<p><u>si \(n\ne0\)</u> : le morphisme (2.2.5.1) est un isomorphisme. De plus,
+\(H^n_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))\) est (non canoniquement)
+isomorphe à \(\Lambda\).</p>
+<p><u>C. Dualité.</u>   Pour \(a\in R^n\psi_{\bar\eta}(\Lambda)_{x_o}\) et
+\(b\in H^n_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))\), posons
+\((a,b)=\operatorname{Tr}(a\mathbin\wedge b)\), où \(\operatorname{Tr}\) est le morphisme
+XIII 2.2.6</p>
+<p>
+\[\operatorname{Tr}:H^{2n}_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))\longrightarrow\Lambda.\]
+</p>
+<p>Il résulte de la dualité de Poincaré sur \(X_{\bar\eta}\) et des isomorphismes 2.2.3
+que \((a,b)\) met en dualité parfaite les \(\Lambda\)-modules libres
+\(R^n\psi_{\bar\eta}(\Lambda)_{x_o}\) et
+\(H^n_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))\).</p>
+<p><u>D. \(n=2m&gt;0\).</u></p>
+<p>D’après XII 3.7, les groupes \(H^n_{\{x_o\}}(X_s,R\psi_{\bar\eta}(\Lambda(n)))\)
+et \(R^n\psi_{\bar\eta}(\Lambda(m))_{x_o}\) ont des générateurs naturels définis au
+signe près, soit \(\delta\) et \(\delta'\). Soit \(\varphi\) l’application naturelle du
+premier de ces groupes dans le second. On peut normaliser les signes de \(\delta\) et
+\(\delta'\) de sorte que</p>
+<p>
+\[(2.2.5.2)\qquad (\delta',\delta)=1\qquad\text{on a alors}\]
+\[(2.2.5.3)\qquad \varphi(\delta)=(-1)^m\cdot2\,\delta'.\]
+
+</p>
+<p>Soit \(Z\) l’extension quadratique séparable de \(k(\eta)\), centre de la partie paire
+de l’algèbre de Clifford de la forme quadratique (2.2.1.1). Soit \(\epsilon\) le caractère
+correspondant d’ordre 1 ou 2 du groupe d’inertie \(I\). Pour \(\sigma\in I\), on a</p>
+<p>
+\[(2.2.5.4)\qquad \sigma\delta=\epsilon(\sigma)\delta\]
+\[(2.2.5.5)\qquad \sigma\delta'=\epsilon(\sigma)\delta'.\]
+
+</p>
+<p>Les formules (2.2.5.2) (2.2.5.3) (2.2.5.4) en cohomologie à coefficients dans
+\(\mathbb Z/2k\) impliquent que la variation est</p>
+<p>
+\[(2.2.5.6)\qquad \operatorname{Var}(\sigma)(a)=
+\frac{\epsilon(\sigma)-1}{2}(-1)^m(a\delta)\,\delta.\]
+
+</p>
+<p><u>E. \(n=2m+1\) — Cycles évanescents.</u></p>
+<p>D’après XII 3.7, les groupes \(H^n_{\{x_o\}}(X_s,R\psi_{\bar\eta}\Lambda(m))\) et
+\(R^n\psi_{\bar\eta}(\Lambda(m+1))_{x_o}\) ont des générateurs naturels définis au signe
+près, soit \(\delta\) et \(\delta'\). Avec les notations de D, on peut normaliser les
+signes de \(\delta\) et \(\delta'\) de sorte que</p>
+<p>
+\[(2.2.5.7)\qquad (\delta',\delta)=1\qquad;\quad\text{on a}\]
+\[(2.2.5.8)\qquad \varphi(\delta)=0.\]
+
+</p>
+<p><u>F. \(n=2m+1\) — La variation.</u></p>
+<p>Le groupe d’inertie \(I\) agit trivialement sur la cohomologie de \(X_{\bar\eta}\).
+Ceci résulte de XII 3.7 et du fait que \(I\) agit trivialement sur la cohomologie de
+\(Y_{\bar\eta}\), \(Y\) étant propre et lisse sur \(S\).</p>
+<p>Pour \(\sigma\) dans le groupe d’inertie, on a nécessairement</p>
+<p>
+\[(2.2.5.9)\qquad D(\sigma)(\delta')=\lambda(\sigma)\,\delta,
+\quad\text{avec }\lambda(\sigma)\in\Lambda(1).\]
+</p>
+<p>La formule d’additivité (XIII, 1.4.3.4) s’écrit ici</p>
+<p>
+\[\lambda(\sigma\tau)=\lambda(\sigma)+\lambda(\tau).\]
+</p>
+<p>Soit \(e:I\longrightarrow\Lambda(1)=\mu_k\) l’homomorphisme tel que</p>
+<p>
+\[\sigma(\sqrt[k]{t})=e(\sigma)\sqrt[k]{t}\]
+</p>
+<p>pour \(t\) une uniformisante. \(\lambda\) est nécessairement un multiple de \(e\), vu la structure du groupe d’inertie modéré. La formule (2.2.5.9) se récrit</p>
+<p>
+\[(2.2.5.10)\qquad \operatorname{Var}(\sigma)(a)=\lambda_X\cdot e(\sigma)(a\delta)\delta\]
+</p>
+<p>pour \(\lambda_X\in\Lambda\) convenable (dépendant de \(X/S\)). Nous déterminerons \(\lambda_X\) plus tard.</p>
+<p id="15.2.2.6">2.2.6.   Nous allons donner des cycles \(\delta\) et \(\delta'\) de \(D\) et \(E\) une description de nature locale pour la topologie étale.</p>
+<p>Le cas où \(n\) est pair est facile : si \(2\mid k\) (\(\Lambda=\mathbb Z/k\)), \(\pm\delta\) est caractérisé par (2.2.5.3) (2.2.5.4), ie. par</p>
+<p>
+\[(2.2.6.1)\qquad (\delta,\delta)=(-1)^m\cdot2.\]
+</p>
+<p>En général, \(\pm\delta\) est l’image d’un quelconque cycle \(\widetilde\delta\), en cohomologie à valeurs dans \(\mathbb Z/2^ak\) (\(a\) grand), qui vérifie (2.2.6.1).</p>
+<p>Supposons \(n\) impair ; \(x_o\) est alors un point rationnel (2.2.2).</p>
+<p>Soient \(X_{s(o)}\) l’hensélisé en \(x_o\) de \(X_s\), \(\widetilde X_{s(o)}\) l’éclaté de \(X_{s(o)}\) en \(x_o\), \(Y_o\) l’image réciproque de \(x_o\) dans \(\widetilde X_{s(o)}\) (une quadrique) et \(X^*_{s(o)}=X_{s(o)}-\{x_o\}=\widetilde X_{s(o)}-Y_o\). Considérons la flèche composée (cf. XIII, 2.4.6.1)</p>
+<p>
+\[(2.2.6.2)\qquad \xymatrix{
+H^{n-1}(Y_o,\Lambda(m))&amp;H^{n-1}(\widetilde X_{s(o)},\Lambda(m))\ar[l]_-\sim\ar[r]&amp;H^{n-1}(X^*_{s(o)},\Lambda(m))\ar[d]\\
+&amp;&amp;H^n_{\{x\}}(X_s,\Lambda(m))\ar[ll]\\
+&amp;H^n_{\{x\}}(X_s,R\Phi_{\bar\eta}(\Lambda(m)))\ar[l]&amp;
+}\]
+</p>
+<div class="thm lemma" id="15.2.2.7"><div class="thm-head"><u>Lemme 2.2.7.</u>   <u>La flèche 2.2.6.2 identifie \(H^n_{\{x\}}(X_s,R\psi_{\bar\eta}(\Lambda(m)))\) au quotient primitif de la cohomologie de dimension \(2m\) de la quadrique \(Y_o\) de dimension \(2m\) ; \(\pm\delta\) est l’image des générateurs naturels de ce quotient primitif.</u></div></div>
+<p>Les cycles \(\pm\delta\) sont caractérisés par leur image dans \(H_c^i(X_{\bar\eta},\Lambda(m))\) ; utilisant (2.1.7.1), ceci nous ramène à montrer que la flèche composée</p>
+<p>
+\[\xymatrix{
+H^{n-1}(Y_o,\Lambda(m))&amp;H^{n-1}(\widetilde X_s,\Lambda(m))\ar[l]_-\sim\ar[r]&amp;H^{n-1}(X_s^*,\Lambda(m))\ar[d]\\
+H_c^n(X_{\bar\eta},\Lambda(m))&amp;H_c^n(X_s,\Lambda(m))\ar[l]_-{\mathrm{sp}}&amp;H^n_{\{x\}}(X_s,\Lambda(m))\ar[l]
+}\]
+</p>
+<p>envoie les générateurs distingués du quotient primitif du premier groupe sur les générateurs distingués du dernier groupe.</p>
+<p>Appliquons 2.1.8. La flèche se récrit (au signe près)</p>
+<p>
+\[\xymatrix{
+H^{n-1}(Y_s,\Lambda(m))\ar[r]^-\partial\ar@{=}[d]&amp;H_c^n(X_s,\Lambda(m))\ar[d]\\
+H^{n-1}(Y_{\bar\eta},\Lambda(m))\ar[r]&amp;H_c^n(X_{\bar\eta},\Lambda(m))
+}\]
+</p>
+<p>et 2.2.7 en résulte.</p>
+<nav class="pager"><span><a href="15-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="15-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#15-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

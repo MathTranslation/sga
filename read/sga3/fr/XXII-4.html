@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XXII · 4. Homomorphismes de groupes déployés — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XXII, 4. Homomorphismes de groupes déployés. Soit (G, T, M, R) un S-groupe déployé. Choisissons un système de racines positives ( Exp. XXI 3.2.1 ) R^+ de la donnée radicielle \mathscr{R}(G). On pose R^- = -R^+.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XXII-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XXII-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XXII-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XXII · 4. Homomorphismes de groupes déployés — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XXII, 4. Homomorphismes de groupes déployés. Soit (G, T, M, R) un S-groupe déployé. Choisissons un système de racines positives ( Exp. XXI 3.2.1 ) R^+ de la donnée radicielle \mathscr{R}(G). On pose R^- = -R^+.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XXII-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XXII · 4. Homomorphismes de groupes déployés — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XXII-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XXII</nav>
+<main>
+<h2 id="XXII.4">4. Homomorphismes de groupes déployés</h2>
+<h3 id="XXII.4.1">4.1. La « grosse cellule »</h3>
+<h3 id="XXII.4.1.1">4.1.1.</h3>
+<p>Soit \((G, T, M, R)\) un \(S\)-groupe déployé. Choisissons un système de racines positives (<a class="ref" href="#XXI.3.2.1">Exp. XXI 3.2.1</a>) \(R^+\) de la donnée radicielle \(\mathscr{R}(G)\). On pose \(R^- = -R^+\).</p>
+<p>Choisissons un ordre total sur \(R^+\) (resp. \(R^-\)) et considérons le morphisme induit par le produit dans \(G\)
+\[ u : \prod_{\alpha \in R^-} U_\alpha \times_S T \times_S \prod_{\alpha \in R^+} U_\alpha \longrightarrow G. \]</p>
+<p>C'est une immersion ouverte. En effet, comme les deux membres sont plats et de présentation finie sur \(S\), il suffit de le vérifier sur chaque fibre géométrique (SGA 1, I 5.7 et VIII 5.4) ; on est donc ramené au cas où \(S\) est le spectre d'un corps algébriquement clos ; mais, par <em>BIBLE</em>, 13-11, cor. 2 au th. 3, \(u\) est radiciel et dominant ; comme l'application tangente à \(u\) à l'origine est un isomorphisme (définition d'un système de racines), \(u\) est birationnel ; mais \(G\) étant normal, on peut appliquer le Main Theorem (EGA III<sub>1</sub>, 4.4.9) et \(u\) est une immersion ouverte. Montrons que l'image \(\Omega\) de cette
+<!-- p.104 -->
+immersion ouverte est indépendante de l'ordre choisi sur \(R^+\) (resp. \(R^-\)). Comme il s'agit de comparer des ouverts de \(G\), on est ramené à prouver qu'ils ont mêmes points géométriques, donc on peut supposer encore que \(S\) est le spectre d'un corps algébriquement clos. Mais alors l'assertion n'est autre que <em>BIBLE</em>, 13-05, th. 1, et 13-02, prop. 1.</p>
+<p>On a donc prouvé :</p>
+<div class="thm thm-plain proposition" id="XXII.4.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.2</span></div>
+  <div class="thm-body"><p>Soit \((G, T, M, R)\) un \(S\)-groupe déployé. Soit \(R^+\) un système de racines positives de \(R\). Il existe un ouvert \(\Omega_{R^+}\) de \(G\) tel que pour tout ordre total sur \(R^+\) (resp. \(R^-\)), le morphisme induit par le produit dans \(G\)
+  \[ \prod_{\alpha \in R^-} U_\alpha \times_S T \times_S \prod_{\alpha \in R^+} U_\alpha \longrightarrow G \]
+  soit une immersion ouverte d'image \(\Omega_{R^+}\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XXII.4.1.3">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.1.3</span></div>
+  <div class="thm-body"><p>On peut traduire <a class="ref" href="#XXII.4.1.2">4.1.2</a> de la façon suivante : choisissons pour tout \(\alpha \in R\) un isomorphisme de groupes vectoriels \(p_\alpha : \mathbf{G}_{a,S} \xrightarrow{\sim} U_\alpha\) (cf. 1.19) ; alors le morphisme (on pose \(N = \mathrm{Card}(R^+) = \mathrm{Card}(R^-)\))
+  \[ \mathbf{G}_{a,S}^N \times_S T \times_S \mathbf{G}_{a,S}^N \longrightarrow G \]
+  défini ensemblistement par
+  \[ ((x_\alpha)_{\alpha \in R^-}, t, (x_\alpha)_{\alpha \in R^+}) \longmapsto \prod_{\alpha \in R^-} p_\alpha(x_\alpha) \cdot t \cdot \prod_{\alpha \in R^+} p_\alpha(x_\alpha) \]
+  est une immersion ouverte, dont l'image ne dépend que de \(R^+\) (et non du choix des \(p_\alpha\) et des ordres sur \(R^+\) et \(R^-\)).</p></div>
+</div>
+<h3 id="XXII.4.1.4">Notation 4.1.4.</h3>
+<p>On note \(\Omega_{R^+} = \prod_{\alpha \in R^-} U_\alpha \cdot T \cdot \prod_{\alpha \in R^+} U_\alpha\).</p>
+<div class="thm thm-plain proposition" id="XXII.4.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.5</span></div>
+  <div class="thm-body"><p>Le préschéma \(\Omega_{R^+}\) est de présentation finie sur \(S\) (donc rétrocompact dans \(G\)) et relativement schématiquement dense dans \(G\) (<a class="ref" href="#XVIII.1">Exp. XVIII 1</a>).</p></div>
+</div>
+<p>La première assertion est triviale, la seconde résulte de ce que \(\Omega_{R^+}\) contient la section unité, donc coupe chaque fibre de \(G\), et de <a class="ref" href="#XVIII.1.3">Exp. XVIII 1.3</a>.</p>
+<div class="thm thm-plain corollaire" id="XXII.4.1.6">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.1.6</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XXII.4.1.2">4.1.2</a>, on a
+  \[ \mathrm{Centr}(G) = \bigcap_{\alpha \in R} \mathrm{Ker}(\alpha). \]</p></div>
+</div>
+<p>On peut invoquer <a class="ref" href="#XII.4.8">Exp. XII 4.8</a> et <a class="ref" href="#XII.4.11">4.11</a> ; on peut aussi le démontrer directement comme suit. Il suffit évidemment de prouver que \(\mathrm{Centr}(G)(S) = \bigcap_\alpha \mathrm{Ker}(\alpha)(S)\). Si \(t \in T(S)\) et si \(\alpha(t) = 1\) pour tout \(\alpha \in R\), alors \(\mathrm{int}(t)\) induit l'identité sur \(T\) et chaque \(U_\alpha\), \(\alpha \in R\), donc aussi sur \(\Omega_{R^+}\), donc sur \(G\) par densité schématique. Réciproquement, si \(g \in G(S)\) centralise \(T\) et les \(U_\alpha\), c'est une section de \(T\) (<a class="ref" href="#XIX.2.8">Exp. XIX 2.8</a>) qui annule les \(\alpha \in R\).</p>
+<div class="thm thm-plain corollaire" id="XXII.4.1.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.1.7</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) un \(S\)-groupe réductif. Alors le centre de \(G\) est représentable par un sous-groupe fermé de \(G\), de type multiplicatif ; c'est aussi « l'intersection des tores maximaux de \(G\) » au sens suivant : Pour tout \(S' \to S\), \(\mathrm{Centr}(G)(S')\) est l'ensemble des \(g \in G(S')\) dont l'image réciproque dans \(G(S'')\), pour tout \(S'' \to S'\), est contenue dans tous les \(T(S'')\), où \(T\) parcourt l'ensemble des tores maximaux de \(G_{S''}\).</p></div>
+</div>
+<p>La première assertion est triviale par descente. Démontrons la seconde. Soit \(H\) « l'intersection des tores maximaux de \(G\) » au sens précédent. On a évidemment \(\mathrm{Centr}(G) \subset H\). Pour prouver \(\mathrm{Centr}(G) = H\), il suffit de prouver que si \(G\) est déployé, \(\mathrm{Centr}(G)\) est l'intersection des tores maximaux de \(G\) (au sens habituel) ; cela résulte alors de la remarque suivante : si \(X \in \Gamma(S, \mathfrak{g}^\alpha)^*\), alors \(\mathrm{int}(\exp_\alpha(X))(T) \cap T = \mathrm{Ker}(\alpha)\), comme le montre un calcul trivial. (Cf. aussi <a class="ref" href="#XII.8.6">Exp. XII 8.6</a> et <a class="ref" href="#XII.8.8">8.8</a> pour un énoncé plus général).</p>
+<div class="thm thm-remark remarque" id="XXII.4.1.8">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.1.8</span></div>
+  <div class="thm-body"><p>Dans la suite, nous identifierons systématiquement dans le cas déployé \(T\) à \(D_S(M)\). Alors \(\mathrm{Centr}(G)\) n'est autre que \(D_S(M/\Gamma_0(R))\), où (<a class="ref" href="#XXI">Exp. XXI</a>) \(\Gamma_0(R)\) est le sous-groupe de \(M\) engendré par \(R\). Si \(\{\alpha_1, \alpha_2, \ldots, \alpha_n\}\) est un système de racines simples de \(R\), on a aussitôt (cf. <a class="ref" href="#XX.1.19">Exp. XX 1.19</a>) :
+  \[ \mathrm{Centr}(G) = \bigcap \mathrm{Ker}(\alpha_i) = \bigcap \mathrm{Centr}(Z_{\alpha_i}). \]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.1.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.9</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \((G, T, M, R)\) un \(S\)-groupe déployé, \(Q\) un \(S\)-tore, \(\alpha_0\) un caractère de \(Q\), \(\mathscr{L}\) un \(\mathscr{O}_S\)-Module inversible,
+  \[ f : Q \longrightarrow T, \qquad p : \mathbf{W}(\mathscr{L}) \longrightarrow G \]
+  des morphismes de groupes vérifiant la relation ensembliste
+  \[ p(\alpha_0(q)\, x) = \mathrm{int}(f(q)) \cdot p(x), \]
+  pour tous \(q \in Q(S')\), \(x \in \mathbf{W}(\mathscr{L})(S')\), \(S' \to S\). Supposons que \(f\) sépare les éléments de \(R\) au sens suivant : si \(\alpha, \alpha' \in R\) et si \(m, m' \in \mathbf{Z}\) alors \(m\, \alpha \circ f = m'\, \alpha' \circ f\) entraîne \(m\, \alpha = m'\, \alpha'\). Soit enfin \(s \in S\) tel que \((\alpha_0)_s \ne e\) et \(p_s \ne e\).</p>
+  <p>Il existe alors un ouvert \(U\) de \(S\) contenant \(s\), un entier \(q &gt; 0\) tel que \(x \mapsto x^q\) soit un endomorphisme de \(\mathbf{G}_{a,U}\), une racine \(\alpha \in R\) et un isomorphisme de \(\mathscr{O}_U\)-Modules
+  \[ h : (\mathscr{L}|_U)^{\otimes q} \xrightarrow{\;\sim\;} \mathfrak{g}^\alpha|_U \]
+  tels que</p>
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>\((\alpha \circ f)_U = (q\, \alpha_0)_U\),</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>\(p(X) = \exp_\alpha(h(X^q))\) pour tout \(X \in \mathbf{W}(\mathscr{L})(S')\), \(S' \to U\).</p></li>
+  </ol>
+  <p>De plus, une fois \(U\) choisi, \(q\), \(\alpha\) et \(h\) sont uniquement déterminés.</p></div>
+</div>
+<p>Quitte à restreindre \(S\), nous pouvons supposer que \(\alpha_0\) est non nul sur chaque fibre de \(S\). Choisissons un système de racines positives \(R^+\) de \(R\) et soit \(U = p^{-1}(\Omega_{R^+})\). C'est un ouvert de \(\mathbf{W}(\mathscr{L})\) contenant la section nulle et stable par multiplication par tout \(\alpha_0(q)\), \(q \in Q(S')\), \(S' \to S\). Comme \(\alpha_0\) est non trivial sur chaque fibre, il s'ensuit immédiatement que \(U = \mathbf{W}(\mathscr{L})\), donc que \(p\) se factorise par \(\Omega_{R^+}\). Choisissons un
+<!-- p.106 -->
+ordre quelconque sur \(R^+\) et \(R^-\) ; tous les produits seront supposés pris dans cet ordre. On a donc des morphismes uniques
+\[ a_\alpha : \mathbf{W}(\mathscr{L}) \longrightarrow U_\alpha, \quad \alpha \in R, \qquad b : \mathbf{W}(\mathscr{L}) \longrightarrow T \]
+tels que
+\[ p(x) = \prod_{\alpha \in R^-} a_\alpha(x) \cdot b(x) \cdot \prod_{\alpha \in R^+} a_\alpha(x). \]</p>
+<p>Écrivant la condition de covariance sous \(Q\), on obtient aussitôt
+\[ a_\alpha(\alpha_0(q)\, x) = \alpha(f(q))\, a_\alpha(x), \quad \alpha \in R \]
+\[ b(\alpha_0(q)\, x) = b(x) \]
+pour tous \(x \in \mathbf{W}(\mathscr{L})(S')\), \(q \in Q(S')\), \(S' \to S\). La seconde condition donne aussitôt \(b = e\).</p>
+<p>Soit maintenant \(\alpha \in R\) tel que \((a_\alpha)_s \ne e\) (nous savons qu'il existe un tel \(\alpha\), car \(p_s\) est supposé \(\ne e\)). Appliquant <a class="ref" href="#XIX.4.12">Exp. XIX 4.12 (a)</a>, on en déduit qu'il existe un entier \(n &gt; 0\), tel que \((\alpha \circ f)_s = (n\, \alpha_0)_s\). Quitte à restreindre \(S\), on peut supposer \(\alpha \circ f = n\, \alpha_0\) (<a class="ref" href="#IX.5.3">Exp. IX 5.3</a>). Mais alors, pour tout \(\alpha' \in R\), \(\alpha' \ne \alpha\), on a \((\alpha' \circ f)_s \ne n\, \alpha_0\) pour tout entier \(m &gt; 0\) en vertu de l'hypothèse faite sur \(f\) (et du fait que les seules racines proportionnelles à \(\alpha\) sont \(\alpha\) et \(-\alpha\)). Appliquant de nouveau <a class="ref" href="#XIX.4.12">Exp. XIX 4.12 (a)</a>, à \(a_{\alpha'}\)
+<!-- p.176 -->
+cette fois, on en déduit que \(a_{\alpha'}\) est nul au voisinage de \(S\) ; \(R\) étant fini, on peut, quitte à restreindre encore \(S\), supposer les \(a_{\alpha'}\) nuls pour \(\alpha' \in R\), \(\alpha' \ne \alpha\). On a alors \(p = a_\alpha\), et on peut lui appliquer <a class="ref" href="#XIX.4.12">Exp. XIX 4.12 (b)</a>, puis (c), qui donne le résultat annoncé (les assertions d'unicité sont évidentes).</p>
+<div class="thm thm-remark remarque" id="XXII.4.1.10">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.1.10</span></div>
+  <div class="thm-body"><p>La condition imposée à \(f\) en <a class="ref" href="#XXII.4.1.9">4.1.9</a> est vérifiée en particulier si \(f\) est surjectif (= fidèlement plat).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.1.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.11</span></div>
+  <div class="thm-body">
+  <p>Soient \((G, T, M, R)\) un \(S\)-groupe déployé, \(R^+\) un système de racines positives de \(R\), \(\Omega_{R^+}\) la « grosse cellule » correspondante.</p>
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>Soit \(H\) un \(S\)-foncteur en groupes, séparé pour (fppf). Si \(f, g : G \rightrightarrows H\) sont deux morphismes de groupes qui coïncident sur \(\Omega_{R^+}\), alors \(f = g\).</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>Soient \(H\) un \(S\)-faisceau en groupes pour (fppf) et \(f : \Omega_{R^+} \to H\) un \(S\)-morphisme vérifiant la condition suivante : pour tout \(S' \to S\) et tous \(x, y \in \Omega_{R^+}(S')\) tels que \(xy \in \Omega_{R^+}(S')\), on a \(f(xy) = f(x) f(y)\). Il existe alors un (unique, par (i)) morphisme de groupes \(f : G \to H\) qui prolonge \(f\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>En effet, par <a class="ref" href="#XXII.4.1.5">4.1.5</a>, (i) (resp. (ii)) résulte aussitôt de <a class="ref" href="#XVIII.2.2">Exp. XVIII 2.2</a> (resp. <a class="ref" href="#XVIII.2.3">2.3</a> et <a class="ref" href="#XVIII.2.4">2.4</a>).</p>
+<div class="thm thm-remark remarque" id="XXII.4.1.12">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.1.12</span></div>
+  <div class="thm-body"><p>Si \(\alpha \in R^+\), on a
+  \[ \Omega_{R^+} \cap Z_\alpha = U_{-\alpha} \cdot T \cdot U_\alpha. \]
+  En particulier, si \(X \in \Gamma(S, \mathfrak{g}^\alpha)\) et \(Y \in \Gamma(S, \mathfrak{g}^{-\alpha})\), on a
+  \[ (\exp_\alpha(X)\, \exp_{-\alpha}(Y) \in \Omega(S)) \iff (1 + XY \text{ inversible}). \]</p></div>
+</div>
+<p>En effet \(Z_\alpha = \mathrm{Centr}(T_\alpha)\), et \(\alpha\) et \(-\alpha\) sont les deux seuls éléments de \(R\) s'annulant sur \(T_\alpha\).</p>
+<h3 id="XXII.4.2">4.2. Morphismes de groupes déployés</h3>
+<div class="thm thm-plain definition" id="XXII.4.2.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(S\) un préschéma (non vide), \((G, T, M, R)\) et \((G', T', M', R')\) deux \(S\)-groupes déployés. On dit que le morphisme de \(S\)-groupes \(f : G \to G'\) est compatible avec les déploiements, ou définit un morphisme de groupes déployés, si la restriction de \(f\) à \(T\) se factorise en un morphisme \(f_T : T \to T'\) qui soit de la forme \(f_T = D_S(h)\), où \(h : M' \to M\) est un homomorphisme de groupes vérifiant la condition suivante :</p>
+  <p>il existe une bijection \(u : R \xrightarrow{\sim} R'\) et pour chaque \(\alpha \in R\) un entier \(q(\alpha) &gt; 0\) tel que \(x \mapsto x^{q(\alpha)}\) soit un endomorphisme de \(\mathbf{G}_{a,S}\) et que
+  \[ h(u(\alpha)) = q(\alpha)\, \alpha, \qquad {}^t h(\alpha^*) = q(\alpha)\, u(\alpha)^*. \]</p>
+  </div>
+</div>
+<div class="thm thm-remark remarque" id="XXII.4.2.2">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.2.2</span></div>
+  <div class="thm-body"><p>Il est immédiat que \(h\), \(u\), \(q(\alpha)\) pour \(\alpha \in R\), sont uniquement déterminés par \(f\). On note \(h = \mathscr{R}(f)\). Les \(q(\alpha)\) sont les exposants radiciels de \(f\) (ou de \(h\)).</p>
+  <p>Soit \(p\) le nombre premier (s'il existe) qui est nul sur \(S\) ; posons \(p = 1\) s'il n'existe aucun nombre premier nul sur \(S\). Alors \(\mathscr{R}(f)\) est un \(p\)-morphisme de données radicielles réduites au sens de <a class="ref" href="#XXI.6.8">Exp. XXI 6.8</a>. On a donc défini un foncteur \(\mathscr{R}\) de la catégorie des \(S\)-groupes déployés dans celle des données radicielles réduites [pour la notion de \(p\)-morphisme].</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.3</span></div>
+  <div class="thm-body">
+  <p>Sous les conditions de <a class="ref" href="#XXII.4.2.1">4.2.1</a>, on a les propriétés suivantes :</p>
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>Pour tout \(\alpha \in R\), il existe un isomorphisme unique de \(\mathscr{O}_S\)-Modules
+    \[ f_\alpha : (\mathfrak{g}^\alpha)^{\otimes q(\alpha)} \xrightarrow{\;\sim\;} \mathfrak{g}'^{u(\alpha)} \]
+    tel que
+    \[ f(\exp_\alpha(X)) = \exp_{u(\alpha)}(f_\alpha(X^{q(\alpha)})) \]
+    pour tout \(X \in \mathbf{W}(\mathfrak{g}^\alpha)(S')\), \(S' \to S\).</p></li>
+    <!-- p.178 -->
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>Pour tout \(\alpha \in R\), on a \(q(-\alpha) = q(\alpha)\) et \(f_\alpha\) et \(f_{-\alpha}\) sont contragrédients l'un de l'autre.</p></li>
+    <li><span class="item-label"><span class="upshape">(iii)</span></span> <p>Pour tout \(\alpha \in R\), tout \(Z \in \mathbf{W}(\mathfrak{g}^\alpha)^*(S')\), \(S' \to S\), on a
+    \[ f(w_\alpha(Z)) = w_{u(\alpha)}(Z^{q(\alpha)}). \]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Par hypothèse le diagramme
+\[ \xymatrix{
+\mathbf{G}_{m,S} \ar[r]^{\alpha^*} \ar[d]_{q(\alpha)} &amp; T \ar[r]^{\alpha} \ar[d]^{f_T} &amp; \mathbf{G}_{m,S} \ar[d]^{q(\alpha)} \\
+\mathbf{G}_{m,S} \ar[r]^{u(\alpha)^*} &amp; T' \ar[r]^{u(\alpha)} &amp; \mathbf{G}_{m,S}
+} \]
+<!-- p.108 -->
+est commutatif. Il en résulte que \(f\) applique \(\mathrm{Ker}(\alpha)\) dans \(\mathrm{Ker}(u(\alpha))\), donc \(T_\alpha\) dans \(T'_{u(\alpha)}\), donc \(Z_\alpha\) dans \(Z'_{u(\alpha)}\). Il n'y a plus alors qu'à appliquer <a class="ref" href="#XX.3.10">Exp. XX 3.10</a> et <a class="ref" href="#XX.3.11">3.11</a> aux groupes \(Z_\alpha\) et \(Z'_{u(\alpha)}\).</p>
+<div class="thm thm-plain proposition" id="XXII.4.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.4</span></div>
+  <div class="thm-body"><p>Le morphisme \(f\) induit un morphisme \(f_N\) de \(\mathrm{Norm}(T)\) dans \(\mathrm{Norm}_{G'}(T')\), donc un morphisme \(f_w\) de \(W_G(T)\) dans \(W_{G'}(T')\) ; celui-ci est un isomorphisme. Plus précisément, si on note \(u : W(\mathscr{R}(G)) = W \to W' = W(\mathscr{R}(G'))\) l'isomorphisme qui prolonge \(s_\alpha \mapsto s_{u(\alpha)}\) (<a class="ref" href="#XXI.6.8.4">Exp. XXI 6.8.4</a>), on a un diagramme commutatif d'isomorphismes :
+  \[ \xymatrix{
+  W_G(T) \ar[r]^{f_w}_{\sim} &amp; W_{G'}(T') \\
+  W_S \ar[u]^{\wr} \ar[r]^{u_S}_{\sim} &amp; W'_S. \ar[u]_{\wr}
+  } \]</p></div>
+</div>
+<p>Cela résulte aussitôt de <a class="ref" href="#XXII.3.4">3.4</a>, <a class="ref" href="#XXI.6.8.4">Exp. XXI 6.8.4</a>, et (iii) ci-dessus.</p>
+<div class="thm thm-remark remarque" id="XXII.4.2.5">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.2.5</span></div>
+  <div class="thm-body"><p>Avec les notations de <a class="ref" href="#XXII.4.2.3">4.2.3</a>, la restriction de \(f\) à \(\Omega_{R^+}\) (pour un système de racines positives \(R^+\)) s'écrit explicitement : elle applique \(\Omega_{R^+}\) dans \(\Omega'_{u(R^+)}\) (\(u(R^+)\) est un système de racines positives de \(R'\) par <a class="ref" href="#XXI.6.8.7">Exp. XXI 6.8.7</a>) et est donnée par la formule ensembliste :
+  \[ f\!\left(\prod_{\alpha \in R^-} \exp_\alpha(X_\alpha) \cdot t \cdot \prod_{\alpha \in R^+} \exp_\alpha(X_\alpha)\right) = \prod_{\alpha \in R^-} \exp_{u(\alpha)}(f_\alpha(X_\alpha^{q(\alpha)})) \cdot f_T(t) \cdot \prod_{\alpha \in R^+} \exp_{u(\alpha)}(f_\alpha(X_\alpha^{q(\alpha)})). \]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>\(f\) est surjectif (= fidèlement plat dans le cas présent, cf. <a class="ref" href="#VIB">Exp. VI<sub>B</sub></a>) si et seulement si \(f_T\) l'est.</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>On a \(\mathrm{Ker}(f) \subset \Omega_{R^+}\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>Prouvons (i) : si \(f\) est surjectif, alors \(f(T) = f_T(T)\) est un tore maximal de \(G'\) (en effet \(f_T(T)\) est un sous-tore de \(T'\), <a class="ref" href="#IX.6.8">Exp. IX 6.8</a> ; pour vérifier qu'il est maximal, on est ramené au cas d'un corps algébriquement clos, où c'est <em>BIBLE</em>, 7.05, th. 3 (a)), donc égal à \(T'\). Si \(f_T\) est surjectif, alors la formule précédente montre que \(f|_\Omega\) est surjectif, ce qui entraîne que \(f\) est surjectif (<a class="ref" href="#VIB">Exp. VI</a>).</p>
+<p>Prouvons (ii) et pour cela admettons un résultat qui sera démontré ci-dessous (<a class="ref" href="#XXII.5.7.4">5.7.4</a>) : choisissons pour chaque \(w \in W\) un \(n_w \in \mathrm{Norm}_G(T)(S)\) qui le représente ; alors les ouverts \(n_w \Omega\) (\(w \in W\)) forment un recouvrement de \(G\). Il suffit de prouver que \(\mathrm{Ker}(f) \cap n_w \Omega \ne \varnothing\) entraîne \(w = 1\). Si \(x \in \Omega(S')\), \(S' \to S\) et \(f(n_w x) = e\), on a \(f(x) = f(n_w)^{-1}\) ; or \(f(x) \in \Omega'(S')\) et \(f(n_w)^{-1} \in \mathrm{Norm}_{G'}(T')(S')\). En vertu de <a class="ref" href="#XXII.4.2.4">4.2.4</a>, on est ramené à prouver :</p>
+<div class="thm thm-plain lemme" id="XXII.4.2.7">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.2.7</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XXII.4.1.2">4.1.2</a>, on a
+  \[ \Omega \cap \mathrm{Norm}_G(T) = T. \]</p></div>
+</div>
+<p>Soit
+\[ x = \prod_{\alpha \in R^-} p_\alpha(x_\alpha) \cdot t \cdot \prod_{\alpha \in R^+} p_\alpha(x_\alpha) = v\, t\, u \in \Omega(S'). \]
+Si \(x\) normalise \(T_{S'}\), on a pour tout \(t' \in T(S')\),
+\[ x t' x^{-1} = t'' \in T(S'), \]
+c'est-à-dire \(x t' = t'' x\), ce qui s'écrit
+\[ v\, (tt') \, (t'^{-1} u t') = (t'' v t''^{-1})\, (t'' t)\, u, \]
+ce qui donne \(t'^{-1} u t' = u\), donc \(u \in \mathrm{Centr}_G(T)(S') = T(S')\), soit \(u = e\). De même \(v = e\).</p>
+<div class="thm thm-plain corollaire" id="XXII.4.2.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.2.8</span></div>
+  <div class="thm-body"><p>On a
+  \[ \mathrm{Ker}(f) = \prod_{\alpha \in R^-} K_\alpha \cdot \mathrm{Ker}(f_T) \cdot \prod_{\alpha \in R^+} K_\alpha, \]
+  où pour chaque \(\alpha \in R\), \(K_\alpha\) désigne le \(S\)-groupe fini
+  \[ K_\alpha = \mathrm{Ker}(U_\alpha \xrightarrow{\otimes q(\alpha)} U_\alpha) \simeq \alpha_{q(\alpha), S}. \]</p></div>
+</div>
+<p>Pour appliquer ce lemme, posons :</p>
+<div class="thm thm-plain definition" id="XXII.4.2.9">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.9</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) et \(G'\) deux \(S\)-groupes réductifs. Un morphisme de \(S\)-groupes \(f : G \to G'\) fidèlement plat et fini (i.e. surjectif et à noyau fini sur \(S\)) est appelé une isogénie. Si \(\mathrm{Ker}(f)\) est un sous-groupe central de \(G\), on dit que \(f\) est une isogénie centrale.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.2.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.10</span></div>
+  <div class="thm-body"><p>Soit \(f : G \to G'\) un morphisme de groupes déployés. Pour que \(f\) soit une isogénie (resp. une isogénie centrale) il faut et il suffit que \(f_T\) soit une isogénie i.e. que \(\mathscr{R}(f)\) soit injectif de conoyau fini (resp. et que pour tout \(\alpha \in R\), on ait \(q(\alpha) = 1\)).</p></div>
+</div>
+<p>En effet, par <a class="ref" href="#XXII.4.2.8">4.2.8</a>, \(\mathrm{Ker}(f)\) est fini sur \(S\) si et seulement si \(\mathrm{Ker}(f_T)\) est fini sur \(S\), et \(\mathrm{Ker}(f) \subset T\) si et seulement si chaque \(q(\alpha) = 1\) (\(\mathrm{Ker}(f)\) alors central car de type multiplicatif et invariant, cf. <a class="ref" href="#IX.5.5">Exp. IX 5.5</a>).</p>
+<div class="thm thm-remark remarque" id="XXII.4.2.11">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.2.11</span></div>
+  <div class="thm-body">
+  <p>a) On voit donc que \(f : G \to G'\) est une isogénie centrale si et seulement si \(\mathscr{R}(f) : \mathscr{R}(G') \to \mathscr{R}(G)\) est une isogénie au sens de <a class="ref" href="#XXI.6.2">Exp. XXI 6.2</a> ; de plus on a dans ce cas (avec les notations de loc. cit.) :
+  \[ \mathrm{Ker}(f) = D_S(K(\mathscr{R}(f))), \qquad K(\mathscr{R}(f)) = \mathrm{Coker}(\mathscr{R}(f)). \]</p>
+  <p>b) Si \(G\) et \(G'\) sont semi-simples, tout morphisme de groupes déployés \(f : G \to G'\) est une isogénie.</p>
+  <p>c) Si \(f : G \to G'\) est fidèlement plat et fini et si \(G\) est réductif (resp. semi-simple), alors \(G'\) l'est aussi. Il est en effet de présentation finie sur \(S\) (<a class="ref" href="#V.9.1">Exp. V 9.1</a>), affine sur \(S\) (EGA II 6.7.1), lisse sur \(S\) (<a class="ref" href="#VIB.9.2">Exp. VI 9.2</a>), à fibres géométriques connexes et réductives (resp. semi-simples) par <a class="ref" href="#XIX.1.7">Exp. XIX 1.7</a>.</p>
+  </div>
+</div>
+<p>La définition <a class="ref" href="#XXII.4.2.1">4.2.1</a> peut sembler arbitraire. Elle est justifiée par la proposition qui suit (que nous énoncerons, pour simplifier, pour des groupes semi-simples).</p>
+<p>Disons qu'un morphisme \(f : G \to G'\) de \(S\)-groupes réductifs est déployable s'il existe des déploiements de \(G\) et \(G'\) avec lesquels \(f\) soit compatible. On a alors la</p>
+<div class="thm thm-plain proposition" id="XXII.4.2.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.12</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) et \(G'\) deux \(S\)-groupes semi-simples, \(f : G \to G'\) un morphisme de groupes. Soit \(s \in S\). Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+    <!-- p.182 -->
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>\(\mathrm{Ker}\, f_s\) est fini (\(\Leftrightarrow\) \(e\) est isolé dans \(\mathrm{Ker}\, f(s)\)) et \(f_s\) est surjectif, i.e. \(f_s\) est une isogénie.</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>\(f_s\) est déployable.</p></li>
+    <li><span class="item-label"><span class="upshape">(iii)</span></span> <p>Il existe un morphisme étale \(S' \to S\) couvrant \(s\) tel que \(f_{S'} : G_{S'} \to G'_{S'}\) soit déployable.</p></li>
+  </ol>
+  </div>
+</div>
+<p>On a évidemment (iii) \(\Leftrightarrow\) (ii) ; (ii) \(\Leftrightarrow\) (i) résulte de <a class="ref" href="#XXII.4.2.11">4.2.11 (b)</a> (c'est ici qu'intervient l'hypothèse que \(G\) et \(G'\) sont semi-simples – les autres implications sont valables pour des groupes réductifs).</p>
+<p>Prouvons maintenant (i) \(\Rightarrow\) (iii). On peut supposer \(G\) et \(G'\) déployés de telle sorte que \(f\) induise un morphisme \(f_T : T \to T'\) (<a class="ref" href="#XXII.2.3">2.3</a> et <a class="ref" href="#XIX.2.8">Exp. XIX 2.8</a>) ; quitte à restreindre \(S\), on peut supposer que \(f_T = D_S(h)\), où \(h\) est un morphisme de groupes \(M' \to M\). Soit \(\alpha \in R\), considérons le morphisme composé
+\[ p : \mathbf{W}(\mathfrak{g}^\alpha) \xrightarrow{\exp_\alpha} G \xrightarrow{f} G'. \]
+Comme \(\mathrm{Ker}(p_s)\) est fini, \(p_s \ne e\). D'autre part \(f_{T_s}\) est surjectif ; on peut donc appliquer <a class="ref" href="#XXII.4.1.9">4.1.9</a> et il existe un ouvert \(V_\alpha\) de \(S\) contenant \(s\), une racine \(\alpha' \in R'\), un entier \(q(\alpha)\) tel que \(x \mapsto x^{q(\alpha)}\) soit un endomorphisme de \(\mathbf{G}_{a, V_\alpha}\), et un isomorphisme de \(\mathscr{O}_{V_\alpha}\)-Modules
+\[ f_\alpha : (\mathfrak{g}^\alpha)^{\otimes q(\alpha)}|_{V_\alpha} \longrightarrow \mathfrak{g}^{\alpha'}|_{V_\alpha} \]
+tel que \(f(\exp_\alpha(X_\alpha)) = \exp_{u(\alpha)}(f_\alpha(X_\alpha^{q(\alpha)}))\) et \(\alpha' \circ f_T = h(\alpha') = q(\alpha)\, \alpha\). On peut remplacer \(S\) par l'intersection des \(V_\alpha\), pour \(\alpha \in R\). Posons \(\alpha' = u(\alpha)\). Il est clair que \(u : R \to R'\) est une bijection, car le noyau de \(h\) est fini (\(f_{T_s}\) étant surjectif). Il ne reste plus qu'à prouver que \(f_T \circ \alpha^* = q(\alpha)\, \alpha'^*\), ce qui se fait par une modification triviale de l'argument utilisé en <a class="ref" href="#XX.3.11">Exp. XX 3.11</a>.</p>
+<p>De toutes façons, comme on l'a vu au cours de la démonstration, on a (i) \(\Rightarrow\) (iii). On a donc :</p>
+<div class="thm thm-plain corollaire" id="XXII.4.2.13">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.2.13</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(f : G \to G'\) une isogénie de groupes réductifs. Alors \(f\) est localement déployable pour la topologie étale.</p></div>
+</div>
+<h3 id="XXII.4.3">4.3. Quotients centraux de groupes réductifs</h3>
+<p>Considérons d'abord un cas particulier.</p>
+<div class="thm thm-plain proposition" id="XXII.4.3.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \((G, T, M, R)\) un \(S\)-groupe déployé, \(N\) un sous-groupe de \(M\) contenant \(R\), \(Q = D_S(M/N) \subset \mathrm{Centr}(G)\). Alors \(G' = G/Q\) est un \(S\)-groupe réductif, \(T' = T/Q\) en est un tore maximal ; si on identifie \(T'\) à \(D_S(N)\),
+  <!-- p.111 -->
+  alors \(R \subset N\) est un système de racines de \(G'\) par rapport à \(T'\), \((G', T', N, R)\) est un déploiement de \(G\), \(\mathscr{R}(G')\) s'identifie canoniquement à la donnée radicielle induite (<a class="ref" href="#XXI.6.5">Exp. XXI 6.5</a>) \(\mathscr{R}(G)_N\) ; le morphisme canonique
+  \[ G \longrightarrow G' \]
+  est compatible avec les déploiements et d'exposants radiciels \(1\) et donne par fonctorialité le morphisme canonique (loc. cit.) \(\mathscr{R}(G)_N \to \mathscr{R}(G)\).</p></div>
+</div>
+<p>On sait que \(G' = G/Q\) est représentable par un préschéma affine sur \(S\) (<a class="ref" href="#VIII.5.7">Exp. VIII 5.7</a>), lisse sur \(S\) (<a class="ref" href="#VIB">Exp. VI</a>), à fibres géométriques connexes et réductives (comme quotients de groupes réductifs (<a class="ref" href="#XIX.1.7">Exp. XIX 1.7</a>) ; \(G'\) est donc un \(S\)-groupe réductif. Il est clair que \(T' = T/Q \simeq D_S(N)\) en est un tore maximal. Remarquons ensuite qu'en
+<!-- p.184 -->
+choisissant un système de racines positives \(R^+\) de \(R\), l'ouvert \(\Omega_{R^+}\) de <a class="ref" href="#XXII.4.2">4.2</a> est stable sous \(Q\) et que l'on a un isomorphisme canonique
+\[ \Omega_{R^+}/Q \simeq \prod_{\alpha \in R^-} U_\alpha \times_S T/Q \times_S \prod_{\alpha \in R^+} U_\alpha, \]
+\(\Omega_{R^+}/Q\) étant un ouvert de \(G'\), contenant la section unité (<a class="ref" href="#IV.4.7.2">Exp. IV 4.7.2</a> et <a class="ref" href="#IV.6.4.1">6.4.1</a>). Il en résulte que si on note \(\mathfrak{g}'\) l'Algèbre de Lie de \(G'\) et \(\alpha\) le caractère de \(T/Q\) induit par \(\alpha\) (ou, ce qui revient au même défini par \(\alpha \in N\) dans l'identification \(T/Q = D_S(N)\)), le morphisme canonique \(\mathfrak{g} \to \mathfrak{g}'\) induit pour chaque \(\alpha \in R\) un isomorphisme
+\[ \mathfrak{g}^\alpha \xrightarrow{\;\sim\;} \mathfrak{g}'^{\alpha}. \]
+On a donc prouvé que \(R\) est un système de racines de \(G'\) par rapport à \(T'\), et on termine la démonstration sans difficulté.</p>
+<div class="thm thm-plain corollaire" id="XXII.4.3.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.2</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) un \(S\)-groupe réductif, \(Q\) un sous-groupe invariant de type multiplicatif de \(G\). Alors \(Q\) est central dans \(G\), le quotient \(G/Q\) est représentable par un \(S\)-groupe réductif. Le morphisme canonique \(G \to G/Q\) est localement déployable pour la topologie étale (avec des exposants radiciels égaux à \(1\)).</p></div>
+</div>
+<p>La première assertion résulte de <a class="ref" href="#IX.5.5">Exp. IX 5.5</a> ; les autres sont locales pour la topologie étale et on est ramené à <a class="ref" href="#XXII.4.3.1">4.3.1</a>.</p>
+<div class="thm thm-plain definition" id="XXII.4.3.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.3</span></div>
+  <div class="thm-body"><p>Soit \(G\) un \(S\)-groupe réductif. On dit que \(G\) est adjoint (resp. simplement connexe) si pour tout \(s \in S\), le type de \(G\) en \(s\) est donné par une donnée radicielle adjointe (resp. simplement connexe), i.e. (<a class="ref" href="#XXI.6.2.6">Exp. XXI 6.2.6</a>) telle que \(M\) soit engendré par \(R\) (resp. \(M^*\) engendré par \(R^*\)).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXII.4.3.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>Un groupe réductif adjoint (resp. simplement connexe) est semi-simple.</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>Si \(T\) est un tore maximal du groupe réductif adjoint (resp. simplement connexe) \(G\) et si \(\alpha\) est une racine de \(G\) par rapport à \(T\), alors la racine infinitésimale \(\alpha\) est non nulle sur chaque fibre (resp. \(\alpha^*\) est un monomorphisme et la coracine infinitésimale \(H_\alpha\) est non nulle sur chaque fibre).</p></li>
+  </ol>
+  </div>
+</div>
+<p>En effet, (i) est trivial ; (ii) se vérifie sur les fibres géométriques et résulte aussitôt de <a class="ref" href="#XXI.6.2.8">Exp. XXI 6.2.8</a>.</p>
+<div class="thm thm-plain proposition" id="XXII.4.3.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.5</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+    <li><span class="item-label"><span class="upshape">(i)</span></span> <p>Pour que le groupe réductif \(G\) soit adjoint, il faut et il suffit que \(\mathrm{Centr}(G) = e\).</p></li>
+    <li><span class="item-label"><span class="upshape">(ii)</span></span> <p>Pour tout groupe réductif \(G\), le groupe quotient \(G/\mathrm{Centr}(G)\) est un groupe réductif adjoint.</p></li>
+  </ol>
+  </div>
+</div>
+<p>En effet, on peut supposer \(G\) déployé, (i) est trivial (car \(\mathrm{Centr}(G) = D_S(M/\Gamma_0(R))\)), (ii) résulte de <a class="ref" href="#XXII.4.3.1">4.3.1</a>.</p>
+<div class="thm thm-plain definition" id="XXII.4.3.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.6</span></div>
+  <div class="thm-body"><p>Soit \(G\) un \(S\)-groupe réductif. On appelle groupe adjoint à \(G\) et on note \(\mathrm{ad}(G)\) le groupe \(G/\mathrm{Centr}(G)\). On appelle radical de \(G\) et on note \(\mathrm{rad}(G)\) le tore maximal (unique <a class="ref" href="#XII.1.12">Exp. XII 1.12</a>) de \(\mathrm{Centr}(G)\). On appelle groupe semi-simple associé à \(G\) le quotient \(G/\mathrm{rad}(G)\).</p></div>
+</div>
+<p>Les définitions précédentes sont compatibles avec changement de base. Si \(s \in S\), \(\mathrm{rad}(G)_s\) est bien le radical de \(G_s\) au sens habituel (<a class="ref" href="#XIX.1.6">Exp. XIX 1.6</a>).</p>
+<h3 id="XXII.4.3.7">4.3.7.</h3>
+<p>Si \((G, T, M, R)\) est un groupe déployé, alors \(\mathrm{rad}(G) = D_S(M/N)\), où \(N = M \cap V(R)\), donc le groupe semi-simple associé à \(G\) (comme d'ailleurs le groupe adjoint à \(G\)) est muni d'un déploiement canonique (<a class="ref" href="#XXII.4.3.1">4.3.1</a>) et on a un diagramme de groupes déployés
+\[ G \longrightarrow \mathrm{ss}(G) \longrightarrow \mathrm{ad}(G) \]
+correspondant au diagramme canonique de données radicielles (<a class="ref" href="#XXI.6.5.5">Exp. XXI 6.5.5</a>)
+\[ \mathrm{ad}(\mathscr{R}(G)) \longrightarrow \mathrm{ss}(\mathscr{R}(G)) \longrightarrow \mathscr{R}(G). \]</p>
+<div class="thm thm-remark remarque" id="XXII.4.3.8">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.3.8</span></div>
+  <div class="thm-body"><p>Soit \((G, T, M, R)\) un \(S\)-groupe déployé adjoint (resp. simplement connexe), \(R_0\) un système de racines simples de \(R\). Alors la famille \(\{\alpha\}_{\alpha \in R_0}\), resp. \(\{\alpha^*\}_{\alpha \in R_0}\), induit un isomorphisme
+  \[ T \xrightarrow{\;\sim\;} (\mathbf{G}_{m,S})^{R_0}, \qquad \text{resp.}\; (\mathbf{G}_{m,S})^{R_0} \xrightarrow{\;\sim\;} T. \]</p>
+  <p>En effet, \(M = \Gamma_0(R)\) (resp. \(\ldots\)) et \(R_0\) est une base du groupe libre \(\Gamma_0(R)\) (<a class="ref" href="#XXI.3.1.8">Exp. XXI 3.1.8</a>).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XXII.4.3.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.3.9</span></div>
+  <div class="thm-body"><p>Le radical d'un groupe réductif est un sous-groupe caractéristique (i.e. stable sous \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G)\)), vu sa définition.</p></div>
+</div>
+<nav class="pager"><span><a href="XXII-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XXII-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XXII-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

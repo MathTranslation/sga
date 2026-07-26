@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XVIII · 3. Le théorème de dualité globale — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XVIII, 3. Le théorème de dualité globale. Nous aurons besoin d&#x27;une variante des résolutions flasques canoniques.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/XVIII-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XVIII-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XVIII-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XVIII-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XVIII · 3. Le théorème de dualité globale — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XVIII, 3. Le théorème de dualité globale. Nous aurons besoin d&#x27;une variante des résolutions flasques canoniques.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/XVIII-3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XVIII · 3. Le théorème de dualité globale — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/XVIII-3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"P. Deligne"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé XVIII</nav>
+<main>
+<h2 id="XVIII.3">3. Le théorème de dualité globale</h2>
+<h3 id="XVIII.3.1">3.1. Le foncteur \(Rf^!\)</h3>
+<p>Nous aurons besoin d'une variante des résolutions flasques canoniques.</p>
+<div class="thm thm-plain lemma" id="XVIII.3.1.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.1</span></div>
+  <div class="thm-body"><p>Soit \(X\) un schéma cohérent (i.e. quasi-compact quasi-séparé). Le foncteur \(\varinjlim\) induit une équivalence entre la catégorie des Ind-objets de la catégorie des faisceaux d'ensembles (resp. de groupes, resp. de groupes abéliens) constructibles et la catégorie des faisceaux d'ensembles (resp. de groupes Ind-finis, resp. abéliens de torsion).</p></div>
+</div>
+<p>Résulte de IX 2.7.2 et IX 2.7.3 .</p>
+<p><strong>3.1.2.</strong> Soit \(\mathfrak{F}\) un faisceau abélien de torsion sur un schéma \(X\), limite inductive filtrante de faisceaux constructibles \((\mathfrak{F}_i)_{i \in I}\), et \(X_0\) un ensemble conservatif de points de \(X\). On définit la <u>résolution flasque canonique modifiée</u> de \(\mathfrak{F}\) par la formule</p>
+<p>\[C^*_\ell(\mathfrak{F}) = \varinjlim_i C^*(\mathfrak{F}_i) \;,\]</p>
+<p>où les \(C^*(\mathfrak{F}_i)\) sont les résolutions flasques canoniques de XVII 4.2.2 . D'après 3.1.1., pour \(X\) cohérent, cette définition ne dépend pas du choix des \(\mathfrak{F}_i\). Elle commute de plus à la localisation ; ce fait permet de définir \(C^*_\ell(\mathfrak{F})\) par globalisation pour \(\mathfrak{F}\) faisceau de torsion sur un schéma \(X\) quelconque, non nécessairement cohérent.</p>
+<p>Le complexe \(C^*_\ell(\mathfrak{F})\) est une résolution de \(\mathfrak{F}\), fonctorielle en \(\mathfrak{F}\), dont la formation commute à la localisation et aux limites inductives filtrantes ; les foncteurs \(C^n_\ell\) sont exacts.</p>
+<p>Il en résulte que pour un faisceau d'anneaux \(\mathcal{A}\) sur \(X\), les foncteurs \(C^n_\ell\) transforment \(\mathcal{A}\)-Modules en \(\mathcal{A}\)-Modules ; ils transforment de même faisceaux de torsion en faisceaux de torsion. Il est bien connu que</p>
+<div class="thm thm-plain lemma" id="XVIII.3.1.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.3</span></div>
+  <div class="thm-body"><p>Soit \(\mathcal{A}\) une \(\mathcal{U}\)-catégorie abélienne ayant un petit ensemble générateur et telle que les limites inductives indexées par un petit ensemble ordonné filtrant soient représentables dans \(\mathcal{A}\), et soient exactes. Pour qu'un foncteur \(F\) de \(\mathcal{A}^o\) dans (Ens) soit représentable, il faut et il suffit qu'il transforme petites limites inductives (quelconques) en limites projectives.</p></div>
+</div>
+<p>Cf. p.ex. SGA 4 I 8.12.5, où on ne suppose pas \(\mathcal{A}\) abélienne ni les \(\varinjlim\) filtrantes exactes.</p>
+<p>On appliquera ce lemme à la catégorie \(\operatorname{Mod}(X, \mathcal{A})\) des faisceaux de modules sur un site annelé \((X, \mathcal{A})\). Dans ce cas particulier, si le foncteur \(F\) est représenté par le faisceau \(\underline{F}\), on a</p>
+<p>\[(3.1.3.1)\qquad \underline{F}(U) = F(\mathcal{A}_U) \;.\]</p>
+<p>Cette description de \(\underline{F}\) permet une vérification directe de 3.1.3 dans le cas considéré.</p>
+<p>Rappelons que si \(f : X \to S\) est un morphisme compactifiable (XVII 3.2.), alors \(S\) est quasi-compact quasi-séparé (sic), et la dimension des fibres de \(f\) est bornée.</p>
+<div class="thm thm-plain theorem" id="XVIII.3.1.4">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">3.1.4</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\) un morphisme compactifiable et \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\). Alors, le foncteur</p>
+  <p>\[(3.1.4.1)\qquad Rf_! : D(X, f^*\mathcal{A}) \to D(S, \mathcal{A})\]</p>
+  <p>admet un adjoint à droite partiel</p>
+  <p>\[(3.1.4.2)\qquad Rf^! : D^+(S, \mathcal{A}) \to D^+(X, f^*\mathcal{A}) :\]</p>
+  <p>pour \(K \in \operatorname{Ob} D(X, f^*\mathcal{A})\) et \(L \in \operatorname{Ob} D^+(S, \mathcal{A})\), on a un isomorphisme fonctoriel</p>
+  <p>\[(3.1.4.3)\qquad \operatorname{Hom}(Rf_!K, L) \simeq \operatorname{Hom}(K, Rf^!L) \;.\]</p>
+  <p>Muni du morphisme de translation rendant commutatif le diagramme</p>
+  <p>\[(3.1.4.4)\qquad \xymatrix@C=1.4em{ \operatorname{Hom}(Rf_!(K[1]), L) \ar@{=}[d] &amp; \operatorname{Hom}(K[1], Rf^!L) \ar[l]_-{\text{adj.}} \ar@{=}[r] &amp; \operatorname{Hom}(K, (Rf^!L)[-1]) \ar@{=}[d] \\ \operatorname{Hom}(Rf_!K[1], L) \ar@{=}[r] &amp; \operatorname{Hom}(Rf_!K, L[-1]) \ar[r]^-{\text{adj.}} &amp; \operatorname{Hom}(K, Rf^!(L[-1])) }\]</p>
+  <p>ce foncteur \(Rf^!\) est un foncteur triangulé.</p></div>
+</div>
+<p>N.B. La notation \(Rf^!\) est abusive en ce que \(Rf^!\) n'est en général pas le dérivé d'un foncteur \(f^!\).</p>
+<p><u>Démonstration.</u> Soit \(d\) un entier tel que toute fibre de \(f\) soit de dimension \(&lt; d\), et choisissons une compactification</p>
+<p>\[\xymatrix@R=2em@C=1.6em{ X \ar[r]^-{j} \ar[dr]_{f} &amp; \overline{X} \ar[dl]^{\overline{f}} \\ &amp; S }\]</p>
+<p>Si \(K\) est un complexe de \(f^*\mathcal{A}\)-Modules sur \(X\), on a</p>
+<p>\[Rf_! K \simeq R\overline{f}_*(j_! K) \;.\]</p>
+<p>Pour tout faisceau \(F\) sur \(X\), les composants \(F^i\) du complexe \(\tau_{\leqslant 2d}C^*_\ell j_! F\) vérifient</p>
+<p>\[(3.1.4.5)\qquad R^k \overline{f}_* F^i = 0 \text{ pour } k &gt; 0 \;.\]</p>
+<p>En effet, pour \(i \neq 2d\), \(F^i\) est limite inductive de faisceaux flasques, et pour \(i = 2d\) et \(k &gt; 0\), on a (XVII 5.2.8.1)</p>
+<p>\[R^k \overline{f}_* F^{2d} = R^{k+2d} f_! F = 0 \;.\]</p>
+<p>Le complexe simple associé au double complexe résolution flasque canonique modifiée tronquée de \(K\) est une résolution de \(K\). En vertu de (3.1.4.5), on a donc (notation de XVII 1.1.15)</p>
+<p>\[(3.1.4.6)\qquad R\overline{f}_*(j_! K) \xleftarrow{\ \sim\ } \overline{f}_* \tau''_{\leqslant 2d} C^*_\ell j_! K \;.\]</p>
+<p>Désignons par \(f_!^i\) le foncteur des faisceaux de modules sur \(X\) dans les complexes de faisceaux sur \(S\) défini par</p>
+<p>\[(3.1.4.7)\qquad f_!^\bullet(F) = \overline{f}_* \tau_{\leqslant 2d} C^*_\ell j_! F \;.\]</p>
+<div class="thm thm-plain lemma" id="XVIII.3.1.4.8">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.4.8</span></div>
+  <div class="thm-body"><p>(i) Les foncteurs \(f_!^i\) sont exacts et commutent aux limites inductives filtrantes ; on a \(f_!^i = 0\) pour \(i \notin [0, 2d]\).</p>
+  <p>(ii) Le foncteur \(f_!^\bullet\), étant borné à composantes exactes, se dérive (XVII 1.2.10) trivialement en \(Rf_!^\bullet\) ou simplement \(Rf_! : D(X, f^*\mathcal{A}) \to D(S, \mathcal{A})\). La flèche 3.1.4.6 est un isomorphisme de foncteurs</p>
+  <p>\[Rf_!^\bullet \xrightarrow{\ \sim\ } Rf_! \;.\]</p></div>
+</div>
+<p>Les foncteurs \(C_\ell^i\) sont exacts et commutent aux limites inductives filtrantes (3.1.2). Ils transforment tout faisceau en un faisceau acyclique. Les foncteurs \(\overline{f}_*\) et \(j_!\) commutent aux limites inductives filtrantes. On en déduit que</p>
+<p>a) les foncteurs \(\overline{f}_*C_\ell^i j_!\), donc aussi les foncteurs \(f_!^i\), commutent aux limites inductives filtrantes ;</p>
+<p>b) pour \(i &lt; 2d\), les foncteurs \(f_!^i = \overline{f}_*C_\ell^i j_!\) sont exacts. Pour \(i = 2d\), on vérifie que \(f_!^i\) est exact par (3.1.4.5).</p>
+<p>Les assertions restantes de 3.1.4.8 sont triviales.</p>
+<div class="thm thm-plain remark" id="XVIII.3.1.4.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">3.1.4.9</span></div>
+  <div class="thm-body"><p>La définition de \(f_!^i\) est indépendante du faisceau d'anneau \(\mathcal{A}\), et garde un sens pour tout faisceau abélien. L'assertion 3.1.4.8 (i) reste valable dans les catégories de faisceaux abéliens de torsion sur \(X\) et \(S\).</p></div>
+</div>
+<p>D'après 3.1.4.8 et 3.1.3, le foncteur</p>
+<p>\[f_!^i : \operatorname{Mod}(X, f^*\mathcal{A}) \to \operatorname{Mod}(S, \mathcal{A})\]</p>
+<p>a un adjoint à droite \(f_i^!\) ; puisque \(f_!^i\) est exact, \(f_i^!\) transforme injectifs en injectifs.</p>
+<p>Avec la convention de signe (XVII 1.1.12), les foncteurs \(f_i^!\) forment un complexe de foncteurs exacts à gauche, nul en degré cohomologique \(n \notin [-2d, 0]\) :</p>
+<p>\[(3.1.4.10)\qquad f_\bullet^! : \operatorname{Mod}(S, \mathcal{A}) \to C^b(X, f^*\mathcal{A}) \;.\]</p>
+<p>Le foncteur \(f_\bullet^!\) se dérive (XVII 1.2.10) en un foncteur triangulé</p>
+<p>\[(3.1.4.11)\qquad Rf^! : D^+(S, \mathcal{A}) \to D^+(X, f^*\mathcal{A}) \;,\]</p>
+<p>adjoint à droite au foncteur \(Rf_!\) (\(= Rf_!^\bullet = Lf_!^\bullet\)) ("formule triviale de dualité"). Plus précisément, si \(I \in \operatorname{Ob}C^+(S, \mathcal{A})\) est un complexe de faisceaux injectifs de \(\mathcal{A}\)-modules, les \(\mathcal{A}\)-modules \(f_i^! I^n\) sont injectifs, et on dispose d'un isomorphisme de triples complexes (XVII 1.1.12)</p>
+<p>\[(3.1.4.12)\qquad \operatorname{Hom}^\bullet(f_!^\bullet K, I) \xrightarrow{\ \sim\ } \operatorname{Hom}^\bullet(K, f_\bullet^! I) \;.\]</p>
+<p>Passant au \(H^0\) du complexe simple associé (calculé par produits), on obtient l'énoncé d'adjonction. On laisse au lecteur le soin de vérifier la compatibilité (3.1.4.4).</p>
+<div class="thm thm-plain remark" id="XVIII.3.1.5">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">3.1.5</span></div>
+  <div class="thm-body"><p>Supposons que le foncteur \(Rf^!\) soit d'amplitude cohomologique finie. D'après XVII 1.2.10 le foncteur \(f_\bullet^!\) admet alors un dérivé</p>
+  <p>\[(3.1.5.1)\qquad Rf^! : D(S, \mathcal{A}) \to D(X, \mathcal{A}) \;.\]</p>
+  <p>Ce dérivé est encore adjoint à droite au foncteur \(Rf_!\) (3.1.4.1). En effet, on a</p>
+  <p>\[\operatorname{Hom}_{D(S)}(Rf_!K, L) \simeq \varinjlim_{L \to L'} \operatorname{Hom}_{K(S)}(f_!^\bullet K, L') \simeq \varinjlim_{\substack{K' \to K \\ L \to L'}} \operatorname{Hom}_{K(S)}(f_!^\bullet K', L')\]</p>
+  <p>\[\operatorname{Hom}_{D(X)}(K, Rf^!L) \simeq \varinjlim_{K' \to K} \operatorname{Hom}_{K(X)}(K', Rf^!L) \simeq \varinjlim_{\substack{K' \to K \\ L \to L'}} \operatorname{Hom}_{K(X)}(K', f_\bullet^! L')\]</p>
+  <p>et, par adjonction,</p>
+  <p>\[\operatorname{Hom}_{K(S)}(f_!^\bullet K', L') = H^0 \operatorname{Hom}(f_!^\bullet K', L') \simeq H^0 \operatorname{Hom}(K', f_\bullet^! L') = \operatorname{Hom}_{K(X)}(K', f_\bullet^! L') \;.\]</p></div>
+</div>
+<div class="thm thm-plain definition" id="XVIII.3.1.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">3.1.6</span></div>
+  <div class="thm-body"><p>Le foncteur triangulé</p>
+  <p>\[Rf^! : D^+(S, \mathcal{A}) \to D^+(X, f^*\mathcal{A})\]</p>
+  <p>(ou, sous les hypothèses de 3.1.5 ,</p>
+  <p>\[Rf^! : D(S, \mathcal{A}) \to D(X, f^*\mathcal{A}) \;),\]</p>
+  <p>adjoint à droite au foncteur \(Rf_!\) (3.1.4.1) s'appelle le <u>foncteur image inverse extraordinaire</u>.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XVIII.3.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.7</span></div>
+  <div class="thm-body"><p>Supposons le morphisme compactifiable \(f : X \to S\) de dimension relative \(\leqslant d\).</p>
+  <p>(i) Si \(L \in \operatorname{Ob}D^+(S, \mathcal{A})\) vérifie \(H^i(L) = 0\) pour \(i \leqslant k\), alors \(H^i Rf^!L = 0\) pour \(i \leqslant k - 2d\) .</p>
+  <p>(ii) Pour \(L \in \operatorname{Ob}D^b(S, \mathcal{A})\), on a</p>
+  <p>\[\dim \operatorname{inj} (Rf^!L) \leqslant \dim \operatorname{inj} (L) \;.\]</p></div>
+</div>
+<p>Le foncteur \(Rf^!\) est le dérivé droit de \(f_\bullet^! : \operatorname{Mod}(S, \mathcal{A}) \to C^b \operatorname{Mod}(X, f^*\mathcal{A})\). L'assertion (i) résulte de ce que \((f_\bullet^!)^i = 0\) pour \(i &lt; -2d\), et l'assertion (ii) résulte de ce que \((f_\bullet^!)^i = 0\) pour \(i &gt; 0\), et que les foncteurs \(f_i^!\) transforment injectif en injectif.</p>
+<div class="thm thm-plain proposition" id="XVIII.3.1.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.8</span></div>
+  <div class="thm-body"><p>Soit \(f : X \to S\) un morphisme compactifiable quasi-fini.</p>
+  <p>(i) Le foncteur \(f_! : \operatorname{Mod}(X, f^*\mathcal{A}) \to \operatorname{Mod}(S, \mathcal{A})\) admet un adjoint à droite \(f^! : \operatorname{Mod}(S, \mathcal{A}) \to \operatorname{Mod}(X, f^*\mathcal{A})\), et \(Rf^!\) est le foncteur dérivé du foncteur \(f^!\).</p>
+  <p>(ii) Si \(f\) est une immersion fermée, alors \(f^!\) est le foncteur "sections à support dans \(X\)".</p>
+  <p>(iii) Si \(f\) est étale, alors \(f^!\) s'identifie au foncteur \(f^*\), avec</p>
+  <p>\[\operatorname{Tr}_f : f_! f^* F \to F\]</p>
+  <p>comme morphisme d'adjonction.</p></div>
+</div>
+<p>L'assertion (i) résulte aussitôt du cas particulier \(d = 0\) de la démonstration de 3.1.4 : on a \(f_!^\bullet = f_!\) et \(f_\bullet^! = f^!\) . De façon équivalente, l'existence d'un foncteur adjoint \(f^!\) résulte de 3.1.3 et de ce que \(f_!\) est exact et commute aux limites inductives filtrantes ; l'adjonction \((f_!, Rf^!)\) est une "formule triviale de dualité".</p>
+<p>L'assertion (ii) est claire, et (iii) est XVII 6.2.</p>
+<p><strong>3.1.9.</strong> Soient \(f : X \to S\) un morphisme compactifiable, \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\), et annelons \(X\) par l'image réciproque de \(\mathcal{A}\).</p>
+<p>Soient \(K \in \operatorname{Ob} D^-(X, f^*\mathcal{A})\), \(L \in \operatorname{Ob} D^+(X, f^*\mathcal{A})\) et représentons \(L\) par un complexe borné inférieurement de faisceaux injectifs, de sorte que</p>
+<p>\[R\underline{\operatorname{Hom}}(K, L) \simeq \underline{\operatorname{Hom}}(K, L) \;.\]</p>
+<p>Le complexe \(\underline{\operatorname{Hom}}(K, L)\) est à composantes flasques, et donc</p>
+<p>\[(3.1.9.1)\qquad Rf_*R\underline{\operatorname{Hom}}(K, L) \simeq f_*\underline{\operatorname{Hom}}(K, L) \;.\]</p>
+<p>Choisissons une compactification de \(f\) et un entier \(d\) comme dans la démonstration de 3.1.4, d'où un foncteur \(f_!^\bullet\) (3.1.4.7) .</p>
+<p>\[(3.1.9.2)\qquad \xymatrix@C=1.4em@R=2em{ X_V \ar[r]^-{k_X} \ar[d]_{j_V} &amp; X \ar[rr]^-{j} \ar[dd]|(0.35){f} &amp; &amp; \overline{X} \ar[dd]^{\overline{f}} \\ \widetilde{X}_V \ar[d]_{f_V} \ar@/^1.5em/[urrr]^{k_{\overline{X}}} &amp; &amp; &amp; \\ V \ar[rrr]_-{k} &amp; &amp; &amp; S \;. }\]</p>
+<p>Pour tout \(V \in \operatorname{Ob} S_{\text{ét}}\), on a un isomorphisme</p>
+<p>\[(3.1.9.3)\qquad k^*f_!^\bullet \xrightarrow{\ \sim\ } f_{V!}^\bullet k_X^* \;,\]</p>
+<p>de sorte que</p>
+<p>\[\underline{\operatorname{Hom}}^\bullet(f_!^\bullet K, f_\bullet^! L)(V) \simeq \operatorname{Hom}^\bullet(f_{V!}^\bullet(k_X^* K), f_{V!}^\bullet(k_X^* L)) \;.\]</p>
+<p>La fonctorialité de \(f_{V!}^\bullet\) nous fournit</p>
+<p>\[\underline{\operatorname{Hom}}^\bullet(K, L)(X_V) = \operatorname{Hom}^\bullet(k_X^* K, k_X^* L) \to \operatorname{Hom}^\bullet(f_{V!}^\bullet(k_X^* K), f_{V!}^\bullet(k_X^* L)) \;,\]</p>
+<p>d'où une flèche, au niveau des complexes,</p>
+<p>\[(3.1.9.4)\qquad f_*\underline{\operatorname{Hom}}^\bullet(K, L) \to \underline{\operatorname{Hom}}^\bullet(f_!^\bullet K, f_!^\bullet L) \;.\]</p>
+<p>D'après (3.1.9.1), cette flèche se dérive en</p>
+<p>\[(3.1.9.5)\qquad Rf_*R\underline{\operatorname{Hom}}(K, L) \to R\underline{\operatorname{Hom}}(Rf_!K, Rf_!L) \;.\]</p>
+<p>Soient maintenant \(K \in \operatorname{Ob} D^-(X, \mathcal{A})\) et \(L \in \operatorname{Ob} D^+(S, \mathcal{A})\). La flèche d'adjonction de \(Rf_!Rf^!L\) dans \(L\) et (3.1.9.4) fournissent une flèche composée</p>
+<p>\[Rf_*R\underline{\operatorname{Hom}}(K, Rf^!L) \to R\underline{\operatorname{Hom}}(Rf_!K, Rf_!Rf^!L) \to R\underline{\operatorname{Hom}}(Rf_!K, L) \;,\]</p>
+<p>forme locale sur \(S\) de l'isomorphisme d'adjonction :</p>
+<p>\[(3.1.9.6)\qquad Rf_*R\underline{\operatorname{Hom}}(K, Rf^!L) \to R\underline{\operatorname{Hom}}(Rf_!K, L) \;.\]</p>
+<div class="thm thm-plain proposition" id="XVIII.3.1.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.10</span></div>
+  <div class="thm-body"><p>La flèche 3.1.9.6 est un isomorphisme.</p></div>
+</div>
+<p>Soit \(V \in \operatorname{Ob} S_{\text{ét}}\) et reprenons les notations de (3.1.9.2). L'isomorphisme ("de transitivité")</p>
+<p>\[k_! Rf_{V!} \simeq Rf_! k_{X!} \;,\]</p>
+<p>dont l'existence est la racine de la théorie du foncteur \(Rf_!\), se transpose en un isomorphisme de localisation (3.1.8.(iii))</p>
+<p>\[(3.1.10.1)\qquad k_X^* Rf^! \simeq Rf_V^! k^* \;,\]</p>
+<p>représenté au niveau des complexes par un morphisme</p>
+<p>\[k_X^* f_\bullet^! \to f_{V\bullet}^! k^* \;.\]</p>
+<p>Pour vérifier que 3.1.9.6 est un isomorphisme, il suffit de vérifier que pour tout \(V \in \operatorname{Ob}S_{\text{ét}}\), (3.1.9.6) induit un isomorphisme</p>
+<p>\[(3.1.10.2)\ ;\quad \operatorname{Hom}(k_X^* K, k_X^* Rf^!L) \simeq H^0(V, Rf_*R\underline{\operatorname{Hom}}(K, Rf^!L)) \to H^0(V, R\underline{\operatorname{Hom}}(Rf_!K, L)) \simeq \underline{\operatorname{Hom}}(k^*Rf_!K, k^*L)\]</p>
+<p>Pour \(V = X\), ceci n'est autre que 3.1.4.3. Le cas général en résulte via la compatibilité suivante, que le rédacteur n'a pas vérifiée :</p>
+<div class="thm thm-plain lemma" id="XVIII.3.1.10.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.10.3</span></div>
+  <div class="thm-body"><p>Le diagramme</p>
+  <p>\[\xymatrix@C=2.4em{ \operatorname{Hom}(k_X^* K, k_V^* Rf^!L) \ar[r]^-{(3.1.10.2)} \ar@{=}[d]^{(3.1.10.1)} &amp; \operatorname{Hom}(k^* Rf_!K, k^*L) \ar@{=}[d]^{\text{(localisation)}} \\ \operatorname{Hom}(k_X^* K, Rf_V^! k_X^* L) &amp; \operatorname{Hom}(Rf_{V!} k_X^* K, k^*L) \ar[l]_-{\sim}^-{\text{(3.1.4.3 sur } V)} }\]</p>
+  <p>est commutatif.</p></div>
+</div>
+<p><strong>3.1.11.</strong> Soient un carré cartésien</p>
+<p>\[(3.1.11.1)\qquad \xymatrix@C=3em{ X' \ar[r]^-{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\ S' \ar[r]_-{g} &amp; S \;, }\]</p>
+<p>avec \(f\) compactifiable, \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\), \(\mathcal{B}\) un faisceau d'anneaux de torsion sur \(S'\) et \(M\) un complexe de \((f'^*\mathcal{A}, \mathcal{B})\) - bimodules, borné supérieurement. On dispose alors, au niveau des complexes, d'un morphisme de foncteurs en \(K\) (\(K \in \operatorname{Ob}C(X, f^*\mathcal{A})\))</p>
+<p>\[(3.1.11.2)\qquad M \otimes_\mathcal{B} g'^*f_!^\bullet K \to f'^{!}_{\bullet}(f'^*M \otimes_\mathcal{A} g'^*K) \;,\]</p>
+<p>qui se transpose en un morphisme de foncteurs en \(L\) (\(L \in \operatorname{Ob}C(S', \mathcal{B})\))</p>
+<p>\[(3.1.11.3)\qquad g'_! \underline{\operatorname{Hom}}_\mathcal{B}(f'^*M, f'^{!}_{\bullet}L) \to f^! g_* \underline{\operatorname{Hom}}_\mathcal{B}(M, L) \;.\]</p>
+<p>Ce morphisme se dérive en morphisme de foncteurs en \(L\), de \(D^+(S', \mathcal{B})\) dans \(D^+(X, f^*\mathcal{A})\) :</p>
+<p>\[(3.1.11.4)\qquad Rg'_* R\underline{\operatorname{Hom}}_\mathcal{B}(f'^*M, Rf'^!L) \to Rf^! Rg_* R\underline{\operatorname{Hom}}_\mathcal{B}(M, L) \;,\]</p>
+<p>qui rend commutatif le diagramme suivant, où \(K \in \operatorname{Ob} D^-(X, f^*\mathcal{A})\) et \(L \in \operatorname{Ob} D^+(S', \mathcal{B})\) :</p>
+<p>\[\xymatrix@C=0.7em@R=2.4em{ \operatorname{Hom}(K, Rg'_* R\underline{\operatorname{Hom}}_\mathcal{B}(f'^*M, Rf'^!L)) \ar[r]^-{①} \ar[d] &amp; \operatorname{Hom}(K, Rf^! Rg_* R\underline{\operatorname{Hom}}_\mathcal{B}(M, L)) \ar[r]^-{\text{adj}} &amp; \operatorname{Hom}(Rf_!K, Rg_* R\underline{\operatorname{Hom}}_\mathcal{B}(M, L)) \ar[d] \\ \operatorname{Hom}(g'^*K, R\underline{\operatorname{Hom}}_\mathcal{B}(f'^*M, Rf'^!L)) \ar[d] &amp; &amp; \operatorname{Hom}(g^*Rf_!K, R\underline{\operatorname{Hom}}_\mathcal{B}(M, L)) \ar[d] \\ \operatorname{Hom}(f'^*M \overset{L}{\otimes}_\mathcal{A} g'^*K, Rf'^!L) &amp; \operatorname{Hom}(Rf'_!(f'^*M \overset{L}{\otimes}_\mathcal{A} g'^*K), L) \ar[l]_-{\text{adj}} \ar[r]^-{②} &amp; \operatorname{Hom}(M \overset{L}{\otimes}_\mathcal{B} g^*Rf_!K, L) \;. }\]</p>
+<p>Dans ce diagramme, ② (déduit de la flèche XVII 5.2.2.1) est un isomorphisme (XVII 5.2.6). La flèche ① est donc un isomorphisme quel que soit \(K\), et ceci implique que (3.1.11.4) soit un isomorphisme.</p>
+<p>Le théorème de changement de base pour un morphisme propre se transpose donc en la</p>
+<div class="thm thm-plain proposition" id="XVIII.3.1.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.12</span></div>
+  <div class="thm-body"><p>La flèche 3.1.11.4 est un isomorphisme.</p></div>
+</div>
+<p>On appelle cet isomorphisme <u>l'isomorphisme d'induction</u>.</p>
+<p>En voici 3 cas particuliers.</p>
+<div class="thm thm-plain corollary" id="XVIII.3.1.12.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.1.12.1</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\) un morphisme compactifiable, \(\mathcal{A}\) et \(\mathcal{B}\) deux faisceaux d'anneaux de torsion sur \(S\), et \(\varphi : \mathcal{B} \to \mathcal{A}\) un homomorphisme. Désignons par \(\rho\) la restriction des scalaires de \(\mathcal{B}\) à \(\mathcal{A}\). On a alors, pour \(K \in \operatorname{Ob} D^+(S, \mathcal{B})\)</p>
+  <p>\[\rho Rf^!K \xrightarrow{\ \sim\ } Rf^!(\rho K) \;.\]</p></div>
+</div>
+<p>Il suffit dans 3.1.11.3 de prendre \(S = S'\), \(X = X'\), \(\mathcal{A} = \mathcal{A}\), \(\mathcal{B} = \mathcal{B}\), \(M = \mathcal{A}\).</p>
+<p>On voit donc que le faisceau d'anneaux joue un rôle bidon dans la construction de \(Rf^!\).</p>
+<div class="thm thm-plain corollary" id="XVIII.3.1.12.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.1.12.2</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\) un morphisme compactifiable, \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\) et \(K \in \operatorname{Ob} D^-(S, \mathcal{A})\), \(L \in \operatorname{Ob} D^+(S, \mathcal{A})\). On a la formule d'induction</p>
+  <p>\[R\underline{\operatorname{Hom}}(f^*K, Rf^!L) \xrightarrow{\ \sim\ } Rf^! R\underline{\operatorname{Hom}}(K, L)\]</p>
+  <p>(faire \(S = S'\), \(X = X'\)) .</p></div>
+</div>
+<div class="thm thm-plain corollary" id="XVIII.3.1.12.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.1.12.3</span></div>
+  <div class="thm-body"><p>Pour tout carré 3.1.11, et tout \(L \in \operatorname{Ob} D^+(S', \mathcal{A})\), on a</p>
+  <p>\[Rg'_* Rf'^! L \xrightarrow{\ \sim\ } Rf^! Rg_* L\]</p>
+  <p>(faire \(\mathcal{B} = f^*\mathcal{A} = M\)) .</p></div>
+</div>
+<p><strong>3.1.13.</strong> Pour un composé \(gh\) de morphismes \(S\)-compactifiables</p>
+<p>\[X \xrightarrow{\ h\ } Y \xrightarrow{\ g\ } Z\]</p>
+<p>l'isomorphisme de composition</p>
+<p>\[c_{g,h} : Rg_! Rh_! \xrightarrow{\ \sim\ } R(gh)_!\]</p>
+<p>se transpose en un morphisme de composition</p>
+<p>\[(3.1.13.1)\qquad c_{g,h}^! : Rh^! Rg^! \xrightarrow{\ \sim\ } R(gh)^!\]</p>
+<p>vérifiant la condition de cocycle habituelle pour un composé triple. En d'autres termes, les catégories \(D^+(X, f^*\mathcal{A})\) forment les fibres d'une catégorie fibrée et cofibrée sur la catégorie d'objets les \(S\)-schémas \(f : X \to S\), ayant pour flèches les morphismes \(S\)-compactifiables, les foncteurs image directe (resp. image réciproque) étant les foncteurs \(Rf_!\) (resp. \(Rf^!\)). Pour tout carré commutatif de morphismes compactifiables,</p>
+<p>\[\xymatrix@C=3em{ X' \ar[r]^-{g} \ar[d]_{f'} &amp; X \ar[d]^{f} \\ S' \ar[r]_-{g'} &amp; S \;, }\]</p>
+<p>on dispose donc d'un morphisme de cochangement de base (XVII 2.1.3 )</p>
+<p>\[(3.1.13.2)\qquad ch^! : Rf'_! Rg^! \to Rg'^! Rf_! \;.\]</p>
+<p><strong>3.1.14.</strong> Soit un carré cartésien</p>
+<p>\[\xymatrix@C=3em{ X' \ar[r]^-{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\ S' \ar[r]_-{g} &amp; S }\]</p>
+<p>avec \(f\) compactifiable, et soit \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\). On annèle \(S'\), \(X\) et \(X'\) par les images réciproques de \(\mathcal{A}\), encore désignées par \(\mathcal{A}\) par abus de notation. L'isomorphisme de changement de base</p>
+<p>\[(3.1.14.1)\qquad g^*Rf_! \xrightarrow{\ \sim\ } Rf'_! g'^*\]</p>
+<p>permet de considérer les catégories \(D(S, \mathcal{A})\), \(D(X, \mathcal{A})\), \(D(S', \mathcal{A})\) et \(D(X', \mathcal{A})\) comme les fibres d'une catégorie cofibrée sur la catégorie du diagramme commutatif</p>
+<p>\[\xymatrix{ X \ar[d] &amp; X \ar[l] \ar[d] \\ X &amp; X \ar[l] }\;,\]</p>
+<p>les foncteurs images directes étant les foncteurs \(Rf_!\), \(Rf'_!\), \(g^*\) et \(g'^*\) (sic). Lorsqu'on se restreint aux catégories \(D^+\), on obtient même une catégorie fibrée et cofibrée sur ce diagramme, les foncteurs images directes étant les foncteurs \(Rf^!\), \(Rf'^!\), \(Rg_*\) et \(Rg'_*\) (sic). On en déduit</p>
+<p>a) un "isomorphisme de transitivité" (sic) pour les foncteurs "images inverses"</p>
+<p>\[Rg_* Rf^! \xrightarrow{\ \sim\ } Rf^! Rg_*\]</p>
+<p>déjà obtenu en 3.1.12.3 (avec la même définition par transposition de (3.1.14.1)).</p>
+<p>b) un "morphisme de changement de base" (XVII 2.1.3 )</p>
+<p>\[(3.1.14.2)\qquad g'^* Rf^! \to Rf'^! g^*\]</p>
+<p>qui, d'après loc. cit., peut se décrire des deux façons suivantes :</p>
+<p>a) par adjonction, se donner un morphisme (3.1.14.2) revient à se donner un morphisme</p>
+<p>\[Rf'_! g'^* Rf^! \to g^* \;.\]</p>
+<p>Le théorème de changement de base fournit un tel morphisme comme composé</p>
+<p>\[Rf'_! g'^* Rf^! \xleftarrow{\ \sim\ } g^* Rf_! Rf^! \xrightarrow{\ g^* \times \text{adj.}\ } g^* \;.\]</p>
+<p>b) par adjonction, se donner un morphisme (3.1.14.2) revient à se donner un morphisme</p>
+<p>\[Rf^! \to Rg'_* Rf'^! g^* \;.\]</p>
+<p>L'isomorphisme (3.1.12.3) fournit un tel morphisme comme composé</p>
+<p>\[Rf^! \xrightarrow{\ Rf^! \times \text{adj.}\ } Rf^! Rg_* g^* \xleftarrow{\ \sim\ } Rg'_* Rf'^! g^* \;.\]</p>
+<p>D'après leurs interprétations en terme de catégorie fibrée et cofibrée, il est clair que les morphismes (3.1.12.3), (3.1.13.2) et (3.1.14.2) vérifient chacun deux compatibilité du type XII 4.4 pour \(f\) ou \(g\) composé de deux morphismes.</p>
+<p>Les résultats de topologie générale qui suivent seront utilisés au n° suivant.</p>
+<p><strong>3.1.15.</strong> Soit \(f : X \to S\) un morphisme de sites. Désignons par \(\Gamma(f)\) le site suivant</p>
+<p>a) La catégorie \(\Gamma(f)\) est la catégorie des triples \((U, V, \varphi)\) avec</p>
+<p>\[U \in \operatorname{Ob}(X), \quad V \in \operatorname{Ob} S, \quad \varphi \in \operatorname{Hom}_X(U, f^*V) \;.\]</p>
+<p>b) Une famille de morphismes \((u_i, v_i) : (U_i, V_i, \varphi_i) \to (U, V, \varphi)\) est couvrante si, dans \(X\), les morphismes \(u_i : U_i \to U\) couvrant \(U\).</p>
+<p>On a alors</p>
+<p>(3.1.15.1) Le foncteur de \(\Gamma(f)\) dans \(X\) donné par</p>
+<p>\[(U, V, \varphi) \mapsto U\]</p>
+<p>est une équivalence de sites \(\gamma : X \to \Gamma(f)\) .</p>
+<p>(3.1.15.2) Le foncteur \(f_\Gamma^*\) de \(S\) dans \(\Gamma(f)\)</p>
+<p>\[V \mapsto (f^*V, V, \operatorname{Id}_{f^*V})\]</p>
+<p>est un morphisme de site, noté \(f_\Gamma : \Gamma(f) \to S\), ou simplement \(f\) par abus de notation. Il vérifie \(f_\Gamma\gamma = f\) . Le foncteur \(f_\Gamma^*\) admet un adjoint à droite \(f_{\Gamma*}\) :</p>
+<p>\[f_{\Gamma*} : (U, V, \varphi) \mapsto V \;.\]</p>
+<p>Le foncteur \(f_\Gamma\) est donc un comorphisme de site de \(\Gamma(f)\) dans \(S\), et définit le même morphisme de topos que le morphisme de site \(f_\Gamma\) .</p>
+<p>\[(3.1.15.3)\qquad \xymatrix@R=2em@C=1em{ X \ar[rr]^-{\approx} \ar[dr]_{f^*} &amp; &amp; \Gamma(f) \ar[dl]|{f_\Gamma^*} \ar@/^2em/[dll]^{f_\Gamma} \\ &amp; S &amp; \;. }\]</p>
+<p>On en déduit la règle suivante pour calculer l'image inverse d'un faisceau</p>
+<p>(3.1.15.4) Soient \(\mathfrak{F}\) un faisceau sur \(S\), \(f_\Gamma^*\mathfrak{F}\) le préfaisceau sur \(\Gamma(f)\) donné par</p>
+<p>\[f_\Gamma^*\mathfrak{F}(U, V, \varphi) = \mathfrak{F}(V) \;,\]</p>
+<p>et \(af_\Gamma^*\mathfrak{F}\) le faisceau engendré. Alors</p>
+<p>\[f^*\mathfrak{F}(U) \simeq af_\Gamma^*\mathfrak{F}(U, V, \varphi) \;.\]</p>
+<p><strong>3.1.16.</strong> Soient \(f : X \to S\) un morphisme de sites, \(\mathcal{A}\) un faisceau d'anneaux sur \(S\), \(\mathcal{B}\) un faisceau d'anneaux sur \(X\) et \(d\) un entier. Soit un objet \(K\) du type suivant</p>
+<p>(3.1.16.1) \(K\) associe à chaque objet \(U\) de \(X\) un complexe \(K(U)\) de \((\mathcal{A}, f_*(\mathcal{B}|U))\) -modules sur \(S\), nul en degré \(&gt; d\), et \(K(U)\) est un foncteur <u>covariant</u> de \(U\).</p>
+<p>Pour tout faisceau de \(\mathcal{A}\)-modules \(\underline{F}\) sur \(S\), on désignera par \(K^!\underline{F}\) le complexe de faisceaux sur \(X\) engendré par le complexe de préfaisceaux de \(\mathcal{B}\)-modules :</p>
+<p>\[U \mapsto \operatorname{Hom}_\mathcal{A}(K(U), \underline{F}) \;.\]</p>
+<p>On désignera par \(RK^!\) le dérivé de \(K^!\)</p>
+<p>\[RK^! : D^+(S, \mathcal{A}) \to D^+(X, \mathcal{B}) \;.\]</p>
+<p>Si \(U : K_1 \to K_2\) est un morphisme d'objets (3.1.11.1), alors \(U\) induit des morphismes de foncteurs</p>
+<p>\[{}^t u : K_2^! \to K_1^! \quad\text{et}\quad RK_2^! \to RK_1^! \;.\]</p>
+<p>Sous les hypothèses précédentes, on a</p>
+<div class="thm thm-plain proposition" id="XVIII.3.1.17">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.17</span></div>
+  <div class="thm-body"><p>(i) Pour tout point \(x\) de \(X\) et pour tout \(L \in \operatorname{Ob} D^+(S, \mathcal{A})\), on a, désignant par \(V(x)\) la catégorie des voisinages de \(x\)</p>
+  <p>\[(3.1.17.1)\qquad \underline{H}^n(RK^!L)_x \simeq \varinjlim_{U \in \operatorname{Ob}V(x)} \operatorname{Ext}^n(K(U), L) \;.\]</p>
+  <p>(ii) On a donc une suite spectrale</p>
+  <p>\[(3.1.17.2)\qquad E_2^{pq} = \varinjlim_{U \in \operatorname{Ob}V(x)} \operatorname{Ext}^p(\underline{H}^{-q}(K(W)), L) \Longrightarrow \underline{H}^n(RK^!L)_x \;.\]</p>
+  <p>(iii) Si \(X^0\) est un ensemble conservatif de points de \(X\), et \(u : K_1 \to K_2\) un morphisme d'objets (3.1.11.1), alors, pour que</p>
+  <p>\[{}^t u : RK_2^! \to RK_1^!\]</p>
+  <p>soit un isomorphisme, il faut et il suffit que pour tout \(n\) et tout \(x \in X^0\), le morphisme de pro-objets de \(\operatorname{Mod}(S, \mathcal{A})\)</p>
+  <p>\[(3.1.17.3)\qquad u_x : \text{"}\varprojlim\text{"}_{U \in \operatorname{Ob}V(x)} \underline{H}^n K_1(U) \to \text{"}\varprojlim\text{"}_{U \in \operatorname{Ob}V(x)} \underline{H}^n K_2(U)\]</p>
+  <p>soit un isomorphisme.</p></div>
+</div>
+<p>Pour prouver (i), on prend pour \(L\) un complexe d'injectifs, de sorte que (3.1.17.1) est trivial ; il est clair que (i)\(\Longrightarrow\)(ii).</p>
+<p>Que la condition (3.1.17.3) de (iii) soit suffisante résulte aussitôt de (3.1.17.2). Nous n'aurons pas à faire usage de ce qu'elle est nécessaire. Si \({}^t u\) est un isomorphisme, alors, d'après (3.1.16.1), pour tout faisceau injectif \(I\) sur \((S, \mathcal{A})\), on a</p>
+<p>\[\operatorname{Hom}(\text{"}\varprojlim\text{"}_{V(x)} \underline{H}^n K_2(U), I) \xrightarrow{\ \sim\ } \operatorname{Hom}(\text{"}\varprojlim\text{"}_{V(x)} \underline{H}^n K_1(U), I) \;,\]</p>
+<p>et on en conclut en notant que dans toute catégorie abélienne ayant assez d'injectifs (ici, \(\operatorname{Mod}(S, \mathcal{A})\)), les foncteurs \(\operatorname{Hom}(\times, I)\) pour \(I\) injectif de \(\mathcal{A}\) forment un système conservatif de foncteurs sur \(\operatorname{Pro}(\mathcal{A})\).</p>
+<div class="thm thm-plain remark" id="XVIII.3.1.18">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">3.1.18</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\) un morphisme compactifiable de schémas, et \(\mathcal{A}\) un faisceau d'anneaux de torsion sur \(S\). On annèle \(X\) par \(f^*\mathcal{A}\). Choisissons un entier \(d\) qui majore la dimension des fibres de \(f\), ainsi qu'une compactification de \(f\), et posons (3.1.4.7))</p>
+  <p>\[(3.1.18.1)\qquad K(U) = f_!^\bullet((f^*\mathcal{A})_U) \;.\]</p>
+  <p>D'après la formule (3.1.3.1) pour l'adjoint de \(f_!^\bullet\), on a un isomorphisme</p>
+  <p>\[(3.1.18.2)\qquad f_\bullet^! \simeq K^! : \operatorname{Mod}(S, \mathcal{A}) \to C^b \operatorname{Mod}(X, f^*\mathcal{A}) \;.\]</p>
+  <p>et donc</p>
+  <p>\[(3.1.18.3)\qquad Rf^! \simeq RK^! : D^+(S, \mathcal{A}) \to D^+(X, f^*\mathcal{A}) \;.\]</p></div>
+</div>
+<div class="thm thm-plain remark" id="XVIII.3.1.19">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">3.1.19</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\), \(\mathcal{A}\), \(\mathcal{B}\) et \(d\) comme en 3.1.16. Soit \(K\) un objet de type suivant</p>
+  <p>(3.1.19.1) Pour tout \(W = (U, V, \varphi) \in \operatorname{Ob}\Gamma(f)\) (3.1.15), \(K(W)\) est un complexe de \((\mathcal{A}_V, \varphi_*\mathcal{B}|U)\)-Modules sur \(V\), fonctoriel en \(W\) : pour tout morphisme \((u, v) : W_1 = (U_1, V_1, \varphi_1) \to W_2 = (U_2, V_2, \varphi_2)\) il est donné</p>
+  <p>\[K(u, v) : K(W_1) \to v^*K(W_2) \;, \quad\text{i.e.}\]</p>
+  <p>\[K(u, v) : v_! K(W_1) \to K(W_2) \;.\]</p>
+  <p>A tout objet \(K\) (3.1.19.1) est associé un objet \(K'\) (3.1.16.1) relatif à \(f_\Gamma : \Gamma(f) \to S\), donné par</p>
+  <p>\[(3.1.19.2)\qquad K'(U, V, \varphi) = j_! K(U, V, \varphi)\]</p>
+  <p>pour \(j\) "morphisme d'inclusion" de \(V\) dans \(S\). On pose</p>
+  <p>\[K^! \underset{\text{defn}}{=} K'^! \quad\text{et}\quad RK^! \underset{\text{defn}}{=} RK'^! \;.\]</p></div>
+</div>
+<div class="thm thm-plain remark" id="XVIII.3.1.20">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">3.1.20</span></div>
+  <div class="thm-body"><p>Avec les notations de 3.1.19, faisons \(\mathcal{B} = f^*\mathcal{A}\) et posons</p>
+  <p>\[(3.1.20.1)\qquad K(U, V, \varphi) = \mathcal{A}_V \quad (\text{en degré } 0)\]</p>
+  <p>D'après 3.1.15.4, on a alors des isomorphismes de foncteurs</p>
+  <p>\[(3.1.20.2)\qquad K^! \simeq f^*\]</p>
+  <p>\[(3.1.20.3)\qquad RK^! \simeq f^* \;.\]</p></div>
+</div>
+<h3 id="XVIII.3.2">3.2. Dualité de Poincaré.</h3>
+<p><strong>3.2.1.</strong> Soit \(f\) un morphisme plat compactifiable purement de dimension relative \(d\) (ou, plus généralement, vérifiant la condition \((*)_d\) de 2.9) :</p>
+<p>\[\xymatrix@R=2em@C=1.6em{ X \ar[r]^-{j} \ar[dr]_{f} &amp; \overline{X} \ar[dl]^{\overline{f}} \\ &amp; S &amp; \;. }\]</p>
+<p>Soit \(n\) un entier \(\geqslant 1\) inversible sur \(S\) et supposons \(S\) annelé par un faisceau d'anneaux \(\mathcal{A}\) tel que \(n\mathcal{A} = 0\). D'après 3.1.18, le foncteur \(Rf^! : D^+(S, \mathcal{A}) \to D^+(X, \mathcal{A})\) peut se calculer par le procédé de 3.1.16, pour \(K\) donné par (3.1.18.1).</p>
+<p>Soit \(K'\) le foncteur du type (3.1.19.1) qui à \((U, V, \varphi) \in \operatorname{Ob}\Gamma(f)\) associe le complexe de faisceaux \(\mathbb{Z}/n(-d)[-2d]\) sur \(V\), réduit \(\mathbb{Z}/n(-d)\) placé en degré \(2d\), et soit \(K''\) l'objet du type (3.1.16.1) correspondant (3.1.19.2), relatif à \(f : \Gamma(f) \to S\).</p>
+<p>On peut regarder \(K\) et \(K''\) comme des objets 3.1.16.1 relatif à \(\Gamma(f) \to S\). De plus, pour tout \((U, V, \varphi) \in \operatorname{Ob}\Gamma(f)\), le morphisme trace 2.9 définit un morphisme de faisceaux sur \(V\)</p>
+<p>\[\operatorname{Tr} : R^{2d}f_!\mathbb{Z}/n \to \mathbb{Z}/n(-d) \;,\]</p>
+<p>d'où, désignant par \(j\) le morphisme de \(V\) dans \(S\), un morphisme de foncteurs</p>
+<p>\[(3.2.1.1)\qquad \begin{aligned} K(U) = \overline{f}_* \tau_{\leqslant 2d} C^*_\ell \mathbb{Z}/n_U &amp;\to \underline{H}^{2d}(K(U))[-2d] \simeq \\ R^{2d}f_!(\mathbb{Z}/n)_U = j_! R^{2d}f_!^V \mathbb{Z}/n &amp;\xrightarrow{\ \operatorname{Tr}_\varphi\ } j_! \mathbb{Z}/n(-d) = K''(U, V, \varphi) \;. \end{aligned}\]</p>
+<p>Une forme tordue de 3.1.20 montre que</p>
+<p>\[RK''^! = f^*(d)[2d] \;.\]</p>
+<p>D'après 3.1.16, on dispose donc d'un morphisme composé</p>
+<p>\[(3.2.1.2)\qquad t_f : f^*(d)[2d] \simeq RK''^! \to RK^! \simeq Rf^! \;.\]</p>
+<div class="thm thm-plain remark" id="XVIII.3.2.2">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">3.2.2</span></div>
+  <div class="thm-body"><p>Si le foncteur \(Rf^!\) est de dimension cohomologique finie, alors \(t\) est encore défini en tant que morphisme entre foncteurs de \(D(S, \mathcal{A})\) dans \(D(X, f^*\mathcal{A})\), (définition en 3.1.5).</p></div>
+</div>
+<p>On dispose d'une autre méthode pour construire une flèche (3.2.1.2), par adjonction à partir de (2.13.2)</p>
+<p>\[\operatorname{Tr} : Rf_!(f^*L(d)[2d]) \to L \;.\]</p>
+<p>Ces deux flèches coïncident :</p>
+<div class="thm thm-plain lemma" id="XVIII.3.2.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.2.3</span></div>
+  <div class="thm-body"><p>Pour \(L \in \operatorname{Ob}D^+(S, \mathcal{A})\) (resp. \(D(S, \mathcal{A})\) si le foncteur \(Rf^!\) est de dimension cohomologique finie), le diagramme</p>
+  <p>\[\xymatrix@C=3em{ Rf_!(f^*L(d)[2d]) \ar[r]^-{Rf_!(t_f)} \ar[d]_{\operatorname{Tr}_f} &amp; Rf_! Rf^!L \ar[d]^{\text{adjonction}} \\ L \ar@{=}[r] &amp; L }\]</p>
+  <p>est commutatif.</p></div>
+</div>
+<p>Donnons tout d'abord une variante de la définition de \(t\), en termes du foncteur \(f_\bullet^!\) (3.1.4.10). Soient \(U \in \operatorname{Ob}X_{\text{ét}}\), \(V \in \operatorname{Ob}S_{\text{ét}}\) et \(\varphi \in \operatorname{Hom}_f(U, V)\). Par définition,</p>
+<p>\[f_\bullet^!(L)(U) = \operatorname{Hom}(f_!^\bullet\mathcal{A}_U, L) \;;\]</p>
+<p>le morphisme trace définit un morphisme</p>
+<p>\[\operatorname{Tr}_f : f_!^\bullet\mathcal{A}_U \to \mathcal{A}_V(-d)[-2d]\]</p>
+<p>qui se transpose en</p>
+<p>\[t_\varphi : f_\bullet^!(L)(U) \leftarrow L(d)[2d](V) \;.\]</p>
+<p>Les morphismes \(t_\varphi\) définissent un morphisme</p>
+<p>\[t_f : f^*L(d)[2d] \to f_\bullet^!L\]</p>
+<p>dont on laisse au lecteur le soin de vérifier que, dans la catégorie dérivée, il coïncide avec (3.2.1.2). Cette description montre que les diagrammes suivants sont commutatifs au niveau des complexes, pour \(L\) complexe de Modules :</p>
+<p>\[\xymatrix@C=2em{ \operatorname{Hom}^\bullet(\mathcal{A}_V, L) \ar[r] \ar[d]_{\operatorname{Tr}_f} &amp; \operatorname{Hom}^\bullet(f^*\mathcal{A}_V(d)[2d], f^*L(d)[2d]) \ar[d]^{t_f} \\ \operatorname{Hom}^\bullet(f_!^\bullet\mathcal{A}_V(d)[2d], L) \ar[r]^-{\sim} &amp; \operatorname{Hom}^\bullet(f^*\mathcal{A}_V(d)[2d], f_\bullet^!L) \;. }\]</p>
+<p>Par fonctorialité des flèches de ce diagramme en \(\mathcal{A}_V\), on déduit que pour tout faisceau, ou tout complexe de faisceaux \(K\), le diagramme suivant est commutatif :</p>
+<p>\[\xymatrix@C=2em{ \operatorname{Hom}^\bullet(K, L) \ar[r] \ar[d]_{\operatorname{Tr}_f} &amp; \operatorname{Hom}^\bullet(f^*K(d)[2d], f^*L(d)[2d]) \ar[d] \\ \operatorname{Hom}^\bullet(f_!^\bullet K(d)[2d], L) &amp; \operatorname{Hom}^\bullet(f^*K(d)[2d], f_\bullet^!L) \ar[l]_-{\sim} }\;.\]</p>
+<p>Prenant \(K = L\) et \(\operatorname{Id} : L \to L\), on trouve 3.2.3 au niveau des complexes.</p>
+<p>Je serais reconnaissant à toute personne ayant compris cette démonstration de me l'expliquer.</p>
+<p><strong>3.2.4.</strong> On déduit aussitôt de ce lemme et de la définition (3.1.13) des isomorphismes de composition par adjonction que si \(f\) est le composé de deux morphismes plats de présentation finie compactifiables et purement de dimension relative \(d_1\) et \(d_2\) : \(f = gh\), et si \(d = d_1 + d_2\), alors le diagramme</p>
+<p>\[\xymatrix@C=3em{ h^*(g^*L(d_2)[2d_2])(d_1)[2d_1] \ar[r]^-{\sim} \ar[d]_{t_h * t_g} &amp; (gh)^*L(d)[2d] \ar[d]^{t_{gh}} \\ Rh^! Rg^! L \ar[r]^-{\sim} &amp; R(gh)^!L }\]</p>
+<p>est commutatif.</p>
+<div class="thm thm-plain theorem" id="XVIII.3.2.5">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">3.2.5</span></div>
+  <div class="thm-body"><p>(dualité de Poincaré). Soient \(f : X \to S\) un morphisme lisse compactifiable (\(S\) est donc quasi-compact quasi-séparé(sic)), \(d\) la fonction localement constante sur \(X\) "dimension relative de \(f\) ", \(n \geqslant 1\) un entier inversible sur \(S\), et \(\mathcal{A}\) un faisceau d'anneaux sur \(S\) vérifiant \(n\mathcal{A} = 0\). Alors le foncteur</p>
+  <p>\[Rf_! : D(X, f^*\mathcal{A}) \to D(S, \mathcal{A})\]</p>
+  <p>admet pour adjoint à droite le foncteur de \(D(S, \mathcal{A})\) dans \(D(X, f^*\mathcal{A})\) :</p>
+  <p>\[K \mapsto f^*K(d)[2d]\]</p>
+  <p>avec le morphisme (2.13.2)</p>
+  <p>\[\operatorname{Tr}_f : Rf_! f^*K(d)[2d] \to K\]</p>
+  <p>pour flèche d'adjonction :</p>
+  <p>\[\operatorname{Hom}(K, f^*L(d)[2d]) \xrightarrow{\ \sim\ } \operatorname{Hom}(Rf_!K, L) \;.\]</p></div>
+</div>
+<p><u>Démonstration.</u> On se ramène au cas \(d\) constant. D'après la description 3.2.1 de la flèche \(t_f\) (3.2.1.2), le théorème 2.14, joint au critère 3.1.17. (iii), implique que la flèche \(t_f\) est un isomorphisme (pour \(L \in D^+(S, \mathcal{A})\))</p>
+<p>\[t_f : f^*L(d)[2d] \xrightarrow{\ \sim\ } Rf^!L \;.\]</p>
+<p>En particulier, le foncteur \(Rf^!\) est de dimension cohomologique finie, donc est défini sur la catégorie dérivée entière. Le morphisme \(t_f\) reste un isomorphisme pour \(L \in D(S, \mathcal{A})\).</p>
+<p>Par définition, \(Rf^!\) est l'adjoint à droite du foncteur \(Rf_!\) ; d'après 3.2.3, la flèche d'adjonction de \(Rf_! Rf^! K\) dans \(K\) s'identifie, via \(t_f\), à \(\operatorname{Tr}_f\), et ceci achève la démonstration de 3.2.5.</p>
+<p>On identifiera dorénavant à l'aide de \(t_f\) les foncteurs \(f^*L(d)[2d]\) et \(Rf^!L\).</p>
+<p><strong>3.2.6.</strong> Soient \(S\) le spectre d'un corps algébriquement clos \(k\), \(X\) un schéma compactifiable et lisse sur \(k\) purement de dimension relative \(d\), \(n\) un entier inversible dans \(k\) et \(F\) un faisceau de \(\mathbb{Z}/n\)-modules localement constant constructible, i.e. un "système de coefficients" tué par \(n\). Désignant par \(\vee\) le \(\mathbb{Z}/n\)-dual, on a</p>
+<p>\[R\underline{\operatorname{Hom}}(F, \mathbb{Z}/n) = F^\vee \quad (\text{en degré } 0) \;.\]</p>
+<p>Cette formule résulte de ce que \(\mathbb{Z}/n\) est un \(\mathbb{Z}/n\)-module injectif. L'isomorphisme 3.2.5.1, ou, plutôt l'isomorphisme qui s'en déduit</p>
+<p>\[R\Gamma\, R\underline{\operatorname{Hom}}(F, \mathbb{Z}/n(d)[2d]) \xrightarrow{\ \sim\ } R\underline{\operatorname{Hom}}(R\Gamma_c(F), \mathbb{Z}/n) \;,\]</p>
+<p>s'écrit donc ici</p>
+<p>\[(3.2.6.1)\qquad R\Gamma\, (F^\vee(d)[2d]) \xrightarrow{\ \sim\ } R\underline{\operatorname{Hom}}(R\Gamma_c(F), \mathbb{Z}/n) \;.\]</p>
+<p>Passant aux groupes de cohomologie, et utilisant à nouveau que \(\mathbb{Z}/n\) est un \(\mathbb{Z}/n\)-module injectif, ceci donne</p>
+<p>\[(3.2.6.2)\qquad H^{2d-i}(X, F^\vee(d)) \xrightarrow{\ \sim\ } H^i_c(X, F)^\vee \;,\]</p>
+<p>qui est la forme habituelle de la dualité de Poincaré.</p>
+<nav class="pager"><span><a href="XVIII-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XVIII-biblio.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XVIII-3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

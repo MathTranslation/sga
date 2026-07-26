@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 5. Commutation des foncteurs H^i(X,-) aux limites inductives filtrantes — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 5. Commutation des foncteurs H^i(X,-) aux limites inductives filtrantes. Théorème 5.1 Soient E&#x27; un topos algébrique (2.3), E un topos localement cohérent (2.3), f : E&#x27; \to E un…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/VI-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 5. Commutation des foncteurs H^i(X,-) aux limites inductives filtrantes — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 5. Commutation des foncteurs H^i(X,-) aux limites inductives filtrantes. Théorème 5.1 Soient E&#x27; un topos algébrique (2.3), E un topos localement cohérent (2.3), f : E&#x27; \to E un…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/VI-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 5. Commutation des foncteurs H^i(X,-) aux limites inductives filtrantes — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/VI-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.5">5. Commutation des foncteurs \(H^i(X,-)\) aux limites inductives filtrantes</h2>
+<div class="thm thm-plain theorem" id="VI.5.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.1</span></div>
+  <div class="thm-body"><p>Soient \(E'\) un topos algébrique (2.3), \(E\) un topos localement
+cohérent (2.3), \(f : E' \to E\) un morphisme cohérent de topos (3.1). Alors,
+pour tout entier \(q\), les foncteurs \(R^q f_*\) (V 5.0) commutent aux limites
+inductives filtrantes de faisceaux abéliens.</p></div>
+</div>
+<div class="thm thm-plain corollary" id="VI.5.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.2</span></div>
+  <div class="thm-body"><p>Soit \(E'\) un topos cohérent (2.3). Pour tout entier \(q\), le foncteur
+\(H^q(E',-)\) commute aux limites inductives filtrantes de faisceaux abéliens.</p></div>
+</div>
+<div class="thm thm-plain corollary" id="VI.5.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.3</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos (resp. un topos algébrique) (2.3), \(X\) un objet
+de \(E\) algébrique et cohérent (resp. cohérent) (2.3). Pour tout entier \(q\), le foncteur
+\(H^q(X,-)\) commute aux limites inductives filtrantes de faisceaux abéliens.</p></div>
+</div>
+<p>Le corollaire 5.2. se déduit de 5.1 en prenant pour \(E\) le topos ponctuel et
+pour \(f : E' \to E\) l'unique morphisme (IV 2.2). Montrons que 5.2 entraîne 5.3. Soit
+\(j_X : E_{/X} \to E\) le morphisme de localisation. On a un isomorphisme canonique, fonctoriel
+en le faisceau abélien (V 2.2.1) \(H^q(X,F) \simeq H^q(E_{/X}, j_X^* F)\). Le foncteur \(j_X^*\) commute
+aux limites inductives et le topos \(E_{/X}\) est cohérent (2.4.6) d'où 5.3. Montrons que
+5.3 entraîne 5.1. Soit \(E_{\mathrm{cohalg}}\) la sous-catégorie pleine de \(E\) définie par les
+objets algébriques et cohérents de \(E\). C'est une catégorie génératrice (2.4.5). Pour
+tout faisceau abélien \(F\), \(R^q f_* F\) est le faisceau associé au préfaisceau
+\(X \mapsto H^q(f^*X,F)\) (\(X \in\) ob \(C\)) (V 5.1). Comme \(f\) est cohérent, \(f^*X\) est cohérent
+pour tout objet \(X\) de \(C\) (3.1). D'après 5.3 le préfaisceau \(X \mapsto H^q(f^*X,F)\) commute
+aux limites inductives filtrantes de l'argument \(F\) d'où 5.1. en utilisant le fait que
+le foncteur faisceau associé commute aux limites inductives. (On remarquera qu'on
+n'utilise que la propriété suivante du morphisme \(f\) : Il existe une famille génératrice
+\(S\) de \(E\) telle que pour tout \(X\) de \(S\), \(f^*(X)\) soit algébrique et cohérent).
+Il reste donc à démontrer 5.2. On sait déjà que le foncteur \(H^0(E',-)\) commute aux
+limites inductives filtrantes de faisceaux abéliens (1.2.3). D'après un résultat classique
+de [7], il suffit pour démontrer 5.2, de montrer qu'une limite inductive filtrante
+de faisceaux acycliques pour le foncteur \(H^0(E',-)\) est acyclique pour \(H^0(E',-)\).
+Ceci résulte du lemme suivant appliqué au cas où \(C = E'_{\mathrm{coh}}\) :</p>
+<div class="thm thm-plain lemma" id="VI.5.4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">5.4</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos localement cohérent (2.3), \(C\) une sous-catégorie
+pleine de \(E\), génératrice et stable par produit fibré telle que tout objet de \(C\)
+soit quasi-compact (1.1). Une limite inductive filtrante de faisceaux \(C\)-acycliques
+(V 4.2) est un faisceau \(C\)-acyclique.</p></div>
+</div>
+<p>Soit \((F_i)_{i \in I}\), un système inductif filtrant de faisceaux \(C\)-acycliques et
+notons \(F\) sa limite inductive. Tout objet \(Y\) de \(C\) est cohérent (2.1) et par suite
+\(F(Y) = \varinjlim_i F_i(Y)\) (1.2.3). Pour montrer que \(F\) est \(C\)-acyclique, il suffit de montrer
+que \(\check{H}^q(Y,F) = 0\) pour tout \(q &gt; 0\) et tout \(Y\) de \(C\) (V 4.3). Soient \(X\) un objet de
+\(C\), \(\mathfrak{X} = (X_\alpha \to X)_{\alpha \in \Lambda}\) une famille couvrante finie par des objets de \(C\). On a
+\(H^q(\mathfrak{X},F) = H^q(C^\bullet(\mathfrak{X},F))\) (V 2.4.3). D'après ce qui précède, et en utilisant le fait que
+\(C^\bullet(\mathfrak{X},F)\) ne fait intervenir que des produits finis de groupes (V 2.3.3), on a
+\(C^\bullet(\mathfrak{X},F) = \varinjlim_i C^\bullet(\mathfrak{X},F_i)\). Donc \(H^q(\mathfrak{X},F) = H^q(C^\bullet(\mathfrak{X},F)) = H^q(\varinjlim_i C^\bullet(\mathfrak{X},F_i)) = \varinjlim_i H^q(C^\bullet(\mathfrak{X},F_i)) = 0\)
+pour \(q &gt; 0\) (V 4.3). Par suite \(\check{H}^q(X,F) = \varinjlim_{\mathfrak{X}} H^q(\mathfrak{X},F) = 0\).</p>
+<div class="thm thm-plain corollary" id="VI.5.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.5</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos cohérent (2.3), \((X_i)_{i \in I}\) une famille filtrante
+décroissante de sous-objets cohérents de l'objet final. Notons \(\Phi\) la famille des
+fermés de \(E\) (IV 9) contenue dans le fermé complémentaire de l'un des \(X_i\). La famille
+\(\Phi\) est une famille de supports de \(E\) (V 6.12) et pour tout entier \(q\), les foncteurs
+\(H^q_\Phi(E,-)\) et \(\underline{H}^q_\Phi\) (V 6.13) commutent aux limites inductives filtrantes.</p></div>
+</div>
+<p>Soit \(Z_i\) le fermé complémentaire de \(X_i\). Pour tout faisceau abélien \(F\)
+on a une suite exacte (V 6.5) :
+\[
+0 \to H^0_{Z_i}(E,F) \to H^0(E,F) \to H^0(X_i,F) \to H^1_{Z_i}(E,F) \to \dots .
+\]
+Les foncteurs \(H^q(E,F)\) et \(H^q(X_i,F)\) commutent aux limites inductives de l'argument
+\(F\) (5.2, 5.3). Par suite \(H^q_{Z_i}(E,F)\) commute aux limites inductives filtrantes de l'argument
+\(F\), d'où la propriété analogue pour les foncteurs \(H^q_\Phi(E,F)\), en passant à la
+limite inductive sur les \(Z_i\) (V 6.13). L'assertion concernant les foncteurs \(\underline{H}^q_\Phi\)
+s'en déduit en localisant et en passant au faisceau associé.</p>
+<div class="thm thm-remark definition" id="VI.5.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">5.6</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos annelé d'anneau \(A\) et \(q\) un entier. Un \(A\)-Module
+\(G\) est dit de <u>\(q\)-présentation finie</u> s'il existe une famille \(X_i\) d'objets de \(E\) couvrant
+l'objet final de \(E\), telle que pour tout \(i\) on ait une suite exacte de Modules
+sur \(E_{/X_i}\) :
+\[
+\text{(5.5.1)} \qquad L_q \to L_{q-1} \to \dots \to L_1 \to L_0 \to G_{/X_i} \to 0
+\]
+où pour tout \(p\), \(L_p = A^{n_p}_{/X_i}\), \(n_p\) entier.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VI.5.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.7</span></div>
+  <div class="thm-body"><p>Soit \(G\) un faisceau de \(q\)-présentation finie. Pour tout \(i \leqslant q-1\),
+le foncteur \(\mathscr{E}xt^i_A(G,-)\) commute aux limites inductives filtrantes de \(A\)-Modules.</p></div>
+</div>
+<p>Le problème est local sur \(E\) (V 6.1). On peut donc supposer, quitte à se
+localiser aux \(E_{/X_i}\), qu'on a une suite exacte du type (5.5.1). Posons
+\(L_\bullet = L_q \to \dots L_1 \to L_0\). On a \(\mathscr{E}xt^i_A(G,F) \simeq \mathscr{H}^i(\mathscr{H}om_A(L_\bullet,F))\) et le foncteur
+\(F \mapsto \mathscr{H}om_A(L_\bullet,F)\) commute aux limites inductives, d'où la proposition.</p>
+<div class="thm thm-plain corollary" id="VI.5.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.8</span></div>
+  <div class="thm-body"><p>Soient \((E,A)\) un topos annelé, \(G\) un faisceau de \(A\)-Modules de
+\(q\)-présentation finie, \(X\) un objet algébrique et cohérent de \(E\). Les foncteurs
+\(F \mapsto \operatorname{Ext}^i_A(X;G,F)\), tels que \(\frac{i(i-1)}{2} \leqslant q-1\), commutent aux limites inductives
+filtrantes de l'argument \(F\).</p></div>
+</div>
+<p>Se déduit de 5.7. et de 5.3 par la suite spectrale (V 6.1.3).</p>
+<h3 id="VI.5.9">5.9</h3>
+<p>Soient \((E,A)\) un topos annelé, \(\Phi\) une famille de supports de \(E\) (V 6.12),
+\(G\) un \(A\)-module de \(r\)-présentation finie (5.6), \(X\) un objet de \(E\) algébrique et cohérent
+(2.3). En passant à la limite inductive sur les fermés de \(\Phi\) dans les dernières
+suites spectrales de V 6.9.1 et V 6.9.2 respectivement, on obtient deux suites
+spectrales (V 6.13)
+\[
+\text{5.9.1} \qquad \left\{ \begin{array}{l}
+{}'E_2^{pq} = \varinjlim_{Z \in \Phi} \operatorname{Ext}^p_A(X;G,\underline{H}^q_Z F) \Longrightarrow \operatorname{Ext}^{p+q}_{A,\Phi}(X;G,F) , \\[1.2ex]
+{}''E_2^{pq} = \varinjlim_{Z \in \Phi} \mathscr{E}xt^p_A(G,\underline{H}^q_Z F) \Longrightarrow \mathscr{E}xt^{p+q}_{A,\Phi}(G,F) .
+\end{array} \right.
+\]
+Il résulte de 5.7 et de 5.8 qu'on a des isomorphismes canoniques
+\[
+\text{5.9.2} \qquad \left\{ \begin{array}{ll}
+{}'E_2^{pq} \simeq \operatorname{Ext}^p_A(X;G,\underline{H}^q_\Phi F) , &amp; \frac{p(p-1)}{2} \leqslant r-1 , \\[1.2ex]
+{}''E_2^{pq} \simeq \mathscr{E}xt^p_A(G,\underline{H}^q_\Phi F) , &amp; p \leqslant r-1 .
+\end{array} \right.
+\]</p>
+<div class="thm thm-plain corollary" id="VI.5.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.10</span></div>
+  <div class="thm-body"><p>On utilise les hypothèses et les notations de 5.5. Soient \(A\) un
+Anneau de \(E\) et \(G\) un \(A\)-Module de \(q\)-présentation finie. Pour tout entier \(i\) tel
+que \(\frac{i(i-1)}{2} \leqslant r-1\), les foncteurs \(F \mapsto \operatorname{Ext}^i_{A,\Phi}(E;G,F)\) et \(F \mapsto \mathscr{E}xt^i_{A,\Phi}(G,F)\)
+(V 6.13) commutent aux limites inductives filtrantes.</p></div>
+</div>
+<p>Se déduit de 5.5 et 5.7 par les premières suites spectrales de V 6.9.1 et
+V 6.9.2 respectivement.</p>
+<nav class="pager"><span><a href="VI-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-6.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

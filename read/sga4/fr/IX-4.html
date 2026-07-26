@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 4. Cas d&#x27;une courbe algébrique — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 4. Cas d&#x27;une courbe algébrique. Soit X un schéma noethérien de dimension 1. Soient R(X) l&#x27;anneau des fonctions rationnelles sur X, et i : \operatorname{Spec} R(X)…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IX-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IX-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IX-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IX-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 4. Cas d&#x27;une courbe algébrique — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 4. Cas d&#x27;une courbe algébrique. Soit X un schéma noethérien de dimension 1. Soient R(X) l&#x27;anneau des fonctions rationnelles sur X, et i : \operatorname{Spec} R(X)…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IX-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 4. Cas d'une courbe algébrique — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IX-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"M. Artin"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IX</nav>
+<main>
+<h2 id="IX.4">4. Cas d'une courbe algébrique</h2>
+<h3 id="IX.4.0">4.0</h3>
+<p>Soit \(X\) un schéma noethérien de dimension \(1\). Soient \(R(X)\)
+l'anneau des fonctions rationnelles sur \(X\), et \(i : \operatorname{Spec} R(X) \longrightarrow X\) le
+morphisme d'inclusion. L'anneau \(R(X)\) est artinien, produit des anneaux
+locaux de \(X\) aux points maximaux, et on peut utiliser les résultats de
+(VIII 2).</p>
+<p>Soit \(F\) un faisceau abélien sur \(\operatorname{Spec} R(X)\) et considérons les
+faisceaux \(R^q i_* F\), \(q &gt; 0\), sur \(X\). Il résulte aussitôt de VIII 5.2 que
+la fibre de \(R^q i_* F\) en un point géométrique au-dessus d'un point maximal
+de \(X\) est nulle. Puisque \(X\) est de dimension \(1\), un tel faisceau est de
+nature très spéciale :</p>
+<div class="thm thm-plain lemma" id="IX.4.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(X\) <u>noethérien et</u> \(F\) <u>un faisceau sur</u> \(X\). <u>Les</u>
+  <u>conditions suivantes sont équivalentes</u> (on appellera un faisceau satisfai-
+  sant à ces conditions un "skyscraper sheaf") :</p>
+  <p>(i) <u>La fibre de</u> \(F\), <u>en tout point géométrique</u> \(\bar{x}\) <u>de</u> \(X\) <u>qui est</u>
+  <u>au-dessus d'un point non-fermé</u> \(x \in X\), <u>est nulle.</u></p>
+  <p>(ii) <u>Chaque section</u> \(s \in F(X')\) (\(X' \longrightarrow X\) <u>étale de type fini) est</u>
+  <u>nulle, sauf en un nombre fini de points fermés de</u> \(X\).</p>
+  <p>(iii) <u>On a</u> \(F \approx \bigoplus_x i_{x*} i_x^* F\), <u>où</u> \(x\) <u>parcourt l'ensemble des points</u>
+  <u>fermés de</u> \(X\) <u>et où</u> \(i_x : x \to X\) <u>est l'inclusion.</u></p>
+  </div>
+</div>
+<p>Démonstration. Supposons que (i) soit vrai, et soit
+\(z \in F(X')\) (\(X' \longrightarrow X\) étale de type fini). Alors le support de \(z\) (VIII 6.6)
+est une partie fermée de \(X'\) formée de points <u>fermés</u>, donc finie (\(X'\) étant
+noethérien), d'où (i) \(\Longrightarrow\) (ii). L'implication (ii) \(\Longrightarrow\) (i) résulte du
+calcul des fibres (VIII 3.9), et (iii) implique (i), car pour toute famille
+\((G_x)\) de faisceaux sur les points fermés \(x\) de \(X\), le faisceau \(F = \bigoplus_x i_{x*}(G_x)\)
+sur \(X\) satisfait (i), comme il résulte du fait que les foncteurs fibres
+commutent aux sommes directes, et que le support de \(i_{x*}(G_x)\) est évidem-
+ment contenu dans \(\{ x \}\).</p>
+<p>Il reste à démontrer que (ii) implique (iii). Considérons le
+morphisme canonique
+\[
+F \longrightarrow \prod_x i_{x*} i_x^* F ,
+\]
+\(x\) parcourant l'ensemble des points fermés de \(X\). D'après (ii), il se
+factorise par
+\[
+F \longrightarrow \bigoplus_x i_{x*} i_x^* F ,
+\]
+ce qui donne le morphisme cherché. Nous laissons au lecteur la vérification
+du fait qu'il est bijectif.</p>
+<h3 id="IX.4.1.1">4.1.1</h3>
+<p>Appliquons le lemme au faisceau \(R^q i_* F\) introduit plus haut :
+On a
+\[
+R^q i_* F \xrightarrow{\ \sim\ } \bigoplus_x i_{x*} i_x^*(R^q i_* F)
+\]
+(\(x\) parcourant l'ensemble des points fermés de \(X\)). Or d'après (VIII 5) la
+fibre de \(R^q i_* F\) en un point géométrique \(\bar{x}\) de \(X\) est
+\[
+(R^q i_* F)_{\bar{x}} \xrightarrow{\ \sim\ } H^q(\operatorname{Spec} R(X_{\bar{x}}), F)
+\]
+où \(R(X_{\bar{x}}) \xrightarrow{\sim} R(X) \otimes_{\mathcal{O}_X} \mathcal{O}_{X_{\bar{x}}}\), \(X_{\bar{x}}\) étant le localisé strict de \(X\) en \(\bar{x}\)
+(VIII 4), et où on dénote aussi par \(F\) le faisceau induit par \(F\) sur
+\(\operatorname{Spec} R(X_{\bar{x}})\). Supposons maintenant que le corps résiduel de tout point fermé
+\(x\) de \(X\) soit séparablement clos. On aura donc (cf. aussi (VI. 1))
+\[
+\begin{aligned}
+H^p(X, R^q i_* F) &amp;\xrightarrow{\ \sim\ } H^p\Big(X, \bigoplus_x i_{x*} i_x^*(R^q i_* F)\Big) \\
+&amp;\xrightarrow{\ \sim\ } \bigoplus_x H^p(X, i_{x*} i_x^*(R^q i_* F)) \\
+&amp;\xrightarrow{\ \sim\ } \bigoplus_x H^p(x, i_x^*(R^q i_* F)) \\
+&amp;\xrightarrow{\ \sim\ } \begin{cases} \bigoplus_x H^q(\operatorname{Spec} R(X_x), F) &amp; \text{si } p = 0 \\ 0 &amp; \text{si } p &gt; 0 . \end{cases}
+\end{aligned}
+\]</p>
+<p>On trouve le</p>
+<div class="thm thm-plain corollary" id="IX.4.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Soient \(X\) <u>un schéma noethérien de dimension</u> \(1\), <u>tel</u>
+  <u>que pour tout point fermé</u> \(x\) <u>de</u> \(X\), <u>le corps résiduel</u> \(k(x)\) <u>soit sépara-</u>
+  <u>blement clos. Soit</u> \(F\) <u>un faisceau abélien, sur</u> \(\operatorname{Spec} R(X)\) (<u>où</u> \(R(X) =\) <u>anneau</u>
+  <u>des fonctions rationnelles sur</u> \(X\)). <u>Considérons la suite spectrale de</u>
+  <u>Leray</u> ( ).
+  \[
+  E_2^{pq} = H^p(X, R^q i_* F) \Longrightarrow H^{p+q}(\operatorname{Spec} R(X), F) .
+  \]
+  <u>On a</u>
+  \[
+  E_2^{pq} = 0 \qquad \text{si } p \text{ et } q &gt; 0 ,
+  \]
+  \[
+  E_2^{0q} = \bigoplus_x H^q(\operatorname{Spec} R(X_x), F) \qquad \text{si } q &gt; 0 ,
+  \]
+  <u>où</u> \(x\) <u>parcourt l'ensemble des points fermés de</u> \(X\), <u>et où</u> \(X_x\) <u>est le localisé</u>
+  <u>strict de</u> \(X\) <u>au point</u> \(x\).</p></div>
+</div>
+<p>La suite spectrale donne donc une suite exacte
+\[
+\begin{aligned}
+0 \longrightarrow H^1(X, i_* F) &amp;\longrightarrow H^1(\operatorname{Spec} R(X), F) \longrightarrow \bigoplus_x H^1(\operatorname{Spec} R(X_x), F) \\
+\longrightarrow H^2(X, i_* F) &amp;\longrightarrow H^2(\operatorname{Spec} R(X), F) \longrightarrow \bigoplus_x H^2(\operatorname{Spec} R(X_x), F) \\
+&amp;\longrightarrow \cdots .
+\end{aligned}
+\]</p>
+<h3 id="IX.4.3">4.3</h3>
+<p>Supposons maintenant que de plus la \(\ell\)-dimension cohomologique
+de \(\operatorname{Spec} R(X)\), pour un nombre premier \(\ell\) donné, soit au plus égale à \(1\)
+(c'est-à-dire qu'on ait \(H^q(\operatorname{Spec} R(X), F) = 0\), \(q &gt; 1\), pour chaque faisceau
+\(F\) de \(\ell\)-torsion sur \(\operatorname{Spec} R(X)\)). Soient \(K^1, \ldots, K^m\) les corps résiduels
+de l'anneau artinien \(R(X)\), i.e. les corps résiduels des points maximaux
+de \(X\). Tenant compte du dictionnaire (VIII 2.1) la \(\ell\)-dimension cohomo-
+logique de \(\operatorname{Spec} R(X)\) est
+\[
+\operatorname{cd}_\ell(\operatorname{Spec} R(X)) = \sup_i \{ \operatorname{cd}_\ell(G(\bar{K}^i/K^i)) \} ,
+\]
+où \(\operatorname{cd}_\ell(G)\) est la \(\ell\)-dimension cohomologique du groupe profini \(G\)
+[cf. CG].</p>
+<p>Chaque corps résiduel \(K_x\) de \(R(\bar{X}(x))\), pour un localisé strict
+\(\bar{X}(x)\) de \(X\), s'identifie évidemment à une extension séparable (infinie)
+d'un des \(K^i\), d'où
+\[
+\operatorname{cd}_\ell(G(\bar{K}_x/K_x)) \leqslant \operatorname{cd}_\ell(G(\bar{K}^i/K^i))
+\]
+d'après (CG II 4.1, Prop. 10). Donc la \(\ell\)-dimension cohomologique
+\(\operatorname{cd}_\ell(\operatorname{Spec} R(\bar{X}(x)))\) est aussi \(\leqslant 1\).</p>
+<p>En appliquant la suite exacte de 4.2 à un \(F\) de \(\ell\)-torsion,
+on trouve
+\[
+(4.3.1) \qquad
+\left\{
+\begin{aligned}
+&amp;0 \to H^1(X, i_* F) \to H^1(\operatorname{Spec} R(X), F) \to \\
+&amp;\qquad \bigoplus_x H^1(\operatorname{Spec} R(\bar{X}(x)), F) \to H^2(X, i_* F) \to 0 , \\
+&amp;H^q(X, i_* F) = 0 \quad \text{pour } q &gt; 2 .
+\end{aligned}
+\right.
+\]</p>
+<p>Remarquons que l'hypothèse que \(\operatorname{cd}_\ell(\operatorname{Spec} R(X))\) soit \(\leqslant 1\) est
+satisfait si \(X\) est une courbe algébrique sur un corps séparablement clos.
+(<u>Théorème de Tsen</u> [6, th.4.3]). Des suites exactes analogues ont été étudiées
+dans ce cas par Ogg [2] et Šafarevič.</p>
+<h3 id="IX.4.4">4.4</h3>
+<p>Supposons que \(\ell\) soit inversible sur \(X\) et prenons
+\(F = (\mathbb{G}_m)_{R(X)}\). Appliquant 3.3 et [CG, chap. I, prop. 12], on trouve,
+toujours sous l'hypothèse que \(\operatorname{cd}_\ell(\operatorname{Spec} R(X)) \leqslant 1\),
+\[
+(4.4.1) \qquad
+\left\{
+\begin{aligned}
+&amp;H^1(\operatorname{Spec} R(X), \mathbb{G}_m) = 0 \\
+&amp;H^q(\operatorname{Spec} R(X), \mathbb{G}_m) \underset{\ell}{=} 0 \qquad q \geqslant 2 ,
+\end{aligned}
+\right.
+\]
+où le \(\ell\) sous l'égalité veut dire que le groupe du premier membre, qui est
+de torsion en tout cas, n'a pas de \(\ell\)-torsion.</p>
+<p>On a le même résultat si on remplace \(R(X)\) par \(R(\bar{X}(x))\). Puisque
+le faisceau \(\mathbb{G}_m\) sur \(\operatorname{Spec} R(X)\) induit évidemment le faisceau \(\mathbb{G}_m\) sur
+\(\operatorname{Spec} R(\bar{X}(x))\), on déduit de 4.2
+\[
+(4.4.2) \qquad
+\left\{
+\begin{aligned}
+&amp;H^1(X, i_*(\mathbb{G}_m)_{R(X)}) = 0 \\
+&amp;H^q(X, i_*(\mathbb{G}_m)_{R(X)}) \underset{\ell}{=} 0 , \qquad \text{si } q &gt; 1 .
+\end{aligned}
+\right.
+\]</p>
+<p>Or pour tout faisceau \(F\) sur \(X\), on voit grâce à 4.1 que le noyau \(P\) et
+conoyau \(Q\) de l'homomorphisme canonique \(F \longrightarrow i_* i^* F\) sont des "faisceaux
+gratte-ciel", donc (comme les corps résiduels en les points fermés de \(X\)
+sont supposés séparablement clos) on a \(H^i(X, P) = H^i(X, Q) = 0\) pour \(i &gt; 0\),
+ce qui implique aussitôt, par la suite exacte de cohomologie, que
+\[
+H^i(X, F) \longrightarrow H^i(X, i_* i^* F)
+\]
+est un isomorphisme pour \(i \geqslant 2\). Compte tenu de 4.4.2 on en conclut la
+relation
+\[
+(4.5) \qquad H^i(X, \mathbb{G}_m) \underset{\ell}{=} 0 \qquad \text{pour } i \geqslant 2 ,
+\]
+valable lorsque \(X\) est un préschéma noethérien de dimension \(1\), satisfaisant
+à \(\operatorname{cd}_\ell(R(X)) \leqslant 1\), et dont les corps résiduels en les points fermés sont
+séparablement clos. Compte tenu de la théorie de Kummer (3.2) et de (3.3)
+on en conclut le</p>
+<div class="thm thm-plain theorem" id="IX.4.6">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body"><p>Soient \(X\) <u>noethérien de dimension</u> \(1\), \(n\) <u>un entier qui</u>
+  <u>est inversible sur</u> \(X\), <u>supposons que</u> \(\operatorname{cd}_\ell(R(X)) \leqslant 1\) <u>pour chaque nombre</u>
+  <u>premier</u> \(\ell\) <u>qui divise</u> \(n\), <u>et que pour tout point fermé</u> \(x\) <u>de</u> \(X\), <u>le corps</u>
+  <u>résiduel</u> \(k(x)\) <u>soit séparablement clos. Alors on a</u>
+  \[
+  H^q(X, (\mu_n)_X) = 0 \quad \text{si } q &gt; 2 ,
+  \]
+  <u>et la cohomologie pour</u> \(q \leqslant 2\) <u>est donnée par la suite exacte</u>
+  \[
+  \begin{aligned}
+  0 \longrightarrow H^0(X, (\mu_n)_X) &amp;\longrightarrow \Gamma(X, \mathcal{O}^*_X) \xrightarrow{\ n\ } \Gamma(X, \mathcal{O}^*_X) \longrightarrow \\
+  H^1(X, (\mu_n)_X) &amp;\longrightarrow \operatorname{Pic} X \xrightarrow{\ n\ } \operatorname{Pic} X \longrightarrow H^2(X, (\mu_n)_X) \longrightarrow 0 .
+  \end{aligned}
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollary" id="IX.4.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>Soit \(X\) <u>une courbe complète connexe sur un corps sépara-</u>
+  <u>blement clos</u> \(k\), <u>de caractéristique première à</u> \(n\). <u>Alors on a</u>
+  \[
+  H^0(X, (\mu_n)_X) \simeq \mu_n(k) ,
+  \]
+  \[
+  H^1(X, (\mu_n)_X) \simeq {}_n(\operatorname{Pic} X) = \text{ensemble des éléments de } \operatorname{Pic} X \text{ dont l'ordre divise } n ,
+  \]
+  \[
+  H^2(X, (\mu_n)_X) \simeq (\operatorname{Pic} X)/n \simeq (\mathbb{Z}/n\mathbb{Z})^c ,
+  \]
+  <u>où</u> \(c\) <u>est l'ensemble des composantes irréductibles de</u> \(X\).</p></div>
+</div>
+<p>Pour la dernière assertion, "rappelons" que le "schéma de Picard"
+[TDTE V] d'un tel \(X/\operatorname{Spec} k\) admet une décomposition
+\[
+(4.8) \qquad 0 \longrightarrow A \longrightarrow \operatorname{Pic}_{X/k} \longrightarrow \mathbb{Z}^c \longrightarrow 0
+\]
+où \(A\) est un groupe algébrique connexe sur \(\operatorname{Spec} k\). Or l'application
+"multiplication par \(n\)" dans un tel \(A\) est étale, donc surjectif
+pour les points à valeurs dans \(k\). Il s'ensuit qu'on a
+\[
+{}_n(\operatorname{Pic} X) \approx {}_n(A(k))
+\]
+et
+\[
+(\operatorname{Pic} X)/n \approx (\mathbb{Z}/n\mathbb{Z})^c .
+\]</p>
+<p>Si \(X\) est lisse sur \(\operatorname{Spec} k\), de sorte que la jacobienne \(A\) est
+une variété abélienne, le groupe \({}_n(\operatorname{Pic} X)\) est isomorphe à \((\mathbb{Z}/n)^{2g}\), où
+\(g\) est le genre de \(X\). Bien entendu, on a aussi \(\mu_n(k) \approx \mathbb{Z}/n\mathbb{Z}\), donc les
+rangs des groupes de cohomologie en tant que \(\mathbb{Z}/n\)-modules sont \(1\), \(2g\), \(1\),
+ce qui est le résultat auquel on devait s'attendre.</p>
+<nav class="pager"><span><a href="IX-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IX-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IX-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

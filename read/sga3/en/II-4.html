@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 4. Tangent space of a group – Lie algebras — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé II, 4. Tangent space of a group – Lie algebras. Let G be a group functor over S. We have seen that \mathrm{T}_{G/S}(M) and \underline{\mathrm{Lie}}(G/S,M) are thereby equipped with structures of groups over S. One has…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/II-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/II-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/II-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 4. Tangent space of a group – Lie algebras — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé II, 4. Tangent space of a group – Lie algebras. Let G be a group functor over S. We have seen that \mathrm{T}_{G/S}(M) and \underline{\mathrm{Lie}}(G/S,M) are thereby equipped with structures of groups over S. One has…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/II-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 4. Tangent space of a group – Lie algebras — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/II-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/II-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé II</nav>
+<main>
+<h2 id="II.4">4. Tangent space of a group – Lie algebras</h2>
+<h3 id="II.4.1">4.1.</h3>
+<p>Let G be a group functor over S. We have seen that \(\mathrm{T}_{G/S}(M)\) and \(\underline{\mathrm{Lie}}(G/S,M)\) are thereby equipped with structures of groups over S. One has group morphisms (3.1)
+\[
+\xymatrix{
+\underline{\mathrm{Lie}}(G/S,M) \ar[r]^-{i} &amp; \mathrm{T}_{G/S}(M) \ar@&lt;.6ex&gt;[r]^-{p} &amp; G \ar@&lt;.6ex&gt;[l]^-{s}
+}
+\]
+by definition i is an isomorphism of \(\underline{\mathrm{Lie}}(G/S)\) onto the kernel of p and s is a section of p. It then follows from <a class="ref" href="#I.2.3.7">I, 2.3.7</a> that this sequence of morphisms allows us to identify \(\mathrm{T}_{G/S}(M)\) with the semi-direct product of G by \(\underline{\mathrm{Lie}}(G/S,M)\). The corresponding operation </p>
+<p>of G on \(\underline{\mathrm{Lie}}(G/S,M)\) is denoted Ad and called the <em>adjoint representation</em> of G; by definition one thus has
+\[
+\mathrm{Ad}(x)X = i^{-1}(s(x)i(X)s(x)^{-1}), \qquad x \in G(S'),\ X \in \underline{\mathrm{Lie}}(G/S,M)(S').
+\]
+If G is commutative, then \(\mathrm{T}_{G/S}(M)\) is too and \(\mathrm{Ad}(x)X = X\).</p>
+<p>If G and H are two group functors over S and if \(f : G \to H\) is a group morphism, one deduces from it by functoriality a morphism of exact sequences compatible with the canonical sections:
+\[
+\xymatrix{
+1 \ar[r] &amp; \underline{\mathrm{Lie}}(G/S,M) \ar[r] \ar[d]_-{\mathrm{L}(f)} &amp; \mathrm{T}_{G/S}(M) \ar[r] \ar[d]_-{\mathrm{T}(f)} &amp; G \ar[r] \ar[d]^-{f} &amp; 1 \\
+1 \ar[r] &amp; \underline{\mathrm{Lie}}(H/S,M) \ar[r] &amp; \mathrm{T}_{H/S}(M) \ar[r] &amp; H \ar[r] &amp; 1
+}
+\]</p>
+<p>\(\mathrm{L}(f)\), which will also be denoted \(\underline{\mathrm{Lie}}(f)\), is the <em>derived morphism</em> of f. </p>
+<div class="thm thm-plain proposition" id="II.4.1.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p>Let \(g \in G(S)\). Then \(\mathrm{Ad}(g) : \underline{\mathrm{Lie}}(G/S,M) \to \underline{\mathrm{Lie}}(G/S,M)\) is the derived morphism of \(\mathrm{Int}(g) : G \to G\).</p></div>
+</div>
+<p>Indeed \(\mathrm{Ad}(g)X = i^{-1}(\mathrm{Int}(g)i(X))\), which is none other than \(\mathrm{L}(\mathrm{Int}(g))(X)\) by the very definition of the derived morphism.</p>
+<div class="thm thm-plain corollaire" id="II.4.1.1.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>Suppose that G/S satisfies (E). Then we know (3.10 cor.1) that the group structure of \(\underline{\mathrm{Lie}}(G/S,M)\) defined as above is none other than the structure induced by its \(\mathscr{O}_S\)-module structure (defined thanks to (E)). It follows from the preceding proposition that the \(\mathrm{Ad}(g)\) respect the \(\mathscr{O}_S\)-module structure of \(\underline{\mathrm{Lie}}(G/S,M)\):
+  \[
+  \mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S,M))
+  \]
+  in other words, Ad is a linear representation of G in the \(\mathscr{O}_S\)-module \(\underline{\mathrm{Lie}}(G/S,M)\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="II.4.1.1.rem">
+  <div class="thm-head"><span class="thm-name">Remarks</span></div>
+  <div class="thm-body">
+  <p>1) For G/S to satisfy (E), it is necessary and sufficient that for every pair (M, N) of \(\mathscr{O}_S\)-modules free of finite type, the diagram
+  \[
+  \xymatrix{
+  &amp; \underline{\mathrm{Lie}}(G/S,M\oplus N) \ar[dl] \ar[dr] &amp; \\
+  \underline{\mathrm{Lie}}(G/S,M) \ar[dr] &amp; &amp; \underline{\mathrm{Lie}}(G/S,N) \ar[dl] \\
+  &amp; \underline{\mathrm{Lie}}(G/S,0) = S &amp;
+  }
+  \]
+  obtained by applying the functor \(\underline{\mathrm{Lie}}(G/S,\ )\) to the diagram (\(*\)) of <a class="ref" href="#II.2.1">2.1</a>, be cartesian.</p>
+  <p>2) If G/S satisfies (E), the derived morphism of the group law \(\pi : G\times_S G \to G\) is none other than the addition law in \(\underline{\mathrm{Lie}}(G/S,M)\).</p>
+  </div>
+</div>
+<p></p>
+<div class="thm thm-remark remarque" id="II.4.1.1.nota">
+  <div class="thm-head"><span class="thm-name">Nota</span></div>
+  <div class="thm-body"><p>\(\pi\) is not a group morphism, but \(\pi(e,e) = e\), which suffices to define \(\mathrm{L}(\pi)\) (cf. 3.7).</p></div>
+</div>
+<p>Let us now study the set \(\Gamma(\mathrm{T}_{G/S}(M)/G)\). Let us first note that one has an isomorphism
+\[
+\mathrm{Hom}(G, \underline{\mathrm{Lie}}(G/S,M)) \xrightarrow{\ \sim\ } \Gamma(\mathrm{T}_{G/S}(M)/G)
+\]
+defined in the following manner: to \(f : G \to \underline{\mathrm{Lie}}(G/S,M)\), one associates the section \(s_f : G \to \mathrm{T}_{G/S}(M)\) such that
+\[
+s_f(g) = i(f(g))s(g), \qquad g \in G(S'),\ S' \to S.
+\]</p>
+<p>Let h be an automorphism of the functor G over S, not necessarily respecting the group structure. To every section t of \(\mathrm{T}_{G/S}(M)\), one may associate h(t) defined by transport of structure: it is for example the unique section of \(\mathrm{T}_{G/S}(M)\) making the diagram
+\[
+\xymatrix{
+G \ar[r]^-{t} \ar[d]_-{h} &amp; \mathrm{T}_{G/S}(M) \ar[d]^-{\mathrm{T}(h)} \\
+G \ar[r]_-{h(t)} &amp; \mathrm{T}_{G/S}(M)
+}
+\]
+commutative.</p>
+<p>In particular, let us take for h the right translation by an element x of G(S).
+\[
+h(g) = t_x(g) = g\cdot x, \qquad g \in G(S'),\ S' \to S.
+\]
+One has immediately
+\[
+t_x(s_f) = s_{t_x(f)}
+\]
+where \(t_x(f)\) denotes the morphism from G to \(\underline{\mathrm{Lie}}(G/S,M)\) defined by
+\[
+t_x(f)(g) = f(g\cdot x^{-1}), \qquad g \in G(S'),\ S' \to S.
+\]
+It follows that if we let G operate by right translations on \(\Gamma(\mathrm{T}_{G/S}(M)/G)\) and \(\mathrm{Hom}(G, \underline{\mathrm{Lie}}(G/S,M))\), the isomorphism defined above respects the operations of G. In particular the sections of \(\mathrm{T}_{G/S}(M)\) invariant under right translation correspond in this isomorphism to the constant morphisms from G to \(\underline{\mathrm{Lie}}(G/S,M)\) (i.e. those factoring through the projection \(G \to S\)) or again to the elements of \(\underline{\mathrm{Lie}}(G/S,M)(S)\). In other words:</p>
+<p></p>
+<div class="thm thm-plain proposition" id="II.4.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.2</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>The map \(\underline{\mathrm{Lie}}(G/S,M)(S) \to \Gamma(\mathrm{T}_{G/S}(M)/G)\) which associates to \(X \in \underline{\mathrm{Lie}}(G/S,M)(S)\) the section \(x \mapsto X\cdot x\) is an isomorphism of \(\underline{\mathrm{Lie}}(G/S,M)(S)\) onto the part of \(\Gamma(\mathrm{T}_{G/S}(M)/G)\) formed by the sections invariant under right translation.</p></div>
+</div>
+<p>Taking <a class="ref" href="#II.3.12">3.12, corollary</a> into account, one obtains:</p>
+<p><small><sup>(*)</sup> The statements 4.1.2, 4.1.3 and 4.1.4 are obtained more simply by remarking that the automorphisms of G invariant under right translations are the left translations.</small></p>
+<div class="thm thm-plain proposition" id="II.4.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>There exists an isomorphism, functorial in G, between the set \(\underline{\mathrm{Lie}}(G/S,M)(S)\) and the set of \(\mathrm{I}_S(M)\)-endomorphisms of \(G_{\mathrm{I}_S(M)}\) inducing the identity on G and commuting with the right translations of G.</p></div>
+</div>
+<p>Now taking 3.13 into account:</p>
+<div class="thm thm-plain theoreme" id="II.4.1.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.1.4</span> <sup>(*)</sup></div>
+  <div class="thm-body"><p>Let G be a group functor over S satisfying (E) with respect to S. The group \(\underline{\mathrm{Lie}}(G/S,M)(S)\) is identified, functorially in G, with the group of \(\mathrm{I}_S(M)\)-automorphisms of \(G_{\mathrm{I}_S(M)}\) inducing the identity on G and commuting with right translations.</p></div>
+</div>
+<p>One thus recovers (in the case \(M = \mathscr{O}_S\)) one of the classical definitions of the Lie algebra of a group.</p>
+<h3 id="II.4.2">4.2.</h3>
+<p>Before going further, let us establish some new corollaries to 3.11. We saw in loc. cit. that one has a canonical isomorphism:
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{Y/S}(X, \mathrm{T}_{Y/S}(M));
+\]
+suppose that Y is a group; one then has \(\mathrm{T}_{Y/S}(M) = \underline{\mathrm{Lie}}(Y/S,M)\cdot Y = \underline{\mathrm{Lie}}(Y/S,M)_Y\); from this results an isomorphism
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+\]</p>
+<div class="thm thm-plain proposition" id="II.4.2.prop">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Let \(u : X \to Y\) be a morphism of S-groups. One has a functorial isomorphism
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<p>(\(\mathrm{Z}^1_S\) denotes the "functor of crossed homomorphisms" defined in a manner analogous to the functor \(\underline{\mathrm{Hom}}\). One lets X operate on \(\underline{\mathrm{Lie}}(Y/S,M)\) by the morphism
+\[
+X \xrightarrow{\ u\ } Y \xrightarrow{\ \mathrm{Ad}\ } \underline{\mathrm{Aut}}_{S\text{-gr.}}(\underline{\mathrm{Lie}}(Y/S,M)).)
+\]</p>
+<p>This follows from the isomorphism
+\[
+\mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{(Y/S)\text{-gr.}}(X, \underline{\mathrm{Lie}}(Y/S,M)\cdot Y)
+\]
+and from the well-known identification of the sections of a semi-direct product with the cocycles of the quotient in the kernel (see for example <a class="ref" href="#III.1.2.2">III, 1.2.2</a>).</p>
+<p>Applying 3.10, Corollary 1, one deduces:</p>
+<div class="thm thm-plain corollaire" id="II.4.2.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>If Y/S satisfies (E), one has functorial isomorphisms:
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Isom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.2.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>If X/S satisfies (E), one has functorial isomorphisms
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{S\text{-gr.}}(X)/S, M) \xrightarrow{\ \sim\ } \mathrm{Z}^1_S(X, \underline{\mathrm{Lie}}(X/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.2.cor3">
+  <div class="thm-head"><span class="thm-name">Corollary 3</span></div>
+  <div class="thm-body"><p>If Y is commutative, one has a functorial isomorphism
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{S\text{-gr.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{S\text{-gr.}}(X, \underline{\mathrm{Lie}}(Y/S,M)).
+  \]</p></div>
+</div>
+<h3 id="II.4.3">4.3.</h3>
+<p>Let us now consider the case where X and Y are \(\mathscr{O}_S\)-modules. If Y is an \(\mathscr{O}_S\)-module, the functor \(\underline{\mathrm{Lie}}(Y/S,M)\) is equipped with a structure of \(\mathscr{O}_S\)-module deduced from that of Y. Equipped with this structure, it will provisionally be denoted \(\underline{\mathrm{Lie}}'(Y/S,M)\).</p>
+<p>When Y/S satisfies (E), we shall always denote by \(\underline{\mathrm{Lie}}(Y/S,M)\) the functor \(\underline{\mathrm{Lie}}(Y/S,M)\) equipped with the \(\mathscr{O}_S\)-module structure defined for every functor satisfying (E). We know that the abelian group structures of \(\underline{\mathrm{Lie}}(Y/S,M)\) and \(\underline{\mathrm{Lie}}'(Y/S,M)\) coincide, but it is not a priori the same for the module structures (see a counterexample in Section <a class="ref" href="#II.6">6</a>).</p>
+<p>One has as an immediate consequence of the preceding corollary:</p>
+<div class="thm thm-plain proposition" id="II.4.3.prop">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p>One has a functorial isomorphism:
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X, \underline{\mathrm{Lie}}'(Y/S,M)).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.3.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>If X/S satisfies (E), one has functorial isomorphisms:
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(X)/S, M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(X, \underline{\mathrm{Lie}}'(X/S,M)).
+  \]</p></div>
+</div>
+<p>Before continuing in this direction, let us examine more closely the relations between Y, \(\underline{\mathrm{Lie}}(Y/S)\) and \(\underline{\mathrm{Lie}}'(Y/S)\). Let us first remark that \(\underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) = \underline{\mathrm{Lie}}'(\mathscr{O}_S/S,M) = \mathbf{W}(M)\) (<a class="ref" href="#I.4.6">I, 4.6</a>) and that one therefore has a canonical isomorphism
+\[
+d : \mathscr{O}_S \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(\mathscr{O}_S/S).
+\]
+Now let F be an \(\mathscr{O}_S\)-module. For every \(S'\) over S, one has a dihomomorphism,
+\[
+F(S) \longrightarrow F(S') \qquad \mathbf{O}(S) \longrightarrow \mathbf{O}(S'),
+\]
+whence a morphism of \(\mathbf{O}(S')\)-modules
+\[
+F(S) \otimes_{\mathbf{O}(S)} \mathbf{O}(S') \longrightarrow F(S').
+\]
+In particular, for \(S' = \mathrm{I}_S(M)\), one deduces morphisms functorial in M
+\[
+F(S) \otimes_{\mathbf{O}(S)} \mathrm{T}_{\mathscr{O}_S/S}(M)(S) \longrightarrow \mathrm{T}_{F/S}(M)(S),
+\]
+which, letting S vary, one may write
+\[
+F \otimes_{\mathscr{O}_S} \mathrm{T}_{\mathscr{O}_S/S}(M) \longrightarrow \mathrm{T}_{F/S}(M).
+\]
+These morphisms are functorial in M, hence compatible with the projections of the tangent bundles onto their bases. They then define morphisms
+\[
+F \otimes_{\mathscr{O}_S} \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \longrightarrow \underline{\mathrm{Lie}}(F/S,M).
+\]
+Let us remark that these last morphisms are functorial in F, and by construction respect the module structures deduced from that of F (what we have called \(\underline{\mathrm{Lie}}'(F/S,M)\) on the right-hand side). If F/S satisfies (E), since these morphisms are also functorial in M, they also respect the module structures deduced from that of M by means of the condition (E), that is, those denoted \(\underline{\mathrm{Lie}}\).</p>
+<p>Let us note finally that by tensoring with \(d : \mathscr{O}_S \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(\mathscr{O}_S/S)\), one deduces a </p>
+<p>morphism
+\[
+F \xrightarrow{\ \sim\ } F\otimes_{\mathscr{O}_S}\underline{\mathrm{Lie}}(\mathscr{O}_S/S) \longrightarrow \underline{\mathrm{Lie}}(F/S)
+\]
+also denoted \(d : F \to \underline{\mathrm{Lie}}(F/S)\).</p>
+<div class="thm thm-remark definition" id="II.4.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>We say that F is a <em>good</em> \(\mathscr{O}_S\)-module if the morphisms
+  \[
+  F\otimes \mathrm{T}_{\mathscr{O}_S/S}(M) \longrightarrow \mathrm{T}_{F/S}(M)
+  \]
+  are isomorphisms.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.4.4.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body">
+  <p>If F is good, then: (i) F/S satisfies (E), (ii) \(\underline{\mathrm{Lie}}(F/S,M) = \underline{\mathrm{Lie}}'(F/S,M)\), (iii) \(d : F \to \underline{\mathrm{Lie}}(F/S)\) is an isomorphism of \(\mathscr{O}_S\)-modules.</p>
+  <p>Indeed:</p>
+  <p>(i) It suffices to check that \(\underline{\mathrm{Lie}}(F/S,M\oplus N) \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(F/S,M)\times_S \underline{\mathrm{Lie}}(F/S,N)\). Now if F is good, \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \to \underline{\mathrm{Lie}}(F/S,M)\) is an isomorphism. It only remains to remark that the property to be proved is true for \(\mathscr{O}_S\) and that \(\underline{\mathrm{Lie}}(\mathscr{O}_S/S,M)\) is isomorphic to the product of a finite number of copies of \(\mathscr{O}_S\), hence \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M)\) isomorphic to the corresponding product of copies of F.</p>
+  <p>(ii) The isomorphism \(F\otimes \underline{\mathrm{Lie}}(\mathscr{O}_S/S,M) \to \underline{\mathrm{Lie}}(F/S,M)\) respects the two module structures defined above, but they are the same on the left-hand side.</p>
+  <p>(iii) d is the composite of two isomorphisms.</p>
+  </div>
+</div>
+<p><em>Examples</em> of good \(\mathscr{O}_S\)-modules: for every quasi-coherent \(\mathscr{O}_S\)-Module \(\mathscr{E}\), the \(\mathscr{O}_S\)-modules \(\mathbf{V}(\mathscr{E})\) and \(\mathbf{W}(\mathscr{E})\) defined in <a class="ref" href="#I.4.6">I, 4.6</a> are good.</p>
+<div class="thm thm-plain proposition" id="II.4.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>Let F be a good \(\mathscr{O}_S\)-module. One has a functorial isomorphism
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S, M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \underline{\mathrm{Lie}}(F/S,M))
+  \]
+  which respects the \(\mathscr{O}_S\)-module structures. In particular, one has an isomorphism of \(\mathscr{O}_S\)-modules
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \xrightarrow{\ \sim\ } \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F).
+  \]</p></div>
+</div>
+<p>This follows immediately from 4.3 and from (i), (ii), (iii).</p>
+<p>Let us then set the following definition:</p>
+<div class="thm thm-remark definition" id="II.4.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body"><p>We say that the group functor G over S is <em>good</em> if G satisfies the condition (E) with respect to S and if \(\underline{\mathrm{Lie}}(G/S)\) is a good \(\mathscr{O}_S\)-module.</p></div>
+</div>
+<p><em>Example</em>. — If G is representable, it is good: G satisfies (E) and \(\underline{\mathrm{Lie}}(G/S)\) is of the form \(\mathbf{V}(\mathscr{E})\), hence good.</p>
+<div class="thm thm-plain theoreme" id="II.4.7">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>If F is a good \(\mathscr{O}_S\)-module, the S-group \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) is good.</p></div>
+</div>
+<p>In any case one has an isomorphism
+\[
+\mathrm{T}_{\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \mathrm{T}_{F/S}(M))
+\]
+if F/S satisfies (E) and if one equips \(\mathrm{T}_{F/S}(M)\) with the \(\mathscr{O}_S\)-module structure deduced from that of F. If F is good, then it satisfies (E) and one has isomorphisms 
+\[
+\underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, \mathrm{T}_{F/S}(M)) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-mod.}}(F, F\otimes \mathrm{T}_{\mathscr{O}_S/S}(M)).
+\]
+It follows first of all that \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) satisfies (E) with respect to S. One has on the other hand
+\[
+\underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \simeq \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+\]
+and this last module is good if F is good (for \(\mathrm{T}_{\mathscr{O}_S/S}(M)\) is "free of finite type" over \(\mathscr{O}_S\)).</p>
+<p>Now let G be an S-group and F a <em>good</em> \(\mathscr{O}_S\)-module. Suppose given a linear representation of G in F, that is (<a class="ref" href="#I.4.7.1">I, 4.7.1</a>), a morphism of S-groups
+\[
+\rho : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F).
+\]
+One deduces from it by 4.5 a morphism
+\[
+\rho' : \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+\]
+which (if G/S satisfies (E)) is a morphism of \(\mathscr{O}_S\)-modules.</p>
+<p>Let in particular G be a <em>good</em> S-group. Then \(\underline{\mathrm{Lie}}(G/S)\) is a good \(\mathscr{O}_S\)-module, and one has a morphism of S-groups
+\[
+\mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S)).
+\]
+One deduces from it by the preceding construction a morphism of \(\mathscr{O}_S\)-modules
+\[
+\mathrm{ad} : \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S)),
+\]
+or, what amounts to the same, a bilinear morphism:
+\[
+\underline{\mathrm{Lie}}(G/S) \times_S \underline{\mathrm{Lie}}(G/S) \longrightarrow \underline{\mathrm{Lie}}(G/S),
+\]
+which will be denoted \((x,y) \mapsto [x,y] = \mathrm{ad}(x)\cdot y\) (where x and y denote two arbitrary elements of \(\underline{\mathrm{Lie}}(G/S)(S') = \underline{\mathrm{Lie}}(G_{S'}/S')(S')\)). If G is commutative, then \([x,y]=0\).</p>
+<p>One may give an equivalent definition of the bracket as follows: let us first remark that it suffices to do so for \(x,y \in \underline{\mathrm{Lie}}(G/S)(S)\). Let us next remark that there is a canonical isomorphism \(\mathrm{I}_S\times_S \mathrm{I}_S \simeq \mathrm{I}_{\mathrm{I}_S}\); to avoid confusion, let us denote by I and \(I'\) two copies of \(\mathrm{I}_S\). One then has a commutative diagram
+\[
+\xymatrix{
+I\times I' \ar[r] \ar[d] &amp; I \ar[d] \\
+I' \ar[r] &amp; S
+}
+\]
+the two arrows starting from \(I\times I'\) identifying it with the scheme of dual numbers over I or over \(I'\). From this results a commutative diagram of groups (where we write \(\mathrm{L} = \underline{\mathrm{Lie}}(G/S)\)):</p>
+<p>
+\[
+\xymatrix{
+&amp; &amp; 1 \ar[d] &amp; 1 \ar[d] &amp; \\
+&amp; &amp; \mathrm{L}(I) \ar[d] &amp; \mathrm{L}(S) \ar[d] &amp; \\
+1 \ar[r] &amp; \mathrm{L}(I') \ar[r] &amp; G(I\times I') \ar[r] \ar[d] &amp; G(I') \ar[r] \ar[d] &amp; 1 \\
+1 \ar[r] &amp; \mathrm{L}(S) \ar[r] &amp; G(I) \ar[r] \ar[d] &amp; G(S) \ar[r] \ar[d] &amp; 1 \\
+&amp; &amp; 1 &amp; 1 &amp;
+}
+\]</p>
+<p>The ninth piece of the puzzle is none other than \(\underline{\mathrm{Lie}}(\mathrm{L}/S)(S)\). If G is <em>good</em>, this is \(\mathrm{L}(S)\) and one thus has a commutative diagram in which the rows and columns are exact sequences of groups and in which the five \(\mathrm{L}(\ )\) are commutative:
+\[
+\xymatrix{
+z\in \mathrm{L}(S) \ar[r] \ar[d] &amp; \mathrm{L}(I) \ar[r] \ar[d] &amp; \mathrm{L}(S) \ni x \ar[d] \\
+\mathrm{L}(I') \ar[r] \ar[d] &amp; G(I\times I') \ar[r] \ar[d] &amp; G(I') \ar[d] \\
+y\in \mathrm{L}(S) \ar[r] &amp; G(I) \ar[r] &amp; G(S)
+}
+\]</p>
+<p>Now in such a diagram, if one takes two elements x and y as indicated, and lifts them arbitrarily to \(x'\) and \(y'\) in \(G(I\times I')\), the commutator \(x'y'x'^{-1}y'^{-1}\) of the two elements obtained does not depend on the chosen liftings and is the image of an element z as indicated. The reader will check that one has \(z = [x,y]\) <sup>(*)</sup>.</p>
+<p><small><sup>(*)</sup> The editor acknowledges, at Gabriel's request, that the exercise is not immediate; this is moreover the reason why it is not in the text.</small></p>
+<p>From this construction the two following properties are apparent:</p>
+<p>(i) the bracket is "functorial in G": more precisely, \(G \mapsto \underline{\mathrm{Lie}}(G/S)\) is a functor from the category of good S-groups to the category of good \(\mathscr{O}_S\)-modules equipped with a bilinear composition law.</p>
+<p>(ii) One has \([x,y]+[y,x] = 0\): indeed the diagram is symmetric with respect to the main diagonal.</p>
+<div class="thm thm-plain proposition" id="II.4.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body"><p>Let F be a good \(\mathscr{O}_S\)-module. In the identification
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)/S) \xrightarrow{\ \sim\ } \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)
+  \]</p>
+
+  <p>\(\mathrm{Ad}(x)\cdot X\) is transformed into \(x\circ X\circ x^{-1}\) and \([X,Y]\) into \(X\circ Y - Y\circ X\).</p></div>
+</div>
+<p>Let us first consider \(\underline{\mathrm{Aut}}_{\mathscr{O}_{\mathrm{I}_S}\text{-mod.}}(F_{\mathrm{I}_S})\). An element x of this group is, by definition of base change for functors, the data, for every \(S' \to \mathrm{I}_S\), of an \(\mathbf{O}(S')\)-automorphism of \(F(S')\), say \(x_{S'}\). Now let us remark that giving an \(S' \to \mathrm{I}_S\) is equivalent to giving an \(S' \to S\) equipped with a section \(s : S' \to \mathrm{I}_{S'}\). One then sees at once that \(x_{S'}\) is determined by \(x_{\mathrm{I}_{S'}}\) and that it therefore suffices, in order to check the required formulas, to check them on the \(F(\mathrm{I}_{S'})\).</p>
+<p>Now \(F(\mathrm{I}_{S'}) = F(S')\cdot \underline{\mathrm{Lie}}(F/S)(S') = F(S')\cdot F(S')\) since F is good. Let us write \(\mathbf{O}(\mathrm{I}_{S'}) = \mathbf{O}(S')[\varepsilon]\), \(\varepsilon^2=0\). It is immediate to see that the endomorphism X of F corresponds under the given identification to the automorphism \(\mathrm{I}+\varepsilon X\) of \(F(\mathrm{I}_{S'})\). It only remains to translate the definitions in order to reduce the announced formulas to 
+\[
+x\circ(\mathrm{I}+\varepsilon X)\circ x^{-1} = \mathrm{I} + \varepsilon(x\circ X\circ x^{-1})
+\]
+and
+\[
+(\mathrm{I}+\varepsilon X)\circ(\mathrm{I}+\varepsilon' Y)\circ(\mathrm{I}+\varepsilon X)^{-1}\circ(\mathrm{I}+\varepsilon' Y)^{-1} = \mathrm{I} + \varepsilon\varepsilon'(X\circ Y - Y\circ X)
+\]
+when \(\varepsilon^2 = \varepsilon'^2 = 0\).</p>
+<div class="thm thm-plain corollaire" id="II.4.8.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>Let G be a good S-group and \(x,y,z \in \underline{\mathrm{Lie}}(G/S)(S')\). One has:
+  \[
+  [x,[y,z]] + [y,[z,x]] + [z,[x,y]] = 0.
+  \]</p></div>
+</div>
+<p>Indeed, if G is good, then \(\underline{\mathrm{Lie}}(G/S)\) is a good \(\mathscr{O}_S\)-module and the morphism of S-groups \(\mathrm{Ad} : G \longrightarrow \underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(\underline{\mathrm{Lie}}(G/S))\) gives by functoriality
+\[
+[\mathrm{ad}\,x, \mathrm{ad}\,y] = \mathrm{ad}\,x\circ \mathrm{ad}\,y - \mathrm{ad}\,y\circ \mathrm{ad}\,x = \mathrm{ad}[x,y],
+\]
+which, applied to an element z, gives the Jacobi identity.</p>
+<div class="thm thm-plain corollaire" id="II.4.8.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>Let G be a good S-group operating linearly on a good \(\mathscr{O}_S\)-module F (i.e. let F be a G-\(\mathscr{O}_S\)-module, G and F good). Then the linear map \(\rho' : \underline{\mathrm{Lie}}(G/S) \to \underline{\mathrm{End}}_{\mathscr{O}_S\text{-mod.}}(F)\) is a representation, that is, one has
+  \[
+  \rho'([x,y]) = \rho'(x)\circ \rho'(y) - \rho'(y)\circ \rho'(x).
+  \]</p></div>
+</div>
+<p></p>
+<div class="thm thm-remark scholie" id="II.4.9">
+  <div class="thm-head"><span class="thm-name">Scholium</span> <span class="thm-num">4.9</span></div>
+  <div class="thm-body"><p>To every good S-group (for example a representable one), we have associated a good \(\mathscr{O}_S\)-module \(\underline{\mathrm{Lie}}(G/S)\) functorially equipped with a bilinear map satisfying
+  \[
+  [x,y]+[y,x]=0, \qquad [x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0.
+  \]
+  We shall call \(\underline{\mathrm{Lie}}(G/S)\) equipped with this structure the "Lie algebra" of G over S (the quotation marks being justified by the fact that \(\underline{\mathrm{Lie}}(G/S)\) is not strictly speaking an \(\mathscr{O}_S\)-Lie algebra). To every linear representation of G in a good \(\mathscr{O}_S\)-module F is associated a representation of its "Lie algebra". In particular, to the adjoint representation of G is associated the adjoint representation of its "Lie algebra".</p></div>
+</div>
+<div class="thm thm-remark definition" id="II.4.10">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body"><p>A group functor G over S is said to be <em>very good</em> if it is good and if \(\underline{\mathrm{Lie}}(G/S)\) is an \(\mathscr{O}_S\)-Lie algebra (that is, if one has identically \([x,x]=0\)).</p></div>
+</div>
+<p><em>Examples of very good S-groups.</em> The group \(\underline{\mathrm{Aut}}_{\mathscr{O}_S\text{-mod.}}(F)\) for every good \(\mathscr{O}_S\)-module F. Every representable group (see below). Every good S-group admitting a monomorphism into a very good S-group, for example every good subgroup functor of a representable group, or every good S-group admitting a faithful linear representation in a good \(\mathscr{O}_S\)-module, for example every good S-group such that Ad is a monomorphism…</p>
+<h3 id="II.4.11">4.11.</h3>
+<p>Suppose now that G is a <em>group scheme</em> over S. By 4.1.4, \(\underline{\mathrm{Lie}}(G/S)(S)\) is identified with the group of right-invariant infinitesimal automorphisms of G/S, that is, by 3.14, with the group of <em>derivations of \(\mathscr{O}_G\) over \(\mathscr{O}_S\) invariant under right translation</em>. Moreover this identification respects the module structure and even the Lie algebra structure, the bracket in \(\underline{\mathrm{Lie}}(G/S)(S)\) corresponding to the bracket of derivations, as one sees by reasoning as in Proposition 4.8: one must compute the commutator of the automorphisms u and v of \(\mathscr{O}_{X_{\mathrm{I}_S\times \mathrm{I}_S}}\) defined by
+\[
+u = \mathrm{I}+\varepsilon d, \qquad v = \mathrm{I}+\varepsilon' d'; \qquad \varepsilon^2 = \varepsilon'^2 = 0.
+\]
+One finds immediately \(uvu^{-1}v^{-1} = \mathrm{I}+\varepsilon\varepsilon'(dd'-d'd)\).</p>
+<p>One then recovers the classical definition: \(\underline{\mathrm{Lie}}(G/S)\) is the functor which, to every \(S'\) over S, associates the \(\mathbf{O}(S')\)-Lie algebra of derivations of \(G_{S'}\) with respect to \(S'\) invariant under right translation. It follows in particular that <em>every representable group is very good</em>.</p>
+<p>Let us recall on the other hand (3.3) that \(\underline{\mathrm{Lie}}(G/S)\) is representable by the vector bundle \(\mathbf{V}(\omega^1_{G/S})\), where \(\omega^1_{G/S}\) is the inverse image under the unit section of G of the sheaf \(\Omega^1_{G/S}\) of relative differentials of G with respect to S. The preceding properties show that the \(\mathscr{O}_S\)-module \(\omega^1_{G/S}\) is identified with the sheaf of right-invariant differentials of G with respect to S, that is, the sheaf whose sections over an open subset U of S are the sections of \(\Omega^1_{G/S}\) over the inverse image of U invariant under right translation.</p>
+<p>Let us note finally that it follows from the decomposition of the tangent bundle into a semi-direct product that the \(\mathscr{O}_G\)-Module \(\Omega^1_{G/S}\) is the inverse image under the projection \(G\to S\) of the \(\mathscr{O}_S\)-Module \(\omega^1_{G/S}\). It follows for example that \(\Omega^1_{G/S}\) is locally free (resp. locally free of finite type) if \(\omega^1_{G/S}\) is, which is in particular the case <em>if S is the spectrum of a field</em> (resp. if S is the spectrum of a field and G locally of finite type over S).</p>
+<p>We have thus associated functorially to every S-<em>group scheme</em> G over S a vector bundle \(\underline{\mathrm{Lie}}(G/S)\) over S equipped with a structure of S-scheme in Lie algebras over the S-scheme of rings \(\mathscr{O}_S\). Let us recall (3.4 and 3.8) that this construction <em>commutes with finite products and with base extension</em>.</p>
+<p>Let \(\mathscr{L}ie(G/S)\) be the sheaf of sections of this vector bundle (EGA II 1.7.9). It is equipped with a structure of \(\mathscr{O}_S\)-Lie Algebra. Since this construction does not commute with base extension (in general), the Lie Algebra structure on this Module does not allow one to reconstruct the structure of scheme in Lie algebras on \(\underline{\mathrm{Lie}}(G/S)\). It is however the case when \(\omega^1_{G/S}\) is locally free of finite type (which happens</p>
+<p>in particular if G is smooth over S or if S is the spectrum of a field and G locally of finite type over S), for one then has
+\[
+\underline{\mathrm{Lie}}(G/S) = \mathbf{V}(\omega^1_{G/S}) = \mathbf{W}(\mathscr{L}ie(G/S)). \qquad (\text{I, 4.6.5, Cor.})
+\]</p>
+<p>Let us note finally that if \(G\to H\) is a monomorphism of group functors, then \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) is also a monomorphism. If G and H are representable, then \(\omega^1_{H/S}\to \omega^1_{G/S}\) is an epimorphism and \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) is a closed immersion; indeed a vectorial monomorphism of vector bundles is a closed immersion. One has in particular the following result: let \(G\to H\) be a <em>monomorphism of group schemes over S</em>; if \(\omega^1_{G/S}\) is locally free of finite type, then the corresponding morphism \(\underline{\mathrm{Lie}}(G/S)\to \underline{\mathrm{Lie}}(H/S)\) is an isomorphism of \(\underline{\mathrm{Lie}}(G/S)\) onto a submodule of \(\underline{\mathrm{Lie}}(H/S)\) which is <em>locally a direct factor</em>.</p>
+<nav class="pager"><span><a href="II-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#II-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

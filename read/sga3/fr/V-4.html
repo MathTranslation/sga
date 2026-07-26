@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 4. Passage au quotient par une prérelation d&#x27;équivalence finie et plate(démonstration d&#x27;un cas particulier) — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé V, 4. Passage au quotient par une prérelation d&#x27;équivalence finie et plate(démonstration d&#x27;un cas particulier). Théorème 4.1 Soit \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/V-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 4. Passage au quotient par une prérelation d&#x27;équivalence finie et plate(démonstration d&#x27;un cas particulier) — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé V, 4. Passage au quotient par une prérelation d&#x27;équivalence finie et plate(démonstration d&#x27;un cas particulier). Théorème 4.1 Soit \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 4. Passage au quotient par une prérelation d'équivalence finie et plate(démonstration d'un cas particulier) — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/V-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"P. Gabriel"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé V</nav>
+<main>
+<h2 id="V.4">4. Passage au quotient par une prérelation d'équivalence finie et plate<br>(démonstration d'un cas particulier)</h2>
+<div class="thm thm-plain theoreme" id="V.4.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body"><p>Soit
+\[
+\xymatrix{
+X_2 \ar@&lt;1.1ex&gt;[r]^{d_0'} \ar[r]|-{d_1'} \ar@&lt;-1.1ex&gt;[r]_{d_2'} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0
+}
+\]
+un \((\mathrm{Sch}/S)\)-groupoïde tel que \(d_1\) soit fini localement libre et que, pour tout \(x\in X_0\),
+l'ensemble \(d_0d_1^{-1}(x)\) soit contenu dans un ouvert affine de \(X_0\). Alors :</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> <p>Il existe un conoyau \((Y,p)\) de \((d_0,d_1)\) dans \((\mathrm{Sch}/S)\) ; de plus, un tel \((Y,p)\) est
+un conoyau de \((d_0,d_1)\) dans la catégorie de tous les espaces annelés.</p></li>
+<li><span class="item-label">(ii)</span> <p>p est entier, et Y est affine si \(X_0\) est affine.</p></li>
+<li><span class="item-label">(iii)</span> <p>Le morphisme \(X_1 \to X_0\times_Y X_0\) de composantes \(d_0\) et \(d_1\) est surjectif.</p></li>
+<li><span class="item-label">(iv)</span> <p>Si \((d_0,d_1)\) est un couple d'équivalence, \(X_1 \to X_0\times_Y X_0\) est un isomorphisme
+et \(p : X_0 \to Y\) est fini localement libre.</p></li>
+</ol>
+  </div>
+</div>
+<p>Il résulte évidemment de (i) que l'espace topologique sous-jacent à Y est le quotient
+de l'espace topologique sous-jacent à \(X_0\) par la relation d'équivalence définie par le
+\((\mathrm{Sch}/S)\)-groupoïde \(X_*\).</p>
+<p>Nous allons d'abord prouver ce théorème lorsque \(X_0\) est affine et que \(d_1\) est
+localement libre de rang constant n. Nous verrons ensuite comment on peut se ramener
+à ce cas particulier : Dans le cas où nous nous sommes placés, \(X_0\), \(X_1\) et \(X_2\) sont
+affines. Nous pouvons donc supposer qu'on a
+\[
+X_i = \mathrm{Spec}\ A_i \ , \qquad d_j = \mathrm{Spec}\ \delta_j \ , \qquad d_k' = \mathrm{Spec}\ \delta_k',
+\]
+les \(A_i\) étant des anneaux commutatifs, les \(\delta_j\), \(\delta_k'\) des homomorphismes d'anneaux.
+On peut alors remplacer le diagramme (0,1,2) par le suivant</p>
+<p>(0,1,2)*</p>
+<p>\[
+\xymatrix{
+A_2 &amp; A_1 \ar@&lt;1.1ex&gt;[l]_{\delta_0'} \ar[l]|-{\delta_1'} \ar@&lt;-1.1ex&gt;[l]^{\delta_2'} \\
+A_1 \ar[u] &amp; A_0 \ar@&lt;0.6ex&gt;[l]_{\delta_0} \ar@&lt;-0.6ex&gt;[l]^{\delta_1} \ar[u]
+}
+\]
+où les deux carrés de gauche sont cocartésiens.</p>
+<p>Désignons par B le sous-anneau de \(A_0\) formé des \(a\in A_0\) tels que \(\delta_0(a) = \delta_1(a)\).</p>
+<p id="V.4.a"><!-- p.166 --><strong>a)</strong> \(A_0\) est entier sur B :</p>
+<p>Si a appartient à \(A_0\), soit
+\[
+\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a)) = \mathrm{T}^n - \sigma_1\mathrm{T}^{n-1} + \cdots + (-1)^n\sigma_n
+\]
+le polynôme caractéristique de \(\delta_0(a)\) lorsqu'on considère \(A_1\) comme algèbre sur \(A_0\) au
+moyen de l'homomorphisme \(\delta_1\) (cf. Bourbaki, <em>Alg.</em> VIII, § 12 et <em>Alg. comm.</em> II, § 5,
+exercice 9). Comme les carrés de gauche de (0,1,2)* sont cocartésiens, on a
+\[
+\delta_0(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \mathrm{P}_{\delta_2'}(\mathrm{T},\delta_0'\delta_0(a)) \qquad\text{et}\qquad
+\delta_1(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \mathrm{P}_{\delta_2'}(\mathrm{T},\delta_1'\delta_0(a)).
+\]
+Comme \(\delta_0'\delta_0 = \delta_1'\delta_0\), on a
+\[
+\delta_0(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \delta_1(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a)))
+\]
+c'est-à-dire \(\delta_0(\sigma_i) = \delta_1(\sigma_i)\) pour tout i. Hamilton-Cayley nous enseigne d'autre part
+qu'on a
+\[
+\delta_0(a)^n - \delta_1(\sigma_1)\delta_0(a)^{n-1} + \cdots + (-1)^n\delta_1(\sigma_n) = 0.
+\]
+Comme \(\delta_1(\sigma_i)\) est égal à \(\delta_0(\sigma_i)\), on a aussi
+\[
+\delta_0(a)^n - \delta_0(\sigma_1)\delta_0(a)^{n-1} + \cdots + (-1)^n\delta_0(\sigma_n) = 0,
+\]
+d'où
+\[
+a^n - \sigma_1a^{n-1} + \cdots + (-1)^n\sigma_n = 0,
+\]
+car il existe un homomorphisme \(\tau : A_1 \to A_0\) tel que \(\tau\delta_0 = \mathrm{id}_{A_0}\), donc \(\delta_0\) est injectif.
+Il s'ensuit que \(A_0\) est entier sur B.</p>
+<p id="V.4.b"><strong>b)</strong> Considérons maintenant deux idéaux premiers x et y de \(A_0\). Nous allons montrer
+que l'égalité \(x\cap B = y\cap B\) entraîne l'existence d'un idéal premier z de \(A_1\) tel que
+\(x = d_0(z)\) et \(y = d_1(z)\) :</p>
+<p>En effet, si l'assertion n'était pas vraie, x serait distinct de \(\delta_0^{-1}(t)\) pour tout idéal
+premier t de \(A_1\) tel que \(\delta_1^{-1}(t) = y\). Pour un tel t on aurait
+\(\delta_0^{-1}(t)\cap B = \delta_1^{-1}(t)\cap B = y\cap B = x\cap B\), d'où il résulterait grâce à
+Cohen-Seidenberg que x ne serait contenu dans aucun \(\delta_0^{-1}(t)\) (car il y a au plus n idéaux
+premiers t de \(A_1\) tels que \(\delta_1^{-1}(t) = y\)) ; il y aurait donc un \(a\in x\) qui
+n'appartiendrait à aucun \(\delta_0^{-1}(t)\) ; par conséquent, \(\delta_0(a)\) n'appartiendrait à aucun de ces
+t de sorte que la norme \(\mathrm{N}_{\delta_1}(\delta_0(a))\) n'appartiendrait pas à y (on calcule cette norme
+en considérant \(A_1\) comme algèbre sur \(A_0\) au moyen de l'homomorphisme \(\delta_1\) ; on a
+\(\mathrm{N}_{\delta_1}(\delta_0(a)) = \sigma_n\) avec les notations de a)). Or cette norme appartiendrait à
+\(B\cap x = B\cap y\), d'où la contradiction.</p>
+<p id="V.4.c"><strong>c)</strong> <em>Démonstration de (i) :</em></p>
+<p>Posons \(Y = \mathrm{Spec}\ B\) et \(p = \mathrm{Spec}\ i\), où i est l'inclusion de B dans \(A_0\). Nous allons
+d'abord montrer que \((Y,p)\) est un conoyau de \((d_0,d_1)\) dans la catégorie de tous les
+espaces annelés : il résulte en effet de b) que l'ensemble sous-jacent à \(\mathrm{Spec}\ B\) est obtenu
+à partir de l'ensemble sous-jacent à \(X_0\) en identifiant les points x et y tels qu'il existe
+\(z\in X_1\) avec \(d_1z = y\), \(d_0z = x\). De plus, comme i est entier, \(p = \mathrm{Spec}\ i\) est fermé
+de sorte que Y est muni de la topologie quotient de celle de \(X_0\). Il résulte enfin du choix
+de B et du fait que p, \(d_0\) et \(d_1\) sont affines, que la suite canonique de faisceaux
+d'anneaux
+<!-- p.167 -->
+\[
+\xymatrix{
+\mathscr{O}_Y \ar[r] &amp; p_*(\mathscr{O}_{X_0}) \ar@&lt;0.6ex&gt;[r]^{p_*(\delta_0)} \ar@&lt;-0.6ex&gt;[r]_{p_*(\delta_1)} &amp; p_*(d_{0*}(\mathscr{O}_{X_1})) = p_*(d_{1*}(\mathscr{O}_{X_1}))
+}
+\]
+est exacte, c.q.f.d.</p>
+<p>Il reste à montrer que \((Y,p)\) est aussi le conoyau de \((d_0,d_1)\) dans la catégorie des
+schémas (plus généralement dans celle des espaces annelés en anneaux locaux) : soit
+donc \(q : X_0 \to Z\) un morphisme de schémas tel que \(qd_0 = qd_1\). D'après ce qui précède,
+il y a un morphisme d'espaces annelés \(r : Y \to Z\) et un seul tel que \(q = rp\). Il s'agit
+de montrer que, pour tout \(y\in Y\), l'homomorphisme \(\mathscr{O}_{r(y)} \to \mathscr{O}_y\) induit par r est
+local. Cela résulte de ce que p est surjectif, donc de ce que y est de la forme \(p(x)\) et de
+ce que les homomorphismes \(\mathscr{O}_{q(x)} \to \mathscr{O}_x\) et \(\mathscr{O}_y \to \mathscr{O}_x\) induits par p et q sont
+locaux.</p>
+<p id="V.4.d"><strong>d)</strong> <em>Démonstration de (ii) :</em> Résulte de a) et c).</p>
+<p id="V.4.e"><strong>e)</strong> <em>Démonstration de (iii) :</em></p>
+<p>Rappelons qu'on désigne par \(\underline{P}\) l'ensemble sous-jacent à un schéma P, par
+\(\underline{d} : \underline{P} \to \underline{Q}\) l'application induite par un morphisme \(d : P \to Q\).</p>
+<p>On peut alors traduire b) en disant que l'application
+\[
+\underline{d_0}\boxtimes\underline{d_1} : \underline{X_1} \longrightarrow \underline{X_0}\times_{\underline{Y}}\underline{X_0}
+\]
+de composantes \(\underline{d_0}\) et \(\underline{d_1}\) est surjective ; or cette application se factorise comme suit
+\[
+\underline{X_1} \xrightarrow{\ \underline{d_0\boxtimes d_1}\ } \underline{X_0\times_Y X_0} \xrightarrow{\ q\ } \underline{X_0}\times_{\underline{Y}}\underline{X_0}
+\]
+q étant l'application canonique ; l'image de \(d_0\boxtimes d_1\) contient donc tous les points v
+de \(X_0\times_Y X_0\) tels que \(\{v\} = q^{-1}(q(v))\). Cette dernière condition<sup>(1)</sup> sera réalisée
+en particulier si v est <em>rationnel au-dessus de Y</em>, c'est-à-dire si le corps résiduel \(\kappa(v)\)
+de v s'identifie au corps résiduel \(\kappa(w)\) de l'image w de v dans Y.</p>
+<p>Si \(v\in X_0\times_Y X_0\) n'est pas rationnel au-dessus de Y, soit toujours w l'image de v
+dans Y ; il existe alors un anneau local C de radical \(\mathfrak{m}\) et un homomorphisme local
+et plat \(f : \mathscr{O}_w \to C\) tel que \(C/\mathfrak{m}\) soit isomorphe à \(\kappa(v)\) comme \(\kappa(w)\)-algèbre. Si
+on pose \(Y' = \mathrm{Spec}\ C\) et si \(\pi : Y' \to Y\) est le morphisme induit par f, il est clair que
+la projection canonique de \((X_0\times_Y X_0)\times_Y Y'\) dans \(X_0\times_Y X_0\) envoie sur v un point
+\(v'\) de \((X_0\times_Y X_0)\times_Y Y'\) qui est rationnel au-dessus de \(Y'\). Comme
+\((X_0\times_Y X_0)\times_Y Y'\) s'identifie à \((X_0\times_Y Y')\times_{Y'}(X_0\times_Y Y')\) et que les raisonnements
+faits ci-dessus restent valables après le changement de base \(\pi : Y' \to Y\), \(v'\) est
+l'image d'un élément \(u'\in X_1\times_Y Y'\) par le morphisme déduit de \(d_0\boxtimes d_1\) par
+changement de base. Si u est l'image de \(u'\) dans \(X_1\), on a bien \(v = (d_0\boxtimes d_1)(u)\),
+c.q.f.d.</p>
+<p id="V.4.f"><strong>f)</strong> <em>Démonstration de (iv) :</em></p>
+<p>Il suffit de montrer que, pour tout idéal premier \(\mathfrak{p}\) de B, l'homomorphisme
+\((A_0)_{\mathfrak{p}}\otimes_{B_{\mathfrak{p}}}(A_0)_{\mathfrak{p}} \to (A_1)_{\mathfrak{p}}\) de composantes \(\delta_{0\mathfrak{p}}\) et \(\delta_{1\mathfrak{p}}\) est bijectif.
+Autrement dit, il est loisible de supposer B local. Il résulte alors de b) que \((A_0)_{\mathfrak{p}}\) est
+semi-local ; en effet, si \(\mathfrak{m}\) est un idéal maximal de \((A_0)_{\mathfrak{p}}\), les autres idéaux maximaux
+sont de la forme \(\delta_0^{-1}(\mathfrak{n})\), où \(\mathfrak{n}\)
+<span class="footnote"><sup>(1)</sup> N.D.E. : Noter la permutation des pages dans le Lecture Notes 151, l'ordre réel est
+265-266-268-269-267-270-271.</span></p>
+<p><!-- p.168 -->parcourt les idéaux premiers de \(A_1\) tels que \(\delta_1^{-1}(\mathfrak{n}) = \mathfrak{m}\) ; l'assertion résulte donc
+de ce qu'il y a au plus \(n = [A_1 : A_0]\) idéaux premiers \(\mathfrak{n}\). Quitte à faire un changement
+de base fidèlement plat, on peut aussi supposer que le corps résiduel de B est infini
+de sorte qu'on peut utiliser le lemme suivant :</p>
+<div class="thm thm-plain lemme" id="V.4.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Soient B un anneau local de corps résiduel infini, A un anneau semi-
+local et \(i : B \to A\) un homomorphisme qui envoie l'idéal maximal \(\mathfrak{n}\) de B dans le radical
+\(\mathfrak{r}\) de A. Soient M un A-module libre de rang n et N un B-sous-module de M qui
+engendre M en tant que A-module. Alors N contient une base de M sur A.</p></div>
+</div>
+<p>On rappelle en effet qu'une suite \(m_1,\ldots,m_n\) d'éléments de M est une A-base de
+M si et seulement si les images canoniques de \(m_1,\ldots,m_n\) dans \(M/\mathfrak{r}M\) forment une
+base de \(M/\mathfrak{r}M\) sur \(A/\mathfrak{r}\). On peut donc remplacer M par \(M/\mathfrak{r}M\), N par
+\(N/(N\cap\mathfrak{r}M)\), A par \(A/\mathfrak{r}\) et B par \(B/\mathfrak{m}\). Dans ce cas le lemme est facile (si A est
+un produit de corps \(K_1\times\cdots\times K_r\), on peut identifier M au module
+\(K_1^n\times\cdots\times K_r^n\) ; si \(x_j\) est alors un élément de N dont la j-ième composante dans
+\(K_1^n\times\cdots\times K_r^n\) n'est pas nulle, montrer qu'une combinaison linéaire x des \(x_j\) à
+coefficients dans B a toutes ses composantes non nulles ; remplacer ensuite M par
+\(M/Ax\) et procéder par récurrence sur n).</p>
+<p>Nous appliquons le lemme précédent dans la situation suivante : \(B = B\), \(A = A_0\),
+i est l'inclusion de B dans \(A_0\), \(M = A_1\) considéré comme \(A_0\)-module au moyen de
+l'homomorphisme \(\delta_1\), \(N = \delta_0(A_0)\) : en effet, comme \(d_0\boxtimes d_1 : X_1 \to X_0\times_Y X_0\) est
+un monomorphisme, l'homomorphisme \(A_0\otimes_B A_0 \to A_1\) de composantes \(\delta_0\) et \(\delta_1\)
+est surjectif ; cela signifie justement que \(\delta_0(A_0)\) engendre le \(A_0\)-module \(A_1\).</p>
+<p>Soient donc \(a_1,\ldots,a_n\) des éléments de \(A_0\) tels que \(\delta_0(a_1),\ldots,\delta_0(a_n)\) forment
+une base de \(A_1\) sur \(A_0\). Si nous montrons que \(a_1,\ldots,a_n\) est une base de \(A_0\) sur B,
+il s'ensuivra que l'homomorphisme \(A_0\otimes_B A_0 \to A_1\) applique la base
+\((1\otimes a_i)_{1\leqslant i\leqslant n}\) sur la base \((\delta_0(a_i))_{1\leqslant i\leqslant n}\), donc est bijectif. Par conséquent,
+si \(\varepsilon : \mathbb{Z}^n \to A_0\) est l'homomorphisme de groupes abéliens qui envoie la base naturelle
+de \(\mathbb{Z}^n\) sur \(a_1,\ldots,a_n\), il suffit de prouver que l'application \(B\otimes_{\mathbb{Z}}\mathbb{Z}^n \to A_0\) de
+composantes i et \(\varepsilon\) est bijective. Or le diagramme (0,1,2)* considéré au début de cette
+preuve, induit le diagramme commutatif
+\[
+\xymatrix{
+A_2 &amp; A_1 \ar@&lt;1.1ex&gt;[l]_{\delta_0'} \ar[l]|-{\delta_1'} \ar@&lt;-1.1ex&gt;[l]^{\delta_2'} \\
+A_1\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar[u]^{u_2} &amp; A_0\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar@&lt;0.6ex&gt;[l]^{\delta_0\otimes\mathbb{Z}^n} \ar@&lt;-0.6ex&gt;[l]_{\delta_1\otimes\mathbb{Z}^n} \ar[u]_{u_1}^{\cong} \\
+&amp; B\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar[u]_{u_0} \ar[uu]_{i\otimes\mathbb{Z}^n}
+}
+\]
+où \(u_0\), \(u_1\) et \(u_2\) ont pour composantes respectivement i et \(\varepsilon\), \(\delta_1\) et \(\delta_0\varepsilon\), \(\delta_2'\) et
+\(\delta_0'\delta_0\varepsilon\). Nous savons que \(u_1\) est un isomorphisme. Comme les deux carrés de gauche
+de (0,1,2)* sont cocartésiens, \(u_2\) est bijectif. Or les deux lignes horizontales de notre
+diagramme sont exactes ; donc \(u_0\) est bijectif.</p>
+<nav class="pager"><span><a href="V-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#V-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 10. Sheaves of morphisms — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 10. Sheaves of morphisms. Proposition 10.1 Let E be a topos, X and Y two objects of E; the functor Z \mapsto \mathrm{Hom}_E(Z \times X,Y) \approx \mathrm{Hom}_{E_{/Z}}(X_Z,Y_Z) is…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IV-10.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-10.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-10.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-10.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 10. Sheaves of morphisms — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 10. Sheaves of morphisms. Proposition 10.1 Let E be a topos, X and Y two objects of E; the functor Z \mapsto \mathrm{Hom}_E(Z \times X,Y) \approx \mathrm{Hom}_{E_{/Z}}(X_Z,Y_Z) is…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IV-10.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 10. Sheaves of morphisms — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IV-10.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IV-10.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.10">10. Sheaves of morphisms</h2>
+<div class="thm thm-plain proposition" id="IV.10.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">10.1</span></div>
+  <div class="thm-body"><p>Let \(E\) be a topos, \(X\) and \(Y\) two objects of \(E\); the functor
+\(Z \mapsto \mathrm{Hom}_E(Z \times X,Y) \approx \mathrm{Hom}_{E_{/Z}}(X_Z,Y_Z)\) is representable.</p></div>
+</div>
+<p>Indeed, inductive limits are universal in \(E\) (II 4.3). The functor \(Z \mapsto Z \times X\) therefore commutes
+with inductive limits. Consequently, the functor \(Z \mapsto \mathrm{Hom}_E(Z \times X,Y)\) transforms the inductive limits of
+the argument \(Z\) into projective limits. It is therefore representable (IV 1.4 and 1.2).</p>
+<h3 id="IV.10.2">10.2.</h3>
+<p>The object representing the functor \(Z \mapsto \mathrm{Hom}_E(Z \times X,Y)\) is denoted \(\mathscr{H}om_E(X,Y)\) (or more
+simply \(\mathscr{H}om(X,Y)\)) and is called the <u>sheaf of morphisms of \(X\) into \(Y\)</u>. It is a bifunctor in \(X\)
+and \(Y\). One thus has a trifunctorial isomorphism
+\[
+(10.2.1.) \qquad \mathrm{Hom}_E(Z,\mathscr{H}om_E(X,Y)) \approx \mathrm{Hom}_E(Z \times X,Y) .
+\]
+It then follows from formula (10.2.1) that the bifunctor \((X,Y) \mapsto \mathscr{H}om(X,Y)\) transforms the inductive limits
+of the argument \(X\) (resp. the projective limits of the argument \(Y\)) into projective limits in \(E\).</p>
+<div class="thm thm-plain proposition" id="IV.10.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">10.3</span></div>
+  <div class="thm-body"><p>Let \(v : E \to E'\) be a morphism of topoi. For a variable object \(X\) of \(E\) and a
+variable object \(Y\) of \(E'\), one has a bifunctorial isomorphism.
+\[
+(10.3.1) \qquad v_* \mathscr{H}om_E(v^*Y,X) \approx \mathscr{H}om_{E'}(Y,v_*X) .
+\]</p></div>
+</div>
+<p><strong>Proof.</strong> For every object \(Z\) of \(E'\), one has a sequence of isomorphisms, functorial in all the
+arguments:
+\[
+\begin{aligned}
+\mathrm{Hom}_{E'}(Z,v_*\mathscr{H}om_E(v^*Y,X)) &amp;\approx \mathrm{Hom}_E(v^*Z,\mathscr{H}om_E(v^*Y,X)) &amp; \text{(adjunction)}\\
+\mathrm{Hom}_E(v^*Z,\mathscr{H}om_E(v^*Y,X)) &amp;\approx \mathrm{Hom}_E(v^*Z \times v^*Y,X) &amp; (10.2.1)\\
+\mathrm{Hom}_E(v^*Z \times v^*Y,X) &amp;\approx \mathrm{Hom}_E(v^*(Z \times Y),X) &amp; (v^*\text{ left exact})\\
+\mathrm{Hom}_E(v^*(Z \times Y),X) &amp;\approx \mathrm{Hom}_{E'}(Z \times Y,v_*X) &amp; \text{(adjunction)}\\
+\mathrm{Hom}_{E'}(Z \times Y,v_*X) &amp;\approx \mathrm{Hom}_{E'}(Z,\mathscr{H}om_{E'}(Y,v_*X)) &amp; (10.2.1)
+\end{aligned}
+\]
+The two sides of (10.3.1) therefore represent isomorphic functors, q.e.d.</p>
+<div class="thm thm-plain corollary" id="IV.10.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">10.4</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site, \(X\) a \(\mathcal{U}\)-presheaf on \(C\), \(Y\) a \(\mathcal{U}\)-sheaf on \(C\),
+\(\mathcal{V}\) a universe containing \(\mathcal{U}\) such that \(C\) is \(\mathcal{V}\)-small, \(\widehat{C}_{\mathcal{V}}\) the topos of \(\mathcal{V}\)-presheaves on \(C\),
+\(\widetilde{C}_{\mathcal{V}}\) the topos of \(\mathcal{U}\)-sheaves on \(C\). The presheaf \(\mathscr{H}om_{\widehat{C}_{\mathcal{V}}}(X,Y)\) is a \(\mathcal{U}\)-sheaf. Let
+\(X \to aX\) be the canonical morphism of \(X\) into its associated sheaf. The corresponding morphism
+\(\mathscr{H}om_{\widehat{C}_{\mathcal{V}}}(aX,Y) \to \mathscr{H}om_{\widehat{C}_{\mathcal{V}}}(X,Y)\) is an isomorphism. One has a canonical isomorphism
+\(\mathscr{H}om_{\widehat{C}_{\mathcal{V}}}(aX,Y) \approx \mathscr{H}om_{\widetilde{C}_{\mathcal{V}}}(aX,Y)\).</p></div>
+</div>
+<h4 id="IV.10.4.1">(10.4.1)</h4>
+<p>Suppose first that \(C\) is a small site and that \(\mathcal{V} = \mathcal{U}\). One then has a morphism of topoi:
+\(\widehat{C}_{\mathcal{U}} \to \widetilde{C}_{\mathcal{U}}\) (IV 4.8), whence (10.3.1) the assertions in this case. To pass to the general case, one remarks
+first of all that the "associated sheaf" functor does not depend on the universe (II 3.6) and that the topos of
+\(\mathcal{V}\)-sheaves on \(C\) is equivalent to the topos of \(\mathcal{U}\)-sheaves on \(\widehat{C}_{\mathcal{U}}\) (III 4 and IV 1). It therefore suffices to prove
+the following lemma:</p>
+<div class="thm thm-plain lemma" id="IV.10.4.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">10.4.2</span></div>
+  <div class="thm-body"><p>Let \(E\) be a \(\mathcal{U}\)-topos, \(\mathcal{V}\) a universe containing \(\mathcal{U}\), \(\widetilde{E}_{\mathcal{V}}\) the topos of
+\(\mathcal{V}\)-sheaves on \(E\), \(X\) and \(Y\) two objects of \(E\). There exists a canonical isomorphism
+\(\mathscr{H}om_E(X,Y) \approx \mathscr{H}om_{\widetilde{E}_{\mathcal{V}}}(X,Y)\).</p></div>
+</div>
+<h4 id="IV.10.4.3">(10.4.3)</h4>
+<p>The functor \(\varepsilon_E : E \to \widetilde{E}_{\mathcal{V}}\) is fully faithful and left exact. Consequently one has, for every
+object \(Z\) of \(E\) an isomorphism
+\[
+\mathrm{Hom}_{\widetilde{E}_{\mathcal{V}}}(\varepsilon_E Z, \varepsilon_E \mathscr{H}om_E(X,Y)) \approx \mathrm{Hom}_{\widetilde{E}_{\mathcal{V}}}(\varepsilon_E Z \times \varepsilon_E X, \varepsilon_E Y)
+\]
+But every object of \(\widetilde{E}_{\mathcal{V}}\) is an inductive limit of objects coming from \(E\), whence (10.2.1) the assertion.</p>
+<h3 id="IV.10.5">10.5.</h3>
+<p>Let \(v : E \to E'\) be a morphism of topoi. One proposes to define four bifunctorial
+morphisms.
+\[
+\begin{aligned}
+\Phi_v &amp;: v^* \mathscr{H}om(X,Y) \to \mathscr{H}om(v^*X,v^*Y) , &amp;&amp; X \text{ and } Y \text{ objects of } E' ,\\
+\Psi_v &amp;: v_* \mathscr{H}om(X,Y) \to \mathscr{H}om(v_*X,v_*Y) , &amp;&amp; X \text{ and } Y \text{ objects of } E ,\\
+\Xi_v &amp;: \mathscr{H}om(v_!X,Y) \to v_* \mathscr{H}om(X,v^*Y) , &amp;&amp; X \in \operatorname{ob} E , \ Y \in \operatorname{ob} E' ,\\
+\Lambda_v &amp;: v_!(X \times v^*Y) \to v_!(X) \times Y , &amp;&amp; X \in \operatorname{ob} E , \ Y \in \operatorname{ob} E' ,
+\end{aligned}
+\]
+where, in order to define the morphisms \(\Xi_v\) and \(\Lambda_v\), one supposes that the functor \(v^*\) inverse image under \(v\) admits a
+left adjoint \(v_!\).</p>
+<h4 id="IV.10.5.1">(10.5.1) Definition of \(\Psi_v\).</h4>
+<p>Let \(X\) be an object of \(E\). One has an adjunction morphism \(v^*v_*X \to X\), whence, for every object \(Z\) of \(E'\),
+a bifunctorial morphism \(v^*(Z \times v_*X) \to (v^*Z) \times X\). One thus has, for every object \(Y\) of \(E\), a
+trifunctorial morphism
+\[
+\mathrm{Hom}_E((v^*Z) \times X,Y) \to \mathrm{Hom}_E(v^*(Z \times v_*X),Y) .
+\]
+One deduces from it, by adjunction, a trifunctorial morphism
+\[
+\mathrm{Hom}_{E'}(Z,v_* \mathscr{H}om(X,Y)) \to \mathrm{Hom}_{E'}(Z,\mathscr{H}om(v_*X,v_*Y)) ;
+\]
+whence the morphism \(\Psi_v\).</p>
+<h4 id="IV.10.5.2">(10.5.2) Definition of \(\Lambda_v\).</h4>
+<p>For every object \(X\) of \(E\), one has an adjunction morphism \(X \to v^*v_!X\); whence, for every object \(Y\) of \(E\),
+a bifunctorial morphism \(X \times v^*Y \to v^*v_!(X) \times v^*Y \approx v^*(v_!(X) \times Y)\); whence, by adjunction, the
+morphism \(\Lambda_v\).</p>
+<h4 id="IV.10.5.3">(10.5.3) Definition of \(\Xi_v\).</h4>
+<p>Let \(X\) be an object of \(E\), \(Z\) and \(Y\) two objects of \(E'\). The morphism
+\(\Lambda_v : v_!(X \times v^*Z) \to v_!(X) \times Z\) provides a trifunctorial morphism
+\(\mathrm{Hom}_{E'}(v_!(X) \times Z,Y) \to \mathrm{Hom}_{E'}(v_!(X \times v^*Z),Y)\); whence, by adjunction, a trifunctorial morphism
+\[
+\mathrm{Hom}_{E'}(Z,\mathscr{H}om(v_!X,Y)) \to \mathrm{Hom}_{E'}(Z,v_* \mathscr{H}om(X,v^*Y)) ;
+\]
+whence the morphism \(\Xi_v\).</p>
+<h4 id="IV.10.5.4">(10.5.4). Definition of \(\Phi_v\).</h4>
+<p>The trifunctorial morphism of (10.5.3)
+\[
+\mathrm{Hom}_{E'}(v_!(Z) \times X,Y) \to \mathrm{Hom}_{E'}(v_!(Z \times v^*X),Y) ;
+\]
+where \(Z\) is an object of \(E\) and \(X\), \(Y\) are objects of \(E'\), allows one to obtain, by adjunction, a
+trifunctorial morphism,
+\[
+\mathrm{Hom}_E(Z,v^* \mathscr{H}om(X,Y)) \to \mathrm{Hom}_E(Z,\mathscr{H}om(v^*X,v^*Y)) ;
+\]
+whence a definition of the morphism \(\Phi_v\). There exists a second way to define \(\Phi_v\). Let \(X\), \(Y\), \(Z\) be three
+objects of \(E'\). The functor \(v^* : E' \to E\) provides a trifunctorial morphism
+\[
+\mathrm{Hom}_{E'}(Z \times X,Y) \to \mathrm{Hom}_E(v^*(Z) \times v^*(X),v^*y) ;
+\]
+whence, by adjunction, a trifunctorial morphism
+\[
+\mathrm{Hom}_{E'}(Z,\mathscr{H}om(X,Y)) \to \mathrm{Hom}_{E'}(Z,v_* \mathscr{H}om(v^*X,v^*Y)) .
+\]
+One thus has a bifunctorial morphism
+\[
+\mathscr{H}om(X,Y) \to v_* \mathscr{H}om(v^*X,v^*Y) ;
+\]
+whence, by adjunction, a morphism which we leave to the reader the task of verifying is indeed the morphism \(\Phi_v\)
+defined above.</p>
+<div class="thm thm-plain proposition" id="IV.10.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">10.6</span></div>
+  <div class="thm-body">
+  <p>Let \(v : E \to E'\) be a morphism of topoi.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The morphism \(\Psi_v\) (10.5.1) is an isomorphism for every object \(Y\) of \(E\) if and
+only if the adjunction morphism \(v^*v_*X \to X\) is an isomorphism. In particular, the morphism \(\Psi_v\) is
+an isomorphism for every pair of objects \((X,Y)\) if and only if the functor \(v_* : E \to E'\) is fully
+faithful, i.e. if \(v\) is an embedding of topoi.</p></li>
+  <li><span class="item-label">2)</span> <p>The following conditions are equivalent:</p>
+  <p>(i) For every pair \((X,Y)\) of objects of \(E'\), the morphism \(\Phi_v\) (10.5.4) is an isomorphism.</p>
+  <p>(ii) The functor \(v^*\) admits a left adjoint \(v_!\) and for every object \(X\) of \(E\) and every object \(Y\) of \(E'\), the
+morphism \(\Xi_v\) (10.5.3) is an isomorphism.</p>
+  <p>(iii) The functor \(v^*\) admits a left adjoint \(v_!\) and for every object \(X\) of \(E\) and for every object \(Y\) of
+\(E'\), the morphism \(\Lambda_v\) (10.5.2) is an isomorphism.</p></li>
+  </ol>
+  </div>
+</div>
+<h4 id="IV.10.6.1">(10.6.1)</h4>
+<p>The first assertion follows immediately from (10.5.1). It also follows immediately from (10.5.2.),
+(10.5.3), (10.5.4) that (iii) \(\Longleftrightarrow\) (ii) \(\Longleftrightarrow\) ((i) and the functor \(v^*\) admits a left adjoint
+\(v_!\)). It therefore remains to show that (i) implies that \(v^*\) admits a left adjoint, i.e. (IV 1.8) that (i) implies
+that \(v^*\) commutes with small products. Let \(e'\) be the final object of \(E'\) and \(I\) a small set. Since \(v^*\) is left exact,
+\(v^*(e')\) is a final object of \(E\) and since \(v^*\) commutes with inductive limits \(v^*(\coprod_I e') \approx \coprod_I v^*(e')\).
+For every object \(Y\) of \(E'\), one has \(\mathscr{H}om(\coprod_I e',Y) \approx \prod_I \mathscr{H}om(e',Y) \approx \prod_I Y\) and
+\(\mathscr{H}om(\coprod_I v^*(e'),v^*Y) \approx \prod_I \mathscr{H}om(v^*(e'),v^*Y) \approx \prod_I v^*Y\). The functorial morphism \(\Phi_v\) therefore induces
+an isomorphism \(v^* \prod_I Y \approx \prod_I v^*Y\) which one verifies is the canonical isomorphism. q.e.d.</p>
+<div class="thm thm-plain corollary" id="IV.10.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">10.7</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(Z\) an object of \(E\), \(j_Z : E_{/Z} \to E\) the localization morphism (IV 5.2),
+\(X,Y\) two objects of \(E\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>There exists a bifunctorial isomorphism
+\[
+j_Z^* \mathscr{H}om(X,Y) \approx \mathscr{H}om(j_Z^*X,j_Z^*Y) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>Let \(X'\) be an object of \(E/Z\). There exists a bifunctorial isomorphism
+\[
+\mathscr{H}om_E(j_{Z!}X',Y) \approx j_{Z*} \mathscr{H}om_{E_{/Z}}(X',j_Z^*Y) .
+\]</p></li>
+  <li><span class="item-label">3)</span> <p>Let \(Y'\) be an object of \(E/Z\). When \(Z\) is an open of \(E\), there exists a bifunctorial
+isomorphism
+\[
+j_{Z*} \mathscr{H}om(X',Y') \approx \mathscr{H}om(j_{Z*}X', j_{Z*}Y') .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Assertions 1) and 2) are proved by remarking that the morphism \(\Lambda_{j_Z}\) is an isomorphism.
+For assertion 3), it suffices to remark that \(j_{Z*}\) is fully faithful, since \(j_{Z!}\) is fully faithful
+(I 5.7. a)).</p>
+<div class="thm thm-plain corollary" id="IV.10.8">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">10.8</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(X\), \(Y\) and \(Z\) three objects of \(E\), \(j_Z : E_{/Z} \to E\) the localization
+morphism.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>One has a canonical isomorphism
+\[
+j_{Z*}j_Z^* Y \approx \mathscr{H}om(Z,Y) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>One has a canonical isomorphism
+\[
+\mathrm{Hom}_E(Z,\mathscr{H}om(X,Y)) \approx \mathrm{Hom}_{E_{/Z}}(j_Z^* X, j_Z^* Y) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Let \(e_Z\) be the final object of \(E_{/Z}\) (i.e. the object \(\mathrm{id}_Z : Z \to Z\)). It follows from (10.2.1) that one has a
+canonical isomorphism
+\[
+\mathscr{H}om_{E_{/Z}}(e_Z,j_Z^* Y) \approx j_Z^* Y ;
+\]
+whence, by (10.7.2), an isomorphism
+\[
+j_{Z*}j_Z^* Y \approx \mathscr{H}om(j_{Z!}e_Z,Y) .
+\]
+Since \(j_{Z!}e_Z = Z\), one has proved 1). Let us prove 2). From (10.7), one derives a canonical isomorphism
+\[
+\mathrm{Hom}_{E_{/Z}}(e_Z,j_Z^* \mathscr{H}om(X,Y)) \approx \mathrm{Hom}_{E_{/Z}}(j_Z^*X,j_Z^*Y) ;
+\]
+whence, by adjunction on the first side,
+\[
+\mathrm{Hom}_E(Z,\mathscr{H}om(X,Y)) \approx \mathrm{Hom}_{E_{/Z}}(j_Z^*X,j_Z^*Y) .
+\]</p>
+<nav class="pager"><span><a href="IV-9.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-11.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-10">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

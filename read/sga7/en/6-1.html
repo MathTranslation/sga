@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 1. Formal existence theorem — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 1. Formal existence theorem. Let C be a fixed category. A cofibered category A over C is, by definition, a category A together with a functor P:A\to C such that">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/6-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/6-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/6-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/6-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 1. Formal existence theorem — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 1. Formal existence theorem. Let C be a fixed category. A cofibered category A over C is, by definition, a category A together with a functor P:A\to C such that">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/6-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 1. Formal existence theorem — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/6-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"by D. S. RIM","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/6-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé VI</nav>
+<main>
+<h2 id="6.1">1. Formal existence theorem</h2>
+<p>We recall the notion of cofibered category (S.G.A.1.IV).</p>
+<p>Let \(C\) be a fixed category. A cofibered category \(A\) over \(C\) is, by definition,
+a category \(A\) together with a functor \(P:A\to C\) such that</p>
+<p><u>Ax.1.</u> For any map \(f\) in \(C\) and any object \(a\) in \(A\) with \(P(a)\) = the
+source of \(f\), there exists an \(f\)-morphism \(\alpha:a\to b\) which is cocartesian (i.e.
+for any \(f\)-morphism \(\alpha':a\to b'\) there exists a unique \(T\)-morphism \(\tau:b\to b'\)
+in \(A\) such that \(\alpha'=\tau\alpha\) where \(T\) = the target of \(f\)).</p>
+<p><u>Ax.2.</u> A composit of cocartesian morphism in \(A\) is again cocartesian.</p>
+<p>The following properties of a cofibered category \(P:A\to C\) follow immediately from the definitions:</p>
+<p>(cancellation) Let \(a\mathrel{\substack{\alpha\\[-.5ex]\rightrightarrows\\[-.5ex]\beta}}a'\) be any two cocartesian maps such that
+\(P(\alpha)=P(\beta)\). If there exists a cocartesian map \(b\xrightarrow{\gamma}a\) such that
+\(\alpha\gamma=\beta\gamma\), then \(\alpha=\beta\).</p>
+<p>(factorization) Given cocartesian maps \(a\xrightarrow{\alpha}a'\), \(a\xrightarrow{\beta}a''\), there
+exists a cocartesian map \(a'\xrightarrow{\gamma}a''\) such that \(\gamma\alpha=\beta\) if and only if there exists
+\(f:P(a')\to P(a'')\) in \(C\) such that \(fP(\alpha)=P(\beta)\). Furthermore \(\gamma\) is unique.</p>
+<p>Let \(A\) be a cofibered category over \(C\). For each object \(S\) in \(C\) we denote by
+\(A(S)\) the subcategory of \(A\) whose objects are the objects \(a\) in \(A\) such that \(P(a)=S\), and
+\[\operatorname{Hom}_{A(S)}(a,a')=\{\alpha\in\operatorname{Hom}_A(a,a')\mid P(\alpha)=\operatorname{id}_S\}.\]
+A cofibered groupoid over \(C\) is a cofibered category \(A\) over \(C\) such that \(A(S)\)
+is a groupoid for every object \(S\) in \(C\). We recall that a groupoid is a category in which every
+morphism is an isomorphism. Thus, a cofibered groupoid over \(C\) is a cofibered category \(P:A\to C\)
+such that every map in \(A\) is cocartesian. Furthermore, for every map \(\alpha\in\operatorname{Fl}(A)\),
+\(\alpha\) is an isomorphism in \(A\) if and only if \(P(\alpha)\) is an isomorphism.</p>
+<p>Throughout the rest of this section, we fix a complete noetherian local ring \(\Lambda\) with the residue
+field \(k\), and we set \(C_\Lambda\) to be the category of artinian local \(\Lambda\)-algebras with the same
+residue field \(k\), where the maps are local homomorphisms over \(\Lambda\). From 1.2 on, a cofibered groupoid
+\(A\) over \(C_\Lambda\) is always assumed to have the property that \(A(k)=\{e\}\), where \(\{e\}\) denotes
+the category in which \(\operatorname{Hom}_{\{e\}}(a,b)\) consists of one and only one element for any two objects
+\(a,b\) in \(\{e\}\). A map \(a'\xrightarrow{\alpha}a\) in \(A\) will be called simply a \(C_\Lambda\)-map if
+\(p(a')=p(a)\) and \(p(\alpha)=1_{p(a)}\). A map \(a'\xrightarrow{\alpha}a\) on \(A\) will be called
+<em>surjective</em>, by abuse of language, if \(p(\alpha):p(a')\to p(a)\) is surjective in \(C_\Lambda\).</p>
+<p id="6.1.1a"><u>Ex.1.1.\(a\)</u> Let \(F:C\to(\text{categories})\) be a functor. Define the category \(\underline F\)
+as follows: an object in \(\underline F\) is a pair \((S,a)\) where \(S\in\operatorname{ob}(C)\) and
+\(a\in\operatorname{ob}F(S)\), and a map \((S,a)\to(S',a')\) is a pair \((f,u')\) where \(f:S\to S'\) is
+a map in \(C\) and \(u':F(f)a\to a'\) is a map in \(F(S')\). Composition of two maps
+\[(S,a)\xrightarrow{(f,u')}(S',a')\xrightarrow{(g,u'')}(S'',a'')\]
+is given by \((gf,u''\cdot(F(g)u')):(S,a)\to(S'',a'')\). With respect to the functor
+\(P:\underline F\to C\) given by \((S,a)\mapsto S\), \(\underline F\) becomes a cofibered category over \(C\).
+If \(F(S)\) is a groupoid for every \(S\in\operatorname{ob}(C)\), then \(\underline F\) is a cofibered groupoid
+over \(C\). In particular, a functor \(F:C\to(\text{groups})\) yields a cofibered group, and a functor
+\(F:C\to(\mathrm{Ens})\) yields a cofibered discrete groupoid. We also note that a natural transformation
+\(\varphi:F\to G\), where \(F,G:C\to(\text{categories})\) are functors, induces a cocartesian functor
+\(\varphi:\underline F\to\underline G\) over \(C\).</p>
+<p id="6.1.1b"><u>Ex.1.1.\(b\)</u> Let \(X,Y\) be schemes over \(\Lambda\) together with a fixed isomorphism
+\(X\otimes_\Lambda k\xrightarrow{\tau}Y\otimes_\Lambda k\). Then the functor
+\(\operatorname{Isom}_{X,Y}:C_\Lambda\to(\text{groupoids})\) given by \(\operatorname{Isom}_{X,Y}(S)\) = the set
+of isomorphisms \(X\otimes_\Lambda S\xrightarrow{\sigma}Y\otimes_\Lambda S\) such that
+\(\sigma\otimes_\Lambda k=\tau\) yields a cofibered groupoid \(P:\underline{\operatorname{Isom}}_{X,Y}\to C_\Lambda\).</p>
+<p id="6.1.1c"><u>Ex.1.1.\(c\)</u> Let \(X_0\) be a fixed scheme over \(k\), and let \(M_{X_0}\) be the category consisting
+of deformations of \(X_0\) over \(C_\Lambda\) (see §4). Thus an object in \(M_{X_0}\) is a pair \((R,X)\) where
+\(R\) is in \(C_\Lambda\) and \(X\) is a deformation of \(X_0\) to \(R\). Then the functor
+\(P:M_{X_0}\to C_\Lambda\) given by \((R,X)\mapsto R\) defines a cofibered groupoid over \(C_\Lambda\).</p>
+<p id="6.1.1d"><u>Ex.1.1.\(d\)</u> For any groupoid \(X\), we denote by \([X]\) the discrete groupoid consisting of the
+isomorphism classes of objects in \(X\). If \(P:F\to C_\Lambda\) is a cofibered groupoid, we obtain a functor
+\([F]:C_\Lambda\to(\mathrm{Ens})\) given by \([F](S)=[F(S)]\), and in turn a cofibered discrete groupoid, which is,
+by abuse of notation, denoted by \([F]\).</p>
+<div class="thm definition" id="6.1.2"><div class="thm-head"><span class="thm-name">Definition 1.2.</span></div>
+<div class="thm-body"><p>A cofibered groupoid \(A\) over \(C_\Lambda\) is called semi-homogeneous if the following properties hold:</p>
+<ol class="enumerate">
+<li><span class="item-label">(1)</span> every diagram
+\[\xymatrix{a''\ar@{.&gt;}[r]\ar@{.&gt;}[d]&amp;a'\ar[d]\\a_1\ar[r]&amp;a}\]
+of solid arrows in \(A\) where \(a'\to a\) is surjective can be completed into a commutative diagram including dotted arrows.</li>
+<li><span class="item-label">(2)</span> Let \(R\times_k k[\varepsilon]\mathrel{\substack{\pi_1\\[-.5ex]\rightrightarrows\\[-.5ex]\pi_2}}R, k[\varepsilon]\) be the projection maps, where \(k[\varepsilon]\) is the ring of dual numbers over \(k\), and let
+\(a'\mathrel{\substack{\alpha\\[-.5ex]\rightrightarrows\\[-.5ex]\beta}}a\), \(b'\) be \(\pi_1\)-maps in \(A\). Then there exists a \(C_\Lambda\)-map
+\(\gamma:a'\to b'\) with \(\alpha=\beta\gamma\) if and only if \((\pi_2)_*(a')\approx(\pi_2)_*(b')\).</li>
+</ol></div></div>
+<p id="6.1.3a"><u>Remark 1.3.\(a\)</u> A reformulation of the notion in terms of 2-categories will be given later in 2.6\(b\).
+We note that if \(A\) is semi-homogeneous, then so is \([A]\), and in particular 1.2(2) entails the canonical map
+\[[A(R\times_k k[\varepsilon])]\longrightarrow[A(R)]\times[A(k[\varepsilon])]\]
+to be bijective.</p>
+<p id="6.1.3b"><u>Remark 1.3.\(b\)</u> Consider a commutative diagram
+\[\xymatrix{&amp;a'\ar[dl]_{v_1}\ar[dr]^{v_2}&amp;\\a_1\ar[dr]_{u_1}&amp;&amp;a_2\ar[dl]^{u_2}\\&amp;a&amp;}\]
+in a cofibered category \(A\) over \(C_\Lambda\). Set \(R=P(a)\), \(R'=P(a')\) and \(R_i=P(a_i)\) for
+\(i=1,2\). If we set \(a''\) to be the “direct image” under the map
+\((P(v_1),P(v_2)):R'\to R_1\times_RR_2\), we obtain a commutative diagram
+\[\xymatrix{&amp;a'\ar[ddl]_{v_1}\ar[ddr]^{v_2}\ar[d]&amp;\\&amp;a''\ar[dl]\ar[dr]&amp;\\a_1\ar[dr]_{u_1}&amp;&amp;a_2\ar[dl]^{u_2}\\&amp;a&amp;}\]
+Thus 1.2(1) can be replaced by</p>
+<p>(1)′: every diagram \(\xymatrix@C=2em{a_1\ar[dr]&amp;&amp;a_2\ar[dl]\\&amp;a&amp;}\) in \(A\) above
+\(\xymatrix@C=2em{R_1\ar[dr]&amp;&amp;R_2\ar[dl]\\&amp;R&amp;}\) in \(C_\Lambda\), where \(R_2\to R\) is surjective
+can be completed to a commutative diagram
+\[\xymatrix@C=3em{&amp;a'\ar[dl]\ar[dr]&amp;&amp;&amp;R_1\times_RR_2\ar[dl]_{\pi_1}\ar[dr]^{\pi_2}\\a_1\ar[dr]&amp;&amp;a_2\ar[dl]&amp;R_1\ar[dr]&amp;&amp;R_2\ar[dl]\\&amp;a&amp;&amp;&amp;R&amp;}\]
+where \(\pi_i\) (\(i=1,2\)) are projections.</p>
+<p id="6.1.3c"><u>Remark 1.3.\(c\)</u> If \(A\) is a semi-homogeneous cofibered groupoid over \(C_\Lambda\), then
+\([A(k[\varepsilon])]\) is canonically provided with a vector space structure over \(k\), where \(k[\varepsilon]\)
+is the ring of dual numbers over \(k\). Indeed, let \(V\) be the category of finite-dimensional vector spaces over
+\(k\). Then any functor \(H:V\to(\mathrm{Ens})\) preserving the product is canonically factored through
+\[\xymatrix{V\ar[rr]^H\ar[dr]_{\widetilde H}&amp;&amp;(\mathrm{Ens})\\&amp;\underline V\ar[ur]&amp;}\]
+where \(\underline V\to(\mathrm{Ens})\) is the forgetful functor. On the other hand, the functor
+\(G:V\to C_\Lambda\) given by \(W\mapsto k[W]=k\oplus W\), with \(W^2=0\), transforms products in \(V\) into
+fibre products over \(k\) in \(C_\Lambda\). If \(A\) is a semi-homogeneous cofibered groupoid over \(C_\Lambda\),
+then
+\[[A(k[V]\times_k k[W])]\longrightarrow[A(k[V])]\times[A(k[W])]\]
+is bijective by 1.3\(a\), and the functor \(V\mapsto[A(k[V])]\) commutes with products, hence the result.</p>
+<div class="thm definition" id="6.1.4"><div class="thm-head"><span class="thm-name">Definition 1.4.</span></div>
+<div class="thm-body"><p>(1) Let \(R\in\operatorname{ob}(C_\Lambda)\). A small extension of \(R\) in \(C_\Lambda\) is a
+surjective map \(R'\xrightarrow{f}R\) in \(C_\Lambda\) such that \((\ker f)^2=0\) and \(\ker f\simeq k\).
+In other words, \(R'\xrightarrow{f}R\) in \(C_\Lambda\) is a small extension of \(R\) if
+\[0\longrightarrow k\xrightarrow{t}R'\xrightarrow{f}R\longrightarrow0\]
+is exact for some \(t\in R'\) with \(t^2=0\).</p>
+<p>(2) Let \(A\) be a cofibered groupoid over \(C_\Lambda\), and let \(a\) be an object in \(A\). A small
+prolongation of \(a\) is an arrow \(a'\xrightarrow\alpha a\) in \(A\) such that \(P(\alpha)\) is a small extension
+in \(C_\Lambda\). An arrow \(a'\xrightarrow\alpha a\) in \(A\) will be called “versal for small prolongations of
+\(a\)” if, for every small prolongation \(a'_1\to a\) in \(A\), there exists a commutative diagram
+\[\xymatrix{a'\ar[rr]\ar[dr]_{\alpha}&amp;&amp;a'_1\ar[dl]\\&amp;a&amp;}\]</p></div></div>
+<div class="thm proposition" id="6.1.5"><div class="thm-head"><span class="thm-name">Proposition 1.5.</span></div>
+<div class="thm-body"><p>Let \(A\) be a semi-homogeneous cofibered groupoid over \(C_\Lambda\).</p>
+<p>(1) Let \(R\times_k k[\varepsilon]\mathrel{\substack{\pi_1\\[-.5ex]\rightrightarrows\\[-.5ex]\pi_2}}R,k[\varepsilon]\) be the projection maps in \(C_\Lambda\), and let \(a'\xrightarrow\alpha a\)
+be a \(\pi_1\)-map. Then there exists a map \(a\xrightarrow\beta a'\) such that \(\alpha\beta=1_a\)
+if and only if there exists a map \(a\longrightarrow(\pi_2)_*a'\).</p>
+<p>(2) Let \(R'\xrightarrow fR\) be a small extension in \(C_\Lambda\), and consider a commutative diagram
+\[\xymatrix@C=4em{&amp;a''\ar[dl]_{\alpha'}\ar[dr]^{\alpha'_1}&amp;\\a'\ar[dr]_{\alpha}&amp;&amp;a'_1\ar[dl]^{\alpha_1}\\&amp;a&amp;}
+\quad\text{above}\quad\xymatrix@C=4em{&amp;R'\times_RR'\ar[dl]\ar[dr]&amp;\\R'\ar[dr]&amp;&amp;R'\ar[dl]\\&amp;R&amp;}\]
+Define the canonical map \(\widetilde f:R'\times_RR'\longrightarrow k[\ker f]\) by
+\(\widetilde f(r'_1,r'_2)=r'_1(0)+(r'_1-r'_2)\). If there exists a map
+\(a'\longrightarrow(\widetilde f)_*(a'')\), then there exists a map \(\gamma:a'\longrightarrow a\)
+such that \(\alpha=\alpha_1\gamma\).</p></div></div>
+<p><u>Proof.</u> (1) The part “only if” is clear. Now assume that there exists a map
+\(\varphi:a\longrightarrow(\pi_2)_*a'\). If we set \(h:R\to R\times_k k[\varepsilon]\) by
+\(h=1\times P(\varphi)\), then the composite map \(R\xrightarrow hR\times_k k[\varepsilon]\xrightarrow{\pi_1}R\)
+is the identity, and therefore we get maps \(a\mathrel{\substack{\gamma\\[-.5ex]\rightleftarrows\\[-.5ex]\alpha_1}}h_*a\)
+such that \(\alpha_1\gamma=1_a\), where \(P(\gamma)=h\) and \(P(\alpha_1)=\pi_1\). On the other hand,
+\(\pi_2h=P(\varphi)\) and hence there exists a \(\pi_2\)-map \(h_*a\to(\pi_2)_*a'\). This means that
+\((\pi_2)_*(h_*a)=(\pi_2)_*a'\), and therefore by 1.2(2) we have a \(C_\Lambda\)-map
+\(u:h_*a\to a'\) such that \(\alpha u=\alpha_1\). Define \(\beta:a\to a'\) by \(\beta=u\gamma\).
+Then \(\alpha\beta=\alpha u\gamma=\alpha_1\gamma=1_a\).</p>
+<p>(2) The map \(1\times\widetilde f:R'\times_RR'\to R'\times_k k[\ker f]\) is an isomorphism compatible
+with the projections on the first factor, and \(\pi_2(1\times\widetilde f)=\widetilde f\), where
+\(\pi_2:R'\times_k k[\ker f]\to k[\ker f]\) is the projection map. We note that
+\(k[\ker f]\simeq k[\varepsilon]\) since \(R'\xrightarrow fR\) is a small extension. Therefore, if there
+exists a map \(a'\to(\widetilde f)_*a''=(\pi_2)_*[(1\times\widetilde f)_*a'']\), then by (1) above there
+exists a map \(\gamma':a'\to a''\) such that \(\alpha'_1\gamma'=1_{a'_1}\). Define \(\gamma:a'\to a\)
+by \(\gamma=\alpha'\gamma'\). We then have \(\alpha_1\gamma=\alpha\).</p>
+<div class="thm corollary" id="6.1.6"><div class="thm-head"><span class="thm-name">Corollary 1.6.</span></div><div class="thm-body">
+<p>Let \(A\) be a semi-homogeneous cofibered groupoid over \(C_\Lambda\) and consider a diagram
+\[\xymatrix{a'\ar[dr]_{\alpha}&amp;&amp;a_1\ar[dl]^{\alpha_1}\\&amp;a&amp;}\]
+in \(A\) where \(\alpha_1\) is a small prolongation. Assume that \(a\) is versal for small prolongations of
+\(e\). Then there exists a map \(a'\xrightarrow\rho a_1\) such that \(\alpha=\alpha_1\rho\) in \(A\) if and
+only if there exists a map \(f:P(a')\to P(a_1)\) such that \(P(\alpha)=P(\alpha_1)f\) in \(C_\Lambda\).</p></div></div>
+<p><u>Proof:</u> Assume that \(P(\alpha)=P(\alpha_1)f\) where \(f:P(a')\to P(a_1)\). Replacing \(a'\) by
+its direct image under \(f\), we may and shall assume that \(P(\alpha)=P(\alpha_1)\). Set \(R'=P(a_1)\),
+\(R=P(a)\). Since \(A\) is semi-homogeneous, we get a commutative diagram
+\[\xymatrix@C=4em{&amp;a''\ar[dl]_\beta\ar[dr]^{\beta_1}&amp;\\a'\ar[dr]_\alpha&amp;&amp;a_1\ar[dl]^{\alpha_1}\\&amp;a&amp;}
+\quad\text{above}\quad\xymatrix@C=4em{&amp;R'\times_RR'\ar[dl]\ar[dr]&amp;\\R'\ar[dr]&amp;&amp;R'\ar[dl]\\&amp;R&amp;}\]
+Since \(a\) is versal for small prolongations of \(e\), so is \(a'\) and therefore our statement follows from 1.5(2).</p>
+<div class="thm definition" id="6.1.7"><div class="thm-head"><span class="thm-name">Definition 1.7.</span></div><div class="thm-body"><p>
+For each object \(R\) in \(C_\Lambda\) we put \(\overline\Omega_R=M/(m_\Lambda R+M^2)\), where
+\(m_\Lambda,M\) are the maximal ideals of \(\Lambda,R\) respectively. It is a finite-dimensional vector
+space over \(k\), and \(R\mapsto\overline\Omega_R\) defines a functor \(\overline\Omega:C_\Lambda\to V\),
+where \(V\) is the category of finite-dimensional vector spaces over \(k\). If \(A\) is a cofibered category
+over \(C_\Lambda\), then the composite functor \(A\xrightarrow P C_\Lambda\to V\) is, by abuse of notation
+denoted by \(\overline\Omega\) again.</p></div></div>
+<div class="thm proposition" id="6.1.8"><div class="thm-head"><span class="thm-name">Proposition 1.8.</span></div><div class="thm-body"><p>
+Let \(A\) be a semi-homogeneous cofibered groupoid over \(C_\Lambda\). Then, given an object \(a\) in \(A\)
+versal for small prolongations of \(e\), there exists \(a'\to a\) such that</p>
+<ol class="enumerate"><li><span class="item-label">(i)</span> \(a'\) is versal for small prolongations of \(a\);</li>
+<li><span class="item-label">(ii)</span> \(p(a')\to p(a)\) is surjective, and the kernel is annihilated by the maximal ideal of \(p(a)\);</li>
+<li><span class="item-label">(iii)</span> \(\overline\Omega_{a'}\to\overline\Omega_a\) is an isomorphism.</li></ol></div></div>
+<p><u>Proof:</u> Set \(R=P(a)\) and consider an exact sequence \(0\to J\to S\to R\to0\) where \(S\) is a
+formal power-series ring over \(\Lambda\) in a finite number of variables, and \(J\subset M^2\) where \(M\)
+is the maximal ideal of \(S\). Let \(\Sigma\) be the set of ideals \(J_1\) in \(S\) such that (i)
+\(J\supset J_1\supset MJ\) and (ii) there exists a \(\pi_1\)-morphism \(a_1\to a\) in \(A\), where
+\(\pi_1:S/J_1\to R\) is the canonical map. The property 1.2(1) of \(A\) together with the fact that
+\(J/MJ\) is a finite dimensional vector space over \(k\) entails that there exists a smallest ideal in the
+family \(\Sigma\). Let it be \(J'\) and choose a \(\pi'\)-morphism \(a'\xrightarrow q a\) where
+\(\pi':S/J'\to R\) is the canonical map. Note that \(\overline\Omega_{a'}\to\overline\Omega_a\) is an
+isomorphism since \(J'\subset J\subset M^2\). We claim that \(a'\xrightarrow q a\) is versal for small
+prolongations of \(a\). Indeed, let \(a_1\to a\) be a small prolongation. If we put \(R_1=P(a_1)\), we
+obtain an exact commutative diagram
+\[\xymatrix{0\ar[r]&amp;J/MJ\ar[r]\ar[d]^h&amp;S/MJ\ar[r]\ar[d]^{h_1}&amp;R\ar[r]\ar@{=}[d]&amp;0\\0\ar[r]&amp;k\ar[r]&amp;R_1\ar[r]&amp;R\ar[r]&amp;0.}\]
+If \(h=0\), then \(\pi_1:R_1\to R\) admits a cross-section so that \(h_1\) induces \(f:S/J'\to R_1\).
+If \(h\ne0\), then \(h_1:S/MJ\to R_1\) is surjective and hence \(h_1\) induces \(f:S/J'\to R_1\) by the
+definition of the ideal \(J'\). Therefore in either cases we obtain a commutative diagram
+\[\xymatrix{S/J'\ar[rr]^f\ar[dr]_{\pi'}&amp;&amp;R_1\ar[dl]^{\pi_1}\\&amp;R&amp;}\]
+Since \(a\) is versal for small prolongations of \(e\), it follows from 1.6 that we obtain a commutative diagram
+\[\xymatrix{a'\ar[rr]^\rho\ar[dr]&amp;&amp;a_1\ar[dl]\\&amp;a&amp;}\]</p>
+<p>Let \(P:A\to C_\Lambda\) be a cofibered category (in groupoids). It is then clear that we obtain a cofibered
+category \(\operatorname{pro}(P):\operatorname{pro}(A)\to\operatorname{pro}(C_\Lambda)\) (in groupoids)
+(for the definition of the category of pro-objects \(\operatorname{pro}(A)\), see A. Grothendieck, Sém. Bourbaki 195).</p>
+<p>
+\[\xymatrix{A\ar[r]\ar[d]_P&amp;{\operatorname{pro}(A)}\ar[d]^{\operatorname{pro}(P)}\\C_\Lambda\ar[r]&amp;{\operatorname{pro}(C_\Lambda)}}\]
+</p>
+<p>Now let \(\widehat C_\Lambda\) be the full subcategory of \(\operatorname{pro}\text{-}C_\Lambda\) in which</p>
+<p>
+\[\operatorname{ob}(\widehat C_\Lambda)=\{\{R_i\}_{i\in\mathbb N},\ R_i\in\operatorname{ob}(C_\Lambda)\mid
+\varphi_i:R_i\to R_{i-1}\text{ is surjective for all }i\text{ and induces isomorphisms }
+m_i/(m_i^2+m_\Lambda R_i)\to m_{i-1}/(m_{i-1}^2+m_\Lambda R_{i-1})\text{ for all sufficiently large }i\},\]
+</p>
+<p>where \(\mathbb N\) stands for the ordered category of natural numbers, and \(m_i\) is the maximal ideal of
+\(R_i\). We set \(\widehat A\) to be the full subcategory of \(\operatorname{pro}\text{-}A\) in which</p>
+<p>
+\[\operatorname{ob}(\widehat A)=\{a\in\operatorname{ob}(\operatorname{pro}(A))\mid\operatorname{pro}(P)(a)\in\operatorname{ob}(\widehat C_\Lambda)\}.\]
+</p>
+<p>We then obtain a cofibered category \(\widehat P:\widehat A\to\widehat C_\Lambda\) (in groupoids) with a
+commutative diagram \[\xymatrix{A\ar@{^{(}-&gt;}[r]\ar[d]_P&amp;\widehat A\ar[d]^{\widehat P}\\C_\Lambda\ar@{^{(}-&gt;}[r]&amp;\widehat C_\Lambda}\]
+We note that the category \(\widehat C_\Lambda\) is canonically equivalent to the category of complete local
+\(\Lambda\)-algebras of formally finite type over \(\Lambda\) with the fixed residue field \(k\). Henceforth we shall make such identification.</p>
+<div class="thm definition" id="6.1.9"><div class="thm-head"><span class="thm-name">Definition 1.9.</span></div><div class="thm-body"><p>
+Let \(A\) be a cofibered groupoid over \(C_\Lambda\). An object \(\xi\) in \(\widehat A\) is called a
+quasi-initial object of \(\widehat A\) if for every object \(a\) in \(\widehat A\) there exists a map
+\(\xi\to a\) in \(\widehat A\). A quasi-initial object \(\xi\) of \(\widehat A\) is called minimal if the
+morphism \(\xi:h_R\to[\widehat A]\) induces a bijection
+\[\xi(k[\varepsilon]):\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])\to[A(k[\varepsilon])],\]
+where \(R=P(\xi)\). An object \(\xi\) in \(\widehat A\) is called a versal formal object of \(A\) if every
+surjective map \(\alpha:a'\to a\) in \(\widehat A\) induces a surjective map
+\(\operatorname{Hom}_{\widehat A}(\xi,a')\to\operatorname{Hom}_{\widehat A}(\xi,a)\). A versal formal object
+\(\xi\) of \(A\) is called minimal if the morphism \(\xi:h_R\to[\widehat A]\) induces a bijection
+\(\xi(k[\varepsilon]):\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])\to[A(k[\varepsilon])]\), where \(R=P(\xi)\).</p></div></div>
+<div class="thm proposition" id="6.1.10"><div class="thm-head"><span class="thm-name">Proposition 1.10.</span></div><div class="thm-body">
+<p>(i) Every (minimally) versal formal object of \(A\) is a quasi-initial (minimal) object of \(\widehat A\).</p>
+<p>(ii) If \(\xi\) is an object in \(\widehat A\) such that
+\(\widehat\xi(k[\varepsilon]):\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])\to[A(k[\varepsilon])]\)
+is injective, where \(P(\xi)=R\), then every endomorphism of \(\xi\) in \(\widehat A\) is an automorphism.
+In particular a quasi-initial minimal object of \(\widehat A\), if it exists, is unique up to (non-canonical) isomorphism.</p></div></div>
+<p><u>Proof:</u> (i) Let \(\xi\) be a versal formal object of \(A\). We must show that, for any object \(a\) in
+\(\widehat A\), we have a map \(\xi\to a\). By the definition of \(\widehat A\), there exists a sequence of
+surjective maps in \(A\): \(\cdots\to a_n\xrightarrow{\alpha_n}a_{n-1}\to\cdots\to a_1\xrightarrow{\alpha_1}a_0\)
+such that \(a=\varprojlim_n a_n\). Assume that there exists maps \(\varphi_i:\xi\to a_i\) such that
+\(\alpha_i\varphi_i=\varphi_{i-1}\) for all \(i&lt;n\). Since \(\xi\) is a versal formal object of \(A\) and
+\(\alpha_n:a_n\to a_{n-1}\) is surjective in \(A\), we obtain a map \(\xi\xrightarrow{\varphi_n}a_n\) such that
+\(\alpha_n\varphi_n=\varphi_{n-1}\). If we set \(\varphi=\varprojlim_n\varphi_n\), we have \(\varphi:\xi\to a\).</p>
+<p>(ii) Let \(\xi\xrightarrow\alpha\xi\) be a map in \(\widehat A\). Then for every
+\(\lambda\in\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])\) we have
+\(\lambda_*\xi=\lambda_*\alpha_*\xi=(\lambda P(\alpha))_*\xi\), and hence by the hypothesis on \(R\) we have
+that \(\lambda=\lambda P(\alpha)\) for all \(\lambda\in\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])\),
+and therefore \(P(\alpha):R\to R\) is surjective. However it is trivial to see that every surjective
+endomorphism of a noetherian ring is always an automorphism and hence \(P(\alpha)\) is an automorphism of \(R\)
+and therefore \(\alpha\) is an automorphism of \(\xi\).</p>
+<div class="thm theorem" id="6.1.11"><div class="thm-head"><span class="thm-name">Theorem 1.11. (Schlessinger)</span></div><div class="thm-body"><p>
+Let \(A\) be a cofibered groupoid over \(C_\Lambda\). Then \(A\)
+admits a minimally-versal formal object if and only if</p>
+<ol class="enumerate"><li><span class="item-label">(i)</span> \(A\) is semi-homogeneous</li>
+<li><span class="item-label">(ii)</span> \([A(k[\varepsilon])]\) is a finite-dimensional vector space over \(k\) (cf. 1.3\(c\)).</li></ol>
+</div></div>
+<p><u>Proof:</u> <u>(Necessity)</u> Let \(\xi\) in \(\widehat A\) be a minimally-versal formal object of \(A\),
+and consider a diagram
+\[\xymatrix{a_1\ar[dr]&amp;a_2\ar[dl]^\alpha\\&amp;a} \]
+in \(A\) where \(\alpha\) is surjective. Since \(\xi\) is a quasi-initial object of \(\widehat A\), there
+exists a map \(\xi\to a_1\). Since \(\alpha\) is surjective, the composit map \(\xi\to a_1\to a\)
+can be lifted to \(a_2\) i.e., we obtain a commutative diagram
+\[\xymatrix{&amp;\xi\ar[dl]\ar[dr]&amp;\\a_1\ar[dr]&amp;&amp;a_2\ar[dl]^\alpha\\&amp;a&amp;}\]
+which proves the condition 1.2(1). We now prove the condition 1.2(2). Let
+\[\xymatrix{S\mathbin{\times_k}k[\varepsilon]\ar@&lt;.5ex&gt;[r]^{\pi_1}\ar@&lt;-.5ex&gt;[r]_{\pi_2}&amp;S\\
+&amp;k[\varepsilon]}\]
+be the projections, and let
+\[\xymatrix{a'\ar[dr]_\alpha&amp;b'\ar[dl]^\beta\\&amp;a}\]
+be \(\pi_1\)-maps in \(A\). By the definition of \(\xi\), we obtain a commutative diagram
+\[\xymatrix{&amp;\xi\ar[dl]_u\ar[dr]^v&amp;\\a'\ar[dr]_\alpha&amp;&amp;b'\ar[dl]^\beta\\&amp;a&amp;}\]
+and in particular we have \(\pi_1P(u)=\pi_1P(v)\). Assume now that
+\((\pi_2)_*a'\simeq(\pi_2)_*b'\). We then have \(\pi_2P(u)=\pi_2P(v)\) because of the minimality of
+\(\xi\), and hence
+\[P(u)=\pi_1P(u)\mathbin{\times}\pi_2P(u)=\pi_1P(v)\mathbin{\times}\pi_2P(v)=P(v).\]
+Since \(A\) is a cofibered groupoid, we obtain a unique isomorphism \(a'\xrightarrow\rho b'\) in
+\(A(S\mathbin{\times_k}k[\varepsilon])\) such that \(\rho u=v\). Then \(\beta\rho u=\alpha u\) entails
+that \(\beta\rho=\alpha\) since \(A\) is a cofibered category.</p>
+<p><u>(Sufficiency)</u> Let \(c_1,c_2,\ldots,c_n\) be objects in \(A(k[\varepsilon])\) which form a
+\(k\)-basis of the vector space \([A(k[\varepsilon])]\), and choose \(a_1\) in
+\(A(k[\varepsilon]\mathbin{\times_k}\cdots\mathbin{\times_k}k[\varepsilon])\) such that
+\((\pi_j)_*a_1\simeq c_j\). Then
+\[\widetilde a_1(k[\varepsilon]):\operatorname{Hom}_{\Lambda\text{-alg}}(R_1,k[\varepsilon])
+\longrightarrow[A(k[\varepsilon])]\]
+is bijective, where \(R_1=P(a_1)\). In particular \(a_1\to e\) is versal for small prolongations of
+\(e\). Choose \(a_2\to a_1\) which is versal for small prolongations of \(a_1\) such that
+\(\overline\Omega_{a_2}\to\overline\Omega_{a_1}\) is bijective. We then choose \(a_3\to a_2\), versal
+for small prolongations of \(a_2\) such that \(\overline\Omega_{a_3}\to\overline\Omega_{a_2}\) is
+bijective etc., and set \(\xi=\varprojlim_n a_n\). We claim that \(\xi\) is a minimally-versal formal
+object of \(A\). Indeed, since \(\overline\Omega_{a_n}\to\overline\Omega_{a_{n-1}}\) is bijective for all
+\(n\), \(\overline\Omega_\xi\to\overline\Omega_{a_1}\) is bijective so that
+\[\xi(k[\varepsilon]):\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\varepsilon])
+\longrightarrow[A(k[\varepsilon])]\]
+is bijective. Now consider a diagram
+\[\xymatrix{&amp;a'\ar[d]^\alpha\\\xi\ar[r]^h&amp;a}\]
+where \(\alpha\) is surjective in \(A\). We must show that \(h\) can be lifted to \(a'\). For this, one
+may assume, by induction, that \(a'\) is a small prolongation of \(a\). Since \(P(a)\) is an artinian ring,
+\(h:\xi\to a\) is factored as a composit map \(\xi\to a_q\to a\) for some \(q\). Since \(A\) is
+semi-homogeneous, we get a diagram
+\[\xymatrix{a''\ar[r]\ar[d]^{\alpha'}&amp;a'\ar[d]^\alpha\\\xi\ar[r]&amp;a_q\ar[r]&amp;a}\\\]
+where \(\alpha'\) is also a small prolongation. We then obtain a commutative diagram
+\[\xymatrix{&amp;&amp;a''\ar[d]^{\alpha'}\\\xi\ar[r]&amp;a_{q+1}\ar[r]&amp;a_q}\]
+and therefore we are done.</p>
+<p id="6.1.12"><u>Remark 1.12.</u> Let
+\[\cdots\longrightarrow a_n\longrightarrow a_{n-1}\longrightarrow\cdots
+\longrightarrow a_2\longrightarrow a_1\longrightarrow a_0=e\]
+be an infinite sequences of arrows in \(A\) such that
+\[\left\{\begin{array}{l}
+a_i\text{ is versal for small prolongations of }a_{i-1},\\
+P(a_i)\longrightarrow P(a_{i-1})\text{ is surjective},\\
+\overline\Omega_{a_i}\longrightarrow\overline\Omega_{a_{i-1}}\text{ is bijective for }i\gg0.
+\end{array}\right.\]
+Then the above proof shows that \(\varprojlim a_i\) is a versal formal object of \(A\).</p>
+<p id="6.1.13"><u>Remark 1.13.</u> Let \(A\) be a cofibered groupoid over \(C_\Lambda\). If \(A\) has the property
+1.11(i) and (ii), then so does \([A]\), and \(\xi\in\operatorname{ob}(\widehat A)\) is a minimally-versal
+formal object of \(A\) if and only if it is so for \([A]\) by 1.10(ii).</p>
+<p id="6.1.14"><u>Remark 1.14.</u> Let \(A\) be a cofibered groupoid over \(C_\Lambda\), admitting a
+minimally-versal formal object \(\xi\). Then an invariant of \(R=P(\xi)\), which is a complete local
+\(\Lambda\)-algebra of formally finite type over \(\Lambda\), is automatically an invariant of \(A\) over
+\(C_\Lambda\). Therefore, for example, we shall say that \(A\) is (formally) smooth over \(C_\Lambda\) if
+\(R\) is (formally) smooth over \(\Lambda\) i.e., a formal power-series algebra over \(\Lambda\), or we say
+that \(A\) is irreducible over \(C_\Lambda\) if \(\operatorname{Spec}(R)\) is irreducible etc. In the next
+section we introduce the notion of “smoothness” of a functor \(A\to B\) over \(C_\Lambda\), where \(A,B\)
+are cofibered categories in groupoids over \(C_\Lambda\). It turns out (cf. 2.4) that “\(A\) is (formally)
+smooth over \(C_\Lambda\)” is equivalent to “\(P:A\to C_\Lambda\) is a smooth functor”, and therefore no
+confusion arises. We also define the dimension of \(A\) over \(C_\Lambda\) by
+\(\dim_{C_\Lambda}A=\dim_\Lambda k\widehat\otimes_\Lambda R\).</p>
+<p>For this we note the following fact: Let \(C_k\) be the category of artinian local \(k\)-algebras with
+the same residue field \(k\). Then \(C_k\to C_\Lambda\) is a fully-faithful imbedding, whose (left) adjoint
+functor \(C_\Lambda\to C_k\) is given by \(R\mapsto k\widehat\otimes_\Lambda R\). Let \(A|C_k\) be the
+pull-back of \(P:A\to C_\Lambda\) under \(C_k\to C_\Lambda\). Then it is trivial to see that if \(\xi\) is
+a minimally-versal formal object for \(A\) over \(C_\Lambda\), then
+\(k\widehat\otimes_\Lambda\xi\) is a minimally-versal formal object for \(A|C_k\) over \(C_k\), where
+\(\xi\to k\widehat\otimes_\Lambda\xi\) is a cocartesian arrow above
+\(R\to k\widehat\otimes_\Lambda R\). It follows that
+\(\dim_{C_\Lambda}A=\dim_{C_k}(A|C_k)\).</p>
+<p id="6.1.15"><strong>1.15.</strong> In the remaining of this paragraph, we briefly explain how to modify the
+preceding theory in order to allow for residue field extensions.</p>
+<p>Let \(\Lambda\) and \(K\) be complete noetherian local rings, with \(K\) a \(\Lambda\)-algebra. We assume that</p>
+<ol class="enumerate"><li><span class="item-label">\(a\)</span> the natural map from \(\Lambda\) to \(K\) is a local homomorphism;</li>
+<li><span class="item-label">\(b\)</span> the residue field \(K'\) of \(K\) is an extension of finite type of the residue field \(k\) of \(\Lambda\).</li></ol>
+<p>The most interesting case is when \(K=K'\) and \(K\) is a finite inseparable extension of \(k\).</p>
+<p>We denote by \(\widehat C_{\Lambda,K}\) the category whose objects are the complete noetherian local rings
+\(R\), provided with a structure of \(\Lambda\)-algebra and with a \(\Lambda\)-epimorphism
+\(s:R\longrightarrow K\). We denote by \(C_{\Lambda,K}\) the subcategory of \(\widehat C_{\Lambda,K}\)
+consisting of the \((R,s)\) such that \(\operatorname{Ker}(s)\) is an \(R\)-module of finite length. The category
+\(\widehat C_{\Lambda,K}\) can be identified with a full subcategory of \(\operatorname{Pro}(C_{\Lambda,K})\).</p>
+<p>If \(K\) is artinian, so is any object in \(C_{\Lambda,K}\).</p>
+<p>For any finite dimensional vector space \(V\) over \(K'\) we denote by \(D_V(K)\) the algebra of dual
+numbers over \(K\) defined by \(V\); its elements are of the form \(k+v\varepsilon\) (with \(k\in K\),
+\(v\in V\) and \(\varepsilon^2=0\)):
+\[(k+v\varepsilon)(k'+v'\varepsilon)=(kk')+(kv'+k'v)\varepsilon.\]
+The map \(s:D_V(K)\to K:s(k+v\varepsilon)=k\), turns \(D_V(K)\) into an object of \(C_{\Lambda,K}\).
+The role played before by \(k[\varepsilon]\) will be played here by \(D_{K'}(K)\).</p>
+<p>As explained in 1.8, any cofibered groupoid \(A\) over \(C_{\Lambda,K}\) extends in a natural way to a
+cofibered category \(\widehat A\) over \(\widehat C_{\Lambda,K}\). A map in \(A\) or \(\widehat A\) will be
+called <u>surjective</u> if the corresponding homomorphism of algebras in \(C_{\Lambda,K}\) or in
+\(\widehat C_{\Lambda,K}\) is.</p>
+<p><u>We assume that</u> \(A(K)=\{e\}\).</p>
+<div class="thm definition" id="6.1.16"><div class="thm-head"><span class="thm-name">Definition 1.16.</span></div><div class="thm-body"><p>
+A cofibered groupoid \(A\) over \(C_{\Lambda,K}\) is called semi-homogeneous if the following properties hold:</p>
+<p>\(I\) every diagram
+\[\xymatrix{a''\ar@{--&gt;}[r]\ar@{--&gt;}[d]&amp;a'\ar[d]\\a_1\ar[r]&amp;a}\]
+of solid arrows in \(A\), where \(a'\to a\) is surjective, can be completed into a commutative diagram including dotted arrows;</p>
+<p>(II) For any \(R\), the natural map
+\[[A(R\mathbin{\times_K}D_{K'}(K))]\longrightarrow[A(R)]\mathbin{\times}_{[A(K)]}[A(D_{K'}(K))]\]
+is bijective.</p>
+</div></div>
+<p>If \(A\) is semi-homogeneous, so is \([A]\).</p>
+<p id="6.1.17"><strong>1.17.</strong> Let us first consider the restriction of \(A\) to the full subcategory of
+\(C_{\Lambda,K}\) whose objects are the \(D_V(K)\). Let \(\Omega\) be the vector space
+\(\Omega^1_{K/\Lambda}\otimes_KK'\), and \(d:K\to\Omega\) the derivative. A map
+\(f:D_V(K)\to D_W(K)\) can be written:
+\[f(k+v\varepsilon)=k+(u(v)+D\,dk)\]
+with \(u\in\operatorname{Hom}_{K'}(V,W)\) and \(D\in\operatorname{Hom}_{K'}(\Omega,W)\). If we identify
+\(f\) with \((u,D)\), the composition law is
+\[(u,D)\circ(u',D')=(uu',D+uD').\]</p>
+<p>The condition (II) entails</p>
+<p>(II′) the functor from \(K'\)-vector spaces to sets
+\[V\longmapsto[A(D_V(K))]\]
+commutes with products.</p>
+<div class="thm lemma" id="6.1.18"><div class="thm-head"><span class="thm-name">Lemma 1.18.</span></div><div class="thm-body"><p>
+Assume condition (II′) is satisfied by \(A\). Then</p>
+<p>(1) \([A(D_V(K))]\) carries a unique vector space structure, such that
+\[[A(D_V(K))]=V\otimes_{K'}[A(D_{K'}(K))]\quad\text{as a functor in }V.\]</p>
+<p>(2) There is a linear map
+\[\gamma:\operatorname{Hom}(\Omega,K')\longrightarrow[A(D_{K'}(K))]\]
+such that, for any \(D\in\operatorname{Hom}(\Omega,K')\),
+\[[A((k,D))]:[A(D_{K'}(K))]\longrightarrow[A(D_{K'}(K))]\]
+is \(x\longmapsto x+\gamma(D)\).</p>
+<p>(3) For any \((u,D):D_V(K)\longrightarrow D_W(K)\), the map
+\[(u,D):[A(D_V(K))]\longrightarrow[A(D_W(K))],\quad\text{i.e.}\]
+\[(u,D):V\otimes[A(D_{K'}(K))]\longrightarrow W\otimes[A(D_{K'}(K))]\]
+is
+\[x\longmapsto u(x)+\gamma(D).\]</p></div></div>
+<p>Let us introduce the notations</p>
+<p>
+\[F(V)=[A(D_V(K))],\qquad A=F(K'),\]
+\[F(u,D):F(V)\longrightarrow F(W)=\text{ the map induced by }(u,D):D_V(K)\to D_W(K),\]
+\[F(D):F(V)\longrightarrow F(V):\quad F(D)=F(1,D).\]
+
+</p>
+<p>By (II′) and the fact that \(K'\) is a \(K'\)-vector space object in the category of
+\(K'\)-vector spaces, \(F(K')\) is a \(K'\)-vector space in \((\mathrm{Ens})\), hence a
+\(K'\)-vector space, and (1) is clear. Let us now identify \(F(V)\) and \(V\otimes A\).</p>
+<p>We deduce from the identity
+\[(u,D)=(1,D)\circ(u,0)\]
+that
+\[F(u,D)=F(D)\circ(u\otimes1_A).\]
+The functoriality of \(F\) amounts to
+\[F(0)=\operatorname{Id},\]
+\[F(D)\circ F(D')=F(D+D'),\]
+\[(u\otimes1)\circ F(D)=F(uD)\circ(u\otimes1_A).\]</p>
+<p>For any \(D:\Omega\to V\) and any \(n\in\mathbb N\), if \(i\) and \(p\) are the maps
+\[i:V\longrightarrow V\oplus K'^n,\qquad p:V\oplus K'^n\longrightarrow K'^n,\]
+then \(piD=0\) and the following diagram is commutative
+\[\xymatrix{
+V\otimes A\ar[r]\ar[d]_{F(D)}&amp;(V\oplus K'^n)\otimes A\ar[r]\ar[d]_{F(1,D)}&amp;K'^n\otimes A\ar@{=}[d]\\
+V\otimes A\ar[r]&amp;(V\oplus K'^n)\otimes A\ar[r]&amp;K'^n\otimes A.
+}\]</p>
+<p>Let \(x:K'^n\to V\) be a map, \(x_i=x(e_i)\), and let \(a_i\) be a family of elements
+of \(A\). We have \((1_V+x)\circ D=D\). Hence, if
+\[F(iD)\left(\sum e_i\otimes a_i\right)=\sum e_i\otimes a_i+a\qquad(a\in V\otimes A),\]
+then
+\[F(D)\left(\sum x_i a_i\right)=\sum x_i a_i+a,\]
+and \(a\) does not depend on the \(x_i\). Hence,
+\[F(D)(y)=y+G(D),\quad\text{with}\]
+\[G(D+D')=G(D)+G(D'),\]
+\[uG(D)=G(uD)\qquad(\text{for any }u:V\to W).\]
+One easily checks that any such \(G\) is defined, for some \(\gamma\in\Omega\otimes A\), by the
+formula
+\[G(D)=D\otimes1_A(\gamma)\]
+as promised in (2) (3).</p>
+<div class="thm definition" id="6.1.19"><div class="thm-head"><span class="thm-name">Definition 1.19.</span></div><div class="thm-body">
+<p>(1) An object \(\xi\) in \(\widehat A\) is called versal formal object if every surjective map
+\(a:a'\longrightarrow a\) in \(A\) induces a surjective map
+\[\operatorname{Hom}_{\widehat A}(\xi,a')\longrightarrow\operatorname{Hom}_{\widehat A}(\xi,a).\]</p>
+<p>(2) A formal versal object \(\xi\) in \(\widehat A\), with image \((R,s)\) in
+\(\widehat C_{\Lambda,K}\), is called minimal if for any two maps
+\(\varphi_1,\varphi_2:R\rightrightarrows D_{K'}(K)\), if \(\varphi_1(\xi)\) is isomorphic to
+\(\varphi_2(\xi)\), then there exists a derivation \(D\) of \(K\) into \(K'\) such that
+\[(1,D)\circ\varphi_1=\varphi_2,\quad\text{i.e.}\quad\varphi_2-\varphi_1=D\circ s.\]</p>
+</div></div>
+<div class="thm theorem" id="6.1.20"><div class="thm-head"><span class="thm-name">Theorem 1.20.</span></div><div class="thm-body"><p>
+If \(A\) is semi-homogeneous and if
+\[\dim_{K'}([A(D_{K'}(K))])&lt;\infty,\]
+then \(A\) admits a minimally versal formal object, and any two of them are isomorphic.</p></div></div>
+<p>With the notations of 1.18, let \(H^*\) be a subspace of \([A(D_{K'}(K))]\),
+supplementary to the image of \(\gamma\), and let \(H\) be the dual of \(H^*\). We define
+\(R_0=D_H(K)\). Let \(\xi_0\) be an object in \(A(R_0)\), whose image in
+\[[A(R_0)]=H\otimes[A(D_{K'}(K))]=\operatorname{Hom}(H^*,[A(D_{K'}(K))])\]
+is the inclusion of \(H^*\) in \([A(D_{K'}(K))]\). Then</p>
+<p>(1) The maps
+\[\operatorname{Hom}_{C_{\Lambda,K}}(D_H(K),D_V(K))\longrightarrow[A(D_V(K))]\]
+are surjective.</p>
+<p>(2) The minimality condition 1.19(2) is valid for \((R_0,\xi_0)\).</p>
+<p>Choose now some \(S\in\widehat C_{\Lambda,K}\), formally smooth over \(\Lambda\), and an
+epimorphism \(t:S\longrightarrow R_0\) such that
+\[\Omega_{R_0/\Lambda}\otimes K'\xrightarrow{\sim}\Omega_{S/\Lambda}\otimes K'.\]
+If \(M\) is the maximal ideal of \(S\), we inductively define, for \(n\geq1\),
+\[R_n=S/I_n\quad\text{and}\quad\xi_n\in\operatorname{ob}(A(R_n))\]
+by the properties that</p>
+<ol class="enumerate">
+<li><span class="item-label">\(a\)</span> \(I_{n+1}\) is the intersection of the ideals \(I\),
+\(I_nK\subset I\subset I_n\), such that \(\xi_n\) extends to an object \(\xi\) in \(A(S/I)\).</li>
+<li><span class="item-label">\(b\)</span> \(\xi_{n+1}\) is an extension of \(\xi_n\).</li>
+</ol>
+<p>If \(R=\varprojlim R_n\) and \(\xi=\varprojlim\xi_n\), then one checks that \((R,\xi)\) is
+a minimally-versal formal object, and the only one up to isomorphism.</p>
+<nav class="pager"><span><a href="6.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="6-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#6-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

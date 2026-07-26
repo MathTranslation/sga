@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 6. Inductive and projective limits of a fibred category — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VI, 6. Inductive and projective limits of a fibred category. We suppose that the reader is familiar with the theory of fibred categories [3]. This section has essentially the aim of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/VI-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 6. Inductive and projective limits of a fibred category — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VI, 6. Inductive and projective limits of a fibred category. We suppose that the reader is familiar with the theory of fibred categories [3]. This section has essentially the aim of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/VI-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 6. Inductive and projective limits of a fibred category — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/VI-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/VI-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.6">6. Inductive and projective limits of a fibred category</h2>
+<h3 id="VI.6.0">6.0</h3>
+<p>We suppose that the reader is familiar with the theory of fibred
+categories [3]. This section has essentially the aim of fixing the terminology and the notations
+concerning fibred categories. All the categories considered in this
+section will belong, unless mention to the contrary, to a fixed universe \(\mathcal{U}\).</p>
+<p>Let \(\mathscr{F}\), \(\mathscr{G}\), \(\mathscr{E}\) be three categories, \(\pi : \mathscr{F} \to \mathscr{E}\) and \(\pi': \mathscr{G} \to \mathscr{E}\)
+two functors. One denotes by \(\underline{\mathrm{Hom}}_{\mathscr{E}}(\mathscr{F},\mathscr{G})\) the category whose objects are the
+functors \(u : \mathscr{F} \to \mathscr{G}\) such that the diagram
+\[
+\xymatrix{
+\mathscr{F} \ar[rr]^-{u} \ar[dr]_-{\pi} &amp; &amp; \mathscr{G} \ar[dl]^-{\pi'} \\
+&amp; \mathscr{E} &amp;
+}
+\]
+is commutative, and whose morphisms are the \(\mathscr{E}\)-morphisms of functors, i.e. the
+morphisms of functors transformed by \(\pi'\) into identity morphisms.</p>
+<p>Let \(\xi\) be an object of \(\mathscr{E}\). The objects \(X\) of \(\mathscr{F}\) such that \(\pi(X) = \xi\) are
+called <u>the objects of</u> \(\mathscr{F}\) <u>over</u> \(\xi\). Let \(f : \xi \to \eta\) be a morphism of \(\mathscr{E}\).
+The morphisms \(m\) of \(\mathscr{F}\) such that \(\pi(m) = f\) are called the morphisms of \(\mathscr{F}\)
+<u>over</u> \(f\). Let \(f : \xi \to \eta\) be a morphism of \(\mathscr{E}\) and \(X\) an object of \(\mathscr{F}\)
+over \(\xi\), \(Y\) an object of \(\mathscr{F}\) over \(\eta\); one denotes by \(\mathrm{Hom}_f(X,Y)\)
+the set of morphisms from \(X\) to \(Y\) over \(f\).</p>
+<div class="thm thm-remark definition" id="VI.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>A morphism \(m : X \to Y\) of \(\mathscr{F}\) is said to be <u>cartesian</u> if for every morphism
+\(p : Z \to Y\) over \(\pi(m)\), there exists a unique morphism \(q : Z \to X\)
+over the identity of \(\pi(X)\) such that \(mq = p\).</p></li>
+  <li><span class="item-label">2)</span> <p>The category \(\mathscr{F}\) is said to be <u>prefibred</u> by \(\pi\) over \(\mathscr{E}\) if for every
+morphism \(f : \xi \to \eta\) of \(\mathscr{E}\) every object of \(\mathscr{F}\) over \(\eta\) is the target of a
+cartesian morphism over \(f\).</p></li>
+  <li><span class="item-label">3)</span> <p>The category \(\mathscr{F}\) is said to be <u>fibred</u> by \(\pi\) over \(\mathscr{E}\) if it is prefibred
+and if the composite of two composable cartesian morphisms of \(\mathscr{F}\) is a cartesian
+morphism.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.6.1.1">6.1.1</h3>
+<p>Let \(\xi\) be an object of \(\mathscr{E}\). One calls <u>fibre category</u> of \(\mathscr{F}\) at \(\xi\), and one
+denotes by \(\mathscr{F}_\xi\), the subcategory of \(\mathscr{F}\) whose objects are the objects of \(\mathscr{F}\) over
+\(\xi\) and whose morphisms are the morphisms of \(\mathscr{F}\) over \(\mathrm{id}_\xi\). Given
+two objects \(X\) and \(Y\) of \(\mathscr{F}_\xi\), one denotes by \(\mathrm{Hom}_\xi(X,Y)\) the set of morphisms
+from \(X\) to \(Y\) in \(\mathscr{F}_\xi\).</p>
+<h3 id="VI.6.1.2">6.1.2</h3>
+<p>Let \(f : \xi \to \eta\) be a morphism of \(\mathscr{E}\). An object \(Y\) over \(\eta\)
+is the target of a cartesian morphism over \(f\), if and only if the functor
+defined on the fibre \(\mathscr{F}_\xi\) with values in the sets
+\[
+Z \mapsto \mathrm{Hom}_f(Z,Y) \qquad Z \in \mathrm{ob}(\mathscr{F}_\xi) ,
+\]
+is representable. When the category \(\mathscr{F}\) is prefibred, the functor
+\[
+Y \mapsto \mathrm{Hom}_f(\,\cdot\,,Y) \qquad Y \in \mathrm{ob}(\mathscr{F}_\eta) ,
+\]
+with values in the category of presheaves of sets on \(\mathscr{F}_\xi\), is in fact with values
+in the category of representable functors on \(\mathscr{F}_\xi\), and thus defines, up to
+unique isomorphism, a functor \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\), which is called the
+<u>inverse image functor for</u> \(f\). Suppose that the category \(\mathscr{F}\) is prefibred and let us choose
+for every morphism \(f\) of \(\mathscr{E}\) a base change functor \(f^*\). The category
+\(\mathscr{F}\) is then fibred over \(\mathscr{E}\) if and only if for every pair \(f\) and \(g\)
+of composable morphisms of \(\mathscr{E}\) the composite functor \(f^* g^*\) is an inverse
+image functor. Let then
+\[
+\text{(6.1.2.1)} \qquad C_{f,g} : f^* g^* \to (gf)^*
+\]
+be the canonical isomorphism. The isomorphisms \(C_{f,g}\) satisfy a cocycle condition,
+arising from the associativity of the composition of morphisms in \(\mathscr{E}\):
+\[
+\text{(6.1.2.2)} \qquad C_{f,hg}(f^* \circ C_{g,h}) = C_{gh,f}(C_{f,g} \circ h^*)
+\]</p>
+<h3 id="VI.6.1.3">6.1.3</h3>
+<p>Conversely when one is given for every object \(\xi\) of \(\mathscr{E}\) a category
+\(\mathscr{F}_\xi\), for every morphism \(f : \xi \to \eta\) a functor \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\), and for
+every pair \((f,g)\) of morphisms of \(\mathscr{E}\) an isomorphism of functors
+\(C_{f,g} : f^* g^* \to (fg)^*\), such that the \(C_{f,g}\) satisfy the condition (6.1.2.1), one
+can construct in an essentially unique manner a category \(\mathscr{F}\) fibred over
+\(\mathscr{E}\) whose fibres "are" the categories \(\mathscr{F}_\xi\) and whose base change
+functors can be chosen "equal" to the functors given in advance [5].</p>
+<h3 id="VI.6.1.4">6.1.4</h3>
+<p>Let \(\mathscr{F}\) and \(\mathscr{G}\) be two categories over \(\mathscr{E}\). One denotes by
+\[
+\underline{\mathrm{Hom}}_{\mathrm{cart}/\mathscr{E}}(\mathscr{F},\mathscr{G})
+\]
+the full subcategory of \(\underline{\mathrm{Hom}}_{\mathscr{E}}(\mathscr{F},\mathscr{G})\) defined by the functors which transform
+the cartesian morphisms of \(\mathscr{F}\) into cartesian morphisms of \(\mathscr{G}\). The objects of
+\(\underline{\mathrm{Hom}}_{\mathrm{cart}/\mathscr{E}}(\mathscr{F},\mathscr{G})\) are called <u>cartesian functors</u>.</p>
+<p>Let \(C\) and \(C'\) be two categories and \(S\) a set of morphisms of the
+category \(C\). One denotes by \(\mathrm{Hom}_{S^{-1}}(C,C')\) the set of functors from \(C\) to
+\(C'\) which transform the morphisms of \(S\) into isomorphisms.</p>
+<p>Let us denote by \((\mathrm{Cat})\) the category whose objects are the categories belonging
+to the universe and whose morphisms are the functors between these categories
+(the category \((\mathrm{Cat})\) does not belong to the universe).</p>
+<p>Let \(\mathscr{F}\) be a category over \(\mathscr{E}\) and \(S\) the set of cartesian morphisms
+of \(\mathscr{F}\). The category \(\mathscr{F}\) defines two functors on \((\mathrm{Cat})\) with values in
+the category of sets belonging to the universe:
+\[
+C \mapsto \mathrm{Hom}_{S^{-1}}(\mathscr{F},C) \qquad C \in \mathrm{ob}(\mathrm{Cat})
+\]
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{F},C \times \mathscr{E}) = \{\text{Cartesian functors from } \mathscr{F} \text{ into } C \times \mathscr{E} \}
+\]
+(the category \(C \times \mathscr{E}\) is regarded as a category over \(\mathscr{E}\) by the
+second-projection functor).</p>
+<div class="thm thm-plain proposition" id="VI.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body">
+  <p>The functors \((\mathrm{Cat}) \to (\mathrm{Ens})\):
+\[
+C \mapsto \mathrm{Hom}_{S^{-1}}(\mathscr{F},C)
+\]
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{F},C \times \mathscr{E})
+\]
+are canonically isomorphic. They are representable.</p>
+  </div>
+</div>
+<p><strong>Proof:</strong> To prove the first assertion, it suffices to remark that the cartesian
+morphisms of \(C \times \mathscr{E}\) are the morphisms of the form \(m \times f\), where \(m\) is an isomorphism
+of \(C\). To prove the second assertion, it suffices to prove that the functor
+\(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\) is representable. This results from [1]. Let us simply indicate the idea of
+the proof. One formally adjoins to the morphisms of \(\mathscr{F}\) the inverses of the morphisms
+of \(S\). One considers the free category generated by the objects of \(\mathscr{F}\), the
+morphisms of \(\mathscr{F}\) and the formal inverses of the morphisms of \(S\) (category of paths).
+One passes to the quotient by the relations arising from the relations between morphisms of \(\mathscr{F}\)
+and the relations of the type
+\[
+s^{-1}s = \mathrm{id} , \qquad ss^{-1} = \mathrm{id} \qquad s \in S .
+\]
+The category thus obtained is denoted \(\mathscr{F}(S^{-1})\). The category \(\mathscr{F}(S^{-1})\) equipped with the
+canonical functor \(Q : \mathscr{F} \to \mathscr{F}(S^{-1})\) represents the functor \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\).</p>
+<div class="thm thm-remark definition" id="VI.6.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body"><p>When \(\mathscr{F}\) is fibred over \(\mathscr{E}\) the functor \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\)
+is denoted \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) and is called the <u>inductive limit functor of</u> \(\mathscr{F}\) <u>over</u> \(\mathscr{E}^\circ\).
+The category which represents it is again denoted \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) and is called the <u>inductive
+limit category of</u> \(\mathscr{F}\) <u>over</u> \(\mathscr{E}^\circ\).</p></div>
+</div>
+<h3 id="VI.6.4.0">6.4.0</h3>
+<p>Suppose \(\mathscr{F}\) fibred over \(\mathscr{E}\); let us choose for every morphism \(f\)
+of \(\mathscr{E}\) a base change functor over \(f\) and let</p>
+<p>
+
+\[
+Q : \mathscr{F} \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+</p>
+<p>be the canonical functor. The inclusion functors of the fibres of \(\mathscr{F}\) into \(\mathscr{F}\) composed
+with the functor \(Q\) furnish, for every object \(\xi\) of \(\mathscr{E}\), a functor
+\[
+u_\xi : \mathscr{F}_\xi \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+and for every morphism \(f : \xi \to \eta\) of \(\mathscr{E}\) a commutative diagram up to canonical
+isomorphism:
+\[
+\xymatrix{
+\mathscr{F}_\eta \ar[dr]^-{u_\eta} \ar[d]_-{f^*} &amp; \\
+\mathscr{F}_\xi \ar[r]_-{u_\xi} &amp; \varinjlim_{\mathscr{E}^*} \mathscr{F}
+}
+\]
+The category \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\) then appears as the inductive limit <u>in the sense of pseudo-functors</u>
+[5] of the pseudo-functor \(\mathscr{E}^\circ \to \mathrm{Cat}\) which associates with every \(\xi \in\) ob,
+\(\mathscr{F}_\xi\) and with every \(f : \xi \to \eta\), the functor \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\). One will note however
+that even when \(\xi \mapsto \mathscr{F}_\xi\) is a genuine functor, the category \(\varinjlim_{\mathscr{E}^*} \mathscr{F}\)
+is not in general the inductive limit in the sense of I 2 of the functor \(\xi \mapsto \mathscr{F}_\xi\)
+(cf. 6.8).</p>
+<div class="thm thm-plain proposition" id="VI.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{F}\) be a fibred category over \(\mathscr{E}\). Suppose that the
+category \(\mathscr{E}\) has the following properties:</p>
+  <p>L1) Every diagram
+\[
+\xymatrix@R=1em{
+\bullet \ar[dr] &amp; \\
+&amp; \bullet \\
+\bullet \ar[ur] &amp;
+}
+\]
+fits into a commutative diagram:
+\[
+\xymatrix{
+&amp; \bullet \ar[dr] &amp; \\
+\bullet \ar[ur] \ar[dr] &amp; &amp; \bullet \\
+&amp; \bullet \ar[ur] &amp;
+}
+\]</p>
+  <p>L2) For every pair of morphisms \(u,v : \bullet \rightrightarrows \bullet\) such that there exists a morphism
+\(t\) satisfying the relation \(tu = tv\), there exists a morphism \(w\) satisfying the
+relation \(uw = vw\).</p>
+  <p>(Note that if the category \(\mathscr{E}^\circ\) is pseudo-filtered (I 2.7), it has the
+properties L1) and L2)). The set \(S\) of cartesian morphisms of \(\mathscr{F}\) then has
+the properties:</p>
+  <p>Fr1) The set \(S\) is stable under composition. The isomorphisms belong
+to \(S\).</p>
+  <p>Fr2) Every diagram
+\[
+\xymatrix@R=1em{
+\bullet \ar[dr]^-{s} &amp; \\
+&amp; \bullet \\
+\bullet \ar[ur] &amp;
+}
+\]
+where \(s\) belongs to \(S\), can be completed into a commutative diagram
+\[
+\xymatrix{
+&amp; \bullet \ar[dr]^-{s} &amp; \\
+\bullet \ar[ur]^-{t} \ar[dr] &amp; &amp; \bullet \\
+&amp; \bullet \ar[ur] &amp;
+}
+\]
+where \(t\) belongs to \(S\).</p>
+  <p>Fr3) For every pair of morphisms \(u,v : \bullet \rightrightarrows \bullet\) such that there exists a morphism
+\(s \in S\) satisfying the relation \(su = sv\), there exists a morphism \(t \in S\) such that
+\(ut = vt\).</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> Left to the reader as an exercise.</p>
+<div class="thm thm-plain proposition" id="VI.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{F}\) be a category and \(S\) a set of morphisms of \(\mathscr{F}\)
+having the properties Fr1), Fr2) and Fr3) (6.4). For every object \(X\) of \(\mathscr{F}\), denote
+by \(S(X)\) the category of morphisms of \(S\) with target \(X\). The category \(S(X)\) is cofiltered
+(I 2.7). The category \(\mathscr{F}(S^{-1})\) (which represents the functor \(\mathrm{Hom}_{S^{-1}}(\mathscr{F}, \,\cdot\,)\))
+can then be described as follows:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The objects of \(\mathscr{F}(S^{-1})\) are the objects of \(\mathscr{F}\).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(X\) and \(Y\) be two objects of \(\mathscr{F}(S^{-1})\). One has
+\[
+\mathrm{Hom}_{\mathscr{F}(S^{-1})}(X,Y) = \varinjlim_{S(X)} \mathrm{Hom}_{\mathscr{F}}(\,\cdot\,,Y) .
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(f : X \to Y\) and \(g : Y \to Z\) be two morphisms of \(\mathscr{F}(S^{-1})\). Let
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{t} \ar[dr]^-{f'} &amp; \\
+X &amp; &amp; Y
+} \qquad t \in S
+\]
+(resp.
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{t'} \ar[dr]^-{g'} &amp; \\
+Y &amp; &amp; Z
+} \qquad t' \in S \;)
+\]
+be a diagram in \(\mathscr{F}\) whose image is \(f\) (resp. \(g\)). Let
+\[
+\xymatrix{
+\bullet \ar[r]^-{f''} \ar[d]_-{t''} &amp; \bullet \ar[d]^-{t'} \\
+\bullet \ar[r]_-{f'} &amp; Y
+} \qquad t'' \in S
+\]
+be a commutative diagram whose existence is ensured by Fr2). The image in
+\(\mathrm{Hom}_{\mathscr{F}(S^{-1})}(X,Z)\) of the diagram
+\[
+\xymatrix{
+&amp; \bullet \ar[dl]_-{tt''} \ar[dr]^-{g'f''} &amp; \\
+X &amp; &amp; Z
+}
+\]
+is the composite morphism \(gf\).</p></li>
+  </ol>
+  <p>Let
+\[
+Q : \mathscr{F} \to \mathscr{F}(S^{-1})
+\]
+be the canonical functor.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">d)</span> <p>The functor \(Q^* : \widehat{\mathscr{F}(S^{-1})} \to \widehat{\mathscr{F}}\) (\(F \mapsto F \circ Q\) I 5.0) is fully
+faithful and injective on objects.</p></li>
+  <li><span class="item-label">e)</span> <p>The functor \(Q_! : \widehat{\mathscr{F}} \to \widehat{\mathscr{F}(S^{-1})}\) (left adjoint to the functor \(Q^*\)
+(I 5.1) is left exact. (The same therefore holds for the functor \(Q\) when in \(\mathscr{F}\)
+finite projective limits are representable).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> For the proof we refer to [1].</p>
+<div class="thm thm-remark exercise" id="VI.6.6">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{F}\) be a category and \(S\) a set of morphisms of \(\mathscr{F}\) having
+the properties Fr1), Fr2) and Fr3). For every object \(X\) of \(\mathscr{F}\), one writes \(S(X)\)
+for the category of morphisms with target \(X\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The category \(S(X)\) is cofiltered (I 2)</p></li>
+  <li><span class="item-label">b)</span> <p>For every object \(X\) of \(\mathscr{F}\), denote by \(J_S(X)\) the set of sieves of
+\(X\) that contain a sieve generated by a morphism of \(S\). The \(J_S(X)\) define
+on \(\mathscr{F}\) a topology \(T\).</p></li>
+  <li><span class="item-label">c)</span> <p>For the topology \(T\), the morphisms of \(S\) are bicovering (II 5.2).</p></li>
+  <li><span class="item-label">d)</span> <p>For every object \(X\) of \(\mathscr{F}\), denote by \(J^2(X)\) the category of bicovering
+morphisms with target \(X\). The category \(S(X)\) is cofinal in \(J^2(X)\) (I 8).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(G\) be a presheaf of sets on \(\mathscr{F}\). Let \(\underline{a}\) be the associated functor for
+the topology \(T\). For every object \(X\) of \(\mathscr{F}\), one has a canonical isomorphism
+\[
+\underline{a}G(X) \xrightarrow{\ \sim\ } \varinjlim_{S(X)} G(\,\cdot\,)
+\]
+A presheaf is a sheaf if and only if it transforms every morphism of \(S\)
+into an isomorphism.</p></li>
+  <li><span class="item-label">f)</span> <p>One chooses the associated-sheaf functor so that its restriction to \(\mathscr{F}\) is
+injective on objects. Denote by \(\mathscr{F}_{\to}\) the full subcategory of the category
+of sheaves of sets on \(\mathscr{F}\) defined by the sheaves associated to the represented
+presheaves. The category \(\mathscr{F}_{\to}\) is isomorphic to the category \(\mathscr{F}(S^{-1})\) described in 6.5.
+The objects of \(\mathscr{F}_{\to}\) form a generating family of the topos \(\widetilde{\mathscr{F}}\) of sheaves of sets
+on \(\mathscr{F}\). The topology induced on \(\mathscr{F}_{\to}\) by the canonical topology of \(\widetilde{\mathscr{F}}\) is
+the coarse topology (II 1.1.4).</p></li>
+  <li><span class="item-label">g)</span> <p>Let \(Q : \mathscr{F} \to \mathscr{F}_{\to}\) be the canonical functor. The functor \(Q\) is a morphism
+of the site \(\mathscr{F}_{\to}\) (coarse topology) into the site \(\mathscr{F}\) (topology \(T\) of b)) (IV 5.9) and
+induces an isomorphism on the corresponding topoi.</p></li>
+  <li><span class="item-label">h)</span> <p>Let \(u : \mathscr{F} \to C\) be a functor. The functor \(u\) is continuous if and only
+if it transforms the morphisms of \(S\) into isomorphisms (III 1.1)</p></li>
+  <li><span class="item-label">i)</span> <p>Let \(u : \mathscr{F} \to C\) be a functor transforming the morphisms of \(S\) into isomorphisms.
+The functor \(u\) factors in a unique way as
+\[
+\xymatrix{
+\mathscr{F} \ar[rr]^-{u} \ar[dr]_-{Q} &amp; &amp; C \\
+&amp; \mathscr{F}_{\to} \ar[ur]_-{v} &amp;
+}
+\]
+(One will use III 1.4).</p></li>
+  <li><span class="item-label">j)</span> <p>Let \(\mathrm{Pro}_S \mathscr{F}\) be the full subcategory of \(\mathrm{Pro}\, \mathscr{F}\) (I 8) defined by the pro-objects
+whose transition morphisms lie in \(S\). Show that the functor \(Q\) factors
+as
+\[
+\mathscr{F} \xrightarrow{\ i\ } \mathrm{Pro}_S \mathscr{F} \xrightarrow{\ j\ } \mathscr{F}_{S^{-1}}
+\]
+where \(j\) is the restriction to \(\mathrm{Pro}_S \mathscr{F}\) of \(\mathrm{Pro}\, Q\). Show that the functor \(j\) admits a
+fully faithful left adjoint
+\[
+A : \mathscr{F}_{S^{-1}} \to \mathrm{Pro}_S \mathscr{F}
+\]
+Show that for every object \(X\) of \(\mathscr{F}\), \(AQ(X)\) is the pro-object
+\[
+Y \to X \in S(X) \mapsto Y .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="VI.6.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{E}\) be a cofiltered category (I 8.7) and \(\mathscr{F} \to \mathscr{E}\) a
+fibred category (6.1.3).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Let \(\xi\) be an object of \(\mathscr{E}\) and \(\mathscr{F}/\xi\) the fibred category over \(\mathscr{E}/\xi\) obtained
+by the base change \(\mathscr{E}/\xi \to \mathscr{E}\). The canonical functor
+\(\varinjlim_{\mathscr{E}/\xi} \mathscr{F}/\xi \to \varinjlim_{\mathscr{E}^*} \mathscr{F}\) is an equivalence of categories.</p></li>
+  <li><span class="item-label">2)</span> <p>More generally, let \(\mathscr{E}' \to \mathscr{E}\) be a cofinal functor (I 8). Let
+\(\mathscr{F}' \to \mathscr{E}'\) be the fibred category deduced from \(\mathscr{F} \to \mathscr{E}\) by the base change
+\(\mathscr{E}' \to \mathscr{E}\). The canonical functor:
+\[
+\varinjlim_{\mathscr{E}'} \mathscr{F}' \to \varinjlim_{\mathscr{E}^*} \mathscr{F}
+\]
+is an equivalence of categories.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> Exercise.</p>
+<div class="thm thm-remark exercise" id="VI.6.8">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Let \(g : \mathscr{E}^\circ \to \mathrm{Cat}\) be a functor and \(\mathscr{G} \to \mathscr{E}\) the fibred category
+corresponding to it [5]. Show that there exists a canonical functor \(\varinjlim_{\mathscr{E}^*} \mathscr{G} \to \varinjlim_{\mathscr{E}} g\).
+Show that this functor is not necessarily an equivalence of categories. (One
+may take for \(g\) the constant functor whose value is the final object of \(\mathrm{Cat}\)
+and for \(\mathscr{E}\) the category associated to a group).</p></li>
+  <li><span class="item-label">2)</span> <p>Suppose that the category \(\mathscr{E}^\circ\) is pseudo-filtered. Show that then
+the canonical functor \(\varinjlim_{\mathscr{E}^*} \mathscr{G} \to \varinjlim_{\mathscr{E}} g\) is an equivalence of categories.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="VI.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{F} \to \mathscr{E}\) be a fibred category (6.1). The functor
+\((\mathrm{Cat}) \to (\mathrm{Ens})\):
+\[
+C \mapsto \underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(C \times \mathscr{E}, \mathscr{F})
+\]
+is representable by the category \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E}, \mathscr{F})\).</p>
+  </div>
+</div>
+<p>Let \(C\) be a category, \(F : C \times \mathscr{E} \to \mathscr{F}\) a cartesian \(\mathscr{E}\)-functor (6.1.4),
+\(X\) an object of \(C\). The functor \(\xi \mapsto F((X,\xi))\) is a cartesian functor, denoted
+\(F'(X)\), from \(\mathscr{E}\) into \(\mathscr{F}\), which depends functorially on \(X\). Whence a map
+\(F \mapsto F'\) from \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(C \times \mathscr{E},\mathscr{F})\) into \(\mathrm{Hom}(C,\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E},\mathscr{F}))\), functorial in \(C\),
+which one immediately verifies to be a bijection.</p>
+<h3 id="VI.6.10">6.10</h3>
+<p>The category \(\underline{\mathrm{Hom}}_{\mathrm{Cart}/\mathscr{E}}(\mathscr{E},\mathscr{F})\) is called the category of <u>cartesian sections</u>
+of the fibred category \(\mathscr{F}\). It is also sometimes called the category <u>projective limit</u>
+of \(\mathscr{F}\) along \(\mathscr{E}^\circ\). It is then denoted \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) [2].</p>
+<h3 id="VI.6.11">6.11</h3>
+<p>Let us choose a splitting of the fibred category \(\mathscr{F} \to \mathscr{E}\), i.e. let us choose for
+every arrow \(f : \xi \to \eta\) of \(\mathscr{E}\) a base-change functor \(f^* : \mathscr{F}_\eta \to \mathscr{F}_\xi\).
+For every object \(\xi\) of \(\mathscr{E}\), denote by
+\[
+v_\xi : \varprojlim_{\mathscr{E}^*} \mathscr{F} \to \mathscr{F}_\xi
+\]
+the evaluation functor at \(\xi\). For every morphism \(f : \xi \to \eta\), one has a diagram
+of functors commutative up to canonical isomorphism:
+\[
+\xymatrix{
+\varprojlim_{\mathscr{E}^*} \mathscr{F} \ar[r]^-{v_\xi} \ar[dr]_-{v_\eta} &amp; \mathscr{F}_\xi \ar[d]^-{f^*} \\
+&amp; \mathscr{F}_\eta
+}
+\]
+The category \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) thus appears as the projective limit in the <u>sense of pseudo-functors</u>
+of \(\xi \mapsto \mathscr{F}_\xi\). Even when \(\xi \mapsto \mathscr{F}_\xi\) is a genuine functor (i.e.
+even when the chosen splitting is a cleavage [5]) the categories \(\varprojlim_{\mathscr{E}^*} \mathscr{F}\) (6.10) and
+\(\varprojlim_{\mathscr{E}^*} \mathscr{F}_\xi\) (I 2) are not, in general, equivalent.</p>
+<nav class="pager"><span><a href="VI-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VI-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

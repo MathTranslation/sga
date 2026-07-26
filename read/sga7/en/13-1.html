@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIII · 1. Sheaves of sets — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé XIII, 1. Sheaves of sets. The sheaves of vanishing cycles will be defined as values of derived functors of the left exact functor \Psi defined in n° 3 for every sheaf of sets.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/13-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/13-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/13-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/13-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIII · 1. Sheaves of sets — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé XIII, 1. Sheaves of sets. The sheaves of vanishing cycles will be defined as values of derived functors of the left exact functor \Psi defined in n° 3 for every sheaf of sets.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/13-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIII · 1. Sheaves of sets — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/13-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"P. Deligne","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/13-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé XIII</nav>
+<main>
+<h2 id="13.1"><u>1. Sheaves of sets</u></h2>
+<p>The sheaves of vanishing cycles will be defined as values of derived functors of the left exact functor \(\Psi\) defined in n° 3 for every sheaf of sets.</p>
+<h3 id="13.1.1"><u>1.1. Galois sheaves.</u></h3>
+<p id="13.1.1.1"><strong>1.1.1.</strong> Let \(Y\) be a scheme over a field \(k\) with separable closure \(\bar k\) and \(\bar Y=Y\otimes_k\bar k\). Let \(G\) be a profinite group and</p>
+<p>
+\[
+u:G\longrightarrow\operatorname{Gal}(\bar k/k)
+\]
+</p>
+<p>a continuous homomorphism from \(G\) into the Galois group of \(\bar k\) over \(k\). The Galois group \(\operatorname{Gal}(\bar k/k)\) acts (on the left) on \(\bar Y\) by transport of structure. The group \(G\) acts on \(\bar Y\) via \(u\).</p>
+<p>Let \(\mathcal F\) be a sheaf of sets on (the étale site of) \(\bar Y\). An action of \(G\) on \(\mathcal F\), <u>compatible</u> with the action of \(G\) on \(\bar Y\), is an action by automorphisms of \(G\) on \((\bar Y,\mathcal F)\), inducing the given action on \(\bar Y\). In other words, it is a system of isomorphisms</p>
+<p>
+\[
+\sigma(g):u(g)_*\mathcal F\longrightarrow\mathcal F,
+\]
+</p>
+<p>satisfying \(\sigma(gh)=\sigma(g)\,\sigma(h)\). If \(G\) acts on \(\mathcal F\), then, for any \(U\) étale over \(Y\), defining \(\bar U=U\otimes_k\bar k\) étale over \(\bar Y\), the group \(G\) acts on \(\mathcal F(\bar U)\).</p>
+<p id="13.1.1.2"><strong><u>Definition 1.1.2.</u></strong> <u>We say that \(G\) acts continuously on \(\mathcal F\) if, for every \(U\) quasi-compact and étale over \(Y\), \(G\) acts continuously on the discrete set \(\mathcal F(\bar U)\).</u></p>
+<p>It would come to the same thing to consider only affine \(U\).</p>
+<p>If \(\mathcal F\) is a sheaf of sets on \(Y\), with inverse image \(\bar{\mathcal F}\) on \(\bar Y\), then the group \(\operatorname{Gal}(\bar k/k)\) acts on \(\bar{\mathcal F}\), by transport of structure, in a way compatible with its action on \(\bar Y\).</p>
+<p id="13.1.1.3"><strong><u>Reminder 1.1.3.</u></strong> (i) <u>The action of \(\operatorname{Gal}(\bar k/k)\) on \(\bar{\mathcal F}\) is continuous.</u></p>
+<p>(ii) <u>The functor</u></p>
+<p>
+\[
+\mathcal F\longmapsto\bar{\mathcal F}\ \text{equipped with the action of }\operatorname{Gal}(\bar k/k)
+\]
+</p>
+<p><u>is an equivalence of the category of sheaves of sets on \(Y\) with the category of sheaves of sets on \(\bar Y\) equipped with a continuous action of \(\operatorname{Gal}(\bar k/k)\) compatible with the action of \(\operatorname{Gal}(\bar k/k)\) on \(\bar Y\).</u></p>
+<p>Let us express \(\bar k\) as an inductive limit of finite Galois extensions \(k_i\). Let \(\varphi_i:Y_i=Y\otimes_k k_i\longrightarrow Y\) and \(\varphi:\bar Y\longrightarrow Y\) be the projections. For \(U\) étale over \(Y\), assumed affine, let \(U_i=U\otimes_k k_i\). We have</p>
+<p>
+\[
+\bar{\mathcal F}(\bar U)=\varinjlim\varphi_i^*\mathcal F(U_i).
+\]
+</p>
+<p>On \(\varphi_i^*\mathcal F(U_i)\), \(\operatorname{Gal}(\bar k/k)\) acts via \(\operatorname{Gal}(k_i/k)\), which proves (i).</p>
+<p>The functor (ii) has as right adjoint the functor</p>
+<p>
+\[
+\mathcal G\longmapsto(\varphi_*\mathcal G)^{\operatorname{Gal}(\bar k/k)}.
+\]
+</p>
+<p>For every \(\mathcal F\) on \(Y\), we have</p>
+<p>
+\[
+\varphi_*\varphi^*\mathcal F=\varinjlim\varphi_{i*}\varphi_i^*\mathcal F.
+\]
+</p>
+<p>To prove that \(\mathcal F\xrightarrow{\sim}(\varphi_*\varphi^*\mathcal F)^{\operatorname{Gal}(\bar k/k)}\), it therefore suffices to prove that for every \(i\), \(\mathcal F\xrightarrow{\sim}(\varphi_{i*}\varphi_i^*\mathcal F)^{\operatorname{Gal}(k_i/k)}\). It even suffices to prove that this arrow becomes an isomorphism after extension of scalars from \(k\) to \(k_i\) ; \(\operatorname{Spec}(k_i)\) then becomes a sum of copies of \(\operatorname{Spec}(k)\), permuted in a simply transitive way by \(\operatorname{Gal}(k_i/k)\), and the assertion becomes trivial.</p>
+<p>The exact functor (ii) is therefore fully faithful. To conclude, it remains to verify that the arrow</p>
+<p>
+\[
+\varphi^*(\varphi_*\mathcal G)^{\operatorname{Gal}(\bar k/k)}\longrightarrow\mathcal G
+\]
+</p>
+<p>is an epimorphism. Let \(\bar\varphi_i:\bar Y\to Y_i\). The hypothesis gives that</p>
+<p>
+\[
+\varinjlim\bar\varphi_i^*(\varphi_{i*}\mathcal G)^{\operatorname{Gal}(\bar k/k_i)}\longrightarrow\mathcal G
+\]
+</p>
+<p>is epimorphic. We have</p>
+<p>
+\[
+\varphi^*(\varphi_*\mathcal G)^{\operatorname{Gal}(\bar k/k)}
+=\bar\varphi_i^*\Bigl(\varphi_{i*}\bigl((\bar\varphi_{i*}\mathcal G)^{\operatorname{Gal}(\bar k/k_i)}\bigr)\Bigr)^{\operatorname{Gal}(k_i/k)},
+\]
+</p>
+<p>and one concludes by noting, by the same Galois descent argument as above, that for \(\mathcal G'\) on \(Y_i\), equipped with an action of \(\operatorname{Gal}(k_i/k)\) compatible with its action on \(Y_i\), we have</p>
+<p>
+\[
+\varphi_i^*(\varphi_{i*}\mathcal G')^{\operatorname{Gal}(k_i/k)}\xrightarrow{\sim}\mathcal G'.
+\]
+
+</p>
+<h3 id="13.1.2"><u>1.2. The topos \(Y\mathop{\times}\limits_S S\).</u></h3>
+<p id="13.1.2.1"><strong>1.2.1.</strong> Let \(S\) be a henselian local scheme with closed point \(i:s\xhookrightarrow{\ \ } S\). The functor \(S'\longmapsto S'\times_Ss=i^*S'\) is an equivalence of the category of finite étale \(S\)-schemes \(S'\) with the category of finite étale \(s\)-schemes \(s'\) (spectra of étale \(k(s)\)-algebras). The inverse functor \(sp^*\), from the étale site of \(s\) into the étale site of \(S\), is a morphism of sites</p>
+<p>
+\[
+sp:S\longrightarrow s,
+\]
+</p>
+<p>the <u>specialization morphism</u> (cf. SGA4 VIII 7). For \(s'\) étale over \(s\), we say that \(sp^*(s')\) is deduced from \(S\) by <u>extension of the residue field</u>. For \(F\) a sheaf on \(S\), we have a functorial isomorphism</p>
+<p>
+\[
+\tag{1.2.1.1}sp_*F=i^*F.
+\]
+
+</p>
+<p>For every open subset of \(S\), \(j:U\xhookrightarrow{\ \ } S\), or for every point of \(S\), \(j:\eta\xhookrightarrow{\ \ } S\), we will again denote by \(sp\) the composite morphism \(sp\circ j\). For \(F\) a sheaf on \(U\) (resp. on \(\eta\)), we have</p>
+<p>
+\[
+\tag{1.2.1.2}sp_*F=i^*j_*F.
+\]
+
+</p>
+<p id="13.1.2.2"><strong>1.2.2.</strong> Let \(S\) be a henselian trait, and \(s,\eta,\bar s,\bar\eta,I\) as in 0.2.5.</p>
+<p>
+\[
+s\xhookrightarrow{\ i\ }S\xhookleftarrow{\ j\ }\eta.
+\]
+
+</p>
+<p>Here is how the sheaves on \(s,\eta,S\) and the specialization morphism are interpreted in Galois terms.</p>
+<p>\(a\) The sheaves \(F\) on \(s\) (resp. \(\eta\)) are identified, by \(F\longmapsto F_{\bar s}\) (resp. \(F_{\bar\eta}\)), with the sets equipped with a continuous action of \(\operatorname{Gal}(\bar s/s)\) (resp. \(\operatorname{Gal}(\bar\eta/\eta)\)) (SGA4 VIII 2.1, or 1.1.3).</p>
+<p>\(b\) A sheaf \(F\) on \(S\) defines sheaves \(F_s=i^*F\) and \(F_\eta=j^*F\) on \(s\) and \(\eta\), and an adjunction arrow \(F\longrightarrow j_*j^*F\) inducing</p>
+<p>
+\[
+\varphi:F_s=i^*F\longrightarrow i^*j_*j^*F=sp_*F_\eta.
+\]
+</p>
+<p>We know (SGA4 IV 9.5.4) that the functor \(F\longmapsto(F_s,F_\eta,\varphi)\) is an equivalence of the category of sheaves on \(S\) with that of triples \((F_s,F_\eta,\varphi)\)</p>
+<p>
+\[
+(F_s\text{ sheaf on }s,\ F_\eta\text{ sheaf on }\eta,\ \varphi:F_s\longrightarrow i^*j_*F_\eta).
+\]
+
+</p>
+<p>Via the equivalence \(a\), the functor \(i^*j_*\) is identified with the functor «invariants under \(I\)». The sheaves on \(S\) are therefore identified with the triples formed of a set \(F_{\bar s}\) equipped with an action of \(\operatorname{Gal}(\bar s/s)\), a set \(F_{\bar\eta}\) equipped with an action of \(\operatorname{Gal}(\bar\eta/\eta)\) and an equivariant morphism \(\varphi:F_{\bar s}\longrightarrow F_{\bar\eta}^I\).</p>
+<p>\(c\) The morphisms \(sp,j,i,sp=sp\circ j\) are expressed as follows, via \(a\) \(b\)</p>
+<p>
+\[
+\begin{aligned}
+sp:S\to s:&amp;\quad sp^*(F_{\bar s})=(F_{\bar s},F_{\bar s},\operatorname{Id}),\\
+&amp;\quad sp_*(F_{\bar s},F_{\bar\eta},\varphi)=F_{\bar s},\\
+j:\eta\to S:&amp;\quad j^*(F_{\bar s},F_{\bar\eta},\varphi)=F_{\bar\eta},\\
+&amp;\quad j_*(F_{\bar\eta})=(F_{\bar\eta}^I,F_{\bar\eta},\text{inclusion}),\\
+i:s\to S:&amp;\quad i^*(F_{\bar s},F_{\bar\eta},\varphi)=F_{\bar s},\\
+&amp;\quad i_*(F_{\bar s})=(F_{\bar s},\{0\},\text{projection}),\\
+sp=sp\,j:\eta\to s:&amp;\quad sp^*(F_{\bar s})=F_{\bar s},\\
+&amp;\quad sp_*(F_{\bar\eta})=F_{\bar\eta}^I.
+\end{aligned}
+\]
+
+</p>
+<p id="13.1.2.3"><strong>1.2.3.</strong> Let \(S\) be a henselian trait as in 1.2.2 and \(Y\) a scheme over \(s\). We will have to work with the 2-fibered product \(Y\mathop{\times}\limits_sS\) of the étale topoi of \(Y\) and \(S\) over the étale topos of \(s\). By Giraud [1], this 2-fibered product exists, and one sees easily that it admits the Galois description given below. Those averse to 2-fibered products may take this description as a definition.</p>
+<p id="13.1.2.4"><strong><u>Construction 1.2.4.</u></strong> <u>The sheaves \(F\) on \(Y\mathop{\times}\limits_sS\) are identified with the triples \((F_s,F_\eta,\varphi)\) where</u></p>
+<ol class="enumerate">
+<li><span class="item-label">\(a\)</span> <u>\(F_s\) is a sheaf on \(Y\), or equivalently a sheaf \(F_{\bar s}\) on \(\bar Y=Y\otimes_s\bar s\), equipped with a continuous action of \(\operatorname{Gal}(\bar s/s)\) compatible with the action of \(\operatorname{Gal}(\bar s/s)\) on \(\bar Y\).</u></li>
+<li><span class="item-label">\(b\)</span> <u>\(F_\eta\) is a sheaf \(F_{\bar\eta}\) on \(\bar Y\), equipped with a continuous action of \(\operatorname{Gal}(\bar\eta/\eta)\), compatible with the action (via 1.1.1) of \(\operatorname{Gal}(\bar\eta/\eta)\) on \(\bar Y\).</u></li>
+<li><span class="item-label">\(c\)</span> <u>\(\varphi\) is an equivariant morphism from \(F_{\bar s}\) into \(F_{\bar\eta}\).</u></li>
+</ol>
+<p>Similarly, a sheaf \(F_\eta\) on \(Y\mathop{\times}\limits_s\eta\) is an object 1.2.4\(b\). We have a diagram of topoi</p>
+<p>
+\[
+\tag{1.2.4.1}
+\xymatrix@C=3.5em@R=3em{
+Y\ar[d]&amp;Y\mathop{\times}\limits_sS\ar[l]_{sp}\ar[r]^j\ar[d]&amp;Y\mathop{\times}\limits_s\eta\ar[d]\\
+s&amp;S\ar[l]^i\ar[r]_j&amp;\eta
+}
+\]
+</p>
+<p>\(Y\mathop{\times}\limits_sS\) is the union of the open subtopos \(Y\mathop{\times}\limits_s\eta\) and the complementary closed subtopos \(Y\). The formulas 1.2.2\(c\) remain valid for \(sp:Y\mathop{\times}\limits_sS\longrightarrow Y\) (still denoted \(\operatorname{pr}_1\)), \(j:Y\mathop{\times}\limits_s\eta\xhookrightarrow{\ \ } Y\mathop{\times}\limits_sS\), \(i:Y\xhookrightarrow{\ \ } Y\mathop{\times}\limits_sS\) and \(sp:Y\mathop{\times}\limits_s\eta\longrightarrow Y\) (still denoted \(\operatorname{pr}_1\)).</p>
+<p id="13.1.2.4.2"><strong>1.2.4.2.</strong> If one takes 1.2.4 as the definition of \(Y\mathop{\times}\limits_sS\), one has to show, by a direct construction, that \(Y\mathop{\times}\limits_sS\) does not depend, up to unique isomorphism, on the choice of the separable closure \(k(\bar\eta)\) of \(k(\eta)\). One does this by interpreting \(F_\eta\) of 1.2.4\(b\) as a functor which to each separable closure \(k(\bar\eta)\) of \(k(\eta)\), defining a separable closure \(k(\bar s)\) of \(k(s)\), associates a sheaf on \(Y\otimes_{k(s)}k(\bar s)\) : the \(F_{\bar\eta}\) of 1.2.4\(b\) is the restriction of this functor to \(\{\bar\eta\}\).</p>
+<p id="13.1.2.5"><strong>1.2.5.</strong> Each geometric point \(\bar x\) of \(Y_s\) defines a geometric point \((\bar x,\bar\eta)\) of \(Y\mathop{\times}\limits_s\eta\), with corresponding fiber functor</p>
+<p>
+\[
+F_{\bar\eta}\longmapsto(F_{\bar\eta})_{\bar x}.
+\]
+</p>
+<p>It defines geometric points \((\bar x,\bar\eta)\) and \((\bar x,\bar s)\) of \(Y\mathop{\times}\limits_sS\) by</p>
+<p>
+\[
+F_{(\bar x,\bar\eta)}=(F_{\bar\eta})_{\bar x}\quad\text{and}\quad
+F_{(\bar x,\bar s)}=(F_{\bar s})_{\bar x}.
+\]
+</p>
+<p>One verifies that one obtains in this way all the points of the topoi \(Y\mathop{\times}\limits_s\eta\) and \(Y\mathop{\times}\limits_sS\). We will not use this. One verifies at once that these sets of points are conservative.</p>
+<p id="13.1.2.6"><strong><u>*Remark 1.2.6.</u></strong> The construction 1.2.5 defines an equivalence of the category \(\operatorname{Point}(Y\mathop{\times}\limits_s\eta)\) (resp. \(\operatorname{Point}(Y\mathop{\times}\limits_sS)\)) of points of \(Y\mathop{\times}\limits_s\eta\) (resp. ……) with the 2-fibered product \(\operatorname{Point}(Y)\mathop{\times}\limits_{\operatorname{Point}(s)}\operatorname{Point}(\eta)\).</p>
+<p>This equivalence also follows from the fact that \(Y\mathop{\times}\limits_s\eta\) (resp. \(Y\mathop{\times}\limits_sS\)) is a 2-fibered product of topoi.<sup>*</sup></p>
+<p id="13.1.2.7"><strong>1.2.7.</strong> By the functoriality of 2-fibered products, the diagram (1.2.4.1) is functorial in \(Y\) and \(S\). In particular</p>
+<p>a) Every morphism \(f:Y\longrightarrow Y'\) of schemes over \(s\) induces a morphism of topoi from \(Y\mathop{\times}\limits_sS\) into \(Y'\mathop{\times}\limits_sS\). We have</p>
+<p>
+\[
+\tag{1.2.7.1}f^*(F_{\bar s},F_{\bar\eta},\varphi)=
+(f^*F_{\bar s},f^*F_{\bar\eta},f^*(\varphi))
+\]
+</p>
+<p>and for \(f\) quasi-compact</p>
+<p>
+\[
+\tag{1.2.7.2}f_*(F_{\bar s},F_{\bar\eta},\varphi)=
+(f_*F_{\bar s},f_*F_{\bar\eta},f_*(\varphi)).
+\]
+</p>
+<p>Analogous formulas hold for \(f:Y\mathop{\times}\limits_s\eta\longrightarrow Y'\mathop{\times}\limits_s\eta\).</p>
+<p>b) Every surjective morphism of henselian traits \(f:S'\longrightarrow S\) induces a morphism of topoi from \(Y_{s'}\mathop{\times}\limits_{s'}S'\) into \(Y\mathop{\times}\limits_sS\). Denoting again by \(f\) the natural morphism from \(Y_{s'}=Y\otimes_{k(s)}k(s')\) into \(Y\), we have</p>
+<p>
+\[
+\tag{1.2.7.3}f^*(F_{\bar s},F_{\bar\eta},\varphi)=
+(f^*F_{\bar s},f^*F_{\bar\eta},f^*(\varphi)).
+\]
+</p>
+<p>When \(f\) is a finite morphism, \(f_*\) is expressed as an induced representation.</p>
+<p id="13.1.2.8"><strong>1.2.8.</strong> Let \(f:Y\longrightarrow Y'\) be a locally of finite type and separated morphism of \(s\)-schemes. One defines a functor «direct image with proper support»</p>
+<p>
+\[
+f_!: (\text{sheaves of pointed sets on }Y\mathop{\times}\limits_sS)
+\longrightarrow(\text{sheaves of pointed sets on }Y'\mathop{\times}\limits_sS)
+\]
+</p>
+<p>by the formula</p>
+<p>
+\[
+\tag{1.2.8.1}f_!(F_{\bar s},F_{\bar\eta},\varphi)=
+(f_!F_{\bar s},f_!F_{\bar\eta},f_!(\varphi)).
+\]
+</p>
+<p>For \(f\) a locally closed embedding, \(f_!\) is called the functor of extension by zero.</p>
+<p>An analogous functor is defined for \(Y\mathop{\times}\limits_s\eta\).</p>
+<p id="13.1.2.9"><strong>1.2.9.</strong> Let \(f:Y\xhookrightarrow{\ \ } Y'\) be a locally closed embedding of \(s\)-schemes. The functor \(f_!\) has a right adjoint \(f^!\), «sections with support in \(Y\)», satisfying</p>
+<p>
+\[
+\tag{1.2.9.1}f^!(F_{\bar s},F_{\bar\eta},\varphi)=
+(f^!F_{\bar s},f^!F_{\bar\eta},f^!(\varphi)).
+\]
+</p>
+<p>Suppose only that \(f\) is quasi-finite. The functor \(f_!\) from abelian sheaves on \(Y\mathop{\times}\limits_sS\) into abelian sheaves on \(Y'\mathop{\times}\limits_sS\) still admits a right adjoint \(f^!\), given by 1.2.9.1 (cf. SGA4 XVIII 3.1.8). For \(f\) étale, \(f^!=f^*\).</p>
+<p>Analogous functors are defined for \(Y\mathop{\times}\limits_s\eta\).</p>
+<h3 id="13.1.3"><u>1.3. The functor \(\Psi\).</u></h3>
+<p id="13.1.3.1"><strong>1.3.1.</strong> Let \(S\) be a henselian trait as in 0.2.5 and \(p:X\longrightarrow S\). We propose to define a left exact functor \(\Psi\) from sheaves on \(X\) into sheaves on the topos \(X_s\mathop{\times}\limits_sS\) constructed in 1.2. This functor is not in general the direct image functor of a morphism of topoi.</p>
+<p>We will also define \(\Psi_\eta:(\text{sheaves on }X_\eta)\longrightarrow(\text{sheaves on }X_s\mathop{\times}\limits_s\eta)\).</p>
+<p id="13.1.3.2"><strong>1.3.2.</strong> Let \(\bar X=X\times_S\bar S\). We have a diagram</p>
+<p>
+\[
+\tag{1.3.2.1}
+\xymatrix@C=3em@R=3em{
+X_{\bar s}\ar@{^{(}-&gt;}[r]^{\bar i}\ar[d]&amp;\bar X&amp;X_{\bar\eta}\ar@{_{(}-&gt;}[l]_{\bar j}\ar[d]\\
+X_s\ar@{^{(}-&gt;}[r]&amp;X&amp;X_\eta\ar@{_{(}-&gt;}[l]
+}
+\]
+</p>
+<p>cartesian over the diagram</p>
+<p>
+\[
+\xymatrix@C=3em@R=3em{
+\bar s\ar@{^{(}-&gt;}[r]\ar[d]&amp;\bar S&amp;\bar\eta\ar@{_{(}-&gt;}[l]\ar[d]\\
+s\ar@{^{(}-&gt;}[r]&amp;S&amp;\eta\ar@{_{(}-&gt;}[l].
+}
+\]
+</p>
+<p>Let \(F\) be a sheaf on \(X_\eta\), with inverse image \(F_{\bar\eta}\) on \(X_{\bar\eta}\). We set</p>
+<p>
+\[
+\tag{1.3.2.2}\Psi_\eta(F)=\bar i^*\bar j_*F_{\bar\eta}.
+\]
+</p>
+<p>By transport of structure, this sheaf is equipped with a continuous action of \(\operatorname{Gal}(\bar\eta/\eta)\), compatible with the action of \(\operatorname{Gal}(\bar\eta/\eta)\) on \(X_{\bar s}\). The functor</p>
+<p>
+\[
+\tag{1.3.2.3}\Psi_\eta:(X_{\eta\,\mathrm{et}})^\sim\longrightarrow
+(X_s\mathop{\times}\limits_s\eta)^\sim
+\]
+</p>
+<p>is left exact.</p>
+<p id="13.1.3.3"><strong>1.3.3.</strong> Let \(F\) be a sheaf on \(X\), \(F_\eta\) its restriction to \(X_\eta\) and \(F_s\) its restriction to \(X_s\). We set</p>
+<p>
+\[
+\tag{1.3.3.1}(\Psi(F))_\eta=\Psi_\eta(F_\eta),
+\]
+\[
+\tag{1.3.3.2}(\Psi(F))_s=F_s.
+\]
+</p>
+<p>Let \(\bar F\) be the inverse image of \(F\) on \(\bar X\) and \(\varphi'\) the adjunction morphism \(\varphi':\bar F\longrightarrow\bar j_*\bar j^*\bar F\). This morphism induces</p>
+<p>
+\[
+\varphi:F_{\bar s}=\bar i^*\bar F\longrightarrow
+\bar i^*\bar j_*\bar j^*\bar F=(\Psi_\eta(F_\eta))_{\bar\eta}.
+\]
+</p>
+<p>The triple \(\Psi(F)=((\Psi(F))_s,(\Psi(F))_\eta,\varphi)\) is a sheaf on \(X_s\mathop{\times}\limits_sS\). The functor</p>
+<p>
+\[
+\tag{1.3.3.3}\Psi:(X_{\mathrm{et}})^\sim\longrightarrow
+(X_s\mathop{\times}\limits_sS)^\sim
+\]
+</p>
+<p>is left exact.</p>
+<p id="13.1.3.4"><strong>1.3.4.</strong> When there is no risk of confusion, we will set</p>
+<p>
+\[
+\Psi_\eta(F)=(\Psi(F))_\eta,\qquad
+\Psi_{\bar\eta}(F)=(\Psi(F))_{\bar\eta}\quad\text{and}\quad
+\Psi_{\bar\eta}(F)=(\Psi_\eta(F))_{\bar\eta}.
+\]
+
+</p>
+<p id="13.1.3.5"><strong>1.3.5.</strong> In the remainder of this section, we draw up a list of functoriality properties of \(\Psi\) (cf. 1.2.7 to 1.2.9). They will be useful mainly in their derived form (2.1).</p>
+<p>Let \(f:X\longrightarrow X'\) be a morphism of \(S\)-schemes, whence a diagram</p>
+<p>
+\[
+\tag{1.3.5.1}
+\xymatrix@C=3em@R=3em{
+X_{\bar s}\ar@{^{(}-&gt;}[r]^{\bar i}\ar[d]^f&amp;\bar X&amp;X_{\bar\eta}\ar@{_{(}-&gt;}[l]_{\bar j}\ar[d]^f\\
+X'_{\bar s}\ar@{^{(}-&gt;}[r]^{\bar i}&amp;\bar X'&amp;X'_{\bar\eta}\ar@{_{(}-&gt;}[l]_{\bar j}}.
+\]
+</p>
+<p>The ambiguity in the notation of the arrows will simplify the formulas, and does not lead to confusion : only one interpretation gives a meaning to the composite arrows below. Similarly, we will denote by \(\Psi\) the functor (1.3.3.3) for \(X\) as well as for \(X'\).</p>
+<p>The morphisms of functors described below for \(\Psi\) have a variant for \(\Psi_\eta\), which we generally omit to make explicit.</p>
+<p id="13.1.3.6"><strong>1.3.6.</strong> The base change morphism \(\bar i^*f_*\longrightarrow f_*\bar i^*\) induces a morphism of functors</p>
+<p>
+\[
+\tag{1.3.6.1}\Psi f_*\longrightarrow f_*\Psi
+\]
+</p>
+<p>which is an isomorphism for \(f\) proper (SGA4 XII 5.1(i)).</p>
+<p>The essential case is that where \(X'=S\). One finds a morphism</p>
+<p>
+\[
+\tag{1.3.6.2}f_*\longrightarrow f_{s*}\Psi
+\]
+</p>
+<p>with essential component</p>
+<p>
+\[
+\tag{1.3.6.3}\Gamma(X_{\bar\eta},F)\longrightarrow
+\Gamma(X_{\bar s},\Psi_{\bar\eta}(F));
+\]
+</p>
+<p>this morphism is an isomorphism for \(f\) proper.</p>
+<p id="13.1.3.7"><strong>1.3.7.</strong> The base change morphism \(f^*\bar j_*\longrightarrow\bar j_*f^*\) induces a morphism of functors</p>
+<p>
+\[
+\tag{1.3.7.1}f^*\Psi\longrightarrow\Psi f^*.
+\]
+
+</p>
+<p id="13.1.3.8"><strong>1.3.8.</strong> Suppose \(f\) quasi-finite. The functors \(f_!\) commute with base changes ; the morphism \(f_!\bar j_*\longrightarrow\bar j_*f_!\) induces a morphism of functors</p>
+<p>
+\[
+\tag{1.3.8.1}f_!\Psi\longrightarrow\Psi f_!.
+\]
+</p>
+<p>When \(f\) is finite, this is the inverse of (1.3.6.1).</p>
+<p id="13.1.3.9"><strong>1.3.9.</strong> The situation is dual for \(f^!\) (we assume that \(f\) is quasi-finite in order to work with abelian sheaves, or is an embedding for sheaves of pointed sets). This functor commutes with direct images, and the morphism \(\bar i^*f^!\longrightarrow f^!\bar i^*\) induces a morphism of functors</p>
+<p>
+\[
+\tag{1.3.9.1}\Psi f^!\longrightarrow f^!\Psi.
+\]
+</p>
+<p>For \(f\) étale, this is the inverse of (1.3.7.1).</p>
+<p id="13.1.3.10"><strong>1.3.10.</strong> Finally, for a base change \(S'\xrightarrow f S\), one finds a base change morphism</p>
+<p>
+\[
+\tag{1.3.10.1}f^*\Psi\longrightarrow\Psi f^*.
+\]
+
+</p>
+<h3 id="13.1.4"><u>1.4. The variation.</u></h3>
+<p id="13.1.4.1"><strong>1.4.1.</strong> Let \(S\) be a henselian trait as in 0.2.5 and \(Y\) a scheme over \(s\). Let \(\Lambda\) be a ring. More generally, one could take for \(\Lambda\) a sheaf of rings on \(Y\). For every object \(K\) of the derived category \(D(Y\mathop{\times}\limits_sS,\Lambda)\) of the category of sheaves of \(\Lambda\)-modules on \(Y\mathop{\times}\limits_sS\), we propose to define a <u>variation</u> morphism.</p>
+<p id="13.1.4.2"><strong>1.4.2.</strong> A complex of sheaves of \(\Lambda\)-modules \(K\) on \(Y\mathop{\times}\limits_sS\) is identified with a triple \((K_s,K_\eta,\varphi)\) where</p>
+<p>a) \(K_s\) (resp. \(K_\eta\)) is a complex of sheaves \(K_{\bar s}\) (resp. \(K_{\bar\eta}\)) on \(\bar Y\), equipped with a continuous action of \(\operatorname{Gal}(\bar s/s)\) (resp. \(\operatorname{Gal}(\bar\eta/\eta)\));</p>
+<p>b) \(\varphi\) is an equivariant morphism \(\varphi:K_{\bar s}\longrightarrow K_{\bar\eta}\).</p>
+<p>Such a complex \(K\) is always homotopic to a complex \(K'=(K'_s,K'_\eta,\varphi')\) such that \(\varphi'\) is injective and such that the exact sequence</p>
+<p>
+\[
+\tag{1.4.2.1}0\longrightarrow K'_{\bar s}\longrightarrow K'_{\bar\eta}\longrightarrow\operatorname{coker}(\varphi')\longrightarrow0
+\]
+</p>
+<p>is split degree by degree. It suffices to take \(K_{\bar s}=K'_{\bar s}\), and to take for \(K'_{\bar\eta}\) the sum of \(K_{\bar\eta}\) and the cone of \(sp^*K_{\bar s}\). Let us set \(\Phi(K)=\operatorname{coker}(\varphi')\). The exact sequence (1.4.2.1) defines a distinguished triangle</p>
+<p>
+\[
+\tag{1.4.2.2}
+\xymatrix@C=4em@R=3em{
+&amp;\Phi(K)\ar[dl]\ar[dr]&amp;\\
+sp^*K_{\bar s}\ar[rr]&amp;&amp;K_{\bar\eta}
+}
+\]
+</p>
+<p>in the category \(K(Y\mathop{\times}\limits_s\eta,\Lambda)\) of complexes of sheaves of \(\Lambda\)-modules up to homotopy on \(Y\mathop{\times}\limits_s\eta\). This triangle depends only on \(K\in\operatorname{Ob}K(Y\mathop{\times}\limits_sS,\Lambda)\).</p>
+<p>This construction passes to the derived category, and associates with every object \(K\) of \(D(Y\mathop{\times}\limits_sS,\Lambda)\) a distinguished triangle of \(D(Y\mathop{\times}\limits_s\eta,\Lambda)\).</p>
+<p>The triangle (1.4.2.2) is useful mainly via the long exact sequence of hypercohomology deduced from it</p>
+<p>
+\[
+\cdots\longrightarrow H^i(\bar Y,K_{\bar s})\longrightarrow H^i(\bar Y,K_{\bar\eta})\longrightarrow H^i(\bar Y,\Phi(K)_{\bar\eta})\longrightarrow\cdots.
+\]
+
+</p>
+<p id="13.1.4.3"><strong>1.4.3.</strong> The inertia group \(I\) acts trivially on \(K'_{\bar s}\). For every \(\sigma\in I\), the endomorphism \(\sigma-1\) of \(K'_{\bar\eta}\) (notation (1.4.2.1)) therefore factors through a morphism</p>
+<p>
+\[
+\operatorname{Var}(\sigma):\operatorname{coker}(\varphi')\longrightarrow K'_{\bar\eta}.
+\]
+</p>
+<p>This construction passes to the derived category : for \(K\in\operatorname{Ob}D(Y\mathop{\times}\limits_sS,\Lambda)\) and \(\sigma\in I\), it defines the <u>variation</u></p>
+<p>
+\[
+\tag{1.4.3.1}\operatorname{Var}(\sigma):\Phi(K)_{\bar\eta}\longrightarrow K_{\bar\eta}.
+\]
+</p>
+<p>Denoting by \(q\) the arrow from \(K_{\bar\eta}\) into \(\Phi(K)_{\bar\eta}\), we have</p>
+<p>
+\[
+\tag{1.4.3.2}\sigma=1+\operatorname{Var}(\sigma)q\qquad\text{(on }K_{\bar\eta}\text{)}
+\]
+\[
+\tag{1.4.3.3}\sigma=1+q\operatorname{Var}(\sigma)\qquad\text{(on }\Phi(K)_{\bar\eta}\text{)}
+\]
+\[
+\tag{1.4.3.4}\operatorname{Var}(\sigma\tau)=\operatorname{Var}(\sigma)q\operatorname{Var}(\tau)+\operatorname{Var}(\sigma)+\operatorname{Var}(\tau).
+\]
+
+</p>
+<nav class="pager"><span><a href="13-0.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="13-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#13-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

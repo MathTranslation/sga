@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 3. Quelques sorites sur les \mathscr{C}-groupoïdes — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé V, 3. Quelques sorites sur les \mathscr{C}-groupoïdes. a) Soient \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0 } un…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/V-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/V-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/V-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/V-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 3. Quelques sorites sur les \mathscr{C}-groupoïdes — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé V, 3. Quelques sorites sur les \mathscr{C}-groupoïdes. a) Soient \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0 } un…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/V-3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 3. Quelques sorites sur les \\mathscr{C}-groupoïdes — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/V-3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"P. Gabriel"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé V</nav>
+<main>
+<h2 id="V.3">3. Quelques sorites sur les \(\mathscr{C}\)-groupoïdes</h2>
+<p>Voici pêle-mêle quelques remarques utilisées dans la suite :</p>
+<p id="V.3.a"><strong>a)</strong> Soient
+\[
+\xymatrix{
+X_2 \ar@&lt;1.1ex&gt;[r]^{d_0'} \ar[r]|-{d_1'} \ar@&lt;-1.1ex&gt;[r]_{d_2'} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0
+}
+\]
+un \(\mathscr{C}\)-groupoïde et \(f_0 : Y_0 \to X_0\) une flèche de \(\mathscr{C}\). Nous allons définir un \(\mathscr{C}\)-groupoïde
+de base \(Y_0\)
+\[
+\xymatrix{
+Y_2 \ar@&lt;1.1ex&gt;[r]^{e_0'} \ar[r]|-{e_1'} \ar@&lt;-1.1ex&gt;[r]_{e_2'} &amp; Y_1 \ar@&lt;0.6ex&gt;[r]^{e_0} \ar@&lt;-0.6ex&gt;[r]_{e_1} &amp; Y_0
+}
+\]
+qu'on dira <em>induit</em> par \(X_*\) et \(f_0\). On dira aussi que \(Y_*\) est <em>l'image réciproque de \(X_*\)
+par le changement de base \(f_0\)</em>.</p>
+<p>Nous choisissons pour \(Y_1\) le produit fibré du diagramme
+\[
+\xymatrix{
+Y_1 \ar@{--&gt;}[r]^-{f_1} \ar@{--&gt;}[d] &amp; X_1 \ar[d]^{d_0\boxtimes d_1} \\
+Y_0\times Y_0 \ar[r]_-{f_0\times f_0} &amp; X_0\times X_0
+}
+\]
+pour \(e_0\) et \(e_1\) les flèches composées de la flèche canonique \(Y_1 \to Y_0\times Y_0\) et des
+première et deuxième projections de \(Y_0\times Y_0\). On peut dire que le couple \((e_0,e_1)\) est
+défini de telle façon que, pour tout \(T \in \mathscr{C}\), et pour tout couple \((y,x)\) d'éléments de
+\(Y_0(T)\), il y ait une certaine correspondance biunivoque \(\psi \mapsto {}_y\psi_x\) entre les flèches \(\psi\)
+de \(X_*(T)\) de source \(f_0(x)\), de but \(f_0(y)\) et les flèches \({}_y\psi_x\) de \(Y_*(T)\) de source x et
+de but y. On détermine donc \(e_1' : Y_2 \to Y_1\) en définissant pour tout \(T \in \mathscr{C}\) la composition
+des flèches de \(Y_*(T)\) à l'aide de la formule
+\[
+{}_z\psi_y \circ {}_y\varphi_x = {}_z(\psi\circ\varphi)_x.
+\]
+Il est clair que cette définition fait de chaque \(Y_*(T)\) un groupoïde.</p>
+<p id="V.3.b"><strong>b)</strong> Connaissant le \(\mathscr{C}\)-groupoïde \(X_*\) et le changement de base \(f_0 : Y_0 \to X_0\), on
+peut reconstruire le couple \((e_0,e_1) : Y_1 \rightrightarrows Y_0\) d'une autre manière : construisons
+<!-- p.162 -->\(Y_0\times_{X_0} X_1\), \(\mathrm{pr}_1\) et \(\mathrm{pr}_2\) de telle façon que le carré
+\[
+\xymatrix{
+Y_0\times_{X_0} X_1 \ar[r]^-{\mathrm{pr}_2} \ar[d]_-{\mathrm{pr}_1} &amp; X_1 \ar[d]^{d_0} \\
+Y_0 \ar[r]_-{f_0} &amp; X_0
+}
+\]
+soit cartésien. On vérifie alors sans peine par réduction au cas ensembliste qu'on peut
+définir \(Y_1\) au moyen du carré cartésien :
+\[
+\xymatrix{
+Y_1 \ar[r]^-{e_0\boxtimes f_1} \ar[d]_-{e_1} &amp; Y_0\times_{X_0} X_1 \ar[d]^{d_1\circ\mathrm{pr}_2} \\
+Y_0 \ar[r]_-{f_0} &amp; X_0
+}
+\]
+où \(f_1\) désigne la projection canonique de \(Y_1 = (Y_0\times Y_0)\times_{(X_0\times X_0)} X_1\) sur \(X_1\).</p>
+<p id="V.3.c"><strong>c)</strong> Nous allons donner un exemple d'image réciproque d'un \(\mathscr{C}\)-groupoïde :
+prenons \(Y_0\) égal à \(X_1\), \(f_0\) égal à \(d_0\). Pour tout objet T de \(\mathscr{C}\), \(Y_1(T)\) s'identifie
+alors à l'ensemble des diagrammes de la forme
+\[
+\xymatrix{
+b \ar[r]^{\varphi} &amp; d \\
+a \ar[u]^{f} &amp; c \ar[u]_{g}
+}
+\]
+de \(X_*(T)\). La source d'un tel diagramme est la flèche f, le but est la flèche g. Ces
+diagrammes se composent de façon évidente.</p>
+<p>Posons maintenant \(Y_0' = X_1\), \(f_0' = d_1\) (nous ajoutons les accents pour éviter toute
+confusion avec l'exemple précédent). Dans ce cas, \(Y_1'(T)\) s'identifie pour tout \(T\in\mathscr{C}\)
+à l'ensemble des diagrammes de la forme
+\[
+\xymatrix{
+b &amp; &amp; d \\
+a \ar[u]^{f} \ar[rr]_-{\psi} &amp; &amp; c \ar[u]_{g}
+}
+\]
+du groupoïde \(X_*(T)\). La source d'un tel diagramme est f, le but est g ; la composition
+de ces diagrammes est évidente.</p>
+<p>Ceci dit, il est clair que l'application identique de \(Y_0(T)\) et l'application
+\[
+\xymatrix{
+b \ar[r]^{\varphi} &amp; d \\
+a \ar[u]^{f} &amp; c \ar[u]_{g}
+}
+\qquad\longmapsto\qquad
+\xymatrix{
+b &amp; d \\
+a \ar[u]^{f} \ar[r]_{g^{-1}\varphi f} &amp; c \ar[u]_{g}
+}
+\]
+de \(Y_1(T)\) sur \(Y_1'(T)\) définissent un isomorphisme du groupoïde \(Y_*(T)\) sur \(Y_*'(T)\). De
+plus, cet isomorphisme dépend fonctoriellement de T de sorte que <em>les \(\mathscr{C}\)-groupoïdes
+\(Y_*\) et \(Y_*'\) sont isomorphes.</em></p>
+<p id="V.3.d"><strong>d)</strong></p>
+<div class="thm thm-plain proposition" id="V.3.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1</span></div>
+  <div class="thm-body"><p>Nous conservons les notations de a) et nous supposons que \(f_0\) est
+un épimorphisme effectif et universel. Dans ce cas, \(\mathrm{Coker}(d_0,d_1)\) existe si et seulement
+si \(\mathrm{Coker}(e_0,e_1)\) existe. L'égalité \((X,p) = \mathrm{Coker}(d_0,d_1)\) entraîne
+\((X,pf_0) = \mathrm{Coker}(e_0,e_1)\).</p></div>
+</div>
+<p>Rappelons d'abord qu'un épimorphisme \(f_0 : Y_0 \to X_0\) est dit <em>universel</em> si, pour tout
+carré cartésien
+\[
+\xymatrix{
+Y' \ar[r] \ar[d]_{f'} &amp; Y_0 \ar[d]^{f_0} \\
+X' \ar[r] &amp; X_0
+}
+\]
+\(f'\) est un épimorphisme. Ceci étant, désignons par \(\mathrm{C}(d_0,d_1)\) le foncteur covariant de
+\(\mathscr{C}\) dans les ensembles qui associe à tout \(T\in\mathscr{C}\) le noyau du couple
+\(T(d_0), T(d_1) : T(X_0) \rightrightarrows T(X_1)\). Définissons de même \(\mathrm{C}(e_0,e_1)\). Pour tout
+\(T \in \mathscr{C}\), on a donc un diagramme commutatif
+\[
+\xymatrix{
+\mathrm{C}(d_0,d_1)(T) \ar[r] \ar[d]_{\mathrm{T}(f)} &amp; T(X_0) \ar@&lt;0.6ex&gt;[r]^{\mathrm{T}(d_1)} \ar@&lt;-0.6ex&gt;[r]_{\mathrm{T}(d_0)} \ar[d]_{\mathrm{T}(f_0)} &amp; T(X_1) \ar[d]^{\mathrm{T}(f_1)} \\
+\mathrm{C}(e_0,e_1)(T) \ar[r] &amp; T(Y_0) \ar@&lt;0.6ex&gt;[r]^{\mathrm{T}(e_1)} \ar@&lt;-0.6ex&gt;[r]_{\mathrm{T}(e_0)} &amp; T(Y_1)
+}
+\]
+où \(\mathrm{T}(f)\) est l'injection induite par l'injection \(\mathrm{T}(f_0)\). Si nous montrons que \(\mathrm{T}(f)\)
+est une surjection pour tout T, on aura un isomorphisme fonctoriel
+\(f : \mathrm{C}(d_0,d_1) \xrightarrow{\ \sim\ } \mathrm{C}(e_0,e_1)\) de sorte que la représentabilité de l'un de ces foncteurs
+équivaudra à celle de l'autre ; ceci prouvera notre proposition.</p>
+<p>Pour prouver la surjectivité de \(\mathrm{T}(f)\), considérons le diagramme
+\[
+\xymatrix{
+&amp; &amp; Y_1 \ar[rr]^{f_1} \ar@&lt;0.6ex&gt;[d]^{e_0} \ar@&lt;-0.6ex&gt;[d]_{e_1} &amp; &amp; X_1 \ar@&lt;0.6ex&gt;[d]^{d_0} \ar@&lt;-0.6ex&gt;[d]_{d_1} \\
+Y_0\times_{X_0} Y_0 \ar@&lt;0.6ex&gt;[rr]^{\mathrm{pr}_2} \ar@&lt;-0.6ex&gt;[rr]_{\mathrm{pr}_1} \ar[urr]^{\Delta} &amp; &amp; Y_0 \ar[rr]_{f_0} &amp; &amp; X_0
+}
+\]
+où \(\Delta\) est défini par les égalités \((e_0\boxtimes e_1)\Delta = \mathrm{pr}_1\boxtimes\mathrm{pr}_2\) et \(f_1\Delta = sf_0\mathrm{pr}_1\), la
+flèche \(s : X_0 \to X_1\) satisfaisant aux égalités (3) et (3 bis) du paragraphe 1.</p>
+<p>Si la flèche \(g : Y_0 \to T\) est telle que \(g\circ e_0 = g\circ e_1\), on a \(g\circ e_0\circ\Delta = g\circ e_1\circ\Delta\),
+donc \(g\circ\mathrm{pr}_1 = g\circ\mathrm{pr}_2\). Comme \(f_0\) est un épimorphisme effectif, g est composé de \(f_0\)
+et d'une flèche \(h : X_0 \to T\), c'est-à-dire qu'on a \(g = \mathrm{T}(f_0)(h)\). Il reste à montrer que h
+appartient à \(\mathrm{C}(d_0,d_1)(T)\), c'est-à-dire satisfait à l'égalité \(hd_0 = hd_1\) ; or on a
+\[
+hd_0f_1 = hf_0e_0 = ge_0 = ge_1 = hf_0e_1 = hd_1f_1,
+\]
+d'où l'égalité cherchée grâce au fait que \(f_1\) est un épimorphisme (car \(f_0\) est un épimorphisme
+universel).</p>
+<p id="V.3.e"><strong>e)</strong> Considérons maintenant un schéma S et choisissons \(\mathscr{C}\) égal à \((\mathrm{Sch}/S)\). La
+donnée d'un \(\mathscr{C}\)-groupoïde
+\[
+\xymatrix{
+X_2 \ar@&lt;1.1ex&gt;[r]^{d_0'} \ar[r]|-{d_1'} \ar@&lt;-1.1ex&gt;[r]_{d_2'} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0
+}
+\]
+permet de définir <em>une relation d'équivalence dans l'ensemble \(\underline{X_0}\) sous-jacent au
+schéma \(X_0\)</em> : si \(x,y \in \underline{X_0}\), on écrira \(x\sim y\) lorsqu'il existe \(z\in\underline{X_1}\) tel que
+\(x = d_1 z\) et \(y = d_0 z\). La réflexivité et la symétrie de cette relation sont évidentes ;
+prouvons la transitivité : si \(x\sim y\) et \(y\sim z\), il existe \(u,v\in\underline{X_1}\) tels que
+\(x = d_1u\), \(y = d_0u\), \(y = d_1v\), \(z = d_0v\). Il s'ensuit que \((v,u)\) appartient au produit fibré
+ensembliste \(\underline{X_1}\times_{d_1,d_0}\underline{X_1}\). Comme l'application canonique
+\[
+\underline{X_1\times_{d_1,d_0} X_1} \longrightarrow \underline{X_1}\times_{d_1,d_0}\underline{X_1}
+\]
+de l'ensemble sous-jacent au produit fibré dans le produit fibré des ensembles sous-jacents
+est surjective, \((v,u)\) est l'image d'un certain \(w\in\underline{X_2}\). On a alors \(x = d_1d_1'w\)
+et \(z = d_0d_1'w\), d'où \(x\sim z\).</p>
+<p id="V.3.f"><strong>f)</strong> Conservons les notations de a) et b), \(\mathscr{C}\) étant toujours égal à \((\mathrm{Sch}/S)\). Si
+\(x,y\) sont des points de \(\underline{Y_0}\), nous allons voir qu'on a \(x\sim y\) si et seulement si
+\(f_0(x)\sim f_0(y)\) (l'image réciproque de la relation d'équivalence définie par un groupoïde
+est la relation d'équivalence définie par l'image réciproque du groupoïde).</p>
+<p>En effet, supposons qu'on a \(x\sim y\). Il existe donc \(z\in\underline{Y_1}\) tel que \(x = e_1z\),
+\(y = e_0z\). On a alors \(f_0(x) = d_1f_1z\) et \(f_0(y) = d_0f_1z\) d'où \(f_0(x)\sim f_0(y)\).</p>
+<p>Réciproquement, supposons qu'on a \(f_0(x)\sim f_0(y)\) et soit \(z\in\underline{X_1}\) tel que
+\(f_0(y) = d_1z\), \(f_0(x) = d_0z\). Il y a alors un point t de \(\underline{Y_0\times_{X_0} X_1}\) tel que
+<!-- p.163 -->\(\mathrm{pr}_1(t) = x\) et \(\mathrm{pr}_2(t) = z\) (les notations sont celles de b)). De même, comme
+\(f_0(y) = d_1\mathrm{pr}_2(t)\), il y a un \(s\in\underline{Y_1}\) tel que \(y = e_1(s)\) et \((e_0\boxtimes f_1)(s) = t\). On a
+alors \(e_0(s) = \mathrm{pr}_1(e_0\boxtimes f_1)(s) = \mathrm{pr}_1(t) = x\). D'où \(x\sim y\).</p>
+<nav class="pager"><span><a href="V-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-4.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#V-3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>7 · Théorèmes génériques — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 7, Théorèmes génériques. Dans ce paragraphe, nous prouvons 1.9 et le théorème d&#x27;acyclicité locale générique 2.13 . Pour prouver 1.9 , on se ramène aussitôt à supposer S intègre. Soit \eta son point générique.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VII_2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7 · Théorèmes génériques — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 7, Théorèmes génériques. Dans ce paragraphe, nous prouvons 1.9 et le théorème d&#x27;acyclicité locale générique 2.13 . Pour prouver 1.9 , on se ramène aussitôt à supposer S intègre. Soit \eta son point générique.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"7 · Théorèmes génériques — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/VII_2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 7</nav>
+<main>
+<h2 id="VII:2">2 Théorèmes génériques</h2>
+<p>Dans ce paragraphe, nous prouvons <a class="ref" href="#VII:1-9">1.9</a> et le théorème 
+d'acyclicité locale générique <a class="ref" href="#VII:2-13">2.13</a>. Pour prouver <a class="ref" href="#VII:1-9">1.9</a>, 
+on se ramène aussitôt à supposer \(S\) intègre. Soit \(\eta\) son point 
+générique.</p>
+<h3 id="VII:2-1">2.1 </h3>
+<p>Nous commencerons par prouver <a class="ref" href="#VII:1-9">1.9</a> sous les hypothèses 
+additionnelles suivantes: \(X\) est lisse sur \(S\), purement de dimension relative 
+\(n\), \(A=\mathbb{Z}/m\), \(\mathscr{F}\) est localement constant et \(Y=S\). Soit 
+\(\mathscr{F}'=\operatorname{Hom}(\mathscr{F},\mathbb{Z}/m)\). Nous allons montrer que si les \(\mathsf{R}^i f_! \mathscr{F}'\) sont 
+localement constants, les conclusions de <a class="ref" href="#VII:1-9">1.9</a> valent pour \(U=S\). 
+Rappelons que si \(\mathscr{L}\) est un faisceau localement constant constructible, les 
+\(\operatorname{Ext}^i(\mathscr{L},\mathscr{G})\) se calculent fibre par fibre, et sont constructibles si \(\mathscr{G}\) 
+l'est. Rappelons aussi que \(\mathbb{Z}/m\) est un \(\mathbb{Z}/m\)-module injectif, et est le 
+module dualisant, de sorte que \(\mathscr{F}=\mathsf{R}\underline{\operatorname{Hom}}(\mathscr{F}',\mathbb{Z}/m)\). La dualité de 
+Poincaré</p>
+<div class="displaymath" id="disp-VII:2-1">
+\[
+\mathsf{R} f_\ast \mathsf{R}\underline{\operatorname{Hom}}(K,\mathsf{R} f^! L) = \mathsf{R}\underline{\operatorname{Hom}}(\mathsf{R} f_! K,L) \text{,}
+\]
+</div>
+<p>pour \(K=\mathscr{F}'\), \(L=\mathbb{Z}/m\), \(\mathsf{R} f^! L = \mathbb{Z}/m[2n](n)\), fournit donc</p>
+<div class="displaymath" id="disp-VII:2-2">
+\[
+\mathsf{R}^{2n-i} f_\ast \mathscr{F} = \operatorname{Hom}(\mathsf{R}^i f_! \mathscr{F}',\mathbb{Z}/m)(-n) \text{.}
+\]
+</div>
+<p>Le faisceau au second membre est localement constant, de formation compatible 
+à tout changement de base – d'où l'assertion.</p>
+<h3 id="VII:2-2">2.2 </h3>
+<p>Prouvons <a class="ref" href="#VII:1-9">1.9</a> sous les hypothèses additionnelles: \(X\) est lisse sur 
+\(S\), \(\mathscr{F}\) est localement constant et \(Y=S\).</p>
+<ol class="enumerate">
+<li><p>Décomposant \(X\) en composantes connexes, on se ramène à supposer 
+    qu'il est purement d'une dimension relative \(n\) sur \(S\).</p></li>
+<li><p>Décomposant \(A\) en produit, on se ramène à supposer que 
+    \(\ell^m A=0\), avec \(\ell\) premier inversible sur \(S\); on filtre alors \(\mathscr{F}\) 
+    par les \(\ell^k \mathscr{F}\) pour se ramener, par la suite spectrale 
+    correspondante, au cas où \(\ell\mathscr{F}=0\). On peut alors remplacer \(A\) par 
+    \(A/\ell A\) et supposer que \(\ell A=0\).</p></li>
+<li><p>Remplaçant \(S\) par \(U\) convenable, on peut supposer qu'il existe un 
+    revêtement galoisien fini étale \(X_1/X\), de groupe de Galois \(G\), telle 
+    que l'image réciproque \(\mathscr{F}_1\) de \(\mathscr{F}\) sur \(X_1\) soit un faisceau 
+    constant, de valeur constante \(F\). Notant \(f_1\) la projection de \(X_1\) sur 
+    \(S\), on a alors</p>
+<div class="displaymath" id="disp-VII:2-3">
+\[
+\mathsf{R}^i {f_1}_\ast \mathscr{F}_1 = (\mathsf{R}^i {f_1}_\ast \mathbb{Z}/\ell)\otimes_{\mathbb{Z}/\ell} F \text{.}
+\]
+</div>
+<p>On dispose aussi de la suite spectrale de Hochschild-Serre (ou: de Leray 
+    pour le recouvrement \(X_1/X\))</p>
+<div class="displaymath" id="disp-VII:2-4">
+\[
+\underline{\underline{\operatorname{H}}}^p(G,\mathsf{R}^q {f_1}_\ast \mathscr{F}_1) \Rightarrow \mathsf{R}^{p+q} f_\ast \mathscr{F} \text{.}
+\]
+</div>
+<p>D'après <a class="ref" href="#VII:2-1">2.1</a>, on peut supposer, quitte à rétrécir \(U\), que 
+    les \(\mathsf{R}^i {f_1}_\ast \mathbb{Z}/\ell\) sont localement constants, de formation 
+    compatible à tout changement de base. La même propriété vaut alors 
+    pour les \(\mathsf{R}^i f_\ast \mathscr{F}\). Enfin, si \(\overline{\eta}\) est un point 
+    géométrique localisé au point générique \(\eta\) de \(S\), les 
+    \(\mathsf{R}^i f_\ast\mathscr{F}\) sont presque tous nuls, car les 
+    \((\mathsf{R}^i f_\ast \mathscr{F})_{\overline{\eta}} = \underline{\operatorname{H}}^i(X_{\overline{\eta}},\mathscr{F})\) le sont.</p></li>
+</ol>
+<h3 id="VII:2-3">2.3 </h3>
+<p>Prouvons par récurrence sur \(n\) que</p>
+<div class="equation" id="VII:eq:2-3-1">
+\[
+\tag{*n}
+  \begin{array}{c}
+    \text{Les conclusions de 1.9 sont vraies lorsque } \dim{X_\eta}\leqslant n \\
+    \text{et que } f \text{ est un plongement ouvert d'image dense.}
+  \end{array}
+\]
+</div>
+<p>Pour \(n=0\), quitte à rétrécir \(S\), on a \(X=Y\): \((\ast_0)\) est évident. 
+Supposons (\(\ast_{n-1})\), et prouvons (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>). Dans 
+(\(\ast_{n-1}\)), on peut remplacer “plongement ouvert” par “plongement” 
+comme on le voit en factorisant en plongement ouvert et plongement fermé.</p>
+<div class="thm thm-plain lemma_" id="VII:2-4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-4"></span>
+Quitte à rétrécir \(S\), les conclusions de <a class="ref" href="#VII:1-9">1.9</a> valent au-
+dessus de \(Y'\subset Y\), le complément \(Y_1\) de \(Y'\) étant fini sur \(S\).</p></div>
+</div>
+<p>L'assertion est locale sur \(Y\), qu'on peut supposer affine: \(Y\subset \mathbb{A}_S^n\). 
+L'hypothèse de récurrence (\(\ast_{n-1}\)) s'applique à</p>
+<div class="displaymath" id="disp-VII:2-5">
+\[
+\xymatrix{
+  X \ar[r]^-f \ar[dr] 
+    &amp; Y \ar[d]^-{\mathrm{pr}_i} \\
+  &amp; \mathbb{A}_S^1 
+}
+\]
+</div>
+<p>Il existe donc pour chaque \(i\) ouvert dense \(U_i\) de \(\mathbb{A}_S^1\) tel que les 
+conclusions de <a class="ref" href="#VII:1-9">1.9</a> valent au-dessus de \(\mathrm{pr}_i^{-1}(U_i)\); elle valent 
+au-dessus de la réunion des \(\mathrm{pr}_i^{-1}(U_i)\), et <a class="ref" href="#VII:2-4">2.4</a> en résulte.</p>
+<h3 id="VII:2-6">2.6 </h3>
+<p>Prouvons (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>) pour \(X\) lisse sur \(S\) et \(\mathscr{F}\) localement 
+constant sur \(X\). Le problème étant local sur \(Y\), on peut supposer \(Y\) 
+affine, puis projectif (remplacer \(Y\) par son adhérence dans un espace 
+projectif). Soient \(i:Y_1\hookrightarrow Y\) et \(j:Y' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) garantis par 
+<a class="ref" href="#VII:2-4">2.4</a>.</p>
+<div class="displaymath" id="disp-VII:2-6">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r] \ar[dr]_-a 
+    &amp; Y \ar[d]^-b 
+    &amp; Y_1 \ar[l]_-i \ar[dl]^-{b_1}\\
+  &amp; S 
+}
+\]
+</div>
+<p>quitte à rétrécir \(S\), on sait que \(j^\ast \mathsf{R} f_\ast \mathscr{F}\) est 
+constructible, de formation compatible à tout changement de base en \(S\); on 
+sait aussi que \(\mathsf{R} a_\ast \mathscr{F} = \mathsf{R} b_\ast \mathsf{R} f_\ast \mathscr{F}\) est constructible, 
+de formation compatible à tout changement de base.</p>
+<p>Appliquons \(\mathsf{R} b_\ast\) au triangle défini par la suite exacte</p>
+<div class="equation" id="VII:eq:2-6-1">
+\[
+\tag{1}
+\xymatrix{
+  0 \ar[r] 
+    &amp; j_! j^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; i_! i^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; 0 : 
+}
+\]
+</div>
+<p>on obtient un triangle</p>
+<div class="equation" id="VII:eq:2-6-2">
+\[
+\tag{2}
+\xymatrix{
+  \ar[r] 
+    &amp; \mathsf{R} b_\ast j_! j^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} a_\ast \mathscr{F} \ar[r] 
+    &amp; (b_1)_\ast i^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; 
+}
+\]
+</div>
+<p>dans lequel les deux premiers termes sont constructibles, de formation 
+compatible à tout changement de base en \(S\) (pour le ler, d'après le 
+théorème de finitude pour le morphisme propre \(b\)). Il en va donc de 
+même pour le troisième. Puisque \(b_1\) est fini, on en déduit que 
+\(i^\ast \mathsf{R} f_\ast \mathscr{F}\) est constructible de formation compatible à tout 
+changement de base en \(S\), et de même pour \(\mathsf{R} f_\ast \mathscr{F}\) par 
+(<a class="ref" href="#VII:eq:2-6-1">1</a>).</p>
+<h3 id="VII:2-7">2.7 </h3>
+<p>Prouvons (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>) en général. On commence par se ramener au cas 
+où dans \(X\) existe un ouvert dense \(V\) lisse sur \(S\). Pour \(S\) spectre d'un 
+corps parfait, il suffit de remplacer \(X\) par \(X_\text{red}\) (et \(Y\) par 
+\(Y_\text{red}\)). En général, il faut rapetisser \(S\), faire un changement de 
+base fini radicel et surjectif \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\), et remplacer \(X\) et \(Y\) par 
+\(X_\text{red}\) et \(Y_\text{red}\). La topologie étale étant insensible aux 
+morphismes finis radiciels et surjectifs, ceci est innocent. Quitte à 
+rétrécir \(V\), on peut supposer \(\mathscr{F}\) localement constant sur \(V\)</p>
+<div class="displaymath" id="disp-VII:2-7">
+\[
+\xymatrix{
+  V \ar@{^{(}-&gt;}[r]^i 
+    &amp; X \ar@{^{(}-&gt;}[r]^-f 
+    &amp; Y . 
+}
+\]
+</div>
+<p>Définissons \(\Delta\) par le triangle</p>
+<div class="equation" id="VII:eq:2-7-1">
+\[
+\tag{1}
+\xymatrix{
+  \ar[r] 
+    &amp; \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} j_\ast j^\ast \mathscr{F} \ar[r] 
+    &amp; \Delta \ar[r] 
+    &amp; . 
+}
+\]
+</div>
+<p>Les faisceaux de cohomologie e \(\Delta\) sont à support dans \(X\setminus V\), 
+et \(\dim(X\setminus V)_\eta &lt; n\). L'hypothèse de récurrence permet donc de 
+supposer que \(\mathsf{R} f_\ast \Delta\) est constructible. Appliquons \(\mathsf{R} f_\ast\) au 
+triangle (<a class="ref" href="#VII:eq:2-7-1">1</a>); on trouve un triangle</p>
+<div class="displaymath" id="disp-VII:2-8">
+\[
+\xymatrix{
+  \ar[r] 
+    &amp; \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R}(f j)_\ast j^\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} f_\ast \Delta \ar[r] 
+    &amp; 
+}
+\]
+</div>
+<p>dans lequel deux des sommets sont constructibles de formation compatible à 
+tout changement de base en \(S\). Le troisième l'est donc également.</p>
+<h3 id="VII:2-8">2.8 </h3>
+<p>Prouvons <a class="ref" href="#VII:1-9">1.9</a>. Le problème est local sur \(Y\), qu'on peut supposer 
+affine. Prenant un recouvrement affine de \(X\) et invoquant la suite spectrale 
+de Leray, on se ramène à avoir \(X\) également affine. Tout ceci pour 
+assurer qu'on puisse factoriser \(f\) en un plongement ouvert suivi d'un 
+morphisme propre: \(f=g j\), d'où \(\mathsf{R} f_\ast = \mathsf{R} g_\ast \mathsf{R} j_\ast\). Le 
+plongement ouvert est justiciable d'un (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>), le morphisme 
+propre du théorème de finitude.</p>
+<p>Les corollaires suivants se prouvent comme au paragraphe 1.</p>
+<div class="thm thm-plain corollary_" id="VII:2-9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-9"></span>
+Sous les hypothèses du théorème, pour \(K\) dans \(\mathsf{D}_c^b(X,A)\) ou 
+\(\mathsf{D}_c^b(Y,A)\) respectivement, il existe un ouvert non vide \(U\) de \(S\) 
+au-dessus duquel \(\mathsf{R} f_\ast K\), \(\mathsf{R} f_! K\), \(f^\ast K\), \(\mathsf{R} f^! K\) soient 
+dans \(\mathsf{D}_c^b(Y,A)\) ou \(\mathsf{D}_c^b(X,A)\), et de formation compatible à tout 
+changement de base \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\subset S\).</p></div>
+</div>
+<div class="thm thm-plain corollary_" id="VII:2-10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-10"></span>
+Soit \(X\) comme dans le théorème, et supposons \(A\) commutatif. Alors, si 
+\(\mathscr{F}\) et \(\mathscr{G}\) sont des faisceaux constructibles de \(A\)-modules sur \(X\), 
+au-dessus d'un ouvert dense \(U\) de \(S\), les \(\operatorname{Ext}_A^i(\mathscr{F},\mathscr{G})\) sont encore 
+constructibles, de formation compatible à tout changement de base 
+\(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\subset S\).</p></div>
+</div>
+<h3 id="VII:2-11">2.11 </h3>
+<p>Si \(x\) est un point géométrique d'un schéma \(X\), nous noterons \(X_x\) 
+l'henselisé strict de \(X\) en \(x\). Pour \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) et \(t\) un point 
+géométrique de \(S\), nous noterons \(X_t\) la fibre géométrique de \(X\) en 
+\(t\). Enfin, pour \(x\) un point géométrique de \(X\), et \(t\) un point 
+géométrique de \(S_{f(x)}\), \((X_x)_t\) est la fibre en \(t\) de 
+\(X_x \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S_{f(x)}\).</p>
+<div class="thm thm-plain definition_" id="VII:2-12">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-12"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) et \(K\in \operatorname{Ob}\mathsf{D}^+(X,A)\). On dit que \(f\) est <em>localement 
+acyclique en \(x\), res. \(K\)</em>, si pour tout point géométrique \(t\) de 
+\(S_{f(x)}\) on a \(K_x=\mathsf{R}\Gamma(X_x,K)\xrightarrow{\sim} \mathsf{R}\Gamma(X_{x,t},K)\). On dit que \(f\) 
+est <em>localement acyclique, rel. \(K\)</em>, si c'est vrai pour tout \(x\), et 
+<em>universellement localement acyclique, rel. \(K\)</em>, si cela reste vraie 
+après tout changement de base \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\).</p></div>
+</div>
+<div class="thm thm-plain theorem_" id="VII:2-13">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-13"></span>
+Soit \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de type fini et \(\mathscr{F}\) constructible sur \(X\). Il 
+existe un ouvert dense \(U\) de \(S\) au-dessus duquel \(f\) est universellement 
+localement acyclique, rel. \(\mathscr{F}\).</p></div>
+</div>
+<p>Nous admettrons le résultat suivant, prouvé dans l'appendice.</p>
+<div class="thm thm-plain lemma_" id="VII:2-14">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-14"></span>
+Soit \(X\xrightarrow f S_1 \xrightarrow g S_2\). Si \(g\) est lisse, et \(f\) 
+universellement localement acyclique rel. \(K\), alors \(g f\) l'est aussi.</p></div>
+</div>
+<p>On se ramène à supposer \(S\) intègre, de point générique \(\eta\), et 
+on procède par récurrence sur \(\dim{X_\eta}\). On commence par déduire de 
+hypothèse de récurrence que</p>
+<div class="equation" id="VII:eq:2-14-1">
+\[
+\tag{A}
+  \begin{array}{c}
+    \text{Quitte à rétrécir } S \text{, il existe } T\subset X \text{, fini sur } S \text{, tel que } f \\
+    \text{soit universellement localement acyclique en dehors de } T \text{.} 
+  \end{array}
+\]
+</div>
+<p>Cette question étant locale, on se localise sur \(X\) et on factorise \(f\) en 
+\(X\xrightarrow u \mathbb{A}_S^1 \xrightarrow S\). L'hypothèse de récurrence 
+s'applique à \(u\) et on conclut par <a class="ref" href="#VII:2-14">2.14</a> et les arguments habituels.</p>
+<p>Pour prouver le théorème, on peut supposer \(X\) propre, puisque le 
+problème est local. On rétrécit \(S\) pour que les \(\mathsf{R}^i f_\ast \mathscr{F}\) 
+soient localement constants et que (<a class="ref" href="#VII:eq:2-14-1">A</a>) soit applicable, et on 
+utilise le lemme suivant.</p>
+<div class="thm thm-plain lemma_" id="VII:2-15">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-15"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\), propre, et \(\mathscr{F}\) constructible. On suppose que les 
+\(\mathsf{R}^i f_\ast \mathscr{F}\) sont localement constants et que, en dehors de \(T\subset X\) 
+fini sur \(S\), \(f\) localement acyclique rel. à \(\mathscr{F}\). Alors, \(f\) est 
+localement acyclique rel. à \(\mathscr{F}\).</p></div>
+</div>
+<p>Soient \(s\) un point géométrique de \(S\), \(S_s\) le localisé strict de \(S\) 
+en \(s\) et \(t\) un point géométrique de \(S_s\). Soient \(X_{(s)}\) l'image 
+réciproque de \(X\) sur \(S_s\), \(\overline{j}:X_t \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{(s)}\) et 
+\(i:X_s \hookrightarrow X_{(s)}\). Notant encore \(\mathscr{F}\) l'image réciproque de 
+\(\mathscr{F}\) sur \(X_{(s)}\) ou \(X_t\), il faut prouver que 
+\(i^\ast \mathscr{F} \xrightarrow{\sim} i^\ast \mathsf{R} \overline{j}_\ast \mathscr{F}\). Soit \(\Delta\) le mapping cylinder 
+de cette application. Ses faisceaux de cohomologie sont à support dans \(T_s\). 
+Pour prouver que \(\Delta=0\), il suffit donc de prouver que 
+\(\mathsf{R}\Gamma(X_s,\Delta)=0\). C'est là le mapping cylinder de 
+\((\mathsf{R} f_\ast \mathscr{F})_s = \mathsf{R}\Gamma(X_s,\mathscr{F}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma(X_s,i^\ast \mathsf{R}\overline{j}_\ast \mathscr{F}) = \mathsf{R}\Gamma(X_{(s)},\mathsf{R}\overline{j}_\ast \mathscr{F}) = \mathsf{R}\Gamma(X_t,\mathscr{F}) = (\mathsf{R} f_\ast \mathscr{F})_t\). 
+Ce morphisme de spécialisation est par hypothèse un isomorphisme, et 
+\(\Delta=0\).</p>
+<div class="thm thm-plain corollary_" id="VII:2-16">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-16"></span>
+Pour \(S\) le spectre d'un corps, tout \(S\)-schéma \(X\) est universellement 
+localement acyclique, rel. \(K\), quel que soit \(K\in\operatorname{Ob}\mathsf{D}^+(X,A)\).</p></div>
+</div>
+<p>Se déduit de <a class="ref" href="#VII:2-13">2.13</a> par passage à la limite (possible, car \(U\) de 
+<a class="ref" href="#VII:2-13">2.13</a> est toujours égal à \(S\).</p>
+<nav class="pager"><span><a href="VII_1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VII_3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VII:2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

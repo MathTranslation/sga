@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 8. Appendice. Limites inductives locales. (par P. Deligne) — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 8. Appendice. Limites inductives locales. (par P. Deligne). Le rédacteur recommande au lecteur d&#x27;éviter, en principe, de lire cet appendice. Il expose une technique qui permet…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-8.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 8. Appendice. Limites inductives locales. (par P. Deligne) — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 8. Appendice. Limites inductives locales. (par P. Deligne). Le rédacteur recommande au lecteur d&#x27;éviter, en principe, de lire cet appendice. Il expose une technique qui permet…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/V-8.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 8. Appendice. Limites inductives locales. (par P. Deligne) — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/V-8.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J. L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.8">8. Appendice. Limites inductives locales. (par P. Deligne)</h2>
+<p>Le rédacteur recommande au lecteur d'éviter, en principe, de lire cet appendice. Il expose une technique qui
+permet parfois d'étendre à des topos n'ayant pas assez de points des assertions que l'existence de points rend
+triviales. Cette technique permet d'obtenir une variante faisceautique du théorème de D. Lazard affirmant que les
+modules plats sur un anneau sont les limites inductives de modules libres de type fini.</p>
+<h3 id="V.8.1">8.1. Catégories localement filtrantes</h3>
+<h3 id="V.8.1.0">8.1.0</h3>
+<p>Si \(\mathcal{B}\) est une catégorie et si \(p : \mathcal{A} \longrightarrow \mathcal{B}\) est une catégorie sur
+\(\mathcal{B}\), on utilisera les notations suivantes</p>
+<p>– Pour \(U \in \operatorname{Ob} \mathcal{B}\), \(\mathcal{A}_U\) est la catégorie fibre \(p^{-1}(U)\)</p>
+<p>– Pour \(f : U \longrightarrow V\) dans \(\mathcal{B}\) et \(\lambda, \mu \in \operatorname{Ob} \mathcal{A}\)
+tels que \(p(\lambda) = U\) et \(p(\mu) = V\), on pose
+\[
+\operatorname{Hom}_f(\lambda, \mu) = p^{-1}(f) , \quad \text{où } p : \operatorname{Hom}(\lambda, \mu) \longrightarrow
+\operatorname{Hom}(U, V) .
+\]</p>
+<div class="thm thm-remark definition" id="V.8.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">8.1.1</span></div>
+  <div class="thm-body">
+  <p>Soit \(\mathcal{B}\) un site. On appelle <u>catégorie localement co-filtrante</u> (ou <u>localement filtrante
+à gauche</u>) <u>sur</u> \(\mathcal{B}\) une catégorie \(p : \mathcal{L} \longrightarrow \mathcal{B}\) sur
+\(\mathcal{B}\) telle que :</p>
+  <p>(\(\mathcal{L}\)0) Quels que soient \(f : U \longrightarrow V\) dans \(\mathcal{B}\) et \(\mu \in
+\operatorname{Ob} \mathcal{L}_V\), il existe \(\lambda \in \operatorname{Ob} \mathcal{L}_U\) tel que
+\(\operatorname{Hom}_f(\lambda, \mu) \neq \emptyset\),</p>
+  <p>(\(\mathcal{L}\)1) Quels que soient \(U \in \operatorname{Ob} \mathcal{B}\) et la famille finie
+\((\lambda_i)\) d'objets de \(\mathcal{L}_U\), il existe un recouvrement \(f_j : U_j \longrightarrow U\) de \(U\) et
+des objets \(\mu_j \in \operatorname{Ob} \mathcal{L}_{U_j}\) tels que pour tout \(i\) et \(j\), on ait
+\(\operatorname{Hom}_{f_j}(\mu_j, \lambda_i) \neq \emptyset\),</p>
+  <p>(\(\mathcal{L}\)2) Quelles que soient \(f : U \longrightarrow V\) dans \(\mathcal{B}\) et la double flèche
+\((\phi_0, \phi_1) : \lambda \rightrightarrows \mu\) au-dessus de \(f\), il existe un recouvrement
+\(f_j : V_j \longrightarrow V\) de \(V\) et des flèches \(\psi_j\) de but \(\lambda\) telles que \(p(\psi_j) = f_j\) et
+que \(\phi_0 \psi_j = \phi_1 \psi_j\).</p>
+  </div>
+</div>
+<h3 id="V.8.1.1.1">8.1.1.1</h3>
+<p>Cette définition se simplifie lorsque \(\mathcal{L}\) est fibrée sur \(\mathcal{B}\) : l'axiome
+(\(\mathcal{L}\)0) est alors satisfait, et (\(\mathcal{L}\)1), (\(\mathcal{L}\)2) peuvent s'énoncer :</p>
+<p>(\(\mathcal{L}\)'1) Quels que soient \(U \in \operatorname{Ob} \mathcal{B}\) et la famille finie \(\lambda_i\)
+d'objets de \(\mathcal{L}_U\), localement sur \(U\), il existe \(\mu\) s'envoyant dans tous les \(\lambda_i\).</p>
+<p>(\(\mathcal{L}\)'2) Quel que soit \(U \in \operatorname{Ob} \mathcal{B}\), toute double flèche
+\((\phi_0, \phi_1) : \lambda \rightrightarrows \mu\) dans \(\mathcal{L}_U\) peut, localement sur \(U\), être égalisée
+par une flèche de but \(\lambda\).</p>
+<h3 id="V.8.1.2">8.1.2</h3>
+<p>Soient \(\mathcal{B}\) un site, \(\mathcal{L}\) une catégorie sur \(\mathcal{B}\) et \(\mathcal{C}\) un champ sur
+\(\mathcal{B}\). On désigne par \(\Gamma\mathcal{C}\) la catégorie des sections globales
+\(\operatorname{Hom}^{\mathrm{cart}}_{\mathcal{B}}(\mathcal{B}, \mathcal{C})\) de \(\mathcal{C}\). Si \(\mathcal{B}\) a
+un objet final \(S\), \(\Gamma\mathcal{C}\) « n'est autre » que \(\mathcal{C}_S\).</p>
+<div class="thm thm-remark definition" id="V.8.1.2.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">8.1.2.1</span></div>
+  <div class="thm-body"><p>La catégorie des <u>systèmes projectifs locaux</u> d'objets de \(C\), indexés par
+\(\mathcal{L}\) est la catégorie \(\operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C})\).</p></div>
+</div>
+<p>Désignons par \(c\) (« système projectif local constant associé ») le foncteur composé
+\[
+\Gamma\mathcal{C} = \operatorname{Hom}^{\mathrm{cart}}_{\mathcal{B}}(\mathcal{B}, \mathcal{C}) \hookrightarrow
+\operatorname{Hom}_{\mathcal{B}}(\mathcal{B}, \mathcal{C}) \xrightarrow{u \mapsto u \circ p}
+\operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C})
+\]
+Lorsqu'on devra expliciter la dépendance en \(\mathcal{L}\), on écrira plutôt \(c_{\mathcal{L}}\).</p>
+<div class="thm thm-remark definition" id="V.8.1.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">8.1.3</span></div>
+  <div class="thm-body"><p>Le foncteur <u>limite projective locale</u>, noté \(\varprojlim_{\lambda \in \mathcal{L}}\),
+est le foncteur partiellement défini adjoint à droite au foncteur \(c\).</p></div>
+</div>
+<p>Le foncteur
+\[
+\varprojlim_{\mathcal{L}} : \operatorname{Hom}_{\mathcal{B}}(\mathcal{L}, \mathcal{C}) \longrightarrow \Gamma\mathcal{C}
+\]
+vérifie donc
+\[
+\operatorname{Hom}(X, \varprojlim_{\lambda \in \mathcal{L}} X_\lambda) \simeq \operatorname{Hom}(cX,
+(X_\lambda))_{\lambda \in \mathcal{L}}
+\]</p>
+<div class="thm thm-remark definition" id="V.8.1.4">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">8.1.4</span></div>
+  <div class="thm-body"><p>Un \(\mathcal{B}\)-foncteur \(F : \mathcal{L} \longrightarrow \mathcal{M}\) entre catégories
+localement cofiltrantes sur \(\mathcal{B}\) est dit <u>cofinal</u> s'il vérifie les deux conditions
+suivantes :</p></div>
+</div>
+<p>(C\(\mathcal{F}\)1) Quels que soient \(U \in \operatorname{Ob} \mathcal{B}\) et \(\mu \in \operatorname{Ob}
+\mathcal{M}_U\), il existe un recouvrement \(f_j : U_j \longrightarrow U\) de \(U\) et des objets
+\(\lambda_j \in \operatorname{Ob} \mathcal{L}_{U_j}\) tels que \(\operatorname{Hom}_{f_j}(F(\lambda_j), \mu) \neq
+\emptyset\)</p>
+<p>(C\(\mathcal{F}\)2) Quels que soient \(f : U \longrightarrow V\) dans \(\mathcal{B}\) et la double flèche
+\((\phi_0, \phi_1) : F(\lambda) \rightrightarrows \mu\) au-dessus de \(f\), il existe un recouvrement
+\(f_j : U_j \longrightarrow U\) de \(U\) et des flèches \(\psi_j\) de but \(\lambda\) dans \(\mathcal{L}\) telles que
+\(p(\psi_j) = f_j\) et que \(\phi_0 F(\psi_j) = \phi_1 F(\psi_j)\).</p>
+<p>Le composé de deux foncteurs cofinaux est un foncteur cofinal ; les équivalences de catégories localement
+filtrantes sont cofinales (la démonstration est laissée au lecteur).</p>
+<div class="thm thm-plain proposition" id="V.8.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.5</span></div>
+  <div class="thm-body"><p>Soient \(F : \mathcal{L} \longrightarrow \mathcal{M}\) un foncteur cofinal de catégories
+localement cofiltrantes sur \(\mathcal{B}\), \(\mathcal{C}\) un champ sur \(\mathcal{B}\) et
+\((X_\mu)_{\mu \in \mathcal{M}}\) un système projectif local indexé par \(\mathcal{M}\). Alors, le morphisme de
+foncteurs en \(X\) de \(\Gamma\mathcal{C}\) dans (ens) :
+\[
+F^* : \operatorname{Hom}(c_{\mathcal{M}}(X), (X_\mu)_{\mu \in \mathcal{M}}) \longrightarrow
+\operatorname{Hom}(c_{\mathcal{L}}(X), X_{F(\lambda)})_{\lambda \in \mathcal{L}}
+\]
+est un isomorphisme, de sorte que
+\[
+F^* : \varprojlim_{\mathcal{M}} X_\mu \longrightarrow \varprojlim_{\mathcal{L}} X_{F(\lambda)}
+\]
+est un isomorphisme, les deux membres étant simultanément définis ou non définis.</p></div>
+</div>
+<p>La démonstration utilise le lemme suivant, laissé au lecteur :</p>
+<div class="thm thm-plain lemma" id="V.8.1.6">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.1.6</span></div>
+  <div class="thm-body"><p>Si \(F : \mathcal{L} \longrightarrow \mathcal{M}\) est cofinal, alors, quels que soient
+\(f : U \longrightarrow V\) dans \(\mathcal{B}\) et les flèches au-dessus de \(f\) \(\phi_i : F(\lambda') \longrightarrow
+\mu\) (\(i = 1, 2\)) il existe un recouvrement \(f_j : U_j \longrightarrow U\) de \(U\), des objets \(\lambda'_j \in
+\operatorname{Ob} \mathcal{L}_{U_j}\) et des diagrammes commutatifs</p>
+  <p>
+\[
+\xymatrix@R=1.5em{
+&amp; F(\lambda_1) \ar[dr]^-{\phi_1} &amp; \\
+F(\lambda'_j) \ar@{--&gt;}[ur] \ar@{--&gt;}[dr] &amp; &amp; \mu \\
+&amp; F(\lambda_2) \ar[ur]_-{\phi_2} &amp;
+}
+\]</p>
+  </div>
+</div>
+<p>
+\[
+\xymatrix@C=3em{U_j \ar[r]^-{f_j} &amp; U \ar[r] &amp; V}
+\]</p>
+<p>de projection \((f_j, f)\) dans \(\mathcal{B}\).</p>
+<p>Quels que soient \(U \in \operatorname{Ob} \mathcal{B}\) et \(\mu \in \mathcal{M}_U\), il existe par
+(C\(\mathcal{F}\)1) un recouvrement \(f_j : U_j \longrightarrow U\) de \(U\) et des flèches \(\phi_j : F(\lambda_j)
+\longrightarrow \mu\) au-dessus des \(f_j\). Si
+\[
+\psi = (\psi_\lambda) \in \operatorname{Hom}(c_{\mathcal{L}} X, (X_{F(\lambda)})_{\lambda \in \mathcal{L}}) : \psi_\lambda
+: X | p(\lambda) \longrightarrow X_{F(\lambda)}
+\]
+est image de
+\[
+\phi = (\phi_\mu) \in \operatorname{Hom}(c_{\mathcal{M}} X, (X_\mu)_{\mu \in \mathcal{M}}) \quad \phi_\mu : X | p(\mu)
+\longrightarrow X_\mu ,
+\]
+les diagrammes
+\[
+\xymatrix@R=2em@C=3em{
+&amp; X_{F(\lambda_j)} \ar[dr]^-{\phi_j} &amp; \\
+X|U_j \ar[ur]^-{\psi_{\lambda_j}} \ar[rr]_-{\phi_\mu|U_j} &amp; &amp; X_\mu|U_j
+}
+\]
+sont commutatifs, de sorte que les \(\phi_\mu\) sont déterminés, localement, par \(\psi\) ; puisque
+\(\mathcal{C}\) est un champ, on conclut que \(F^*\) est injectif. Pour prouver \(F^*\) surjectif, partons de
+\(\psi\) et construisons \(\phi\) tel que \(\psi = F^* \phi\). La construction précédente fournit les flèches
+composées :
+\[
+\phi_{\mu, j} : \phi_j \circ \psi_{\lambda_j} : X | U_j \longrightarrow X_\mu | U_j .
+\]
+Vérifions que ces flèches se recollent, de sorte qu'il existe \(\phi_\mu : X | U \longrightarrow X_\mu\) tel que
+\(\phi_\mu | U_j = \phi_{\mu, j}\). Soit un diagramme commutatif dans</p>
+<p>
+\[
+\xymatrix@R=2em@C=2em{
+&amp; U_{ij} \ar[dl]_-{g_i} \ar[dr]^-{g_j} &amp; \\
+U_i \ar[dr]_-{f_i} &amp; &amp; U_j \ar[dl]^-{f_j} \\
+&amp; U &amp;
+}
+\]</p>
+<p>Pour vérifier que \(\phi_{\mu, j} | U_{ij} = \phi_{\mu, i} | U_{ij}\), il suffit de le faire localement sur
+\(U_{ij}\), ce qui permet, d'après 8.1.6 et (\(\mathcal{L}\)2), de se limiter au cas où il existe un diagramme
+commutatif</p>
+<p>
+\[
+\xymatrix@R=2em@C=2em{
+&amp; F(\lambda_{ij}) \ar[dl]_-{F(a_{ij})} \ar[dr]^-{F(a_{ji})} &amp; \\
+F(\lambda_i) \ar[dr]_-{\phi_i} &amp; &amp; F(\lambda_j) \ar[dl]^-{\phi_j} \\
+&amp; \mu &amp;
+}
+\]</p>
+<p>au-dessus du précédent. Le diagramme</p>
+<p>
+\[
+\xymatrix@R=2.5em@C=2.5em{
+&amp; X_{F(\lambda_{ij})} \ar[dl] \ar[dr] &amp; \\
+X_{F(\lambda_i)} \ar[dr] &amp; X|U_{ij} \ar[u] \ar[l] \ar[r] &amp; X_{F(\lambda_j)} \ar[dl] \\
+&amp; X_\mu &amp;
+}
+\]</p>
+<p>est alors commutatif, et il existe \((\phi_\mu)\) tel que, quel que soit \(\phi : F(\lambda) \longrightarrow \mu\)
+au-dessus de \(f : V \longrightarrow U\), le diagramme</p>
+<p>
+\[
+\xymatrix@R=2em@C=3em{
+&amp; X_{F(\lambda)} \ar[dr]^-{\phi} &amp; \\
+X|V \ar[ur]^-{\psi_\lambda} \ar[rr]_-{\phi_\mu|V} &amp; &amp; X_\mu|V
+}
+\]</p>
+<p>soit commutatif. Si \(\sigma : \mu \longrightarrow \mu'\) est une flèche de \(\mathcal{M}\), on aura
+\((\sigma | V)(\phi_\mu | V) = (\sigma | V) \phi \cdot \psi_\lambda = (\sigma \phi | V) \cdot \psi_\lambda =
+\phi_{\mu'} | V\), et dès lors, \(\phi = (\phi_\mu)\) est un morphisme de foncteur tel que \(\psi = F^*\) comme
+requis.</p>
+<p>Si \(E\) est un ensemble ordonné, on désignera encore par \(E\) la catégorie, ayant \(E\) pour ensemble
+d'objets, telle que \(\operatorname{Hom}(i, j)\) est réduit à \(1\) élément ou vide selon que \(i \leq j\) ou non.</p>
+<div class="thm thm-plain proposition" id="V.8.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.7</span></div>
+  <div class="thm-body">
+  <p>Soit \(\mathcal{L}\) une catégorie localement cofiltrante sur un site \(\mathcal{B}\). Il existe un ensemble
+ordonné \(E\) et un foncteur \(F\) de \(E\) dans \(\mathcal{L}\) tel que</p>
+  <p>(i) \(E\), regardé comme catégorie sur \(\mathcal{B}\) à l'aide de \(p^F : E \longrightarrow \mathcal{B}\), est
+localement cofiltrant.</p>
+  <p>(ii) Le foncteur \(F\) est cofinal.</p>
+  </div>
+</div>
+<p>Soit \(\mathcal{L}'\) la catégorie localement cofiltrante produit de \(\mathcal{L}\) et de la catégorie définie
+par l'ensemble ordonné \(\mathbf{Z}\). La projection de \(\mathcal{L}'\) dans \(\mathcal{L}\) est cofinale, de sorte
+qu'il suffit de prouver (8.1.7) pour \(\mathcal{L}'\).</p>
+<p>Si \(X\) est un ensemble fini de flèches dans \(\mathcal{L}'\), on désignera par \(X^\circ\) l'ensemble des
+extrémités des flèches dans \(X\). Soit \(E\) l'ensemble des parties finies non vides de
+\(\operatorname{Fl}(\mathcal{L}')\), telles qu'il existe \(\lambda_X \in \operatorname{Ob} \mathcal{L}'\)
+vérifiant</p>
+<p>a) aucune flèche de \(X\), sauf \(1_{\lambda_X}\), n'aboutit à \(\lambda_X\),</p>
+<p>b) si \(\mu \in X^\circ\), alors \(1_\mu \in X\) et \(\operatorname{Hom}(\lambda_X, \mu) \cap X \neq \emptyset\),</p>
+<p>c) Tout diagramme du type</p>
+<p>
+\[
+\xymatrix@R=2em{
+\lambda_X \ar[r] \ar[dr] &amp; \mu \ar[d] \\
+&amp; \mu'
+}
+\]</p>
+<p>de flèches de \(X\) est commutatif.</p>
+<p>On ordonne \(E\) par la relation opposée à la relation d'inclusion. Si \(X \in E\), et si \(\mu \in X^\circ\), il
+existe une et une seule flèche de \(\lambda_X\) dans \(\mu\) qui se trouve dans \(X\). Si \(X, Y \in E\) et
+\(X \supset Y\), soit \(\lambda_{X,Y}\) l'unique flèche dans \(X\) de \(\lambda_X\) vers \(\lambda_Y\). Les fonctions
+\(X \longmapsto \lambda_X\) et \((X \supset Y) \longmapsto \lambda_{X,Y}\) forment un foncteur de \(E\) dans
+\(\mathcal{L}'\).</p>
+<div class="thm thm-plain lemma" id="V.8.1.8">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.1.8</span></div>
+  <div class="thm-body"><p>La catégorie \(E\) est localement cofiltrante sur \(\mathcal{B}\) et le foncteur
+\(\lambda : E \longrightarrow \mathcal{L}'\) est cofinal.</p></div>
+</div>
+<p>Il faut vérifier successivement les axiomes :</p>
+<p>(i) <u>axiome</u> (\(\mathcal{L}\)0). Soit \(f : V \longrightarrow U\) et \(X \in E_U\). Il existe \(\lambda \in
+\operatorname{Ob} \mathcal{L}'_V\) et \(\phi \in \operatorname{Hom}_f(\lambda, \lambda_X)\). De plus, on peut choisir
+\(\lambda\) tel que \(\lambda \notin X^\circ\) (ici sert \(\mathcal{L}' = \mathcal{L} \times \mathbf{Z}\)). Soit
+\(X' = X \cup \{1_\lambda\} \cup Y\) où \(Y\) est l'ensemble des flèches composées
+\[
+\lambda \overset{\phi}{\longrightarrow} \lambda_X \overset{\psi}{\longrightarrow} \mu \quad (\psi \in X) .
+\]
+Alors, \(X' \in E\), \(\lambda_{X'} = \lambda\) et \(\operatorname{Hom}(X', X) \neq \emptyset\).</p>
+<p>(ii) <u>axiome</u> (\(\mathcal{L}\)1). Soit \(X_i\) une famille finie d'objets de \(E_U\). Il existe un
+recouvrement \(f_j : U_j \longrightarrow U\), des objets \(\lambda_j \in \operatorname{Ob} \mathcal{L}'_{U_j}\) et des
+flèches \(\phi_{ji} \in \operatorname{Hom}_{f_j}(\lambda_j, \lambda_{X_i})\). Si \(x \in X_a \cap X_b^\circ\), il
+existe pour chaque \(j\) un recouvrement \(g_{jk} : U_{jk} \longrightarrow U_j\) et des flèches \(\psi_{jk} :
+\lambda_{jk} \longrightarrow \lambda_j\) telles que \(p(\psi_{jk}) = g_{jk}\) et qui égalisent la double flèche
+\(\lambda_j \rightrightarrows x\), où une flèche appartient à \(X_a\), l'autre à \(X_b\). On peut s'arranger pour que
+les \(\lambda_{jk}\) n'appartiennent à aucun des \(X_i^\circ\). Remplaçons les \((f_j, \lambda_j, \phi_{ji})\) par
+les \((f_j g_{jk}, \lambda_{jk}, \phi_{ji} \psi_{jk})\), et répétons cette construction pour tous les \(x\) dans une
+intersection de \(X_i\). On obtient un nouveau système \((f_j, \lambda_j, \phi_{ji})\) ; posons
+\[
+X_j = \bigcup_i X_i \cup \{1_{\lambda_j}\} \cup Y_j
+\]
+où \(Y_j\) est l'ensemble des flèches composées
+\[
+\lambda_j \overset{\phi_{ji}}{\longrightarrow} \lambda_{X_i} \overset{\psi}{\longrightarrow} x \quad (\psi \in X_i) .
+\]
+Alors, \(X_j \in E_{V_j}\), et ces \(X_j\) vérifient (\(\mathcal{L}\)1).</p>
+<p>(iii) <u>axiome</u> (\(\mathcal{L}\)2). Trivial, faute de doubles flèches non triviales !</p>
+<p>(iv) <u>axiome</u> (C\(\mathcal{F}\)1). Trivial, car le foncteur \(\lambda\) est surjectif.</p>
+<p>(v) <u>axiome</u> (C\(\mathcal{F}\)2). Soient \(f : U \longrightarrow V\) et une double flèche
+\((\phi_0, \phi_1) : \lambda_X \rightrightarrows \lambda\) au-dessus de \(f\). Il existe un recouvrement
+\(f_j : U_j \longrightarrow U\) de \(U\) et des flèches \(\psi_j : \lambda_j \longrightarrow \lambda_X\) telles que
+\(p(\psi_j) = f_j\), \(\phi_0 \psi_j = \phi_1 \psi_j\) et \(\lambda_j \notin X^\circ\). Soit \(X_j = X \cup
+\{1_{\lambda_j}\} \cup Y_j\), où \(Y_j\) est l'ensemble des flèches composées
+\[
+\lambda_j \overset{\psi_j}{\longrightarrow} \lambda_X \overset{\psi}{\longrightarrow} \mu \quad (\psi \in X)
+\]
+Alors, \(X_j \in E_{V_j}\), et \(F(\lambda_{X_j, \lambda}) = \psi_j\) égalise \((\phi_0, \phi_1)\).</p>
+<h3 id="V.8.1.9.0">8.1.9.0</h3>
+<p>Supposons que \(\mathcal{B}\) soit (le site des ouverts non vides de) l'espace topologique réduit à un point.
+Une catégorie localement cofiltrante sur \(\mathcal{B}\) n'est alors autre qu'une catégorie filtrante à gauche
+(i.e. telle que \(\mathcal{B}^\circ\) soit filtrante au sens de I 2.7), les foncteurs cofinaux correspondant aux
+foncteurs cofinaux de catégories filtrantes à gauche (I 8). La proposition 8.1.7 se reformule</p>
+<div class="thm thm-plain proposition" id="V.8.1.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.9</span></div>
+  <div class="thm-body"><p>Pour toute catégorie cofiltrante \(\mathcal{L}\) il existe un ensemble ordonné cofiltrant
+\(E\) et un foncteur cofinal de \(E\) dans \(\mathcal{L}\).</p></div>
+</div>
+<p>Dans ce cas particulier, la démonstration de 8.1.7 se réduit essentiellement à la démonstration de (8.1.9)
+donnée dans I 8.</p>
+<h3 id="V.8.1.10">8.1.10</h3>
+<p>Soient \(q : \mathcal{C} \longrightarrow \mathcal{B}\) un morphisme de sites et \(p : \mathcal{L} \longrightarrow
+\mathcal{B}\) une catégorie localement cofiltrante sur \(\mathcal{B}\). Désignons par \(\mathcal{L}^*\) la catégorie
+suivante :</p>
+<p>(i) un objet de \(\mathcal{L}^*\) est un quadruple \((V, U, \phi, \lambda)\) tel que \(V \in \operatorname{Ob}
+\mathcal{C}\), \(U \in \operatorname{Ob} \mathcal{B}\), \(\phi \in \operatorname{Hom}(V, q^* U)\) et \(\lambda \in
+\operatorname{Ob} \mathcal{L}_U\)</p>
+<p>(ii) une flèche \(f : V, U, \phi, \lambda \longrightarrow V', \phi', U', \lambda'\) est un triple
+\((f_1, f_2, F_3)\) avec \(f_1 \in \operatorname{Hom}(V, V')\), \(f_2 \in \operatorname{Hom}(U, U')\), \(f_3 \in
+\operatorname{Hom}(\lambda, \lambda')\) et \(q^* f_2 \circ \phi = \phi' \circ f_1\), \(p(f_3) = f_2\).</p>
+<p>Le foncteur \(f \longmapsto f_1\) fait de \(\mathcal{L}^*\) une catégorie sur \(\mathcal{C}\).</p>
+<div class="thm thm-plain lemma" id="V.8.1.11">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.1.11</span></div>
+  <div class="thm-body"><p>La catégorie \(\mathcal{L}^*\) est localement cofiltrante sur \(\mathcal{C}\).</p></div>
+</div>
+<p>L'axiome (\(\mathcal{L}\)0) est trivial. Vérifions (\(\mathcal{L}\)1) :</p>
+<p>Soit une famille finie \(L_i = (V, U_i, \phi_i, \lambda_i)\). Les \(\phi_i\) définissent un morphisme de \(V\)
+dans le faisceau \(q^* a \prod U_i = a \prod q^* U_i\), de sorte qu'il existe des diagrammes commutatifs</p>
+<p>
+\[
+\xymatrix@R=2em@C=3em{
+V_j \ar[r]^-{f_j} \ar[d]_-{\psi_j} &amp; V \ar[d]^-{\phi_i} \\
+q^* U_j \ar[r]_-{q^*(P_{ij})} &amp; q^* U_i
+}
+\]</p>
+<p>tels que les \(f_j\) recouvrent \(V\).</p>
+<p>Soit \(\lambda_{ji}\) vérifiant \(\operatorname{Hom}_{P_{ij}}(\lambda_{ji}, \lambda_i) \neq \emptyset\). D'après
+(\(\mathcal{L}\)1), quitte à raffiner \(U_j\) (et \(V_j\)), on peut prendre \(\lambda_{ji} = \lambda_j\) indépendant
+de \(i\), et les \(L_j = (V_j, U_j, \psi_j, \lambda_j)\) vérifient (\(\mathcal{L}\)1).</p>
+<p>Vérifions (\(\mathcal{L}\)2). Soit \((f_1, f_2) : L^1 \rightrightarrows L^2\), avec \(L^i = (V^i, U^i, \phi^i,
+\lambda^i)\) et \(f_i = (f, g_i, h_i)\). Les \(\phi_i\) définissent un morphisme de \(V\) dans le faisceau
+\(q^* a \operatorname{Ker}(U^1 \rightrightarrows U^2) = a \operatorname{Ker}(q^* U^1 \rightrightarrows q^* U_2)\), de
+sorte qu'il existe des diagrammes commutatifs</p>
+<p>
+\[
+\xymatrix@R=2.5em@C=3em{
+V_j \ar[r]^-{f_j} \ar[d]_-{\psi_j} &amp; V^1 \ar[r] \ar[d]^-{\phi^1} &amp; V^2 \ar[d]^-{\phi^2} \\
+q^* U_j \ar[r]_-{p_j} &amp; q^* U^1 \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; U^2
+}
+\qquad (g_1 p_j = g_2 p_j) ,
+\]</p>
+<p>tels que les \(f_j\) recouvrent \(V\). Soit \(\chi_j : \lambda_j \longrightarrow \lambda^1\) tel que
+\(p(\chi_j) = p_j\). D'après (\(\mathcal{L}\)2) appliqué aux \((\lambda_1 \chi_j, h_2 \chi_j)\), quitte à raffiner
+\(U_j\) (et \(V_j\)), on peut se débrouiller pour que \(h_1 \chi_j = h_2 \chi_j\), et les \(L_j = (V_j, U_j, \psi_j,
+\lambda_j)\) vérifient (\(\mathcal{L}\)2).</p>
+<div class="thm thm-plain proposition" id="V.8.1.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.12</span></div>
+  <div class="thm-body"><p>Soit \(t^* : \mathcal{A} \longrightarrow \mathcal{B}\) une catégorie localement cofiltrante
+sur \(\mathcal{B}\), et munissons \(\mathcal{A}\) de la topologie induite par celle de \(\mathcal{B}\) à l'aide de
+\(t^*\). Alors, \(t^*\) est une équivalence de sites \(t : \mathcal{B} \longrightarrow \mathcal{A}^*\).</p></div>
+</div>
+<p>Par construction, \(t_* : \mathcal{F} \longmapsto \mathcal{F} \circ t^*\) transforme faisceaux sur \(\mathcal{B}\)
+en faisceaux sur \(\mathcal{A}^*\). D'après (\(\mathcal{L}\)0), et (\(\mathcal{L}\)1) appliqué à la famille vide, tout
+objet "assez petit" de \(\mathcal{B}\) est dans l'image de \(t^*\) (i.e. l'image de \(t^*\) est un <u>crible
+couvrant</u> dans \(\mathcal{B}\)), donc par le "lemme de comparaison" (III 4) l'inclusion dans \(\mathcal{B}\) de sa
+sous-catégorie <u>pleine</u> définie par \(t^*(\operatorname{Ob} \mathcal{A}^*)\) est une équivalence de sites, ce
+qui permet de supposer \(t^*\) surjectif sur les objets.</p>
+<p>Soit \(\mathcal{F}\) un faisceau sur \(\mathcal{A}^*\).</p>
+<p>(i) Soient \(f_j : U_j \longrightarrow U\) un recouvrement dans \(\mathcal{B}\), \(\lambda^1\) et \(\lambda^2\) dans
+\(\mathcal{A}^*_U\) et \(f_j^i \in \operatorname{Hom}_{f_j}(\mu_j, \lambda^i)\) pour \(i = 1, 2\). Alors,
+\(\mathcal{F}(\lambda^1)\) et \(\mathcal{F}(\lambda^2)\) ont même image dans \(\prod_j \mathcal{F}(\mu_j)\).</p>
+<p>Soit en effet \(x = (x_j)\) dans l'image de \(\mathcal{F}(\lambda^1)\). Pour que \(x\) soit dans celle de
+\(\mathcal{F}(\lambda^2)\), il suffit que pour tout diagramme commutatif
+\[
+\xymatrix@R=2em{
+\mu \ar[r] \ar[d] &amp; \mu_j \ar[d] \\
+\mu_k \ar[r] &amp; \lambda^2
+}
+\]
+\(x_j\) et \(x_k\) aient même image dans \(\mathcal{F}(\mu)\). Puisque \(\mathcal{F}\) est un faisceau, il suffit de
+vérifier cela après avoir remplacé \(\mu\) par les différents objets d'un de ses recouvrements ; d'après
+(\(\mathcal{L}\)2), ceci permet de supposer les diagrammes analogues au précédent, avec \(\lambda^2\) remplacé par
+\(\lambda^1\), également commutatifs, auquel cas l'assertion est évidente.</p>
+<p>(ii) Soient \(f : U \longrightarrow V\) dans \(\mathcal{A}^*\), \(\lambda \in \operatorname{Ob} \mathcal{A}^*_U\) et
+\(\mu \in \operatorname{Ob} \mathcal{A}^*_V\). Il existe alors un recouvrement \(f_j : U_j \longrightarrow U\), un objet
+\(\mu' \in \operatorname{Ob} \mathcal{A}^*_U\) et des flèches
+\[
+\xymatrix@R=2em@C=3em{
+\lambda_j \ar[r]^-{\phi_j} \ar[d]_-{\psi_j} &amp; \lambda \\
+\mu \ar[r]_-{\psi} &amp; \mu'
+}
+\]
+sur
+\[
+\xymatrix@C=3em{U_j \ar[r]^-{f_j} &amp; U \ar[r]^-{f} &amp; V}
+\]</p>
+<p>D'après (i), il existe une et une seule flèche \(\bar{f}\) rendant commutatif le diagramme suivant :
+\[
+\xymatrix@R=2em@C=3em{
+\mathcal{F}(\mu) \ar[r]^-{\bar{f}} \ar[d]_-{\phi} &amp; \mathcal{F}(\lambda) \ar[d]^-{\phi_j} \\
+\mathcal{F}(\mu') \ar[r]_-{\psi_j} &amp; \mathcal{F}(\lambda_j)
+}
+\]
+La flèche \(\bar{f}\) ne change pas quand on remplace \((f_j)\) par un recouvrement plus fin donné par \(f_k : U_k
+\longrightarrow U_{j(k)}\), qu'on remplace \(\lambda_j\) par \(\lambda_k\), muni de \(\phi_k \in
+\operatorname{Hom}_{f_k}(\lambda_k, \lambda_{j(k)})\), et qu'on remplace \(\phi_j(\psi_j)\) par \(\phi_{j(k)} \circ
+\phi_k\) (\(\psi_{j(k)} \circ \phi_k\)).</p>
+<p>On laisse au lecteur le soin d'en déduire que \(\bar{f}\) ne dépend que de \(f\).</p>
+<p>(iii) Prouvons que \(\bar{f}\) est fonctoriel en \(f\). Soient donc
+\[
+\xymatrix@C=3em{W \ar[r]^-{h} &amp; V \ar[r]^-{g} &amp; U}
+\]
+dans \(\mathcal{A}\) et \(\lambda^\circ, \mu^\circ, \nu^\circ\) dans \(\operatorname{Ob} \mathcal{A}_U\),
+\(\operatorname{Ob} \mathcal{A}_V\) et \(\operatorname{Ob} \mathcal{A}_W\) respectivement. Il existe un diagramme
+commutatif
+\[
+\xymatrix@R=1.8em@C=2em{
+&amp; \nu^\circ \ar[r] &amp; \mu^\circ \ar[r] &amp; \lambda^\circ \\
+\nu^1 \ar[ur] &amp; &amp; &amp; \\
+\nu^2 \ar[u] &amp; &amp; \mu_j \ar[uur]_-{f_j^i} &amp; \\
+&amp; \nu_{jk} \ar[ul] \ar[uul]^-{e_{jk}^i} \ar[ur] &amp; &amp;
+}
+\]
+tel que</p>
+<p>a) \(t^*(\nu^i)\), \(t^*(\mu^i)\), \(t^*(e_{jk}^i)\), \(t^*(f_j^i)\) ne dépendent pas de \(i\),</p>
+<p>b) \(i\) étant fixé, les \(e_{jk}^i\) recouvrent \(W\) et les \(f_j^i\) recouvrent \(V\).</p>
+<p>On construit tout d'abord \(\mu^1\), \(\nu^1\) et \(\nu^2\) par (\(\mathcal{L}\)0), et les \(\mu_j\) comme en (ii).
+Soit \(W'_{jk}\) un recouvrement de \(W\) s'envoyant dans le recouvrement \(V_j = t^*(\mu_j)\) comme requis pour le
+diagramme. Raffinant \(W'_{jk}\) et appliquant (\(\mathcal{L}\)0) et (\(\mathcal{L}\)1), on obtient un diagramme non
+nécessairement commutatif, du type requis, vérifiant a) et b). Raffinant encore et appliquant (\(\mathcal{L}\)2),
+on le rend commutatif.</p>
+<p>Reste alors à contempler le diagramme commutatif suivant :
+\[
+\xymatrix@R=2em@C=2.5em{
+\mathcal{F}(\lambda^\circ) \ar[r]^-{\bar{g}} &amp; \mathcal{F}(\mu^\circ) \ar[r]^-{\bar{h}} \ar[d] &amp;
+\mathcal{F}(\nu^\circ) \ar[d] \\
+\mathcal{F}(\mu^1) \ar[r] &amp; \prod \mathcal{F}(\mu_j) \ar[r] &amp; \mathcal{F}(\nu^1) \ar[d] \\
+\mathcal{F}(\nu^2) \ar[rr] &amp; &amp; \prod \mathcal{F}(\nu_{jk})
+}
+\]</p>
+<p>(iv) Il est clair que \(\bar{g}\) est fonctoriel en \(\mathcal{F}\) : tout faisceau \(\mathcal{F}\) sur
+\(\mathcal{A}^*\) est donc image directe par \(t\) d'un préfaisceau \(\mathcal{F}_0\) (uniquement déterminé) sur
+\(\mathcal{A}\), et tout morphisme de faisceau \(f : \mathcal{F} \longrightarrow \mathcal{G}\) est image d'un et d'un
+seul morphisme de préfaisceau \(f_0 : \mathcal{F}_0 \longrightarrow \mathcal{G}_0\).</p>
+<p>Il en résulte déjà que \(t_*\) est pleinement fidèle ; il reste à prouver que \(\mathcal{F}_0\) est un
+faisceau. Si \(f_j : U_j \longrightarrow U\) est un recouvrement, ce recouvrement est image d'un recouvrement dans
+\(\mathcal{A}^*\), de sorte que \(\mathcal{F}_0(U)\) s'injecte dans \(\prod_j \mathcal{F}_0(U_j)\). Si des \(x_j \in
+\mathcal{F}_0(U_j)\) se recollent, alors, à fortiori, ils se recollent dans \(\mathcal{A}^*\) donc proviennent d'un
+élément de \(\mathcal{F}_0(U)\). Ceci achève la démonstration de (8.1.12).</p>
+<h3 id="V.8.1.13.0">8.1.13.0</h3>
+<p>Soient \(q : \mathcal{C} \longrightarrow \mathcal{B}\), \(p : \mathcal{L} \longrightarrow \mathcal{B}\) et
+\(\mathcal{L}^*\) comme en (8.1.10) et \(\mathcal{D}\) un champ sur \(\mathcal{C}\). Le champ \(q_* \mathcal{D}\) sur
+\(\mathcal{B}\) est le champ « défini » par \((q_* \mathcal{D})_U = \mathcal{D}_{q^* U}\).</p>
+<p>Si \((X_\lambda)_{\lambda \in \mathcal{L}}\) est un système projectif local indexé par \(\mathcal{L}\) à valeur
+dans \(q_* \mathcal{D}\), on définit un système projectif local indexé par \(\mathcal{L}^*\) et à valeur dans
+\(\mathcal{D} : (X_L)_{L \in \mathcal{L}^*}\) par la formule
+\[
+X_L = \phi^* X_\lambda \quad \text{pour } L = (V, U, \phi, \lambda) .
+\]
+On laisse au lecteur le soin de vérifier que :</p>
+<div class="thm thm-plain proposition" id="V.8.1.13.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.13.1</span></div>
+  <div class="thm-body"><p>Avec les notations précédentes, on a
+\[
+\varprojlim_{\lambda \in \mathcal{L}} X_\lambda \overset{\sim}{\longrightarrow} \varprojlim_{L \in \mathcal{L}^*} X_L ,
+\]
+les deux membres étant simultanément définis ou non.</p></div>
+</div>
+<p>Soient \(\mathcal{B}\) un site et \(p^* : \mathcal{B}^* \longrightarrow \mathcal{B}\) une catégorie localement
+filtrante sur \(\mathcal{B}\). Si \(\mathcal{C}\) est un champ sur \(\mathcal{B}\), alors \(p_* \mathcal{C}\) est un
+champ sur \(\mathcal{B}^*\) (8.1.13.0) ; de plus, le foncteur identique : \(\mathcal{B}^* \longrightarrow
+\mathcal{B}^*\) est une catégorie localement filtrante sur \(\mathcal{B}^*\), muni de la topologie induite, et tout
+système inductif local \((X_\lambda)\) indexé par \(\mathcal{B}^*\) définit un système inductif local, indexé par
+\(\mathcal{B}^*\), sur \(\mathcal{B}^*\).</p>
+<p>On vérifie aisément :</p>
+<div class="thm thm-plain proposition" id="V.8.1.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.1.14</span></div>
+  <div class="thm-body"><p>Avec les notations précédentes, on a
+\[
+\varinjlim_{\lambda \in \mathcal{B}^*/\mathcal{B}} X_\lambda = \varinjlim_{\lambda \in \mathcal{B}^*/\mathcal{B}^*} X_\lambda ,
+\]
+les deux membres étant simultanément définis ou non.</p></div>
+</div>
+<h3 id="V.8.2">8.2. Limites inductives locales dans les catégories de faisceaux</h3>
+<h3 id="V.8.2.0">8.2.0</h3>
+<p>Soit \(p : T \longrightarrow S\) un morphisme de sites. Soit \(\mathcal{C}\) le champ sur \(S\) suivant</p>
+<p>(i) Un objet de \(\mathcal{C}\) est un couple \((U, \mathcal{F})\) d'un objet de \(S\) et d'un faisceau
+\(\mathcal{F}\) sur \(p^* U\).</p>
+<p>(ii) Une flèche \(f : (U, \mathcal{F}) \longrightarrow (V, \mathcal{G})\) est un couple formé d'une flèche
+\(f_0 : U \longrightarrow V\) et d'un morphisme de \(T/U\)-faisceaux :
+\[
+f_1 : p^*(f_0)^* \mathcal{G} \longrightarrow \mathcal{F}
+\]</p>
+<p>(iii) Le foncteur de \(\mathcal{C}\) dans \(S\) est donné par \(f \longmapsto f_0\).</p>
+<p>On prendra garde que \(\mathcal{C}_U\) est la <u>catégorie opposée</u> de la catégorie des faisceaux sur
+\(p^* U\).</p>
+<p>Soit \(\mathcal{L}\) une catégorie localement cofiltrante (à gauche) sur \(S\).</p>
+<div class="thm thm-remark definition" id="V.8.2.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">8.2.1</span></div>
+  <div class="thm-body"><p>Avec les notations précédentes, la catégorie des <u>systèmes inductifs locaux</u>,
+indexés par \(\mathcal{L}\), de faisceaux sur \(T\), est la catégorie \(\operatorname{Hom}_S(\mathcal{L},
+\mathcal{C})^\circ\).</p></div>
+</div>
+<p>Le foncteur "limite projective" de 8.1.3 s'appelle ici <u>foncteur "limite inductive locale"</u>. C'est un
+foncteur de \(\operatorname{Hom}_S(\mathcal{L}, \mathcal{C})^\circ\) dans \((\Gamma\mathcal{C})^\circ =
+\widetilde{T}\).</p>
+<div class="thm thm-plain theorem" id="V.8.2.2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">8.2.2</span></div>
+  <div class="thm-body"><p>Le foncteur "limite inductive locale" de la catégorie des systèmes inductifs de
+faisceaux sur \(T\), indexés par \(\mathcal{L}\), dans la catégorie des faisceaux sur \(T\), est partout défini,
+commute aux limites projectives finies et commute aux limites inductives quelconques.</p></div>
+</div>
+<p>Les propositions 8.1.13, 8.1.14 et 8.1.12 permettent de se ramener au cas où \(S = T = \mathcal{L}\). Un système
+inductif local est alors la donnée, pour chaque \(U \in \operatorname{Ob} S\), d'un faisceau \(\mathcal{F}_U\) sur
+\(S_{/U}\) et, pour chaque flèche \(f : V \longrightarrow U\) dans \(S\) d'une flèche, fonctorielle en \(f\), de
+\(f^* \mathcal{F}_U\) dans \(\mathcal{F}_V\).</p>
+<p>Pour de tels systèmes inductifs, les \(\varinjlim\) se calculent comme suit :</p>
+<div class="thm thm-plain lemma" id="V.8.2.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.2.3</span></div>
+  <div class="thm-body"><p>Soit \(U \longmapsto \mathcal{F}_U\) une section de la catégorie des préfaisceaux sur les
+objets de \(S\). On a
+\[
+a(U \longmapsto \Gamma(U, \mathcal{F}_U)) \simeq \varinjlim_U a \mathcal{F}_U
+\]</p></div>
+</div>
+<p>Par définition, le second membre représente le foncteur qui, à chaque faisceau \(\mathcal{F}\) sur \(S\),
+associe l'ensemble des systèmes cohérents de flèches \(\phi_U : \mathcal{F}_U \longrightarrow \mathcal{F}|U\). A son
+tour, une flèche \(\phi_U\) est un système cohérent de flèches \(\phi_g\), une pour chaque \(g : V \longrightarrow
+U\), \(\phi_g : \mathcal{F}_U(V) \longrightarrow \mathcal{F}(V)\). Appliquons 8.1.11 au foncteur identique de \(S\),
+obtenant ainsi \(S^*\) localement filtrante sur \(S\). On a vu que
+\[
+\varinjlim_{g \in S} \mathcal{F}_U(V_g)^\sim \simeq \varinjlim_U a \mathcal{F}_U ,
+\]
+où \(V_g\) est la source de \(g\) et \(\sim\) le foncteur "faisceau constant engendré". Le foncteur \(U \longmapsto
+1_U\) de \(S\) dans \(S^*\) est cofinal, d'où encore par 8.1.5
+\[
+\varinjlim_U \mathcal{F}_U(U)^\sim \simeq \varinjlim_U a \mathcal{F}_U .
+\]
+Revenant aux définitions, on trouve enfin
+\[
+\varinjlim_U \mathcal{F}_U(U)^\sim \simeq a (U \longmapsto \Gamma(U, \mathcal{F}_U)) .
+\]
+Ceci montre que dans le cas auquel on s'est réduit, le foncteur \(\varinjlim\) est partout défini, et qu'il se
+calcule comme composé du foncteur "faisceau engendré par un préfaisceau" et du foncteur \((\mathcal{F}_U)
+\longmapsto (U \longmapsto \Gamma(U, \mathcal{F}_U))\). Ces deux foncteurs commutent aux limites projectives finies,
+et le foncteur \(\varinjlim\) commute de plus aux limites inductives quelconques de par sa définition comme foncteur
+adjoint.</p>
+<p>Le lemme 8.2.3 fournit un procédé systématique pour démontrer des propriétés du foncteur limite inductive
+locale à partir des propriétés analogues du foncteur "faisceau associé à un préfaisceau". On trouve ainsi :</p>
+<div class="thm thm-plain proposition" id="V.8.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.4</span></div>
+  <div class="thm-body"><p>Soit \(T\), \(S\) et \(\mathcal{L}\) comme précédemment, \(\mathcal{A}_\lambda\) un système
+inductif local d'anneaux sur \(T\), \(\mathcal{L}_\lambda\) (resp. \(\mathcal{M}_\lambda\)) un système inductif local
+de faisceaux de modules à droite (resp. à gauche) sur \(\mathcal{A}_\lambda\), tous trois indexés par
+\(\mathcal{L}\). On a
+\[
+\varinjlim_\lambda (\mathcal{L}_\lambda \otimes_{\mathcal{A}_\lambda} \mathcal{M}_\lambda) = \varinjlim_\lambda
+\mathcal{L}_\lambda \otimes_{\varinjlim_\lambda \mathcal{A}_\lambda} \varinjlim_\lambda \mathcal{M}_\lambda .
+\]</p></div>
+</div>
+<p>(Se ramener au cas \(T = S = \mathcal{L}\), et noter que les deux membres coïncident avec le faisceau engendré
+par le préfaisceau des
+\[
+\mathcal{L}_U(U) \otimes_{\mathcal{A}_U(U)} \mathcal{M}_U(U) ) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.8.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.5</span></div>
+  <div class="thm-body"><p>Soit \(T_1 \overset{q}{\longrightarrow} T_2 \longrightarrow S\) deux morphismes de sites,
+et \((F_\lambda)\) un système inductif local de faisceau sur \(T_2\) indexé par une catégorie localement cofiltrante
+\(\mathcal{L}\) sur \(S\). On a
+\[
+q^* \varinjlim_{\lambda \in \mathcal{L}} F_\lambda \overset{\sim}{\longrightarrow} \varinjlim_{\lambda \in
+\mathcal{L}} q^* F_\lambda .
+\]</p></div>
+</div>
+<p>Ceci résulte aussitôt de ce que \(q^*\) admet un adjoint à droite \(q_*\).</p>
+<p>Soient \(S\) et \(T\) deux sites dans lesquels les \(\varprojlim\) finies sont représentables, soit \(p : T
+\longrightarrow S\) un morphisme de sites tel que \(p^* : S \longrightarrow T\) commute aux \(\varprojlim\) finies, et
+soit \(\mathcal{L}\) la catégorie localement cofiltrante sur \(T\) ayant pour objets les triples \((V, U, \phi)\) où
+\(V \in \operatorname{Ob} T\), \(U \in \operatorname{Ob} S\) et \(\phi \in \operatorname{Hom}(V, p^* U)\). On
+l'obtient en appliquant 8.1.11 à \(1_S : S \longrightarrow S\).</p>
+<div class="thm thm-plain proposition" id="V.8.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.6</span></div>
+  <div class="thm-body"><p>Pour tout faisceau \(\mathcal{F}\) sur \(T\), on a
+\[
+\mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} \phi^* \phi_* \mathcal{F}
+\]
+où, par abus de notation, \(\phi\) désigne le morphisme induit par \(p\) de \(T/V\) dans \(S/U\).</p></div>
+</div>
+<p>Soit \(\phi'\) le foncteur image réciproque au sens des préfaisceaux ; de 8.2.3, on tire
+\[
+\varinjlim_{\lambda \in \mathcal{L}} \phi^* \phi_* \mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} a \phi' \phi_*
+\mathcal{F} = \varinjlim_{\lambda \in \mathcal{L}} \mathcal{F}(V)^\sim = \mathcal{F} .
+\]</p>
+<div class="thm thm-plain proposition" id="V.8.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">8.2.7</span></div>
+  <div class="thm-body"><p>Soient \(p : T \longrightarrow S\) un morphisme de topos, \(\mathcal{O}_S\) un faisceau
+d'anneaux sur \(S\) et \(\mathcal{O}_T\) son image réciproque sur \(T\). Pour qu'un \(\mathcal{O}_T\)-Module à droite
+\(\mathcal{M}\) soit plat sur \(\mathcal{O}_T\), il faut et il suffit que le foncteur
+\[
+(8.2.7.1) \qquad \mathcal{N} \longrightarrow \mathcal{M} \otimes_{\mathcal{O}_T} p^* \mathcal{N}
+\]
+de la catégorie des \(\mathcal{O}_S\)-Module à gauche dans celle des faisceaux abéliens sur \(T\) soit exact.</p></div>
+</div>
+<p>L'assertion "il faut" est triviale ; supposons donc le foncteur (8.2.7.1) exact, et prouvons que
+\(\mathcal{M}\) est plat.</p>
+<p>On peut supposer \(p\) défini par un morphisme de sites \(p : T \longrightarrow S\) vérifiant les hypothèses
+faites en 2.6. Soit \(V \in \operatorname{Ob} T\), \(U \in \operatorname{Ob} S\) et \(\phi : V \longrightarrow p^*
+U\). On désigne encore par \(\phi\) le morphisme de sites induit : \(\phi : T/V \longrightarrow S/U\).</p>
+<div class="thm thm-plain lemma" id="V.8.2.8">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.2.8</span></div>
+  <div class="thm-body"><p>Le foncteur \(\mathcal{N} \longmapsto \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^*
+\mathcal{N}\), de la catégorie des \(\mathcal{O}_S|U\)-modules sur \(S/U\) dans celle des \(\mathcal{O}_T|V\)-modules
+sur \(T/V\), est exact.</p></div>
+</div>
+<p>On se ramène à prendre \(V = p^* U\). Soient \(j\) et \(j'\) les "morphismes d'inclusion" : \(j : S/U
+\longrightarrow S\) et \(j' : T/p^* U \longrightarrow T\). On a :
+\[
+j'_!(\mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^* \mathcal{N}) = \mathcal{M} \otimes_{\mathcal{O}_T} p^* j_!
+\mathcal{N} ,
+\]
+d'où 8.2.8 puisque \(j_!\) et \(j'_!\) sont exacts et fidèles.</p>
+<p>Soit alors \(Q\) un \(\mathcal{O}_T\)-Module. On a (8.2.6)
+\[
+Q = \varinjlim_{\phi : V \to p^* U} \phi^* \phi_* Q|V
+\]
+de sorte que (8.2.4)
+\[
+\mathcal{M} \otimes_{\mathcal{O}_T} Q = \varinjlim_{\phi : V \to p^* U} \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^*
+\phi_* Q|V
+\]
+D'après 8.2.8, les foncteurs \(Q \longmapsto \mathcal{M}|V \otimes_{\mathcal{O}_V} \phi^* \phi_* Q|V\) sont exacts à
+gauche, de sorte que \(\mathcal{M} \otimes_{\mathcal{O}_T} Q\) est exact à gauche en \(Q\), donc exact.</p>
+<div class="thm thm-plain corollary" id="V.8.2.9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">8.2.9</span></div>
+  <div class="thm-body"><p>Soit \(f : (T, \mathcal{O}_T) \longrightarrow (S, \mathcal{O}_S)\) un morphisme de topos
+annelés. Alors, l'image réciproque par \(f\) d'un faisceau de modules (à droite) plats est un faisceau de modules
+plats.</p></div>
+</div>
+<p>Factorisant \(f\) par \((T, f^* \mathcal{O}_S)\), on se ramène au cas \(\mathcal{O}_T = f^* \mathcal{O}_S\). Soit
+alors \(\mathcal{M}\) un faisceau de modules plats sur \(S\). D'après 8.2.7, pour vérifier que \(f^* \mathcal{M}\)
+est plat, il suffit de vérifier l'exactitude du foncteur
+\[
+\mathcal{N} \longmapsto f^* \mathcal{M} \otimes_{\mathcal{O}_T} f^* \mathcal{N} = f^*(\mathcal{M}
+\otimes_{\mathcal{O}_S} \mathcal{N})
+\]
+d'où l'assertion, puisque \(f^*\) est exact.</p>
+<div class="thm thm-plain lemma" id="V.8.2.10">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.2.10</span></div>
+  <div class="thm-body"><p>Soit \((S, \mathcal{O}_S)\) un topos annelé, \(\mathcal{F}\) un faisceau de modules à
+gauche localement de présentation finie, \(\mathcal{G}\) un faisceau de bimodules et \(\mathcal{H}\) un faisceau plat
+de modules à gauche. Alors, la flèche canonique
+\[
+\underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G}) \otimes \mathcal{H} \longrightarrow
+\underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G} \otimes \mathcal{H})
+\]
+est un isomorphisme.</p></div>
+</div>
+<p>La question est locale sur \(S\), ce qui permet de supposer que \(\mathcal{F}\) admet une présentation finie
+\[
+\mathcal{F}_1 \longrightarrow \mathcal{F}_0 \longrightarrow \mathcal{F} \longrightarrow 0
+\]
+La première ligne du diagramme suivant est exacte, car \(\mathcal{H}\) est plat :
+\[
+\xymatrix@R=2.5em@C=1.6em{
+0 \ar[r] &amp; \underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G}) \otimes \mathcal{H} \ar[r] \ar[d] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_1, \mathcal{G}) \otimes \mathcal{H} \ar[r] \ar[d]^-{S} &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_2, \mathcal{G}) \otimes \mathcal{H} \ar[d]^-{S} \\
+0 \ar[r] &amp; \underline{\operatorname{Hom}}(\mathcal{F}, \mathcal{G} \otimes \mathcal{H}) \ar[r] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_1, \mathcal{G} \otimes \mathcal{H}) \ar[r] &amp;
+\underline{\operatorname{Hom}}(\mathcal{F}_2, \mathcal{G} \otimes \mathcal{H})
+}
+\]
+d'où l'assertion. Faisant \(\mathcal{G} = \mathcal{A}\), on déduit de 8.2.10 :</p>
+<div class="thm thm-plain lemma" id="V.8.2.11">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">8.2.11</span></div>
+  <div class="thm-body"><p>Tout morphisme d'un faisceau de modules localement de présentation finie dans un
+faisceau de modules plat se factorise, localement sur \(S\), par un faisceau libre \(\mathcal{O}_S^n\) (\(n \in
+\mathbf{N}\)).</p></div>
+</div>
+<div class="thm thm-plain theorem" id="V.8.2.12">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">8.2.12</span> (D. Lazard)</div>
+  <div class="thm-body"><p>Pour qu'un faisceau de modules \(\mathcal{M}\) sur un site annelé \((S, \mathcal{O}_S)\)
+soit plat, il faut et il suffit qu'il soit limite inductive locale de modules libres de type fini.</p></div>
+</div>
+<p>Le "il suffit" résulte de 8.2.2, 8.2.4.</p>
+<p>Quel que soit \(U \in \operatorname{Ob} S\), soit \(\mathcal{L}_0(U)\) (resp. \(\mathcal{L}_1(U)\)) la catégorie
+des faisceaux de modules libres de type fini (resp. de présentation finie) sur \(U\), munis d'une application
+linéaire dans \(\mathcal{M}|U\). Pour toute flèche \(f : V \longrightarrow U\) dans \(S\), soit \(f^*\) le foncteur
+de restriction de \(\mathcal{L}_i(U)\) dans \(\mathcal{L}_i(V)\). Les foncteurs définissent une catégorie
+\(\mathcal{L}_i\), fibrée sur \(S\), dont les fibres sont les catégories opposées des catégories
+\(\mathcal{L}_i(U)\).</p>
+<p>Le lecteur vérifiera que la catégorie \(\mathcal{L}_1\) est localement filtrante sur \(S\), et que
+\[
+\mathcal{M} = \varinjlim_{(M, f) \in \mathcal{L}_1} M
+\]
+Si \(\mathcal{M}\) est plat, l'inclusion de \(\mathcal{L}_0\) dans \(\mathcal{L}_1\) est pleinement fidèle et,
+d'après 8.2.11, vérifie (C\(\mathcal{F}\)1) de 8.1.4. Elle vérifie dès lors automatiquement (C\(\mathcal{F}\)2), et
+\(\mathcal{L}_0\) est localement filtrante. D'après 8.1.5, on a
+\[
+\mathcal{M} = \varinjlim_{(M, f) \in \mathcal{L}_0} M ,
+\]
+d'où l'assertion 8.2.12.</p>
+<nav class="pager"><span><a href="V-7.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-bibliographie.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-8">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

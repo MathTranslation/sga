@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XII · 5. Énoncé du théorème principal et de quelques variantes — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XII, 5. Énoncé du théorème principal et de quelques variantes. Théorème 5.1 (Théorème de changement de base pour un morphisme propre). Soit \xymatrix{ X \ar[d]_{f} &amp; X&#x27; \ar[l]_{g&#x27;}…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/XII-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XII-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XII-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XII-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XII · 5. Énoncé du théorème principal et de quelques variantes — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XII, 5. Énoncé du théorème principal et de quelques variantes. Théorème 5.1 (Théorème de changement de base pour un morphisme propre). Soit \xymatrix{ X \ar[d]_{f} &amp; X&#x27; \ar[l]_{g&#x27;}…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/XII-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XII · 5. Énoncé du théorème principal et de quelques variantes — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/XII-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"M. Artin"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé XII</nav>
+<main>
+<h2 id="XII.5">5. Énoncé du théorème principal et de quelques variantes</h2>
+<p>Le théorème est le suivant :</p>
+<div class="thm thm-plain theorem" id="XII.5.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.1</span></div>
+  <div class="thm-body"><p>(Théorème de changement de base pour un morphisme propre). Soit
+\[
+\xymatrix{
+X \ar[d]_{f} &amp; X' \ar[l]_{g'} \ar[d]^{f'} \\
+S &amp; S' \ar[l]_{g}
+}
+\]
+un diagramme cartésien de schémas, avec \(f\) propre.</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> Soit \(F\) un faisceau d'ensembles sur \(X\). Alors le morphisme (4.1)
+\[
+\varphi : g^* f_* F \longrightarrow f'_* g'^* F
+\]
+est bijectif.</li>
+<li><span class="item-label">(ii)</span> Soit \(F\) un faisceau de groupes (resp. de groupes ind-finis) sur \(X\). Alors
+le morphisme (4.2)
+\[
+\varphi^1 : g^*(R^1 f_*) F \longrightarrow (R^1 f'_*) g'^* F
+\]
+est injectif (resp. bijectif).</li>
+<li><span class="item-label">(iii)</span> Soit \(F\) un faisceau abélien de torsion sur \(X\). Alors le morphisme (4.2)
+\[
+\varphi^q : g^*(R^q f_*) F \longrightarrow (R^q f'_*) g'^* F
+\]
+est bijectif pour chaque \(q \geq 0\).</li>
+</ol></div>
+</div>
+<p>On va d'abord énoncer des conséquences immédiates du théorème. Si
+\(S' = \xi\) est un point géométrique de \(S\), de sorte qu'un faisceau sur \(\xi\) est déter-
+miné par ses sections globales, on a \(H^0(\xi, R^q f'_* G) = H^q(X', G)\) pour chaque fais-
+ceau \(G\) sur \(X\), d'où le corollaire suivant (qui est d'ailleurs essentiellement
+équivalent à (5.1)) :</p>
+<div class="thm thm-plain corollary" id="XII.5.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.2</span></div>
+  <div class="thm-body"><p>Soient \(f : X \to S\) propre, \(\xi \to S\) un point géométrique, et
+\(X_\xi\) la fibre de \(f\) au point \(\xi\).</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> Si \(F\) est un faisceau d'ensembles sur \(X\), le morphisme canonique de chan-
+gement de base
+\[
+(f_* F)_\xi \longrightarrow H^0(X_\xi, F|X_\xi)
+\]
+est bijectif.</li>
+<li><span class="item-label">(ii)</span> Si \(F\) est un faisceau de groupes (resp. de groupes ind-finis) le mor-
+phisme de changement de base
+\[
+R^1 f_*(F)_\xi \longrightarrow H^1(X_\xi, F|X_\xi)
+\]
+est injectif (resp. bijectif).</li>
+<li><span class="item-label">(iii)</span> Si \(F\) est un faisceau abélien de torsion, alors pour chaque \(q \geq 0\) le
+morphisme de changement de base
+\[
+(R^q f_* F)_\xi \longrightarrow H^q(X_\xi, F|X_\xi)
+\]
+est bijectif.</li>
+</ol></div>
+</div>
+<p>Tenant compte de (X 4.3) et (X 5.2), on trouve :</p>
+<div class="thm thm-plain corollary" id="XII.5.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.3</span></div>
+  <div class="thm-body"><p>Sous les conditions de (5.2), soit \(n\) la dimension de la fibre
+\(X_\xi\). Alors pour chaque faisceau abélien de torsion \(F\) sur \(X\), la fibre \((R^q f_* F)_\xi\)
+est nulle pour \(q &gt; 2n\). Si \(F\) est un faisceau de \(p\)-torsion (\(p\) la caractéristique
+de \(\xi\)), alors la fibre de \(R^q f_*(F)\) en \(\xi\) est nulle pour \(q &gt; n\).</p></div>
+</div>
+<p>Rappelons qu'on dit que la <u>dimension relative</u> de \(X/S\) est \(\leq n\) si
+la dimension de chaque fibre est \(\leq n\). On a donc</p>
+<div class="thm thm-plain corollary" id="XII.5.3bis">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.3 bis</span></div>
+  <div class="thm-body"><p>Soit \(f : X \to S\) propre et \(X/S\) de dimension relative \(\leq n\).
+Alors \(R^q f_* F = 0\) si \(q &gt; 2n\) pour chaque faisceau abélien \(F\) de torsion sur \(X\). Si
+\(S\) est de caractéristique \(p\), et si \(F\) est un faisceau abélien de \(p\)-torsion, alors
+\(R^q f_* F = 0\) si \(q &gt; n\).</p></div>
+</div>
+<p>En appliquant (5.1) a un morphisme de spectres de corps séparablement
+clos, on obtient</p>
+<div class="thm thm-plain corollary" id="XII.5.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.4</span></div>
+  <div class="thm-body"><p>(Invariance de la cohomologie par changement de corps de base
+dans le cas propre). Soient \(k \subset K\) des corps séparablement clos et \(X\) un schéma
+propre sur \(\operatorname{Spec} k\). Soit \(X' = X_K\). Soit \(F\) un faisceau sur \(X\) et \(F'\) le faisceau
+image inverse sur \(X'\). Alors</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> \[H^0(X, F) \xrightarrow{\ \sim\ } H^0(X', F') .\]</li>
+<li><span class="item-label">(ii)</span> Si \(F\) est un faisceau de groupes (resp. de groupes ind-finis)
+\[
+H^1(X, F) \xrightarrow{\ \sim\ } H^1(X', F')
+\]
+est injectif (resp. bijectif).</li>
+<li><span class="item-label">(iii)</span> Si \(F\) est un faisceau abélien de torsion,
+\[
+H^q(X, F) \xrightarrow{\ \sim\ } H^q(X', F')
+\]
+pour tout \(q\).</li>
+</ol></div>
+</div>
+<p>Une variante légèrement différente de (5.2) est la suivante :</p>
+<div class="thm thm-plain corollary" id="XII.5.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.5</span></div>
+  <div class="thm-body"><p>Soit \(S\) le spectre d'un anneau hensélien et soit \(S' = s_o\) le
+point fermé. Soit \(f : X \to S\) propre. Posons \(X_o = X'\), \(F_o = g'^* F\). Alors on a :</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> \[H^0(X, F) \xrightarrow{\ \sim\ } H^0(X_o, F_o)\] pour tout faisceau d'ensembles \(F\).</li>
+<li><span class="item-label">(ii)</span> \[H^1(X, F) \longrightarrow H^1(X_o, F_o)\]
+est injectif (resp. bijectif) pour tout faisceau de groupes (resp. de groupes
+ind-finis) \(F\).</li>
+<li><span class="item-label">(iii)</span> \[H^q(X, F) \xrightarrow{\ \sim\ } H^q(X_o, F_o)\]
+pour tout faisceau abélien de torsion \(F\), et tout \(q\).</li>
+</ol></div>
+</div>
+<p>En effet, cet énoncé n'est qu'un cas particulier de (5.2) si \(S\) est
+strictement local. Supposons que (5.2) soit connu. Soit \(\bar S\) le localisé strict
+de \(S\), \(\bar s\) le point fermé de \(\bar S\), \(G\) le groupe de Galois de \(\bar S/S\) (qui est aussi
+le groupe de Galois de \(\bar s/s_o\)). Alors \(G\) opère sur les fibres des \(R^q\), et on a
+(avec des notations évidentes)
+\[
+H^0(X, F) \simeq H^0(\bar X, \bar F)^G
+\]
+\[
+H^0(X_o, F_o) \simeq H^0(\bar X_o, \bar F_o)^G
+\]
+pour un faisceau d'ensembles \(F\), d'où (i) puisque \(H^0(\bar X, \bar F) \xrightarrow{\sim} H^0(\bar X_o, \bar F_o)\) et
+que l'isomorphisme commute évidemment avec l'opération de \(G\).</p>
+<p>Si \(F\) est un faisceau de groupes, on définit aisément un morphisme
+de suites exactes d'ensembles pointés
+\[
+(5.5.1) \qquad
+\xymatrix{
+0 \ar[r] &amp; H^1(G, H^0(\bar X, \bar F)) \ar[r] \ar[d] &amp; H^1(X, F) \ar[r] \ar[d] &amp; H^1(\bar X, \bar F)^G \ar[d] \\
+0 \ar[r] &amp; H^1(G, H^0(\bar X_o, \bar F_o)) \ar[r] &amp; H^1(X_o, F_o) \ar[r] &amp; H^1(\bar X_o, \bar F_o)^G
+}
+\]
+où les flèches verticales extrêmes sont des isomorphismes d'après (5.2).
+Soient \(\alpha\), \(\beta \in H^1(X, F)\) des classes qui ont même image dans \(H^1(X_o, F_o)\), et
+soit \(F^\alpha\) le faisceau obtenu en tordant \(F\) à l'aide de \(\alpha\) [1]. Soit \(\beta'\) la classe
+\(H^1(X, F^\alpha)\) correspondant à \(\beta\). Alors, puisque la classe \(\alpha'\) correspondant à \(\alpha\)
+est nulle, l'image de \(\beta'\) dans \(H^1(X_o, (F^\alpha)_o)\) est nulle.</p>
+<p>Examinons le diagramme déduit de (5.5.1) en remplaçant \(F\) par \(F^\alpha\) :
+on trouve que l'image de \(\beta'\) dans \(H^1(\bar X, \bar F^\alpha)^G\) est nulle, donc que \(\beta'\) est image
+d'un élément de \(H^1(G, H^0(\bar X, \bar F))\), et que cet élément doit être nul. Donc \(\beta'\) est
+nul, i.e. \(\beta' = \alpha'\), d'où \(\beta = \alpha\). Cela donne l'injectivité du morphisme de (ii).</p>
+<p>Supposons maintenant que \(F\) soit un faisceau de groupes ind-finis,
+et démontrons la surjectivité de la flèche (ii). Or il suffit de démontrer que
+le foncteur \(F \mapsto H^1(X_o, F_o)\) est effaçable. En effet, soit \(0 \to F \xrightarrow{u} G\) une
+injection qui efface ce foncteur. Soit \(C = G/F\). On a un morphisme de suites
+exactes (4.4)
+\[
+\xymatrix{
+H^0(X, C) \ar[r] \ar[d] &amp; H^1(X, F) \ar[r] \ar[d]^{\varepsilon} &amp; H^1(X, G) \ar[d] \\
+H^0(X_o, C_o) \ar[r] &amp; H^1(X_o, F_o) \ar[r]^{u^1_o} &amp; H^1(X_o, G_o)
+}
+\]
+où le morphisme \(u^1_o\) est nul, ce qui implique bien la surjectivité de \(\varepsilon\).</p>
+<p>Démontrons que le foncteur \(F \mapsto H^1(X_o, F_o)\) est effaçable pour les
+faisceaux \(F\) de groupes ind-finis. Soit \(F \xrightarrow{u} C\) la "résolution de Godement"
+(3.4). On a
+\[
+H^1(G, H^0(\bar X_o, \bar C_o)) \simeq H^1(G, H^0(\bar X, \bar C)) \subset H^1(X, C) = 0
+\]
+De plus, on a le carré commutatif :
+\[
+\xymatrix{
+H^1(\bar X, \bar F) \ar[r]^{\sim} \ar[d] &amp; H^1(\bar X_o, \bar F_o) \ar[d] \\
+0 = H^1(\bar X, \bar C) \ar[r] &amp; H^1(\bar X_o, \bar C_o)
+}
+\]
+(puisque \(H^1(\bar X, \bar C) = \varinjlim H^1(X', C) = 0\), \(X'/X\) étale), donc est nul. On a donc
+un morphisme de suites exactes
+\[
+\xymatrix{
+0 \ar[r] &amp; H^1(G, H^0(\bar X_o, \bar F_o)) \ar[r] \ar[d] &amp; H^1(X_o, F_o) \ar[r] \ar[d]^{\beta} &amp; H^1(\bar X_o, \bar F_o)^G \ar[d]^{\alpha^G} \\
+0 \ar[r] &amp; &amp; H^1(X_o, C_o) \ar[r] &amp; H^1(\bar X_o, \bar C_o)^G
+}
+\]
+où \(\alpha^G\) est nul, ce qui implique que \(\beta\) est également nul, d'où l'effaçabilité.</p>
+<p>Démontrons enfin l'assertion (iii) de (5.5) : On a un morphisme
+de suites spectrales
+\[
+\xymatrix{
+E_2^{p,q} = H^p(G, H^q(\bar X, \bar F)) \ar@{=&gt;}[r] \ar[d] &amp; H^n(X, F) \ar[d]^{\varphi} \\
+H^p(G, H^q(\bar X_o, \bar F_o)) \ar@{=&gt;}[r] &amp; H^n(X_o, F_o)
+}
+\]
+D'après (5.2), les morphismes \(H^q(\bar X, \bar F) \longrightarrow H^q(\bar X_o, \bar F_o)\) sont des isomorphismes.
+Cela implique que \(\varphi\) est un isomorphisme pour \(E_2^{p,q}\), donc pour les aboutisse-
+ments, d'où le résultat, cqfd.</p>
+<p>5.6. Examinons (5.5) (i) et (ii) dans le cas où \(F\) est constant : Soit \(F = T_X\)
+un faisceau d'ensembles constant sur le schéma \(X\), de valeur \(T\). Alors \(F(X)\)
+n'est autre que l'ensemble des applications localement constantes de \(X\) dans \(T\).
+Si \(X_o\) est un sous-schéma de \(X\), et si \(T\) a au moins deux éléments, on en conclut
+que \(F(X) \to F(X_o)\) est bijectif si et seulement si l'application \(U \mapsto U_o = U \cap X_o\)
+de l'ensemble \(\theta(X)\) des parties à la fois ouvertes et fermées de \(X\) dans l'en-
+semble analogue \(\theta(X_o)\) est bijective. Si l'ensemble \(\pi_o(X)\) des composantes
+connexes de \(X\) est fini, cela revient au même que de dire que l'application
+\(\pi_o(X_o) \longrightarrow \pi_o(X)\) est bijective. Ainsi, (5.5) (i) peut aussi se reformuler
+de la façon suivante (compte tenu que dans ce cas \(X_o\) est de type fini sur
+un corps, donc est noethérien, donc \(\pi_o(X_o)\) est fini) :</p>
+<div class="thm thm-plain corollary" id="XII.5.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.7</span></div>
+  <div class="thm-body"><p>Soient \(S\) le spectre d'un anneau hensélien, \(s_o\) son point fermé.
+Soit \(f : X \to S\) un morphisme propre et \(X_o\) la fibre fermée de \(X/S\). Alors
+l'application \(\pi_o(X_o) \to \pi_o(X)\) induite par \(X_o \to X\) est bijective.</p></div>
+</div>
+<p>(En particulier, cela implique que l'ensemble \(\pi_o(X)\) est fini). Nous
+allons démontrer directement (5.7) dans le cas noethérien :</p>
+<div class="thm thm-plain lemma" id="XII.5.8">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">5.8</span></div>
+  <div class="thm-body"><p>L'énoncé (5.7) est vrai si \(S\) est noethérien <sup class="footnote-ref"><a id="XII-fn3ref" href="#XII-fn3">(*)</a></sup>.</p></div>
+</div>
+<p>Démonstration. Dans le cas noethérien, \(\pi_o(X)\) est certainement fini,
+et en remplaçant \(X\) par une composante connexe on peut supposer que \(\pi_o(X)\) est
+un ensemble à un élément, c'est-à-dire que \(X\) est connexe et non-vide. Il faut
+démontrer qu'alors \(X_o\) est également connexe et non-vide. Or l'image de \(X\) dans
+\(S\) est fermée puisque \(f\) est propre et non-vide car \(X\) est non-vide, donc contient
+\(s_o\), ce qui explique que \(X_o\) est non-vide. Soit
+\[
+\xymatrix{
+X \ar[d]_{f} \ar[r]^{f'} &amp; S' \ar[dl]^{\pi} \\
+S &amp;
+}
+\]
+la factorisation de Stein de \(f\) (EGA III 4.3.3) de sorte que \(S'/S\) est fini
+et \(S'\) est connexe. On sait que chaque fibre de \(f'\) est connexe non-vide, et
+l'espace sous-jacent à \(X_o\) est la réunion des espaces sous-jacents aux fibres
+fermées de \(S'\). Tout revient donc à démontrer que \(S'\) est le spectre d'un anneau
+<u>local</u>. Mais puisque \(S\) est hensélien, l'anneau \(A'\) de \(S'\) est produit d'anneaux
+locaux (VII 4.1 (i)), donc \(A'\) est local puisque \(S'\) est connexe, ce qui prouve
+5.8.</p>
+<p>5.9.0. Supposons maintenant que \(F = G_X\) est un faisceau constant de groupes,
+de valeur \(G\), où \(G\) est un groupe fini. Alors \(H^1(X, G_X)\) classifie les revêtements
+principaux galoisiens de \(X\), de groupe \(G\) (VII 2.1). Le corollaire 5.5 (ii)
+dit que le morphisme \(X_o \to X\) induit une bijection entre les ensembles de
+classes de ces revêtements. Il s'ensuit donc, de la définition des \(\pi_1\), que
+5.5 (ii) pour les faisceaux de groupes finis constants (en présence de (i))
+équivaut à :</p>
+<div class="thm thm-plain theorem" id="XII.5.9">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body"><p>(Théorème de spécialisation pour le groupe fondamental). Avec
+les notations de (5.5), supposons \(X\) connexe non-vide. Alors \(X_o\) est connexe
+non-vide, et si \(\bar x_o\) est un point géométrique de \(X_o\), le morphisme de groupes
+fondamentaux
+\[
+\pi_1(X_o, \bar x_o) \longrightarrow \pi_1(X, \bar x_o)
+\]
+est bijectif.</p></div>
+</div>
+<p>D'autre part, d'après la théorie de Galois (SGA V) l'énoncé 5.9
+(dans le cas \(X_o\) connexe, ce qu'on peut supposer, grâce à 5.7) équivaut à</p>
+<div class="thm thm-plain theorem" id="XII.5.9bis">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.9 bis</span></div>
+  <div class="thm-body"><p>Soient \(S\) le spectre d'un anneau hensélien, \(s_o\) le point
+fermé de \(S\), \(f : X \to S\) un morphisme propre, et \(X_o\) la fibre fermée de \(X/S\).
+Pour un schéma \(Z\), notons \(\operatorname{Et}(Z)\) la catégorie des revêtements étales de \(Z\).
+Alors le foncteur restriction
+\[
+\operatorname{Et}(X) \longrightarrow \operatorname{Et}(X_o)
+\]
+est une équivalence de catégories.</p></div>
+</div>
+<div class="thm thm-plain remark" id="XII.5.10">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">5.10</span></div>
+  <div class="thm-body"><p>Rappelons que 5.9 a été déjà démontré (SGA 1 X 2.1) dans le
+cas où \(S\) est le spectre d'un anneau local noethérien complet. Malheureusement
+on n'arrive pas à utiliser ce résultat pour prouver 5.9 en général <sup class="footnote-ref"><a id="XII-fn4ref" href="#XII-fn4">(*)</a></sup>, et
+la démonstration donnée de 5.9, dans le présent exposé et le suivant, est
+très différente de celle donnée dans SGA 1 X.</p></div>
+</div>
+<p>5.11. On peut donner une autre variante "non commutative" de (5.5) (ii), en
+utilisant la théorie de la 2-cohomologie de J. GIRAUD (cf. Thèse de J. GIRAUD,
+en préparation). Supposons \(S\) noethérien. Prenons un <u>lien</u> \(L\) sur \(X\), et supposons
+que \(L\) se réalise localement (pour la topologie étale) par un faisceau en
+groupes ind-finis. Considérons l'application
+\[
+\varphi^{(2)} : H^2(X, L) \longrightarrow H^2(X_o, L_o) ,
+\]
+où \(L_o\) est la restriction de \(L\) à \(X_o\). Alors on a
+\[
+(5.11.1) \qquad (\varphi^{(2)})^{-1}(H^2(X_o, L_o)') = H^2(X, L)' ,
+\]
+où les "primes" désignent les parties formées des éléments neutres.</p>
+<p>Compte tenu de 5.5 (iii), cet énoncé équivaut aussi au suivant :</p>
+<p>Pour toute gerbe \(\mathscr{G}\) sur \(X\), de lien \(L\) comme ci-dessus, désignant par
+\(\mathscr{G}_o\) la restriction de \(\mathscr{G}\) à \(X_o\), le foncteur restriction sur les catégories de
+sections
+\[
+\mathscr{G}(X) \longrightarrow \mathscr{G}_o(X_o)
+\]
+est une équivalence de catégories.</p>
+<p>Le fait que ce foncteur soit pleinement fidèle résulte en effet de
+5.5 (i), et le fait qu'il soit essentiellement surjectif lorsque \(\mathscr{G} \neq \emptyset\)
+i.e. lorsque la classe \(\xi \in H^2(X, L)\) de \(\mathscr{G}\) est neutre, résulte de 5.5 (ii). Il
+reste donc à exprimer que \(\mathscr{G}_o(X_o) \neq \emptyset\) implique \(\mathscr{G}(X) \neq \emptyset\), ce qui n'est
+autre que (5.11.1).</p>
+<p>Nous ne donnerons pas ici la démonstration de (5.11.1), et nous nous
+contenterons de signaler que pour tout schéma noethérien \(X\) et tout sous-
+schéma fermé, on peut montrer en fait que la validité des énoncés 5.5 (i) (ii)
+implique celle de (5.11.1) ; la démonstration se fait assez élémentairement,
+en utilisant le résultat de descente VIII 9.4 a).</p>
+<section id="footnotes"><ol><li id="XII-fn3"><p>(*) Cf. EGA IV 18.5.19. </p> <a class="backref" href="#XII-fn3ref">↩</a></li><li id="XII-fn4"><p>(*) La situation a changé depuis ces lignes ont été écrites, cf. th. 3.1 dans M. Artin, Algebraic approximation of structures over complete local rings (à paraître). </p> <a class="backref" href="#XII-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XII-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XII-6.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XII-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

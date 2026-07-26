@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIA · 4. Construction de groupes-quotients (cas général) — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé VIA, 4. Construction de groupes-quotients (cas général). Nous supposons maintenant satisfaites les hypothèses du théorème 3.2 , F et G n&#x27;étant pas nécessairement de type fini sur A.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/VIA-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIA-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIA-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIA-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIA · 4. Construction de groupes-quotients (cas général) — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé VIA, 4. Construction de groupes-quotients (cas général). Nous supposons maintenant satisfaites les hypothèses du théorème 3.2 , F et G n&#x27;étant pas nécessairement de type fini sur A.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/VIA-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIA · 4. Construction de groupes-quotients (cas général) — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/VIA-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"P. Gabriel"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé VIA</nav>
+<main>
+<h2 id="VIA.4">4. Construction de groupes-quotients (cas général)</h2>
+<p>Nous supposons maintenant satisfaites les hypothèses du théorème <a class="ref" href="#VIA.3.2">3.2</a>, F et G
+n'étant pas nécessairement de type fini sur A.</p>
+<h3 id="VIA.4.1">4.1.</h3>
+<p>Considérons tout d'abord une composante connexe \(G^{\alpha}\) de G et montrons que
+le saturé \(\overline{G^{\alpha}}\) de \(G^{\alpha}\) pour la relation d'équivalence définie par le groupoïde \(G_*\)
+est une partie ouverte et fermée de G (autrement dit est la réunion de certaines
+composantes connexes de G). Ce saturé est l'image de \(F\times_A G^{\alpha}\) par \(\lambda\), donc est
+ouvert dans G (confer <a class="ref" href="#VIA.3.1">§3.1</a>). Si \(k\) est le corps résiduel de A et \(\overline{k}\) une clôture algé-
+brique de \(k\), il reste à montrer que l'image de \((F\times_A G^{\alpha})\otimes_A k\) par \(\lambda\otimes_A k\) est
+fermée dans \(G\otimes_A k\), ou encore, d'après SGA 1, VIII.4.4, que l'image de
+\((F\times_A G^{\alpha})\otimes_A\overline{k}\) par \(\lambda\otimes_A\overline{k}\) est fermée. Comme \(G^{\alpha}\otimes_A\overline{k}\) est la réunion d'un
+nombre fini de composantes connexes de \(G\otimes_A\overline{k}\), on est ramené au cas où A est
+un corps algébriquement clos, ce que nous allons supposer : dans ce cas, \(\overline{G^{\alpha}}\) est la
+réunion des images de \(G^{\alpha}\) par les translations à gauche \(\ell_{u(x)}\), où \(x\) parcourt les points
+fermés de F ; l'assertion résulte donc de ce que ces images sont des composantes
+connexes de G.</p>
+<h3 id="VIA.4.2">4.2.</h3>
+<p>Prenons en particulier pour \(G^{\alpha}\) la composante connexe \(G^0\) de l'origine de
+G. Alors \(\overline{G^0}\) contient évidemment l'image de F par \(u\) qui n'est autre que la classe
+d'équivalence de l'origine. D'autre part, si \(F^{\beta}\) est une composante connexe de F,
+\(F^{\beta}\times_A G^0\) est connexe (<a class="ref" href="#VIA.2.1.2">2.1.2</a>) de sorte que l'image de \(F^{\beta}\times_A G^0\) par \(\lambda\) est
+contenue dans la composante connexe de \(u(F^{\beta})\) dans G. Autrement dit, \(\overline{G^0}\) est la
+réunion des composantes connexes qui rencontrent l'image de F.</p>
+<p>On remarquera aussi que le sous-schéma ouvert de G qui a \(\overline{G^0}\) pour espace sous-
+jacent est un sous-groupe de G (que nous notons encore \(\overline{G^0}\)) : en effet le morphisme
+inversion de G conserve l'image de F et commute les composantes connexes de G qui
+rencontrent cette image ; il suffit donc de montrer que \(\nu : G\times_A G \to G\) applique
+\(\overline{G^0}\times_A\overline{G^0}\) dans \(\overline{G^0}\) et pour cela on peut supposer que A est un corps algébrique-
+ment clos (avec les notations de <a class="ref" href="#VIA.4.1">4.1</a>, \(\overline{G^0}\otimes_A\overline{k}\) s'identifie en effet au saturé de
+\((G\otimes_A\overline{k})^0\) par la relation d'équivalence définie par l'homomorphisme \(u\otimes_A\overline{k}\)) ; si
+\(G^{\gamma}\) et \(G^{\delta}\) sont alors des composantes connexes de \(\overline{G^0}\), \(G^{\gamma}\times_A G^{\delta}\) est connexe et
+son image par \(\nu\) rencontre l'image de F ; par conséquent, \(u(G^{\gamma}\times_A G^{\delta})\) est contenu
+dans une composante connexe de G rencontrant \(u(F)\), c.q.f.d.</p>
+<h3 id="VIA.4.3">4.3.</h3>
+<p>Il résulte de ce qui précède que le groupoïde \(G_*\) de base G défini par \(u\) est
+la <em>somme directe</em> des groupoïdes \(\overline{G^{\alpha}}_*\) induits par \(G_*\) sur les différentes parties
+ouvertes et fermées de G de la forme \(\overline{G^{\alpha}}\). Le conoyau de \(G_*\) est donc la somme
+directe des conoyaux de ces groupoïdes \(\overline{G^{\alpha}}_*\), qu'on est amené à étudier séparément.
+Considérons tout d'abord le groupoïde \(\overline{G^0}_*\) induit par \(G_*\) sur \(\overline{G^0}\). Il est clair que
+\(\overline{G^0}_*\) est le groupoïde de base \(\overline{G^0}\) défini par l'homomorphisme de F dans \(\overline{G^0}\) induit
+par \(u\) (<a class="ref" href="#VIA.3.1">§3.1</a>). Le conoyau dont nous voulons prouver l'existence s'identifie donc à
+\(F\backslash\overline{G^0}\). Considérons d'autre part le groupoïde
+\[
+\xymatrix{
+G^0_2 \ar@&lt;1.2ex&gt;[r]^-{\ell_2'} \ar[r]|-{\ell_1'} \ar@&lt;-1.2ex&gt;[r]_-{\ell_0'} &amp; G^0_1 \ar@&lt;0.8ex&gt;[r]^-{\ell_1} \ar@&lt;-0.8ex&gt;[r]_-{\ell_0} &amp; G^0_0=G^0
+}
+\]
+induit par \(\overline{G^0}_*\) sur \(G^0\). Si l'on se reporte à la construction explicitée en
+<a class="ref" href="#V.3">V §3.b)</a>, l'objet noté alors \(Y_0\times_{X_0}X_1\) n'est autre que \(F\times_A G^0\), de sorte que \(G^0_1\)
+est l'image réciproque de \(G^0\) par le morphisme \(F\times_A G^0 \to G^0\) induit par \(\lambda\). Je dis
+que cette image réciproque est \(F_0\times_A G^0\), si l'on note \(F_0\) l'image réciproque de \(G^0\)
+par \(u\) : en effet, si \(F^{\beta}\) est une composante connexe de \(F_0\) et \(e\) l'élément neutre de
+G, \(F^{\beta}\times_A G^0\) est connexe (<a class="ref" href="#VIA.2.1.2">2.1.2</a>) et \(\lambda(F^{\beta}\times_A G^0)\) est contenu dans \(G^0\) ;
+réciproquement, si \(F^{\beta}\) est une composante connexe de F non contenue dans \(F_0\), l'image
+de \(F^{\beta}\times_A G^0\) est encore connexe et contient \(u(F^{\beta})\) ; si \(u(F^{\beta})\) n'est pas contenu dans
+\(G^0\), \(\lambda(F^{\beta}\times_A G^0)\) ne rencontre pas \(G^0\).</p>
+<p>Il résulte de ce qui précède que le groupoïde \(G^0_*\) induit par \(G_*\) sur \(G^0\) est le
+groupoïde de base \(G^0\) défini par l'homomorphisme \(F_0 \to G^0\) induit par \(u\) : d'après le
+paragraphe 4, ce groupoïde possède un conoyau qui n'est autre que \(F_0\backslash G^0\). Je dis
+maintenant que \(F_0\backslash G^0\) s'identifie à \(F\backslash\overline{G^0}\) : en effet, la démonstration est analogue
+à celle de l'assertion (i) du lemme <a class="ref" href="#V.6.1">V §6.1</a> ; considérons le diagramme :
+\[
+\xymatrix{
+\overline{G^0} &amp; F\times_A G^0 \ar[l]_-{v} \ar[r]^-{\mathrm{pr}_2} &amp; G^0,
+}
+\]
+où \(v\) est le morphisme induit par \(\lambda\). Comme \(\mathrm{pr}_2\) possède une section, \(\mathrm{pr}_2\) est un
+épimorphisme effectif et universel de sorte que \(F_0\backslash G^0\) coïncide avec \(\mathrm{Coker}(v_0,v_1)\), où</p>
+<p></p>
+<p>
+\[
+\xymatrix{
+V_2 \ar@&lt;1.2ex&gt;[r]^-{v_2'} \ar[r]|-{v_1'} \ar@&lt;-1.2ex&gt;[r]_-{v_0'} &amp; V_1 \ar@&lt;0.8ex&gt;[r]^-{v_1} \ar@&lt;-0.8ex&gt;[r]_-{v_0} &amp; V=F\times_A G^0
+}
+\]
+</p>
+<p>est l'image réciproque du groupoïde \(G^0_*\) par \(\mathrm{pr}_2\) (cf. <a class="ref" href="#V.3">V §3.a)</a>), c'est-à-dire également
+l'image réciproque de \(\overline{G^0}_*\) par le morphisme composé
+\[
+\xymatrix{
+F\times_A G^0 \ar[r]^-{\text{inclusion}} &amp; F\times_A\overline{G^0} \ar[r]^-{\mathrm{pr}_2} &amp; \overline{G^0}.
+}
+\]
+De même, comme \(v\) est fidèlement plat et quasi-compact, \(F\backslash\overline{G^0}\) coïncide avec le
+conoyau de l'image réciproque du groupoïde \(\overline{G^0}_*\) par le changement de base \(v\). Or
+cette image réciproque est isomorphe à \(V_*\) d'après <a class="ref" href="#V.3">V §3c)</a> ; il résulte de là que l'inclu-
+sion canonique de \(G^0_*\) dans \(\overline{G^0}_*\) induit un isomorphisme de \(F_0\backslash G^0\) sur \(F\backslash\overline{G^0}\).
+On remarque enfin que : <em>la construction de \(F\backslash\overline{G^0}\) commute aux changements de base
+finis et localement libres</em>, parce qu'il en va de même pour \(F_0\backslash G^0\).</p>
+<h3 id="VIA.4.4">4.4.</h3>
+<p>Il reste à construire le conoyau du groupoïde \(\overline{G^{\alpha}}_*\) lorsque \(G^{\alpha}\) est une compo-
+sante connexe quelconque de G : si \(A'\) est une \(A\)-algèbre locale, finie et libre assez
+grande (confer <a class="ref" href="#VIA.3.2">3.2</a>), \(G^{\alpha}\otimes_A A'\) est la réunion d'un nombre fini de composantes
+connexes \(G'_1,\ldots,G'_n\) de \(G\otimes_A A'\) qui possèdent toutes un point strictement rationnel.
+Pour tout \(i\), il existe donc une translation à droite \(r_i\) de \(G\otimes_A A'\) qui applique
+\(G^0\otimes_A A'\) sur \(G'_i\) ; cette translation induit un isomorphisme du groupoïde
+\(\overline{G^0}_*\otimes_A A'\) sur \((\overline{G'_i})_*\), de sorte que le groupoïde induit par \(G_*\otimes_A A'\) sur le
+saturé de \(G'_i\) possède un conoyau. Comme \((\overline{G^{\alpha}})_*\otimes_A A'\) est la somme directe d'un
+certain nombre d'entre les \((\overline{G'_i})_*\), \((\overline{G^{\alpha}})_*\otimes_A A'\) possède un conoyau ; ce conoyau
+est la somme directe d'un certain nombre d'exemplaires de \((F_0\otimes_A A')\backslash(G^0\otimes_A A')\)
+de sorte que toute partie finie de ce conoyau est contenue dans un ouvert affine ; de
+plus, la construction de ce conoyau commute aux extensions finies et localement
+libres de la base. On voit donc comme en <a class="ref" href="#VIA.3.2.3">3.2.3</a> que ce conoyau est de la forme \(Y\otimes_A A'\),
+où Y est un conoyau de \((\overline{G^{\alpha}})_*\).</p>
+<h3 id="VIA.4.5">4.5.</h3>
+<p>Nous avons donc construit \(F\backslash G\). Les autres assertions du théorème <a class="ref" href="#VIA.3.2">3.2</a> se
+ramènent directement à des assertions concernant les groupoïdes \(\overline{G^{\alpha}}_*\). Comme en
+<a class="ref" href="#V.6">V §6</a>, il suffit de prouver (ii), (iii) et (iv) ; d'après SGA VIII il suffit de vérifier les
+assertions correspondantes du groupoïde \(\overline{G^{\alpha}}_*\otimes_A A'\) qui est isomorphe à la somme
+directe d'un nombre fini d'exemplaires de \(\overline{G^0}_*\otimes_A A'\) (confer <a class="ref" href="#VIA.4.4">4.4</a>), de sorte qu'on
+est ramené au groupoïde \(\overline{G^0}_*\). Pour ce dernier on continue de calquer la preuve
+établie en <a class="ref" href="#V.6">V §6</a> comme on a commencé à le faire en <a class="ref" href="#VIA.4.3">4.3</a>.</p>
+<h3 id="VIA.4.6">4.6.</h3>
+<p>Ajoutons pour terminer ce paragraphe quelques remarques concernant le
+lemme 6.1 et le §9.a) de l'exposé <a class="ref" href="#V">V</a> : avec les hypothèses et les notations de
+<a class="ref" href="#V.9">V §9.a)</a>, nous cherchons une condition sous laquelle la construction du conoyau du
+\((\mathrm{Sch}/S)\)-groupoïde \(X_*\) commute à une extension \(\pi : S' \to S\) de la base. Comme les
+conoyaux de \(X_*\) et \(X'_*\) s'identifient aux conoyaux des groupoïdes \(U_*\) et \(U'_*\) induits
+par \(X_*\) et \(X'_*\) sur les quasi-sections U et \(U'\), on est ramené au cas d'un \((\mathrm{Sch}/S)\)-
+groupoïde vérifiant les hypothèses du théorème <a class="ref" href="#V.4.1">V 4.1</a>. Si \(g : U_0 \to Y\) est le
+morphisme canonique de \(U_0=U\) sur le conoyau Y de \(U_*\), nous voulons que la suite
+de \(\mathscr{O}_{Y'}\)-Modules
+\[
+(*)\qquad \mathscr{O}_{Y'} \longrightarrow g'_*(\mathscr{O}_{U_0'}) \rightrightarrows (gu_1)'_*(\mathscr{O}_{U_1'}) = (gu_0)'_*(\mathscr{O}_{U_1'})
+\]
+soit exacte. Si S est localement noethérien et \(X_0\) de type fini sur S, ou bien si
+\((d_0,d_1)\) est un couple d'équivalence, il résulte de EGA \(\mathrm{III}_1\), 1.4.5 que la suite (∗)
+s'identifie à l'image réciproque de la suite
+\[
+(**)\qquad \mathscr{O}_Y \longrightarrow g_*(\mathscr{O}_{U_0}) \rightrightarrows g_*u_{1*}(\mathscr{O}_{U_1}) = g_*u_{0*}(\mathscr{O}_{U_1})
+\]
+chaque fois que \(S'\) est plat sur S. Comme (∗∗) est une suite exacte, on voit que
+<em>la construction du conoyau de \(X_*\) commute aux extensions plates de la base sous les
+hypothèses mentionnées</em>.</p>
+<h3 id="VIA.4.7">4.7.</h3>
+<p>Considérons maintenant le cas du groupoïde \(G_*\) du théorème <a class="ref" href="#VIA.3.2">3.2</a> lorsqu'on
+suppose provisoirement F et G de type fini sur A. D'après <a class="ref" href="#VIA.3.2.2">3.2.2</a> il existe une algèbre
+\(A'\) locale, finie et libre sur A telle que le groupoïde \(G_*\otimes_A A'\) possède « localement »
+des quasi-sections. Pour toute extension \(T \to \mathrm{Spec}\ A\) de la base, la suite
+\[
+\xymatrix{
+(F''\backslash G'')\times_{\mathrm{Spec}\ A}T \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; (F'\backslash G')\times_{\mathrm{Spec}\ A}T \ar[r] &amp; (F\backslash G)\times_{\mathrm{Spec}\ A}T
+}
+\]
+déduite du diagramme (∗) de <a class="ref" href="#VIA.3.2.3">3.2.3</a> est exacte. Si l'on suppose de plus T plat sur
+\(\mathrm{Spec}\ A\), \((F''\backslash G'')\times_{\mathrm{Spec}\ A}T\) et \((F'\backslash G')\times_{\mathrm{Spec}\ A}T\) s'identifient respectivement
+aux conoyaux de \((G_*\otimes_A A'')\times_{\mathrm{Spec}\ A}T\) et \((G_*\otimes_A A')\times_{\mathrm{Spec}\ A}T\). Le diagramme
+déduit de (∗), <a class="ref" href="#VIA.3.2.3">3.2.3</a> par le changement de base \(T \to \mathrm{Spec}\ A\) montre alors que
+\((F\backslash G)\times_{\mathrm{Spec}\ A}T\) s'identifie au conoyau de \(G_*\times_{\mathrm{Spec}\ A}T\). Un raisonnement
+analogue est valable dans le cas général :</p>
+<p><em>Sous les hypothèses du théorème <a class="ref" href="#VIA.3.2">3.2</a>, pour tout \(A\)-schéma plat T, \((F\backslash G)\times_{\mathrm{Spec}\ A}T\)
+s'identifie au quotient à gauche de \(G\times_{\mathrm{Spec}\ A}T\) par \(F\times_{\mathrm{Spec}\ A}T\).</em></p>
+<nav class="pager"><span><a href="VIA-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VIA-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIA-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VII · 1. Generalities on regular immersions — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé VII, 1. Generalities on regular immersions. The classical notion of regular immersion (EGA IV 16.9.2) proving inadequate in the non-noetherian case, we will define a weaker notion,…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/VII-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/VII-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/VII-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/VII-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VII · 1. Generalities on regular immersions — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé VII, 1. Generalities on regular immersions. The classical notion of regular immersion (EGA IV 16.9.2) proving inadequate in the non-noetherian case, we will define a weaker notion,…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/VII-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VII · 1. Generalities on regular immersions — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/VII-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"Pierre BERTHELOT","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/VII-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé VII</nav>
+<main>
+<h2 id="VII.1">1. Generalities on regular immersions</h2>
+<p>The classical notion of regular immersion (EGA IV 16.9.2) proving inadequate in the non-noetherian case, we will define a weaker notion, which however gives rise to the desired properties, and which is equivalent to the usual definition in the noetherian case.</p>
+<div class="thm thm-plain definition" id="VII.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.1.</span></div>
+  <div class="thm-body"><p>Let \(A\) be a commutative ring, \(E\) a projective \(A\)-module of finite type, \(u:E\longrightarrow A\) a \(A\)-linear homomorphism. We say that \(u\) is regular if the Koszul complex \(K_\bullet(u)\) defined by \(u\) is acyclic in dimension \(&gt;0\), hence is a resolution of \(B=A/u(E)\).</p></div>
+</div>
+<p>Recall that the Koszul complex associated to \(u\) is defined as follows: the graded \(A\)-module \(K_\bullet(u)\) is the exterior algebra \(\Lambda(E)\), and the boundary operator is interior multiplication by \(u\) regarded as an element of the dual \(\check E\): it is an antiderivation of degree \(-1\) of \(\Lambda(E)\), equal to \(u\) on \(E\).</p>
+<div class="thm thm-plain lemma" id="VII.1.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">1.2.</span></div>
+  <div class="thm-body"><p>Let \(u:E\longrightarrow A\) be a regular homomorphism. Let \(A'\) be a \(A\)-algebra, \(u':E'\longrightarrow A'\) the homomorphism deduced from \(u\) by base change; we assume \(u'\) regular. We set \(J=u(E)\), \(J'=JA'=u(E')\). Then we have the following relations for every integer \(n\geq0\):</p>
+  <div class="display-formula">\[
+  \begin{aligned}
+  (1.2.1)\quad &amp;J^n/J^{n+1}\otimes_A A'\mathrel{\widetilde\longrightarrow}J'^n/J'^{n+1},
+  &amp;(1.2.2)\quad &amp;\operatorname{Tor}_i^A(J^n/J^{n+1},A')=0\quad\text{pour }i\geq1;\\
+  (1.2.3)\quad &amp;J^n\otimes_A A'\mathrel{\widetilde\longrightarrow}J'^n,
+  &amp;(1.2.4)\quad &amp;\operatorname{Tor}_i^A(J^n,A')=0\quad\text{pour }i\geq1.
+  \end{aligned}
+  \]</div></div>
+</div>
+<p>a) We first assume that the \(J^n/J^{n+1}\) are projective over \(B=A/J\); since \(J\) is of finite type, they are locally free of finite type over \(B\).</p>
+<p>The relations to be proved being verified pointwise on \(\operatorname{Spec}(A)\), we are reduced to the case \(A\) local, with \(u(E)\subset\operatorname{rad}(A)\). The \(J^n/J^{n+1}\) are then free over \(B\), and the relations \(\operatorname{Tor}_i^A(J^n/J^{n+1},A')=0\) for \(i\geq1\) are equivalent to the relations \(\operatorname{Tor}_i^A(B,A')=0\) for \(i\geq1\). Now we can compute the \(\operatorname{Tor}_i^A\) using the projective resolution \(K_\bullet(u)\) of \(B\); they are the homology groups of the complex \(K_\bullet(u)\otimes_A A'=K_\bullet(u')\). Since \(u'\) is assumed regular, the latter is acyclic in degrees \(&gt;0\), whence the relations \(\operatorname{Tor}_i^A(J^n/J^{n+1},A')=0\), for \(i\geq1\).</p>
+<p>We deduce the relations \(\operatorname{Tor}_i^A(A/J^n,A')=0\) for \(i\geq1\), proceeding by induction on \(n\) thanks to the exact sequence of Tor associated with the exact sequence:</p>
+<div class="display-formula">\[
+0\longrightarrow J^n/J^{n+1}\longrightarrow A/J^{n+1}\longrightarrow A/J^n\longrightarrow0.
+\]</div>
+<p>Since for every \(k\) we have \(J^kA'=J'^k\), we draw from this exact sequence and from \(\operatorname{Tor}_1^A(A/J^n,A')=0\) the relations \(J^n/J^{n+1}\otimes_A A'\mathrel{\widetilde\longrightarrow}J'^n/J'^{n+1}\).</p>
+<p>From the exact sequence:</p>
+<div class="display-formula">\[
+0\longrightarrow J^n\longrightarrow A\longrightarrow A/J^n\longrightarrow0,
+\]</div>
+<p>and from \(\operatorname{Tor}_1^A(A/J^n,A')=0\), we deduce the relations \(J^n\otimes_A A'\mathrel{\widetilde\longrightarrow}J'^n\).</p>
+<p>Finally, from the exact sequence of Tor associated with the exact sequence:</p>
+<div class="display-formula">\[
+0\longrightarrow J^{n+1}\longrightarrow J^n\longrightarrow J^n/J^{n+1}\longrightarrow0,
+\]</div>
+<p>we deduce the relations \(\operatorname{Tor}_i^A(J^n,A')=0\) for \(i\geq1\), by induction on \(n\), the case \(n=0\) being obvious.</p>
+<p>b) We will now show that the \(J^n/J^{n+1}\) are projective over \(B=A/J\). The question being local on \(\operatorname{Spec}(A)\), we may assume \(E\) free, say \(E=(A)^d\), so that \(u\) is defined by a sequence \(f_1,\ldots,f_d\) of elements of \(A\). Let us set \(A_0=\mathbf Z[T_1,\ldots,T_d]\) and let \(A_0\longrightarrow A\) be the homomorphism which maps</p>
+<p>\(T_i\) to \(f_i\); let us denote by \(u_0:E_0=(A_0)^d\longrightarrow A_0\) the homomorphism defined by the sequence \((T_1,\ldots,T_d)\), so that \(u\) is deduced from \(u_0\) by base change from \(A_0\) to \(A\). Since the sequence \((T_1,\ldots,T_d)\) is regular (in the classical sense), the homomorphism \(u_0\) is regular, and we are under the conditions of the lemma, applied to the base change \(A_0\longrightarrow A\). Now the \(J_0^n/J_0^{n+1}\) are free of finite type over \(\mathbf Z\), so we can apply the results of a). Consequently \(J^n/J^{n+1}\mathrel{\widetilde\longleftarrow}J_0^n/J_0^{n+1}\otimes_{A_0}A\), and \(J^n/J^{n+1}\) is free of finite type.</p>
+<div class="thm thm-plain proposition" id="VII.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.</span></div>
+  <div class="thm-body"><p>Let \(A\) be a ring, \(E\) a projective \(A\)-module of finite type, \(u:E\longrightarrow A\) a regular homomorphism, \(J=u(E)\). Then the ideal \(J\) is quasi-regular (EGA IV 16.9.7), that is (EGA IV 16.9.8):</p>
+  <p>i) \(J\) is of finite type.</p>
+  <p>ii) \(J/J^2\) is a projective \(A/J\)-module of finite type;</p>
+  <p>iii) the canonical homomorphism</p>
+  <div class="display-formula">\[
+  (1.3.1)\qquad \operatorname{Sym}_{A/J}(J/J^2)\longrightarrow \operatorname{gr}_J(A)=\bigoplus_{n\geq0}J^n/J^{n+1},
+  \]</div>
+  <p>is an isomorphism.</p></div>
+</div>
+<p>We saw in the proof of 1.2 b) that \(J/J^2\) is projective of finite type. Let us take up again the notations of 1.2 b) (the question being local on \(\operatorname{Spec}(A)\), we again assume \(E\) free of finite type). Then the canonical homomorphism (1.3.1) is deduced from the analogous homomorphism for \(J_0\) by the base change \(A_0\longrightarrow A\), by the relations 1.2. Now the latter is an isomorphism, hence the same holds for (1.3.1).</p>
+<div class="thm thm-plain definition" id="VII.1.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.4.</span></div>
+  <div class="thm-body"><p>Let \((X,A)\) be a commutatively locally ringed site, \(E\) a locally free \(A\)-Module of finite type, \(u:E\longrightarrow A\) a \(A\)-linear homomorphism. We say that \(u\) is regular if the Koszul complex \(K_\bullet(u)\) defined by \(u\) is acyclic in degrees \(&gt;0\). Let \(J\) be an Ideal of \(A\); we say that \(J\) is
+
+<!-- Source PDF page 4 (printed page 419) -->
+regular if, locally on \(X\), there exist a free \(A\)-Module of finite type \(E\), and a surjective regular homomorphism: \(E\longrightarrow J\).</p>
+  <p>Let \(i:Y\longrightarrow X\) be an immersion of preschemes, and let \(U\) be an open subset of \(X\) such that \(i(Y)\subset U\) and such that \(i\) is a closed immersion of \(Y\) into \(U\). We say that \(i\) is regular if the ideal of \(O_U\) defining \(i(Y)\) is regular (a condition which does not depend on \(U\)). If \(y\in Y\), we say that \(i\) is regular at \(y\) if there exists a neighborhood \(V\) of \(i(y)\) such that the immersion \(i^{-1}(V)\longrightarrow V\) is regular. In order that an immersion be regular, it is therefore necessary and sufficient that it be so in a neighborhood of each point.</p></div>
+</div>
+<p>This definition conflicts with EGA IV 16.9.2, and replaces the latter. However, in the noetherian case, the two definitions are equivalent (EGA IV 19.5.1). An immersion which can locally be defined by a regular sequence is regular; a regular immersion is quasi-regular (1.3).</p>
+<p><b>1.4.1.</b> Let \(X\) be a scheme, \(J\) an Ideal of finite type of \(O_X\), \(x\) a point of \(\operatorname{Supp}(O_X/J)\). We will say that a family of sections \(f_1,\ldots,f_d\) of \(J\) on a neighborhood of \(x\) forms a minimal system of generators of \(J\) in a neighborhood of \(x\) if the \((f_i)_x\) are a family of generators of \(J_x\) of minimal number, i.e. their images in \(J_x\otimes k(x)\) form a basis of this vector space over \(k(x)\). Note that the \(f_i\) generate \(J\) on a neighborhood of \(x\).</p>
+<p><b>1.4.2.</b> To say that an immersion is regular is also to say that it is defined in a certain open subset of \(X\) by an ideal of finite type \(J\), and that for every point \(x\in\operatorname{Supp}(O_X/J)\), and every minimal system of generators of \(J\) in a neighborhood of \(x\), the Koszul complex associated to this sequence is acyclic in a neighborhood of \(x\): indeed, let \(f_1,\ldots,f_d\) be a minimal system of
+
+<!-- Source PDF page 5 (printed page 420) -->
+generators of \(J\) in a neighborhood of \(x\) such that the associated Koszul complex is acyclic (one exists if we assume the immersion regular); let \(g_1,\ldots,g_d\) be another minimal system of generators of \(J\); there exists a neighborhood of \(x\) on which \(J\) can be generated either by the \(f_i\), or by the \(g_j\), and consequently, there exists on this neighborhood a matrix with coefficients in \(O_X\) allowing us to express the \(g_j\) in terms of the \(f_i\). Now the images of the \(f_i\) (resp. \(g_j\)) in \(J/J^2\) form a basis at the point \(x\), hence in a neighborhood of \(x\), and consequently this matrix is invertible in a neighborhood of \(x\). It therefore allows us to define an isomorphism from the Koszul complex defined by the \(g_j\) onto the Koszul complex defined by the \(f_i\), which shows that the Koszul complex defined by the \(g_j\) is acyclic.</p>
+<p><b>1.4.3.</b> Assuming only \(J\) of finite type, and \(J/J^2\) locally free of finite type, note that every minimal system of generators of \(J\) in a neighborhood of a point \(y\) of \(Y\) gives a basis of \(J/J^2\) in a neighborhood of \(y\). Conversely, if we have in a neighborhood of \(y\) a basis of \(J/J^2\), we can lift it in a neighborhood of \(y\) to a family of sections of \(J\), which generate \(J_y\) by Nakayama, hence \(J\) in a neighborhood of \(y\) since \(J\) is of finite type; moreover these generators are minimal in number, since they give a basis of \(J/J^2\).</p>
+<div class="thm thm-plain proposition" id="VII.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5.</span> (Compare EGA IV 19.1.5 (ii)).</div>
+  <div class="thm-body"><p>Let \(i:Y\longrightarrow X\) be an immersion. If \(i\) is regular, the same holds for every immersion deduced from \(i\) by flat base change. In order that \(i\) be regular, it is necessary and sufficient that it be so locally for the faithfully flat quasi-compact topology.</p></div>
+</div>
+<p>The stability under flat base change is obvious.</p>
+<p>Conversely, let \(i'\) be the immersion deduced from \(i\) by a faithfully flat quasi-compact base
+
+<!-- Source PDF page 6 (printed page 421) -->
+change. If \(i'\) is regular, then the Ideal \(J\) which defines \(i\) is of finite type, and \(J/J^2\) is locally free of finite type, since these properties descend by faithfully flat quasi-compact morphisms. If \(f_1,\ldots,f_d\) is a sequence of sections of \(J\) lifting a basis of \(J/J^2\), the Koszul complex associated to the inverse images of the \(f_i\) is acyclic in degrees \(&gt;0\) by 1.4; since it is the inverse image of the Koszul complex associated to the \(f_i\), the latter is acyclic in degrees \(&gt;0\), and \(i\) is regular.</p>
+<div class="thm thm-plain definition" id="VII.1.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.6.</span></div>
+  <div class="thm-body"><p>Let \(i:Y\longrightarrow X\) be an immersion defined in an open subset \(U\) of \(X\) by an Ideal \(J\) of \(O_X\); the \(O_Y\)-Module \(J/J^2\) (independent of \(U\)) is called the conormal sheaf of \(Y\) in \(X\), and denoted \(N_{X/Y}\). If \(i\) is regular, \(J/J^2\) is locally free of finite type, and its rank is called the codimension of \(Y\) in \(X\), or also the codimension of \(i\).</p></div>
+</div>
+<p>If we have two closed immersions: \(Z\mathop{\longrightarrow}\limits^jY\mathop{\longrightarrow}\limits^iX\), the conormal sheaves form an exact sequence:</p>
+<div class="display-formula">\[
+(1.6.1)\qquad j^*(N_{X/Y})\longrightarrow N_{X/Z}\longrightarrow N_{Y/Z}\longrightarrow0.
+\]</div>
+<p>Indeed, let \(I\) be the ideal of \(Y\) in \(X\), \(J\) the ideal of \(Z\) in \(X\), \(K\) the ideal of \(Z\) in \(Y\). We have the exact sequence:</p>
+<div class="display-formula">\[
+0\longrightarrow I\longrightarrow J\longrightarrow K\longrightarrow0\,;
+\]</div>
+<p>whence, by tensoring with \(O_X/I=O_Y\), the exact sequence:</p>
+<div class="display-formula">\[
+I/I^2\longrightarrow J\otimes_{O_X}O_Y\longrightarrow K\otimes_{O_X}O_Y\longrightarrow0\,;
+\]</div>
+<p>tensoring with \(O_Z=O_X/J=O_Y/K\), we obtain the exact sequence:</p>
+<div class="display-formula">\[
+j^*(I/I^2)\longrightarrow J\otimes_{O_X}O_Z\longrightarrow K\otimes_{O_Y}O_Z\longrightarrow0,
+\]</div>
+<p>which is the desired sequence.</p>
+<div class="thm thm-plain proposition" id="VII.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7.</span> (Compare EGA IV 19.1.5 (iv)).</div>
+  <div class="thm-body"><p>Let \(i:Y\longrightarrow X\), and \(j:Z\longrightarrow Y\) be two immersions:</p>
+  <p>i) If \(i\) and \(j\) are regular, \(i\circ j\) is regular, and the sequence:</p>
+  <div class="display-formula">\[
+  0\longrightarrow j^*(N_{X/Y})\longrightarrow N_{X/Z}\longrightarrow N_{Y/Z}\longrightarrow0
+  \]</div>
+  <p>is exact; in particular, \(\operatorname{codim}(i\circ j)=\operatorname{codim}(i)+\operatorname{codim}(j)\).</p>
+  <p>ii) If \(i\circ j\) and \(i\) are regular, and if the sequence:</p>
+  <div class="display-formula">\[
+  0\longrightarrow j^*(N_{X/Y})\longrightarrow N_{X/Z}\longrightarrow N_{Y/Z}\longrightarrow0,
+  \]</div>
+  <p>is exact and locally split, \(j\) is regular;</p>
+  <p>iii) If \(X\) is noetherian, and if \(i\circ j\) and \(j\) are regular, \(i\) is regular at the points of \(Z\).</p></div>
+</div>
+<p>The question being local on \(X\), we may assume \(X\) affine and the immersions closed; let \(X=\operatorname{Spec}(A)\), \(Y=\operatorname{Spec}(B)\), \(Z=\operatorname{Spec}(C)\), with \(B=A/I\), \(C=A/J=B/K\).</p>
+<p>i) Localizing if necessary, we may assume \(I/I^2\) free over \(B\), and \(K/K^2\) free over \(C\) (1.3). Let \(f_1,\ldots,f_n\) be elements of \(A\) lifting a basis of \(I/I^2\), \(g_1,\ldots,g_m\) elements of \(A\) lifting a basis of \(K/K^2\); then, localizing further if necessary, we may assume that \(f_1,\ldots,f_n\) generate \(I\), that \(f_1,\ldots,f_n,g_1,\ldots,g_m\) generate \(J\), and that \(\bar g_1,\ldots,\bar g_m\) generate \(K\), \(\bar g_j\) being the image of \(g_j\) in \(B\) (1.4); moreover, \(f_1,\ldots,f_n\) form a minimal system of generators of \(I\), and \(\bar g_1,\ldots,\bar g_m\) a minimal system of generators of \(K\).</p>
+<p>We consider the diagram:</p>
+<div class="display-formula">\[
+(1.7.1)\qquad
+\begin{array}{ccccc}
+A_0=\mathbf Z[T_1,\ldots,T_{n+m}]&amp;\longrightarrow&amp;A\\
+\downarrow&amp;&amp;\downarrow\\
+B_0=\mathbf Z[T_1,\ldots,T_m]&amp;\longrightarrow&amp;B\\
+\downarrow&amp;&amp;\downarrow\\
+C_0=\mathbf Z&amp;\longrightarrow&amp;C,
+\end{array}
+\]</div>
+<p>where the horizontal arrows are defined by sending \(T_i\) to \(f_i\) for \(1\leq i\leq n\), and \(T_{n+j}\) to \(g_j\) for \(1\leq j\leq m\), where the homomorphism \(A_0\longrightarrow B_0\) is defined by sending \(T_i\) to 0 for \(1\leq i\leq n\), and \(T_{n+j}\) to \(T_j\) for \(1\leq j\leq m\), and the homomorphism \(B_0\longrightarrow C_0\) by annihilating the \(T_j\), \(1\leq j\leq m\). We then have:</p>
+<div class="display-formula">\[B=A\otimes_{A_0}B_0,\qquad C=A\otimes_{A_0}C_0=B\otimes_{B_0}C_0.\]</div>
+<p>The situation studied is therefore deduced from the situation \((A_0,B_0,C_0)\) by the base change \(A_0\longrightarrow A\). Now the corresponding immersions \(i_0\), \(j_0\) and \(i_0\circ j_0\) are regular; consequently, the homology groups of the Koszul complexes associated to the sequences \((f_1,\ldots,f_n)\), \((f_1,\ldots,f_n,g_1,\ldots,g_m)\) and \((\bar g_1,\ldots,\bar g_m)\) are respectively the \(\operatorname{Tor}_i^{A_0}(B_0,A)\), \(\operatorname{Tor}_i^{A_0}(C_0,A)\), \(\operatorname{Tor}_i^{B_0}(C_0,B)\). Consequently:</p>
+<div class="display-formula">\[\begin{aligned}
+i\text{ régulière}&amp;\Longleftrightarrow \forall i\geq1,\ \operatorname{Tor}_i^{A_0}(B_0,A)=0;\\
+(1.7.2)\quad i\circ j\text{ régulière}&amp;\Longleftrightarrow \forall i\geq1,\ \operatorname{Tor}_i^{A_0}(C_0,A)=0;\\
+j\text{ régulière}&amp;\Longleftrightarrow \forall i\geq1,\ \operatorname{Tor}_i^{B_0}(C_0,B)=0.
+\end{aligned}\]</div>
+<p>We then use the transitivity spectral sequence ([1], XVI 5)</p>
+<div class="display-formula">\[(1.7.3)\qquad E^2_{pq}=\operatorname{Tor}_p^{B_0}\bigl(C_0,\operatorname{Tor}_q^{A_0}(B_0,A)\bigr)\Longrightarrow \operatorname{Tor}_n^{A_0}(C_0,A).\]</div>
+<p>By the hypotheses of i), \(E^2_{pq}=0\) for \(p\) or \(q\neq0\). Hence it degenerates, and \(i\circ j\) is regular by (1.7.2).</p>
+<p>By (1.6.1), the sequence:</p>
+<div class="display-formula">\[j^*(N_{X/Y})\longrightarrow N_{X/Z}\longrightarrow N_{Y/Z}\longrightarrow0\]</div>
+<p>is exact. Since \(i\circ j\) is regular, the three conormal sheaves are locally free of finite type; moreover, their rank at a point is the</p>
+<p>number of elements of a minimal system of generators of the corresponding ideal; by the preceding proof, we have</p>
+<div class="display-formula">\[\operatorname{rang}(N_{X/Z})=\operatorname{rang}(N_{X/Y})+\operatorname{rang}(N_{Y/Z}).\]</div>
+<p>It follows that the kernel of \(j^*(N_{X/Y})\longrightarrow N_{X/Z}\) is locally free of rank zero, hence that the sequence (1.8.1) is exact.</p>
+<p>ii) We may assume \(J/J^2\) free over \(C\), and \(I/I^2\) free over \(B\); moreover, the hypothesis made on the sequence of conormal sheaves allows us to assume that \(I/I^2\otimes_A A/J\) is a direct factor of \(J/J^2\). We can therefore find elements \(f_1,\ldots,f_n\) of \(A\) lifting a basis of \(I/I^2\), and elements \(g_1,\ldots,g_m\) of \(A\) such that \(f_1,\ldots,f_n,g_1,\ldots,g_m\) lift a basis of \(J/J^2\), the images of \(g_1,\ldots,g_m\) generating \(K/K^2\); localizing again if necessary, we may assume that \(f_1,\ldots,f_n\) form a minimal system of generators of \(I\), that \(f_1,\ldots,f_n,g_1,\ldots,g_m\) form a minimal system of generators of \(J\), and that \(\bar g_1,\ldots,\bar g_m\) generate \(K\). We can then construct the diagram (1.7.1), and use the spectral sequence (1.7.3).</p>
+<p>By (1.7.2), \(i\) being regular, we have \(E^2_{pq}=0\) for \(q\geq1\); we thus obtain edge-isomorphisms: \(E^2_{p,0}\mathrel{\widetilde\longrightarrow}\operatorname{Tor}_p^{A_0}(C_0,A)\). Since \(i\circ j\) is regular, this implies by (1.7.2) that \(E^2_{p,0}=0\) for \(p\geq1\), and consequently that \(j\) is regular, again by (1.7.2).</p>
+<p>iii) This last property is proved in EGA IV 19.1.5 (iv), since in the noetherian case the definition of EGA IV coincides with the one we adopt here.</p>
+<div class="thm thm-plain proposition" id="VII.1.8"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.8.</span></div><div class="thm-body">
+<p>Let \(X\) be a scheme, \(E\) a locally free \(\mathcal O_X\)-Module of finite type, \(u:E\longrightarrow\mathcal O_X\) a regular homomorphism, \(J=u(E)\). We denote by \(Y\)</p>
+
+<!-- Source PDF page 10 (printed page 425) -->
+<p>the closed subscheme of \(X\) defined by \(J\), by \(X'\) the scheme obtained by blowing up \(Y\), by \(P\) the projective bundle associated to \(E\), by \(p\) the structural morphism \(P\longrightarrow X\). On \(P\), we consider the canonical exact sequence:</p>
+<div class="display-formula">\[0\longrightarrow F\longrightarrow p^*(E)\longrightarrow\mathcal O_P(1)\longrightarrow0,\]</div>
+<p>and the composed morphism:</p>
+<div class="display-formula">\[v:F\longrightarrow p^*(E)\mathrel{\mathop{\longrightarrow}^{p^*(u)}}\mathcal O_P.\]</div>
+<p>Then:</p>
+<p>i) The formation of \(X'\) commutes with every base change \(f:T\longrightarrow X\) such that \(f^*(u)\) is regular.</p>
+<p>ii) The closed immersion \(j:X'\longrightarrow P\) defined by the surjective homomorphism \(S(E)\longrightarrow\bigoplus_{n\geq0}J^n\) defined by \(u\) in degree 1 is a regular immersion, its ideal being the image of the regular morphism \(v\); in particular if \(\operatorname{codim}(i)\) is constant, \(\operatorname{codim}(j)=\operatorname{codim}(i)-1\).</p>
+<p>iii) The \(S(E)\)-Module \(\bigoplus_{n\geq0}J^n\) is perfect as a graded \(S(E)\)-Module, i.e. there exists locally a finite, graded resolution of \(\bigoplus_{n\geq0}J^n\) by graded \(S(E)\)-Modules which are locally free of finite type (VI 1.2).</p></div></div>
+<p>i) Since \(X'=\operatorname{Proj}(\bigoplus_{n\geq0}J^n)\), the result is an immediate consequence of the relations (1.2.3) and of EGA II.</p>
+<p>ii) The properties stated being local on \(X\), we may assume \(X\) affine, and moreover \(E\) free over \(X\). We set \(X=\operatorname{Spec}(A)\).</p>
+<p>We first carry out the proof in the standard case \(A=\mathbf Z[T_1,\ldots,T_d]\), \(E\) being equipped with a basis \(e_1,\ldots,e_d\), with \(u(e_i)=T_i\). Then \(P=\operatorname{Proj}(\mathbf Z[T_1,\ldots,T_d,X_1,\ldots,X_d])\), the grading being taken with respect to the \(X_i\). To show that \(v\) is a regular morphism whose image is the ideal of \(j\), it suffices to do so locally on \(P\), hence on the</p>
+<p>\(D^+(X_i)\); let us place ourselves for example on \(D^+(X_1)\). Then \(p^*(E)\) is defined by the module \(\mathbf Z[T_1,\ldots,T_d,X_2/X_1,\ldots,X_d/X_1]\otimes E\), and \(\mathcal O_P(1)\) by \(\mathbf Z[T_1,\ldots,T_d,X_2/X_1,\ldots,X_d/X_1]\), the canonical morphism sending \(e_i\) to \(X_i/X_1\) for every \(i\). Then \(F\) admits as a basis the elements \(e_i-e_1X_i/X_1\) for \(i&gt;1\).</p>
+<p>We have \(v(e_i-e_1X_i/X_1)=T_i-T_1X_i/X_1\); let us set \(T'_i=T_i-T_1X_i/X_1\). Since the sequence of the \(T_i\) is regular in \(\mathbf Z[T_1,\ldots,T_d,X_2/X_1,\ldots,X_d/X_1]\), the same holds for the sequence \(T_1,T'_2,\ldots,T'_d\) which is deduced from it by an invertible matrix, and hence also for the sequence \(T'_2,\ldots,T'_d\) which is extracted from it (we are in a noetherian case). Consequently, \(v\) is a regular morphism.</p>
+<p>We must therefore show that the \(T'_i\) generate the ideal of \(j\). In \(\bigoplus_{n\geq0}J^n\), we will denote, for \(m\leq p\), by \(x^{(m)}\) the element \(x\) of \(J^p\), regarded as being of degree \(m\). Above \(D^+(X_1)\), \(X'=\operatorname{Spec}((\bigoplus_{n\geq0}J^n)_{(T_1^{(1)})})\), and \(j\) is defined by the morphism which sends \(X_i\) to \(T_i^{(1)}\). In this morphism, the image of \(T'_i\) is \(T_i^{(0)}-T_1^{(0)}T_i^{(1)}/T_1^{(1)}=((T_iT_1)^{(1)}-(T_1T_i)^{(1)})/T_1^{(1)}=0\). Hence the \(T'_i\) belong to the ideal of \(j\).</p>
+<p>Since every element of \(\mathbf Z[T_1,\ldots,T_d,X_2/X_1,\ldots,X_d/X_1]\) can be expressed as a polynomial with respect to \(T_1,T'_2,\ldots,T'_d,X_2/X_1,\ldots,X_d/X_1\), it suffices, to show that the \(T'_i\) generate the ideal of \(j\), to show that no nonzero element of \(\mathbf Z[T_1,X_1,\ldots,X_d]\) belongs to the ideal of \(j\), which amounts to showing that the homomorphism</p>
+<div class="display-formula">\[\mathbf Z[T_1,X_1,\ldots,X_d]\longrightarrow\bigoplus_{n\geq0}J^n\]</div>
+<p>is injective, since \(T_1^{(1)}\) is not a zero divisor in \(\bigoplus_{n\geq0}J^n\). If we grade \(\mathbf Z[T_1,X_1,\ldots,X_d]\) by assigning degree 0 to \(T_1\), and degree 1 to the \(X_i\), the kernel of the homomorphism considered is a graded ideal. Now it is clear that</p>
+<p>this kernel is contained in that of the composed homomorphism:</p>
+<div class="display-formula">\[\mathbf Z[T_1,X_1,\ldots,X_d]\longrightarrow\bigoplus_{n\geq0}J^n\longrightarrow A,\]</div>
+<p>the last one being defined in degree \(n\) by the injection of \(J^n\) into \(A\). Now the kernel of the composed homomorphism is the principal ideal generated by \((X_1-T_1)\), which for reasons of integrality contains no nonzero homogeneous elements. Hence the first homomorphism is injective, which completes the proof in the case considered.</p>
+<p>Let us return to the general case where \(A\) is arbitrary; we may again assume \(E\) free over \(X\). Let us assign the index 0 to the particular case which has just been treated; then by part i) of the proposition, the situation considered is obtained by the base change \(A_0\longrightarrow A\) from the situation studied previously, the homomorphism \(A_0\longrightarrow A\) being defined by taking a basis of \(E\), its image \(f_1,\ldots,f_d\) in \(J\), and sending \(T_i\) to \(f_i\). Let us set \(B_0=(\bigoplus_{n\geq0}J_0^n)_{(T_1^{(1)})}\), \(B=(\bigoplus_{n\geq0}J^n)_{(f_1^{(1)})}\); then \(B=B_0\otimes_{A_0}A\); the Koszul complex defined by \(v:F\longrightarrow\mathcal O_P\) is deduced by base change from the Koszul complex defined by \(v_0\); the latter being a projective resolution of \(B_0\) (placing ourselves on a suitable open set), the homology groups of \(K_\bullet(v)\) are on this open set the \(\operatorname{Tor}_i^{A_0}(A,B_0)\). The latter are the degree 0 components of the \(\operatorname{Tor}_i^{A_0}(A,(\bigoplus_{n\geq0}J_0^n)_{T_1^{(1)}})=(\bigoplus_{n\geq0}\operatorname{Tor}_i^{A_0}(A,J_0^n))_{T_1^{(1)}}\); now the \(\operatorname{Tor}_i^{A_0}(A,J_0^n)\) are zero for \(i\geq1\) by the relations 1.2, hence \(K_\bullet(v)\) is a resolution of \(B\), which shows that \(j\) is regular.</p>
+<p>iii) The property being local on \(X\), we may again assume \(X\) affine and \(E\) free of finite type. We then take up again the notations of ii).</p>
+<p>We first consider the standard case of ii). The ring \(A_0\) is then noetherian and of finite cohomological dimension, and the algebra \(S(E_0)\) like-</p>
+<p>wise. We can then construct step by step a graded partial resolution of \(\bigoplus_{n\geq0}J_0^n\), by free graded \(S(E_0)\)-modules of finite type, of length greater than the cohomological dimension of \(A_0\); the last kernel is then a graded \(S(E_0)\)-module, projective of finite type as a non-graded \(S(E_0)\)-module, hence locally free of finite type over \(\operatorname{Spec}(A_0)\) as a graded \(S(E_0)\)-module by VI 1.5.1. We then obtain the announced finite resolution by replacing the last module of the partial resolution by the corresponding kernel.</p>
+<p>If we tensor the resolution thus constructed with \(A\), we then obtain a graded complex of graded \(S(E)\)-modules which are locally free of finite type, and it is a matter of seeing that it is a resolution of \(\bigoplus_{n\geq0}J^n\). Now the i-th homology Module of the complex thus obtained is a graded \(S(E)\)-Module whose n-th component is \(\operatorname{Tor}_i^{A_0}(A,J_0^n)\), which is zero for \(i\geq1\) by (1.2.4). Consequently, by (1.2.3), we have thus constructed a resolution of the desired type.</p>
+<div class="thm thm-plain proposition" id="VII.1.9"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.9.</span></div><div class="thm-body"><p>Let \(i:Y\longrightarrow X\) be a regular closed immersion, \(X'\) the \(X\)-scheme obtained by blowing up \(Y\), and \(f:X'\longrightarrow X\) the structural morphism. Then \(i\) and \(f\) are perfect morphisms. (III 4.1.).</p></div></div>
+<p>The property being local on \(X\), we may assume given a locally free \(\mathcal O_X\)-Module of finite type \(E\), and a regular homomorphism \(u:E\longrightarrow\mathcal O_X\), having as image the ideal \(J\) of \(Y\). The Koszul complex \(K_\bullet(u)\) is then a finite resolution of \(\mathcal O_Y\) by locally free \(\mathcal O_X\)-Modules of finite type; consequently, \(\mathcal O_Y\) is a perfect \(\mathcal O_X\)-Module. It follows that every regular immersion is a perfect morphism. By 1.8, \(f\) can be written as the composite of a regular immersion \(X'\longrightarrow P(E)\) and the structural morphism \(P(E)\longrightarrow X\) which is smooth, hence perfect; it is therefore</p>
+<p>the composite of two perfect morphisms, and consequently a perfect morphism.</p>
+<div class="thm thm-plain proposition" id="VII.1.10"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.10.</span></div><div class="thm-body"><p>Let \(X,Y\) be two schemes smooth over \(S\). Then every \(S\)-immersion of \(X\) into \(Y\) is regular. In particular, every section of a smooth morphism is a regular immersion.</p></div></div>
+<p>The proposition follows immediately from EGA IV 17.12.1, since an immersion which is regular in the sense of EGA IV is regular in the sense of 1.4.</p>
+<nav class="pager"><span><a href="VII.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VII-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#VII-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

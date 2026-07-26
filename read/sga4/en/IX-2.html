@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 2. Constructible sheaves — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IX, 2. Constructible sheaves. Let T be a topos. Recall that to each element S \in \operatorname{Ob}(\mathrm{Ens}) one associates the sheaf S_T associated to the presheaf P such that…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IX-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IX-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 2. Constructible sheaves — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IX, 2. Constructible sheaves. Let T be a topos. Recall that to each element S \in \operatorname{Ob}(\mathrm{Ens}) one associates the sheaf S_T associated to the presheaf P such that…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IX-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 2. Constructible sheaves — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IX-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"M. Artin","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IX-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IX</nav>
+<main>
+<h2 id="IX.2">2. Constructible sheaves</h2>
+<h3 id="IX.2.0">2.0</h3>
+<p>Let \(T\) be a topos. Recall that to each element \(S \in \operatorname{Ob}(\mathrm{Ens})\) one
+associates the sheaf \(S_T\) associated to the presheaf \(P\) such that \(P(X) = S\) for
+each \(X \in \operatorname{Ob}(T)\). The object of \(T\) that represents \(S_T\) is
+\[
+\coprod_{s \in S} e = \text{"} S \times e \text{"} ,
+\]
+\(e\) the final object of \(T\). \(S_T\) is called the <u>constant sheaf</u>, of value \(S\) (IV).
+One defines in an evident manner the notion of <u>constant sheaf of groups</u>,
+<u>of constant \(A\)-modules</u> (\(A\) a ring), and of <u>constant abelian sheaf</u>, of
+value \(M\). A morphism \(f_T : S_T \longrightarrow S'_T\) of constant sheaves is said to be <u>constant</u>
+if it comes from a morphism of sets \(f : S \longrightarrow S'\).</p>
+<p>A sheaf \(F\) is said to be <u>locally constant</u> if there exists a covering
+\(\{ e_i \longrightarrow e \}\) of the final object such that \(F\) becomes constant on each \(e_i\).</p>
+<p>One defines in an analogous way the notion of <u>locally constant</u> sheaf <u>of groups</u> or of <u>\(A\)-modules</u>,
+and of <u>locally constant morphism</u> \(f : F \to G\) if
+\(F\) and \(G\) are locally constant sheaves. Finally, a locally constant sheaf of groups
+or of \(A\)-modules is said to be <u>of finite type</u> (resp. <u>of finite</u>
+<u>presentation</u>) if the local values are groups or \(A\)-modules of finite type
+(resp. of finite presentation).</p>
+<div class="thm thm-plain lemma" id="IX.2.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Let</u> \(f : F \to G\) <u>be a morphism of locally constant sheaves of sets</u>
+  <u>on</u> \(T\), <u>and suppose that the local values of</u> \(F\) <u>are</u>
+  <u>finite sets. Then</u> \(f\) <u>is locally constant.</u></p>
+  <p>(ii) <u>Let</u> \(f : F \longrightarrow G\) <u>be a morphism of locally constant sheaves of \(A\)-modules,</u>
+  <u>with</u> \(F\) <u>of finite type. Then</u> \(f\) <u>is locally constant, and the kernel</u>
+  <u>and cokernel of</u> \(f\) <u>are locally constant.</u></p>
+  <p>(iii) <u>Let</u> \(0 \to F' \to F \to F'' \to 0\) <u>be an exact sequence of sheaves of</u>
+  <u>\(A\)-modules</u> (resp. <u>of groups</u>), <u>with</u> \(F'\) <u>and</u> \(F''\) <u>locally constant,</u> \(F''\)
+  <u>being of finite presentation. Then</u> \(F\) <u>is locally constant.</u></p>
+  </div>
+</div>
+<p>Proof of (i) and (ii). One reduces without difficulty to the case where \(F\)
+and \(G\) are constant. Let us treat (ii): let \(F = M_T\), \(G = N_T\) (\(M, N\)
+\(A\)-modules), and let \(S \subset M\) be a finite subset of generators of \(M\). Then
+\(f\) is determined by its restriction to \(S_T\) and \(f\) will be locally constant if
+\(f | S_T\) is. One is thus reduced to (i) for the first assertion of (ii), and
+the second assertion is a trivial consequence of the first.</p>
+<p>It remains therefore to prove (i). Suppose that \(F = S_T\), \(G = S'_T\)
+are constant, and denote also by \(f\) the morphism of objects \(f : S \times e \longrightarrow S' \times e\)
+(notation as above). Let \(f_s : e \longrightarrow S' \times e\) (\(s \in S\)) be the components
+of \(f\): since \(S\) is finite, it evidently suffices to treat the case \(f = f_s\),
+that is, where \(S\) is a one-element set. Let \(X_{s'} \longrightarrow e\) (\(s' \in S'\))
+be the family of morphisms making the diagrams
+\[
+\xymatrix{
+X_{s'} \ar[r] \ar[d] &amp; e \ar[d]^{i_{s'}} \\
+e \ar[r]_-{f} &amp; S' \times e
+}
+\]
+cartesian, where \(i_{s'} : e \longrightarrow S' \times e\) is "the inclusion" into the \(s'\)-th component. The family
+\(\{ i_{s'} \}\) is trivially covering, so \(\{ X_{s'} \longrightarrow e \}\) is as well. One verifies
+immediately (since direct sums in a topos are disjoint)
+that \(f\) becomes constant on \(X_{s'}\), and that consequently \(f\) is locally
+constant.</p>
+<p>Proof of (iii). Let us treat the case of sheaves of \(A\)-modules.
+One may suppose \(F'\) and \(F''\) constant, \(F''\) of value \(M''\) an \(A\)-module of
+finite presentation. If \(M''\) is free, hence admits a finite basis \((e_i)_{1 \leqslant i \leqslant n}\),
+then the \(e_i\) define sections of \(F''\), hence lift locally to
+sections of \(F\), which shows that locally the extension \(F\) of \(F''\) by
+\(F'\) splits, which proves that \(F\) is locally isomorphic to \(F' \times F''\), hence
+is locally constant. In the general case, choosing a surjective
+homomorphism \(\varphi : L'' \to M''\), with \(L''\) free of finite type; the kernel \(R\) of \(\varphi\) is
+of finite type, and setting \(L = L''_T \times_{M''_T} F\), \(F \simeq L''_T \times_{F''} F\); one sees on the one hand that \(L\)
+is an extension of \(L''_T\) by \(G\), hence locally constant by what
+precedes, and on the other hand that one has an exact sequence \(0 \longrightarrow R_T \longrightarrow L \longrightarrow F \longrightarrow 0\),
+which by (ii) implies that \(F\) is locally constant.</p>
+<p>From now on, we restrict ourselves to the étale topoi of schemes.</p>
+<div class="thm thm-plain lemma" id="IX.2.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Let \(X\) be a scheme and \(F\) a sheaf on \(X\) that is locally
+  constant. Then \(F\) is represented by a \(Y/X\) étale. If moreover the
+  stalks of \(F\) are finite (resp. and non-empty), then \(Y\) is an étale
+  covering (resp. and surjective).</p></div>
+</div>
+<p>Proof. Descent (SGA 1 IX 4.1 if \(F\) has finite stalks,
+SGA 3 X 5.4 in the general case).</p>
+<div class="thm thm-plain definition" id="IX.2.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>A sheaf of sets (resp. of groups, resp. of
+  \(A\)-modules) is said to be <u>constructible</u> if for each affine open \(U \subset X\) there exists a
+  decomposition of \(U\) into a union of a finite number of constructible
+  locally closed reduced subschemes \(U_i\) such that the sheaf induced by \(F\) on each \(U_i\) is
+  <u>locally constant</u>, of finite value (resp. finite, resp. of finite presentation<sup class="footnote-ref"><a id="IX-fn2ref" href="#IX-fn2">(∗)</a></sup>).</p></div>
+</div>
+<h3 id="IX.2.3.1">2.3.1</h3>
+<p>The finiteness hypothesis on the local values amounts to saying that for
+each geometric point \(\xi\), the stalk \(F_\xi\) is finite (resp. finite, resp. of
+finite presentation). It follows immediately from 2.1 (i) that a sheaf of
+groups \(F\) is constructible if and only if the underlying sheaf of sets
+of \(F\) is constructible.</p>
+<p>One should note that if \(F\) is an abelian sheaf, it is constructible
+as a sheaf of groups (or again, as a sheaf of sets) if and only if it is constructible as a sheaf of \(\mathbb{Z}\)-modules, and
+if <u>moreover</u> its stalks are finite. Thus, \(\mathbb{Z}_X\) is constructible as a \(\mathbb{Z}\)-module,
+but not as a sheaf of groups.</p>
+<div class="thm proposition" id="IX.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Let</u> \(X\) <u>be quasi-compact and quasi-separated. Then a</u>
+  <u>sheaf</u> (resp. <u>sheaf of groups</u>, resp. <u>sheaf of \(A\)-modules) is construc-</u>
+  <u>tible if and only if there exists a decomposition of</u> \(X\) <u>into a union of</u>
+  <u>constructible locally closed parts, such that</u> \(F\) <u>becomes locally constant, and</u>
+  <u>finite</u> (resp. <u>finite</u>, resp. <u>of finite presentation), on each</u> \(X_i\).</p>
+
+  <p>(ii) <u>To verify that</u> \(F\) <u>is constructible, it suffices to verify that</u>
+  \(F | U_i\) <u>is constructible for the</u> \(U_i\) <u>of a given open covering of</u> \(X\).</p>
+
+  <p>(iii) <u>Let</u> \(f : Y \longrightarrow X\) <u>be a morphism. Then</u> \(f^* F\) <u>is constructible if</u> \(F\)
+  <u>is.</u></p>
+
+  <p>(iv) <u>The set of points where the stalk of a constructible sheaf is non-</u>
+  <u>empty</u> (resp. <u>non-zero) is a locally constructible subset</u> (EGA \(\mathrm{O_{III}}\) 9.1.2).</p>
+
+  <p>(v) <u>Let</u> \(X\) <u>be locally noetherian. Then a sheaf of sets</u> (resp. ...)
+  \(F\) <u>on</u> \(X\) <u>is constructible if and only if for each</u> \(x \in X\), <u>there exists</u>
+  <u>a non-empty open of the closure</u> \(\bar{x}\) <u>of</u> \(x\) <u>such that</u> \(F\) <u>induces a</u>
+  <u>locally constant sheaf of finite value</u> (resp. ...) <u>on</u> \(U\).</p>
+  </div>
+</div>
+<p>Proof. Evidently, if \(f : Y \longrightarrow X\) is a morphism and if there
+exists a decomposition of \(X\) into a union of locally closed and
+constructible parts \(X_i\), such that \(F\) becomes locally constant on each \(X_i\), the same
+holds for \(Y\) and \(f^* F\) (cf. EGA IV 1.8.2). This proves the implication \(\Longleftarrow\) of (i).
+Suppose now that \(X\) is quasi-compact and quasi-separated and let
+\(\{ U_1, \ldots, U_n \}\) be an affine open covering of \(X\) such that \(F | U_i\) is construc-
+tible for each \(i\). To find a decomposition of \(X\) as in (i), it
+suffices to do so for \(U_n\) and for \(Y = X - U_n\) (with the induced reduced
+structure), \(U_n\) and \(Y\) being constructible in \(X\) thanks to the hypothesis "\(X\) quasi-
+separated". Now a decomposition exists for \(U_n\) by the definition of construc-
+tibility, and \(Y\) is a union of \(n-1\) affine opens \(V_i = Y \cap U_i\)
+(\(i = 1, \ldots, n-1\)) with \(F | V_i\) constructible, whence the result (i) by induction
+on \(n\). The same reasoning proves (ii); indeed, the hypothesis implies that
+\(F | U\) is constructible for each "sufficiently small" affine open \(U\), and one can
+cover an arbitrary affine open \(V\) by a finite number of such opens.
+Assertion (ii) shows that the notion of constructibility is local on \(X\), and
+(iii), (iv) follow immediately. The implication \(\Longrightarrow\) of (v) is immediate,
+and does not depend on the noetherian hypothesis. If \(X\) is noetherian one proves
+the implication \(\Longleftarrow\) by the usual "noetherian induction".</p>
+<div class="thm proposition" id="IX.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Let \(X\) <u>be quasi-compact and quasi-separated, and</u> \(F\) <u>a</u>
+  <u>constructible sheaf of groups or of \(A\)-modules on</u> \(X\). <u>Then there exists a filtra-</u>
+  <u>tion of</u> \(F\) <u>whose successive quotients are of the form</u> \(i_! G\), <u>where</u> \(i : U \to X\)
+  <u>is the inclusion of a locally closed and constructible part, and where</u> \(G\) <u>is</u>
+  <u>locally constant and constructible on</u> \(U\). <u>If</u> \(X\) <u>is noetherian, there exists</u>
+  <u>such a filtration, with the</u> \(U\) <u>irreducible.</u></p></div>
+</div>
+<p>Proof. By 2.4 (i), there exists a decomposition of \(X\) into a
+finite union of constructible locally closed parts \(X_i\) such that each
+\(F | X_i\) is locally constant and finite (resp. of finite presentation). Let us write
+\(X_i = U_i \cap \complement V_i\), where \(U_i\) and \(V_i\) are constructible opens, and let \(N\)
+be the number of opens of \(X\) in the sub-topology \(T\) generated by \(\{ U_i, V_i \}\).
+Let us argue by induction on \(N\): if \(W\) is a minimal non-empty element of \(T\),
+it is evident that \(F | W\) is locally constant and of finite presentation.
+Let \(i : W \to X\) be the inclusion morphism and \(Y = X - W\). One has the exact sequence
+\[
+0 \longrightarrow i_! i^* F \longrightarrow F \longrightarrow F | Y \longrightarrow 0 ,
+\]
+and one thus reduces to the same assertion for \(Y\) and for the sheaf \(F | Y\),
+where one can apply the induction hypothesis.</p>
+<div class="thm proposition" id="IX.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body">
+  <p><u>Suppose that</u> \(A\) <u>is a noetherian ring.</u></p>
+
+  <p>(i) <u>A finite projective</u> (resp. <u>inductive) limit of constructible sheaves of</u>
+  <u>\(A\)-modules or of sets is constructible. In particular,</u>
+  <u>the kernel, the cokernel and the image of a morphism of constructible sheaves of \(A\)-modules</u>
+  <u>are constructible.</u></p>
+
+  <p>(ibis) <u>A finite projective limit of constructible sheaves of sets</u> (resp. <u>of groups)</u>
+  <u>is constructible, and if</u> \(f : F \longrightarrow G\) <u>is a morphism of</u>
+  <u>constructible sheaves of groups, the kernel, the image, and the cokernel (if</u>
+  <u>\(\operatorname{Im}(f)\) is a normal subgroup) are constructible. A finite inductive</u>
+  <u>limit of constructible sheaves of sets is constructible.</u></p>
+
+  <p>(ii) <u>Let</u> \(0 \longrightarrow M' \longrightarrow M \longrightarrow M'' \longrightarrow 0\) <u>be an exact sequence of sheaves</u>
+  <u>of \(A\)-modules</u> (resp. <u>of groups) with</u> \(M'\), \(M''\) <u>constructible. Then</u> \(M\) <u>is</u>
+  <u>constructible.</u></p>
+
+  <p>(iii) <u>Let</u> \(M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow M_4 \longrightarrow M_5\) <u>be an exact sequence of sheaves</u>
+  <u>of \(A\)-modules. Then if</u> \(M_i\) <u>is constructible for</u> \(i = 1,2,4,5\), <u>the same holds</u>
+  <u>for</u> \(i = 3\).</p>
+  </div>
+</div>
+<p>Proof. (i) We leave the set-theoretic and group assertions
+to the reader. For the case of sheaves of \(A\)-modules, it suffices to
+prove that the kernel and the cokernel of a morphism \(f : F \to G\) of constructible sheaves of
+\(A\)-modules are constructible. The assertion is local on \(X\),
+and one may therefore suppose \(X\) affine, hence quasi-compact and quasi-separated. Then
+one reduces to the case where \(F\) and \(G\) are locally constant by 2.4 (i), and one
+concludes using 2.1 (ii) and the noetherian hypothesis on \(A\). One proves
+assertion (ii) in an analogous way using 2.1 (iii). Assertion (iii)
+is immediate from (i) and (ii).</p>
+<div class="thm proposition" id="IX.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Let \(X\) <u>be a quasi-compact and quasi-separated scheme</u>, \(F\)
+  <u>a sheaf of sets</u> (resp. <u>of \(A\)-modules). For</u> \(F\) <u>to be constructible,</u>
+  <u>it is necessary and sufficient that it be isomorphic to the cokernel of a pair of morphisms</u>
+  \(H \rightrightarrows G\), <u>where</u> \(H\) <u>and</u> \(G\) <u>are sheaves of sets representable by</u>
+  <u>étale schemes of finite presentation over</u> \(X\) (resp. <u>that</u> \(F\) <u>be isomorphic</u>
+  <u>to the cokernel of a homomorphism</u> \(A_{V,X} \longrightarrow A_{U,X}\), <u>where</u> \(U\) <u>and</u> \(V\) <u>are two schemes</u>
+  <u>étale of finite presentation over</u> \(X\)).</p></div>
+</div>
+<p>The sufficiency follows easily from 2.6 (ibis).</p>
+<p>Suppose that \(F\) is a constructible sheaf of sets.
+Using the existence of infinite sums in the étale site over \(X\), one sees
+that one can find an epimorphism \(G \to F\), with \(G\) representable by an
+étale scheme over \(X\), which one may moreover suppose to be a sum of affine schemes
+\(G_i\) (\(i \in I\)), hence separated over \(S\). For every finite part \(J\) of the index
+set \(I\), let \(G_J\) be the sum of the \(G_i\) for \(i \in J\), \(F_J\) its image in \(F\).
+Since \(G_J\) and \(F\) are constructible, so is \(F_J\) (2.6 (ibis)),
+hence the set \(X_J\) of \(x \in X\) such that the stalks of \(F\) and \(F_J\) at a
+geometric point of \(X\) over \(x\) are equal, is locally constructible 2.4
+(iv). Since the family of the \(X_J\) is increasing and has union \(X\), and since \(X\)
+is quasi-compact, one of the \(X_J\) is equal to \(X\) (EGA IV 1.9.9). This shows,
+after replacing \(G\) by \(G_J\), that one may suppose \(G\) affine, hence separated
+over \(S\), and quasi-compact over \(X\) since \(X\) is quasi-separated (EGA IV 1.2.4).
+Let then \(H = G \times_X G\). It is a subsheaf of \(G \times_S G\) which is representable,
+hence is itself representable (VIII 6.1). Since \(G\) is moreover constructible
+(2.6 (ibis)), it follows again from the preceding argument that it is quasi-compact,
+hence (being separated over \(X\)) of finite presentation over \(X\). This proves the
+first assertion of 2.7, and the second is proved by the same method
+(NB it is not necessary that \(A\) be noetherian). Let us point out in passing that
+the proof also proves the following corollary:</p>
+<div class="thm thm-plain corollary" id="IX.2.7.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.7.1</span></div>
+  <div class="thm-body"><p>Let \(X\) be a scheme, \(F\) a scheme étale over \(X\).
+  For the corresponding étale sheaf on \(X\) to be constructible, it is necessary and
+  sufficient that \(F\) be of finite presentation over \(X\).</p></div>
+</div>
+<p>Proposition 2.7 will be useful to us above all here for deriving certain
+properties of passage to the limit for constructible sheaves:</p>
+<div class="thm thm-plain corollary" id="IX.2.7.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.7.2</span></div>
+  <div class="thm-body"><p>Let \(X\) be a quasi-compact and quasi-separated scheme. Then
+  every sheaf of sets (resp. of ind-\(p\)-groups, resp. of \(A\)-modules) on \(X\)
+  is an inductive limit of a filtered inductive system of constructible sheaves of sets
+  (resp. ...).</p></div>
+</div>
+<p>If \(F\) is a sheaf of sets, let us resume the notation of the
+proof of 2.7, and let \(L\) be the set of pairs \((J, H')\), where \(J\) is
+a finite part of \(I\) and \(H'\) a quasi-compact open part of \(H_J = G_J \times_F G_J\).
+We order \(L\) in the obvious way, and one observes that, since \(F\) is the limit
+of the \(F_J\), and each \(F_J\) is the limit of \(\operatorname{Coker}(H' \rightrightarrows G_J)\) for the quasi-compact
+opens \(H'\) of \(H_J\), that \(F\) is the inductive limit of the inductive system of the
+\(F_\ell = \operatorname{Coker}(H' \rightrightarrows F_J)\) for \(\ell = (H', J) \in L\), whence the set-theoretic case. The case
+of sheaves of \(A\)-modules is treated in essentially the same way, by
+beginning with representing \(F\) as the cokernel of a homomorphism \(A_{V,X} \longrightarrow A_{U,X}\),
+with \(U, V\) schemes étale and separated over \(X\). The case of ind-\(p\)-groups
+demands a little more attention. Resuming the preceding notation, we
+denote by \(L(G_J)\) the free sheaf of groups generated by the sheaf of
+sets \(G_J\), by \(N_J\) the kernel of the homomorphism \(L(G_J) \to F\) deduced from
+\(G_J \to F\), by \(L\) the set of pairs \((J, N')\), where \(N'\) is a subsheaf
+of sets of \(N_J\) that is "quasi-compact", i.e. such that there exists an epimorphism
+\(P \to N'\), with \(P\) representable by a quasi-compact \(X\)-scheme. We order \(L\)
+by declaring that \((J, N')\) is smaller than \((J_1, N'_1)\) if \(J \subset J_1\) and if
+the canonical homomorphism \(L(G_J) \to L(G_{J_1})\) maps \(N'\) into \(N'_1\). It is
+immediate that \(L\) is filtered, and that one obtains an inductive system of sheaves
+of groups \(F_\ell\), indexed by \(L\), by taking, for \(\ell = (J, N')\), \(F_\ell = \) the quotient sheaf
+of groups of \(L(G_J)\) by the invariant subsheaf of groups generated
+by \(N'\). It is moreover immediate that \(F\) is isomorphic to the inductive limit
+of the \(F_\ell\), and it remains to prove that there exists a part \(L'\) of \(L\), cofinal in
+\(L\), such that for \(\ell \in L'\), \(F_\ell\) is a constructible sheaf of \(p\)-groups.
+For this, it suffices to prove that for every \(J\), one can find a sub-
+sheaf of sets \(N'\) of \(N_J\) that is quasi-compact, contains a given quasi-compact
+subsheaf of sets \(N'_0\), and is such that the corresponding \(F_\ell\)
+is a constructible sheaf of \(p\)-groups. Let us first note that it
+suffices, for this, that the stalks of \(F_\ell\) be finite \(p\)-groups: then \(F_\ell\)
+will automatically be constructible, as the reader will verify without difficulty.
+On the other hand, the reader may also verify that the set \(X_{N'}\) of
+points \(x\) of \(X\) such that the stalk of \(F_\ell\) at a geometric point above
+\(x\) is a finite \(p\)-group is locally constructible. Moreover, the parts
+\(X_{N'}\) of \(X\) are an increasing function of \(N'\), and finally their union is all of \(X\):
+this last point results from the fact that the inductive limit of the \(F_\ell\),
+for \(\ell = (N', J)\) with \(J\) fixed, is the subsheaf of groups \(F_J\) of \(F\)
+generated by the subsheaf of sets \(G_J\), and \(F_J\) has finite \(p\)-groups as stalks.
+On the other hand, in a free group with a finite number of generators, every subgroup of finite index is a
+free subgroup with a finite number of generators, hence if it is represented as a filtered
+union of its finite parts, one of these generates the whole subgroup.
+From this it follows easily that the union of the \(X_{N'}\) is indeed \(X\). Using again
+(EGA IV 1.9.9) one finds that one of the \(X_{N'}\) is equal to \(X\), which completes the
+proof of 2.7.2.</p>
+<h3 id="IX.2.7.2.1">2.7.2.1</h3>
+<p>Let us note that the somewhat painful proof of the case of sheaves of groups
+brings to light the lack of a convenient sorites for the constructibility
+conditions for sheaves of groups whose stalks are not necessarily finite;
+we apologize to the reader for this, inviting him if need be to fill this
+gap by his own means, and we point out to him by way of consolation that in
+2.9 (iii) we obtain a simpler proof when \(X\) is noetherian.</p>
+<div class="thm thm-plain corollary" id="IX.2.7.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.7.3</span></div>
+  <div class="thm-body"><p>Let \(X\) be a quasi-compact and quasi-separated scheme, \(F\) a
+  constructible sheaf of sets (resp. of \(A\)-modules). Then the functor \(\operatorname{Hom}(F,G)\), where \(G\) is a variable sheaf of sets (resp. ...),
+  commutes with inductive limits in \(G\). In the case where \(F\) is a sheaf
+  of \(A\)-modules, \(A\) being noetherian, the functors \(\operatorname{Ext}^i(X; F, G)\) in the
+  \(A\)-module \(G\) likewise commute with inductive limits.</p></div>
+</div>
+<p>This follows from 2.7 and (VII 3.3) by the usual arguments, which
+are left to the reader. Similarly, the conjunction of 2.7 and the results of
+(VII 5) easily gives:</p>
+<div class="thm thm-plain corollary" id="IX.2.7.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.7.4</span></div>
+  <div class="thm-body"><p>Let \(I\) be a filtered category, \(i \mapsto X_i : I^{\circ} \to (\mathrm{Sch})\) a
+  functor that transforms arrows into affine morphisms and objects into
+  quasi-compact and quasi-separated schemes. For every scheme \(Y\), let
+  \(F_c(Y)\) be the category of constructible sheaves of sets (resp. of ind-\(p\)-groups, resp. of
+  \(A\)-modules) on \(Y\). Then one has an equivalence of categories
+  \[
+  F_c(X) \xleftarrow{\ \sim\ } \varprojlim_i F_c(X_i) ,
+  \]
+  where \(X = \varprojlim_i X_i\) (VII 5) and where the second member denotes the category \(\varprojlim\) of
+  fibred categories, defined in . In particular, every constructible sheaf of sets
+  (resp. ...) on \(X\) is isomorphic to the inverse image of a sheaf of
+  the same nature on one of the \(X_i\).</p></div>
+</div>
+<div class="thm proposition" id="IX.2.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Let \(f : X \longrightarrow Y\) <u>be a surjective morphism, locally of</u>
+  <u>finite presentation, and let</u> \(F\) <u>be a sheaf of sets</u> (resp. ...) <u>on</u> \(Y\).
+  <u>Then</u> \(F\) <u>is constructible if and only if</u> \(f^*(F)\) <u>is.</u></p></div>
+</div>
+<p>We shall use the</p>
+<div class="thm thm-plain lemma" id="IX.2.8.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.8.1</span></div>
+  <div class="thm-body"><p>Let \(f : X \longrightarrow Y\) <u>be a surjective morphism, locally of finite presenta-</u>
+  <u>tion, with</u> \(Y\) <u>quasi-compact and quasi-separated. Then there exists a finite partition</u>
+  <u>of</u> \(Y\) <u>into subschemes</u> \(Y_i\) <u>of finite presentation over</u> \(Y\) (<u>in</u>
+  <u>particular each</u> \(Y_i\) <u>is constructible in</u> \(X\)) <u>and, for every</u> \(i\), <u>morphisms</u>
+  <u>finite surjective</u> \(Y''_i \xrightarrow{\ g_i\ } Y'_i \xrightarrow{\ h_i\ } Y_i\), <u>with</u> \(h_i\) <u>étale and</u> \(g_i\) <u>locally free</u>
+  <u>(i.e. flat and of finite presentation, in addition to the condition</u> \(g_i\) <u>finite), and radicial,</u>
+  <u>and finally a</u> \(Y\)-<u>morphism</u> \(Y''_i \longrightarrow X\)<sup class="footnote-ref"><a id="IX-fn3ref" href="#IX-fn3">(∗)</a></sup>.</p></div>
+</div>
+<p>Using the fact that \(Y\) is quasi-compact and quasi-separated, one reduces
+easily to the case where \(Y\) is quasi-affine hence separated (by using an affine open
+finite covering \((U_i)_{1 \leqslant i \leqslant n}\) of \(Y\) and considering the \(Y_i = U_i - U_i \cap \bigcup_{j &lt; i} U_j\),
+then to the case \(Y\) affine (by the same argument). The scheme \(X\) is a union of
+affine opens \(X_i\), and the image \(T_i\) of \(X_i\) in \(Y\) is constructible (EGA IV
+1.8.4), the union of the \(T_i\) is \(Y\) since \(f\) is surjective, whence it follows
+that \(X\) is a union of a finite number of the \(T_i\) (EGA IV 1.9.9), so that, re-
+placing \(X\) by the sum scheme of the corresponding \(X_i\), one may suppose \(X\)
+affine. Then the standard passage-to-the-limit procedure (EGA IV 8 8.1.2 c))
+allows us to suppose moreover that \(Y\) is noetherian. The usual noetherian induction,
+and the passage-to-the-limit procedure (EGA IV 8.1.2 a)) reduce us to the case where \(Y\)
+is reduced to the spectrum of a field \(k\). Since then \(X \neq \emptyset\), there exists a closed point
+\(x \in X\), which corresponds to a finite extension \(k'\) of \(k\), itself a radicial
+extension of a separable extension \(k'_s\) of \(k\). One then takes
+\(Y' = \operatorname{Spec}(k'_s)\), \(Y'' = \operatorname{Spec}(k')\), which completes the proof of 2.8.1.</p>
+<p>The necessity in 2.8 being trivial (2.4 (iii)), let us prove the suffi-
+ciency. One is then reduced, by the preceding lemma, to the case where \(f\) is of the form
+\(g h\), where \(g\) and \(h\) satisfy the conditions stated for \(g_i, h_i\) in the lemma.
+One may therefore suppose successively either that \(f\) is finite radicial, a trivial case
+by (VIII 1.1), or that \(f\) is finite étale. Let us note moreover that, using
+the hypothesis that \(f^*(F)\) is constructible and the definition of constructibility,
+we could suppose (after replacing \(X\) by an \(X\)-prescheme \(X' \simeq \coprod_i X_i\) of
+finite presentation and with surjective structural morphism) that \(f^*(F)\) is already locally
+constant. But when \(f\) is étale and surjective, this implies that \(F\)
+is locally constant. Since moreover all the hypotheses made on the stalks of
+\(f^*(F)\) remain valid for those of \(F\), \(f\) being surjective, it indeed follows
+that \(F\) is constructible, which completes the proof of 2.8.</p>
+<div class="thm proposition" id="IX.2.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body">
+  <p>Let \(X\) <u>be a noetherian scheme</u>, \(A\) <u>a noetherian ring,</u>
+  <u>and</u> \(p\) <u>a set of prime numbers.</u></p>
+
+  <p>(i) <u>The category of sheaves of sets</u> (resp. <u>of ind \(p\)-groups</u>, resp.
+  <u>of \(A\)-modules) on</u> \(X\) <u>is locally noetherian, that is, possesses a</u>
+  <u>set of generators formed of noetherian objects.</u></p>
+
+  <p>(ii) <u>A sheaf</u> \(F\) <u>of sets</u> (resp. <u>of ind \(p\)-groups</u>, resp. <u>of</u>
+  <u>\(A\)-modules) on</u> \(X\) <u>is constructible if and only if it is noetherian.</u>
+  <u>If</u> \(F\) <u>is a sheaf of \(A\)-modules, then</u> \(F\) <u>is constructible if and only</u>
+  <u>if it is a quotient of a finite sum of sheaves of the form</u>
+  \(A_{U/X}\), <u>where</u> \(U \longrightarrow X\) <u>is étale and of finite type</u> (notation of IV.2.4: \(A_{U/X} = A_U\)).</p>
+
+  <p>(iii) <u>The constructible subsheaves of a sheaf</u> \(F\) <u>of sets</u>
+  (resp. ...) <u>form an inductive system, and</u> \(F\) <u>is the inductive limit of these</u>
+  <u>subsheaves.</u></p>
+  </div>
+</div>
+<p>Proof. We leave the set-theoretic assertion to the reader. Let us treat
+first the case of a sheaf of \(A\)-modules. For (i) one must find a set
+of generators whose elements are noetherian objects. Now the sheaves
+of the form \(A_{U/X}\), \(U \longrightarrow X\) étale and of finite type, form a set of genera-
+tors which one sees easily to be constructible, and it therefore
+suffices to prove the following lemma:</p>
+<div class="thm thm-plain lemma" id="IX.2.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Let \(X\) <u>be noetherian. Then every constructible \(A\)-Module is</u>
+  <u>noetherian.</u></p></div>
+</div>
+<p>Proof of the lemma.</p>
+<p>By noetherian induction we suppose the lemma true for each
+subscheme \(X'\) of \(X\) distinct from \(X\). Let us take a non-empty open \(X_0\) of \(X\)
+such that \(F\) induces a locally constant sheaf \(F_0\) on \(X_0\).</p>
+<p>Let now \(\{ F_i \}\), \(i \in \mathbb{N}\) be an increasing sequence of subsheaves
+of \(F_0\). Since for a geometric point \(P\), generic for an irreducible
+component of \(X_0\), the stalk of \(F_0\) at \(P\) is of finite type, the sequence of stalks
+\((F_i)_P\) is stationary, and we may suppose it constant. Now let
+\(Q\) be a geometric point of \(X_0\) that is a specialization of \(P\) (VIII 7.2). Since \(F_0\) is
+locally constant on \(X_0\), one sees immediately that the specialization
+morphism \(F_{0_Q} \longrightarrow F_{0_P}\) (VIII.7) is bijective, so \((F_i)_Q \longrightarrow (F_i)_P\) is <u>injective</u>
+for each \(i\).</p>
+<p>Let \(V/X\) be étale and \(P\)-pointed, and \(s_1, \ldots, s_n\) sections \(\in F_1(V)\)
+that generate \((F_i)_P\). Then the \(s_i\) generate \((F_i)_Q\) for each \(i\) and
+each geometric point \(Q\) that is a specialization of \(P\) above \(V\). The sequence
+of sheaves \(F_i\) is therefore constant in a neighbourhood of the image of \(P\), say
+in \(X' \neq \emptyset\). Let \(Y = X - X'\); it therefore suffices to prove that the sequence of the \(F_i | Y\)
+is stationary, which follows from the noetherian induction hypothesis.</p>
+<p>Assertions (ii) for the \(A\)-modules are now immediate:
+Since the \(A_{U/X}\) are noetherian generators, one evidently has \(F\) noetherian \(\Longleftrightarrow F\)
+is a quotient of a finite sum of sheaves \(A_{U/X}\). Now \(A_{U/X}\) is constructible,
+and consequently, taking 2.6 into account, \(F\) noetherian \(\Longrightarrow F\) constructible; the reverse
+implication being already established (2.10), this establishes (ii). Finally, assertion
+(iii) for the \(A\)-modules is a property of locally noetherian categories
+(cf. [1], Ch. IV).</p>
+<p>Let us now treat the case of ind-\(p\)-groups. Let us first note
+that a constructible sheaf of groups \(F\) is certainly noetherian.
+Indeed, since the stalks are finite, one can employ the same argument
+as with the \(A\)-modules. We shall now prove assertion (iii) directly,
+which will imply (i) — indeed, this will show that the constructible sheaves
+form a set of generators. Moreover, an arbitrary noetherian sheaf
+will then necessarily be constructible, whence (ii).</p>
+<p>To prove (iii), it evidently suffices to prove that a sub-
+sheaf (of groups) \(S\) of a sheaf \(F\) of ind \(p\)-groups generated by a finite number
+of sections \(s_i \in F(U_i)\), \(U_i \longrightarrow X\) étale of finite type, is constructible<sup class="footnote-ref"><a id="IX-fn4ref" href="#IX-fn4">(∗)</a></sup>.</p>
+<p>(Since a constructible sheaf is noetherian, it is generated by a finite
+number of sections.) By noetherian induction, one may suppose that this is true
+for each closed subscheme \(Y\) of \(X\), distinct from \(X\). Now the notion of sub-
+sheaf generated by sections commutes with the inverse image of sheaves; in
+effect, let \(L_{U/X}\) be the sheaf that represents the functor \(F \longmapsto F(U)\) in the
+category of groups. Then if \(f : Y \longrightarrow X\), one has \(f^*(L_{U/X}) = L_{U \times_X Y/Y}\). Since
+\(S\) is the image of the sum of the \(L_{U_i/X}\), and since \(f^*\) commutes with sums, it is
+clear that \(f^* S\) is the subsheaf of \(f^* F\) generated by the sections \(f^*(S_i)\).</p>
+<p>One may therefore suppose that \(S\) induces a constructible sheaf on
+each closed \(Y\) distinct from \(X\), and it thus suffices (2.4 (i)) to prove that \(S\)
+induces a constructible sheaf on a suitable non-empty open of \(X\).
+By replacing \(X\) by a sufficiently small open, one may suppose that each \(U_i\) is
+an étale covering of \(X\). It suffices to prove that then \(S\) is locally
+constant, with finite stalks on a suitable non-empty open. This is a local
+assertion on \(X\) for the étale topology, and one may therefore suppose each \(U_i\)
+is completely decomposed, say \(U_i = \coprod_{n_i} X\) (sum of \(n_i\) copies of \(X\)).
+Let \(s_{ij}\) (\(j = 1, \ldots, n_i\)) be the sections of \(F(X)\) such that \(s_i\) \((s_{i1}, \ldots, s_{in_i})\).
+Evidently, \(S\) is none other than the subsheaf of \(F\) generated by the
+\(s_{ij} \in F(X)\). Since \(F(X)\) is an ind \(p\)-group (1.5) the \(s_{ij}\) generate a
+finite subgroup 1.3. So one may suppose that the set of the \(s_i\) is a finite sub-
+group of \(F(X)\), but then \(S\) is identical to the sheaf of sets generated
+by the \(s_i\), which is constructible by virtue of 2.6 (i) as a sheaf of sets,
+hence as a sheaf of groups, q.e.d.</p>
+<p>In the two following propositions, we give criteria for
+a sheaf to be locally constant, or constructible, using the specialization
+homomorphisms (VIII 7.7).</p>
+<div class="thm proposition" id="IX.2.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Let \(X\) <u>be a scheme</u>, \(F\) <u>a constructible sheaf of sets</u>
+  (resp. <u>of ind-finite groups</u>, resp. <u>of \(A\)-modules); in the</u>
+  <u>set-theoretic case, one supposes moreover</u> \(F\) <u>has finite stalks. Let</u> \(x \in X\), \(\bar{x}\) <u>a</u>
+  <u>geometric point over</u> \(x\). <u>For</u> \(F\) <u>to be locally constant in a neighbourhood of</u> \(x\),
+  <u>it is necessary and sufficient that for every geometric point</u> \(\bar{x}'\) <u>generization of</u> \(\bar{x}\), <u>and</u>
+  <u>every specialization arrow</u> \(\bar{x}' \to \bar{x}\) (VIII 7.2), <u>the specialization</u>
+  <u>homomorphism</u> (VIII 7.7) \(F_{\bar{x}} \to F_{\bar{x}'}\), <u>be an isomorphism.</u></p></div>
+</div>
+<p>The case of a sheaf of groups being a special case of that of a
+sheaf of sets, we content ourselves with treating the latter; the case of a
+sheaf of modules is treated in essentially the same way. The necessity of the
+condition being trivial, we confine ourselves to establishing the sufficiency. Since the stalk
+\(I = F_{\bar{x}}\) is finite, after replacing \(X\) by a suitable scheme \(X'\) étale over \(X\),
+one may suppose that one can find a homomorphism \(u : I_X \longrightarrow F\) from the
+constant sheaf \(I_X\) to \(F\), inducing an isomorphism on the stalks at \(\bar{x}\).
+Using the constructibility of the two sheaves, and 2.6, one sees easily that
+the set \(Z\) of points \(z\) of \(X\) such that the homomorphism induced on the stalks
+at a geometric point \(\bar{z}\) over \(z\) is bijective, is a locally
+constructible part of \(X\). The hypothesis immediately implies that it contains the genera-
+tions of \(x\), hence (EGA IV 1.10.1) it is a neighbourhood of \(x\), which proves
+that \(F\) is locally constant (in this case, even constant) in a neighbourhood of
+\(x\), q.e.d.</p>
+<div class="thm thm-plain definition" id="IX.2.12">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.12</span><sup class="footnote-ref"><a id="IX-fn5ref" href="#IX-fn5">(∗)</a></sup></div>
+  <div class="thm-body"><p>A scheme \(X\) is said to be <u>arcwise connected</u> if for every
+  pair \(P, Q\) <u>of geometric points of</u> \(X\), <u>there exist geometric points</u>
+  \(P = P_0, \ldots, P_n\); \(Q_1, \ldots, Q_n = Q\) <u>and specializations</u> (VIII 7.2) \(P_i \longrightarrow Q_i\) <u>and</u>
+  \(P_{i-1} \longrightarrow Q_i\) (\(i = 1, \ldots, n\)). <u>One says that</u> \(X\) <u>is locally arcwise connected</u> (<u>for</u>
+  <u>the étale topology) if for each</u> \(U \longrightarrow X\) <u>étale there exists an étale</u>
+  <u>covering</u> \(\{ U_i \longrightarrow U \}\) <u>of</u> \(U\) <u>such that</u> \(U_i\) <u>is arcwise connected for each</u> \(i\).</p></div>
+</div>
+<p>One verifies immediately that a locally noetherian prescheme is
+locally arcwise connected.</p>
+<div class="thm proposition" id="IX.2.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Let</u> \(X\) <u>be locally arcwise connected and let</u> \(F\) <u>be a sheaf of sets</u>
+  (resp. <u>of groups</u>, resp. <u>of \(A\)-modules) on</u> \(X\). <u>Suppose that the stalks of</u> \(F\)
+  <u>are finite</u> (resp. <u>finite</u>, resp. <u>of finite presentation). Then</u> \(F\) <u>is</u>
+  <u>locally constant if and only if for every specialization</u> \(P \longrightarrow Q\)
+  <u>of geometric points, the specialization morphism</u> (VIII 7.7)
+  \(F_Q \longrightarrow F_P\) <u>is bijective.</u></p>
+
+  <p>(ii) <u>Suppose that</u> \(X\) <u>is locally noetherian and that the stalks of</u> \(F\)
+  <u>are finite</u> (resp. <u>finite</u>, resp. <u>of finite presentation). Then, if for every</u>
+  <u>specialization</u> \(P \longrightarrow Q\), <u>the specialization morphism</u> \(F_Q \longrightarrow F_P\) <u>is injec-</u>
+  <u>tive</u>, \(F\) <u>is constructible.</u></p>
+
+  <p>(iii) <u>Suppose that</u> \(X\) <u>is locally noetherian and that the stalks of the</u>
+  <u>sheaf of sets</u> \(F\) <u>are finite. Let</u> \(c : X \longrightarrow \mathbb{N}\) <u>be the function that to</u>
+  \(x \in X\) <u>associates the number of elements of the stalk</u> \(F_{\bar{x}}\) <u>of</u> \(F\) <u>at a geome-</u>
+  <u>tric point</u> \(\bar{x}\) <u>above</u> \(x\). <u>Then</u> \(F\) <u>is constructible if and only if</u> \(c\)
+  <u>is a constructible function, i.e., if and only if</u> \(c^{-1}(n)\) <u>is construc-</u>
+  <u>tible for each</u> \(n \in \mathbb{N}\).</p>
+  </div>
+</div>
+<p>Proof. (i) Let \(P\) be a geometric point of \(X\).
+We shall find an étale neighbourhood of \(P\), that is, a \(U \longrightarrow X\) étale
+\(P\)-pointed, such that \(F\) becomes constant on \(U\). Let \(V'\) be an étale neighbourhood of
+\(P\) such that \(F(V) \longrightarrow F_P\) is surjective. Such a \(V'\) exists by the finiteness
+hypothesis. Let \(U \longrightarrow V'\) be an étale neighbourhood of \(P\) in \(V'\), such that \(U\)
+is arcwise connected. Then \(F(U) \longrightarrow F_P\) is still surjective. Let us choose
+a subset \(S \subset F(U)\) that maps bijectively onto \(F_P\). If \(F\) is a
+sheaf of groups (resp. of \(A\)-modules), one sees easily that one can, by
+changing \(U\) if need be, find such a set that is moreover a subgroup
+(resp. submodule) of \(F(U)\). One deduces a morphism \(S_U \longrightarrow F | U\), where \(S_U\) is
+the constant sheaf of value \(S\). One has
+\[
+(S_U)_P \xrightarrow{\ \sim\ } F_P .
+\]</p>
+<p>Since each specialization morphism on the stalks of \(F\) (resp. \(S_U\)) is
+bijective, and since \(U\) is arcwise connected, it follows that \(S_U \xrightarrow{\sim} F | U\), whence the
+result.</p>
+<p>(ii) The assertion is local, and one may therefore suppose \(X\) noetherian.
+Let \(P\) be a geometric point above a maximal point of \(X\). There exists
+an irreducible, hence arcwise connected, étale neighbourhood \(U \longrightarrow X\) of \(P\) such
+that \(F(U)\) maps surjectively onto \(F_P\). It then maps surjectively
+onto \(F_Q\) for each geometric point \(Q\) of \(V\), or what amounts to the same,
+for each geometric point of the image \(U\) of \(V\) in \(X\), for such a point
+is a specialization of \(P\) and \(F_Q \longrightarrow F_P\) is injective. So each specialization
+morphism in \(U\) is bijective, hence \(F | U\) is locally constant. By
+noetherian induction one may suppose that \(F | X - U\) is constructible, whence
+the result.</p>
+<p>(iii) It clearly suffices to treat the case where the function \(c\) is constant. Let \(V \longrightarrow X\) be an étale neighbourhood of a geometric point \(P\) lying over a maximal point of \(X\), such that \(F(V)\) maps surjectively onto \(F_P\). Let \(S\) be a subset of \(F(V)\) such that \(S \xrightarrow{\sim} F_P\). Then, for the constant sheaf \(S_V\) and for each specialization \(P \longrightarrow Q\) of geometric points, we have a commutative diagram
+\[
+\xymatrix{
+(S_V)_P \ar[r]^-{\sim} &amp; F_P \\
+(S_V)_Q \ar[u] \ar[r] &amp; F_Q \ar[u]
+}
+\]
+Since \(c(F_Q) = c(F_P)\), the arrow \(F_Q \longrightarrow F_P\) is bijective, hence \(F\) is locally constant in a neighbourhood of \(P\) by (i). By noetherian induction, we are done.</p>
+<p>The following result (ii) will be of technical use in what follows; it will allow certain verifications to be reduced to the case of a constant sheaf.</p>
+<div class="thm proposition" id="IX.2.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body">
+  <p>Let \(X\) <u>be a scheme.</u></p>
+
+  <p>(i) <u>For every finite morphism of finite presentation</u> \(f : X' \to X\), <u>and</u>
+  <u>every sheaf of sets</u> (resp. <u>of ind-finite groups</u>, resp. <u>of \(A\)-modules)</u>
+  <u>constructible on</u> \(X'\), \(f_*(F)\) <u>is constructible.</u></p>
+
+  <p>(ii) <u>Suppose</u> \(X\) <u>quasi-compact and quasi-separated, and let</u> \(F\) <u>be a sheaf</u>
+  <u>of sets</u> (resp. ...) <u>constructible on</u> \(X\). <u>Then one can find a finite family</u>
+  \((p_i : X'_i \longrightarrow X)\) <u>of finite morphisms, for each</u> \(i\), <u>a constructible constant sheaf of</u>
+  <u>sets</u> (resp. ...) \(C_i\) <u>on</u> \(X'_i\), <u>and a monomorphism</u>
+  \[
+  F \hookrightarrow \prod_i p_{i*}(C_i) .
+  \]</p>
+  </div>
+</div>
+<p>Let us first prove (i). By definition, we may assume \(X\) affine, and then, using 2.7.4, the standard passage to the limit reduces us to the case where \(X\) is noetherian. A further passage to the limit, again using 2.7.4, and moreover 2.4 (v), reduces us to the case where \(X\) is the spectrum of a field. Then the conclusion reduces to the corresponding assertion on the stalk of \(f_*(F)\) at a geometric point over \(X\), which follows immediately from (VIII 5.5, 5.8).</p>
+<p>Let us prove (ii). By virtue of 2.4 (i), there exists a partition of \(X\) into subschemes \(Y_i\), with inclusion morphisms \(u_i : Y_i \longrightarrow X\) of finite presentation, such that the restriction \(F_i\) of \(F\) to each \(Y_i\) is a locally constant sheaf. It is then immediate that the canonical homomorphisms \(F \longrightarrow u_{i*}(F_i)\) define a homomorphism \(F \longrightarrow \prod_i u_{i*}(F_i)\) which is a monomorphism.</p>
+<p>One could even arrange in the preceding construction for each \(F_i\) to be, not only locally constant, but moreover <u>isotrivial</u>, i.e. that there exists a surjective <u>finite</u> étale morphism \(q_i : Y'_i \longrightarrow Y_i\) such that \(q_i^*(F_i)\) is a constant sheaf on \(Y'_i\), say \(C_{i\,Y'_i}\). This follows easily, for example, from the definition of 2.8.1 and from (VIII 1.1). On the other hand, it follows from the "Main Theorem" in the form (EGA IV 8.12.6) that there exist a finite morphism \(p_i : Z_i \longrightarrow X\) and an open immersion \(v_i : Y'_i \longrightarrow Z_i\) of \(X\)-schemes.</p>
+<p>Since \(F_i\) embeds into \(q_{i*}(q_i^*(F_i)) = q_{i*}(C_{i\,Y'_i})\), \(F\) embeds into the product of the \(u_{i*}(q_{i*}(C_{i\,Y'_i})) = p_{i*}(v_{i*}(C_{i\,Y'_i}))\). If every \(Z_i\) is normal, then the lemma \((2.14.1)\) below implies that \(v_{i*}(C_{i\,Y'_i}) \xrightarrow{\sim} C_{i\,Z_i}\), hence \(F\) embeds into the product of the \(p_{i*}(C_{i\,Z_i})\), and we are done. In the general case, let us introduce the normalization \(\overline{Z}_i\) of \(Z_i\), the inverse image \(\overline{Y}'_i\) of \(Y'_i\) in \(\overline{Z}_i\), and the immersion \(\overline{v}_i : \overline{Y}'_i \longrightarrow \overline{Z}_i\). One sees at once that \(\overline{Y}'_i\) contains the maximal points of \(\overline{Z}_i\), hence is dense in \(\overline{Z}_i\). If \(r_i : \overline{Z}_i \to Z_i\) and \(s_i : \overline{Y}'_i \to Y'_i\) are the projections, then, since the latter is surjective, it follows that \(C_{i\,Y'_i}\) embeds into \(s_{i*}(C_{i\,\overline{Y}'_i})\), hence \(v_{i*}(C_{i\,Y'_i})\) embeds into \(v_{i*}(s_{i*}(C_{i\,\overline{Y}'_i})) = r_{i*}(\overline{v}_{i*}(C_{i\,\overline{Y}'_i}))\), which is isomorphic to \(r_{i*}(C_{i\,\overline{Z}_i})\) by virtue of \((2.14.1)\) below. Hence \(F\) embeds into the product of the \(p_{i*}(r_{i*}(C_{i\,\overline{Z}_i})) = t_{i*}(C_{i\,\overline{Z}_i})\), where \(t_i = p_i r_i\) is the canonical projection \(\overline{Z}_i \to X\). When this morphism is finite for every \(i\), we are therefore done. In the general case, we can only say that \(\overline{Z}_i\) is <u>integral</u> over \(X\), hence of the form \(\operatorname{Spec}(A_i)\), where \(A_i\) is a quasi-coherent sheaf of \(\mathcal{O}_X\)-Algebras which is integral over \(\mathcal{O}_X\). Using (EGA IV 1.7.7), one sees that \(A_i\) is the inductive limit of its sub-Algebras \(A_{i,j}\) finite over \(X\), hence \(\overline{Z}_i\) is the projective limit (VII 5) of the preschemes \(Z_{i\,j} = \operatorname{Spec}(A_{ij})\), finite over \(X\). Applying (VII 5.11), we find that \(t_{i*}(C_{i\,\overline{Z}_i})\) is the inductive limit of the \(t_{ij*}(C_{i\,Z_{ij}})\) where \(t_{ij} : Z_{ij} \to X\) is the canonical projection. By virtue of (2.7.3), the homomorphism \(F \longrightarrow t_{i*}(C_{i\,\overline{Z}_i})\) therefore factors through a homomorphism \(F \longrightarrow t_{ij*}(C_{i\,Z_{ij}})\), for a suitable \(j = j(i)\). We now set \(X'_i = Z_{i,j(i)}\), and we obtain an embedding as announced in 2.14.</p>
+<p>It remains to prove the</p>
+<div class="thm thm-plain lemma" id="IX.2.14.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.14.1</span></div>
+  <div class="thm-body"><p>Let \(X\) <u>be a geometrically unibranch scheme</u> (for example
+  <u>normal</u>), \(i : U \longrightarrow X\) <u>a quasi-compact open immersion. Then the closure</u>
+  \(Z\) <u>of</u> \(U\), <u>equipped with the induced reduced structure, is likewise geometrically</u>
+  <u>unibranch; more precisely, for every</u> \(z \in Z\), <u>one has</u> \(\mathcal{O}_{Z,z} \xleftarrow{\sim} \mathcal{O}_{X_{\text{red}},z}\).
+  <u>Suppose on the other hand that</u> \(i\) <u>is dominant, and let</u> \(C\) <u>be a set</u>, \(C_U\) <u>the constant</u>
+  <u>sheaf on</u> \(U\) <u>defined by</u> \(C\). <u>Then the natural homomorphism</u> \(C_U \longrightarrow i_*(C_U)\)
+  <u>is an isomorphism. The same conclusions hold if one replaces the open immersion</u> \(i\)
+  <u>by an inclusion</u> \(i : x \to X\), <u>where</u> \(x\) <u>is a maximal point of</u> \(X\).</p></div>
+</div>
+<p>Using (EGA IV 2.3.11), we are reduced, for the first assertion, to the case where \(X\) is local, with closed point \(z\), but then \(X_{\text{red}}\) is integral and \(U\) nonempty, hence \(Z = X_{\text{red}}\) and the assertion is obvious (it would therefore have sufficed, instead of \(X\) geometrically unibranch, to assume here that the local rings of \(X_{\text{red}}\) are integral). For the second assertion, arguing fibre by fibre, we reduce, thanks to (VIII 5.3) and loc. cit., to the case where \(X\) is strictly local, and to proving then that \(H^0(X, C_X) \longrightarrow H^0(U, C_U)\) is bijective. But here again, \(X\) is irreducible, and \(U\) is a nonempty open of it, hence irreducible, and the two sides of the preceding map are both identified with \(C\), whence the desired conclusion. (We have here used the notion "geometrically unibranch" in the form of (EGA IV 18.8.14), as meaning that the strict localized rings of \(X_{\text{red}}\) are integral. The case of the inclusion of a maximal point (stated here for the convenience of future references) is treated in exactly the same way.</p>
+<div class="thm thm-plain remark" id="IX.2.14.2">
+  <div class="thm-head"><span class="thm-name">Remarks</span> <span class="thm-num">2.14.2</span></div>
+  <div class="thm-body"><p>When \(X\) is noetherian, the proof given (or an immediate
+  deduction from it) shows that in 2.14 (ii), one may assume the \(X'_i\) integral;
+  if moreover one assumes \(X\) universally Japanese, i.e. the rings
+  of its affine opens universally Japanese (EGA \(\mathrm{O_{IV}}\) 23.1.1, IV 7.7.2),
+  one may moreover assume the \(X'_i\) normal.</p></div>
+</div>
+<section id="footnotes"><ol><li id="IX-fn2"><p>(∗) When \(A\) is not assumed noetherian, it is preferable, for the needs of Homological Algebra, to require here, instead of merely finite presentation for the \(A\)-module \(M\), that it admit a left resolution by free \(A\)-modules of finite type. The notion introduced in (2.3) should then take the name: \(F\) is 1-constructible, (more generally, one would define in an obvious way \(n\)-constructibility, for every integer \(n \geqslant 0\)). For the present exposé we shall provisionally keep the terminology in the form (2.3), which is reasonable above all in the case where \(A\) is noetherian, where it coincides with the one just mentioned. Compare SGA 6 I for notions of finiteness in non-noetherian cases. </p> <a class="backref" href="#IX-fn2ref">↩</a></li><li id="IX-fn3"><p>(∗) This statement is also given in EGA IV 17.16.4. </p> <a class="backref" href="#IX-fn3ref">↩</a></li><li id="IX-fn4"><p>(∗) Let us recall the definition of this sheaf: let \(L_{U/X}\) be the sheaf that represents the functor \(F \mapsto F(U)\) in the category of groups. The section \(s_i \in F(U_i)\) induces a morphism \(L_{U_i/X} \to F\), and \(S\) is the image of the sum morphism \(\coprod_i L_{U_i/X} \to F\). It is the smallest subsheaf that "contains" the sections \(s_i\). </p> <a class="backref" href="#IX-fn4ref">↩</a></li><li id="IX-fn5"><p>(∗) The terminology is due to S. Lubkin. </p> <a class="backref" href="#IX-fn5ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IX-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IX-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IX-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

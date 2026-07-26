@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>1 · Cohomologie des courbes — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 1, Cohomologie des courbes. Dans le cas des espaces topologiques, des dévissages utilisant la formule de Künneth et des décompositions simpliciales permettent de se ramener pour calculer la cohomologie à l&#x27;intervalle…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/I_3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1 · Cohomologie des courbes — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 1, Cohomologie des courbes. Dans le cas des espaces topologiques, des dévissages utilisant la formule de Künneth et des décompositions simpliciales permettent de se ramener pour calculer la cohomologie à l&#x27;intervalle…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/I_3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"1 · Cohomologie des courbes — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/I_3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 1</nav>
+<main>
+<h2 id="I:3">3 Cohomologie des courbes</h2>
+<p>Dans le cas des espaces topologiques, des dévissages utilisant la formule de 
+Künneth et des décompositions simpliciales permettent de se ramener pour 
+calculer la cohomologie à l'intervalle \(I=[0,1]\) pour lequel on a 
+\(\underline{\operatorname{H}}^0(I,\mathbb{Z})=\mathbb{Z}\) et \(\underline{\operatorname{H}}^q(I,\mathbb{Z})=0\) pour \(q&gt;0\).</p>
+<p>Dans notre cas, les dévissages aboutiront à des objets plus compliqués, 
+à savoir les courbes sur un corps algébriquement clos; nous allons calculer 
+leur cohomologie dans ce chapitre. La situation est plus complexe que dans le 
+cas topologique car les groupes de cohomologie sont nuis pour \(q&gt;2\) seulement. 
+L'ingrédient essentiel des calculs est la nullité du groupe de Brauer du 
+corps des fonctions d'une telle courbe (théorème de Tsen, <a class="ref" href="#I:3-2">3.2</a>).</p>
+<h3 id="I:3-1">3.1 Le groupe de Brauer</h3>
+<p>Rappelons-en tout d'abord la définition classique:</p>
+<div class="thm thm-remark definition" id="I:3-1-1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">3.1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-1"></span>
+Soit \(K\) un corps et \(A\) une \(K\)-algèbre de dimension finie. On dit que \(A\) 
+est une algèbre simple centrale sur \(K\) si les conditions équivalentes 
+suivantes sont vérifiées:</p>
+<ol class="enumerate">
+<li><p>\(A\) n'a pas d'idéal bilatère non trivial et son centre est \(K\).</p></li>
+<li><p>Il existe une extension galoisienne finie \(K'/K\) telle que 
+    \(A_{K'} = A\otimes_K K'\) soit isomorphe à une algèbre de matrices 
+    carrées sur \(K'\).</p></li>
+<li><p>\(A\) est \(K\)-isomorphe à algèbre de matrices carrées sur un corps 
+    gauche de centre \(K\).</p></li>
+</ol></div>
+</div>
+<p>Deux telles algèbres sont dites équivalentes si les corps gauches qui 
+leur sont associés par c) sont \(K\)-isomorphes. Si ces algèbres out 
+même dimension, cela revient à dire qu'elles sont \(K\)-isomorphes. Le 
+produit tensoriel définit par passage au quotient une structure de groupe 
+abélien sur l'ensemble des classes d'équivalence. C'est ce groupe que l'on 
+appelle classiquement <em>le groupe de Brauer</em> de \(K\) et que l'on note 
+\(\operatorname{Br}(K)\).</p>
+<h3 id="I:3-1-2">3.1.2 </h3>
+<p>On notera \(\operatorname{Br}(n,K)\) l'ensemble des classes de \(K\)-isomorphisme de 
+\(K\)-algèbres \(A\) telles qu'il existe une extension galoisienne finie \(K'\) de 
+\(K\) pour laquelle \(A_{K'}\) est isomorphe à l'algèbre \(M_n(K')\) des matrices 
+carrées \(n\times n\) sur \(K'\). Par définition \(\operatorname{Br}(K)\) est réunion des 
+sous-ensembles \(\operatorname{Br}(n,K)\) pour \(n\in\mathbb{N}\). Soient \(\overline{K}\) une clôture 
+algébrique de \(K\) et \(G=\operatorname{Gal}(\overline{K}/K)\). L'ensemble \(\operatorname{Br}(n,K)\) est 
+l'ensemble des “formes” de \(M_n(\overline{K})\), il est donc canoniquement 
+isomorphe à \(\underline{\operatorname{H}}^1\left(G,\operatorname{Aut}(M_n(\overline{K}))\right)\).</p>
+<p>On sait que tout automorphisme de \(M_n(\overline{K})\) est intérieur. Par 
+conséquent le groupe \(\operatorname{Aut}(M_n(\overline{K}))\) s'identifie au groupe linéare 
+projectif \(\operatorname{PGL}(n,\overline{K})\) et on a une bijection canonique:</p>
+<div class="displaymath" id="disp-I:3-1">
+\[
+\theta_n : \operatorname{Br}(n,K) \xrightarrow{\sim} \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\text{.}
+\]
+</div>
+<p>D'autre part la suite exacte:</p>
+<div class="equation" id="I:eq:3-1-2-1">
+\[
+\tag{3.1.2.1}
+  1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \overline{K}^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{gl}(n,\overline{K}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{PGL}(n,\overline{K}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1\text{,}
+\]
+</div>
+<p>permet de définir un opérateur cobord:</p>
+<div class="displaymath" id="disp-I:3-2">
+\[
+\Delta_n : \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<p>En composant \(\theta_n\) et \(\Delta_n\), on obtient une application:</p>
+<div class="displaymath" id="disp-I:3-3">
+\[
+\delta_n : \operatorname{Br}(n,K) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<p>On vérifie facilement que les applications \(\delta_n\) sont compatibles entre 
+elles et définissent un homomorphisme de groupes:</p>
+<div class="displaymath" id="disp-I:3-4">
+\[
+\delta : \operatorname{Br}(K) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\text{.}
+\]
+</div>
+<div class="thm thm-plain proposition" id="I:3-1-3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-3"></span>
+L'homomorphisme \(\delta:\operatorname{Br}(K)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\) est bijectif.</p></div>
+</div>
+<p>Cela résulte des deux lemmes suivants:</p>
+<div class="thm thm-plain lemma" id="I:3-1-4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-4"></span>
+L'application 
+\(\Delta_n:\underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(G,\overline{K}^\times)\) est 
+injective.</p></div>
+</div>
+<p>D'après <span class="cite">[<a class="cite-src" id="se94-cite-1" href="#se94">36</a>]</span>, cor. à la prop. I-44, il suffit de vérifier que chaque 
+fois qu'on tord la suite exacts (<a class="ref" href="#I:eq:3-1-2-1">3.1.2.1</a>) par un élément de 
+\(\underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right)\), le \(\underline{\operatorname{H}}^1\) du groupe médian est trivial. 
+Ce groupe médian est le groupe des \(\overline{K}\)-points du groupe multiplicatif 
+d'une algèbre centrale simple \(A\) de rang \(n^2\) sur \(K\). Pour prouver que 
+\(\underline{\operatorname{H}}^1(G,A_{\overline{K}}^\times) = 0\), n interprète \(A^\times\) comme le groupe 
+des automorphismes du \(A\)-module libre \(L\) de rang \(1\), et \(\underline{\operatorname{H}}^1\) comme 
+l'ensemble des “formes” de \(L\) – des \(A\)-modules de rang \(n^2\) sur \(K\), 
+automatiquement libres.</p>
+<div class="thm thm-plain lemma" id="I:3-1-5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.1.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-5"></span>
+Soient \(\alpha\in \underline{\operatorname{H}}^2(G,\overline{K}^\times)\), \(K'\) un extension finie de \(K\) 
+contenue dans \(\overline{K}\), \(n=[K':K]\), et \(G'=\operatorname{Gal}(\overline{K}/K')\). Si l'image de 
+\(\alpha\) dans \(\underline{\operatorname{H}}^2(G',\overline{K}^\times)\) est nulle, alors, \(\alpha\) appartient 
+à l'image de \(\Delta_n\).</p></div>
+</div>
+<p>Remarquons tout d'abord qu'on a:</p>
+<div class="displaymath" id="disp-I:3-5">
+\[
+\underline{\operatorname{H}}^2(G',\overline{K}^\times) \simeq \underline{\operatorname{H}}^2\left(G,(\overline{K}\otimes_K K')^\times\right)\text{.}
+\]
+</div>
+<p>(D'un point de vue géométrique si l'on note \(x=\operatorname{Spec}(K)\), \(x'=\operatorname{Spec}(K')\) et 
+\(\pi:x'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} x\) le morphisme canonique, on a \(\mathsf{R}^q \pi_*(\mathbb{G}_{m,x'}) = 0\) pour 
+\(q&gt;0\) et par suite \(\underline{\operatorname{H}}^q(x',\mathbb{G}_{m,X'})\simeq \underline{\operatorname{H}}^q(x,\pi_*\mathbb{G}_{m,X'})\) pour 
+\(q\geqslant 0\)).</p>
+<p>Par ailleurs la choix d'une base de \(K'\) en tant qu'espace vectoriel sur \(K\) 
+permet de définir un homomorphisme</p>
+<div class="displaymath" id="disp-I:3-6">
+\[
+(\overline{K}\otimes_K K')^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{gl}(n,\overline{K})
+\]
+</div>
+<p>qui, à un élément \(x\), fait correspondre l'endomorphisme de 
+multiplication par \(x\) de \(\overline{K}\otimes_K K'\). On a alors un diagramme 
+commutatif à lignes exactes:</p>
+<div class="displaymath" id="disp-I:3-7">
+\[
+\xymatrix{
+  1 \ar[r] 
+    &amp; \overline{K}^\times \ar[r] \ar@{=}[d]
+    &amp; (\overline{K}\otimes_K K')^\times \ar[r] \ar[d] 
+    &amp; (\overline{K}\otimes_K K')^\times / \overline{K}^\times \ar[r] \ar[d] 
+    &amp; 1 \\
+  1 \ar[r] 
+    &amp; \overline{K}^\times \ar[r] 
+    &amp; \operatorname{gl}(n,\overline{K}) \ar[r] 
+    &amp; \operatorname{PGL}(n,\overline{K}) \ar[r] 
+    &amp; 1
+}
+\]
+</div>
+<p>Le lemme résulte du diagramme commutatif que l'on en déduit en passant 
+à la cohomologie:</p>
+<div class="displaymath" id="disp-I:3-8">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^1\left(G,(\overline{K}\otimes_K K')^\times/\overline{K}^\times\right) \ar[r] \ar[d] 
+    &amp; \underline{\operatorname{H}}^2(G,\overline{K}^\times) \ar[r] \ar@{=}[d]
+    &amp; \underline{\operatorname{H}}^2\left(G,(\overline{K}\otimes_K K')^\times\right) \\
+  \underline{\operatorname{H}}^1\left(G,\operatorname{PGL}(n,\overline{K})\right) \ar[r]^-{\Delta_n} 
+    &amp; \underline{\operatorname{H}}^2(G,\overline{K}^\times) .
+}
+\]
+</div>
+<div class="thm thm-plain proposition" id="I:3-1-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.1.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-1-6"></span>
+Soient \(K\) un corps, \(\overline{K}\) une clôture algébrique de \(K\) et 
+\(G=\operatorname{Gal}(\overline{K}/K)\). Supposons que, pour tout extension finie \(K'\) de \(K\), on 
+ait \(\operatorname{Br}(K')=0\). Alors on a:</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}^q(G,\overline{K}^\times) = 0\) pour tout \(q&gt;0\).</p></li>
+<li><p>\(\underline{\operatorname{H}}^q(G,\mathscr{F}) = 0\) pour tout \(G\)-module de torsion \(\mathscr{F}\) et pour tout 
+    \(q\geqslant 2\).</p></li>
+</ol></div>
+</div>
+<p>(Pour la démonstration, cf. <span class="cite">[<a class="cite-src" id="se94-cite-2" href="#se94">36</a>]</span>).</p>
+<h3 id="I:3-2">3.2 Le théorème de Tsen</h3>
+<div class="thm thm-remark definition" id="I:3-2-1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">3.2.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-1"></span>
+On dit qu'un corps \(K\) est \(C_1\) si tout polynôme homogène non constant 
+\(f(x_1,\dotsc,x_n)\) de degré \(d&lt;n\) a un zéro non trivial.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I:3-2-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-2"></span>
+Si un corps \(K\) est \(C_1\), on a \(\operatorname{Br}(K)=0\).</p></div>
+</div>
+<p>Il s'agit de montrer que tout corps gauche \(D\) de centre \(K\) et fini sur \(K\) 
+est égale à \(K\). Soient \(r^2\) le degré de \(D\) sur \(K\) et 
+\(\operatorname{Nrd}:D\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} K\) la norme réduite.</p>
+<p>(Localement pour la topologie étale sur \(K\), \(D\) est isomorphe – non 
+canoniquement – à une algèbre de matrices \(M_r\) et la norme réduite 
+coïncide avec l'application déterminant. Celle-ci est bien définie, 
+indépendamment de l'isomorphisme choisi entre \(D\) et \(M_r\) car tout 
+automorphisme de \(M_r\) est intérieur et deux matrices semblables ont 
+même déterminant. Cette application définie localement pour la 
+topologie étale se descende, à cause de son unicité locale, en une 
+application \(\operatorname{Nrd}:D\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} K\)).</p>
+<p>Le seul zéro de \(\operatorname{Nrd}\) est l'élément nul de \(D\), car, si 
+\(x\ne 0\), on a \(\operatorname{Nrd}(x)\cdot \operatorname{Nrd}(x^{-1}) = 1\). 
+D'autre part, si \(\{e_1,\dotsc,e_{r^2}\}\) est une base de \(D\) sur \(K\) et si 
+\(x=\sum x_i e_i\), la fonction \(\operatorname{Nrd}(x)\) s'écrit comme un polynôme 
+homogène \(\operatorname{Nrd}(x_1,\dotsc,x_{r^2})\) de degré \(r\) (c'est 
+clair localement pour la topologie étale). Puisque \(K\) est \(C_1\), on a 
+\(r^2\leqslant r\), c'est-à-dire \(r=1\) et \(D=K\).</p>
+<div class="thm thm-plain theorem" id="I:3-2-3">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">3.2.3</span> <span class="thm-title">(Tsen)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-3"></span>
+Soient \(k\) un corps algébriquement clos et \(K\) une extension de degré de 
+transcendance \(1\) de \(k\). Alors \(K\) est \(C_1\).</p></div>
+</div>
+<p>Supposons tout d'abord que \(K=k(X)\). Soit</p>
+<div class="displaymath" id="disp-I:3-9">
+\[
+f(T) = \sum a_{i_1,\dotsc i_n} T_1^{i_1} \dotsm T_n^{i_n}
+\]
+</div>
+<p>un polynôme homogène de degré \(d&lt;n\) à coefficients dans \(k(X)\). Quitte 
+à multiplier les coefficients par un dénominateur commun on peut supposer 
+qu'ils sont dans \(k[X]\). Soit alors \(\delta=\sup\deg(a_{i_1\dotsc i_n})\). On 
+cherche un zéro non trivial dans \(k[X]\) par la méthode des coefficients 
+indéterminés en écrivant chaque \(T_i\) (\(i=1,\dotsc,n\)) comme un 
+polynôme de degré \(N\) en \(X\). Alors l'équation \(f(T)=0\) devient un système 
+d'équations homogènes en les \(n\times (N+1)\) coefficients des polynômes 
+\(T_i(X)\) exprimant la nullité des coefficients du polynôme en \(X\) obtenu en 
+remplaçant \(T_i\) par \(T_i(X)\). Ce polynôme est de degré \(\delta+N D\) au plus, 
+il y a donc \(\delta+N d+1\) équations en \(n\times (N+1)\) variables. Comme \(k\) 
+est algébriquement clos ce système a une solution non triviale si 
+\(n(N+1)&gt;N d+\delta+1\), ce qui sera le cas pour \(N\) assez grand si \(d&lt;n\).</p>
+<p>Il est clair que, pour démontrer le théorème dans la cas général, il 
+suffit de le démontrer lorsque \(K\) est une extension finie d'une extension 
+transcendent pure \(k(X)\) de \(k\). Soit \(f(T)=f(T_1,\dotsc,T_n)\) un 
+polynôme homogène de degré \(d&lt;n\) à coefficients dans \(K\). Soient 
+\(a=[K:k(X)]\) et \(e_1,\dotsc,e_s\) une bas de \(K\) sur \(k(X)\). Introduisons de 
+nouvelles variables \(U_{i j}\), en nombre \(s n\), telles que 
+\(T_i=\sum U_{i j}e_j\). Pour que le polynôme \(f(T)\) ait un zéro 
+non trivial dans \(K\), il suffit que le polynôme 
+\(g(X_{i j}) = N_{K/k}(f( T))\) ait un zéro non trivial dans \(k(X)\). 
+Or \(g\) est un polynôme de degré \(s d\) en \(s n\) variables, d'où le 
+résultat.</p>
+<div class="thm thm-plain corollary" id="I:3-2-4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.2.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-2-4"></span>
+  Soient \(k\) un corps algébriquement clos et \(K\) une extension de degré 
+de transcendance \(1\) de \(k\). Alors les groupes de cohomologie étale 
+\(\underline{\operatorname{H}}^q(\operatorname{Spec}(K),\mathbb{G}_m)\) sont nuls pour tout \(q&gt;0\).</p></div>
+</div>
+<h3 id="sub-I:3-10">Cohomologie des courbes lisses</h3>
+<p>Dorénavant, et sauf mention expresse du contraire, les groupes de 
+cohomologie considérés sont les groupes des cohomologie étale.</p>
+<div class="thm thm-plain proposition" id="I:3-3-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-1"></span>
+Soient \(k\) un corps algébriquement clos et \(X\) une courbe projective non 
+singulière connexe sur \(k\). Alors on a:</p>
+<div class="displaymath" id="disp-I:3-11">
+\begin{align*}
+\underline{\operatorname{H}}^0(X,\mathbb{G}_m) &amp;= k^\times \text{,} \\
+  \underline{\operatorname{H}}^1(X,\mathbb{G}_m) &amp;= \operatorname{Pic}(X) \text{,} \\
+  \underline{\operatorname{H}}^q(X,\mathbb{G}_m) &amp;= 0 \text{ pour } q\geqslant 2 \text{.}
+\end{align*}
+</div></div>
+</div>
+<p>Soient \(\eta\) le point générique de \(X\), \(j:\eta\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) le morphisme 
+canonique et \(\mathbb{G}_{m,X}\) le groupe multiplicatif du corps des fractions 
+\(K(X)\). Pour tout pointe fermé \(x\) de \(X\), soient \(i_x:x\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) l'immersion 
+canonique et \(\mathbb{Z}_x\) le faisceau constant de valeur \(\mathbb{Z}\) sur \(x\). Ainsi 
+\(j_*\mathbb{G}_{m,\eta}\) est le faisceau des fonctions méromorphes non nulles sur 
+\(X\) et \(\oplus_{x\in X} i_{x_I}\mathbb{Z}_x\) le faisceau des diviseurs, on a donc une 
+suite exacte de faisceaux:</p>
+<div class="equation" id="I:eq:3-3-1-1">
+\[
+\tag{3.3.1.1}
+\xymatrix{
+  0 \ar[r] 
+    &amp; \mathbb{G}_m \ar[r]
+    &amp; j_* \mathbb{G}_{m,\eta} \ar[r]^-{\operatorname{div}} \ar[r] 
+    &amp; \displaystyle\bigoplus_{x\in X} i_{x*} \mathbb{Z}_x \ar[r] 
+    &amp; 0.
+}
+\]
+</div>
+<div class="thm thm-plain lemma" id="I:3-3-2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.3.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-2"></span>
+On a \(\mathsf{R}^q j_* \mathbb{G}_{m,\eta} = 0\) pour tout \(q&gt;0\).</p></div>
+</div>
+<p>Il suffit de montrer que la fibre de ce faisceau en tout pointe fermé \(x\) 
+de \(X\) est nulle. Si \(\widetilde{\mathscr{O}}_{X,x}\) est l'hensélisé de \(X\) en \(x\) et \(K\) 
+le corps des fractions de \(\widetilde{\mathscr{O}}_{X,x}\), on a</p>
+<div class="displaymath" id="disp-I:3-12">
+\[
+\operatorname{Spec}(K) = \eta\times_X \operatorname{Spec}(\widetilde{\mathscr{O}}_{X,x})\text{,}
+\]
+</div>
+<p>donc \((\mathsf{R}^qj_*\mathbb{G}_{m,\eta})_x = \underline{\operatorname{H}}^q(\operatorname{Spec}(K),\mathbb{G}_m)\).</p>
+<p>Or \(K\) est une extension algébrique de \(k(X)\), donc une extension de degré 
+de transcendante \(1\) de \(k\): le lemme résulte de (<a class="ref" href="#I:3-2-4">3.2.4</a>).</p>
+<div class="thm thm-plain lemma" id="I:3-3-3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.3.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-3"></span>
+On a \(\underline{\operatorname{H}}^q(X, j_*\mathbb{G}_{m,\eta}) = 0\) pour tout \(q&gt;0\).</p></div>
+</div>
+<p>En effet de (<a class="ref" href="#I:3-3-2">3.3.2</a>) et de la suite spectrale de Leray pour \(j\), on 
+déduit:</p>
+<div class="displaymath" id="disp-I:3-13">
+\[
+\underline{\operatorname{H}}^q(X, j_* \mathbb{G}_{m,\eta}) = \underline{\operatorname{H}}^q(\eta,\mathbb{G}_{m,\eta})
+\]
+</div>
+<p>pour tout \(q\geqslant 0\) et le deuxième membre est nul pour \(q&gt;0\) d'après 
+(<a class="ref" href="#I:3-2-4">3.2.4</a>).</p>
+<div class="thm thm-plain lemma" id="I:3-3-4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">3.3.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-4"></span>
+On a \(\underline{\operatorname{H}}^q\left(X,\bigoplus_{x\in X} i_{x*} \mathbb{Z}_x\right) = 0\) pour tout \(q&gt;0\).</p></div>
+</div>
+<p>En effet pour tout point fermé de \(X\), on a \(\mathsf{R}^q i_{x*}\mathbb{Z}_x 0\) pour \(q&gt;0\), 
+car \(i_x\) est un morphisme fini (<a class="ref" href="#I:2-3-6">2.3.6</a>), et</p>
+<div class="displaymath" id="disp-I:3-14">
+\[
+\underline{\operatorname{H}}^q(X,i_{x*}\mathbb{Z}_x) = \underline{\operatorname{H}}^q(x,\mathbb{Z}_x)\text{.}
+\]
+</div>
+<p>Le deuxième membre est nul pour tout \(q&gt;0\), car \(x\) est la spectre d'un 
+corps algébriquement clos (On voit que le lemme est vrai plus 
+généralement pour tout faisceau “gratte-ciel” sur \(X\)).</p>
+<p>On déduit des lemmes précédents et de la suite exacte (<a class="ref" href="#I:eq:3-3-1-1">3.3.1.1</a>) 
+les égalités:</p>
+<div class="displaymath" id="disp-I:3-15">
+\[
+\underline{\operatorname{H}}^q(X,\mathbb{G}_m) = 0 \text{ pour } q\geqslant 2 \text{,}
+\]
+</div>
+<p>et une suite exacte de cohomologie en bas degré:</p>
+<div class="displaymath" id="disp-I:3-16">
+\[
+1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0(X,\mathbb{G}_m) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0(X, j_*\mathbb{G}_{m,\eta}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^0\left(X,\bigoplus_{x\in X} i_{x*}\mathbb{Z}_x\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^1(X,\mathbb{G}_m) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1
+\]
+</div>
+<p>qui n'est autre que la suite exacte:</p>
+<div class="displaymath" id="disp-I:3-17">
+\[
+1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k(X)^\times\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Div}(X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}(X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1\text{.}
+\]
+</div>
+<p>De la proposition <a class="ref" href="#I:3-3-1">3.3.1</a> on déduit que les groupes de cohomologie de 
+\(X\) à valeur dans \(\mathbb{Z}/n\), \(n\) premier à la caractéristique de \(k\), ont 
+une valeur raisonnable:</p>
+<div class="thm thm-plain corollary" id="I:3-3-5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.3.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-5"></span>
+Si \(X\) est de genre \(g\) et si \(n\) est inversible dans \(k\), les 
+\(\underline{\operatorname{H}}^q(X,\mathbb{Z}/n)\) sont nuls pour \(q&gt;2\), et libres sur \(\mathbb{Z}/n\) de rang \(1,2 g,1\) 
+pour \(q=0,1,2\). Remplaçant \(\mathbb{Z}/n\) par le groupe isomorphe \(\boldsymbol{\mu}_n\), on a des 
+isomorphismes canoniques</p>
+<div class="displaymath" id="disp-I:3-18">
+\begin{align*}
+\underline{\operatorname{H}}^0(X,\boldsymbol{\mu}_n) &amp;= \boldsymbol{\mu}_n \\
+  \underline{\operatorname{H}}^1(X,\boldsymbol{\mu}_n) &amp;= \operatorname{Pic}^0(X)_n \\
+  \underline{\operatorname{H}}^2(X,\boldsymbol{\mu}_n) &amp;= \mathbb{Z}/n \text{.}
+\end{align*}
+</div></div>
+</div>
+<p>Comme le corps \(k\) est algébriquement clos, \(\mathbb{Z}/n\) est isomorphe (non 
+canoniquement) à \(\mu_n\). De la suite exacte de Kummer:</p>
+<div class="displaymath" id="disp-I:3-19">
+\[
+0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mu_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\text{,}
+\]
+</div>
+<p>et de la proposition <a class="ref" href="#I:3-3-1">3.3.1</a>, on déduit les égalité:</p>
+<div class="displaymath" id="disp-I:3-20">
+\[
+\underline{\operatorname{H}}^q(X,\mathbb{Z}/n) = 0 \text{ pour } q&gt;2 \text{,}
+\]
+</div>
+<p>et, en bas degré, des suites exactes:</p>
+<div class="displaymath" id="disp-I:3-21">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; k^\times \ar[r]^-n 
+    &amp; k^\times \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<div class="displaymath" id="disp-I:3-22">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}^1(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; \operatorname{Pic}(X) \ar[r]^-n 
+    &amp; \underline{\operatorname{H}}^2(X,\boldsymbol{\mu}_n) \ar[r] 
+    &amp; 0.
+}
+\]
+</div>
+<p>De plus on a une suite exacte:</p>
+<div class="displaymath" id="disp-I:3-23">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \operatorname{Pic}^0(X) \ar[r] 
+    &amp; \operatorname{Pic}(X) \ar[r]^-{\deg}
+    &amp; \mathbb{Z} \ar[r] 
+    &amp; 0 ,
+}
+\]
+</div>
+<p>et \(\operatorname{Pic}^0(X)\) s'identifie au groupe des points rationnels sur \(k\) d'une 
+variété abélienne de dimension \(g\), la jacobienne de \(X\). Dans un tel 
+groupe, la multiplication par \(n\) est surjective et son noyau est un 
+\(\mathbb{Z}/n\mathbb{Z}\)-module libre de rang \(2 g\) (car \(n\) est inversible dans \(k\)); d'où 
+le corollaire.</p>
+<p>De dévissage astucieux, utilisant la “méthode de la trace,” permet 
+d'obtenir en corollaire la</p>
+<div class="thm thm-plain proposition" id="I:3-3-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3.6</span> <span class="thm-title">(<span class="cite">[<a class="cite-src" id="sga4-cite-1" href="#sga4">2</a>]</span>)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:3-3-6"></span>
+Soient \(k\) un corps algébriquement clos, \(X\) une courbe algébrique sur \(k\) 
+et \(\mathscr{F}\) un faisceau de torsion sur \(X\). Alors:</p>
+<ol class="enumerate">
+<li><p>On a \(\underline{\operatorname{H}}^q(X,\mathscr{F}) = 0\) pour \(q&gt;2\).</p></li>
+<li><p>Si \(X\) est affine, on a même \(\underline{\operatorname{H}}^q(X,\mathscr{F}) = 0\) pour \(q&gt;1\).</p></li>
+</ol></div>
+</div>
+<p>Pour la démonstration, ainsi que pour l'exposé de la “méthode de la 
+trace,” nous renvoyons à <span class="cite">[<a class="cite-src" id="sga4-cite-2" href="#sga4">2</a>]</span>.</p>
+<h3 id="I:3-4">3.4 Dévissages</h3>
+<p>Pour calculer la cohomologie des variétés de dimension \(&gt;1\) on emploie des 
+fibrations par des courbes, ce qui permet de se ramener à étudier les 
+morphismes dont les fibres sont de dimension \(\leqslant 1\). Ce principe 
+possède plusieurs variantes, indiquons-en quelques-unes.</p>
+<h3 id="I:3-4-1">3.4.1 </h3>
+<p>Soient \(A\) une \(k\)-algèbre de type fini et \(a_1,\dotsc,a_n\) des générateurs de 
+\(A\). Si l'on pose \(X_0=\operatorname{Spec}(k)\), \(X_i=\operatorname{Spec}(k[a_1,\dotsc,a_i])\), 
+\(X_n=\operatorname{Spec}(A)\), les inclusions canoniques 
+\(k[a_1,\dotsc,a_i]\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k[a_1,\dotsc,a_i,a_{i+1}]\) définissent des morphismes 
+\(X_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{n-1} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \cdots \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_0\) dont les fibres sont de dimension 
+\(\leqslant 1\).</p>
+<h3 id="I:3-4-2">3.4.2 </h3>
+<p>Dans le cas d'un morphisme lisse, on peut être plus précis. On appelle 
+<em>fibration élémentaire</em> un morphisme de schémas \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) qui peut 
+être plongé dans un diagramme commutatif</p>
+<div class="displaymath" id="disp-I:3-24">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r]^-j \ar[dr]_-f
+    &amp; \overline{X} \ar[d]^-{\overline{f}}
+    &amp; Y \ar@{_{(}-&gt;}[l]_-i \ar[dl]^-g\\
+  &amp; S
+}
+\]
+</div>
+<p>satisfaisant aux conditions suivantes:</p>
+<ol class="enumerate">
+<li><p>\(j\) est une immersion ouverte dense dans chaque fibre et 
+    \(X=\overline{X} \setminus Y\).</p></li>
+<li><p>\(\overline{f}\) est lisse et projectif, à fibres géométriques 
+    irréductibles et de dimension \(1\).</p></li>
+<li><p>\(g\) est un revêtement étale et aucune fibre de \(g\) n'est vide.</p></li>
+</ol>
+<p>On appelle <em>bon voisinage</em> relatif à \(S\) un \(S\)-schéma \(X\) tel qu'il 
+existe \(S\)-schémas \(X=X_n,\dotsc,X_0=S\) et des fibrations élémentaires 
+\(f_i:X_i\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{i-1}\), \(i=1,\dotsc,n\). On peut montrer <span class="cite">[<a class="cite-src" id="sga4-cite-3" href="#sga4">2</a>]</span> que si 
+\(X\) est un schéma lisse sur un corps algébriquement clos \(k\) tout point 
+rationnel de \(X\) possède un voisinage ouvert qui est un bon voisinage 
+(relatif à \(\operatorname{Spec}(K)\)).</p>
+<h3 id="I:3-4-3">3.4.3 </h3>
+<p>On peut dévisser un morphisme propre \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) de la façon suivante. 
+D'après le lemme de Chow, il existe un diagramme commutatif</p>
+<div class="displaymath" id="disp-I:3-25">
+\[
+\xymatrix{
+  X \ar[dr]_-f 
+    &amp; \overline{X} \ar[l]_-\pi \ar[d]^-{\overline{f}}\\
+  &amp; S
+}
+\]
+</div>
+<p>où \(\pi\) et \(\overline{f}\) sont des morphismes projectifs, \(\pi\) étant de plus un 
+isomorphisme au-dessus d'un ouvert dense de \(X\). Localement sur \(S\), \(\overline{X}\) 
+est un sous-schéma fermé d'un espace projectif type \(\mathbb{P}_S^n\).</p>
+<p>On dévisse ce dernier en considérant la projection 
+\(\varphi:\mathbb{P}_S^n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathbb{P}_S^1\) qui envoie le point de coordonnées homogènes 
+\((x_0,x_1,\dotsc,x_n)\) sur \((x_0,x_1)\). C'est une application rationnelle 
+définie en dehors du fermé \(Y\simeq \mathbb{P}_S^{n-2}\) de \(\mathbb{P}_S^n\) d'équations 
+homogènes \(x_0=x_1=0\). Soit \(u:P\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{P}_S^n\) l'éclatement à centre 
+\(Y\); les fibres de \(u\) soit de dimension \(\leqslant 1\). De plus il existe un 
+morphisme naturel \(v:P\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{P}_S^1\) qui prolonge l'application rationnelle 
+\(\varphi\) et \(v\) fait de \(P\) un \(\mathbb{P}_S^1\)-schéma localement isomorphe à 
+l'espace projectif type \(\mathbb{P}^{n-1}\) que l'on peut à son tour projeter sur un 
+\(\mathbb{P}^1\), etc.</p>
+<h3 id="I:3-4-4">3.4.4 </h3>
+<p>On peut balayer une variété projective et lisse \(X\) par un <em>pinceau de 
+Lefschetz</em>. L'éclaté \(\widetilde X\) de l'intersection de l'axe du pinceau 
+avec \(X\) se projette sur \(\mathbb{P}^1\) et les fibres de cette projection sont les 
+sections hyperplans de \(X\) par les hyperplans du pinceau.</p>
+<nav class="pager"><span><a href="I_2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="I_4.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#I:3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

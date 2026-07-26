@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 4. Topologies et faisceaux — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé IV, 4. Topologies et faisceaux. La notion de crible , et la présentation de la notion de topologie ( 4.2.1 ) adoptée ici, (plus intrinsèque et plus commode à bien des égards que celle par familles couvrantes de…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/IV-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 4. Topologies et faisceaux — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé IV, 4. Topologies et faisceaux. La notion de crible , et la présentation de la notion de topologie ( 4.2.1 ) adoptée ici, (plus intrinsèque et plus commode à bien des égards que celle par familles couvrantes de…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 4. Topologies et faisceaux — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/IV-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure (*)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.4">4. Topologies et faisceaux</h2>
+<p>La notion de <em>crible</em>, et la présentation de la notion de topologie (<a class="ref" href="#IV.4.2.1">4.2.1</a>) adoptée ici,
+(plus intrinsèque et plus commode à bien des égards que celle par familles couvrantes
+de [MA]), sont dus à J. GIRAUD [AS].</p>
+<h3 id="IV.4.1">4.1. Cribles</h3>
+<div class="thm thm-remark definition" id="IV.4.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p>On appelle <em>crible</em> de la catégorie \(\mathscr{C}\) un sous-foncteur C du foncteur
+final \(\underline{e} : \mathscr{C}^{\circ} \to (\mathrm{Ens})\).</p>
+<p>A tout crible C de \(\mathscr{C}\) on associe l'ensemble E(C) des objets X de \(\mathscr{C}\) tels que
+\(C(X) \neq \varnothing\), c'est-à-dire tels que le morphisme structural \(X \to \underline{e}\) se factorise par C. On
+a donc les équivalences
+\[
+(+) \qquad \begin{cases} X \in E(C) \iff C(X) = \underline{e}(X) = \{\varnothing\}. \\ X \notin E(C) \iff C(X) = \varnothing. \end{cases}
+\]
+L'ensemble E(C) jouit de la propriété suivante :</p>
+<p>\[
+(++) \qquad \text{Si } X \in E(C) \text{ et si } \mathrm{Hom}(Y,X) \neq \varnothing, \text{ alors } Y \in E(C).
+\]</p>
+<p>Réciproquement, si E est un sous-ensemble de \(\mathrm{Ob}\,\mathscr{C}\) jouissant de la propriété (++),
+alors E s'écrit de manière unique sous la forme E(C) et C est défini par les formules
+(+). Il y a donc correspondance biunivoque entre les cribles de \(\mathscr{C}\) et les sous-ensembles
+de \(\mathrm{Ob}\,\mathscr{C}\) vérifiant la condition (++). Par <em>abus de langage</em>, nous dirons parfois que
+l'ensemble E(C) est un crible de \(\mathscr{C}\).</p>
+<p>Si on munit l'ensemble \(\mathrm{Ob}\,\mathscr{C}\) de sa structure de préordre naturelle, (Y dominant X
+s'il existe une flèche de Y dans X), les ensembles E(C) sont donc les sous-ensembles de
+\(\mathrm{Ob}\,\mathscr{C}\) qui contiennent tout majorant d'un de leurs éléments. L'ensemble des cribles de
+\(\mathscr{C}\) est muni d'une structure d'ordre ; on dira que C est <em>plus fin</em> que C' si \(C \subset C'\), ou,
+ce qui revient au même \(E(C) \subset E(C')\). On a \(E(C) \cap E(C') = E(C \times C')\) et l'ensemble
+des cribles de \(\mathscr{C}\) est <em>filtrant</em>.</p>
+<p>Tout sous-ensemble E de \(\mathrm{Ob}\,\widehat{\mathscr{C}}\), par exemple un sous-ensemble de \(\mathrm{Ob}\,\mathscr{C}\) définit un
+crible C(E) : l'ensemble des \(X \in \mathrm{Ob}\,\mathscr{C}\), tels que \(F(X) \neq \varnothing\) pour au moins un \(F \in E\)
+vérifie la condition (++) et définit le crible cherché.</p>
+<p>Ce crible peut aussi être défini comme l'<em>image</em> de la famille de morphismes
+\(\{F \to \underline{e}, F \in E\}\) au sens de la définition suivante :</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.1.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.1.2</span></div>
+  <div class="thm-body"><p>Soit \(\{F_i \to F\}\) une famille de morphismes de \(\widehat{\mathscr{C}}\) de même but F.
+On appelle <em>image</em> de cette famille le sous-foncteur de F défini par
+\[
+S \rightsquigarrow \bigcup_i \mathrm{Im}\,F_i(S) \subset F(S).
+\]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span></div>
+  <div class="thm-body"><p>La formation de l'image commute à l'extension de la base : dans
+les notations précédentes, désignons par I l'image de la famille \(\{F_i \to F\}\) ; pour tout
+morphisme \(G \to F\) de \(\widehat{\mathscr{C}}\), l'image de la famille de morphismes \(\{F_i \times_F G \to G\}\) est le
+sous-foncteur \(I \times_F G\) de G.</p></div>
+</div>
+<p>Si C est un crible de \(\mathscr{C}\) et E un sous-ensemble de \(\mathrm{Ob}\,\mathscr{C}\) tel que \(C(E) = C\), on dit
+que E est une <em>base</em> de C. Tout crible C possède une base, par exemple l'ensemble
+E(C). Nous nous proposons de décrire l'ensemble Hom(C,F), où C est un crible de \(\mathscr{C}\)
+et F un objet de \(\widehat{\mathscr{C}}\), à l'aide d'une base de C.</p>
+<p>Soit \(\{S_i\}\) une base du crible C, pour chaque couple \((i,j)\), on a un diagramme
+\[
+\xymatrix{
+S_i\times S_j \ar[r] \ar[d] &amp; S_i \ar[d] \\
+S_j \ar[r] &amp; \underline{e}
+}
+\]
+d'où un diagramme d'ensembles
+\[
+\xymatrix{ \Gamma(F) = \mathrm{Hom}(\underline{e},F) \ar[r]^-{i} &amp; \prod_i \mathrm{Hom}(S_i,F) \ar@&lt;0.6ex&gt;[r]^-{j_1} \ar@&lt;-0.6ex&gt;[r]_-{j_2} &amp; \prod_{i,j} \mathrm{Hom}(S_i\times S_j,F) }
+\]
+tel que \(j_1 i = j_2 i\). On a donc un morphisme
+\[
+\mathrm{Hom}(\underline{e},F) \longrightarrow \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right).
+\]
+On vérifie immédiatement :</p>
+<div class="thm thm-plain proposition" id="IV.4.1.3.bis">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span></div>
+  <div class="thm-body"><p>On a un isomorphisme fonctoriel en F
+\[
+\mathrm{Hom}(C,F) \xrightarrow{\ \sim\ } \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right),
+\]
+tel que le diagramme
+\[
+\xymatrix{
+\mathrm{Hom}(\underline{e},F) \ar[r] \ar@{=}[d] &amp; \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right) \ar[d]^-{\wr} \\
+\mathrm{Hom}(\underline{e},F) \ar[r] &amp; \mathrm{Hom}(C,F)
+}
+\]
+où la dernière ligne est induite par le morphisme canonique \(C \to \underline{e}\), soit commutatif.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.1.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.1.4</span></div>
+  <div class="thm-body"><p>Supposons que les produits fibrés \(S_i \times S_j\) soient représentables, par
+exemple que les \(S_i\) soient quarrables. On a alors pour tout \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\), un isomorphisme
+\[
+\mathrm{Hom}(C,F) \xrightarrow{\ \sim\ } \mathrm{Ker}\left[\prod_i F(S_i) \rightrightarrows \prod_{i,j} F(S_i\times S_j)\right].
+\]</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.1.5">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.1.5</span></div>
+  <div class="thm-body"><p>Soit R un crible de \(\mathscr{C}\) ; désignons par \(\bar{\mathrm{R}}\) la sous-catégorie pleine
+de \(\mathscr{C}\) dont l'ensemble des objets est E(R) et par
+\[
+i_{\mathrm{R}} : \bar{\mathrm{R}} \longrightarrow \mathscr{C}
+\]
+le foncteur d'inclusion. On a un isomorphisme fonctoriel en \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\)
+\[
+\mathrm{Hom}(R,F) \longrightarrow \Gamma(F \circ i_{\mathrm{R}})
+\]
+tel que le diagramme
+\[
+\xymatrix{
+\mathrm{Hom}(\underline{e},F) \ar[r] \ar[d]_-{\wr} &amp; \mathrm{Hom}(R,F) \ar[d]^-{\wr} \\
+\Gamma(F) \ar[r] &amp; \Gamma(F\circ i_{\mathrm{R}})
+}
+\]
+où la seconde ligne est induite par le foncteur \(i_{\mathrm{R}}\), soit commutatif.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.1.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.1.6</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. On appelle <em>crible</em> de l'objet S de \(\mathscr{C}\) un crible
+de la catégorie \(\mathscr{C}_{/S}\).</p>
+<p>Un crible de S est donc un sous-\(\widehat{\mathscr{C}}\)-objet de S. Il lui correspond canoniquement
+un sous-ensemble de \(\mathrm{Ob}\,\mathscr{C}_{/S}\) contenant la source de toute flèche dont il contient le
+but. Par abus de langage, un tel ensemble sera aussi appelé <em>crible</em> de S.</p></div>
+</div>
+<h3 id="IV.4.2">4.2. Topologies : définitions</h3>
+<div class="thm thm-remark definition" id="IV.4.2.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. On appelle <em>topologie</em> sur \(\mathscr{C}\) la donnée pour
+chaque S de \(\mathscr{C}\) d'un ensemble J(S) de cribles de S, appelés <em>cribles couvrants</em> ou <em>raffi-
+nements</em> de S, donnée vérifiant les axiomes suivants :
+</p>
+<p>(T 1) Pour tout raffinement R de S et tout morphisme \(T \to S\), le crible \(R \times_S T\) de
+T est couvrant (« stabilité par <em>changement de base</em> »).</p>
+<p>(T 2) Si R,C sont deux cribles de S, si R est couvrant et si pour tout \(T \in \mathrm{Ob}\,\mathscr{C}\) et
+tout morphisme \(T \to R\), le crible \(C \times_S T\) de T est couvrant, alors C est un raffinement
+de S.</p>
+<p>(T 3) Si \(C \supset R\) sont deux cribles de S et si R est couvrant, alors C est couvrant.</p>
+<p>(T 4) Pour tout S, S est un raffinement de S.</p>
+<p>On peut reformuler ces axiomes de la manière suivante : pour tout objet F de
+\(\widehat{\mathscr{C}}\), notons J(F) l'ensemble des sous-foncteurs R de F tels que pour tout morphisme
+\(T \to F\) de \(\widehat{\mathscr{C}}\), où T est <em>représentable</em>, \(R \times_F T\), qui est un crible de T, soit <em>couvrant</em>.
+En vertu de (T 1), cette notation est bien compatible avec la précédente. On dira</p></div>
+</div>
+<p>également que \(R \in J(F)\) est un <em>raffinement</em> de F. On vérifie immédiatement que les
+axiomes précédents entraînent les propriétés suivantes :</p>
+<p>(T' 0) Si \(F \supset G\) sont deux objets de \(\widehat{\mathscr{C}}\), et si pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout morphisme
+\(S \to F\), \(G \times_F S \in J(S)\), alors \(G \in J(F)\).</p>
+<p>(T' 1) Si \(G \in J(F)\), et si \(H \to F\) est un morphisme de \(\widehat{\mathscr{C}}\), alors \(G \times_F H \in J(H)\).</p>
+<p>(T' 2) Si \(F \supset G \supset H\) sont trois objets de \(\widehat{\mathscr{C}}\), si \(G \in J(F)\) et \(H \in J(G)\), alors
+\(H \in J(F)\).</p>
+<p>(T' 3) Si \(F \supset G \supset H\) sont trois objets de \(\widehat{\mathscr{C}}\) et si \(H \in J(F)\), alors \(G \in J(F)\).</p>
+<p>(T' 4) Pour tout \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\), \(F \in J(F)\).</p>
+<p>Réciproquement, si on se donne pour tout \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) un ensemble J(F) de sous-
+objets de F vérifiant les propriétés (T' 0) à (T' 4), l'application \(S \mapsto J(S)\) définit une
+topologie sur \(\mathscr{C}\) et les deux constructions précédentes sont inverses l'une de l'autre.</p>
+<p>De (T' 1), (T' 2) et (T' 3) résulte la propriété suivante :</p>
+<p>(T' 5) Si G et H sont deux sous-objets de F, si \(G,H \in J(F)\), alors \(G \cap H \in J(F)\).</p>
+<p>L'ensemble J(H), ordonné par la relation \(\supset\) est donc <em>filtrant</em> ; cette remarque nous
+servira plus tard.</p>
+<h4 id="IV.4.2.2">4.2.2.</h4>
+<p>On dira que la topologie définie par J est <em>plus fine</em> que la topologie définie
+par J' si pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), \(J(S) \supset J'(S)\) (il revient au même de dire que pour tout
+\(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\), \(J(F) \supset J'(F)\)).</p>
+<p>Tout ensemble de topologies sur \(\mathscr{C}\) a une borne <em>inférieure</em> : soit I un ensemble
+d'indice, et pour chaque \(i \in I\), soit \(S \mapsto J_i(S)\) une topologie sur \(\mathscr{C}\). Posons \(J(S) =
+\bigcap_{i \in I} J_i(S)\) ; il est immédiat que l'on a défini ainsi une topologie sur \(\mathscr{C}\), et que c'est
+bien la borne inférieure de l'ensemble donné.</p>
+<p>En particulier, donnons-nous pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), un ensemble E(S) de cribles de
+S. On appelle <em>topologie engendrée</em> par ces ensembles la topologie la moins fine pour
+laquelle les éléments de E(S) soient des raffinements de S pour tout S.</p>
+<div class="thm thm-remark definition" id="IV.4.2.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.3</span></div>
+  <div class="thm-body"><p>Soit \(\{F_i \to F\}\) une famille de morphismes de \(\widehat{\mathscr{C}}\). Soit \(G \subset F\)
+l'image (<a class="ref" href="#IV.4.1.2">4.1.2</a>) de cette famille. La famille est dite <em>couvrante</em> si \(G \in J(F)\).</p>
+<p>Un morphisme est dit <em>couvrant</em> si la famille réduite à ce morphisme est couvrante.</p>
+<p>Cette définition s'applique en particulier à une inclusion : un crible C de S est
+couvrant si et seulement si le morphisme canonique \(C \to S\) est couvrant.</p>
+<p>Les axiomes (T' 0) à (T' 5) entraînent pour les familles couvrantes les propriétés
+suivantes :</p>
+<p>(C 0) Soit \(\{F_i \to F\}\) une famille de morphismes de \(\widehat{\mathscr{C}}\). Si pour tout changement
+de base <em>représentable</em> \(S \to F\), la famille \(\{F_i \times_F S \to S\}\) est couvrante, alors la famille
+initiale l'est aussi.</p>
+<p>(C 1) Pour toute famille couvrante \(\{F_i \to F\}\) et tout morphisme \(G \to F\), la famille
+\(\{F_i \times_F G \to G\}\) est couvrante (« <em>stabilité par changement de base</em> »).</p></div>
+</div>
+<p>(C 2) Si \(\{F_i \to F\}\) est une famille couvrante et si, pour chaque \(i\), \(\{F_{ij} \to F_i\}\) est
+une famille couvrante, alors la famille composée \(\{F_{ij} \to F\}\) est couvrante (« <em>stabilité
+par composition</em> »).</p>
+<p>(C 3) Si \(\{G_j \to F\}\) est une famille couvrante, et si \(\{F_i \to F\}\) est une famille de
+morphismes de but F telle que pour chaque \(j\) il existe un \(i\) tel que \(G_j \to F\) se factorise
+par \(F_i \to F\), alors \(\{F_i \to F\}\) est couvrante (« <em>saturation</em> »).</p>
+<p>(C 4) Toute famille réduite à un isomorphisme est couvrante.</p>
+<p>Noter que (C 2) et (C 3) entraînent aussi :</p>
+<p>(C 5) Si \(\{F_i \to F\}\) est une famille de morphismes de but F telle qu'il existe une
+famille couvrante \(\{G_j \to F\}\) telle que pour tout \(j\) la famille \(\{F_i \times_F G_j \to G_j\}\) soit
+couvrante, alors la famille \(\{F_i \to F\}\) est couvrante (« <em>une famille localement couvrante
+est couvrante</em> »).</p>
+<h4 id="IV.4.2.4">4.2.4.</h4>
+<p>Soit réciproquement \(\mathscr{C}\) une catégorie <em>possédant des produits fibrés</em> et
+donnons-nous pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\) un ensemble de familles de morphismes de
+\(\mathscr{C}\) de but S dites <em>couvrantes</em>, vérifiant les axiomes (C 1) à (C 4) (donc aussi (C 5)
+qui en est une conséquence). Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), soit J(S) l'ensemble des cribles
+de S possédant une base couvrante (ou, ce qui revient au même par (C 3), dont
+toutes les bases sont couvrantes). Alors \(S \mapsto J(S)\) définit une topologie sur \(\mathscr{C}\).
+Les deux constructions précédentes sont inverses l'une de l'autre.</p>
+<p>En fait, dans les applications, il est peu pratique de considérer <em>toutes</em> les familles
+couvrantes, car on possède parfois des descriptions assez simples d'un nombre « suf-
+fisant » de ces familles. Cela conduit à poser la</p>
+<div class="thm thm-remark definition" id="IV.4.2.5">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.5</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. On appelle <em>prétopologie</em> sur \(\mathscr{C}\) la donnée
+pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\) d'un ensemble R(S) de familles de morphismes \(\{S_i \to S\}\) de
+but S dites <em>couvrantes</em> pour la prétopologie envisagée, vérifiant les axiomes suivants :</p>
+<p>(P 1) Pour toute famille \(\{S_i \to S\} \in R(S)\) et tout morphisme \(T \to S\), les produits
+fibrés \(S_i \times_S T\) existent et \(\{S_i \times_S T \to T\} \in R(T)\).</p>
+<p>(P 2) Si \(\{S_i \to S\} \in R(S)\) et si pour chaque \(i\) \(\{T_{ij} \to S_i\} \in R(S_i)\), alors la famille
+composée \(\{T_{ij} \to S\}\) appartient à R(S).</p>
+<p>(P 3) Toute famille réduite à un isomorphisme est couvrante.</p>
+<p>On appelle topologie <em>engendrée</em> par R la topologie la moins fine pour laquelle les
+familles données soient couvrantes.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.6</span></div>
+  <div class="thm-body"><p>Soit pour tout S, J(S) l'ensemble des cribles de S couvrants pour
+la topologie engendrée par la prétopologie R. Soit \(J_R(S)\) la partie de J(S) formée
+des cribles définis par les familles de R(S). Alors \(J_R(S)\) est <em>cofinal</em> dans J(S) : tout
+raffinement de S contient un crible défini par une famille de R(S).</p>
+<p>Soit pour tout S, J'(S) l'ensemble des cribles de S contenant un crible de \(J_R(S)\).
+On a évidemment \(J'(S) \subset J(S)\). Pour montrer que \(J(S) = J'(S)\), il suffit de montrer
+que les J'(S) font une topologie sur \(\mathscr{C}\), c'est-à-dire vérifient les axiomes (T 1) à (T 4).
+Or (T 1), (T 3), (T 4) sont évidemment vérifiés. Il reste à vérifier (T 2). Soit donc
+R un élément de J'(S) et C un sous-crible de R ; on suppose que pour tout \(T \to R\),
+\(C \times_R T\) est dans J'(T) et il faut prouver que \(C \in J'(S)\). Par définition de J', R contient
+un raffinement R' défini par une famille \(\{S_i \to S\} \in R(S)\). Comme on a vérifié (T
+3), il suffit de prouver que \(R' \cap C \in J'(S)\), on peut donc supposer que \(R = R'\). Par
+hypothèse, pour tout \(i\), \(C \times_S S_i \in J'(S_i)\) ; il existe donc pour chaque \(i\) une famille
+couvrante \(\{T_{ij} \to S_i\} \in R(S_i)\) telle que \(T_{ij} \to S_i\) se factorise par \(C \times_S S_i \to S_i\). Le
+morphisme \(T_{ij} \to S\) se factorise donc par \(C \to S\), ce qui montre que C contient le
+crible défini par la famille composée \(\{T_{ij} \to S\}\) et on a terminé par (P 2).</p>
+<p>Les axiomes (P 1) à (P 3) sont ceux de [MA]. Etant donné l'intérêt pratique des pré-
+topologies, nous interpréterons chaque résultat important à l'aide d'une prétopologie
+définissant la topologie donnée.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.2.7">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.2.7</span></div>
+  <div class="thm-body"><p>On peut introduire une notion un peu plus générale : on donne
+pour chaque S un ensemble de familles couvrantes vérifiant (P 1), (P 3) et la proposi-
+tion <a class="ref" href="#IV.4.2.6">4.2.6</a>. Ceci se présente en particulier, lorsque les familles données vérifient (P 1),
+(P 3) et (C 5). Le lecteur pourra consulter [D].</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.2.8">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.2.8</span></div>
+  <div class="thm-body"><p>Soit S un objet de \(\mathscr{C}\). Soit \(\mathscr{P}(S')\) une relation faisant intervenir
+un argument \(S' \in \mathrm{Ob}\,\mathscr{C}_{/S}\). On suppose que \(\mathrm{Hom}(S'',S') \neq \varnothing\) entraîne \(\mathscr{P}(S') \Rightarrow \mathscr{P}(S'')\).
+On dit que \(\mathscr{P}\) est vrai <em>localement sur</em> S si les conditions équivalentes suivantes sont
+vérifiées :</p>
+<p>(i) L'ensemble des \(S' \to S\) tels que \(\mathscr{P}(S')\) soit vrai est un raffinement de S</p>
+<p>(ii) Il existe un raffinement de S tel que \(\mathscr{P}(S')\) soit vrai pour tout S' de ce raffine-
+ment.</p>
+<p>(iii) (Si la topologie donnée est définie par une prétopologie). Il existe une famille
+couvrante pour cette prétopologie telle que \(\mathscr{P}(S')\) soit vrai pour tout S' de cette
+famille.</p></div>
+</div>
+<div class="thm thm-remark exemple" id="IV.4.2.9">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">4.2.9</span></div>
+  <div class="thm-body"><p>Soit \(f : X \to Y\) un S-morphisme. On dira que \(f\) est <em>localement un
+isomorphisme</em> s'il existe une famille couvrante \(\{S_i \to S\}\) telle que pour tout \(i\), \(f \times_S S_i\)
+soit un isomorphisme. Il revient au même d'exiger qu'il existe un raffinement R de S
+tel que pour tout \(T \to R\), \(X(T) \to Y(T)\) soit un isomorphisme.</p>
+<p>On verra dans la suite bien d'autres exemples de langage « local ».</p></div>
+</div>
+<h3 id="IV.4.3">4.3. Préfaisceaux, faisceaux, faisceau associé à un préfaisceau</h3>
+<div class="thm thm-remark definition" id="IV.4.3.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. On appelle <em>préfaisceau</em> d'ensembles sur \(\mathscr{C}\)
+tout foncteur contravariant de \(\mathscr{C}\) dans la catégorie des ensembles. La catégorie
+\(\widehat{\mathscr{C}} = \mathrm{Hom}(\mathscr{C}^{\circ},(\mathrm{Ens}))\) est appelée <em>catégorie des préfaisceaux</em> sur \(\mathscr{C}\). Si \(\mathscr{C}\) est munie
+d'une topologie, on dit que le préfaisceau P est <em>séparé</em> (resp. est un <em>faisceau</em>) si pour tout
+\(S \in \mathrm{Ob}\,\mathscr{C}\) et tout \(R \in J(S)\), l'application canonique
+\[
+(+) \qquad P(S) = \mathrm{Hom}(S,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+est <em>injective</em> (resp. <em>bijective</em>). On appelle <em>catégorie des faisceaux</em> et on note \(\widetilde{\mathscr{C}}\) la sous-
+catégorie pleine de \(\widehat{\mathscr{C}}\) dont les objets sont les faisceaux.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.2</span></div>
+  <div class="thm-body"><p>Soit P un préfaisceau séparé (resp. un faisceau). Pour tout fonc-
+teur \(H \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) et tout \(R \in J(H)\) ; l'application canonique
+\[
+(+) \qquad \mathrm{Hom}(H,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+est injective (resp. bijective).</p>
+<p>Soient en effet P un préfaisceau séparé, H un préfaisceau, \(R \in J(H)\), \(u,v : H \to P\)
+tels que \(uj = vj\) (voir diagramme). Pour tout \(f : S \to H\), \(S \in \mathrm{Ob}\,\mathscr{C}\), \(R \times_H S\) est un
+raffinement de S et \(ufj_S = vfj_S\). Comme P est séparé, on en tire \(uf = vf\). Ceci étant
+vrai pour tout S représentable, on a \(u = v\).
+\[
+\xymatrix{
+R \ar[r]^-{j} \ar[d] &amp; H \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; P \\
+R\underset{H}{\times}S \ar[r]_-{j_S} \ar[ur] &amp; S \ar[u]_-{f} &amp;
+}
+\qquad
+\xymatrix{
+R\underset{H}{\times}S \ar[r]^-{f_R} \ar[d]_-{j_S} &amp; R \ar[r]^-{g} \ar[d]^-{j} &amp; P \\
+S \ar[r]_-{f} \ar@/_1.2pc/[urr]_-{h} &amp; H \ar@{--&gt;}[ur] &amp;
+}
+\]</p>
+<p>Supposons maintenant que P soit un faisceau. Soit \(g : R \to P\), montrons qu'il se
+factorise par H. Pour tout \(f : S \to H\), \(S \in \mathrm{Ob}\,\mathscr{C}\), \(g \circ f_R : R \times_F S \to P\) se factorise
+de manière <em>unique</em> par S, donc définit un morphisme \(h : S \to P\), qui est évidemment
+fonctoriel par rapport à \(f\), par unicité.</p>
+<p>On a donc défini pour tout S une application de F(S) dans P(S) fonctorielle en S,
+donc un morphisme de F dans P qui répond bien aux conditions exigées.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.3</span> <span>([AS], 1.3)</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. Soit P un préfaisceau sur \(\mathscr{C}\) ;
+pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), notons J(S) l'ensemble des cribles R de S tels que pour tout
+\(T \to S\), l'application
+\[
+(+) \qquad \mathrm{Hom}(T,P) \longrightarrow \mathrm{Hom}(R\underset{S}{\times}T,P)
+\]
+soit injective (resp. bijective). Alors les J(S) définissent une topologie sur \(\mathscr{C}\), i.e. vé-
+rifient les axiomes (T 1) à (T 4).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.4</span></div>
+  <div class="thm-body"><p>Soit pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), K(S) une famille de cribles vérifiant
+(T 1). Soit P un préfaisceau sur \(\mathscr{C}\). Pour qu'il soit séparé (resp. un faisceau) pour la
+topologie engendrée par les K(S), il faut et il suffit que pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout
+\(R \in K(S)\), l'application canonique
+\[
+(+) \qquad \mathrm{Hom}(S,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+soit injective (resp. bijective).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.5</span></div>
+  <div class="thm-body"><p>Soit pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), R(S) un ensemble de familles de
+morphisme de \(\mathscr{C}\) de but S, vérifiant (P 1) (par exemple définissant une prétopologie).
+Soit P un préfaisceau sur \(\mathscr{C}\). Pour que P soit séparé (resp. un faisceau) pour la
+topologie engendrée par R, il faut et il suffit que pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et toute famille
+\(\{S_i \to S\} \in R(S)\), l'application
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \prod_i \mathrm{P}(S_i)
+\]
+soit injective, (resp. le diagramme
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \prod_i \mathrm{P}(S_i) \rightrightarrows \prod_{i,j} \mathrm{P}(S_i\underset{S}{\times}S_j)
+\]
+soit exact).</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.6">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.6</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{C}\) une catégorie. On appelle <em>topologie canonique</em> sur \(\mathscr{C}\) la to-
+pologie la plus fine pour laquelle tous les foncteurs représentables soient des faisceaux.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.7</span></div>
+  <div class="thm-body"><p>Pour qu'un crible R de S soit un raffinement pour la topologie
+canonique, il faut et il suffit que pour tout morphisme \(T \to S\) de \(\mathscr{C}\) et tout \(X \in \mathrm{Ob}\,\mathscr{C}\),
+l'application canonique
+\[
+\mathrm{Hom}(T,X) \longrightarrow \mathrm{Hom}(R\underset{S}{\times}T,X)
+\]
+soit bijective.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.8">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.8</span></div>
+  <div class="thm-body"><p>Un crible couvrant pour la topologie canonique sera dit <em>crible
+épimorphique effectif universel</em>.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.9</span></div>
+  <div class="thm-body"><p>Une famille épimorphique effective universelle définit un crible
+épimorphique effectif universel. Réciproquement, toute famille <em>quarrable</em> définissant
+un crible épimorphique effectif universel est épimorphique effective universelle.</p></div>
+</div>
+<p>Passons maintenant à la construction du <em>faisceau associé</em>. Soient P un préfaisceau
+et S un objet de \(\mathscr{C}\). Si \(R \supset R'\) sont deux raffinements de S, on a un diagramme
+\[
+\xymatrix{
+\mathrm{Hom}(S,P) \ar[r] &amp; \mathrm{Hom}(R,P) \ar[d] \\
+&amp; \mathrm{Hom}(R',P)
+}
+\]</p>
+<p>L'ensemble ordonné J(S) est filtrant comme on l'a déjà remarqué. Comme S est un
+élément de J(S), on a un morphisme évident
+\[
+\mathrm{Hom}(S,P) \longrightarrow \varinjlim_{R\in J(S)} \mathrm{Hom}(R,P).
+\]</p>
+<p>On pose \(\overset{\circ}{\mathrm{H}}^0(S,P) = \varinjlim_{R \in J(S)} \mathrm{Hom}(R,P)\). On vérifie que \(\overset{\circ}{\mathrm{H}}^0(S,P)\) dépend fonctoriel-
+lement de S, donc définit un foncteur LP par
+\[
+(++) \qquad \mathrm{Hom}(S,\mathrm{LP}) = \overset{\circ}{\mathrm{H}}^0(S,P) = \varinjlim_{R\in J(S)} \mathrm{Hom}(R,P).
+\]</p>
+<p>On a par construction des morphismes
+\[
+\ell_{\mathrm{P}} : \mathrm{P} \longrightarrow \mathrm{LP}
+\]
+\[
+z_{\mathrm{R}} : \mathrm{Hom}(R,P) \to \mathrm{Hom}(S,\mathrm{LP}).
+\]</p>
+<div class="thm thm-plain lemme" id="IV.4.3.10">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.3.10</span></div>
+  <div class="thm-body"><p>(i) <em>Pour tout raffinement</em> R <em>de</em> S <em>et tout</em> \(u : R \to P\), <em>le diagramme</em>
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d]_-{u} &amp; \mathrm{LP} \ar[d]^-{z_{\mathrm{R}}(u)} \\
+R \ar[r]_-{i_{\mathrm{R}}} &amp; S
+}
+\]
+<em>est commutatif.</em></p>
+<p>(ii) <em>Pour tout morphisme</em> \(S \xrightarrow{\ v\ } \mathrm{LP}\), <em>il existe un raffinement</em> \(h\) <em>de</em> S <em>et un morphisme</em>
+\(u : R \to P\) <em>avec</em> \(v = z_{\mathrm{R}}(u)\).</p>
+<p>(iii) <em>Soit</em> Q <em>un foncteur et</em> \(u,v : Q \to P\) <em>tels que</em> \(\ell_{\mathrm{P}}u = \ell_{\mathrm{P}}v\). <em>Alors le noyau du
+couple</em> \((u,v)\) <em>est un raffinement de</em> Q.</p>
+<p>(iv) <em>Soient</em> \(u : R \to P\) <em>et</em> \(u' : R' \to P\) ; <em>pour que</em> \(z_{\mathrm{R}}(u) = z_{\mathrm{R}'}(u')\), <em>il faut et il suffit
+qu'il existe un raffinement</em> \(R'' \subset R \cap R'\) <em>de</em> S <em>tel que</em> \(u\) <em>et</em> \(u'\) <em>coïncident sur</em> \(R''\).</p>
+<p><em>Démonstration (i)</em> : Il faut vérifier que \(z_{\mathrm{R}}(u)i_{\mathrm{R}} = \ell_{\mathrm{P}}u\). Pour cela, il suffit de vérifier
+que les composés de ces deux morphismes avec tout morphisme \(T \xrightarrow{\ g\ } R\), où T est
+représentable, sont égaux. Or considérons \(f = i_{\mathrm{R}}g\) et le produit fibré \(R' = R \times_S T\).
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d]_-{u} &amp; \mathrm{LP} \\
+R \ar[r]^-{i_{\mathrm{R}}} &amp; S \\
+R' \ar[u]^-{p} \ar[r]_-{i_{\mathrm{R}'}}^-{\sim} &amp; T \ar[u]_-{f} \ar[ul]_-{g}
+}
+\]</p>
+<p>Par définition de \(\ell_{\mathrm{P}}\), \(\ell_{\mathrm{P}}ug = z_{\mathrm{R}}(u)f\) (c'est le cas particulier de ce qu'on cherche à
+démontrer dans lequel \(i_{\mathrm{R}}\) est un isomorphisme), or \(z_{\mathrm{R}}(u)f = z_{\mathrm{R}}(u)i_{\mathrm{R}}g\).</p>
+<p>(ii) et (iv) ne font que traduire la définition de Hom(S,LP) comme limite inductive.</p>
+<p>(iii) : Si K désigne le noyau du couple \((u,v)\), pour chaque morphisme \(f : S \to Q\)
+où S est représentable, \(K \times_Q S\) majore le noyau du couple de flèches \(uf,vf : S \to P\).
+On est donc ramené à démontrer l'assertion dans le cas où \(Q = S\) est représentable.
+Mais en ce cas, il résulte de (ii) et (iv) que K contient un raffinement de S donc est
+un raffinement de S.</p>
+<p>On vérifie enfin que \(P \mapsto \mathrm{LP}\) définit un foncteur
+\[
+\mathrm{L} : \widehat{\mathscr{C}} \longrightarrow \widehat{\mathscr{C}}
+\]
+et \(P \mapsto \ell_{\mathrm{P}}\) un morphisme de foncteurs
+\[
+\ell : \mathrm{Id}_{\widehat{\mathscr{C}}} \longrightarrow \mathrm{L}.
+\]
+Enonçons maintenant le résultat essentiel :</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.11</span></div>
+  <div class="thm-body"><p>(i) <em>Si</em> P <em>est un préfaisceau quelconque,</em> LP <em>est séparé et</em> \(\ell_{\mathrm{P}} :
+\mathrm{P} \to \mathrm{LP}\) <em>est couvrant</em> (<a class="ref" href="#IV.4.2.3">4.2.3</a>).</p>
+<p>(ii) <em>Si</em> P <em>est un faisceau,</em> \(\mathrm{P} \to \mathrm{LP}\) <em>est un isomorphisme.</em></p>
+<p>(iii) <em>Pour tout préfaisceau</em> P <em>et tout préfaisceau séparé</em> (resp. faisceau) F, <em>l'appli-
+cation</em>
+\[
+\mathrm{Hom}(\ell_{\mathrm{P}},F) : \mathrm{Hom}(\mathrm{LP},F) \to \mathrm{Hom}(P,F)
+\]
+<em>est injective</em> (resp. bijective).</p>
+<p>(iv) <em>Si</em> P <em>est séparé,</em> \(\ell_{\mathrm{P}} : \mathrm{P} \to \mathrm{LP}\) <em>est un monomorphisme couvrant</em> (<em>donc</em> P <em>est un
+crible de</em> LP), <em>et</em> LP <em>est un faisceau.</em></p>
+<p><em>Démonstration</em> : (i) Il est d'abord clair que \(\mathrm{P} \to \mathrm{LP}\) est couvrant ; en effet, pour tout
+\(S \to \mathrm{LP}\), le morphisme obtenu par changement de base \(\mathrm{P} \times_{\mathrm{LP}} S \to S\) est majoré par
+le morphisme d'inclusion d'un crible de S (par <a class="ref" href="#IV.4.3.10">4.3.10</a> (i) et (ii)), donc est couvrant.
+Si d'autre part deux morphismes \(S \xrightarrow{\ v_1,v_2\ } \mathrm{LP}\) induisent le même morphisme d'un
+raffinement R de S, montrons qu'ils sont égaux. Il existe des raffinements \(R_i\), \(i = 1,2\),
+et des morphismes \(u_i : R_i \to P\) tels que \(z_{R_i}(u_i) = v_i\). En prenant R assez petit, on
+peut supposer que \(R_1 = R_2 = R\). Il résulte alors du diagramme commutatif de <a class="ref" href="#IV.4.3.10">4.3.10</a>
+(i) que \(\ell_{\mathrm{P}}u_1 = \ell_{\mathrm{P}}u_2\). D'après loc. cit. (ii), \(u_1\) et \(u_2\) coïncident donc sur un raffinement
+de R, donc un raffinement de S, ce qui entraîne que \(z_{\mathrm{R}}(u_1) = z_{\mathrm{R}}(u_2)\), par loc. cit. (iv).</p>
+<p>(ii) est clair, car si P est un faisceau, \(\mathrm{Hom}(S,P) \to \mathrm{Hom}(R,P)\) est déjà un isomor-
+phisme pour tout raffinement R de S.</p>
+<p>(iii) Soient \(u\) et \(v\) deux morphismes \(\mathrm{LP} \to F\) tels que \(u\ell_{\mathrm{P}} = v\ell_{\mathrm{P}}\). Pour montrer
+\(u = v\), il suffit de voir que \(uf = vf\) pour tout \(f : S \to \mathrm{LP}\) où S est représentable. Or
+il existe un raffinement R de S et un morphisme \(g : R \to P\) avec \(f = z_{\mathrm{R}}(g)\). Alors \(uf\)
+et \(vf\) coïncident sur R avec \(u\ell_{\mathrm{P}}g = v\ell_{\mathrm{P}}g\), donc coïncident sur R. Si F est séparé, on a
+donc \(uf = vf\). Supposons maintenant que F soit un faisceau ; on a alors le diagramme
+commutatif
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d] &amp; \mathrm{LP} \\
+F \ar[r]_-{\sim} &amp; \mathrm{LF} \ar[u]
+}
+\]
+qui montre que \(\mathrm{Hom}(\ell_{\mathrm{P}},F)\) est surjectif.</p>
+<p>(iv) Montrons que si P est séparé, \(\mathrm{P} \to \mathrm{LP}\) est un monomorphisme. Pour cela, il
+suffit de voir que pour tout couple de morphismes \(u,v : S \to P\) (où S est représentable)
+tels que \(\ell_{\mathrm{P}}u = \ell_{\mathrm{P}}v\) on a \(u = v\). Or loc. cit. (iii) montre que \(u\) et \(v\) coïncident sur un
+raffinement de S, donc coïncident car P est séparé. Montrons enfin que LP est un
+faisceau. Comme on sait déjà par (i) que c'est un préfaisceau séparé, il suffit de voir
+que pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), tout raffinement R de S et tout morphisme \(h : R \to \mathrm{LP}\), il
+existe un morphisme \(u : S \to \mathrm{LP}\) avec \(ui_{\mathrm{R}} = h\). Or \(R' = P \times_{\mathrm{LP}} R\) est un raffinement de
+R, car P est un raffinement de LP, donc R' est un raffinement de S. Posons \(u = z_{\mathrm{R}'}(h')\).
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} &amp; \mathrm{LP} \\
+R' \ar[u]^-{h'} \ar[r]_-{j} &amp; R \ar[u]_-{h} \ar[r]_-{i_{\mathrm{R}}} &amp; S \ar[ul]_-{u}
+}
+\]
+On a \(ui_{\mathrm{R}'} = \ell_{\mathrm{P}}h' = hj\), d'où \(ui_{\mathrm{R}}j = hj\). Comme R' est un raffinement de R et comme
+LP est séparé, <a class="ref" href="#IV.4.3.2">4.3.2</a> montre que \(ui_{\mathrm{R}} = h\),</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.12">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3.12</span></div>
+  <div class="thm-body"><p>Soient F un faisceau et R un sous-\(\widehat{\mathscr{C}}\)-objet de F. Alors R est un
+raffinement de F si et seulement si on a un diagramme commutatif
+\[
+\xymatrix{
+R \ar@{^{(}-&gt;}[r] \ar[d]_-{\ell_{\mathrm{R}}} &amp; F \\
+\mathrm{LR} \ar[ur]_-{\simeq} &amp;
+}
+\]</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.3.13">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.3.13</span></div>
+  <div class="thm-body"><p>Si J'(S) est un sous-ensemble cofinal de J(S), on a
+\[
+\mathrm{Hom}(S,\mathrm{LP}) = \varinjlim_{R\in J'(S)} \mathrm{Hom}(R,P).
+\]
+En particulier, soit \(S \mapsto R(S)\) une prétopologie engendrant la topologie donnée. Le
+foncteur L peut se décrire à l'aide des familles couvrantes éléments de R(S). En expli-
+citant la formule ci-dessus, on retrouve la construction de [MA].</p>
+<p>Notons \(i\) le foncteur d'inclusion \(\widetilde{\mathscr{C}} \to \widehat{\mathscr{C}}\). De la proposition <a class="ref" href="#IV.4.3.11">4.3.11</a> résulte le théorème
+suivant :</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="IV.4.3.14">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.3.14</span></div>
+  <div class="thm-body"><p>Il existe un foncteur unique \(a : \widehat{\mathscr{C}} \to \widetilde{\mathscr{C}}\) tel que le diagramme
+suivant soit commutatif
+\[
+\xymatrix{
+\widehat{\mathscr{C}} \ar[r]^-{\mathrm{L}} \ar[d]_-{a} &amp; \widehat{\mathscr{C}} \ar[d]^-{\mathrm{L}} \\
+\widetilde{\mathscr{C}} \ar[r]_-{i} &amp; \widehat{\mathscr{C}}
+}
+\]
+<em>i.e.</em> pour tout préfaisceau P, \(\mathrm{L}(\mathrm{L}(\mathrm{P}))\) est un faisceau. Les foncteurs \(i\) et \(a\) sont adjoints
+l'un de l'autre : pour tout préfaisceau P et tout faisceau F on a un isomorphisme
+fonctoriel en P et F
+
+\[
+\mathrm{Hom}_{\widehat{\mathscr{C}}}(\mathrm{P},i(\mathrm{F})) \simeq \mathrm{Hom}_{\widetilde{\mathscr{C}}}(a(\mathrm{P}),\mathrm{F}),
+\]
+c'est-à-dire
+\[
+\mathrm{Hom}(\mathrm{P},\mathrm{F}) \simeq \mathrm{Hom}(a(\mathrm{P}),\mathrm{F}).
+\]</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.15">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.15</span></div>
+  <div class="thm-body"><p>Le faisceau \(a(P)\) est dit <em>associé</em> au préfaisceau P.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.3.16">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.3.16</span></div>
+  <div class="thm-body"><p>Comme le foncteur L est construit à l'aide de limites projectives
+et de limites inductives filtrantes, il <em>commute</em> aux <em>limites projectives finies</em>.</p>
+<p>De plus, si on identifie \(\mathrm{L}(\mathrm{P}\times\mathrm{P})\) à \(\mathrm{LP}\times\mathrm{LP}\), le morphisme \(\ell_{\mathrm{P}\times\mathrm{P}}\) s'identifie à
+\(\ell_{\mathrm{P}}\times\ell_{\mathrm{P}}\). Il en résulte par exemple que si P est un préfaisceau en groupes, LP est aussi
+muni canoniquement d'une structure de préfaisceau en groupes et le morphisme canonique
+\(\mathrm{P} \to \mathrm{LP}\) est un morphisme de groupes. Il en est de même pour le foncteur \(a\), ce qui
+montre que si P est un préfaisceau en groupes et F un faisceau en groupes, on a un
+isomorphisme
+\[
+\mathrm{Hom}_{\widehat{\mathscr{C}}\text{-gr.}}(\mathrm{P},i(\mathrm{F})) \simeq \mathrm{Hom}_{\widetilde{\mathscr{C}}\text{-gr.}}(a(\mathrm{P}),\mathrm{F}).
+\]</p>
+<p>Voir [D] pour plus de détails.</p></div>
+</div>
+<h4 id="IV.4.3.17">4.3.17.</h4>
+<p>Si \(\mathscr{V}\) est une catégorie quelconque, on appelle <em>préfaisceau sur</em> \(\mathscr{C}\) à
+valeurs dans \(\mathscr{V}\) un foncteur contravariant de \(\mathscr{C}\) dans \(\mathscr{V}\). Pour définir les faisceaux à
+valeurs dans \(\mathscr{V}\), il nous faut d'abord rappeler la définition de la <em>limite projective</em> d'un
+foncteur. Si \(\mathscr{R}\) et \(\mathscr{V}\) sont deux catégories, et
+\[
+F : \mathscr{R}^{\circ} \longrightarrow \mathscr{V}
+\]
+un foncteur contravariant de \(\mathscr{R}\) dans \(\mathscr{V}\), on note \(\varprojlim F\) l'objet de \(\widehat{\mathscr{V}}\) défini de la manière
+suivante :
+\[
+\varprojlim F(X) = \mathrm{Hom}_{\widehat{\mathscr{V}}}(X,\varprojlim F) = \varprojlim_{U \in \mathrm{Ob}\,\mathscr{R}} \mathrm{Hom}_{\mathscr{V}}(F(U),X) = \mathrm{Hom}(c_X,F),
+\]
+où X est un objet variable de \(\mathscr{R}\), où \(c_X\) dénote le foncteur contravariant de \(\mathscr{R}\) dans
+\(\mathscr{V}\) qui envoie chaque objet de \(\mathscr{R}\) sur X et chaque flèche de \(\mathscr{R}\) sur \(\mathrm{id}_X\), et où le dernier
+Hom est pris dans la catégorie \(\mathbf{Hom}(\mathscr{R}^{\circ},\mathscr{V})\). Si \(\mathscr{R}\) possède un objet final \(\underline{e}_{\mathscr{R}}\), on
+a \(\varprojlim F = F(\underline{e}_{\mathscr{R}})\). Si \(\mathscr{V}\) est la catégorie des ensembles, le foncteur \(\varprojlim\) s'identifie au
+foncteur \(\Gamma\).</p>
+<p>Si S est un objet de \(\mathscr{C}\) et R un crible de S, notons \(\mathscr{R}\) la sous-catégorie pleine de
+\(\mathscr{C}_{/S}\) dont l'ensemble d'objets est E(R) et \(i_{\mathrm{R}} : \mathscr{R} \to \mathscr{C}_{/S}\) le foncteur canonique. Si P
+est un préfaisceau sur \(\mathscr{C}\) à valeurs dans \(\mathscr{V}\), il définit un foncteur \(\mathrm{P}_{\mathrm{S}} : (\mathscr{C}_{/S})^{\circ} \to \mathscr{V}\).
+Le foncteur \(i_{\mathrm{R}}\) induit un morphisme de \(\widehat{\mathscr{V}}\)
+\[
+\mathrm{P}(\mathrm{S}) = \mathrm{P}_{\mathrm{S}}(\mathrm{S}) = \varprojlim \mathrm{P}_{\mathrm{S}} \longrightarrow \varprojlim(\mathrm{P}_{\mathrm{S}} \circ i_{\mathrm{R}}).
+\]
+On note \(\varprojlim_R P\) ce dernier objet de \(\widehat{\mathscr{V}}\). En vertu de <a class="ref" href="#IV.4.1.5">4.1.5</a>, la définition <a class="ref" href="#IV.4.3.1">4.3.1</a> se généralise
+en la</p>
+<div class="thm thm-remark definition" id="IV.4.3.18">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.18</span></div>
+  <div class="thm-body"><p>Le préfaisceau P sur \(\mathscr{C}\) à valeurs dans \(\mathscr{V}\) est dit <em>séparé</em> (resp. un
+<em>faisceau</em>), si pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout \(R \in J(S)\), le morphisme canonique de \(\widehat{\mathscr{V}}\)
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \varprojlim_R P
+\]
+est un monomorphisme (resp. un isomorphisme).</p></div>
+</div>
+<p>Dans le cas où \(\mathscr{V}\) est la catégorie (Gr.) des groupes (où toute autre catégorie d'en-
+sembles munis de structures algébriques définies par limites projectives finies), on
+peut voir (cf. [D]) qu'il y a équivalence entre les notions suivantes : un préfaisceau
+sur \(\mathscr{C}\) à valeurs dans (Gr.) dont le préfaisceau d'ensembles sous-jacent est un fais-
+ceau, et un groupe dans la catégorie des faisceaux d'ensembles. Compte tenu de ces
+identifications nous considèrerons toujours les faisceaux à valeurs dans une catégo-
+rie d'ensembles munis de structures algébriques définies par limites projectives finies,
+comme des faisceaux d'ensemble, munis dans la catégorie \(\widehat{\mathscr{C}}\) de la structure algébrique
+correspondante.</p>
+<h3 id="IV.4.4">4.4. Propriétés d'exactitude de la catégorie des faisceaux</h3>
+<div class="thm thm-plain theoreme" id="IV.4.4.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.4.1</span></div>
+  <div class="thm-body"><p>(i) <em>Les limites projectives quelconques existent dans</em> \(\widehat{\mathscr{C}}\) ; « <em>elles
+se calculent dans</em> \(\widehat{\mathscr{C}}\) », <em>i.e. le foncteur d'inclusion</em> \(i : \widetilde{\mathscr{C}} \to \widehat{\mathscr{C}}\) <em>commute aux limites
+projectives : si</em> \((\mathrm{X}_\alpha)\) <em>est un système projectif de faisceaux, le préfaisceau</em>
+\[
+\varprojlim i(\mathrm{X}_\alpha) : \mathrm{S} \longmapsto \varprojlim \mathrm{X}_\alpha(\mathrm{S})
+\]
+<em>est un faisceau et on a</em> \(i(\varprojlim \mathrm{X}_\alpha) = \varprojlim i(\mathrm{X}_\alpha)\).</p>
+<p>(ii) <em>Les limites inductives quelconques existent dans</em> \(\widetilde{\mathscr{C}}\) : <em>si</em> \((\mathrm{X}_\alpha)\) <em>est un système
+inductif de faisceaux, on a</em>
+\[
+\varinjlim \mathrm{X}_\alpha = a(\varinjlim i(\mathrm{X}_\alpha))
+\]
+<em>où</em> \(\varinjlim i(\mathrm{X}_\alpha)\) <em>est le préfaisceau limite inductive des</em> \(i(\mathrm{X}_\alpha)\) :
+\[
+\varinjlim i(\mathrm{X}_\alpha) : \mathrm{S} \longmapsto \varinjlim \mathrm{X}_\alpha(\mathrm{S}).
+\]</p>
+<p>(iii) <em>Le foncteur</em> \(a : \widehat{\mathscr{C}} \to \widetilde{\mathscr{C}}\) <em>commute aux limites inductives quelconques et aux
+limites projectives finies.</em></p>
+<p>Les assertions (i) et (ii) résultent formellement de la formule d'adjonction (<a class="ref" href="#IV.4.3.14">4.3.14</a>),
+et (iii) a déjà été signalé dans <a class="ref" href="#IV.4.3.16">4.3.16</a>.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.4.2">
+  <div class="thm-head"><span class="thm-name">Scholie</span> <span class="thm-num">4.4.2</span></div>
+  <div class="thm-body"><p>Ce théorème permet d'utiliser la méthode suivante pour démontrer
+dans \(\widetilde{\mathscr{C}}\) une assertion portant simultanément sur des limites inductives quelconques
+et des limites projectives finies (par exemple : « tout épimorphisme est effectif univer-
+sel », cf. plus loin). On commence par démontrer l'assertion correspondante dans la
+catégorie des ensembles, puis on l'étend « argument par argument » à la catégorie des
+préfaisceaux. Ensuite, on utilise le théorème précédent pour passer de la catégorie des
+préfaisceaux à la catégorie des faisceaux. On verra dans la suite bien des exemples de
+cette méthode (<a class="ref" href="#IV.4.4.3">4.4.3</a>, <a class="ref" href="#IV.4.4.6">4.4.6</a>, <a class="ref" href="#IV.4.4.9">4.4.9</a>, etc...).</p>
+<p>Remarquons enfin que les assertions relatives à la catégories des préfaisceaux sont
+formellement des corollaires des assertions relatives à la catégorie des faisceaux. Il
+suffit en effet de prendre comme topologie la topologie la moins fine (« chaotique »)
+c'est-à-dire la topologie définie par \(J(S) = \{S\}\) pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), tout foncteur est
+en effet un faisceau pour cette topologie.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.3</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{F} = \{F_i \to F\}\) une famille de morphismes de faisceaux.
+Les conditions suivantes sont équivalentes :</p>
+<p>(i) \(\mathscr{F}\) <em>est une famille épimorphique.</em></p>
+<p>(ii) \(\mathscr{F}\) <em>est une famille épimorphique effective universelle</em> (<a class="ref" href="#IV.1.13">1.13</a>).</p>
+<p>(iii) \(\mathscr{F}\) <em>est couvrante</em> (<a class="ref" href="#IV.4.2.3">4.2.3</a>).</p>
+<p>(iv) <em>Le faisceau image de</em> \(\mathscr{F}\) (<em>c'est-à-dire le faisceau associé au préfaisceau image
+de</em> \(\mathscr{F}\) (<a class="ref" href="#IV.4.1.2">4.1.2</a>)) <em>est</em> F.</p>
+<p>L'équivalence de (iii) et (iv) résulte de <a class="ref" href="#IV.4.3.12">4.3.12</a>. Les autres équivalences résulteront
+des lemmes suivants.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.4.4</span></div>
+  <div class="thm-body"><p>Soit \(f : X \to Y\) un monomorphisme de faisceaux qui soit un épi-
+morphisme. Alors \(f\) est un isomorphisme.</p>
+<p>Le lemme est d'abord clair dans la catégorie des ensembles. Démontrons le ensuite
+dans la catégorie des préfaisceaux. Considérons le préfaisceau
+\[
+V : S \longmapsto Y(S)\underset{X(S)}{\amalg}Y(S)\ ;
+\]</p>
+<p>c'est la somme amalgamée de Y et de Y au-dessus de X dans la catégorie des pré-
+faisceaux. Si \(X \to Y\) est un épimorphisme de préfaisceaux, le premier morphisme
+coordonnée \(Y \to V\) est un isomorphisme, donc \(Y(S) \to V(S)\) un isomorphisme pour
+chaque S, donc \(X(S) \to Y(S)\) un épimorphisme d'ensembles, ce qui règle la question,
+car c'est d'autre part un monomorphisme.</p>
+<p>Plaçons-nous enfin dans la catégorie des faisceaux. La somme amalgamée Z des <em>fais-
+ceaux</em> Y et Y au-dessus de X est le faisceau associé à V d'après <a class="ref" href="#IV.4.4.1">4.4.1</a>. Or on a le
+triangle commutatif
+\[
+\xymatrix{
+Y \ar[rr] \ar[dr] &amp; &amp; Z \\
+&amp; V \ar[ur] &amp;
+}
+\]</p>
+<p>Si on sait que le préfaisceau V est séparé, on saura que \(V \to Z\) est un monomorphisme
+(<a class="ref" href="#IV.4.3.11">4.3.11</a> (iv)). Comme \(Y \to Z\) est un isomorphisme par hypothèse, \(Y \to V\) le sera
+aussi. Le morphisme \(X \to Y\) sera donc aussi un épimorphisme de préfaisceaux, ce qui
+démontre le lemme, lorsqu'on aura vérifié que V est séparé. Ceci résulte de :</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.4.5</span></div>
+  <div class="thm-body"><p>(i) <em>Le préfaisceau somme directe d'une famille de préfaisceaux sépa-
+rés est séparé.</em></p>
+<p>(ii) <em>Soit</em>
+\[
+\xymatrix{ X \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; Y }
+\]
+<em>une relation d'équivalence dans la catégorie des préfaisceaux. Soit</em> \(w : Y \to Z\) <em>le
+quotient. Si</em> \(u \times v : X \to Y \times Y\) <em>est un monomorphisme, si</em> X <em>est un faisceau et si</em> Y
+<em>est séparé, alors</em> Z <em>est séparé.</em></p>
+<p>(iii) <em>Considérons une somme amalgamée dans la catégorie des préfaisceaux, où</em> \(u\)
+<em>et</em> \(u'\) <em>sont des monomorphismes</em> :
+\[
+\xymatrix{
+&amp; Y \ar[dr]^-{u} &amp; \\
+X \ar[ur]^-{u} \ar[dr]_-{u'} &amp; &amp; V \\
+&amp; Y' \ar[ur]_-{u'} &amp;
+}
+\]</p>
+<p><em>Si</em> Y <em>et</em> Y' <em>sont des préfaisceaux séparés, et</em> X <em>un faisceau, alors</em> V <em>est séparé.</em></p>
+<p>On démontre aussitôt (i) ; (iii) se prouve sans peine, en remarquant que pour tout
+\(S \in \mathrm{Ob}(\mathscr{C})\),
+\[
+\xymatrix{
+&amp; Y(S) \ar[dr] &amp; \\
+X(S) \ar[ur] \ar[dr] &amp; &amp; Z(S) \\
+&amp; Y'(S) \ar[ur] &amp;
+}
+\]
+est une somme amalgamée dans la catégorie des ensembles. Pour prouver (ii), on doit
+prouver que deux morphismes d'un S dans Z coïncidant sur un raffinement R de S sont
+égaux. Or tout morphisme d'un S <em>représentable</em> dans Z se remonte par construction de
+Z en un morphisme de S dans Y. On voit alors aussitôt qu'il suffit de prouver que pour
+tout préfaisceau U et tout couple de morphismes \(f,g : U \to Y\) tels que \(wf = wg\),
+il existe un morphisme <em>unique</em> \(U \to X\) avec \(uf = vg\). Or pour ce faire, il suffit de
+prouver l'assertion correspondante pour les composés de ces morphismes avec tout
+\(T \to U\) où T est représentable ; on peut donc supposer \(U = T\) représentable. Mais le
+diagramme \(X(T) \rightrightarrows Y(T) \to Z(T)\) est un conoyau dans la catégorie des ensembles,
+X(T) étant une relation d'équivalence dans Y(T), ce qui achève la démonstration.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.6">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.4.6</span></div>
+  <div class="thm-body"><p>Une famille couvrante est épimorphique effective universelle.</p>
+<p>Comme la notion de famille couvrante est stable par extension de la base, il suffit
+de montrer que toute famille couvrante est épimorphique effective. Soit donc \(\{F_i \to F\}\)
+une famille couvrante. Considérons le préfaisceau G image de cette famille. On a un
+diagramme
+\[
+\xymatrix{
+F_i \ar[r] &amp; G \ar[rr] \ar[dr] &amp; &amp; F \\
+&amp; &amp; a(G) \ar[ur]_-{\simeq} &amp;
+}
+\]</p>
+<p>La famille de morphismes de préfaisceaux \(\{F_i \to G\}\) est épimorphique effective, car
+c'est une vérification qui se fait argument par argument, et car dans la catégorie
+des ensembles, famille épimorphique effective veut simplement dire famille surjective.
+Comme \(G \to F\) est un monomorphisme, les produits fibrés \(F_i \times_G F_j\) et \(F_i \times_F F_j\) sont
+les mêmes. De plus, pour tout faisceau H, on a
+\[
+\mathrm{Hom}(G,H) \simeq \mathrm{Hom}(F,H).
+\]
+Il en résulte que la famille donnée est bien une famille épimorphique effective de
+<em>faisceaux</em>.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.7">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.4.7</span></div>
+  <div class="thm-body"><p>Toute famille de morphisme de faisceaux \(\{F_i \to F\}\) se factorise en
+une famille couvrante \(\{F_i \to G\}\) et un monomorphisme \(G \to F\).</p>
+<p>Il suffit en effet de prendre pour G le faisceau image de la famille donnée.</p>
+<p><em>Démonstration du théorème</em> : on a vu en <a class="ref" href="#IV.4.4.6">4.4.6</a> que (iii) \(\Rightarrow\) (ii), on a évidemment (ii)
+\(\Rightarrow\) (i). Soit enfin \(\{F_i \to F\}\) une famille épimorphique ; d'après <a class="ref" href="#IV.4.4.7">4.4.7</a>, elle se factorise
+en une famille couvrante suivi d'un monomorphisme. Mais ce dernier étant majoré
+par une famille épimorphique est un épimorphisme, donc un isomorphisme par <a class="ref" href="#IV.4.4.4">4.4.4</a>.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.4.7.bis">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.4.7</span></div>
+  <div class="thm-body"><p>Comme le préfaisceau image de la famille \(\mathscr{F}\) est séparé, la
+construction du faisceau associé montre que les conditions du théorème sont aussi
+équivalentes aux suivantes :</p>
+<p>(v) Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), tout \(f \in F(S)\) est <em>localement</em> dans l'image de \(\mathscr{F}\), c'est-à-
+dire :</p>
+<p>(vi) Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout \(f \in F(S)\), l'ensemble des \(S' \to S\) tels que l'image
+de \(f\) dans \(F(S')\) soit dans l'image d'un des \(F_i(S')\) est un raffinement de S.</p>
+<p>(vii) (Si la topologie est définie par une prétopologie). Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout
+\(f \in F(S)\), il existe une famille \(\{S_j \to S\} \in R(S)\) telle que pour tout \(j\) l'image \(f_j\) de
+\(f\) dans \(F(S_j)\) soit dans l'image de l'un des \(F_i(S_j)\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.4.8">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.4.8</span></div>
+  <div class="thm-body"><p>Si le faisceau F est <em>représentable</em>, les conditions précédentes sont
+aussi équivalentes à</p>
+<p>(viii) L'ensemble des \(T \to F\) (\(T \in \mathrm{Ob}\,\mathscr{C}\)), tels qu'il existe un \(i\) et un diagramme
+commutatif
+\[
+\xymatrix{
+F_i \ar[rr] &amp; &amp; F \\
+&amp; T \ar[ul] \ar[ur] &amp;
+}
+\]
+est un raffinement de F.</p>
+<p>En effet, si (viii) est satisfaite, le préfaisceau image des \(F_i\) majore un raffinement
+de F, ce qui entraîne que la famille est couvrante. Réciproquement, on applique (vi)
+à \(\mathrm{id}_F \in F(F)\).</p>
+<p>Cette condition s'exprime en langage imagé de la manière suivante : localement sur
+F, il existe un \(i\) tel que \(F_i \to F\) possède une section. En particulier un morphisme
+\(G \to F\) où G est un faisceau et F un faisceau <em>représentable</em> sera <em>couvrant</em> si et seulement
+si il possède <em>localement</em> (sur F) une <em>section</em>.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.9</span></div>
+  <div class="thm-body"><p>Toute relation d'équivalence dans \(\widetilde{\mathscr{C}}\) est effective universelle
+(<a class="ref" href="#IV.3.3.3">3.3.3</a>) : soit R une \(\widetilde{\mathscr{C}}\)-relation d'équivalence dans le faisceau X ; alors le faisceau
+associé au préfaisceau séparé
+\[
+i(X)/i(R) : S \longmapsto X(S)/R(S)
+\]
+est un quotient effectif universel de X par R.</p>
+<p>Soit X/R le faisceau quotient de X par R, qui existe par <a class="ref" href="#IV.4.4.1">4.4.1</a> (ii) : \(\mathrm{X/R} =
+a(i(\mathrm{X})/i(\mathrm{R}))\). Il nous faut montrer que \(\mathrm{X} \to \mathrm{X/R}\) est un épimorphisme effectif uni-
+versel, et que le morphisme \(f : R \to X \times_{X/R} X\) est un isomorphisme. La première
+assertion a déjà été démontrée (<a class="ref" href="#IV.4.4.3">4.4.3</a>). Quant à \(f\), il provient par application du fonc-
+teur \(a\) du morphisme \(i(R) \to i(X) \times_{i(X/R)} i(X)\) ou, comme \(i(X)/i(R)\) est séparé (<a class="ref" href="#IV.4.4.5">4.4.5</a>
+(ii)) donc \(i(X)/i(R) \to i(X/R)\) est un monomorphisme, du morphisme canonique
+\(i(R) \to i(X) \times_{i(X)/i(R)} i(R)\).</p>
+<p>On est donc ramené à démontrer la même assertion dans la catégorie des pré-
+faisceaux. Mais \(i(X)/i(R)\) est le préfaisceau \(S \mapsto X(S)/R(S)\) et on est ramené à
+démontrer l'assertion analogue dans la catégorie des ensembles, où elle est immédiate.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.10</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#IV.4.4.9">4.4.9</a>, soit Y un sous-faisceau de X. No-
+tons \(R_Y\) la relation d'équivalence induite dans Y par R. Alors le morphisme canonique
+(<a class="ref" href="#IV.3.1.6">3.1.6</a>)
+\[
+\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} \longrightarrow \mathrm{X}/\mathrm{R}
+\]
+est un <em>monomorphisme</em> : il identifie \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) à un sous-faisceau de X/R, qui est le
+faisceau-image du morphisme composé
+\[
+\mathrm{Y} \longrightarrow \mathrm{X} \longrightarrow \mathrm{X}/\mathrm{R}.
+\]</p>
+<p>Le morphisme de préfaisceaux
+\[
+i(\mathrm{Y})/i(\mathrm{R}_{\mathrm{Y}}) = i(\mathrm{X})/i(\mathrm{R})_{i(\mathrm{Y})} \longrightarrow i(\mathrm{X})/i(\mathrm{R})
+\]
+est un monomorphisme. Comme le foncteur \(a\) est exact à gauche (<a class="ref" href="#IV.4.3.16">4.3.16</a>), il transforme
+monomorphisme en monomorphisme et
+\[
+\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} \longrightarrow \mathrm{X}/\mathrm{R}
+\]
+est un monomorphisme. La dernière assertion résulte du diagramme commutatif
+\[
+\xymatrix{
+Y \ar[r] \ar[d] &amp; X \ar[d] \\
+Y/R_Y \ar[r] &amp; X/R
+}
+\]
+et du fait que \(\mathrm{Y} \to \mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) est <em>couvrant</em>.</p>
+<p>En vertu de cette proposition, nous identifierons toujours \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) à un sous-faisceau
+de X/R.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.11</span></div>
+  <div class="thm-body"><p>Soit R une \(\widetilde{\mathscr{C}}\)-relation d'équivalence dans le faisceau X. Pour
+tout sous-faisceau Y de X <em>stable par</em> R, notons Y' le quotient \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) considéré comme
+un sous-faisceau de \(\mathrm{X}' = \mathrm{X}/\mathrm{R}\). Alors \(\mathrm{Y} = \mathrm{Y}' \times_{X'} X\), et les applications \(Y \mapsto Y/R_Y\)
+et \(Y' \mapsto T' \times_{X'} X\) réalisent une correspondance bijective entre l'ensemble des sous-
+faisceaux Y de X stables par R et l'ensemble des sous-faisceaux Y' de X'.</p>
+<p>Si Y' est un sous-faisceau de X', alors \(\mathrm{Y}' \times_{X'} X\) est un sous-faisceau de X stable
+par R. Si Y' est obtenu par passage au quotient à partir d'un sous-faisceau Y de X,
+alors \(\mathrm{Y}' \times_{X'} X\) majore Y. Il suffit donc de montrer que si l'on a deux sous-faisceaux
+Y et \(Y_1\) de X, stables par R, \(Y_1\) majorant Y, et si les quotients \(Y/R_Y\) et \(Y_1/R_{Y_1}\)
+sont identiques, alors \(Y = Y_1\). On est évidemment ramené à démontrer la même
+assertion dans le cas où \(Y_1 = X\). Notant alors P (resp. Q) le préfaisceau \(i(X)/i(R)\)
+(resp. \(i(Y)/i(R_Y)\)), le diagramme
+\[
+\xymatrix{
+X \ar[r] \ar[d] &amp; P \ar[d] \\
+Y \ar[r] &amp; Q
+}
+\]
+est cartésien. Comme on a un diagramme commutatif
+\[
+\xymatrix{
+P \ar@{^{(}-&gt;}[r] &amp; a(P) \ar@{=}[d] \\
+Q \ar@{^{(}-&gt;}[u] \ar@{^{(}-&gt;}[r] &amp; a(Q)
+}
+\]
+le monomorphisme \(Q \hookrightarrow P\) est couvrant, donc Q est un raffinement de P. Par
+changement de base, Y est un raffinement de X. Comme X et Y sont des faisceaux,
+cela entraîne (<a class="ref" href="#IV.4.3.12">4.3.12</a>) \(\mathrm{Y} = \mathrm{X}\).</p></div>
+</div>
+<h4 id="IV.4.4.12">4.4.12.</h4>
+<p>En particulier, si Y est un sous-faisceau de X, et si \(Y' = Y/R_Y\), alors la
+correspondance précédente définit un sous-faisceau \(\overline{Y}\) de X, stable par R, majorant
+Y et minimum pour ces propriétés, que l'on appelle le <em>saturé</em> de Y pour la relation
+d'équivalence R.</p>
+<h3 id="IV.4.5">4.5. Le cas d'une topologie moins fine que la topologie canonique</h3>
+<p>D'après <a class="ref" href="#IV.4.3.6">4.3.6</a>
+et <a class="ref" href="#IV.4.3.8">4.3.8</a>, les conditions suivantes sont équivalentes pour une topologie \(\mathscr{T}\) sur \(\mathscr{C}\) :</p>
+<p>(i) \(\mathscr{T}\) <em>est moins fine que la topologie canonique de</em> \(\mathscr{C}\).</p>
+<p>(ii) <em>Tout préfaisceau représentable est un faisceau pour</em> \(\mathscr{T}\).</p>
+<p>(iii) <em>Tout crible couvrant pour</em> \(\mathscr{T}\) <em>est épimorphique effectif universel.</em></p>
+<p>Si \(\mathscr{T}\) est définie par une <em>prétopologie</em> \(S \mapsto R(S)\), ces conditions équivalent
+encore à</p>
+<p>(iv) <em>Toute famille</em> \(\in R(S)\) <em>est épimorphique effective universelle.</em></p>
+<p>Dans le cas où ces conditions sont vérifiées, le foncteur canonique \(\mathscr{C} \to \widehat{\mathscr{C}}\) se
+factorise par un foncteur \(j_{\mathscr{C}} = j : \mathscr{C} \to \widetilde{\mathscr{C}}\) (on notera aussi \(j(S) = \widetilde{S}\ )\).</p>
+<div class="thm thm-plain proposition" id="IV.4.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p>Le foncteur \(j : \mathscr{C} \to \widetilde{\mathscr{C}}\) est pleinement fidèle, commute aux
+limites projectives <em>quelconques</em>. Il est en particulier exact à gauche <em>et conserve donc
+les structures algébriques définies par limites projectives finies.</em></p>
+<p>Cela résulte immédiatement de la considération du diagramme commutatif
+\[
+\xymatrix{
+\mathscr{C} \ar[rr] \ar[dr]_-{j} &amp; &amp; \widehat{\mathscr{C}} \\
+&amp; \widetilde{\mathscr{C}} \ar[ur]_-{i} &amp;
+}
+\]
+et de <a class="ref" href="#IV.4.4.1">4.4.1</a> (i).</p>
+<p>Avant d'exhiber d'autres propriétés du foncteur \(j\), il nous faut définir la topologie
+induite sur une catégorie \(\mathscr{C}_{/S}\). Ne supposant plus nécessairement la topologie donnée
+moins fine que la topologie canonique, cela se fait de la manière suivante : si C est un
+crible de T dans \(\mathscr{C}\) et si on a un morphisme \(T \to S\), alors C définit naturellement un
+crible de T dans \(\mathscr{C}_{/S}\) [car la définition d'un crible de T ne dépend que de la catégorie
+\(\mathscr{C}_{/T} = (\mathscr{C}_{/S})_{/T}\)]. Si, par exemple, C est défini par la famille \(\{T_i \to T\}\), alors son image
+dans \(\mathscr{C}_{/S}\) est défini par la même famille considérée comme famille de morphismes de
+\(\mathscr{C}_{/S}\). Ceci dit, l'application \(T \mapsto J(T)\) définit une topologie sur \(\mathscr{C}_{/S}\) dite <em>topologie
+induite</em> par la topologie donnée. Avec les définitions de [AS], 2.3, c'est la moins fine
+des topologies sur \(\mathscr{C}_{/S}\) pour laquelle le foncteur canonique
+\[
+i_S : \mathscr{C}_{/S} \longrightarrow \mathscr{C}
+\]
+est un <em>comorphisme</em>. On remarquera que les identifications
+
+\[
+(\mathscr{C}_{/S})_{/T} = \mathscr{C}_{/T}
+\]
+respectent par définition les topologies.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.2</span></div>
+  <div class="thm-body"><p>Soient S un faisceau représentable sur \(\mathscr{C}\) et \(F \to S\) un mor-
+phisme de \(\widehat{\mathscr{C}}\). Pour que \(S' \mapsto \mathrm{Hom}_S(S',F)\) soit un préfaisceau séparé (resp. un fais-
+ceau) sur \(\mathscr{C}_{/S}\), il faut et il suffit que F soit un préfaisceau séparé (resp. un faisceau)
+sur \(\mathscr{C}\).</p>
+<p>Pour tout foncteur P, on a (I 4.1)
+\[
+\mathrm{Hom}(P,F) = \coprod_{f\in\mathrm{Hom}(P,S)} \mathrm{Hom}_f(P,F).
+\]
+Pour tout \(S' \in \mathrm{Ob}\,\mathscr{C}\) et tout crible couvrant C' de S', on a un isomorphisme
+\[
+\mathrm{Hom}(C',S) \xleftarrow{\ \sim\ } \mathrm{Hom}(S',S),
+\]
+car S est un faisceau. La proposition résulte immédiatement de ces deux formules.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5.3</span></div>
+  <div class="thm-body"><p>La topologie induite sur \(\mathscr{C}_{/S}\) par une topologie sur \(\mathscr{C}\) moins fine
+que la topologie canonique de \(\mathscr{C}\), est moins fine que la topologie canonique de \(\mathscr{C}_{/S}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5.4</span></div>
+  <div class="thm-body"><p>Supposons la topologie donnée sur \(\mathscr{C}\) moins fine que la topologie
+canonique. Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), on a une équivalence de catégories
+\[
+\widetilde{\mathscr{C}}_{/\widetilde{S}} \to \widetilde{\mathscr{C}_{/S}}.
+\]</p>
+<p>Les diagrammes suivants sont commutatifs à isomorphisme près (Toutes les flèches
+non désignées sont des équivalences) :
+\[
+\xymatrix{
+\mathscr{C}_{/S} \ar[r]^-{(j_{\mathscr{C}})_{/S}} \ar@{=}[d] &amp; \widetilde{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{(i_{\mathscr{C}})_{/S}} \ar[d]^-{\wr} &amp; \widehat{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{(a_{\mathscr{C}})_{/S}} \ar[d]^-{\wr} &amp; \widetilde{\mathscr{C}}_{/\widetilde{S}} \ar[d]^-{\wr} \\
+\mathscr{C}_{/S} \ar[r]_-{j_{\mathscr{C}_S}} &amp; \widetilde{\mathscr{C}_S} \ar[r]_-{i_{\mathscr{C}_S}} &amp; \widehat{\mathscr{C}_S} \ar[r]_-{a_{\mathscr{C}_S}} &amp; \widetilde{\mathscr{C}_S}
+}
+\]
+\[
+\xymatrix{
+(\widehat{\mathscr{C}}_{/\widetilde{S}})_{/\widetilde{T}} \ar[r] \ar[d]_-{\wr} &amp; (\widetilde{\mathscr{C}_{/S}})_{/T} \ar[dr]^-{\simeq} &amp; \\
+\widehat{\mathscr{C}_{/T}} \ar[r] &amp; \widetilde{\mathscr{C}_{/T}} \ar[r] &amp; (\widetilde{\mathscr{C}_{/S}})_{/T}
+}
+\]</p>
+<p>La commutativité des deux premiers carrés résulte de la définition de l'équivalence
+\(\widetilde{\mathscr{C}}_{/\widetilde{S}} \to \widetilde{\mathscr{C}_{/S}}\). Pour démontrer la commutativité du dernier, il faut voir que le carré
+suivant est commutatif :
+\[
+\xymatrix{
+\widehat{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{L'} \ar[d] &amp; \widehat{\mathscr{C}}_{/\widetilde{S}} \ar[d] \\
+\widehat{\mathscr{C}_S} \ar[r]_-{L''} &amp; \widehat{\mathscr{C}_S}
+}
+\]
+où L' est la restriction du foncteur \(\mathrm{L}_{\mathscr{C}}\) à \(\widehat{\mathscr{C}}_{/\widetilde{S}}\) et L'' le foncteur \(\mathrm{L}_{\mathscr{C}_S}\) ; ceci se voit
+aisément en revenant à la définition des foncteurs L (après <a class="ref" href="#IV.4.3.9">4.3.9</a>). Quant au second
+diagramme, ce n'est autre que la restriction aux catégories de faisceaux du diagramme
+correspondant sur les catégories de préfaisceaux (Exposé I, n° 1) qui est commutatif.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.5.5">
+  <div class="thm-head"><span class="thm-name">Scholie</span> <span class="thm-num">4.5.5</span></div>
+  <div class="thm-body"><p>Les diverses assertions de ce numéro montrent que dans le cas où
+la topologie donnée est moins fine que la topologie canonique, on peut identifier \(\mathscr{C}\)
+à une sous-catégorie pleine de \(\widetilde{\mathscr{C}}\), elle-même sous-catégorie pleine de \(\widehat{\mathscr{C}}\) et que dans
+cette identification, on peut se livrer aux abus de langage, habituels en ce qui concerne
+\(\mathscr{C} \to \widehat{\mathscr{C}}\), justifiés par les commutativités précédentes. Remarquons explicitement que le
+premier diagramme de <a class="ref" href="#IV.4.5.4">4.5.4</a> montre que l'on pourra se servir sans précaution spéciale
+du foncteur \(a\).</p>
+<p>Nous verrons dans le numéro suivant que l'identification de \(\mathscr{C}\) à une sous-catégorie
+pleine de \(\widetilde{\mathscr{C}}\) (contrairement à ce qui se passait pour \(\widehat{\mathscr{C}}\)), commute à la formation de
+certaines limites inductives et nous dirons alors comment utiliser ce fait.</p></div>
+</div>
+<p>A <em>partir de maintenant</em> et sauf mention expresse du contraire, nous supposerons la
+topologie donnée <em>moins fine que la topologie canonique</em> et nous ferons systématique-
+ment les identifications exposées ci-dessus.</p>
+<div class="thm thm-plain proposition" id="IV.4.5.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.6</span></div>
+  <div class="thm-body"><p>Soient F et G deux faisceaux au-dessus de S et \(f : F \to G\) un
+S-morphisme. Les conditions suivantes sur \(f\) sont équivalentes :</p>
+<p>(i) \(f\) est un monomorphisme (resp. un épimorphisme, resp. un isomorphisme) dans
+\(\widehat{\mathscr{C}}\).</p>
+<p>(ii) \(f\) est un monomorphisme (resp. un épimorphisme, resp. un isomorphisme)
+dans \(\widehat{\mathscr{C}}_{/S} = \widetilde{\mathscr{C}}_{/S}\).</p>
+<p>Pour monomorphisme et isomorphisme, c'est évident (c'est une question de préfais-
+ceaux). Pour épimorphisme, cela résulte de la description des épimorphismes comme
+morphismes couvrants et du fait que, par définition de la topologie induite, ceux-ci
+sont les mêmes dans \(\widehat{\mathscr{C}}\) et \(\widehat{\mathscr{C}}_{/S}\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.7</span></div>
+  <div class="thm-body"><p>Soit \(f : F \to G\) un morphisme de faisceaux. Les conditions
+suivantes sont équivalentes :</p>
+<p>(i) \(f\) est un monomorphisme (resp. un épimorphisme, resp. un isomorphisme).</p>
+<p>(ii) Pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), \(f_S : F_S \to G_S\) est <em>localement</em> un monomorphisme
+(resp. un épimorphisme, resp. un isomorphisme), c'est-à-dire :</p>
+<p>(iii) Pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), l'ensemble des \(T \to S\) tels que \(F_T \to G_T\) soit un
+monomorphisme (resp. un épimorphisme, resp. un isomorphisme) est un raffinement
+de S.</p>
+<p>Si la topologie donnée est définie par une prétopologie, ces conditions sont encore
+équivalentes à la suivante :</p>
+<p>(iv) Pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), il existe une famille couvrante \(\{S_i \to S\} \in R(S)\) telle
+que pour tout \(i\), \(F_{S_i} \to G_{S_i}\) soit un monomorphisme (resp. un épimorphisme, resp. un
+isomorphisme).</p>
+<p>Si la catégorie \(\mathscr{C}\) possède un objet final \(e\), on peut se contenter de prendre \(S = e\)
+dans les conditions (ii), (iii) et (iv).</p>
+<p>On a évidemment (ii) \(\Leftrightarrow\) (iii) \(\Leftrightarrow\) (iv). Pour démontrer l'équivalence de (i) et (ii)
+ainsi que le supplément concernant l'objet final, il faut montrer que (ii) \(\Rightarrow\) (i) et que
+les notions envisagées sont stables par extension de la base. Démontrons d'abord ce
+dernier point. Pour monomorphisme et isomorphisme, c'est évident (c'est une ques-
+tion de préfaisceaux). Pour épimorphisme, cela résulte du fait que tout épimorphisme
+de faisceaux est universel (<a class="ref" href="#IV.4.4.3">4.4.3</a>). Montrons enfin que (ii) entraîne (i). Supposons
+que \(f_S : F_S \to G_S\) soit localement un monomorphisme (resp. un isomorphisme). Il
+existe alors un crible couvrant C de S tel que pour tout \(T \to C\), \(f_T\) soit un mono-
+morphisme, (resp. un isomorphisme). Comme une limite projective de monomorphismes
+(resp. isomorphismes) en est un, \(\mathrm{Hom}(C,f)\) sera un monomorphisme (resp. un iso-
+morphisme) (cf. <a class="ref" href="#IV.4.1.3">4.1.3</a>). Le diagramme commutatif
+\[
+\xymatrix{
+\mathrm{Hom}(C,F) \ar[r]^-{\mathrm{Hom}(C,f)} &amp; \mathrm{Hom}(C,G) \\
+F(S) \ar[u]^-{\wr} \ar[r]_-{f(S)} &amp; G(S) \ar[u]_-{\wr}
+}
+\]
+montre alors que \(f(S)\) est injectif (resp. bijectif). Supposons enfin que \(F \to G\) soit
+localement un épimorphisme et soit \(H \subset G\) l'image de \(f\). Pour chaque \(S \to G\),
+\(H \times_G S\) est l'image de \(f \times_G S : F \times_G S \to S\). Pour montrer que \(f\) est un épimor-
+phisme, il faut montrer que H est un raffinement de G, c'est-à-dire que \(H \times_G S\) est
+un raffinement de S pour chaque S. Mais comme il en est ainsi après tout changement
+de base \(T \to S\) d'un raffinement de S (si \(f \times_G S\) est localement couvrant), \(H \times_G S\)
+est bien un raffinement de S (Axiome (T 2)).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5.8</span></div>
+  <div class="thm-body"><p>Soient F et G deux faisceaux au-dessus de S et \(f : F \to G\) un
+S-morphisme. Pour que \(f\) soit un monomorphisme, resp. un épimorphisme, resp. un
+isomorphisme, il faut et il suffit qu'il le soit <em>localement</em> sur S.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.5.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.5.9</span></div>
+  <div class="thm-body"><p>La démonstration de la proposition montre que celle-ci reste va-
+lable, pour la partie concernant les monomorphismes (resp. les isomorphismes) lors-
+qu'on suppose seulement que F est un préfaisceau séparé (resp. faisceau) et G un
+préfaisceau quelconque (resp. préfaisceau séparé).</p>
+<p>Revenons provisoirement au cas d'une topologie <em>quelconque</em> et posons une défini-
+tion.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.5.10">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.5.10</span></div>
+  <div class="thm-body"><p>Soit \(G \to F\) un morphisme de \(\widehat{\mathscr{C}}\). On dit que G est un <em>faisceau
+relatif</em> au-dessus de F si pour chaque F-foncteur H et chaque raffinement R de H,
+l'application canonique
+\[
+(+) \qquad \mathrm{Hom}_F(R,G) \xleftarrow{\ \sim\ } \mathrm{Hom}_F(H,G)
+\]
+est bijective.</p>
+<p>La proposition <a class="ref" href="#IV.4.5.2">4.5.2</a> se généralise aussitôt :</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.11</span></div>
+  <div class="thm-body"><p>Si F est un faisceau, G est un faisceau relatif au-dessus de F si
+et seulement si c'est un faisceau.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.5.12">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.5.12</span></div>
+  <div class="thm-body"><p>Dans la situation \(X \to T \to S\) (où X,T,S sont trois objets de \(\widehat{\mathscr{C}}\)),
+si X est un faisceau relatif au-dessus de T, alors \(\mathrm{U} = \prod_{T/S} X\) est un faisceau relatif
+au-dessus de S.</p>
+<p>En effet, on a pour tout S-foncteur Y
+\[
+\mathrm{Hom}_S(Y,U) = \mathrm{Hom}_T(T\underset{S}{\times}Y,X).
+\]
+Si C est un crible de Y, alors \(T \times_S C\) est un crible de \(T \times_S Y\) ; on conclut aussitôt.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.13">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5.13</span></div>
+  <div class="thm-body"><p>Les préfaisceaux \(\underline{\mathrm{Hom}}_{T/S}(X,Y)\), \(\underline{\mathrm{Isom}}_S(X,Y),\ldots\), sont des fais-
+ceaux lorsque les arguments qui y interviennent en sont aussi.</p>
+<p>En effet, tous ces préfaisceaux sont construits à l'aide de produits fibrés et de
+préfaisceaux \(\prod\) (I 1.7 et II 1). Il suffit de vérifier le résultat pour un préfaisceau
+\(\prod_{T/S} X\) ; en ce cas, l'assertion résulte de <a class="ref" href="#IV.4.5.11">4.5.11</a> et <a class="ref" href="#IV.4.5.12">4.5.12</a>.</p></div>
+</div>
+<h3 id="IV.4.6">4.6. Description du quotient d'un faisceau par une relation d'équivalence</h3>
+<p>Rappelons
+que nous supposons la topologie \(\mathscr{T}\) donnée moins fine que la topologie canonique.</p>
+<div class="thm thm-plain proposition" id="IV.4.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.1</span></div>
+  <div class="thm-body"><p>Soit \(\xymatrix{ R \ar@&lt;0.6ex&gt;[r]^-{p_1} \ar@&lt;-0.6ex&gt;[r]_-{p_2} &amp; X }\) une \(\widetilde{\mathscr{C}}\)-relation d'équivalence dans le faisceau
+X. Soit \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) défini comme suit : pour chaque S de \(\mathscr{C}\), F(S) est l'ensemble des
+sous-S-faisceaux Z de \(X_S\), stables par \(R_S\), et dont le quotient par \(R_Z\) est S (c'est-à-
+dire tels que le diagramme \(R_Z \rightrightarrows Z \to S\) soit exact). Alors pour tout faisceau Y, Hom(Y,F)
+s'identifie à l'ensemble des sous-Y-faisceaux de \(X \times Y\) stables par \(R \times Y\) et dont le
+quotient est Y. En particulier le sous-faisceau R de \(X \times X\) correspond à un élément \(p\)
+de Hom(X,F) et le diagramme
+\[
+\xymatrix{ R \ar@&lt;0.6ex&gt;[r]^-{p_1} \ar@&lt;-0.6ex&gt;[r]_-{p_2} &amp; X \ar[r]^-{p} &amp; F }
+\]
+est exact, donc identifie F au faisceau-quotient X/R.</p>
+<p>Posons en effet \(Q = X/R\). Pour tout faisceau Y et tout morphisme \(f \in \mathrm{Hom}(Y,Q)\)
+correspondant à une section \(s : Y \hookrightarrow Y \times Q\), considérons le diagramme
+\[
+(*) \qquad
+\xymatrix{
+R\times Y \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; X\times Y \ar[r] &amp; Q\times Y \\
+&amp; Z \ar[u] \ar[r] &amp; Y \ar[u]_-{s}
+}
+\]
+où le carré est cartésien. Il est immédiat par <a class="ref" href="#IV.4.4.11">4.4.11</a> que Z est un sous-Y-faisceau de
+\(X \times Y\), stable par \(R \times Y\), dont le quotient est Y, et que, réciproquement, tout Z de ce
+type provient d'une unique section de \(Q \times Y\) sur Y. Prenant d'abord Y représentable,
+on en tire un isomorphisme \(Q \simeq F\). Prenant ensuite Y quelconque, on en tire la
+forme annoncée de Hom(Y,F). Considérant enfin le morphisme canonique \(X \to Q\), on
+voit aussitôt qu'il correspond au sous-X-faisceau R de \(X \times X\), ce qui achève la
+démonstration.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.2</span></div>
+  <div class="thm-body"><p>Soit G un sous-foncteur <em>quelconque</em> de F tel que \(\mathrm{Hom}(X,G) \subset
+\mathrm{Hom}(X,F)\) contienne \(p\). Alors le morphisme canonique \(X \to F\) se factorise par G.
+Comme \(X \to F\) est couvrant (<a class="ref" href="#IV.4.4.9">4.4.9</a> et <a class="ref" href="#IV.4.4.3">4.4.3</a>) il en résulte que G est un raffinement de
+F. En particulier, tout sous-faisceau G de F vérifiant la condition précédente est égal
+à F (<a class="ref" href="#IV.4.3.12">4.3.12</a>).</p></div>
+</div>
+<h4 id="IV.4.6.3">4.6.3.</h4>
+<p>Nous allons maintenant nous intéresser au cas où X et R sont représentables.
+Introduisons d'abord une terminologie. Outre les conditions (a) à (d) introduites en
+<a class="ref" href="#IV.3.4.1">3.4.1</a>, nous utiliserons d'autres conditions sur une famille (M) de morphismes de \(\mathscr{C}\)
+que nous énonçons ci-après, en rappelant les conditions (a) à (c) déjà données, pour
+être complet.</p>
+<p>(a) (M) est stable par <em>extension de la base</em>.</p>
+<p>(b) Le <em>composé</em> de deux éléments de (M) est dans (M).</p>
+<p>(c) Tout <em>isomorphisme</em> est élément de (M).</p>
+<p>(\(\mathrm{d}_{\mathscr{T}}\)) Tout élément de (M) est <em>couvrant</em>.</p>
+<p>(\(\mathrm{e}_{\mathscr{T}}\)) Soit \(f : X \to Y\) un morphisme de \(\mathscr{C}\). S'il existe un raffinement R de Y tel que
+pour tout \(Y' \to R\), \(X \times_Y Y' \to Y'\) soit élément de (M), alors \(f\) est élément de (M).</p>
+<p>Rappelons que (a) et (b) entraînent</p>
+<p>(a') Le produit cartésien de deux éléments de (M) est élément de (M).</p>
+<p>D'autre part (a) et \((\mathrm{d}_{\mathscr{T}})\) entraînent par <a class="ref" href="#IV.4.3.9">4.3.9</a> :</p>
+<p>(d') Tout élément de (M) est un épimorphisme effectif universel.</p>
+<h4 id="IV.4.6.4">4.6.4.</h4>
+<p>Les conditions précédentes sont vérifiées par la famille des morphismes cou-
+vrants, notée \((\mathrm{M}_{\mathscr{T}})\), lorsque \(\mathscr{C}\) possède des produits fibrés. En effet (a) résulte de
+(C 1) (<a class="ref" href="#IV.4.2.3">4.2.3</a>), (b) de (C 2), (c) de (C 4), \((\mathrm{d}_{\mathscr{T}})\) de la définition, \((\mathrm{e}_{\mathscr{T}})\) de (C 5). Les résul-
+tats que nous allons établir pour une famille vérifiant ces conditions s'appliqueront en
+particulier à la famille \((\mathrm{M}_{\mathscr{T}})\). En particulier, on pourra prendre pour \(\mathscr{T}\) la topologie
+canonique et pour (M) la famille des épimorphismes effectifs universels.</p>
+<div class="thm thm-plain lemme" id="IV.4.6.5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.6.5</span></div>
+  <div class="thm-body"><p>Soit (M) une famille de morphismes vérifiant les propriétés (a) à
+\((\mathrm{e}_{\mathscr{T}})\) précédentes. Soit R une \(\mathscr{C}\)-relation d'équivalence dans \(X \in \mathrm{Ob}\,\mathscr{C}\), de type (M).
+Soient \(\widetilde{X}\) le faisceau défini par X, \(\widetilde{R}\) la \(\widetilde{\mathscr{C}}\)-relation d'équivalence dans \(\widetilde{X}\) définie par R
+et \(\widetilde{X}/\widetilde{R}\) le faisceau-quotient. Pour que R soit (M)-effective, il faut et il suffit que \(\widetilde{X}/\widetilde{R}\)
+soit représentable. S'il en est ainsi, \(\widetilde{X}/\widetilde{R}\) est représentable par le quotient X/R.</p>
+<p>Supposons d'abord que R soit (M)-effective et notons \(Y = X/R\). Le morphisme
+canonique \(p : X \to Y\) est élément de (M), donc couvrant par \((\mathrm{d}_{\mathscr{T}})\). Le morphisme
+correspondant
+\[
+\widetilde{p} : \widetilde{X} \longrightarrow \widetilde{X}/\widetilde{R}
+\]
+est donc un épimorphisme effectif universel de \(\widehat{\mathscr{C}}\) (<a class="ref" href="#IV.4.4.3">4.4.3</a>), donc identifie \(\widetilde{X}/\widetilde{R}\) au quo-
+tient de \(\widetilde{X}\) par la relation d'équivalence R' définie dans \(\widetilde{X}\) par \(\widetilde{p}\). Comme le foncteur
+canonique \(\mathscr{C} \to \widehat{\mathscr{C}}\) commute aux produits fibrés, R' n'est autre que \(\widetilde{R}\), car R est la
+relation d'équivalence définie par \(p\).</p>
+<p>Réciproquement, supposons \(\widetilde{X}/\widetilde{R}\) représentable par un objet Y de \(\mathscr{C}\). Soit \(p : X \to
+Y\) le morphisme déduit du morphisme canonique \(\widetilde{X} \to \widetilde{X}/\widetilde{R}\) ; c'est un morphisme
+couvrant par <a class="ref" href="#IV.4.4.3">4.4.3</a>. Il est clair comme tout à l'heure que R est la relation d'équivalence
+définie par \(p\). Il ne reste plus qu'à montrer que \(p \in (\mathrm{M})\). Or le carré cartésien
+\[
+\xymatrix{
+R \ar[r]^-{\sim} \ar[dr]_-{p_2} &amp; X\underset{Y}{\times}X \ar[r] \ar[d]^-{\mathrm{pr}_2} &amp; X \ar[d]^-{p} \\
+&amp; X \ar[r]_-{p} &amp; Y
+}
+\]
+montre que \(p\) devient \(p_2\) qui est un élément de (M) après changement de base par le
+morphisme couvrant \(p\). On conclut par \((\mathrm{e}_{\mathscr{T}})\).</p>
+<p>Nous sommes maintenant en mesure d'énoncer le résultat principal de ce numéro.</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="IV.4.6.6">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.6</span></div>
+  <div class="thm-body"><p>Soit (M) une famille de morphismes vérifiant les axiomes (a) à
+\((\mathrm{e}_{\mathscr{T}})\) de <a class="ref" href="#IV.4.6.3">4.6.3</a>. Soit R une \(\mathscr{C}\)-relation d'équivalence de type (M) dans l'objet X de
+\(\mathscr{C}\). Considérons le foncteur \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) défini comme suit : F(S) est l'ensemble des
+sous-S-faisceaux Z de \(X_S\) stables par \(R_S\) et tels que la relation d'équivalence induite
+ait pour quotient S. Soit \(F_0\) le sous-foncteur de F défini comme suit : \(F_0(S)\) est formé
+des \(Z \in F(S)\) <em>représentables</em>, c'est-à-dire des sous-\(\mathscr{C}_{/S}\)-objets de \(X_S\) stables par \(R_S\) et
+tels que la relation d'équivalence induite soit (M)-effective et ait comme quotient S
+(c'est-à-dire \(R_Z \simeq Z \times_S Z\) et \(Z \to S\) élément de (M)). Alors :</p>
+<p>(i) Le morphisme \(p \in \mathrm{Hom}(X,F) = F(X)\) défini par le sous-objet R de \(X \times X\)
+identifie F au faisceau-quotient <em>de</em> X <em>par</em> R.</p>
+<p>(ii) Les conditions suivantes sont équivalentes :</p>
+<p>a) F <em>est représentable.</em></p>
+<p>b) \(F_0\) <em>est représentable.</em></p>
+<p>c) R <em>est</em> (M)-<em>effective.</em></p>
+<p><em>Sous ces conditions,</em> \(F = F_0 = X/R\).</p>
+<p>(iii) Soit (N) une famille de morphismes stable par changement de base, telle
+que pour toute famille couvrante \(\{S_i \to S\}\) et toute famille \(\{T_i \to S_i\}\) de morphismes
+de (N), toute donnée de descente sur les \(T_i\) relative à \(\{S_i \to S\}\) soit effective. Supposons
+X quarrable et le morphisme \(R \to X \times X\) élément de (N). Alors \(F_0 = F\).</p>
+<p><em>Démonstration.</em> (i) a déjà été démontré (<a class="ref" href="#IV.4.6.1">4.6.1</a>). (ii) On a vu l'équivalence de a) et de c) ainsi que \(F = X/R\). Il reste à prouver que b) ou c) implique
+\(F_0 = F\). Remarquons d'abord, comme il est d'ailleurs affirmé
+dans l'énoncé, que \(F_0\) est bien un sous-foncteur de F ; en effet pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\)
+et tout \(Z \in F_0(S)\), le morphisme \(Z \to S\) est quarrable, donc \(Z \times_S S'\) élément de
+\(F_0(S')\) pour tout \(S' \to S\). Comme \(R \in F(X)\) appartient à \(F_0(X)\), <a class="ref" href="#IV.4.6.2">4.6.2</a> montre que b)
+\(\Rightarrow F_0 = F\). Supposons maintenant c) vérifié. Le morphisme \(X \to Q\) est élément de
+(M) et, pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout \(Z \in F(S)\), le diagramme (*) de <a class="ref" href="#IV.4.6.1">4.6.1</a> montre que
+\(Z = S \times_{(X/R \times S)} X \times S\) est représentable, donc élément de \(F_0(S)\).</p>
+<p>(iii) Soit \(f \in \mathrm{Hom}(S,F)\) correspondant à \(Z \in F(S)\). On doit montrer que \(f\) se
+factorise par \(F_0\), c'est-à-dire que Z est représentable. C'est d'abord clair si \(f\) se factorise
+par X en vertu de :</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.6.7">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.6.7</span></div>
+  <div class="thm-body"><p>Soit \(x_0 \in X(S)\). L'image de \(x_0\) dans F(S) correspond au sous-faisceau
+Z de \(X_S\) défini par les deux carrés cartésiens
+\[
+\xymatrix{
+X_S \ar[r]^-{(\mathrm{id}_{X_S},x_0)} &amp; X_S\underset{S}{\times}X_S \ar[r] &amp; X\times X \\
+Z \ar[u] \ar[r] &amp; R_S \ar[u] \ar[r] &amp; R
+}
+\]</p>
+<p>Ce lemme résulte aussitôt de la description du morphisme \(X \to F\).</p>
+<p><em>Revenons à la démonstration du théorème.</em> Si \(f\) se factorise par X, alors Z est repré-
+sentable et le morphisme \(Z \to X_S\) élément de (N). En général, \(f\) ne se factorise pas
+nécessairement par X ; mais, comme \(X \to F\) est couvrant (<a class="ref" href="#IV.4.4.3">4.4.3</a>), il existe par <a class="ref" href="#IV.4.4.7">4.4.7</a> une famille couvrante \(\{S_i \to S\}\) et pour chaque \(i\) un morphisme \(S_i \to X\) rendant
+commutatif le diagramme
+\[
+\xymatrix{
+X \ar[r] &amp; F \\
+S_i \ar[u] \ar[r] &amp; S \ar[u]_-{f}
+}
+\]</p>
+<p>D'après ce qui précède, le morphisme \(f_i : S_i \to F\) défini par le diagramme précédent
+appartient à \(\mathrm{Hom}(S_i,F_0)\) et correspond au sous-faisceau \(Z \times_S S_i\) de \(X_{S_i}\). Le morphisme
+\(Z \times_S S_i \to X_{S_i}\) est élément de (N) et la famille \(X_{S_i} \to X_S\) couvrante. Il n'y a donc
+plus qu'à établir :</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.6.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.8</span></div>
+  <div class="thm-body"><p>Soient \(\{S_i \to S\}\) une famille couvrante et F un faisceau au-
+dessus de S. Supposons que pour chaque \(i\), le \(S_i\)-foncteur \(F \times_S S_i\) soit représentable
+par un objet \(T_i\). Alors la famille des \(T_i\) est munie d'une donnée de descente canonique
+relative à \(S_i \to S\). Pour que F soit représentable, il faut et il suffit que cette donnée
+soit <em>effective</em> ; s'il en est ainsi l'objet « descendu » représente F.</p>
+<p>Remarquons d'abord que d'après <a class="ref" href="#IV.4.4.3">4.4.3</a>, \(S_i \to S\) est une famille épimorphique effec-
+tive universelle dans \(\widetilde{\mathscr{C}}\), donc une famille de <em>descente</em> dans \(\widetilde{\mathscr{C}}\). Si F est représentable
+par l'objet T, alors \(T \times_S S_i\) (considéré comme faisceau) est isomorphe à \(F \times_S S_i\), donc
+la donnée de descente sur les \(T_i\) est effective et l'objet descendu (unique) est iso-
+morphe à F. Réciproquement, supposons que la donnée de descente canonique sur
+les \(T_i\) soit effective et soit T l'objet descendu. Comme la famille \(\{S_i \to S\}\) est une
+famille de descente dans \(\widetilde{\mathscr{C}}\), il existe un S-morphisme \(T \to F\) qui par extension de la
+base à chaque \(S_i\) redonne le morphisme canonique \(T_i \to F \times_S S_i\). Ce morphisme est
+localement un isomorphisme ; comme T et F sont des faisceaux, il résulte de <a class="ref" href="#IV.4.5.8">4.5.8</a> que
+c'est un isomorphisme.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.9</span></div>
+  <div class="thm-body"><p>Soit R une relation d'équivalence (M)-effective dans X. Pour tout
+faisceau F, l'application
+\[
+\mathrm{Hom}(X/R,F) \longrightarrow \mathrm{Hom}(X,F)
+\]
+identifie le premier ensemble à la partie du second formée des morphismes compatibles
+avec R.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.10</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{T}'\) une topologie moins fine que \(\mathscr{T}\), pour laquelle les
+morphismes de (M) soient couvrants. Sous les conditions de <a class="ref" href="#IV.4.6.6">4.6.6</a> (iii), X/R est aussi le
+faisceau-quotient de X par R dans toute topologie intermédiaire entre \(\mathscr{T}'\) et la topologie
+canonique.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.6.11">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.6.11</span></div>
+  <div class="thm-body"><p>Si dans l'énoncé de <a class="ref" href="#IV.4.6.6">4.6.6</a> (iii), on suppose de plus que, dans les
+hypothèses du texte, si on note T l'objet descendu, le morphisme \(T \to S\) est élément
+de (N), alors les morphismes d'inclusion \(Z \hookrightarrow X_S\) sont aussi éléments de (N), comme
+il résulte aussitôt de la construction de Z par descente.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.6.12">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.6.12</span></div>
+  <div class="thm-body"><p>Les implications
+\[
+c) \Rightarrow b) \Rightarrow a), \qquad c) \Rightarrow F_0 = F = X/R,
+\]
+ont été établies sans recourir à la partie « il suffit » du lemme <a class="ref" href="#IV.4.6.5">4.6.5</a>, qui est le seul
+endroit où l'on utilise la condition \((\mathrm{e}_{\mathscr{T}})\). Elles restent donc valables si (M) vérifie
+seulement les conditions (a) à \((\mathrm{d}_{\mathscr{T}})\). Un exemple de telle famille (M) est celle des
+<em>morphismes quarrables couvrants</em> (comparer avec <a class="ref" href="#IV.4.6.4">4.6.4</a>). Dans le cas de la topologie
+canonique, ceux-ci ne sont autres que les épimorphismes effectifs universels. On a
+donc :</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.13">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.13</span></div>
+  <div class="thm-body"><p>Soit R une relation d'équivalence effective universelle <em>dans</em> X.
+Alors X/R est le faisceau-quotient de X par R pour la topologie canonique. Il repré-
+sente le foncteur suivant : X/R(S) est l'ensemble des sous-\(\mathscr{C}_{/S}\)-objets Z de \(X_S\) stables
+par \(R_S\) et tels que la relation d'équivalence induite soit effective universelle et ait
+comme quotient S.</p></div>
+</div>
+<p>De même, pour une topologie quelconque :</p>
+<div class="thm thm-plain corollaire" id="IV.4.6.14">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.14</span></div>
+  <div class="thm-body"><p>Soit (M) la famille des morphismes quarrables couvrants. Si R
+est une relation d'équivalence (M)-effective dans X, alors X/R est le faisceau-quotient
+de X par R et représente le foncteur \(F_0\) de <a class="ref" href="#IV.4.6.6">4.6.6</a>.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.6.15">
+  <div class="thm-head"><span class="thm-name">Scholie</span> <span class="thm-num">4.6.15</span></div>
+  <div class="thm-body"><p>Nous pouvons maintenant apporter les précisions suivantes à <a class="ref" href="#IV.4.5.5">4.5.5</a>.
+Alors que dans les questions faisant intervenir exclusivement des limites projectives
+(produits fibrés, structures algébriques...), on peut, d'après les résultats de l'Exposé
+I et <a class="ref" href="#IV.4.5.5">4.5.5</a>, identifier indifféremment \(\mathscr{C}\) à une sous-catégorie pleine de \(\widehat{\mathscr{C}}\) ou de \(\widetilde{\mathscr{C}}\),
+il n'en est pas de même de celles qui mêlent limites projectives et inductives. <em>Dans
+toutes les questions faisant intervenir à la fois des limites projectives et des limites
+inductives, en particulier des passages au quotient</em> (exemple : structure de groupe sur
+le quotient d'un groupe par un sous-groupe invariant), <em>nous considèrerons la catégorie
+donnée comme plongée dans la catégorie des faisceaux</em> ; ainsi si R est une \(\mathscr{C}\)-relation
+d'équivalence dans l'objet X de \(\mathscr{C}\), X/R désignera le <em>faisceau-quotient</em> de X par R
+(désigné antérieurement par \(j(X)/j(R)\)), donc dans le cas où ce faisceau sera repré-
+sentable, l'objet qu'il représente. Les résultats précédents montrent que dans les cas
+les plus importants, un quotient dans \(\mathscr{C}\) sera aussi un quotient dans la catégorie des
+faisceaux ; de toutes façons, nous nous <em>interdisons</em> l'emploi de la notation X/R pour
+un quotient dans \(\mathscr{C}\) qui ne coïnciderait pas avec le quotient dans \(\widehat{\mathscr{C}}\) (par exemple qui
+ne serait pas universel), modifiant ainsi les définitions du n° 3.</p>
+<p>Pour étudier un problème du type ci-dessus, on se place donc d'abord dans la
+catégorie des faisceaux, où tous les résultats habituels sont valables (cf. n°4.4), puis
+on particularise les résultat obtenus à la catégorie de départ, en utilisant les résultats
+du présent numéro et, lorsqu'on en possède, des critères d'effectivité de descente. Nous
+verrons des exemples de cette méthode dans les numéros suivants.</p></div>
+</div>
+<h3 id="IV.4.7">4.7. Utilisation de critères d'effectivité : théorème d'isomorphie</h3>
+<p>Dans ce numéro,
+nous donnons un exemple d'utilisation de critères d'effectivité. Les données de départ
+sont une topologie \(\mathscr{T}\) sur \(\mathscr{C}\) (toujours moins fine que la topologie canonique), une
+famille (M) de morphismes de \(\mathscr{C}\) vérifiant les axiomes (a) à \((\mathrm{e}_{\mathscr{T}})\) de <a class="ref" href="#IV.4.6.3">4.6.3</a> et une
+famille (N) de morphismes de \(\mathscr{C}\) susceptible de vérifier les axiomes suivants :</p>
+<p>(a) (N) est stable par extension de la base.</p>
+<p>(\(\mathrm{f}_{\mathscr{T}}\)) « les morphismes de (N) se descendent par la topologie donnée » ; c'est-à-dire :
+pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), toute famille couvrante \(\{S_i \to S\}\) et toute famille \(\{T_i \to S_i\}\)
+de morphismes de (N), toute donnée de descente sur les \(T_i\) relativement à \(\{S_i \to S\}\) est
+effective, et si on note T l'objet descendu, le morphisme \(T \to S\) est élément de (N).</p>
+<p>Signalons tout de suite un exemple de cette situation, qui sera traité plus tard : \(\mathscr{C}\)
+est la catégorie des schémas, \(\mathscr{T}\) la topologie fidèlement plate quasi-compacte ; (M) la
+famille des morphismes fidèlement plats quasi-compacts, (N) la famille des immersions
+fermées, ou celle des immersions quasi-compactes.</p>
+<p>Rappelons le résultat principal de <a class="ref" href="#IV.4.6.6">4.6.6</a> (compte tenu de <a class="ref" href="#IV.4.6.11">4.6.11</a>) :</p>
+<div class="thm thm-plain proposition" id="IV.4.7.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.1</span></div>
+  <div class="thm-body"><p>Si X est un objet quarrable de \(\mathscr{C}\), R une relation d'équivalence
+de type (M) dans X, telle que \(X \to R \times R\) soit élément de (N), (N) vérifiant (a) et
+\((\mathrm{f}_{\mathscr{T}})\), alors le faisceau-quotient X/R est défini par
+\[
+\mathrm{X/R}(S) = \left\{\begin{array}{l} \text{ensemble des sous-S-objets Z de } X_S, \text{ stables par } R_S, \text{ tels que } Z \to X_S \\ \text{soit élément de (N), que } Z \to S \text{ soit couvrant (ou élément de (M)) et} \\ \text{que } R_Z \simeq Z \underset{S}{\times} Z. \end{array}\right.
+\]</p>
+<p>Soit X un objet de \(\mathscr{C}\), R une relation d'équivalence (M)-<em>effective</em> dans X, notons
+\(X' = X/R\). Pour tout sous-objet Y' de X' tel que le morphisme canonique \(Y' \to X'\)
+soit élément de (N), le sous-objet \(Y = Y' \times_{X'} X\) de X est stable par R, le morphisme
+canonique \(Y \to X\) est élément de (N), (si (N) vérifie (a)), la relation d'équivalence
+induite dans Y est (M)-effective (<a class="ref" href="#IV.4.4.11">4.4.11</a> et <a class="ref" href="#IV.4.6.6">4.6.6</a>) et son quotient est Y'. Réciproquement,
+montrons que tout sous-objet Y de X, stable par R, tel que le morphisme structural
+\(X \to Y\) soit élément de (N), s'obtient de cette façon ; en effet, si Y est stable par R,
+ses deux images dans \(R = X \times_{X'} X\) sont identiques et Y est muni d'une donnée
+de descente relative à \(X \to X'\). Pour avoir le résultat cherché, il suffit donc que la famille
+(N) vérifie l'axiome suivant (entraîné par \((\mathrm{f}_{\mathscr{T}})\) et les conditions sur (M)) :</p>
+<p>\((\mathrm{f}_{\mathrm{M}})\) Si \(Y \to X\) est élément de (N) et \(X \to X_1\) élément de (M), toute donnée
+de descente sur Y relative à \(X \to X_1\) est effective ; si on note \(Y_1\) l'objet
+descendu, \(Y_1 \to X_1\) est élément de (N).</p>
+<p>On a donc :</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.7.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.2</span></div>
+  <div class="thm-body"><p>Soit R une relation d'équivalence (M)-effective dans X. Soit (N)
+une famille de morphismes vérifiant (a) et \((\mathrm{f}_{\mathrm{M}})\). Pour tout sous-objet Y de X, stable
+par R et tel que le morphisme \(Y \to X\) soit élément de (N), la relation d'équivalence
+induite dans Y par R est (M)-effective et le quotient \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} = \mathrm{Y}'\) est un sous-objet
+de \(\mathrm{X}' = \mathrm{X}/\mathrm{R}\) tel que \(\mathrm{Y}' \to \mathrm{X}'\) soit élément de (N). L'application \(\mathrm{Y} \mapsto \mathrm{Y}'\) réalise une
+correspondance bijective entre l'ensemble des sous-objets Y de X, stables par R, tels
+que le morphisme \(\mathrm{Y} \to \mathrm{X}\) soit élément de (N), et l'ensemble des sous-objets Y' de
+X' tels que le morphisme \(\mathrm{Y}' \to \mathrm{X}'\) soit élément de (N). L'application réciproque est
+\(\mathrm{Y}' \mapsto \mathrm{Y}' \times_{X'} \mathrm{X}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.7.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7.3</span></div>
+  <div class="thm-body"><p>Supposons de plus que \(\mathrm{R} \to \mathrm{X} \times \mathrm{X}\) soit élément de (N). Alors,
+pour tout Y comme dans l'énoncé, \(\mathrm{R}_{\mathrm{Y}} \to \mathrm{Y} \times \mathrm{Y}\) est aussi élément de (N). Si (N)
+vérifie (a) et \((\mathrm{f}_{\mathscr{T}})\), on a donc
+\[
+\mathrm{Y}'(\mathrm{S}) = \left\{\begin{array}{l} \text{ensemble des sous-S-objets Z de } Y_S, \text{ stables par } R_S, \text{ tels que } Z \to Y_S \text{ soit} \\ \text{élément de (N) (alors } Z \to X_S \text{ est aussi élément de (N)), que } Z \to S \text{ soit} \\ \text{couvrant et que } R_Z \xrightarrow{\ \sim\ } Z \underset{S}{\times} Z. \end{array}\right.
+\]</p></div>
+</div>
+<nav class="pager"><span><a href="IV-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#IV-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

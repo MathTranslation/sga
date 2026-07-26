@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIV · 4. Cohomologie de De Rham — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XIV, 4. Cohomologie de De Rham. 4.1. Soient D un disque analytique complexe, 0\in D, D^*=D-\{0\} et \widetilde D^* un revêtement universel de D^*. Soient X un espace analytique, f:X\to D…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/14-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/14-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/14-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/14-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIV · 4. Cohomologie de De Rham — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XIV, 4. Cohomologie de De Rham. 4.1. Soient D un disque analytique complexe, 0\in D, D^*=D-\{0\} et \widetilde D^* un revêtement universel de D^*. Soient X un espace analytique, f:X\to D…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/14-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIV · 4. Cohomologie de De Rham — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/14-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"P. Deligne"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XIV</nav>
+<main>
+<h2 id="14.4">4. <u>Cohomologie de De Rham</u></h2>
+<p id="14.4.1"><strong>4.1.</strong> Soient \(D\) un disque analytique complexe, \(0\in D\), \(D^*=D-\{0\}\) et \(\widetilde D^*\) un revêtement universel de \(D^*\). Soient \(X\) un espace analytique, \(f:X\to D\) un morphisme et le diagramme (1.27.1)</p>
+<p>
+\[
+\tag{4.1.1}
+\xymatrix{
+X_0\ar@{=}[d]&amp;\overline X\ar[l]_-{\bar i}\ar[d]^p&amp;\overline X^*\ar[l]_-{\bar j}\ar[d]^{p'}\\
+X_0&amp;X\ar[l]^-i&amp;X^*\ar[l]^-j
+}
+\]
+</p>
+<p>On suppose que \(X^*=X-X_0\) est non singulier \(= lisse\). Son revêtement \(\overline X^*\) est donc lisse, on note \(\Omega^*_{\overline X^*}\) le complexe de De Rham des faisceaux de formes différentielles holomorphes sur \(\overline X^*\). C'est une résolution du faisceau constant \(\mathbb C\) (lemme de Poincaré holomorphe), d'où une flèche</p>
+<p>
+\[
+\tag{4.1.2}
+\bar j_*\Omega^*_{\overline X^*}\longrightarrow R\bar j_*\mathbb C
+\]
+</p>
+<p>dans \(D^+(\overline X,\mathbb C)\).</p>
+<div class="thm" id="14.4.2"><div class="thm-head"><u>Proposition 4.2.</u></div><div class="thm-body"><p><u>Le morphisme (4.1.2) est un isomorphisme.</u></p></div></div>
+<p>Il est clair que 4.1.1 est un quasi-isomorphisme en tout point de \(\overline X^*\subset\overline X\). Il suffit donc de montrer que tout point \(x\in X_0\) a un système fondamental de voisinages \(U\) dans \(\overline X\) tels que</p>
+<p>
+\[H^q(\bar j^{-1}(U),\Omega^*)=0\quad\text{pour }q&gt;0.\]
+</p>
+<p>Pour \(V\) parcourant un système fondamental de \(x\) dans \(X\), les \(p^{-1}(V)\) forment un système fondamental de voisinages de \(x\) dans \(\overline X\). En particulier, les \(p^{-1}(V)\), pour \(V\) un voisinage de Stein de \(x\) dans \(X\), forment un système fondamental de voisinages de \(x\). Pour \(V\) de Stein, \(V-X_0\) est encore de Stein (car \(X_0\cap V\) est défini par une équation dans \(V\)), ainsi que son revêtement \(p'^{-1}(V-X_0)=\bar j^{-1}p^{-1}(V)\). Pour tout faisceau cohérent \(\mathcal F\) sur \(\overline X^*\), on a donc</p>
+<p>
+\[H^q(\bar j^{-1}p^{-1}(V),\mathcal F)=0\quad\text{pour }q&gt;0,\]
+</p>
+<p>ce qui achève la démonstration.</p>
+<div class="thm" id="14.4.3"><div class="thm-head"><u>Corollaire 4.3.</u></div><div class="thm-body"><p><u>L'isomorphisme (4.1.2) induit un isomorphisme</u></p>
+\[
+\tag{4.3.1}
+\bar i^*\bar j_*\Omega^*_{\overline X^*}\mathop{\longrightarrow}\limits^\sim R\Psi_\eta(\mathbb C).
+\]
+</div></div>
+<div class="thm" id="14.4.4"><div class="thm-head"><u>Variante 4.4.</u></div><div class="thm-body"><p><u>Soit \(V\) un faisceau localement constant de vectoriels complexes de dimension finie sur \(X^*\) (un système local complexe). Le quasi-isomorphisme \(V\to\Omega^*_{X^*}(V)\) (lemme de Poincaré) induit un quasi-isomorphisme</u></p>
+\[
+\tag{4.4.1}
+\bar i^*\bar j_*\Omega^*_{\overline X^*}(p'^*V)\mathop{\longrightarrow}\limits^\sim R\Psi_\eta(V).
+\]
+</div></div>
+<p>Nous nous proposons de montrer que 4.3.1 reste vrai lorsqu'on remplace \(\bar i^*\bar j_*\Omega^*_{\overline X^*}\) par un sous-complexe défini par des conditions de croissance et de monodromie.</p>
+<p id="14.4.5"><strong>4.5.</strong> Soient \(f:X^*\to D^*\) un espace topologique sur \(D^*\), \(F\) un faisceau de \(f^*\mathcal O_{D^*}\)-modules sur \(X^*\) et \(\overline F\) son image réciproque sur \(\overline X^*=X^*\times_{D^*}\widetilde D^*\).</p>
+<p>Soit \(z:D\hookrightarrow\mathbb C\) un plongement holomorphe de \(D\) dans \(\mathbb C\), avec \(z(0)=0\). Par la suite, nous aurons toujours le droit de rétrécir \(D\) ; pour un disque assez petit, l'existence de \(z\) est une trivialité. On suppose choisie sur \(\widetilde D^*\) une fonction \(\log z\) telle que \(\exp(\log z)=z\), et on pose</p>
+<p>
+\[z^\alpha=\exp(\alpha\log z)\qquad(\alpha\in\mathbb C).\]
+</p>
+<p>Le groupe \(\pi_1(D^*)\) agit (par transport de structure) sur \(H^0(\overline X^*,\overline F)\). Un élément \(f\in H^0(\overline X^*,\overline F)\) est de <u>détermination finie</u> si l'ensemble de ses transformés sous \(\pi_1(D^*)\) engendre un espace vectoriel \(V(f)\) de dimension finie sur \(\mathbb C\). Soit \(T\) le générateur positif de \(\pi_1(D^*)\). Pour que \(f\) soit de détermination finie, il faut et il suffit qu'il existe un polynôme \(P\in\mathbb C[X]\), non nul, tel que \(P(T)(f)=0\). Le polynôme \(P\) de plus petit degré tel que \(P(T)(f)=0\) est alors le polynôme minimal, égal au polynôme caractéristique, de \(T\) agissant sur \(V(f)\).</p>
+<p>On dit que \(f\) est de <u>détermination finie unipotente</u> s'il existe \(A\) tel que</p>
+<p>
+\[(T-1)^Af=0.\]
+</p>
+<p>Sur l'espace de ces sections, on définit \(N=\dfrac{\log T}{2\pi i}\) par la somme finie</p>
+<p>
+\[N(f)=-\frac1{2\pi i}\sum_{n&gt;0}\frac{(1-T)^n}{n}f.\]
+</p>
+<p>Pour \(f\) (resp. \(g\)) une section de détermination finie unipotente de \(H^0(D^*,\mathcal O)\) (resp. \(H^0(\overline X^*,\overline F)\)), on a</p>
+<p>
+\[N(fg)=N(f)g+fN(g)\]
+</p>
+<p>(le logarithme d'un automorphisme est une dérivation).</p>
+<p>On dit que \(f\) est de <u>détermination finie quasi-unipotente</u> s'il existe \(A\) et \(B&gt;0\) avec</p>
+<p>
+\[(T^B-1)^Af=0.\]
+
+</p>
+<p id="14.4.6"><strong><u>Exemples 4.6.</u></strong> (pour \(X=D^*\), \(F=\mathcal O\))</p>
+<p>
+\[
+(T-\exp(2\pi i\alpha))^{k+1}\bigl(z^\alpha(\log z)^k\bigr)=0,
+\]
+\[
+N(\log z)=1,
+\qquad
+N\left(\frac{(\log z)^k}{k!}\right)=\frac{(\log z)^{k-1}}{(k-1)!}\quad(0\text{ pour }k=0).
+\]
+
+</p>
+<div class="thm" id="14.4.7"><div class="thm-head"><u>Proposition 4.7.</u></div><div class="thm-body"><p><u>Pour qu'une section \(f\in H^0(\overline X^*,\overline F)\) soit de détermination finie, il faut et il suffit qu'elle puisse s'écrire</u></p>
+\[
+\tag{4.7.1}
+f=\sum_{\alpha,k}f_{\alpha,k}\,z^\alpha\frac{(\log z)^k}{k!},
+\]
+<p><u>avec \(0\leq\Re(\alpha)&lt;1\), \(k\in\mathbb N\), et les \(f_{\alpha,k}\in H^0(X^*,F)\) presque tous nuls. Pour \(f\) de détermination finie, la décomposition (4.7.1) est unique.</u></p></div></div>
+<p>D'après 4.6, toute section (4.7.1) est de détermination finie. Soit réciproquement \(f\) de détermination finie : \(P(T)(f)=0\). Posons</p>
+<p>
+\[
+P(X)=\prod_{\beta\in\mathbb C}(X-\beta)^{n'(\beta)}
+=\prod_{0\leq\Re(\alpha)&lt;1}(X-\exp(2\pi i\alpha))^{n(\alpha)}
+\]
+</p>
+<p>avec \(n(\alpha)=n'(\exp(2\pi i\alpha))\) presque toujours nul. Décomposant le \(\mathbb C[X]\)-module \(V(f)\) en composante isotypique, on trouve que \(f\) admet une et une seule décomposition</p>
+<p>
+\[f=\sum f'_\alpha,\qquad (T-\exp(2\pi i\alpha))^{n(\alpha)}f'_\alpha=0.\]
+</p>
+<p>Pour \(Q_\alpha\in\mathbb C[X]\) un polynôme congru à 1 mod \((X-\exp(2\pi i\alpha))^{n(\alpha)}\) et à 0 mod \((X-\exp(2\pi i\alpha'))^{n(\alpha')}\) pour \(\alpha'\neq\alpha\), on a \(f'_\alpha=Q_\alpha(T)(f)\). Posons</p>
+<p>
+\[
+\tag{4.7.2}
+f_\alpha=z^{-\alpha}f'_\alpha=z^{-\alpha}Q_\alpha(T)(f).
+\]
+</p>
+<p>Puisque \(T(z^{-\alpha}f'_\alpha)=\exp(-2\pi i\alpha)z^{-\alpha}T(f'_\alpha)\), on a</p>
+<p>
+\[(T-1)^{n(\alpha)}f_\alpha=0.\]
+</p>
+<p>Si \(f_\alpha=\sum f_{\alpha,k}\dfrac{(\log z)^k}{k!}\), avec \(f_{\alpha,k}\in H^0(X^*,F)\), on a alors par 4.6 et l'identité \(\sum(-1)^j\binom{k}{j}=\delta_{0,k}\)</p>
+<p>
+\[
+\tag{4.7.3}
+f_{\alpha,k}=\sum_{j\geq0}(-1)^j\frac{(\log z)^j}{j!}N^{j+k}f_\alpha,
+\]
+</p>
+<p>d'où l'unicité. Si réciproquement \(f_\alpha\) est une section de détermination finie unipotente, \(f_{\alpha,k}\) défini par (4.7.3) est nul pour \(k\) grand (car \(N^kf_\alpha=0\) pour \(k\) grand) et est invariant sous \(T\), donc s'identifie à une section de \(F\) sur \(X^*\). Montrons, ce qui revient au même, que \(Nf_{\alpha,k}=0\) : on applique à \(N^kf_\alpha\) l'identité</p>
+<p>
+\[
+N\sum_{j\geq0}(-1)^j\frac{(\log z)^j}{j!}N^j
+=\sum_{j&gt;0}(-1)^j\frac{(\log z)^{j-1}}{(j-1)!}N^j
++\sum_{j\geq0}(-1)^j\frac{(\log z)^j}{j!}N^{j+1}=0.
+\]
+
+</p>
+<p>On a enfin</p>
+<p>
+\[
+\sum_{k\geq0}f_{\alpha,k}\frac{(\log z)^k}{k!}
+=\sum_{j,k\geq0}(-1)^j\frac{(\log z)^{j+k}}{j!\,k!}N^{j+k}f_\alpha
+=\sum_{n\geq0}\left(\sum_j(-1)^j\binom nj\right)\frac{(\log z)^n}{n!}N^nf_\alpha=f_\alpha,
+\]
+</p>
+<p>ce qui prouve 4.7.</p>
+<p id="14.4.8.1"><strong><u>Remarque 4.8.1.</u></strong> La condition \(\Re(\alpha)\in[0,1[\) de 4.7 peut se remplacer par \(\alpha\in C\), pour \(C\) n'importe quel domaine fondamental pour \(\mathbb C\to\mathbb C/\mathbb Z\).</p>
+<p id="14.4.8.2"><strong><u>Remarque 4.8.2.</u></strong> Soit \(f\) de détermination finie et sa décomposition (4.7.1). Pour \(0\leq\Re(\alpha)&lt;1\), et \(\alpha\) tel qu'un \(f_{\alpha,k}\neq0\), soit \(m(\alpha)=1+\sup\{k\mid f_{\alpha,k}\neq0\}\). Si tous les \(f_{\alpha,k}\) sont nuls, posons \(m(\alpha)=0\). Le polynôme caractéristique de \(T\) agissant sur \(V(f)\) est</p>
+<p>
+\[P_c(T,V(f))=\prod_\alpha(X-\exp(2\pi i\alpha))^{m(\alpha)}.\]
+</p>
+<p>En particulier, \(f\) est de détermination finie quasi-unipotente si et seulement si dans (4.7.1), on peut se restreindre à \(\alpha\) à être dans \(\mathbb Q\).</p>
+<p id="14.4.9"><strong>4.9.</strong> Revenons aux hypothèses plus restrictives de 4.1 et soit \(F\) un faisceau cohérent sur \(X\) dont la restriction à \(X^*\) soit localement libre.</p>
+<div class="thm" id="14.4.10"><div class="thm-head"><u>Proposition 4.10.</u></div><div class="thm-body"><p><u>Soit \(f\) une section de détermination finie de l'image réciproque \(\overline F\) de \(F\) sur \(\overline X^*\). Pour que \(f\) soit à croissance modérée le long de \(X_0\), il faut et il suffit que les \(f_{\alpha,k}\) de la décomposition (4.7.1) soient méromorphes le long de \(X_0\).</u></p></div></div>
+<p>Pour la définition de « à croissance modérée », je renvoie à [1] 2.10. Il est clair sur (4.7.1), (4.7.2), (4.7.3) que \(f\) est à croissance modérée si et seulement si les \(f_{\alpha,k}\) le sont ; pour des sections de \(F\) sur \(X^*\), on sait que « à croissance modérée le long de \(X_0\) » équivaut à « méromorphe le long de \(X_0\) ».</p>
+<p>Pour \(X=D\) et \(F=\mathcal O\), 4.10 a le corollaire élémentaire suivant.</p>
+<div class="thm" id="14.4.11"><div class="thm-head"><u>Corollaire 4.11.</u></div><div class="thm-body"><p><u>Soient \(K\) le corps de germes en 0 de fonctions méromorphes sur \(D\), et \(K^m\) (resp. \(K^{mu}\), \(K^{mqu}\)) la \(K\)-algèbre des germes en 0 de fonctions holomorphes sur \(\widetilde D^*\), à croissance modérée en 0 et de détermination finie (resp. de détermination finie unipotente, resp. quasi-unipotente). Alors, \(K^m\), \(K^{mu}\), \(K^{mqu}\) admettent sur \(K\) les bases suivantes</u></p>
+\[
+\begin{array}{lll}
+K^m&amp;\text{les }z^\alpha(\log z)^k&amp;(0\leq\Re(\alpha)&lt;1,\ k\in\mathbb N),\\
+K^{mu}&amp;\text{les }(\log z)^k,&amp;\\
+K^{mqu}&amp;\text{les }z^\alpha(\log z)^k&amp;(\alpha\in\mathbb Q,\ 0\leq\alpha&lt;1,\ k\in\mathbb N).
+\end{array}
+\]
+</div></div>
+<p>Sous les hypothèses de 4.9, notons \(\Psi_\eta^m(F)\) (resp. \(\Psi_\eta^{mu}(F)\), resp. \(\Psi_\eta^{mqu}(F)\)) le sous-faisceau de \(\bar i^*\bar j_*(\overline F)\) formé des sections de \(\overline F\) au voisinage des points de \(X_0\) qui soient à croissance modérée le long de \(X_0\) et de détermination finie (resp. finie unipotente, resp. finie quasi-unipotente). Soit \(F^m\subset j_*j^*F\) le faisceau sur \(X\) des sections de \(j_*j^*F\) méromorphes le long de \(X_0\). La proposition 4.10 a le corollaire suivant, indépendant des choix arbitraires de \(z\) et \(\log z\).</p>
+<div class="thm" id="14.4.12"><div class="thm-head"><u>Corollaire 4.12.</u></div><div class="thm-body"><p><u>Les morphismes naturels</u></p>
+\[
+\begin{array}{rcl}
+\text{(i)}&amp;K^m\otimes_K i^*F^m&amp;\longrightarrow\Psi_\eta^m(F),\\
+\text{(ii)}&amp;K^{mu}\otimes_K i^*F^m&amp;\longrightarrow\Psi_\eta^{mu}(F),\\
+\text{(iii)}&amp;K^{mqu}\otimes_K i^*F^m&amp;\longrightarrow\Psi_\eta^{mqu}(F)
+\end{array}
+\]
+<p><u>sont des isomorphismes.</u></p></div></div>
+<p>Le résultat principal de ce paragraphe est le suivant.</p>
+<div class="thm" id="14.4.13"><div class="thm-head"><u>Théorème 4.13.</u></div><div class="thm-body"><p><u>Le morphisme naturel, induit par 4.3.1,</u></p>
+\[
+\tag{4.13.1}
+\Psi_\eta^{mqu}(\Omega_X^*)\longrightarrow R\Psi_\eta(\mathbb C)
+\]
+<p><u>est un isomorphisme dans \(D^+(X_0,\mathbb C)\).</u></p></div></div>
+<p>Nous prouverons en fait des résultats plus généraux (4.15) (4.17.) dont l'énoncé requiert quelques préliminaires que le lecteur intéressé seulement par 4.13 pourra se dispenser de lire.</p>
+<p id="14.4.14"><strong>4.14.</strong> Soit \(V\) un faisceau localement constant de \(\mathbb C\)-vectoriels de dimension finie sur \(X^*\) (un système local). Soit \(\mathcal V=V\otimes_\mathbb C\mathcal O\) le \(\mathcal O\)-module localement libre correspondant et \(\nabla\) la connexion intégrable sur \(\mathcal V\) pour laquelle les sections locales de \(V\) soit horizontale. On sait que \(\mathcal V\) admet un prolongement \(\widetilde{\mathcal V}\) en un faisceau cohérent sur \(X\), tel que la connexion \(\nabla\) soit <u>régulière</u> le long de \(X_0\) relativement à ce prolongement. On sait aussi que deux tels prolongements sont méromorphiquement équivalents ([1] II 5.7) ; le faisceau \(\Psi_\eta^m(\widetilde{\mathcal V})\), (et ses variantes \(\Psi^{mu}\), \(\Psi^{mqu}\)), ne dépend donc pas du \(\mathcal V\) choisi ; on le note \(\Psi_\eta^m(\mathcal V)\). On définit de même \(\Psi_\eta^m(\Omega_{X^*}^*(V))=\Psi_\eta^m(\Omega_X^*\otimes\mathcal V)\), et ses variantes \(\Psi^{mu}\), \(\Psi^{mqu}\).</p>
+<div class="thm" id="14.4.15"><div class="thm-head"><u>Proposition 4.15.</u></div><div class="thm-body"><p><u>Le morphisme naturel, induit par (4.4.1)</u></p>
+\[
+\tag{4.15.1}
+\Psi_\eta^m(\Omega_{X^*}^*(V))\longrightarrow R\Psi_\eta(V)
+\]
+<p><u>est un isomorphisme dans \(D^+(X_0,\mathbb C)\).</u></p></div></div>
+<p id="14.4.16"><strong>4.16.</strong> On dit que \(V\) comme en 4.14 est <u>unipotente</u> (resp. <u>quasi-unipotente</u>) le long de \(X_0\) si, pour tout morphisme \(u\) du disque standard \(D_0\) dans \(X\), avec \(u^{-1}(X_0)=\{0\}\), la transformation de monodromie du système local \(u^*V\) sur \(D_0^*\) est unipotente (resp. quasi-unipotente).</p>
+<div class="thm" id="14.4.17"><div class="thm-head"><u>Proposition 4.17.</u></div><div class="thm-body"><p><u>Si \(V\) est quasi-unipotente, le morphisme naturel induit par (4.4.1)</u></p>
+\[
+\tag{4.17.1}
+\Psi_\eta^{mqu}(\Omega_{X^*}^*(V))\longrightarrow R\Psi_\eta(V)
+\]
+<p><u>est un isomorphisme dans \(D^+(X_0,\mathbb C)\).</u></p></div></div>
+<p>Le théorème 4.13 est le cas particulier de 4.17 où \(V=\mathbb C\).</p>
+<p id="14.4.18"><strong>4.18.</strong> Nous traiterons d'abord le cas où \(X\) est lisse et où \((X_0)_{\mathrm{red}}\) est un diviseur à croisements normaux dans \(X\). Les théorèmes étant locaux, on peut supposer que \(f\) est l'application \(f(z)=\prod_1^d z_i^{n_i}\), \((0&lt;d\leq e,\ n_i&gt;0)\) de \(X=D^e\) dans \(D\), où \(D\) désigne cette fois le disque standard \(D=\{z\in\mathbb C\mid |z|&lt;1\}\), et il suffit de prouver que la fibre en \(0\in D^e\) de (4.15.1) (resp. 4.17.1) est un quasi-isomorphisme.</p>
+<p>Soit \(U\) un voisinage de 0 dans \(D^e\) de la forme \(|z_i|&lt;a\) \((0&lt;a\leq1)\). On définit \(U_0\), \(\overline U\), \(U^*\), \(\overline U^*\) en prenant l'image réciproque de \(U\) dans 4.1.1. La cohomologie de \(U^*\) ou \(\overline U^*\) est indépendante de \(a\), de sorte que</p>
+<p>
+\[H^*(\overline U^*,V)\mathop{\longrightarrow}\limits^\sim(R^*\Psi_\eta(V))_0.\]
+</p>
+<p>Le groupe fondamental \(\mathbb Z^d\) de \(X^*=(D^*)^d\times D^{e-d}\) (égal à celui de \(U^*\)) étant abélien, \(V\) admet une filtration finie de quotients successifs des systèmes locaux de rang un. Par dévissage, nous pouvons donc supposer \(V\) de rang un.</p>
+<p>Pour \(\widetilde{\mathcal V}\) comme en 4.14, nous noterons \(j_*^m\Omega_{X^*}^*(V)\) le sous-complexe de \(j_*\Omega_{X^*}^*(V)\) de composantes les \((\Omega_X^p\otimes\widetilde{\mathcal V})^m\). D'après [1] II 6.4.1 et 6.8, l'application naturelle déduite du quasi-isomorphisme \(V\mathop{\longrightarrow}\limits^\sim\Omega_{X^*}^*(V)\) (lemme de Poincaré holomorphe),</p>
+<p>
+\[
+\tag{4.18.1}
+j_*^m\Omega_{X^*}^*(V)\longrightarrow Rj_*V
+\]
+</p>
+<p>est un quasi-isomorphisme. On a</p>
+<p>
+\[
+\tag{4.18.2}
+H^*((j_*^m\Omega_{X^*}^*(V))_0)\mathop{\longrightarrow}\limits^\sim(R^*j_*V)_0
+\mathop{\longleftarrow}\limits^\sim H^*(U,V).
+\]
+</p>
+<p>Ceci sera le seul ingrédient analytique de cette partie 4.18 de la démonstration.</p>
+<div class="thm" id="14.4.18.3"><div class="thm-head"><u>Lemme 4.18.3.</u></div><div class="thm-body"><p><u>Pour \(V\) de rang un, on a</u></p>
+<p>(i) <u>pour \(V\) non trivial : \(H^*(U^*,V)=0\)</u></p>
+<p>(ii) <u>pour \(V=\mathbb C\) : \(H^*(U^*,V)=\bigwedge^*\mathbb C^d\).</u></p></div></div>
+<p>En effet, \(U^*\) a le type d'homotopie d'un tore.</p>
+<p>Soit \(\eta\) le générateur de \(H^1(D^*,\mathbb Z)\), et son image réciproque dans \(H^1(U^*,\mathbb Z)\).</p>
+<div class="thm" id="14.4.18.4"><div class="thm-head"><u>Lemme 4.18.4.</u></div><div class="thm-body"><p><u>Pour \(V\) de rang un, l'application naturelle</u></p>
+\[
+H^*(U^*,\mathbb C)\mathop{\longrightarrow}\limits^\sim_{(4.18.1)}H^*((j_*^m\Omega_{X^*}^*(V))_0)
+\longrightarrow H^*(\Psi_\eta^{mu}(\Omega_{X^*}^*(V))_0)
+\]
+<p><u>identifie \(H^*(\Psi_\eta^{mu}(\Omega_{X^*}^*(V))_0)\) à \(H^*(U^*,V)/\eta H^*(U^*,V)\).</u></p></div></div>
+<p>Utilisons 4.12 (ii), et l'identité \(d\log f=\sum n_i\dfrac{dz_i}{z_i}\). Le complexe \(\Psi_\eta^{mu}(\Omega_{X^*}^*(V))_0\) s'identifie au complexe simple \(\underline sK\) associé (en prenant des sommes) au complexe double \(K\) de composantes</p>
+<p>
+\[K^{-p,n+p}=\frac{(\log f)^p}{p!}\cdot(j_*^m\Omega_{X^*}^n(V))_0.\]
+</p>
+<p>Ce complexe est dans un mauvais quadrant (\(p\leq0\), \(q\geq0\), \(p+q\geq0\)) ; toutefois, \(\underline sK\) est limite inductive des sous-complexes \(\underline s\,\sigma_{p\geq p_0}(K)\) de composantes</p>
+<p>
+\[(\underline s\,\sigma_{p\geq p_0}K)^n=\bigoplus_{\substack{p+q=n\\p\geq p_0}}K^{pq},\]
+</p>
+<p>et cela suffit à justifier l'argument ci-dessous.</p>
+<p>La suite spectrale de la filtration par le premier degré s'écrit</p>
+<p>
+\[E_1^{-p,n+p}=H^n(U^*,V)\qquad(p\geq0),\]
+</p>
+<p>avec \(d_1=2\pi i\eta\wedge:H^n(U^*,V)\longrightarrow H^{n+1}(U^*,V)\).</p>
+<p>Si \(V\) est non trivial, \(E_1=0\) par 4.18.3 et 4.18.4 se réduit à \(0=0\). Supposons que \(V=\mathbb C\). Les \((E_1,d_1)\) sont alors des complexes de Koszul, éventuellement tronqués, de sorte que (acyclicité du complexe de Koszul)</p>
+<p>
+
+\[
+E_2^{pq}=0\quad\text{pour }p\neq0,
+\qquad E_2^{0n}=H^n(U^*,V)/\eta H^{n-1}(U^*,V)
+\]
+</p>
+<p>ce qui vérifie 4.18.4.</p>
+<p>Pour \(\beta\in\mathbb C^*\), notons \(V_\beta\) le système local de rang un sur \(D^*\), d'image réciproque sur \(\widetilde D^*\) trivialisée, et de monodromie \(\beta\). Notons encore \(V_\beta\) son image réciproque sur \(U^*\). Sur \(\overline U^*\), l'image réciproque de \(V\otimes V_\beta\) est canoniquement isomorphe à \(V\).</p>
+<div class="thm" id="14.4.18.5"><div class="thm-head"><u>Lemme 4.18.5.</u></div><div class="thm-body"><p><u>Pour \(V\) de rang un, l'application</u></p>
+\[
+\bigoplus_{\beta\in\mathbb C^*}H^*(U^*,V\otimes V_\beta)/\eta H^*(U^*,V\otimes V_\beta)
+\longrightarrow H^*(\overline U^*,V)
+\]
+<p><u>est bijective.</u></p></div></div>
+<p>Soit \(k\) le pgcd des \(n_i\). L'espace \(\overline U^*\) a \(k\) composantes connexes, paramétrée par les racines \(k^{\text{ièmes}}\) de l'unité ; sur celle, \(\overline U^*_\xi\), d'indice \(\xi\), l'image réciproque de la fonction \(z^{1/k}\) sur \(\widetilde D^*\) coïncide avec l'image réciproque de la fonction \(\xi:\prod_1^d z_i^{n_i/k}\) sur \(U^*\). La composante \(\overline U^*_\xi\) a le type d'homotopie d'un tore, et la suite</p>
+<p>
+\[
+0\longrightarrow\pi_1(\overline U^*_\xi)\longrightarrow\pi_1(U^*)\longrightarrow\pi_1(D^*)
+\]
+</p>
+<p>est exacte. Notons \(\varphi:\mathbb Z^d\to\mathbb Z\) l'application \(\pi_1(U^*)\to\pi_1(D^*)\). Si \(\operatorname{Ker}(\varphi)\) agit non trivialement sur \(V\), les deux membres de 4.18.4 sont nuls. Sinon, remplaçant \(V\) par un \(V\otimes V_\beta\), on peut supposer que \(V\) est trivial, soit \(V=\mathbb C\). On a alors en cohomologie complexe</p>
+<p>
+\[
+H^0(\overline U^*)\otimes H^*(U^*)/\eta H^*(U^*)\mathop{\longrightarrow}\limits^\sim H^*(\overline U^*)
+\]
+</p>
+<p>et on conclut en notant que \(V_\beta\) est trivial sur \(U^*\) si \(\beta^k=1\), que</p>
+<p>
+\[
+\bigoplus_{\beta^k=1}H^0(U^*,V_\beta)=\bigoplus_{\beta^k=1}\mathbb C
+\mathop{\longrightarrow}\limits^\sim H^0(\overline U^*,\mathbb C),
+\]
+</p>
+<p>et que, pour \(\beta^k\neq1\), \(H^*(U^*,V_\beta)=0\).</p>
+<p id="14.4.18.6"><strong><u>Remarque 4.18.6.</u></strong> Si \(V\) est quasi-unipotent, on peut dans 4.18.5 remplacer la sommation sur \(\mathbb C^*\) par une sommation sur les racines de l'unité : la preuve est la même.</p>
+<p>Appliquant 4.12, on trouve un diagramme commutatif</p>
+<p>
+\[
+\begin{array}{ccccc}
+H^*\Psi_\eta^m(\Omega_{X^*}^*(V))_0&amp;\mathop{\longleftarrow}\limits^\sim_{4.12}&amp;\displaystyle\bigoplus_\beta H^*\Psi_\eta^{mu}(\Omega_{X^*}^*(V\otimes V_\beta))_0&amp;\mathop{\longleftarrow}\limits^\sim_{4.18.4}&amp;\displaystyle\bigoplus_\beta H^*(U^*,V\otimes V_\beta)/\eta H^*(U^*,V\otimes V_\beta)\\
+\downarrow&amp;&amp;&amp;&amp;\downarrow\scriptstyle{4.18.5}\\
+H^*R\Psi(V)_0&amp;\longleftarrow&amp;&amp;\mathop{\longleftarrow}\limits^\sim&amp;H^*(\overline U^*,V)
+\end{array}
+\]
+</p>
+<p>dont 4.15 résulte. On obtient 4.17 en y remplaçant \(\Psi^{m}\) par \(\Psi^{mqu}\), la sommation sur \(\beta\) par une sommation sur les racines de l'unité et 4.18.5 par 4.18.6.</p>
+<p id="14.4.19"><strong>4.19.</strong> Déduisons 4.15 et 4.17 du cas particulier 4.18. Soit \(u:Y\to X\) une résolution de \((X,X_0)\), c'est-à-dire un morphisme propre, induisant un isomorphisme \(Y^*\mathop{\longrightarrow}\limits^\sim X^*\), tel que \(Y\) soit lisse et que \((Y_0)_{\mathrm{red}}\) soit un diviseur à croisements normaux de \(Y\). Si \(V\) est quasi-unipotente le long de \(X_0\), son image réciproque \(u^*V\) est quasi-unipotente le long de \(Y_0\).</p>
+<p>Pour tout faisceau cohérent \(F\) sur \(X\), notons \(F^m\) ou \(j_*^m j^*F\) le sous-faisceau de \(j_*j^*F\) formé des sections méromorphe, si \(f\) est l'équation de \(X_0\), \(j_*^m j^*F\) est la limite inductive du système inductif</p>
+<p>
+\[
+\tag{4.19.1}
+F\mathop{\longrightarrow}\limits^f F\mathop{\longrightarrow}\limits^f F\longrightarrow\cdots
+\]
+</p>
+<p>Le lemme suivant est prouvé dans [2].</p>
+<div class="thm" id="14.4.19.2"><div class="thm-head"><u>Lemme 4.19.2.</u></div><div class="thm-body"><p><u>Pour tout faisceau cohérent \(F\) sur \(X\), on a</u></p>
+\[
+F^m\mathop{\longrightarrow}\limits^\sim u_*(u^*F)^m
+\]
+<p><u>et \(R^iu_*(u^*F)^m=0\) pour \(i&gt;0\).</u></p></div></div>
+<p>D'après le théorème de Grauert, les \(R^iu_*u^*F\) sont des faisceaux cohérents. Les noyaux et conoyaux de \(F\longrightarrow u_*u^*F\), et les \(R^iu_*F\) \((i&gt;0)\) sont nuls en dehors de \(X_0\), donc localement annulés par une puissance de \(f\). Puisque \(u\) est propre, \(R^iu_*\) commute aux limites inductives filtrantes, en particulier à la limite inductive (4.19.1), et (4.19.2) en résulte.</p>
+<p>De 4.19.2 et 4.12 on déduit que, sous les hypothèses de loc. cit. et désignant encore par \(u_0\) l'application de \(Y_0\) dans \(X_0\) induite par \(u\), on a :</p>
+<div class="thm" id="14.4.19.3"><div class="thm-head"><u>Lemme 4.19.3.</u></div><div class="thm-body"><p><u>Les morphismes</u></p>
+\[
+\Psi_\eta^m(F)\longrightarrow u_{0*}\Psi_\eta^m(u^*F)\longrightarrow Ru_{0*}\Psi_\eta^m(u^*F)
+\]
+<p><u>sont des isomorphismes.</u></p></div></div>
+<p>Que la seconde flèche soit un isomorphisme signifie que \(R^iu_{0*}\Psi_\eta^m(u^*F)=0\) pour \(i&gt;0\). Ceci résulte de 4.12 et de \(R^iu_*(i'u^*F)^m=0\) pour \(i&gt;0\), qui résulte de \(R^iu_*(u^*F^m)=0\) pour \(i&gt;0\) et du théorème de changement de base pour le morphisme propre \(u\).</p>
+<p>Pour prouver 4.15, il reste à contempler le diagramme commutatif</p>
+<p>
+\[
+\begin{array}{ccc}
+\Psi_\eta^m(\Omega_{X^*}^*(V))&amp;\mathop{\longrightarrow}\limits_{(4.19.3)}&amp;u_{0*}\Psi_\eta^m(\Omega_{Y^*}^*(u^*V))\mathop{\longrightarrow}\limits^\sim_{(4.19.3)}Ru_{0*}\Psi_\eta^m\Omega_{Y^*}^*(u^*V)\\
+\downarrow&amp;&amp;\downarrow\scriptstyle{(4.18)}\\
+R\Psi(V)&amp;\mathop{\longrightarrow}\limits_{(I.3.1;\,XIII\ 2.1.7.1)}&amp;&amp;Ru_{0*}R\Psi(u^*V)
+\end{array}
+\]
+</p>
+<p>On procède de même pour 4.17, en remplaçant partout \(\Psi^m\) par \(\Psi^{mqu}\).</p>
+<p id="14.4.20"><strong><u>Remarque 4.20.</u></strong> Le théorème 4.13 fournit une incarnation du théorème de monodromie au niveau des complexes.</p>
+<nav class="pager"><span><a href="14-3-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="14-s9.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#14-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

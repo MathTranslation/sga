@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 2. Cohomologie de Čech. Notation cohomologique — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 2. Cohomologie de Čech. Notation cohomologique. Soient (E, A) un topos annelé, M, N deux A-Modules (à gauche pour fixer les idées). On note \operatorname{Ext}^q_A(E; M, N) la…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/V-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 2. Cohomologie de Čech. Notation cohomologique — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 2. Cohomologie de Čech. Notation cohomologique. Soient (E, A) un topos annelé, M, N deux A-Modules (à gauche pour fixer les idées). On note \operatorname{Ext}^q_A(E; M, N) la…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/V-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 2. Cohomologie de Čech. Notation cohomologique — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/V-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J. L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.2">2. Cohomologie de Čech. Notation cohomologique</h2>
+<h3 id="V.2.1">2.1 Notation générale</h3>
+<h3 id="V.2.1.1">2.1.1</h3>
+<p>Soient \((E, A)\) un topos annelé, \(M, N\) deux \(A\)-Modules (à gauche pour fixer les idées).
+On note \(\operatorname{Ext}^q_A(E; M, N)\) la valeur en \(N\) du \(q\)-ième foncteur dérivé droit du foncteur
+\(\operatorname{Hom}_A(M, \cdot)\) [11]. Les foncteurs \(\operatorname{Ext}^q_A(E; M, N)\) \(q \in \mathbf{N}\), forment un
+\(\delta\)-foncteur en la variable \(N\). C'est aussi un \(\delta\)-foncteur contravariant en la variable \(M\). On a,
+par définition, \(\operatorname{Ext}^0_A(E; M, N) = \operatorname{Hom}_A(M, N)\).</p>
+<h3 id="V.2.1.2">2.1.2</h3>
+<p>Soit \(X\) un objet de \(E\). Lorsque \(M = A_X\), le \(A\)-Module libre engendré par \(X\) (IV 12),
+on pose \(\operatorname{Ext}^q_A(E; A_X, N) = H^q(X, N)\). On remarquera que dans cette nouvelle notation, l'anneau
+\(A\) ne figure plus. Ceci ne peut prêter à confusion car nous montrerons (3.5) que la formation des
+\(H^q(X, \cdot)\) commutent à la restriction des scalaires. Le foncteur \(H^q(X, \cdot)\) est le \(q\)-ième foncteur
+dérivé droit du foncteur \(\operatorname{Hom}_A(A_X, \cdot) = \operatorname{Hom}_E(X, \cdot)\) encore noté \(\Gamma(X, \cdot)\).
+Lorsque \(M = A\), on pose \(\operatorname{Ext}^q_A(E; A, N) = H^q(E, N)\).</p>
+<h3 id="V.2.2">2.2 Localisation.</h3>
+<p>Soient \(X\) un objet de \(E\), \(j : E_{/X} \to E\) le morphisme de localisation (IV 8). Le foncteur
+\(j_X^*\) pour les Modules, est exact (4.11) et admet un foncteur adjoint à gauche \(j_{X!}\) exact (4.11). Par
+suite il transforme les Modules injectifs en Modules injectifs. On a donc, pour un \(A\)-Module variable \(N\)
+de \(E\) et un \(A|X\)-Module \(M\) variable de \(E_{/X}\), des isomorphismes fonctoriels</p>
+<p>(2.2.1)
+\[
+\operatorname{Ext}^q_{A|X}(E_{/X}; M, j_X^* N) \simeq \operatorname{Ext}^q_A(E; j_{X!}M, N) .
+\]</p>
+<p>En particulier, on a des isomorphismes canoniques
+\[
+H^q(E_{/X}, j_X^* N) \simeq H^q(X, N) .
+\]
+Pour tout objet \(X\) de \(E\) et tout couple \(M\) et \(N\) de \(A\)-Modules, on pose :</p>
+<p>(2.2.2)
+\[
+\operatorname{Ext}^q_A(X; M, N) \simeq \operatorname{Ext}^q_{A|X}(E_{/X}; M|X, N|X) .
+\]</p>
+<p>D'après ce qui précède, les foncteurs \(\operatorname{Ext}^q_A(X; M, \cdot)\) sont les foncteurs dérivés des
+foncteurs \(N \longmapsto \operatorname{Hom}_{A|X}(M|X, N|X)\). Le foncteur \((M, N) \longmapsto \operatorname{Ext}^q_A(X; M, N)\),
+\(q &gt; 0\), forment un \(\delta\)-foncteur par rapport à chacune des variables.</p>
+<h3 id="V.2.3">2.3 Cas des topos de préfaisceaux. Cohomologie d'un recouvrement.</h3>
+<h3 id="V.2.3.1">2.3.1</h3>
+<p>Soient \(C\) une petite catégorie munie d'un préfaisceau d'anneaux \(A\), \(\widehat{C}\) le topos des
+préfaisceaux sur \(C\), \(X\) un objet représentable sur \(\widehat{C}\). Le foncteur qui associe à un \(A\)-Module \(M\)
+le groupe \(\Gamma(X, M) = M(X)\) est exact (I 3). Par suite \(H^q(X, M) = 0\) pour tout \(q &gt; 0\) et tout
+\(A\)-Module \(M\) ou encore que \(A_X\) est un \(A\)-Module projectif.</p>
+<h3 id="V.2.3.2">2.3.2</h3>
+<p>Soit \(S\) un préfaisceau sur \(C\). On a un isomorphisme canonique pour tout \(A\)-Module \(M\)
+(I 2) :
+\[
+\Gamma(S, M) \simeq \varprojlim_{C/S} M|S
+\]
+De plus, pour tout \(A\)-Module injectif \(M\), le \(A|S\)-Module \(M|S\) est injectif (2.2). Par suite, les groupes
+\(H^q(S, M)\) sont les valeurs en \(M|S\) des foncteurs dérivés à droite du foncteur \(\varprojlim_{C/S}\). En
+notant \(\varprojlim^q_{C/S}\) ces foncteurs dérivés, on a des isomorphismes canoniques :
+\[
+H^q(S, M) \overset{\sim}{\to} \varprojlim{}^q_{C/S} M|S .
+\]
+En particulier, on a des isomorphismes canoniques
+\[
+H^q(\widehat{C}, M) \overset{\sim}{\to} \varprojlim{}^q_{C} M .
+\]</p>
+<h3 id="V.2.3.3">2.3.3</h3>
+<p>Soient \(X\) un objet de \(C\) et \(\mathcal{U} = (U_i \to X)\), \(i \in I\), une famille de morphismes
+de \(C\) telle que pour tout \(i \in I\), \(U_i \to X\) soit quarrable (I 10). Notons \(A_\bullet\) le complexe
+simplicial étudié en 1.10 :
+\[
+\xymatrix@C=3em{
+A_\bullet = \dots \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r]
+&amp; \coprod_{(i,j) \in I \times I} A_{U_i \times_X U_j} \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r]
+&amp; \coprod_{i \in I} A_{U_i} .
+}
+\]
+Pour tout \(A\)-Module \(M\), on pose \(C^\bullet(\mathcal{U}, M) = \operatorname{Hom}_A(A_\bullet, M)\) :</p>
+<p>(2.3.3.1)
+\[
+\xymatrix@C=3em{
+C^\bullet(\mathcal{U}, M) : \prod_{i \in I} M(U_i) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r]
+&amp; \prod_{(i,j) \in I \times I} M(U_i \times_X U_j) \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r]
+&amp; \dots .
+}
+\]</p>
+<p>On pose \(H^q(\mathcal{U}, M) = H^q(C^\bullet(\mathcal{U}, M))\).</p>
+<div class="thm thm-plain proposition" id="V.2.3.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Avec les notations de 2.3.3, soit \(R \hookrightarrow X\) le crible engendré par la
+famille \((U_i \to X)\), \(i \in I\). On a un isomorphisme canonique
+\[
+H^q(\mathcal{U}, M) \simeq H^q(R, M) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>Les foncteurs \(H^q(\mathcal{U}, \cdot)\) commutent aux restrictions des scalaires.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Comme \(R\) est un sous-objet de \(X\) dans \(\widehat{C}\), les produits fibrés
+\(U_{i_1} \times_R U_{i_2} \times_R \dots \times_R U_{i_n}\) et \(U_{i_1} \times_X U_{i_2} \times_X \dots \times_X U_{i_n}\)
+sont canoniquement isomorphes. Il résulte de 1.11 que le complexe \(A_\bullet(\mathcal{U})\) est une résolution
+de \(A_R\) et de 2.3.1 que les composants de \(A_\bullet(\mathcal{U})\) sont des Modules projectifs. Les groupes de
+cohomologie de \(C^\bullet(\mathcal{U}, M)\) sont donc canoniquement isomorphes à \(\operatorname{Ext}^q_A(\widehat{C}; A_R, M)\),
+d'où l'isomorphisme. L'assertion 2) résulte immédiatement de la description de \(C^\bullet(\mathcal{U}, M)\)
+(2.3.3.1).</p>
+<div class="thm thm-plain corollary" id="V.2.3.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.3.5</span></div>
+  <div class="thm-body"><p>Soient \(\mathcal{U} = (U_i \to X, i \in I)\) et \(\mathcal{U}' = (U'_j \to X, j \in J)\)
+deux familles de morphismes de but \(X\) ; Soient \(\varphi = (\varphi : I \to J, m_i : U_i \to U'_{\varphi(i)})\)
+et \(\varphi' = (\varphi' : I \to J, m'_i : U_i \to U'_{\varphi'(i)})\) deux morphismes (au-dessus de \(X\)) de
+\(\mathcal{U}\) dans \(\mathcal{U}'\). Les morphismes \(\varphi\) et \(\varphi'\) induisent les morphismes \(\varphi^q\) et
+\(\varphi'^q\) : \(\varphi'^q : H^q(\mathcal{U}', M) \longrightarrow H^q(\mathcal{U}, M)\). Les morphismes \(\varphi^q\) et
+\(\varphi'^q\) sont égaux. En particulier si les familles \(\mathcal{U}\) et \(\mathcal{U}'\) sont équivalentes (i.e. s'il
+existe un morphisme de \(\mathcal{U}\) dans \(\mathcal{U}'\) et un morphisme de \(\mathcal{U}'\) dans \(\mathcal{U}\)) les
+\(A\)-Modules \(H^q(\mathcal{U}, M)\) et \(H^q(\mathcal{U}', M)\) sont canoniquement isomorphes.</p></div>
+</div>
+<p><strong>Preuve :</strong> En effet, soient \(R\) et \(R'\) les cribles de \(X\) engendrés par les familles
+\(\mathcal{U}\) et \(\mathcal{U}'\). Les morphismes \(\varphi\) et \(\varphi'\) définissent un même morphisme de \(R\) dans
+\(R'\) et induisent donc deux morphismes homotopes entre les résolutions projectives \(A_\bullet(\mathcal{U})\) et
+\(A_\bullet(\mathcal{U}')\).</p>
+<div class="thm thm-remark exercise" id="V.2.3.6">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">2.3.6</span> (Résolution standard)</div>
+  <div class="thm-body">
+  <p>a) Soit \(C\) une petite catégorie. Pour tout entier \(n &gt; 0\), on note \(\operatorname{Fl}^n(C)\)
+l'ensemble des suites de morphismes de \(C\) : \((u_1, \dots, u_n)\) telles que pour tout \(i\), \(0 &lt; i &lt; n\), le
+but de \(u_i\) soit égal à la source de \(u_{i+1}\) de sorte que les morphismes \(u_i\) et \(u_{i+1}\) sont
+composables. Définir un ensemble semi-simplicial
+\[
+\xymatrix@C=3em{
+\operatorname{ES}(C) = \operatorname{ob} C
+&amp; \operatorname{Fl}^1(C) \ar@&lt;0.5ex&gt;[l] \ar@&lt;-0.5ex&gt;[l]
+&amp; \operatorname{Fl}^2(C) \ar@&lt;1ex&gt;[l] \ar[l] \ar@&lt;-1ex&gt;[l]
+&amp; \operatorname{Fl}^3(C) \ar@&lt;1.5ex&gt;[l] \ar@&lt;0.5ex&gt;[l] \ar@&lt;-0.5ex&gt;[l] \ar@&lt;-1.5ex&gt;[l]
+&amp; \dots \ar[l]
+}
+\]
+dont les opérateurs faces \(s_i : \operatorname{Fl}^n(C) \to \operatorname{Fl}^{n-1}(C)\) sont les suivants :
+\[
+\begin{aligned}
+s_0(u_1, \dots, u_n) &amp;= (u_2, \dots, u_n) , \\
+s_i(u_1, \dots, u_n) &amp;= (u_1, \dots, u_{i+1}u_i, \dots, u_n) , \quad 0 &lt; i &lt; n , \\
+s_n(u_1, \dots, u_n) &amp;= (u_1, \dots, u_{n-1}) .
+\end{aligned}
+\]</p>
+  <p>b) Montrer que lorsque \(C\) possède un objet initial ou un objet final, le complexe \(\operatorname{ES}(C)\)
+est homotopiquement trivial.</p>
+  <p>c) Pour tout objet \(X\) de \(C\), on note \({}_X\backslash C\) la catégorie des flèches de source \(X\).
+Définir un préfaisceau semi-simplicial \(\underline{\operatorname{ES}}(C)\) dont la valeur en tout objet \(X\) de \(C\) soit
+\(\operatorname{ES}({}_X\backslash C)\). On note \(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)}\) le préfaisceau
+semi-simplicial abélien libre engendré par \(\underline{\operatorname{ES}}(C)\). Il est muni d'une augmentation canonique
+\(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)} \longrightarrow \underline{\mathbf{Z}}\) dans le préfaisceau constant
+de valeur \(\underline{\mathbf{Z}}\). Montrer que, en passant au complexe différentiel associé, le complexe
+\(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)}\) est une résolution de \(\underline{\mathbf{Z}}\) et que les
+composants de ce complexe sont des préfaisceaux abéliens projectifs.</p>
+  <p>d) Pour tout préfaisceau abélien \(M\), on pose \(\operatorname{ST}^\bullet(M) =
+\operatorname{Hom}(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)}, M)\). Expliciter les composants de
+\(\operatorname{ST}^\bullet(M)\). Montrer que pour tout entier \(q \geqslant 0\), \(H^q(\operatorname{ST}^\bullet(M)) =
+H^q(\widehat{C}, M)\).</p>
+  <p>e) Montrer que pour tout faisceau \(S\) sur \(C\) les foncteurs \(H^q(S, \cdot)\) commutent aux
+restrictions des scalaires.</p>
+  <p>f) Remarquer que lorsque \(C\) est un groupe, \(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)}\) est la
+résolution standard du module trivial \(\mathbf{Z}\) [3].</p>
+  <p>g) Montrer que pour tout préfaisceau abélien \(M\) sur \(C\), \(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)}
+\otimes M\) est une résolution (à gauche) de \(M\). Définir le foncteur \(\varinjlim_C\) sur les préfaisceaux.
+Montrer qu'il est exact à droite. Noter \(H_q(C, M)\) ses foncteurs dérivés à gauche. Montrer que les
+composants du complexe \(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)} \otimes M\) sont acycliques pour
+\(\varinjlim_C\). En déduire, en notant \(\operatorname{ST}_\bullet(M)\) le complexe
+\(\varinjlim_C(\underline{\mathbf{Z}}_{\underline{\operatorname{ES}}(C)} \otimes M)\), des isomorphismes
+\(H_q(\operatorname{ST}_\bullet(M)) \sim H_q(C, M)\).</p>
+  <p>h) Soit \(u : \widehat{C} \to \mathrm{Ens}\) l'unique morphisme du topos \(\widehat{C}\) dans le topos
+ponctuel. On note \(u_! : \widehat{C}_{\mathbf{Z}} \to \mathrm{Ab}\) l'adjoint à gauche du foncteur
+\(u^* : \mathrm{Ab} \to \widehat{C}_{\mathbf{Z}}\). Montrer que pour tout préfaisceau abélien \(M\), \(u_!M =
+\varinjlim_C M\).</p>
+  <p>i) On note dorénavant \(\operatorname{ST}^\bullet(C, M)\) et \(\operatorname{ST}_\bullet(C, M)\) les complexes notés
+\(\operatorname{ST}^\bullet(M)\) et \(\operatorname{ST}_\bullet(M)\). Un préfaisceau \(M\) sur \(C\) est dit localement constant
+s'il transforme tous les morphismes de \(C\) en isomorphismes. Associer à tout préfaisceau localement
+constant \(M\) un préfaisceau localement constant \(\check{M}\) sur la catégorie \(C^\circ\) (catégorie opposée à
+\(C\)) tel que pour tout morphisme \(u\) de \(C\), \(\check{M}(u) = M(u)^{-1}\). Trouver un isomorphisme canonique
+entre les complexes \(\operatorname{ST}^\bullet(C, M)\) et \(\operatorname{ST}^\bullet(C^\circ, \check{M})\) (resp.
+\(\operatorname{ST}_\bullet(C, M)\) et \(\operatorname{ST}_\bullet(C^\circ, \check{M})\)).</p>
+  <p>j) Soit \(C\) une petite catégorie possédant un objet initial (resp. une petite catégorie filtrante).
+Montrer que pour tout préfaisceau constant \(M\), \(H^q(\widehat{C}, M) = 0\) pour \(q &gt; 0\) (resp. \(H_q(C, M) = 0\)
+pour \(q &gt; 0\)).</p>
+  </div>
+</div>
+<h3 id="V.2.4">2.4 Cas des petits sites. Cohomologie de Čech.</h3>
+<h3 id="V.2.4.1">2.4.1</h3>
+<p>Soient \((C, A)\) un \(\mathcal{U}\)-site annelé, \(\widetilde{C}\) le topos des faisceaux sur \(C\),
+\(\varepsilon : C \to \widetilde{C}\) le foncteur canonique qui associe à un objet de \(C\) le faisceau associé au
+préfaisceau représenté par cet objet. Par abus de notation, pour tout objet \(X\) de \(C\) et tout faisceau de
+\(A\)-modules \(M\) nous poserons \(H^q(X, M) = H^q(\varepsilon X, M)\) (cf. 2.3.1). Rappelons que lorsque la
+topologie de \(C\) est moins fine que la topologie canonique, ce qui est toujours le cas dans la pratique, le
+foncteur \(\varepsilon\) est pleinement fidèle et permet d'identifier \(C\) avec son image par \(\varepsilon\).</p>
+<h3 id="V.2.4.2">2.4.2</h3>
+<p>On note \(\mathscr{H}^0 : \widetilde{C}_A \to \widehat{C}_A\) le foncteur d'inclusion des faisceaux de
+\(A\)-modules dans la catégorie des préfaisceaux de \(A\)-modules. Pour tout faisceau de \(A\)-modules \(M\) on a
+donc par définition :</p>
+<p>(2.4.1)
+\[
+\mathscr{H}^0(M)(X) = H^0(X, M) = M(X) ,
+\]</p>
+<p>pour tout objet \(X\) de \(C\). Le foncteur \(\mathscr{H}^0\) est exact à gauche. Ses foncteurs dérivés à droite
+sont notés \(\mathscr{H}^q\). Comme pour tout objet \(X\) de \(C\), le foncteur "section sur \(X\)" est exact dans la
+catégorie des préfaisceaux, on a</p>
+<p>(2.4.2.2)
+\[
+\mathscr{H}^q(M)(X) = H^q(X, M) ,
+\]</p>
+<p>pour tout objet \(X\) de \(C\) et tout faisceau de \(A\)-modules \(M\), de sorte que le préfaisceau \(\mathscr{H}^q(M)\)
+n'est autre que le préfaisceau \(X \longmapsto H^q(X, M)\).</p>
+<h3 id="V.2.4.3">2.4.3</h3>
+<p>On suppose que \((C, A)\) est un petit site annelé de sorte que \(\widetilde{C}\) est un topos auquel
+on peut appliquer les résultats de 2.3. Soit \(X\) un objet de \(C\) et \(R \hookrightarrow X\) un crible couvrant.
+Pour tout préfaisceau de \(A\)-modules \(G\), les groupes \(H^q(R, G)\) (qui sont donc calculés dans le topos
+\(\widehat{C}\)) sont appelés <u>les groupes de cohomologie de Čech du préfaisceau</u> \(G\) <u>relatifs au crible
+couvrant</u> \(R\).</p>
+<p>Lorsque \(R \hookrightarrow X\) est le crible engendré par une famille couvrante \(\mathcal{U} =
+(U_i \to X)_{i \in I}\) de morphismes quarrables ces groupes peuvent se calculer à l'aide du complexe
+\(C^\bullet(\mathcal{U}, G)\) (2.3.3) appelé <u>complexe de Čech de</u> \(G\) <u>relatif à la famille couvrante</u>
+\(\mathcal{U}\) (ou du recouvrement \(\mathcal{U}\)). Les groupes \(H^q(\mathcal{U}, G) = H^q(R, G)\) (2.3.4) sont alors
+appelés <u>groupes de cohomologie de Čech de</u> \(G\) <u>relatifs à la famille couvrante</u> \(\mathcal{U}\).</p>
+<h3 id="V.2.4.4">2.4.4</h3>
+<p>Soit \(M\) un faisceau de \(A\)-modules sur \(C\). Les groupes \(H^q(\mathcal{U}, \mathscr{H}^0(M))\) sont
+le plus souvent notés, abusivement, \(H^q(\mathcal{U}, M)\), et appelés groupes de cohomologie de Čech du
+faisceau \(M\) relatifs à la famille couvrante \(\mathcal{U}\).</p>
+<h3 id="V.2.4.5">2.4.5</h3>
+<p>On note \(\check{\mathscr{H}}^0 : \widehat{C}_A \to \widehat{C}_A\) l'extension naturelle aux préfaisceaux
+de \(A\)-modules, du foncteur \(L\) décrit en II. On a donc, par définition, pour un préfaisceau \(G\) et un
+objet \(X\) de \(C\) :</p>
+<p>(2.4.5.1)
+\[
+\check{\mathscr{H}}^0(G)(X) = \varinjlim_{R \hookrightarrow X} G(R) ,
+\]</p>
+<p>la limite inductive étant prise suivant les cribles couvrant \(X\). Il résulte de (2.4.5.1) que le foncteur
+\(\check{\mathscr{H}}^0\) est exact à gauche. Les foncteurs dérivés à droite de \(\check{\mathscr{H}}^0\) sont notés
+\(\check{\mathscr{H}}^q\). Comme les foncteurs "section sur \(X\)" et "limite inductive filtrante" sont exacts, il
+résulte de (2.4.5.1) qu'on a</p>
+<p>(2.4.5.2)
+\[
+\check{\mathscr{H}}^q(G)(X) = \varinjlim_{R \hookrightarrow X} H^q(R, G) ,
+\]</p>
+<p>la limite étant prise suivant les cribles couvrant \(X\).</p>
+<p>Les préfaisceaux \(\check{\mathscr{H}}^q\) sont appelés les <u>préfaisceaux de cohomologie de Čech</u>. Pour
+tout objet \(X\) de \(C\), on pose</p>
+<p>(2.4.5.3)
+\[
+\check{H}^q(X, G) = \check{\mathscr{H}}^q(G)(X) .
+\]</p>
+<p>Les groupes \(\check{H}^q(X, G)\) sont appelés les <u>groupes de cohomologie de Čech</u>. Lorsque la
+topologie de \(C\) est définie par une prétopologie, ce qui est le plus souvent le cas dans la pratique, on a,
+compte tenu de 2.3.4,</p>
+<p>(2.4.5.4)
+\[
+\check{H}^q(X, G) \simeq \varinjlim_{\mathcal{U}} H^q(\mathcal{U}, G) ,
+\]</p>
+<p>la limite inductive étant prise suivant les familles couvrantes quarrables préordonnées par la relation
+d'ordre naturelle sur les cribles qui leur correspondent (2.3.5).</p>
+<h3 id="V.2.4.6">2.4.6</h3>
+<p>Soit \(M\) un faisceau de \(A\)-modules. On pose, abusivement</p>
+<p>(2.4.6.1)
+\[
+\check{H}^q(X, M) = \check{H}^q(X, \mathscr{H}^0(M)) , \qquad \check{\mathscr{H}}^q(M) = \check{\mathscr{H}}^q(\mathscr{H}^0(M)) ,
+\]</p>
+<p>et les groupes \(\check{H}^q(X, M)\) sont appelés groupes de cohomologie de Čech du faisceau \(M\).
+Signalons que si les foncteurs \(\check{H}^q\) sont des foncteurs dérivés sur la catégorie des préfaisceaux, ils
+ne forment pas, en général, un \(\delta\)-foncteur sur la catégorie des faisceaux.</p>
+<h3 id="V.2.5">2.5 Changement d'univers. Cohomologie de Čech dans le cas des \(\mathcal{U}\)-sites</h3>
+<h3 id="V.2.5.1">2.5.1</h3>
+<p>Soient \((C, A)\) un \(\mathcal{U}\)-site annelé et \(\mathcal{V}\) un univers contenant \(\mathcal{U}\). Le
+site \((C, A)\) est alors un \(\mathcal{V}\)-site et on a un \(\mathcal{U}\)-topos \(\widetilde{C}_{\mathcal{U}}\), un
+\(\mathcal{V}\)-topos \(\widetilde{C}_{\mathcal{V}}\) et un foncteur canonique d'inclusion
+\(\varepsilon : \widetilde{C}_{\mathcal{U}} \to \widetilde{C}_{\mathcal{V}}\). Le foncteur \(\varepsilon\) est exact et
+pleinement fidèle sur les catégories de Modules et transforme les Modules injectifs en Modules injectifs
+(1.9). Pour tout couple de \(\mathcal{U}\)-faisceaux de \(A\)-modules on a donc des isomorphismes canoniques</p>
+<p>(2.5.1.1)
+\[
+\operatorname{Ext}^q_A(\widetilde{C}_{\mathcal{U}}; M, N) \simeq \operatorname{Ext}^q_A(\widetilde{C}_{\mathcal{V}}; \varepsilon M, \varepsilon N)
+\qquad q \geqslant 0 .
+\]</p>
+<p>En particulier, pour tout \(\mathcal{U}\)-faisceau d'ensembles \(R\) sur \(C\), on a des isomorphismes canoniques
+(2.1.1)</p>
+<p>(2.5.1.2)
+\[
+H^q(R, M) \simeq H^q(\varepsilon R, \varepsilon M) \qquad q \geqslant 0 ,
+\]</p>
+<p>et plus particulièrement encore, pour tout objet \(X\) de \(C\), on a des isomorphismes canoniques (2.4.1)</p>
+<p>(2.5.1.3)
+\[
+H^q(X, M) \simeq H^q(X, \varepsilon M) .
+\]</p>
+<p>En termes vagues, on peut donc dire que la cohomologie des faisceaux ne dépend pas du choix des univers
+et on peut toujours, pour la nécessité d'une démonstration où d'une construction, augmenter l'univers pour
+calculer la cohomologie d'un faisceau.</p>
+<h3 id="V.2.5.2">2.5.2</h3>
+<p>Soient \((C, A)\) un \(\mathcal{U}\)-site annelé et \(\mathcal{V}\) un univers contenant \(\mathcal{U}\). Notons
+\(\widehat{C}_{A,\mathcal{U}}\) la catégorie des \(\mathcal{U}\)-préfaisceaux, \(\hat{\varepsilon} : \widehat{C}_{A,\mathcal{U}} \to
+\widehat{C}_{A,\mathcal{V}}\) le foncteur d'inclusion des \(\mathcal{U}\)-préfaisceaux dans les \(\mathcal{V}\)-préfaisceaux
+de \(A\)-modules. Le foncteur \(\hat{\varepsilon}\) est exact et par suite les foncteurs dérivés du foncteur
+\(\hat{\varepsilon}\mathscr{H}^0 : \widetilde{C}_A \to \widehat{C}_{A,\mathcal{V}}\) ( ) sont les foncteurs
+\(\hat{\varepsilon}\mathscr{H}^q\), \(q \geqslant 0\). Par abus de notation, nous noterons encore \(\mathscr{H}^q :
+\widetilde{C}_A \to \widehat{C}_{A,\mathcal{V}}\), \(q \geqslant 0\), les foncteurs \(\hat{\varepsilon}\mathscr{H}^q\). Cet
+agrandissement de l'univers présente lorsque \(C\) est \(\mathcal{U}\)-petit l'avantage suivant : La catégorie
+\(\widehat{C}_{\mathcal{U}}\) n'est pas en général un \(\mathcal{U}\)-topos et les \(\mathcal{U}\)-préfaisceaux de
+\(A\)-modules ne sont pas nécessairement des sous-modules de \(\mathcal{U}\)-préfaisceaux injectifs, alors que la
+catégorie des \(\mathcal{V}\)-préfaisceaux est un topos (un \(\mathcal{V}\)-topos) et que par suite tout
+\(\mathcal{V}\)-préfaisceau de \(A\)-modules est un sous-objet d'un \(\mathcal{V}\)-préfaisceau injectif (0.1.1). Ainsi
+pour tout \(\mathcal{V}\)-préfaisceau d'ensembles \(R\) (et en particulier lorsque \(R\) est un
+\(\mathcal{U}\)-préfaisceau) et pour tout \(\mathcal{U}\)-faisceau de \(A\)-modules \(M\), les groupes
+\(H^p(R, \mathscr{H}^q(M))\) sont définis par 2.1.1 et il résulte de (2.5.1.2) que ces groupes ne dépendent pas de
+l'univers \(\mathcal{V}\) considéré. De même, pour tout couple d'entiers \(\geqslant 0\) \(p\) et \(q\), les préfaisceaux
+\(\check{\mathscr{H}}^p(\mathscr{H}^q(M))\) sont définis par 2.4.5 et il résulte de (2.5.1.2) et de (2.4.5.4) que ces
+préfaisceaux ne dépendent pas de l'univers \(\mathcal{V}\) utilisé pour les définir.</p>
+<nav class="pager"><span><a href="V-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

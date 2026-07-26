@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 4. Accouplements de correspondances. Formule de Lefschetz. — SGA 5</title>
+<meta name="description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 4. Accouplements de correspondances. Formule de Lefschetz.. 4.1 Soient, pour i=1,2, X_i un S-schéma, X=X_1\times_SX_2, p_i:X\longrightarrow X_i les projections,…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/fr/III-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/III-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/III-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/III-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 4. Accouplements de correspondances. Formule de Lefschetz. — SGA 5">
+<meta property="og:description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 4. Accouplements de correspondances. Formule de Lefschetz.. 4.1 Soient, pour i=1,2, X_i un S-schéma, X=X_1\times_SX_2, p_i:X\longrightarrow X_i les projections,…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/fr/III-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 4. Accouplements de correspondances. Formule de Lefschetz. — SGA 5","url":"https://grothendiecksga.com/read/sga5/fr/III-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 5 — Cohomologie ℓ-adique et Fonctions L","url":"https://grothendiecksga.com/read/sga5/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck, rédigé par L. Illusie"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 5</a> › Exposé III</nav>
+<main>
+<h2 id="III.4">4. Accouplements de correspondances. Formule de Lefschetz.</h2>
+<p id="III.4.1"><b>4.1</b> Soient, pour \(i=1,2\), \(X_i\) un
+\(S\)-schéma, \(X=X_1\times_SX_2\), \(p_i:X\longrightarrow X_i\) les
+projections, \(L_i\in\operatorname{ob}D_{ctf}(X_i)\), \(K_{X_i}\) le
+complexe dualisant (1.3). Les flèches canoniques</p>
+<p>
+\[
+p_i^*R\underline{\operatorname{Hom}}(L_i,K_{X_i})
+\mathbin{\overset L\otimes}p_i^*L_i\longrightarrow p_i^*K_{X_i}, \tag{4.1.1}
+\]
+</p>
+<p>composées de 2.1.1 et de la flèche d'évaluation 2.2.2, donnent, par
+produit tensoriel sur \(X\) et composition avec l'isomorphisme de Künneth
+1.7.6, un accouplement</p>
+<p>
+\[
+(DL_1\mathbin{\overset L\otimes}_S L_2)\mathbin{\overset L\otimes}
+(L_1\mathbin{\overset L\otimes}_S DL_2)\longrightarrow K_X, \tag{4.1.2}
+\]
+</p>
+<p>qu'on peut récrire, grâce à 3.1.1, 3.1.2,</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}_S(L_1,L_2)\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}_S(L_2,L_1)\longrightarrow K_X. \tag{4.1.3}
+\]
+</p>
+<p>On en déduit un accouplement, dit cup-produit,</p>
+<p>
+\[
+\langle\ ,\ \rangle:\operatorname{Hom}_S(L_1,L_2)\otimes
+\operatorname{Hom}_S(L_2,L_1)\longrightarrow H^0(X,K_X). \tag{4.1.4}
+\]
+</p>
+<p>On peut encore considérer 4.1.2 comme le produit tensoriel externe des
+flèches d'évaluation \(DL_i\mathbin{\overset L\otimes}L_i\longrightarrow
+K_{X_i}\). Compte tenu de l'isomorphisme de Künneth 2.2.4, on voit ainsi
+que 4.1.2 est une "dualité parfaite", i.e. identifie par l'isomorphisme
+d'adjonction 2.2.1 chacun des complexes
+\(DL_1\mathbin{\overset L\otimes}_S L_2\),
+\(L_1\mathbin{\overset L\otimes}_S DL_2\) au dual de l'autre (à valeurs
+dans \(K_X\)).</p>
+<p>Quand \(X_1=X_2=S\), 4.1.3 est cas particulier d'un accouplement valable
+pour des complexes parfaits sur un topos annelé quelconque (SGA 6 I 7.8),
+et, avec les notations de (SGA 6 I 8.3), on a</p>
+<p>
+\[
+\langle u,v\rangle=\operatorname{Tr}(vu)=\operatorname{Tr}(uv). \tag{4.1.5}
+\]
+
+</p>
+<p id="III.4.2"><b>4.2</b> Soient \(c:C\longrightarrow X\),
+\(d:D\longrightarrow X\), \(e=c\times_Xd:E=C\times_XD\longrightarrow X\).
+Pour \(P,Q\in\operatorname{ob}D_{ctf}(X)\), on dispose d'une flèche canonique
+(qui n'est pas un isomorphisme en général)</p>
+<p>
+\[
+c'^!P\mathbin{\overset L\otimes}d'^!Q\longrightarrow
+e'^!(P\mathbin{\overset L\otimes}Q), \tag{4.2.1}
+\]
+</p>
+<p>définie, de la même manière que 1.7.3, comme adjointe de la flèche composée</p>
+<p>
+\[
+e_!(c'^!P\mathbin{\overset L\otimes}_X d'^!Q)
+\xrightarrow[(1)]{\sim}c_!c'^!P\mathbin{\overset L\otimes}_X d_!d'^!Q
+\xrightarrow{(2)}P\mathbin{\overset L\otimes}Q,
+\]
+</p>
+<p>où (1) est l'isomorphisme de Künneth (SGA 4 XVII 5.4.2.2) et (2) le
+produit tensoriel des flèches d'adjonction. Appliquant \(e_!\) à 4.2.1 et
+composant avec l'isomorphisme de Künneth qu'on vient de citer, on obtient
+une flèche canonique</p>
+<p>
+\[
+c_!c'^!P\mathbin{\overset L\otimes}d_!d'^!Q
+\longrightarrow e_!e'^!(P\mathbin{\overset L\otimes}Q). \tag{4.2.2}
+\]
+</p>
+<p>De même, composant la flèche de Künneth
+\(c_*c'^!P\mathbin{\overset L\otimes}d_*d'^!Q\longrightarrow
+e_*(c'^!P\mathbin{\overset L\otimes}_X d'^!Q)\) avec la flèche déduite de
+4.2.1 par application de \(e_*\), on obtient une flèche canonique</p>
+<p>
+\[
+c_*c'^!P\mathbin{\overset L\otimes}d_*d'^!Q
+\longrightarrow e_*e'^!(P\mathbin{\overset L\otimes}Q). \tag{4.2.3}
+\]
+</p>
+<p>Pour \(P=DL_1\mathbin{\overset L\otimes}_S L_2\),
+\(Q=L_1\mathbin{\overset L\otimes}_S DL_2\), on déduit de 4.2.2, 4.2.3,
+par composition avec 4.1.2 et l'isomorphisme \(e'^!K_X=K_E\), et avec les
+identifications 3.1.1, 3.2.1, des accouplements</p>
+<p>
+\[
+c_!R\underline{\operatorname{Hom}}(c_1^*L_1,c_2^!L_2)
+\mathbin{\overset L\otimes}
+d_!R\underline{\operatorname{Hom}}(d_2^*L_2,d_1^!L_1)
+\longrightarrow e_!K_E, \tag{4.2.4}
+\]
+\[
+c_*R\underline{\operatorname{Hom}}(c_1^*L_1,c_2^!L_2)
+\mathbin{\overset L\otimes}
+d_*R\underline{\operatorname{Hom}}(d_2^*L_2,d_1^!L_1)
+\longrightarrow e_*K_E, \tag{4.2.4}'
+\]
+\[
+\langle\ ,\ \rangle:\operatorname{Hom}(c_1^*L_1,c_2^!L_2)\otimes
+\operatorname{Hom}(d_2^*L_2,d_1^!L_1)\longrightarrow H^0(E,K_E). \tag{4.2.5}
+\]
+</p>
+<p>Ces accouplements sont compatibles à la localisation étale : étant donné
+un carré commutatif (non nécessairement cartésien)</p>
+<p>
+\[
+\xymatrix{E'\ar[d]&amp;C'\ar[l]\ar[d]&amp;D'\ar[l]\ar[d]\\
+E&amp;C\ar[l]&amp;D\ar[l]}\qquad\text{étale au-dessus de}\qquad X,
+\]
+</p>
+<p>si l'on note \(c'\), \(d'\), \(e'\) les composés
+\(C'\longrightarrow C\longrightarrow X\),
+\(D'\longrightarrow D\longrightarrow X\),
+\(E'\longrightarrow E\longrightarrow X\), on a un carré commutatif</p>
+<p>
+\[
+\xymatrix{
+\operatorname{Hom}(c_1^*L_1,c_2^!L_2)\otimes
+\operatorname{Hom}(d_2^*L_2,d_1^!L_1)\ar[r]^{4.2.5}\ar[d]&amp;
+H^0(E,K_E)\ar[d]\\
+\operatorname{Hom}(c_1'^*L_1,c_2'^!L_2)\otimes
+\operatorname{Hom}(d_2'^*L_2,d_1'^!L_1)\ar[r]&amp;H^0(E',K_{E'})
+} \tag{4.2.6}
+\]
+</p>
+<p>où les flèches verticales sont les restrictions, et la flèche horizontale
+inférieure est composée de la flèche analogue à 4.2.5 et de la restriction
+\(H^0(E'',K_{E''})\longrightarrow H^0(E',K_{E'})\), avec
+\(E''=C'\times_XD'\) (on a des carrés commutatifs analogues avec des flèches
+du type 4.2.4, 4.2.4', qu'on laisse au lecteur le soin d'écrire). Si \(Z\)
+est étale sur \(E\), on notera, pour
+\(u\in\operatorname{Hom}(c_1^*L_1,c_2^!L_2)\),
+\(v\in\operatorname{Hom}(d_2^*L_2,d_1^!L_1)\),</p>
+<p>
+\[
+\langle u,v\rangle_Z\in H^0(Z,K_Z) \tag{4.2.7}
+\]
+</p>
+<p>l'image de \(\langle u,v\rangle\) dans \(H^0(Z,K_Z)\) par restriction
+(dans la pratique, \(Z\) sera une composante connexe de \(E\)). Si \(z\)
+est un point fermé isolé de \(E\), \(\bar z\) un point géométrique au-dessus
+de \(z\), il découle de 4.2.6 que
+\(\langle u,v\rangle_z\in H^0(z,K_z)=A\) ne dépend que de la situation
+déduite par localisation stricte aux images de \(\bar z\) dans \(C,D,X\).</p>
+<p id="III.4.3"><u>Exemple</u> 4.3 — On suppose que \(X_i\) est lisse,
+purement de dimension relative \(r_i\), et que \(c\) et \(d\) sont des
+immersions fermées, avec \(c_2\) (resp. \(d_1\)) fini. Pour
+\(L_1=A_{X_1}\), \(L_2=A_{X_2}\), on a, d'après 3.1.3,</p>
+<p>
+\[
+DL_1\mathbin{\overset L\otimes}_S L_2=A_X(r_1)[2r_1],\qquad
+L_1\mathbin{\overset L\otimes}_S DL_2=A_X(r_2)[2r_2],
+\]
+</p>
+<p>et 4.1.2 s'identifie au produit</p>
+<p>
+\[
+A_X(r_1)[2r_1]\mathbin{\overset L\otimes}A_X(r_2)[2r_2]
+\longrightarrow A_X(r)[2r]
+\]
+</p>
+<p>(où \(r=r_1+r_2\)), et par suite, compte tenu de 3.2.1, 4.2.5
+s'identifie au cup-produit habituel</p>
+<p>
+\[
+H_C^{2r_1}(X,A(r_1))\otimes H_D^{2r_2}(X,A(r_2))
+\longrightarrow H_{C\cap D}^{2r}(X,A(r)).
+\]
+</p>
+<p>Prenons comme correspondance cohomologique de \(X_1\) à \(X_2\) (resp.
+\(X_2\) à \(X_1\)) la classe de \(c\) (resp. \(d\)) (3.2.a)). Il résulte
+de (SGA 4<sup>1/2</sup> Cycle 2.3.8) qu'en un point isolé</p>
+<p>\(z\) de \(C\cap D\), \(\langle cl(c),cl(d)\rangle_z\) n'est autre que
+l'image dans \(A\) de la multiplicité d'intersection de \(C\) et \(D\)
+en \(z\).</p>
+<p>Voici maintenant le résultat principal de l'exposé.</p>
+<div class="thm thm-plain theorem" id="III.4.4">
+<div class="thm-head"><span class="thm-name">Théorème</span>
+<span class="thm-num">4.4.</span></div>
+<div class="thm-body"><p>Soient, pour \(i=1,2\),
+\(f_i:X_i\longrightarrow Y_i\) un \(S\)-morphisme propre,
+\(f=f_1\times_Sf_2:X\longrightarrow Y\),
+\(p_i:X\longrightarrow X_i\), \(q_i:Y\longrightarrow Y_i\) les projections.
+Soit d'autre part</p>
+\[
+\xymatrix{
+&amp;C'\ar[dl]_{c'}&amp;C\ar[l]\ar[dl]_c\ar[d]^g\\
+X&amp;C''\ar[l]_{c''}\ar[u]\ar[d]^{f'}&amp;D\ar[l]\ar[d]\\
+Y&amp;D''\ar[l]_{d''}&amp;D'\ar[l]\ar[ul]_{d'}
+} \tag{4.4.0}
+\]
+<p>un cube commutatif à faces horizontales cartésiennes, avec \(c'\),
+\(c''\), \(d'\), \(d''\) propres. On pose
+\(c_i'=p_ic'\), \(c_i''=p_ic''\), \(d_i'=q_id'\), \(d_i''=q_id''\).
+Enfin, soient \(L_i\in\operatorname{ob}D_{ctf}(X_i)\). On a alors un carré
+commutatif</p>
+\[
+\xymatrix{
+f_*c_*'R\underline{\operatorname{Hom}}(c_1'^*L_1,c_2'^!L_2)
+\mathbin{\overset L\otimes}
+f_*c_*''R\underline{\operatorname{Hom}}(c_2''^*L_2,c_1''^!L_1)
+\ar[r]^{(1)}\ar[d]_{(2)}&amp;f_*c_*K_C\ar[d]^{(4)}\\
+d_*'R\underline{\operatorname{Hom}}(d_1'^*M_1,d_2'^!M_2)
+\mathbin{\overset L\otimes}
+d_*''R\underline{\operatorname{Hom}}(d_2''^*M_2,d_1''^!M_1)
+\ar[r]^{(3)}&amp;d_*K_D
+} \tag{4.4.1}
+\]
+<p>où \(M_i=f_{i*}L_i\), (3) est donné par 4.2.4, (1) déduit de 4.2.4
+par application de \(f_*\) et composition avec la flèche canonique
+\(f_*c_*'E\mathbin{\overset L\otimes}f_*c_*''F\longrightarrow
+f_*(c_*'E\mathbin{\overset L\otimes}c_*''F)\), (2) est produit tensoriel
+des flèches 3.7.5 relatives aux faces contenant \(f\), et (4) est défini
+par la flèche d'adjonction \(g_*K_C=g_*g^!K_D\longrightarrow K_D\).</p>
+</div></div>
+<p><u>Démonstration</u> — Posons
+\(DL_1\mathbin{\overset L\otimes}_S L_2=P\),
+\(L_1\mathbin{\overset L\otimes}_S DL_2=Q\),
+\(DM_1\mathbin{\overset L\otimes}_S M_2=E\),
+\(M_1\mathbin{\overset L\otimes}_S DM_2=F\). Considérons le diagramme</p>
+<p>
+\[
+\xymatrix{
+f_*c_*'c'^!P\mathbin{\overset L\otimes}f_*c_*''c''^!Q\ar[r]^{(1)}\ar[d]_{(8)}&amp;
+f_*c_*c^!(P\mathbin{\overset L\otimes}Q)\ar[r]^{(2)}\ar[d]_{(9)}&amp;f_*c_*c^!K_X\ar[d]^{(10)}\\
+d_*'d'^!f_*P\mathbin{\overset L\otimes}d_*''d''^!f_*Q\ar[r]^{(3)}\ar[d]_{(11)}&amp;
+d_*d'^!(f_*P\mathbin{\overset L\otimes}f_*Q)\ar[r]^{(4)}\ar[d]_{(12)}&amp;
+d_*d^!f_*(P\mathbin{\overset L\otimes}Q)\ar[r]^{(5)}&amp;d_*d^!f_*K_X\ar[d]^{(13)}\\
+d_*'d'^!E\mathbin{\overset L\otimes}d_*''d''^!F\ar[r]^{(6)}&amp;
+d_*d^!(E\mathbin{\overset L\otimes}F)\ar[rr]^{(7)}&amp;&amp;d_*d^!K_Y
+} \tag{4.4.2}
+\]
+</p>
+<p>où les flèches sont les suivantes : (1) est déduite de 4.2.2 par application de
+\(f_*\), (2) est défini par 4.1.2, (3) est donné par 4.2.2, (4) par la flèche
+canonique \(f_*P\mathbin{\overset L\otimes}f_*Q\longrightarrow
+f_*(P\mathbin{\overset L\otimes}Q)\), (5) par 4.1.2, (6) par 4.2.2, (7) par
+4.1.2, (8) est produit tensoriel de flèches 3.7.3, (9) et (10) sont définis
+par 3.7.3, (11) et (12) par les isomorphismes
+\(f_*P\longrightarrow E\), \(f_*Q\longrightarrow F\) (3.3.1),
+(13) par la flèche d'adjonction \(f_*K_X\longrightarrow K_Y\). Par définition,
+4.4.1 s'identifie, par 3.1.1 et 3.2.1, au bord extérieur de 4.4.2. Il suffit
+donc de prouver que les carrés \(A\), \(B\), \(C\), \(D\) sont commutatifs. La
+commutativité de \(B\) et \(C\) est évidente, par fonctorialité. Il reste à
+démontrer celle de \(A\) et \(D\).</p>
+<p>a) <u>Commutativité de \(D\)</u>. Il suffit de prouver que le carré</p>
+<p>
+\[
+\xymatrix{
+f_*P\mathbin{\overset L\otimes}f_*Q\ar[r]\ar[d]&amp;f_*K_X\ar[d]\\
+E\mathbin{\overset L\otimes}F\ar[r]&amp;K_Y
+} \tag{4.4.3}
+\]
+</p>
+<p>(correspondant à \(D\) pour \(d=\operatorname{Id}\)) commute. Rappelons que
+l'accouplement \(P\mathbin{\overset L\otimes}Q\longrightarrow K_X\) (resp.
+\(E\mathbin{\overset L\otimes}F\longrightarrow K_Y\)) est produit tensoriel
+externe des flèches d'évaluation
+\(DL_i\mathbin{\overset L\otimes}L_i\longrightarrow K_{X_i}\)
+(resp. \(DM_i\mathbin{\overset L\otimes}M_i\longrightarrow K_{Y_i}\)). Par les
+isomorphismes de Künneth
+\(f_{1*}DL_1\mathbin{\overset L\otimes}_S f_{2*}L_2\xrightarrow{\sim}f_*P\),
+\(f_{1*}L_1\mathbin{\overset L\otimes}_S f_{2*}DL_2\xrightarrow{\sim}f_*Q\),
+4.4.3 s'identifie donc au produit tensoriel externe des carrés</p>
+<p>
+\[
+\xymatrix{
+f_{i*}DL_i\mathbin{\overset L\otimes}f_{i*}L_i\ar[r]^{(1)}\ar[d]_{(3)}&amp;f_{i*}K_{X_i}\ar[d]^{(4)}\\
+DM_i\mathbin{\overset L\otimes}M_i\ar[r]^{(2)}&amp;K_{Y_i}
+} \tag{4.4.4}
+\]
+</p>
+<p>où (2) est la flèche d'évaluation, (1) le composé de la flèche canonique</p>
+<p>\(f_{i*}DL_i\mathbin{\overset L\otimes}f_{i*}L_i\longrightarrow
+f_{i*}(DL_i\mathbin{\overset L\otimes}L_i)\) et de la flèche définie par la
+flèche d'évaluation, (3) est produit tensoriel de l'isomorphisme de dualité
+\(f_{i*}DL_i\longrightarrow DM_i\) et de la flèche identique de \(M_i\), (4)
+est la flèche d'adjonction. Il suffit donc de vérifier la commutativité des
+carrés 4.4.4. Comme l'isomorphisme de dualité ci-dessus est composé de la
+flèche canonique (SGA 4 XVIII 3.1.9.5)</p>
+<p>
+\[
+f_{i*}R\underline{\operatorname{Hom}}(L_i,K_{X_i})\longrightarrow
+R\underline{\operatorname{Hom}}(f_{i*}L_i,f_{i*}K_{X_i})
+\]
+</p>
+<p>et de la flèche déduite de la flèche d'adjonction
+\(f_{i*}K_{X_i}\longrightarrow K_{Y_i}\), il suffit de voir que le carré
+suivant commute</p>
+<p>
+\[
+\xymatrix{
+f_{i*}R\underline{\operatorname{Hom}}(L_i,K_{X_i})\mathbin{\overset L\otimes}f_{i*}L_i
+ \ar[r]^{(1)}\ar[d]_{(3)}&amp;f_{i*}K_{X_i}\ar[d]^{\mathrm{Id}}\\
+R\underline{\operatorname{Hom}}(f_{i*}L_i,f_{i*}K_{X_i})\mathbin{\overset L\otimes}f_{i*}L_i
+ \ar[r]^{(2)}&amp;f_{i*}K_{X_i}
+} \tag{4.4.5}
+\]
+</p>
+<p>où (1) est la flèche (1) de 4.4.4, (2) la flèche d'évaluation, et (3) le
+produit tensoriel par \(f_{i*}L_i\) de la flèche canonique qu'on vient de
+mentionner. Or, plus généralement, pour toute flèche
+\(N_i\longrightarrow f_{i*}L_i\) de \(D_{ctf}(X_i)\), i.e. toute flèche
+\(L_i\xrightarrow{u}N_i\) de type 1 au-dessus de \(f_i\), le triangle</p>
+<p>
+\[
+\xymatrix{
+f_{i*}R\underline{\operatorname{Hom}}(L_i,K_{X_i})\mathbin{\overset L\otimes}N_i
+ \ar[d]\ar[dr]&amp;\\
+R\underline{\operatorname{Hom}}(N_i,f_{i*}K_{X_i})\mathbin{\overset L\otimes}N_i
+ \ar[r]&amp;f_{i*}K_{X_i}
+}
+\]
+</p>
+<p>déduit de 4.4.5 commute : on peut en effet, par fonctorialité, supposer que
+\(L_i=f_i^*N_i\), \(u\) étant donné par l'identité de \(L_i\) ; la flèche
+\(f_{i*}R\underline{\operatorname{Hom}}(L_i,K_{X_i})\longrightarrow
+R\underline{\operatorname{Hom}}(N_i,f_{i*}K_{X_i})\) est alors l'inverse de
+l'isomorphisme de dualité triviale, et la commutativité du triangle se vérifie
+immédiatement au niveau des complexes, en résolvant \(N_i\) platement et
+\(K_{X_i}\) injectivement.</p>
+<p>b) <u>Commutativité de \(A\)</u>. Se reportant à la définition de 3.7.3, on
+voit qu'il suffit de vérifier cette commutativité dans chacun des cas suivants :
+(i) \(X_i=Y_i\), \(f_i=\) flèche identique de \(X_i\) ; (ii) les faces latérales
+de 4.4.0 sont cartésiennes. Plaçons-nous dans le cas (i). Le carré \(A\) est le
+bord extérieur du diagramme</p>
+<p>
+\[
+\xymatrix{
+c_*'c'^!P\mathbin{\overset L\otimes}c_*''c''^!Q\ar[r]^-{\sim}\ar[d]_{(8)}&amp;
+c_*(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q)\ar[r]\ar[d]&amp;c_*c^!(P\mathbin{\overset L\otimes}Q)\ar[d]^{(9)}\\
+d_*'d'^!P\mathbin{\overset L\otimes}d_*''d''^!Q\ar[r]^-{\sim}&amp;
+d_*(d'^!P\mathbin{\overset L\otimes}_Xd''^!Q)\ar[r]&amp;d_*d^!(P\mathbin{\overset L\otimes}Q)
+}
+\]
+</p>
+<p>dans lequel les isomorphismes horizontaux de \(A_1\) sont des
+isomorphismes de Künneth, les flèches horizontales de \(A_2\) sont données
+par 4.2.1, et la flèche verticale médiane est déduite par application de
+\(d_*\) de la flèche
+\(g_!(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q)\longrightarrow
+d'^!P\mathbin{\overset L\otimes}_Xd''^!Q\) définie, via Künneth, par le produit
+tensoriel externe des flèches d'adjonction
+\(f'_!c'^!P\longrightarrow d'^!P\), \(f''_!c''^!Q\longrightarrow d''^!Q\).
+Or ces flèches d'adjonction et les flèches identiques de \(d'^!d'^!P\),
+\(d''^!d''^!Q\) définissent des triangles commutatifs de flèches de type 3
+(1.4)</p>
+<p>
+\[
+\xymatrix{&amp;c'^!P\ar[dl]\ar[d]&amp;&amp;&amp;c''^!Q\ar[dl]\ar[d]\\
+d'^!d'^!P&amp;d'^!P\ar[l]&amp;&amp;d''^!d''^!Q&amp;d''^!Q\ar[l]}
+\]
+</p>
+<p>au-dessus de</p>
+<p>
+\[
+\xymatrix{&amp;C'\ar[dl]_{c'}\ar[d]^{f'}&amp;&amp;&amp;C''\ar[dl]_{c''}\ar[d]^{f''}\\
+X&amp;D'\ar[l]^{d'}&amp;&amp;X&amp;D''\ar[l]^{d''}}
+\]
+</p>
+<p>Par produit tensoriel externe (sur \(X\)), ces triangles fournissent un
+triangle commutatif</p>
+<p>
+\[
+\xymatrix{&amp;c'^!P\mathbin{\overset L\otimes}_Xc''^!Q\ar[dl]\ar[d]&amp;&amp;\text{au-dessus de}&amp;&amp;C\ar[dl]_c\ar[d]^g\\
+d'^!d'^!P\mathbin{\overset L\otimes}_Xd''^!d''^!Q&amp;d'^!P\mathbin{\overset L\otimes}_Xd''^!Q\ar[l]&amp;&amp;&amp;X&amp;D\ar[l]^d}
+\]
+</p>
+<p>La commutativité de ce triangle équivaut à celle du carré déduit de
+\(A_1\) en inversant les flèches horizontales. On a d'autre part des
+triangles commutatifs de flèches de type 3</p>
+<p>
+\[
+\xymatrix{&amp;c'^!P\ar[dl]\ar[d]&amp;&amp;&amp;c''^!Q\ar[dl]\ar[d]\\
+P&amp;d'^!P\ar[l]&amp;&amp;Q&amp;d''^!Q\ar[l]}
+\]
+</p>
+<p>définis par les flèches identiques de \(d'^!P\), \(c'^!P\), \(d''^!Q\),
+\(c''^!Q\). Par produit tensoriel externe, on en déduit un triangle commutatif</p>
+<p>
+\[
+\xymatrix{&amp;c'^!P\mathbin{\overset L\otimes}_Xc''^!Q\ar[dl]\ar[d]\\
+P\mathbin{\overset L\otimes}Q&amp;d'^!P\mathbin{\overset L\otimes}_Xd''^!Q\ar[l]}
+\]
+</p>
+<p>qu'on peut interpréter comme un morphisme de flèches de type 3 au-dessus
+de \(g:C\longrightarrow D\) :</p>
+<p>
+\[
+\xymatrix{
+c'^!P\mathbin{\overset L\otimes}_Xc''^!Q\ar[r]\ar[d]&amp;c^!(P\mathbin{\overset L\otimes}Q)\ar[d]\\
+d'^!P\mathbin{\overset L\otimes}_Xd''^!Q\ar[r]&amp;d^!(P\mathbin{\overset L\otimes}Q)
+}
+\]
+</p>
+<p>ou encore comme un carré commutatif au-dessus de \(D\) :</p>
+<p>
+\[
+\xymatrix{
+g_*(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q)\ar[r]\ar[d]&amp;g_*c^!(P\mathbin{\overset L\otimes}Q)\ar[d]\\
+d'^!P\mathbin{\overset L\otimes}_Xd''^!Q\ar[r]&amp;d^!(P\mathbin{\overset L\otimes}Q)
+}
+\]
+</p>
+<p>Mais le carré déduit de ce dernier par application de \(d_*\) n'est autre
+que \(A_2\), d'où la commutativité de \(A\) dans le cas (i). Il reste à traiter
+le cas (ii). Les faces de 4.4.0 contenant \(f\) étant cartésiennes, les flèches</p>
+<p>
+\[
+f'_*c'^!P\longrightarrow d'^!f_*P,\qquad
+f''_*c''^!Q\longrightarrow d''^!f_*Q \quad(3.7.3)
+\]
+</p>
+<p>sont des isomorphismes. Leurs inverses définissent des flèches de type 1
+\(c'^!P\longrightarrow d'^!f_*P\), \(c''^!Q\longrightarrow d''^!f_*Q\)
+au-dessus de \(f'\), \(f''\), d'où, par image directe, des carrés commutatifs
+de flèches de type 1</p>
+<p>
+\[
+\xymatrix{c_*'c'^!P&amp;c'^!P\ar[l]\ar[d]\\d_*'d'^!P&amp;d'^!f_*P\ar[l]}
+\qquad
+\xymatrix{c_*''c''^!Q&amp;c''^!Q\ar[l]\ar[d]\\d_*''d''^!Q&amp;d''^!f_*Q\ar[l]}
+\]
+</p>
+<p>au-dessus des faces de 4.4.0 contenant \(f\). Par produit tensoriel, on en
+déduit un carré commutatif de \(D_{ctf}(Y)\)</p>
+<p>
+\[
+\xymatrix{
+d_*'d'^!f_*P\mathbin{\overset L\otimes}d_*''d''^!f_*Q\ar[r]\ar[d]&amp;
+d_*(d'^!f_*P\mathbin{\overset L\otimes}_Yd''^!f_*Q)\ar[d]\\
+f_*c_*'c'^!P\mathbin{\overset L\otimes}f_*c_*''c''^!Q\ar[r]&amp;
+d_*g_*(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q)
+} \tag{4.4.6}
+\]
+</p>
+<p>où la flèche verticale de gauche est l'inverse de (8), les flèches
+horizontales sont données par Künneth, et la flèche verticale de droite par
+produit tensoriel externe sur \(Y\) des flèches
+\(f'_*c'^!P\longrightarrow d'^!f_*P\),
+\(f''_*c''^!Q\longrightarrow d''^!f_*Q\). Le même produit tensoriel définit
+la flèche verticale de gauche du carré</p>
+<p>
+\[
+\xymatrix{
+d'^!f_*P\mathbin{\overset L\otimes}_Yd''^!f_*Q\ar[r]\ar[d]&amp;d^!f_*(P\mathbin{\overset L\otimes}Q)\ar[d]\\
+g_*(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q)\ar[r]&amp;g_*c^!(P\mathbin{\overset L\otimes}Q)
+} \tag{4.4.7}
+\]
+</p>
+<p>où la flèche verticale de droite est 3.7.3, et les flèches horizontales
+sont définies par 4.2.1. Le bord extérieur du diagramme composé de 4.4.6 et
+de \(d_*(4.4.7)\) est le carré déduit de \(A\) en inversant les flèches
+verticales. Il suffit donc de prouver que 4.4.7 commute, en d'autres termes
+que les flèches 4.2.1</p>
+<p>
+\[
+c'^!P\mathbin{\overset L\otimes}_Xc''^!Q\longrightarrow c^!(P\mathbin{\overset L\otimes}Q),
+\qquad d'^!f_*P\mathbin{\overset L\otimes}_Yd''^!f_*Q\longrightarrow
+d^!f_*(P\mathbin{\overset L\otimes}Q)
+\]
+</p>
+<p>définissent un morphisme de
+\(c'^!P\mathbin{\overset L\otimes}_Xc''^!Q\longrightarrow
+d'^!f_*P\mathbin{\overset L\otimes}_Yd''^!f_*Q\) dans
+\(c^!(P\mathbin{\overset L\otimes}Q)\longrightarrow
+d^!f_*(P\mathbin{\overset L\otimes}Q)\), considérées comme flèches de type 1
+au-dessus de \(g\). Par adjonction, on est ramené à vérifier que les produits
+tensoriels de flèches d'adjonction</p>
+<p>
+\[
+c_*'c'^!P\mathbin{\overset L\otimes}c_*''c''^!Q\longrightarrow
+P\mathbin{\overset L\otimes}Q,\qquad
+d_*'d'^!f_*P\mathbin{\overset L\otimes}d_*''d''^!f_*Q\longrightarrow
+f_*P\mathbin{\overset L\otimes}f_*Q
+\]
+</p>
+<p>définissent un morphisme, entre flèches de type 1 au-dessus de \(f\), du
+produit tensoriel des flèches
+\(c_*'c'^!P\longrightarrow d_*'d'^!f_*P\) et
+\(c_*''c''^!Q\longrightarrow d_*''d''^!f_*Q\) dans le produit tensoriel des
+flèches \(P\longrightarrow f_*P\) et \(Q\longrightarrow f_*Q\). Il suffit
+pour cela de vérifier que les flèches d'adjonction
+\(c_*'c'^!P\longrightarrow P\), \(d_*'d'^!f_*P\longrightarrow f_*P\)
+définissent un morphisme de
+\(c_*'c'^!P\longrightarrow d_*'d'^!f_*P\) dans
+\(P\longrightarrow f_*P\), ainsi que l'assertion analogue</p>
+<p>avec \((c'',d'')\). On peut se borner au cas de \((c',d')\), l'énoncé étant le même dans
+les deux cas. Il s'agit de voir que le triangle</p>
+<p>
+\[
+\xymatrix{
+&amp;f'_*c'^!c'^!P\ar[dl]\ar[d]^{\sim}&amp;\\
+f_*P&amp;d'^!d'^!f_*P\ar[l]
+}
+\]
+</p>
+<p>où les flèches horizontale et oblique sont données par les flèches d'adjonction et
+la flèche verticale par l'isomorphisme 3.7.3, est commutatif. Compte tenu de la définition
+de 3.7.3 (SGA 4 XVIII 3.1.12.3) comme transposée d'un isomorphisme de changement de base,
+on est ramené, en appliquant le foncteur \(\operatorname{Hom}(R,-)\)
+(\(R\in\operatorname{ob}D_{ctf}(Y)\)), à vérifier la commutativité du carré</p>
+<p>
+\[
+\xymatrix{
+c'_*c'^!f^*R\ar[r]^{\mathrm{Id}}&amp;c'_*f'^!d'^*R\\
+f^*R\ar[u]\ar[r]&amp;f^*d'_*d'^*R\ar[u]_{\sim}
+}
+\]
+</p>
+<p>où la flèche verticale de gauche (resp. horizontale inférieure) est définie par la
+flèche d'adjonction \(1\longrightarrow c'_*c'^*\) (resp. \(1\longrightarrow d'_*d'^*\)),
+et la flèche verticale de droite par l'isomorphisme de changement de base
+\(f^*d'_*\xrightarrow{\sim}c'_*f'^*\). Or ce carré commute par définition même de la
+flèche de changement de base. La commutativité de \(A\) est donc établie, ce qui achève la
+démonstration du théorème.</p>
+<div class="thm thm-plain corollary" id="III.4.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 4.4, on a un carré commutatif</p>
+\[
+\xymatrix{
+\operatorname{Hom}(c_1'^*L_1,c_2'^!L_2)\otimes
+\operatorname{Hom}(c_2''^*L_2,c_1''^!L_1)\ar[r]^{4.2.5}\ar[d]_{3.7.6\,\otimes\,3.7.6}&amp;H^0(C,K_C)\ar[d]^{g_*}\\
+\operatorname{Hom}(d_1'^*f_{1*}L_1,d_2'^!f_{2*}L_2)\otimes
+\operatorname{Hom}(d_2''^*f_{2*}L_2,d_1''^!f_{1*}L_1)\ar[r]^{4.2.5}&amp;H^0(D,K_D),
+}
+\]
+<p>où \(g_*\) est défini par la flèche d'adjonction
+\(g_*K_C=g_*g^!K_D\longrightarrow K_D\).</p>
+<p>En d'autres termes, pour
+\(u\in\operatorname{Hom}(c_1'^*L_1,c_2'^!L_2)\),
+\(v\in\operatorname{Hom}(c_2''^*L_2,c_1''^!L_1)\), on a</p></div>
+</div>
+<p>
+\[
+\langle f_*u,f_*v\rangle=g_*\langle u,v\rangle. \tag{4.5.1}
+\]
+
+</p>
+<p>Pour tout \(S\)-schéma propre \(t:T\longrightarrow S\), notons</p>
+<p>
+\[
+\int_T:H^0(T,K_T)\longrightarrow H^0(S,K_S)=H^0(S,A) \tag{4.6}
+\]
+</p>
+<p>la flèche définie par la flèche d'adjonction \(t_!K_T\longrightarrow A\).</p>
+<div class="thm thm-plain corollary" id="III.4.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7.</span> (Formule de Lefschetz-Verdier).</div>
+  <div class="thm-body"><p>Sous les hypothèses de 4.4, supposons que
+  \(Y_1=Y_2=S=D'=D''\). Pour
+  \(u\in\operatorname{Hom}(c_1'^*L_1,c_2'^!L_2)\),
+  \(v\in\operatorname{Hom}(c_2''^*L_2,c_1''^!L_1)\), on a</p>
+  \[
+  \langle u_*,v_*\rangle=\int_C\langle u,v\rangle, \tag{4.7.1}
+  \]
+  <p>où \(u_*\in\operatorname{Hom}(f_{1*}L_1,f_{2*}L_2)\),
+  \(v_*\in\operatorname{Hom}(f_{2*}L_2,f_{1*}L_1)\) sont les homomorphismes déduits
+  de \(u,v\) par image directe sur \(S\) (3.7.6), et
+  \(\langle u_*,v_*\rangle=\operatorname{Tr}(u_*v_*)=\operatorname{Tr}(v_*u_*)\)
+  est le cup-produit, au sens de (SGA 6 I 8.3), des homomorphismes de complexes parfaits
+  \(u_*,v_*\) (4.1.5).</p></div>
+</div>
+<p>Compte tenu de 3.6.5, on a en particulier :</p>
+<div class="thm thm-plain corollary" id="III.4.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.8.</span></div>
+  <div class="thm-body"><p>Soient \(t:T\longrightarrow S\) un \(S\)-schéma propre,
+  \(\Delta\subset T\times_S T\) la diagonale, \(F:T\longrightarrow T\) un
+  \(S\)-endomorphisme de \(T\), \(T^F=(\text{graphe de }F)\times_{(T\times_S T)}\Delta\)
+  le schéma des points fixes de \(F\), \(L\in\operatorname{ob}D_{ctf}(T)\),
+  \(u\in\operatorname{Hom}(F^*L,L)\) une correspondance de \(L\) à \(L\) à support
+  dans le graphe de \(F\), \(1\in\operatorname{Hom}(L,L)\) la correspondance identique,
+  à support dans \(\Delta\) (3.2 b)). Alors on a</p>
+  \[
+  \operatorname{Tr}(u_*)=\int_{T^F}\langle u,1\rangle,
+  \]
+  <p>où \(u_*\) est l'endomorphisme de \(t_*L\) composé de
+  \(t_*L\longrightarrow t_*F^*L\) (image inverse) et de
+  \(t_*u:t_*F^*L\longrightarrow t_*L\).</p></div>
+</div>
+<p>Des remarques de 3.2 a) et 3.6 on déduit d'autre part :</p>
+<div class="thm thm-plain corollary" id="III.4.9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.9.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 4.7, on suppose que \(X_i\) est lisse
+  sur \(S\), purement de dimension relative \(r_i\), et que \(C'\) (resp. \(C''\))
+  est un sous-schéma</p></div>
+</div>
+<p>fermé de \(X\) fini et de tor-dimension finie sur \(X_2\) (resp. \(X_1\)). Soient
+\(cl(C')\in H_{C'}^{2r_1}(X,A(r_1))\),
+\(cl(C'')\in H_{C''}^{2r_2}(X,A(r_2))\) les classes de cohomologie de \(C'\) et
+\(C''\), \(cl(C')_*\in\operatorname{Hom}(Rf_{1*}A,Rf_{2*}A)\),
+\(cl(C'')_*\in\operatorname{Hom}(Rf_{2*}A,Rf_{1*}A)\) les homomorphismes
+correspondants (3.2 a), 3.7.6). On a alors :</p>
+<p>
+\[
+\langle cl(C')_*,cl(C'')_*\rangle=\int_{C'\cap C''}cl(C)cl(D),
+\]
+</p>
+<p>où</p>
+<p>
+\[
+cl(C)cl(D)\in H_{C'\cap C''}^{2(r_1+r_2)}(X,A(r_1+r_2))
+=H^0(C'\cap C'',K_{(C'\cap C'')})
+\]
+</p>
+<p>est le cup-produit habituel.</p>
+<p>Compte tenu de 4.3, on a en particulier :</p>
+<div class="thm thm-plain corollary" id="III.4.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.10.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 4.9, supposons que \(C'\cap C''\) soit fini.
+  Pour \(z\in C'\cap C''\), notons \((C'.C'')_z\) l'image dans \(A\) de la
+  multiplicité d'intersection de \(C'\) et \(C''\) en \(z\). Alors on a</p>
+  \[
+  \langle cl(C')_*,cl(C'')_*\rangle=
+  \sum_{z\in C'\cap C''}(C'.C'')_z.
+  \]</div>
+</div>
+<p id="III.4.11"><span class="thm-num">4.11.</span> Sous les hypothèses de 4.9,
+on a en général</p>
+<p>
+\[
+\langle cl(C')_*,cl(C'')_*\rangle=
+\sum_{Z\in\pi_0(C'\cap C'')}(cl(C')cl(C''))_Z, \tag{4.11.1}
+\]
+</p>
+<p>où \(\pi_0(C'\cap C'')\) désigne l'ensemble des composantes connexes de
+\(C'\cap C''\), et \((cl(C')cl(C''))_Z\) la restriction de \(cl(C')cl(C'')\) à
+\(H^0(Z,K_Z)\). Lorsque \(Z\) est une composante de dimension \(\geq1\), le calcul de
+\((cl(C')cl(C''))_Z\) pose des problèmes, du fait qu'on est dans une situation
+« excédentaire ». Si \(Z\) est lisse, purement de dimension \(d\), si \(C'\) et
+\(C''\) sont lisses au voisinage de \(Z\), et si \(X\) est projectif, on peut montrer
+qu'on a</p>
+<p>
+\[
+\int_Z(cl(C')cl(C''))_Z=\int_Zc_d(N_Z), \tag{4.11.2}
+\]
+</p>
+<p>où \(N_Z\) est le faisceau localement libre de rang \(d\) défini par la suite exacte
+de fibrés normaux</p>
+<p>
+\[
+0\longrightarrow N_{Z/C'}\oplus N_{Z/C''}\longrightarrow N_{Z/X}
+\longrightarrow N_Z\longrightarrow0,
+\]
+</p>
+<p>et \(c_d(N_Z)\in H^{2d}(Z,A(d))\) désigne sa \(d\)-ième classe de Chern
+(SGA 5 VII) (utiliser (SGA 6 XIV 6.3) pour se ramener à un calcul de nombre
+d'intersection en K-théorie, et appliquer (SGA 6 VII 2.5), cf. ([10] 4.1) ;
+l'hypothèse de projectivité est sans doute inutile).</p>
+<p>Soient \(T\) un \(S\)-schéma projectif lisse, prenons comme correspondance
+\(C'\) (resp. \(C''\)) le graphe d'un \(S\)-endomorphisme \(F\) (resp. de la
+diagonale), et supposons que le schéma des points fixes \(T^F=C'\cap C''\) soit
+lisse. Le faisceau \(N_{(T^F)}\) ci-dessus n'est autre que le faisceau tangent à
+\(T^F\), de sorte que 4.11.2 implique, par la formule de Gauss-Bonnet
+(SGA 5 VII 4.9), l'analogue d'une formule bien connue des topologues :</p>
+<p>
+\[
+\operatorname{Tr}(F,R\Gamma(T,A))=\operatorname{EP}(T^F), \tag{4.11.3}
+\]
+</p>
+<p>où \(\operatorname{EP}(T^F)\) désigne la caractéristique d'Euler-Poincaré de
+\(T_s^F\) pour \(s\) un point géométrique au-dessus de \(S\) (loc. cit.).</p>
+<p>Le calcul de \((cl(C')cl(C''))_Z\) pour une composante \(Z\) de dimension
+\(\geq1\), non lisse, n'a pas été abordé en général, du moins à la connaissance du
+rédacteur.</p>
+<p id="III.4.12"><span class="thm-num">4.12.</span> Dans la situation de 4.7, soit
+\(z\) un point isolé de \(C\), de projection \(z_i\) sur \(X_i\), \(a'\)
+(resp. \(a''\)) sur \(C'\) (resp. \(C''\)), et soit \(\bar z\) un point géométrique
+au-dessus de \(z\), d'image \(\bar z_i\) au-dessus de \(z_i\). On suppose que
+\(c_2'\) (resp. \(c_1''\)) est quasi-fini et plat en \(a'\) (resp. \(a''\)), que
+\(L_i\) est parfait au voisinage de \(z_i\), et que \(u\) (resp. \(v\)) est donné
+au voisinage de \(a'\) (resp. \(a''\)) par</p>
+<p>
+\[
+\operatorname{Tr}_{c_2'}\circ c_2'^*L_2\longrightarrow L_2
+\quad\text{et}\quad
+s\in\operatorname{Hom}(c_1'^*L_1,c_2'^*L_2)
+\quad(\text{resp. }\operatorname{Tr}_{c_1''}\circ c_1''^*L_1\longrightarrow L_1
+\text{ et }t\in\operatorname{Hom}(c_2''^*L_2,c_1''^*L_1)).
+\]
+</p>
+<p>Notons \(s_{\bar z}\in\operatorname{Hom}(L_{1\bar z_1},L_{2\bar z_2})\)
+(resp. \(t_{\bar z}\in\operatorname{Hom}(L_{2\bar z_2},L_{1\bar z_1})\))
+l'homomorphisme déduit de \(s\) (resp. \(t\)) par passage aux fibres. Notons encore,
+comme en 3.2 a), \(cl(C')\) (resp. \(cl(C'')\)) la correspondance de \(X_1\) à
+\(X_2\) (resp. \(X_2\) à \(X_1\)) définie, au voisinage de \(a'\) (resp. \(a''\))
+par \(c_2'\) (resp. \(c_1''\)), et \((C'.C'')_z\) le terme local
+\(\langle cl(C'),cl(C'')\rangle_z\) correspondant (égal à l'image dans \(A\) de la</p>
+<p>multiplicité d'intersection de \(C'\) et \(C''\) en \(z\) quand \(C'\) et
+\(C''\) sont des sous-schémas fermés de \(X\), avec \(X_1\) et \(X_2\) lisses).
+On a alors</p>
+<p>
+\[
+\langle u,v\rangle_z=(C'.C'')_z\langle s_{\bar z},t_{\bar z}\rangle. \tag{4.12.1}
+\]
+</p>
+<p>Cela résulte en effet facilement de 4.2.6.</p>
+<p id="III.4.13"><span class="thm-num">4.13.</span> Si \(T\) est un schéma sur
+\(S\), notons \(DF(T)\) la catégorie dérivée filtrée des complexes de
+\(A_T\)-Modules à filtration finie ([9] V 1), \(DF_{ctf}(T)\) la sous-catégorie
+pleine formée des \(L\) tels que \(\operatorname{gr}(L)\in\operatorname{ob}D_{ctf}(T)\).
+La sorite de compatibilité des foncteurs dérivés filtrés au passage aux gradués associés
+entraîne que \(DF_{ctf}\) est stable par les six opérations
+\(f^*,f_*,f_!,f^!,\mathbin{\overset L\otimes},R\underline{\operatorname{Hom}}\).
+Les définitions et résultats des numéros précédents sont valables, mutatis mutandis,
+dans \(DF_{ctf}\). L'accouplement 4.1.2 est compatible au passage aux gradués associés
+(\(K_X\) étant considéré comme muni de la filtration triviale), et il en résulte qu'avec
+les notations de 4.2.5, on a, pour \(L_i\in\operatorname{ob}DF_{ctf}(X_i)\),
+\(u\in\operatorname{Hom}_{DF}(c_1'^*L_1,c_2'^!L_2)\),
+\(v\in\operatorname{Hom}_{DF}(d_2^*L_2,d_1^!L_1)\), l'égalité suivante dans
+\(H^0(E,K_E)\) :</p>
+<p>
+\[
+\langle u,v\rangle=\sum_i\langle\operatorname{gr}^i u,
+\operatorname{gr}^i v\rangle. \tag{4.13.1}
+\]
+
+</p>
+<p>Comme Deligne le fait observer, cette remarque s'applique notamment à la situation
+envisagée par Langlands dans ([13] §7). Les correspondances qu'il considère dans
+(loc. cit. 7.11) préservent en effet, près des points fixes, des filtrations finies sur
+les faisceaux avec gradués associés induisant sur le localisé strict en l'image d'un
+point fixe soit un faisceau constant soit un faisceau constant sur le complément du
+point fermé prolongé par zéro. Le calcul des termes locaux se ramène facilement, par
+4.13, à 4.12.1 et au cas de faisceaux concentrés sur les points fermés images des points
+fixes, cas qu'on traite directement. Appliquant 4.7, on obtient la formule de Lefschetz
+requise dans ([13] 7.11). Signalons que l'énoncé général (loc. cit. 7.12) est vrai, la
+démonstration, plus délicate, sera donnée dans III B.</p>
+<nav class="pager"><span><a href="III-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="III-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#III-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

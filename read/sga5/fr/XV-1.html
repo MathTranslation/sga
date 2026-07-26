@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XV · § 1. MORPHISME DE FROBENIUS — SGA 5</title>
+<meta name="description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé XV, § 1. MORPHISME DE FROBENIUS. Définition 1. Soit p un nombre premier, on dit qu’un préschéma X est de caractéristique p si p\cdot1_{\mathcal O_X}=0.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/fr/XV-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/XV-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/XV-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/XV-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XV · § 1. MORPHISME DE FROBENIUS — SGA 5">
+<meta property="og:description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé XV, § 1. MORPHISME DE FROBENIUS. Définition 1. Soit p un nombre premier, on dit qu’un préschéma X est de caractéristique p si p\cdot1_{\mathcal O_X}=0.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/fr/XV-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XV · § 1. MORPHISME DE FROBENIUS — SGA 5","url":"https://grothendiecksga.com/read/sga5/fr/XV-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 5 — Cohomologie ℓ-adique et Fonctions L","url":"https://grothendiecksga.com/read/sga5/fr/","author":"A. Grothendieck et al."},"author":"C. HOUZEL"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 5</a> › Exposé XV</nav>
+<main>
+<h2 id="XV.1">§ 1. MORPHISME DE FROBENIUS</h2>
+<h3 id="XV.1.1">n° 1. Endomorphisme de Frobenius.</h3>
+<div class="thm definition" id="XV.1.1.1">
+  <div class="thm-head"><span class="thm-name">Définition 1.</span></div>
+  <div class="thm-body"><p>Soit \(p\) un nombre premier, on dit qu’un préschéma \(X\) est de caractéristique \(p\) si \(p\cdot1_{\mathcal O_X}=0\).</p></div>
+</div>
+<p>Cette condition équivaut à la suivante : le morphisme (unique)
+\(X\longrightarrow\operatorname{Spec}(\mathbb Z)\) se factorise à travers
+\(\operatorname{Spec}(\mathbb F_p)\longrightarrow\operatorname{Spec}(\mathbb Z)\) ;
+notons de plus qu’une telle factorisation est unique.</p>
+<p>Nous désignerons par \((\mathrm{Sch})_p\) la sous-catégorie pleine de la
+catégorie des préschémas dont les objets sont les préschémas de caractéristique
+\(p\). D’après la remarque précédente, la catégorie \((\mathrm{Sch})_p\) est
+isomorphe de manière naturelle à la catégorie des \(\mathbb F_p\)-préschémas.</p>
+<p>Si \(X\) est un préschéma de caractéristique \(p\), le couple
+\(\operatorname{fr}_X=(\operatorname{id}_{|X|},\varphi)\), où
+\(\varphi:\mathcal O_X\longrightarrow\mathcal O_X\) est défini par
+\(\varphi(f)=f^p\) pour toute section \(f\) de \(\mathcal O_X\) dans un ouvert,
+est un endomorphisme de \(X\), car \(\varphi\) est visiblement un endomorphisme
+du faisceau d’anneaux \(\mathcal O_X\).</p>
+<div class="thm definition" id="XV.1.1.2">
+  <div class="thm-head"><span class="thm-name">Définition 2.</span></div>
+  <div class="thm-body"><p>Soit \(X\) un préschéma de caractéristique \(p\) ; on appelle endomorphisme de Frobenius de \(X\) l’endomorphisme \(\operatorname{fr}_X\) ainsi défini.</p></div>
+</div>
+<p>L’endomorphisme de Frobenius \(\operatorname{fr}_X\) dépend fonctoriellement
+du préschéma \(X\) de caractéristique \(p\), c’est-à-dire que pour tout
+morphisme \(g:X\longrightarrow Y\) de préschémas de caractéristique \(p\), le
+diagramme suivant est commutatif :</p>
+<p>
+\[
+\xymatrix{
+X\ar[r]^{\operatorname{fr}_X}\ar[d]_g&amp;X\ar[d]^g\\
+Y\ar[r]_{\operatorname{fr}_Y}&amp;Y.
+}
+\]
+</p>
+<p>Autrement dit, on a défini un endomorphisme \(\operatorname{fr}\) du foncteur
+identique \(\operatorname{id}_{(\mathrm{Sch})_p}\).</p>
+<h3 id="XV.1.2">n° 2. Morphisme de Frobenius relatif.</h3>
+<p>Soit \(S\) un préschéma de caractéristique \(p\), tous les \(S\)-préschémas
+sont aussi de caractéristique \(p\). Si \(X\) est un \(S\)-préschéma, on voit
+(cf. le diagramme) que \(\operatorname{fr}_X\) se factorise à travers la
+projection
+\[
+\pi_{X/S}:X\mathop{\times}_S(S,\operatorname{fr}_S)\longrightarrow X,
+\]
+</p>
+<p>où \((S,\operatorname{fr}_S)\) désigne \(S\) considéré comme \(S\)-préschéma
+au moyen du morphisme \(\operatorname{fr}_S\). Nous désignerons le produit fibré
+\(X\mathop{\times}_S(S,\operatorname{fr}_S)\) par \(X^{(p/S)}\) ou même par
+\(X^{(p)}\) si aucune confusion n’en résulte ; l’unique \(S\)-morphisme de \(X\)
+dans \(X^{(p/S)}\) qui composé avec \(\pi_{X/S}\) donne \(\operatorname{fr}_X\)
+est désigné par \(\operatorname{Fr}_{X/S}\) ; ainsi on obtient un diagramme
+commutatif où le carré est cartésien :</p>
+<p>
+\[
+\xymatrix{
+&amp;X^{(p)}\ar[dl]_{\pi_{X/S}}\ar[d]^{g^{(p)}}&amp;X\ar[l]_{\operatorname{Fr}_{X/S}}\ar@/^1.5pc/[ll]^{\operatorname{fr}_X}\ar[dl]^g\\
+X\ar[d]_g&amp;S&amp;\\
+S&amp;S\ar[l]^{\operatorname{fr}_S}
+}
+\]
+
+</p>
+<p>Il est clair que \(X^{(p/S)}\) dépend fonctoriellement du \(S\)-préschéma
+\(X\) ; le foncteur</p>
+<p>
+\[
+P_S:X\rightsquigarrow X^{(p/S)}
+\]
+</p>
+<p>est simplement le changement de base au moyen du morphisme
+\(\operatorname{fr}_S:S\longrightarrow S\). Comme tout changement de base, il
+commute aux limites projectives et aux sommes, et conserve les propriétés telles
+que : de type fini, séparé, affine, projectif, plat, étale, etc. La commutation
+aux limites projectives montre que si \(X\) est muni d’une structure algébrique
+(par exemple : groupe, algèbre, etc.), \(X^{(p/S)}\) se trouve muni naturellement
+d’une structure algébrique de même espèce.</p>
+<p>En utilisant la fonctorialité de \(\operatorname{fr}_X\) par rapport à \(X\),
+on voit que le morphisme \(\operatorname{Fr}_{X/S}\) dépend fonctoriellement du
+\(S\)-préschéma \(X\), de sorte qu’on a défini un morphisme fonctoriel</p>
+<p>
+\[
+\operatorname{Fr}_{X/S}:\operatorname{id}_{(\mathrm{Sch})/S}\rightsquigarrow P_S.
+\]
+
+</p>
+<div class="thm definition" id="XV.1.2.3">
+  <div class="thm-head"><span class="thm-name">Définition 3.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma de caractéristique \(p\) et \(X\) un \(S\)-préschéma. On dit que le \(S\)-morphisme \(\operatorname{Fr}_{X/S}:X\longrightarrow X^{(p/S)}\) est le morphisme de Frobenius de \(X\) relativement à \(S\).</p></div>
+</div>
+<p>Les premières propriétés formelles du morphisme de Frobenius sont énoncées
+dans la proposition suivante :</p>
+<div class="thm thm-plain proposition" id="XV.1.2.1">
+  <div class="thm-head"><span class="thm-name">Proposition 1.</span></div>
+  <div class="thm-body">
+  <p>a) (transitivité) Soient \(S\) un préschéma de caractéristique \(p\) et
+  \(g:X\longrightarrow Y\) un \(S\)-morphisme de \(S\)-préschémas. Le diagramme
+  suivant est commutatif et ses trois carrés sont cartésiens :</p>
+  \[
+  \xymatrix{
+  X\ar[r]_{\pi_{X/S}}\ar[d]_g&amp;X^{(p/S)}\ar[r]\ar[d]^{g^{(p/S)}}&amp;X^{(p/Y)}\ar[r]_{\operatorname{Fr}_{X/Y}}\ar[d]^{g^{(p/Y)}}&amp;X\ar@/^1.5pc/[lll]^{\operatorname{Fr}_{X/S}}\ar[dl]^g\\
+  Y\ar[r]_{\pi_{Y/S}}\ar[d]&amp;Y^{(p/S)}\ar[r]_{\operatorname{Fr}_{Y/S}}\ar[d]&amp;Y\ar[d]&amp;\\
+  S&amp;S\ar[l]^{\operatorname{fr}_S}&amp;
+  }
+  \]
+  <p>b) (changement de base) Soient \(g:S'\longrightarrow S\) un morphisme de
+  préschémas de caractéristique \(p\) et \(X\) un \(S\)-préschéma. On a un
+  isomorphisme canonique :</p>
+  \[
+  X^{(p/S)}\mathop{\times}_S S'\xrightarrow{\sim}(X\mathop{\times}_S S')^{(p/S')}
+  \]
+  <p>fonctoriel en \(X\), soit \((X^{(p/S)})'\xrightarrow{\sim}X'^{(p/S')}\), en
+  affectant d’un ( {}' ) le résultat du changement de base par \(g\) ; de plus
+  \(\operatorname{Fr}_{X'/S'}=(\operatorname{Fr}_{X/S})'\) modulo l’identification
+  permise par l’isomorphisme précédent.</p>
+  </div>
+</div>
+<p>La démonstration est immédiate.</p>
+<div class="thm thm-plain proposition" id="XV.1.2.2">
+  <div class="thm-head"><span class="thm-name">Proposition 2.</span> Soient \(S\) un préschéma de caractéristique \(p\) et \(X\) un \(S\)-préschéma.</div>
+  <div class="thm-body">
+  <p>a) Le morphisme de Frobenius relatif
+  \(\operatorname{Fr}_{X/S}:X\longrightarrow X^{(p/S)}\) est entier surjectif et
+  radiciel (donc c’est un homéomorphisme universel).</p>
+
+<!-- Source PDF page 5 (printed page 446) -->
+  <p>b) Si \(X\longrightarrow S\) est une immersion ouverte, \(X^{(p)}=X\) et
+  \(\operatorname{Fr}_{X/S}=\operatorname{id}_X\). Si \(X\longrightarrow S\) est
+  une immersion fermée, identifiant \(X\) à un sous-espace annelé fermé
+  \((|X|,\mathcal O_S/\mathcal J)\) de \(S\), alors</p>
+  \[
+  X^{(p)}=(|X|,\mathcal O_S/\mathcal J^p)
+  \quad\text{et}\quad
+  \operatorname{Fr}_{X/S}=(\operatorname{id}_{|X|},\varphi),
+  \]
+  <p>où \(\varphi:\mathcal O_S/\mathcal J^p\longrightarrow
+  \mathcal O_S/\mathcal J\) est l’augmentation évidente.</p>
+
+  <p>c) Supposons \(X\) localement de présentation finie sur \(S\).</p>
+  <p>1) Les trois conditions suivantes sont équivalentes :</p>
+  <p>(i) \(X\) est non ramifié sur \(S\),</p>
+  <p>(ii) \(\operatorname{Fr}_{X/S}\) est non ramifié,</p>
+  <p>(iii) \(\operatorname{Fr}_{X/S}\) est un monomorphisme.</p>
+  <p>2) De même les trois conditions suivantes sont équivalentes :</p>
+  <p>\(i′\) \(X\) est étale sur \(S\),</p>
+  <p>(ii′) \(\operatorname{Fr}_{X/S}\) est étale,</p>
+  <p>(iii′) \(\operatorname{Fr}_{X/S}\) est un isomorphisme.</p>
+  </div>
+</div>
+<p>Démontrons a) ; le composé
+\(\pi_{X/S}\circ\operatorname{Fr}_{X/S}=\operatorname{fr}_X\) est entier
+surjectif et radiciel de façon évidente ; il en résulte que
+\(\operatorname{Fr}_{X/S}\) est radiciel (EGA I 3.5.6 (ii)) ; de plus
+\(\pi_{X/S}\) est séparé et radiciel, car il se déduit de
+\(\operatorname{fr}_S\) par le changement de base \(X\longrightarrow S\) ; il en
+résulte que \(\operatorname{Fr}_{X/S}\) est entier (EGA II 6.1.5 \(v\)) et
+surjectif.</p>
+<p>La démonstration de b) est évidente, en observant que</p>
+<p>
+\[
+\mathcal J\mathcal O_{(S,\operatorname{fr}_S)}=\mathcal J^p
+\quad\text{pour tout idéal }\mathcal J\text{ de }\mathcal O_S.
+\]
+
+</p>
+<p>Preuve de c) : on sait que pour qu’un morphisme soit un mo-</p>
+<p>nomorphisme (resp. un isomorphisme) il faut et il suffit qu’il soit
+radiciel et non ramifié (resp. radiciel étale et surjectif) ; d’où
+l’équivalence de (ii) et (iii) (resp. (ii′) et (iii′)). Il reste à
+prouver que (i) équivaut à (ii) et \(i′\) à (ii′).</p>
+<p>Pour cela on utilise le critère différentiel de non ramification
+(S.G.A. I 3) et l’isomorphisme</p>
+<p>
+\[
+\Omega^1_{X/S}\xrightarrow{\sim}\Omega^1_{X/X^{(p)}}
+\]
+</p>
+<p>donné par la suite exacte canonique</p>
+<p>
+\[
+\operatorname{Fr}_{X/S}^*\bigl(\Omega^1_{X^{(p)}/S}\bigr)
+\longrightarrow\Omega^1_{X/S}\longrightarrow
+\Omega^1_{X/X^{(p)}}\longrightarrow0\quad\text{(S.G.A. II 4)},
+\]
+</p>
+<p>dans laquelle la première flèche est visiblement nulle, car
+\(\Omega^1_{X^{(p)}/S}\) est engendré par les différentielles des sections de
+\(\mathcal O_{X^{(p)}}\), et la différentielle \(d_{X/S}\) s’annule sur
+\((\mathcal O_X)^p\) et sur \(\mathcal O_S\). Ainsi (i) est équivalente à (ii).</p>
+<p>Supposons maintenant \(X\) étale sur \(S\) ; il en est de même de
+\(X^{(p)}\) (changement de base), et par suite le morphisme
+\(\operatorname{Fr}_{X/S}:X\longrightarrow X^{(p)}\) est étale. Inversement,
+supposons \(\operatorname{Fr}_{X/S}\) étale ; il est non ramifié, donc \(X\) est
+non ramifié sur \(S\) ; autrement dit le morphisme structural
+\(g:X\longrightarrow S\) est localement sur \(X\) (pour la topologie étale) une
+immersion fermée (S.G.A. I cor. 7.8). On peut donc supposer que \(g\) est une
+immersion fermée de présentation finie, et il s’agit de voir que si
+\(\operatorname{Fr}_{X/S}\) est un isomorphisme \(g\) est une immersion ouverte.
+Or \(X\) est défini par un Idéal \(\mathcal J\) de type fini :</p>
+<p>
+\[
+X=(|X|,\mathcal O_S/\mathcal J)\quad\text{et, d’après b),}\quad
+X^{(p)}=(|X|,\mathcal O_S/\mathcal J^p),
+\]
+</p>
+<p>\(\operatorname{Fr}_{X/S}=(\operatorname{id}_{|X|},
+\mathcal O_S/\mathcal J^p\longrightarrow\mathcal O_S/\mathcal J)\) ; dire que
+\(\operatorname{Fr}_{X/S}\) est un isomorphisme revient donc à dire que
+\(\mathcal J=\mathcal J^p\), et comme \(\mathcal J\) est de type fini on en déduit
+par le lemme de Nakayama que \(\mathcal J_s=0\), ou
+\(\mathcal J_s=\mathcal O_{S,s}\) pour tout point \(s\in S\), d’où la conclusion.</p>
+<h3 id="XV.1.3">n° 3. Effet sur un Module. Exemples.</h3>
+<p>Soient \(S\) un préschéma de caractéristique \(p\) et \(X\) un
+\(S\)-préschéma ; pour tout \(\mathcal O_X\)-Module \(\mathcal E\) (faisceau pour la
+topologie de Zariski), on pose</p>
+<p>
+\[
+\mathcal E^{(p/S)}=\pi_{X/S}^*(\mathcal E)
+=\mathcal E\mathbin{\mathop\otimes_{\mathcal O_X}}\mathcal O_{X^{(p)}}
+=\mathcal E\mathbin{\mathop\otimes_{\mathcal O_S}}\mathcal O_{(S,\operatorname{fr}_S)}.
+\]
+</p>
+<p>C’est un \(\mathcal O_{X^{(p)}}\)-Module ; on a</p>
+<p>
+\[
+\mathcal E^{(p/X)}\xrightarrow{\sim}
+\operatorname{Fr}_{X/S}^*(\mathcal E^{(p/S)}).
+\]
+
+</p>
+<p>Le cas le plus intéressant est celui où \(X=S\) ; on peut alors écrire
+\(\mathcal E^{(p)}\) au lieu de \(\mathcal E^{(p/S)}\) sans risque de confusion ;</p>
+<p>
+\[
+\mathcal E^{(p)}=\operatorname{fr}_S^*(\mathcal E).
+\]
+</p>
+<p>Le morphisme d’adjonction
+\(\mathcal E\longrightarrow\operatorname{fr}_{S*}\operatorname{fr}_S^*(\mathcal E)\)
+est un morphisme de faisceaux abéliens
+\(\mathcal E\longrightarrow\mathcal E^{(p)}\) qui n’est pas
+\(\mathcal O_S\)-linéaire, mais « p-linéaire » (en un sens évident) ; c’est
+visiblement un <u>morphisme p-linéaire universel</u> de \(\mathcal E\) dans un
+\(\mathcal O_S\)-Module.</p>
+<p>Il est clair que \(\mathcal E^{(p)}\) dépend fonctoriellement de \(\mathcal E\)
+et que le foncteur \(\mathcal E\rightsquigarrow\mathcal E^{(p)}\) est exact à
+droite (mais pas exact en général) ; il commute au produit tensoriel :</p>
+<p>
+\[
+(\mathcal E\otimes_{\mathcal O_S}\mathcal F)^{(p)}
+\xrightarrow{\sim}\mathcal E^{(p)}\otimes_{\mathcal O_{X^{(p)}}}\mathcal F^{(p)},
+\]
+</p>
+<p>et conserve les propriétés telles que : quasi-cohérent, de type fini, de
+présentation finie, plat, localement libre, etc. En particulier si
+\(\mathcal L\) est un faisceau inversible sur \(S\), on voit immédiatement que
+\(\mathcal L^{(p)}\) est canoniquement isomorphe à \(\mathcal L^{\otimes p}\), car
+le morphisme \(\mathcal L\longrightarrow\mathcal L^{\otimes p}\) défini par
+l’élévation à la puissance tensorielle p-ième des sections est un morphisme
+p-linéaire universel.</p>
+<p>Si \(\mathcal A\) est une \(\mathcal O_S\)-Algèbre, \(\mathcal A^{(p)}\) possède
+une structure de \(\mathcal O_S\)-Algèbre déduite de celle de \(\mathcal A\).
+Supposons \(\mathcal A\) quasi-cohérente (resp. graduée et quasi-cohérente) ; il
+en est de même de \(\mathcal A^{(p)}\) et on a :</p>
+<p>
+\[
+\operatorname{Spec}(\mathcal A^{(p)})
+=\operatorname{Spec}(\mathcal A\otimes_{\mathcal O_S}\mathcal O_{(S,\operatorname{fr}_S)})
+\xrightarrow{\sim}\operatorname{Spec}(\mathcal A)\mathop\times_S
+(S,\operatorname{fr}_S)=\operatorname{Spec}(\mathcal A)^{(p)}
+\]
+</p>
+<p>(resp.</p>
+<p>
+\[
+\operatorname{Proj}(\mathcal A^{(p)})
+=\operatorname{Proj}(\mathcal A\otimes_{\mathcal O_S}\mathcal O_{(S,\operatorname{fr}_S)})
+\xrightarrow{\sim}\operatorname{Proj}(\mathcal A)\mathop\times_S
+(S,\operatorname{fr}_S)=\operatorname{Proj}(\mathcal A)^{(p)}).
+\]
+</p>
+<p>La projection \(\pi_{\operatorname{Spec}(\mathcal A)/S}:
+\operatorname{Spec}(\mathcal A)^{(p)}\longrightarrow\operatorname{Spec}(\mathcal A)\)
+(resp. \(\pi_{\operatorname{Proj}(\mathcal A)/S}\)) s’identifie au morphisme
+déduit de \(\mathcal A\longrightarrow\mathcal A^{(p)}\). D’autre part
+\(\operatorname{Fr}_{\operatorname{Spec}(\mathcal A)/S}\) (resp.
+\(\operatorname{Fr}_{\operatorname{Proj}(\mathcal A)/S}\)) provient d’un
+homomorphisme de \(\mathcal O_S\)-Algèbres</p>
+<p>
+\[
+\mathcal A^{(p)}=\mathcal A\otimes_{\mathcal O_S}\mathcal O_{(S,\operatorname{fr}_S)}
+\longrightarrow\mathcal A
+\]
+</p>
+<p>qui transforme \(a\otimes f\) en \(a^pf\) pour toute section \(a\) de
+\(\mathcal A\) et toute section \(f\) de \(\mathcal O_S\). Pour le voir on observe
+que le composé de cet homomorphisme avec
+\(\mathcal A\longrightarrow\mathcal A^{(p)}\) (à droite) est l’élévation à la
+puissance p-ième dans \(\mathcal A\).</p>
+<p>Considérons le cas particulier où \(\mathcal A\) est l’Algèbre symétrique
+\(\operatorname{Sym}(\mathcal E)\) d’un \(\mathcal O_S\)-Module quasi-cohérent
+\(\mathcal E\) ; il est clair que
+\(\mathcal A^{(p)}\xrightarrow{\sim}\operatorname{Sym}(\mathcal E^{(p)})\) donc</p>
+<p>
+\[
+\mathbf V(\mathcal E^{(p)})\xrightarrow{\sim}\operatorname{Spec}(\mathcal A^{(p)})
+\xrightarrow{\sim}\operatorname{Spec}(\mathcal A)^{(p)}=\mathbf V(\mathcal E)^{(p)},
+\]
+\[
+\mathbf P(\mathcal E^{(p)})\xrightarrow{\sim}\operatorname{Proj}(\mathcal A^{(p)})
+\xrightarrow{\sim}\operatorname{Proj}(\mathcal A)^{(p)}=\mathbf P(\mathcal E)^{(p)} ;
+\]
+</p>
+<p>quant à \(\operatorname{Fr}_{\mathbf V(\mathcal E)/S}\) (resp.
+\(\operatorname{Fr}_{\mathbf P(\mathcal E)/S}\)), il se factorise de la façon
+suivante :</p>
+<p>
+\[
+\mathbf V(\mathcal E)\longrightarrow\mathbf V(\operatorname{Sym}^p(\mathcal E))
+\longrightarrow\mathbf V(\mathcal E^{(p)})
+\quad(\text{resp. }\mathbf P(\mathcal E)\longrightarrow
+\mathbf P(\operatorname{Sym}^p(\mathcal E))\longrightarrow\mathbf P(\mathcal E^{(p)}))
+\]
+
+</p>
+<p>où la première flèche est définie par le morphisme canonique :</p>
+<p>
+\[
+\operatorname{Sym}(\operatorname{Sym}^p(\mathcal E))
+\longrightarrow\operatorname{Sym}(\mathcal E)
+\]
+</p>
+<p>qui provient de
+\(\operatorname{Sym}^p(\mathcal E)\longrightarrow\operatorname{Sym}(\mathcal E)\)
+tandis que la seconde est définie par le morphisme de \(\mathcal O_S\)-Modules</p>
+<p>
+\[
+\mathcal E^{(p)}\longrightarrow\operatorname{Sym}^p(\mathcal E)
+\]
+</p>
+<p>provenant du morphisme p-linéaire :
+\(\mathcal E\longrightarrow\operatorname{Sym}^p(\mathcal E)\), donné par
+l’élévation à la puissance symétrique p-ième des sections. Dans le cas de
+\(X=\mathbf P(\mathcal E)\), calculons le faisceau fondamental
+\(\mathcal O_{X^{(p)}}(1)\) :</p>
+<p>
+\[
+\mathcal O_{X^{(p)}}(1)
+=(\operatorname{Sym}(\mathcal E)^{(p)}(1))^{\sim}
+=(\operatorname{Sym}(\mathcal E)(1)^{(p)})^{\sim}
+\xrightarrow{\sim}\mathcal O_X(1)^{(p/S)}.
+\]
+
+</p>
+<p>Lorsque \(\mathcal E=\mathcal O_S^n\),
+\(\operatorname{Sym}(\mathcal E)=\mathcal O_S[T_1,\ldots,T_n]\) et
+\(X=\mathbf V(\mathcal E)=\mathbb S[T_1,\ldots,T_n]\) (resp.
+\(X=\mathbf P(\mathcal E)=\mathbb P_S^{n-1}\)) ; il est clair que
+\(\mathcal E^{(p)}\xrightarrow{\sim}\mathcal O_S^n=\mathcal E\), de sorte que
+\(X^{(p)}=X\). Le morphisme de Frobenius \(\operatorname{Fr}_{X/S}\) provient de
+l’endomorphisme de l’Algèbre \(\mathcal O_S[T_1,\ldots,T_n]\) qui transforme
+\(T_i\) en \(T_i^p\) \((i=1,\ldots,n)\).</p>
+<p>Considérons maintenant un préschéma \(X\) affine de type fini (resp.
+projectif) sur \(S\), défini par un Idéal (resp. un Idéal homogène)
+\(\mathcal J\subset\mathcal O_S[T_1,\ldots,T_n]\). Ainsi
+\(X=\operatorname{Spec}(\mathcal A)\) (resp. \(=\operatorname{Proj}(\mathcal A)\))
+où \(\mathcal A=\mathcal O_S[T_1,\ldots,T_n]/\mathcal J\) ; on voit que</p>
+<p>
+\[
+\mathcal A^{(p)}\xrightarrow{\sim}\mathcal O_S[T_1,\ldots,T_n]/\mathcal I
+\]
+</p>
+<p>où \(\mathcal I\) est l’image dans \(\mathcal O_S[T_1,\ldots,T_n]\) de
+\(\mathcal J^{(p)}=\mathcal J\otimes_{\mathcal O_S}\mathcal O_{(S,\operatorname{fr}_S)}\) ;
+l’Idéal \(\mathcal I\) se déduit de \(\mathcal J\) en élevant les coefficients des
+polynômes à la puissance p-ième ; on a
+\(X^{(p)}=\operatorname{Spec}(\mathcal A^{(p)})\) (resp.
+\(\operatorname{Proj}(\mathcal A^{(p)})\)), et le morphisme de Frobenius
+\(\operatorname{Fr}_{X/S}:X\longrightarrow X^{(p)}\) est défini par l’élévation
+à la puissance p-ième des « coordonnées » \(T_i\) (qui détermine un morphisme
+\(\mathcal A^{(p)}\longrightarrow\mathcal A\)).</p>
+<h3 id="XV.1.4">n° 4. Morphisme de Frobenius itéré ; préschémas parfaits.</h3>
+<p>Pour tout entier \(\nu\geq0\), l’endomorphisme itéré
+\(\operatorname{fr}_X^\nu\) dépend fonctoriellement du préschéma \(X\) de
+caractéristique \(p\). Si donc \(S\) est un préschéma de caractéristique \(p\) et
+\(X\) un \(S\)-préschéma, \(\operatorname{fr}_X^\nu\) se factorise (d’une manière
+unique) en un \(S\)-morphisme</p>
+<p>
+\[
+\operatorname{Fr}_{X/S}^\nu:X\longrightarrow X^{(p^\nu/S)},
+\quad\text{où}\quad
+X^{(p^\nu/S)}=X\mathop\times_S(S,\operatorname{fr}_S^\nu),
+\]
+</p>
+<p>suivi de la projection : \(X^{(p^\nu/S)}\longrightarrow X\) (cf. n°2). Le
+morphisme \(\operatorname{Fr}_{X/S}^\nu\) dépend fonctoriellement du
+\(S\)-préschéma \(X\) et il est compatible avec le changement de la base \(S\)
+(cf. n°2, prop. 1b)). D’ailleurs il est clair que</p>
+<p>
+\[
+X^{(p^\nu/S)}=X^{(p^\nu)}\xrightarrow{\sim}
+(X^{(p^{\nu-1})})^{(p)}
+\quad\text{et que}\quad
+\operatorname{Fr}_{X/S}^\nu=(\operatorname{Fr}_{X/S}^{\nu-1})^{(p)}
+\circ\operatorname{Fr}_{X/S}
+\]
+</p>
+<p>modulo l’identification permise par l’isomorphisme canonique précédent.</p>
+<div class="thm definition" id="XV.1.4.4">
+  <div class="thm-head"><span class="thm-name">Définition 4.</span></div>
+  <div class="thm-body"><p>On dit qu’un préschéma \(S\) de caractéristique \(p\)
+  est <u>parfait</u> si \(\operatorname{fr}_S\) est un automorphisme de \(S\).</p></div>
+</div>
+<p>Si \(S\) est un préschéma de caractéristique \(p\) parfait et \(X\) un
+\(S\)-préschéma, on voit immédiatement que \(X^{(p/S)}\) s’identifie au préschéma
+\(X\) considéré comme \(S\)-préschéma au moyen du morphisme
+\(\operatorname{fr}_S^{-1}\circ g:X\longrightarrow S\) où \(g\) est le morphisme
+structural de \(X\) dans \(S\) ; modulo cette identification
+\(\operatorname{Fr}_{X/S}=\operatorname{fr}_X\).</p>
+<p>Comme exemple de préschéma parfait, nous rencontrons
+\(S=\operatorname{Spec}(\mathbb F_q)\) où \(q=p^\nu\) est une puissance de la
+caractéristique \(p\) ; en effet dans ce cas
+\(\operatorname{fr}_S^\nu=\operatorname{id}_S\). Si \(X\) est un \(S\)-préschéma, on
+voit</p>
+<p>
+\[
+X^{(p^\nu/S)}=X\quad\text{et}\quad
+\operatorname{Fr}_{X/S}^{\nu}=\operatorname{fr}_X^\nu.
+\]
+</p>
+<p>Notons que pour \(\nu=1\) on obtient \(S=\operatorname{Spec}(\mathbb F_p)\)
+pour lequel \(\operatorname{fr}_S=\operatorname{id}_S\) ; les \(S\)-préschémas
+sont les préschémas de caractéristique \(p\) ; sur cette base \(S\),
+\(X^{(p/S)}=X\) et \(\operatorname{Fr}_{X/S}=\operatorname{fr}_X\).</p>
+<nav class="pager"><span><a href="XV.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XV-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#XV-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

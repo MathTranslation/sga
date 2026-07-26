@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 7. Appendice : Cohomologie de Čech — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 7. Appendice : Cohomologie de Čech. En développant une idée due à P. Cartier, on montre dans ce paragraphe comment on peut dans un topos quelconque, calculer la cohomologie d&#x27;un…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 7. Appendice : Cohomologie de Čech — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 7. Appendice : Cohomologie de Čech. En développant une idée due à P. Cartier, on montre dans ce paragraphe comment on peut dans un topos quelconque, calculer la cohomologie d&#x27;un…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 7. Appendice : Cohomologie de Čech — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/V-7.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J. L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.7">7. Appendice : Cohomologie de Čech</h2>
+<p>En développant une idée due à P. Cartier, on montre dans ce paragraphe comment on peut dans un topos
+quelconque, calculer la cohomologie d'un faisceau à l'aide de recouvrements. Pour la théorie classique des
+espaces paracompacts, on renvoie à [7] ; pour une autre méthode qui s'applique à certains topos, et en
+particulier au topos étale, voir [14].</p>
+<h3 id="V.7.1">7.1 Squelette et cosquelette</h3>
+<h3 id="V.7.1.0">7.1.0</h3>
+<p>Soit \(\Delta\) la catégorie des simplexes types (les objets de \(\Delta\) sont les ensembles ordonnés
+\(\Delta_n = [0, \dots, n]\), les morphismes sont les applications croissantes). Soient \(E\) un
+\(\mathcal{U}\)-topos et \(\Delta E\) la catégorie des préfaisceaux sur \(\Delta\) à valeur dans \(E\), autrement dit
+la catégorie des <u>objets semi-simpliciaux</u> de \(E\). Désignons par \(\Delta[n]\) la sous-catégorie pleine de
+\(\Delta\) définie par les objets \(\Delta_p\), \(p \leq n\), par \(i_n : \Delta[n] \to \Delta\) le foncteur
+d'inclusion et par \(\Delta E[n]\) la catégorie des préfaisceaux sur \(\Delta[n]\) à valeur dans \(E\), autrement
+dit, la catégorie des <u>objets semi-simpliciaux tronqués à l'ordre</u> \(n\) de \(E\). D'après I 5.1, on a une
+suite de trois foncteurs adjoints (I 5.3)</p>
+<p>
+\[
+\xymatrix@C=4em{
+\Delta E[n] \ar@&lt;1ex&gt;[r]^-{i_{n!}} \ar@&lt;-1ex&gt;[r]_-{i_{n*}} &amp; \Delta E \ar[l]|-{i_n^*}
+}
+\]</p>
+<p>où le foncteur \(i_n^*\) est le foncteur restriction à la catégorie \(\Delta[n]\), et où les foncteurs
+\(i_{n*}\) et \(i_{n!}\) sont respectivement ses adjoints à droite et à gauche. On notera que \(\Delta E\) et
+\(\Delta E[n]\) sont des \(\mathcal{U}\)-topos (IV 1.2) et que \((i_n^*, i_{n*})\) est un morphisme de topos
+(IV 3.1) qui est un plongement de \(\Delta E[n]\) dans \(\Delta E\) (I 5.6 et IV 9.1.1).</p>
+<div class="thm thm-remark definition" id="V.7.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">7.1.1</span></div>
+  <div class="thm-body"><p>On note \(\operatorname{sk}_n\) (resp. \(\operatorname{cosk}_n\)) et on appelle
+<u>foncteur squelette d'ordre n</u> (resp. <u>foncteur cosquelette d'ordre n</u>) le foncteur \(i_{n!} i_n^*\)
+(resp. \(i_{n*} i_n^*\)) de \(\Delta E\) dans \(\Delta E\).</p></div>
+</div>
+<p>Les foncteurs squelette et cosquelette sont d'un usage constant en théorie des ensembles semi-simpliciaux
+[3].</p>
+<div class="thm thm-plain proposition" id="V.7.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.1.2</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Le morphisme d'adjonction \(\operatorname{sk}_n \longrightarrow
+\operatorname{id}\) est un monomorphisme. Les morphismes canoniques \(\operatorname{sk}_n \operatorname{sk}_m
+\longrightarrow \operatorname{sk}_n\) (resp. \(\operatorname{cosk}_n \longrightarrow \operatorname{cosk}_n
+\operatorname{cosk}_m\)) sont des isomorphismes lorsque \(n \leq m\) (resp. \(n \geq m\)).</p></li>
+  <li><span class="item-label">2)</span> <p>Soit \(u : E \longrightarrow E'\) un morphisme de topos. Le foncteur
+\(u^*\), prolongé aux objets semi-simpliciaux et semi-simpliciaux tronqués, commute aux foncteurs \(i_{n!}\),
+\(i_n^*\), \(\operatorname{sk}_n\), \(\operatorname{cosk}_n\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>La première assertion résulte immédiatement des définitions. Pour démontrer 2), il suffit de constater que,
+d'après I 5.1, les foncteurs \(i_{n!} \dots\), \(\operatorname{cosk}_n\) se calculent à l'aide de limites
+inductives et de limites projectives finies.</p>
+<h3 id="V.7.2">7.2 Un lemme d'acyclicité</h3>
+<h3 id="V.7.2.0">7.2.0</h3>
+<p>Soit \(M\) un groupe abélien de \(E\). L'<u>homologie</u> d'un objet semi-simplicial \(K_\bullet\) de \(E\), à
+coefficients dans \(M\), se définit de la manière usuelle : On considère d'abord \(A(K)\), le groupe
+semi-simplicial abélien libre engendré par \(K\), puis on forme le produit tensoriel \(M \otimes_{\mathbf{Z}} A(K)\) ;
+on obtient ainsi un groupe semi-simplicial abélien de \(E\). On considère alors le complexe de groupe abélien
+associé (en formant la somme alternée des opérateurs bord) et on en prend l'homologie. Les objets d'homologie
+sont notés \(H_i(K, M)\). Ce sont des groupes abéliens de \(E\). Lorsque \(M\) est le groupe \(\mathbf{Z}_E\)
+(groupe abélien libre engendré par l'objet final de \(E\)), on note plus simplement \(H_i(K)\). Les groupes
+\(H_i(K)\) sont appelés les <u>groupes d'homologie de</u> \(K\). On dit qu'un objet semi-simplicial \(K\) est
+<u>acyclique</u> si pour tout groupe abélien \(M\) de \(E\), les groupes \(H_i(K, M)\) sont nuls (\(i &gt; 0\)) ou, ce
+qui est équivalent, si les groupes \(H_i(K)\) sont nuls (\(i &gt; 0\)).</p>
+<p>La formation de l'homologie commute aux images réciproques par les morphismes de topos.</p>
+<p>Le but de ce numéro est de prouver le lemme suivant :</p>
+<div class="thm thm-plain lemma" id="V.7.2.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">7.2.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un topos, \(K_\bullet\) et \(L_\bullet\) deux objets semi-simpliciaux de \(E\),
+\(v_\bullet : K_\bullet \longrightarrow L_\bullet\) un morphisme d'objets semi-simpliciaux, \(n\) un entier
+\(\geq 0\). On suppose que le morphisme \(v_\bullet\) possède les propriétés :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Pour tout entier \(p &lt; n\) (\(p \geq 0\)) le morphisme
+\(v_p : K_p \longrightarrow L_p\) est un isomorphisme.</p></li>
+  <li><span class="item-label">2)</span> <p>Le morphisme \(K_n \overset{v_n}{\longrightarrow} L_n\) est un
+épimorphisme.</p></li>
+  <li><span class="item-label">3)</span> <p>Les morphismes canoniques \(K_\bullet \longrightarrow
+\operatorname{cosk}_n(K_\bullet)\), \(L_\bullet \longrightarrow \operatorname{cosk}_n(L_\bullet)\) sont des
+isomorphismes.</p></li>
+  </ol>
+  <p>Alors, pour tout entier \(p\), le morphisme \(v_p\) est un épimorphisme et le morphisme \(v_\bullet\) induit
+un isomorphisme sur les objets d'homologie.</p>
+  </div>
+</div>
+<div class="thm thm-remark remark" id="V.7.2.1.rem">
+  <div class="thm-head"><span class="thm-name">Remarque</span></div>
+  <div class="thm-body"><p>La démonstration montre en fait, qu'en adoptant une définition convenable de
+l'homotopie dans les topos, le morphisme \(v_\bullet\) est une équivalence d'homotopie.</p></div>
+</div>
+<p><strong>Preuve :</strong> On peut supposer que \(E\) est le topos des faisceaux sur un petit site \(C\)
+(IV 1) et que par suite \(E\) est un sous-topos d'un topos \(E'\) ayant suffisamment de foncteurs fibres (par
+exemple le topos \(\widehat{C}\)). Notons \(a^* : E' \longrightarrow E\) le foncteur image inverse par le morphisme
+de plongement \(E \hookrightarrow E'\). Soit
+\[
+v_\bullet[n] : K_\bullet[n] \longrightarrow L_\bullet[n]
+\]
+le morphisme d'objets semi-simpliciaux tronqués obtenu en tronquant \(v_\bullet\) à l'ordre \(n\). Notons
+\(L_\bullet[n]'\) l'image (dans \(E'\)) de \(K_\bullet[n]\) par \(v_\bullet[n]\), \(v_\bullet[n]' : K_\bullet[n]
+\longrightarrow L_\bullet[n]'\) le morphisme induit par \(v_\bullet[n]\). Posons \(L! = i_{n*} L_\bullet[n]'\),
+\(K! = i_{n*} K_\bullet[n]\), \(v! = i_{n*} v_\bullet[n]'\) (le foncteur \(i_{n*}\) est ici relatif à \(E'\)).
+D'après 1), le morphisme \(v! : K! \longrightarrow L!\) possède les propriétés 1), 2), 3) du lemme. De plus,
+d'après 2), 3) et 7.1.2, le morphisme \(a^* v!\) n'est autre que \(v_\bullet\). Il suffit donc de démontrer le
+lemme pour \(v!\) et par suite on peut supposer que \(E\) possède suffisamment de foncteurs fibres ; donc, en
+utilisant ces foncteurs fibres, on peut se ramener au cas où \(E\) est la catégorie des ensembles.</p>
+<p>On constate tout d'abord que les hypothèses du lemme sur le morphisme \(v_\bullet\) sont stables par tout
+changement de bases \(M_\bullet \longrightarrow L_\bullet\) où \(M_\bullet\) est un cosquelette d'ordre \(n\). Par
+suite la fibre \(P_\bullet\) de \(v_\bullet\) en un point base quelconque de \(L_\bullet\) est du type \(i_{n*}
+P_\bullet[n]\) où \(P_\bullet[n]\) est un complexe non vide tronqué à l'ordre \(n\) de la forme</p>
+<p>(7.2.2)
+\[
+P_n \longrightarrow e \longrightarrow e \longrightarrow e \longrightarrow \dots \longrightarrow e .
+\]</p>
+<p>Notons, pour tout entier \(i\), \(\delta \Delta_i\) l'ensemble semi-simplicial bord du simplexe \(\Delta_i\).
+Tout morphisme de \(\delta \Delta_i\) dans \(P_\bullet\) se prolonge en un morphisme de \(\Delta_i\) dans
+\(P_\bullet\). En effet, la propriété est évidente si \(i \geq n\) car \(P_\bullet\) est un cosquelette d'ordre
+\(n\) et elle est claire pour \(i &lt; n\) d'après la description 7.2.2. Comme \(P_\bullet\) est un complexe de Kan,
+\(P_\bullet\) est homotopiquement trivial [6]. Notons que le morphisme \(v_\bullet\) est une fibration au sens de
+Kan [6]. Comme les fibres de cette fibration sont homotopiquement triviales, \(v_\bullet\) induit un isomorphisme
+sur les groupes d'homotopie de \(K_\bullet\) et \(L_\bullet\) en tous les points bases de \(K_\bullet\). D'après le
+théorème d'Hurewitz, ceci implique que \(v_\bullet\) induit un isomorphisme sur l'homologie [6]. Ceci démontre la
+deuxième assertion du lemme. Pour démontrer la première assertion, on remarque que tout morphisme d'un complexe
+tronqué à l'ordre \(n\) dans \(L_\bullet[n]\) se relève en un morphisme dans \(K_\bullet[n]\). Par suite, d'après
+3), tout morphisme d'un complexe dans \(L_\bullet\) se relève en un morphisme dans \(L_\bullet\). Donc
+\(v_\bullet\) est surjectif.</p>
+<h3 id="V.7.3">7.3. Hyper-recouvrements</h3>
+<h3 id="V.7.3.0">7.3.0</h3>
+<p>Soit \(C\) un site, appartenant à l'univers \(\mathcal{U}\), où les produits fibrés et les produits de deux
+objets soient représentables. Désignons par \(\widehat{C}\) le topos des \(\mathcal{U}\)-préfaisceaux sur \(C\) et
+par \(\widetilde{C}\) le topos des \(\mathcal{U}\)-faisceaux sur \(C\). Un objet \(K_\bullet\) de \(\widehat{C}\)
+est dit <u>semi-représentable</u> s'il est isomorphe à une somme directe de préfaisceaux représentables.</p>
+<p>Soit \(\operatorname{SR}(C)\) la sous-catégorie pleine de \(\widehat{C}\) définie par les objets
+semi-représentables. Dans la catégorie \(\operatorname{SR}(C)\) les limites projectives pour des catégories
+d'indices finies non vides sont représentables, et le foncteur d'inclusion \(\operatorname{SR}(C) \hookrightarrow
+\widehat{C}\) commute à ces limites projectives finies. D'après une remarque déjà faite, on en déduit que si
+\(K_\bullet\) est un objet semi-simplicial tronqué à l'ordre \(n\) de \(\widehat{C}\) dont tous les objets sont
+semi-représentables, le prolongement \(i_n^*(K_\bullet)\) possède la même propriété. Donc si \(K_\bullet\) est un
+objet semi-simplicial de \(\widehat{C}\) dont tout les objets sont semi-représentables, alors pour tout \(n\),
+l'objet \(\operatorname{cosk}_n(K_\bullet)\) possède la même propriété.</p>
+<h3 id="V.7.3.1">7.3.1 Définitions et notation</h3>
+<h3 id="V.7.3.1.1">7.3.1.1</h3>
+<p>Soit \(p &gt; 0\) un entier. Un objet semi-simplicial \(K_\bullet\) de \(\widehat{C}\) est appelé un
+<u>hyper-recouvrement de type</u> \(p\) <u>de</u> \(C\), ou lorsqu'aucune confusion n'en résulte, un
+hyper-recouvrement de type \(p\), s'il possède les propriétés suivantes :</p>
+<p>HR1) Pour tout entier \(n \geq 0\), \(K_n\) est semi-représentable.</p>
+<p>HR2) Le morphisme canonique \(K_\bullet \longrightarrow \operatorname{cosk}_p(K_\bullet)\) est un
+isomorphisme.</p>
+<p>HR3) Pour tout entier \(n \geq 0\) le morphisme canonique de préfaisceaux : \(K_{n+1} \longrightarrow
+(\operatorname{cosk}_n(K_\bullet))_{n+1}\) est un morphisme couvrant de préfaisceaux (II 6.2). Le morphisme
+canonique de préfaisceaux \(K_o \longrightarrow e\), où \(e\) est l'objet final de \(\widehat{C}\), est un
+morphisme couvrant de préfaisceaux.</p>
+<h3 id="V.7.3.1.2">7.3.1.2</h3>
+<p>Un hyper-recouvrement de type \(p\) est un hyper-recouvrement de type \(q\) pour tout \(q \geq p\). Un objet
+semi-simplicial \(K_\bullet\) sera appelé un <u>hyper-recouvrement</u> (de \(C\)) s'il possède les propriétés
+HR 1) et HR3).</p>
+<h3 id="V.7.3.1.3">7.3.1.3</h3>
+<p>On désignera par \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) et on appellera catégorie des
+hyper-recouvrements de type \(p\) (resp. catégorie des hyper-recouvrements) la catégorie suivante :</p>
+<p>a) Les objets de \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) sont les hyper-recouvrements de type \(p\)
+(resp. les hyper-recouvrements).</p>
+<p>b) Soient \(K_\bullet\) et \(L_\bullet\) deux objets de \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)). Un
+morphisme de \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) de source \(K_\bullet\) et de but \(L_\bullet\) est
+un morphisme \(v_\bullet : K_\bullet \longrightarrow L_\bullet\) d'objets semi-simpliciaux de \(\widehat{C}\).</p>
+<h3 id="V.7.3.1.4">7.3.1.4</h3>
+<p>Soient \(C\) un site où les produits fibrés soient représentables et \(X\) un objet de \(C\). Un
+hyper-recouvrement de \(X\) (resp. un hyper-recouvrement de type \(p\) de \(X\)) sera un hyper-recouvrement du site
+\(C/X\) (resp. un hyper-recouvrement de type \(p\) de \(C/X\)). On définit de même la catégorie des
+hyper-recouvrements de \(X\) (resp. du hyper-recouvrement de type \(p\) de \(X\)). On a une suite de foncteurs
+d'inclusion :</p>
+<p>
+\[
+\dots \hookrightarrow \operatorname{HR}_p \hookrightarrow \operatorname{HR}_{p+1} \hookrightarrow \dots
+\hookrightarrow \operatorname{HR}
+\]</p>
+<p>Ces foncteurs sont pleinement fidèles. Nous noterons \(\operatorname{HR}_\infty\) la limite inductive des
+catégories \(\operatorname{HR}_p\).</p>
+<h3 id="V.7.3.1.6">7.3.1.6</h3>
+<p>Désignons, pour tout entier \(n \geq 0\), par \(\underline{\Delta}_n^e\) l'objet semi-simplicial type de
+dimension \(n\) à valeur dans la catégorie des ensembles, i.e. le foncteur sur \(\Delta\) représenté par
+l'ensemble ordonné \([o, n]\). On désigne par \(\underline{\Delta}_n^c\) le préfaisceau sur \(C\) (à valeur dans la
+catégorie des ensembles semi-simpliciaux) constant de valeur \(\underline{\Delta}_n\). Le préfaisceau
+\(\underline{\Delta}_n^c\) est donc un préfaisceau d'ensemble semi-simplicial. Les deux injections canoniques de
+\(\Delta_o\) dans \(\Delta_1\) définissent deux morphismes de préfaisceaux semi-simpliciaux :</p>
+<p>
+\[
+\xymatrix@C=3em{
+\underline{\Delta}_0^c \ar@&lt;0.6ex&gt;[r]^-{e_0} \ar@&lt;-0.6ex&gt;[r]_-{e_1} &amp; \underline{\Delta}_1^c
+}
+\]</p>
+<p>et définissent, par suite, pour tout préfaisceau semi-simplicial \(K_\bullet\), deux injections
+canoniques :</p>
+<p>
+\[
+\xymatrix@C=3em{
+K_\bullet \ar@&lt;0.6ex&gt;[r]^-{e_0} \ar@&lt;-0.6ex&gt;[r]_-{e_1} &amp; K_\bullet \times \underline{\Delta}_1^c
+}
+\]</p>
+<p>Deux morphismes \(\xymatrix@C=2em{K_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0} \ar@&lt;-0.6ex&gt;[r]_-{u_1} &amp; L_\bullet}\) de
+préfaisceaux semi-simpliciaux sont dits <u>morphismes homotopes</u> s'il existe un morphisme
+\[
+v : K_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet
+\]
+tel que les diagrammes :</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+K_\bullet \ar[r]^-{e_i} \ar[dr]_-{u_i} &amp; K_\bullet \times \underline{\Delta}_1^c \ar[d]^-{v} \\
+&amp; L_\bullet
+}
+\qquad i = 0, 1
+\]</p>
+<p>soient commutatifs. Le morphisme \(v\) est appelé une <u>homotopie reliant</u> \(u_0\) <u>à</u> \(u_1\). La
+relation : \(u_0\) et \(u_1\) sont deux morphismes homotopes de \(K_\bullet\) dans \(L_\bullet\), n'est pas, en
+général, une relation d'équivalence. Cependant la relation d'équivalence engendrée par cette relation est
+compatible avec la composition des morphismes. Cela nous permet donc de définir la catégorie des préfaisceaux
+semi-simpliciaux à homotopie près, en passant au quotient par la relation d'équivalence engendrée par la relation
+d'homotopie.</p>
+<h3 id="V.7.3.1.7">7.3.1.7</h3>
+<p>On définit ainsi les catégories \(\underline{\operatorname{HR}}_p\), \(\underline{\operatorname{HR}}_\infty\),
+\(\underline{\operatorname{HR}}\), catégories des hyper-recouvrements à homotopie près.</p>
+<div class="thm thm-plain theorem" id="V.7.3.2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">7.3.2</span></div>
+  <div class="thm-body">
+  <p>Soit \(C\) un site satisfaisant aux conditions 7.3.0.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>La catégorie \(\underline{\operatorname{HR}}_p^\circ\) (resp.
+\(\underline{\operatorname{HR}}^\circ\)) est filtrante (I 2.7).</p></li>
+  <li><span class="item-label">2)</span> <p>Soient \(K_\bullet\) un objet de \(\operatorname{HR}_p\) (resp. de
+\(\operatorname{HR}\)), \(n\) un entier tel que \(0 \leq n \leq p\) (resp. \(0 \leq n\)), et
+\[
+u : X \longrightarrow K_n
+\]
+un morphisme couvrant de préfaisceaux. Il existe un objet \(L_\bullet\) de \(\operatorname{HR}_p\) (resp. de
+\(\operatorname{HR}\)) et un morphisme \(f : L_\bullet \longrightarrow K_\bullet\), tels que le morphisme
+\[
+f_n : L_n \longrightarrow K_n
+\]
+se factorise par \(u\).</p></li>
+  <li><span class="item-label">3)</span> <p>Les faisceaux semi-simpliciaux associés (II 3.5) aux
+hyper-recouvrements sont acycliques (7.2.0) en degrés strictement positifs. Le \(0\)-ème faisceau d'homologie est
+isomorphe au faisceau associé au faisceau constant \(\mathbf{Z}\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve :</strong> Démontrons 3). Soit \(\widetilde{K}_\bullet\) le faisceau semi-simplicial associé
+à \(K_\bullet\). Le foncteur "faisceau associé" commute au foncteur \(\operatorname{cosk}_n\) (7.1.2. 2)). Par
+suite le faisceau semi-simplicial \(\widetilde{K}_\bullet\) possède les propriétés suivantes :</p>
+<p>a) Le morphisme canonique \(\widetilde{K}_0 \longrightarrow e\) est un épimorphisme de faisceaux.</p>
+<p>b) Pour tout entier \(n \geq 0\), le morphisme canonique \(\widetilde{K}_{n+1} \longrightarrow
+(\operatorname{cosk}_n(\widetilde{K}_\bullet))_{n+1}\) est un épimorphisme de faisceaux.</p>
+<p>Posons alors, pour \(n \geq 0\), \(L_{\bullet n} = \operatorname{cosk}_n \widetilde{K}_\bullet\). On a alors, pour
+tout \(n\), une suite de morphismes de faisceaux semi-simpliciaux :</p>
+<p>
+\[
+\xymatrix@C=3em{
+\widetilde{K}_\bullet \ar[r]^-{u_n} &amp; L_{\bullet n} \ar[r]^-{v_n} &amp; L_{\bullet\, n-1} \ar[r] &amp; \dots \ar[r]^-{v_0} &amp; e .
+}
+\]</p>
+<p>et pour tout \(j\), \(0 \leq j \leq n\), \(v_j\) possède les propriétés de 7.2.1. De plus, le morphisme \(u_n\)
+induit un isomorphisme sur les composants de degré \(\leq n\). On déduit alors de 2.1 par récurrence sur \(n\), que
+\(\widetilde{K}_\bullet\) est acyclique.</p>
+<p>Pour démontrer 1) et 2) nous introduirons une terminologie.</p>
+<div class="thm thm-remark definition" id="V.7.3.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">7.3.3</span></div>
+  <div class="thm-body">
+  <p>Soit \(f : X_\bullet \longrightarrow Y_\bullet\) un morphisme de préfaisceaux semi-simpliciaux. On dit que
+\(f\) est <u>spécial de type</u> \(p\) (resp. <u>spécial</u>) si :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Les objets \(X_\bullet\) et \(Y_\bullet\) sont canoniquement
+isomorphes à leurs cosquelettes d'ordre \(p\) et \(\operatorname{cosk}_p(f) = f\) (resp. pas de conditions sur
+\(f\), \(X^\bullet\) et \(Y^\bullet\)).</p></li>
+  <li><span class="item-label">2)</span> <p>Pour tout entier \(n\) tel que \(0 \leq n \leq p\) (resp.
+\(0 \leq n\)), le morphisme \(\phi_{n+1}\) figurant dans le diagramme ci-après est couvrant :</p>
+  <p>
+\[
+\xymatrix@C=3em@R=2.5em{
+X_{n+1} \ar[rr]^-{f_{n+1}} \ar[dr]|-{\phi_{n+1}} \ar[dd] &amp; &amp; Y_{n+1} \ar[dd] \\
+&amp; P_{n+1} \ar[ur]|-{p_{n+1}} \ar[dl] &amp; \\
+(\operatorname{cosk}_n X_\bullet)_{n+1} \ar[rr]_-{(\operatorname{cosk}_n f)_{n+1}} &amp; &amp; (\operatorname{cosk}_n Y_\bullet)_{n+1} .
+}
+\]</p>
+  <p>(Les flèches verticales sont définies par les morphismes canoniques \(X_\bullet \longrightarrow
+\operatorname{cosk}_n X_\bullet\) et \(Y_\bullet \longrightarrow \operatorname{cosk}_n Y_\bullet\). L'objet
+\(P_{n+1}\) est le produit fibré et \(\phi_{n+1}\) est l'unique flèche rendant le diagramme commutatif).</p></li>
+  <li><span class="item-label">3)</span> <p>Le morphisme \(f_0 : X_0 \longrightarrow Y_0\) est couvrant.</p></li>
+  </ol>
+  <p>Un préfaisceau semi-simplicial \(K_\bullet\) est dit <u>spécial de type</u> \(p\) (resp. <u>spécial</u>) si le
+morphisme canonique :
+\[
+K_\bullet \longrightarrow e
+\]
+(\(e\) est l'objet semi-simplicial final) est spécial de type \(p\) (resp. spécial), i.e. si \(K_\bullet\)
+satisfait les conditions HR 2) et HR 3) (resp. HR 3)) de 7.3.1.1.</p>
+  </div>
+</div>
+<div class="thm thm-plain lemma" id="V.7.3.4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">7.3.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Le composé de deux morphismes spéciaux (resp. spéciaux de type
+\(p\)) est un morphisme spécial (resp. spécial de type \(p\)).</p></li>
+  <li><span class="item-label">2)</span> <p>Soient \(K_\bullet\) un préfaisceau semi-simplicial spécial (resp.
+spécial de type \(p\)), \(X_\bullet \overset{f}{\longrightarrow} Y_\bullet\) un morphisme spécial (resp. spécial de
+type \(p\)) et \(u : K_\bullet \longrightarrow Y_\bullet\) un morphisme de complexes. Alors le produit fibré
+\(P_\bullet = K_\bullet \times_{Y_\bullet} X_\bullet\) est spécial (resp. spécial de type \(p\)).</p></li>
+  </ol>
+  </div>
+</div>
+<p>La preuve de ce lemme est laissée au lecteur.</p>
+<h3 id="V.7.3.5">7.3.5</h3>
+<p><u>Démonstration de l'assertion</u> 2) <u>de</u> 7.3.2.: On peut tout d'abord supposer que \(X\) est
+semi-représentable. Pour tout objet semi-simplicial \(L_\bullet\), désignons par \(\operatorname{Hom}_{(X)}(L_\bullet,
+K_\bullet)\) l'ensemble des morphismes d'objets semi-simpliciaux munis d'une factorisation \(L_n \longrightarrow X
+\overset{u}{\longrightarrow} K_n\). Le foncteur \(\operatorname{Hom}_{(X)}(\cdot, K_\bullet)\) est représentable. En
+effet ce foncteur transforme les limites inductives en limites projectives, et la catégorie \(\Delta(\widehat{C})\)
+est un topos. On désignera par \(P\) un objet qui représente ce foncteur. Pour un objet \(Z\) de \(\widehat{C}\),
+désignons de même par \(j_n^*(Z)\) l'objet qui représente le foncteur \(L_\bullet \longmapsto
+\operatorname{Hom}(L_n, Z)\) sur \(\Delta \widehat{C}\), dont la construction par \(\varprojlim\) est explicitée dans
+III 1.1. On constate ici que cette construction ne fait intervenir que des \(\varprojlim\) finies, d'où on conclut
+aussitôt que \(j_n^*\) transforme préfaisceaux semi-représentables en préfaisceaux semi-simpliciaux à composantes
+semi-représentables, et morphismes couvrants \(Z' \longrightarrow Z\) en morphismes spéciaux (7.3.3).</p>
+<p>Par définition de \(P_\bullet\), on a un carré cartésien :</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+P_\bullet \ar[r] \ar[d] &amp; j_n^*(X) \ar[d]^-{j_n^*(u)} \\
+K_\bullet \ar[r] &amp; j_n^*(K_n)
+}
+\]</p>
+<p>D'après ce qu'on vient de signaler, les objets semi-simpliciaux \(j_n^*(X)\) et \(j_n^*(K_n)\) sont
+semi-représentables et le morphisme \(j_n^*(u)\) est un morphisme spécial de type \(n\). Il suffit alors pour
+conclure d'appliquer 3.4. et le sorite 7.3.0.</p>
+<h3 id="V.7.3.6.0">7.3.6.0</h3>
+<p>Soient \(M_\bullet\) et \(N_\bullet\) deux préfaisceaux semi-simpliciaux. Le foncteur :
+\[
+L_\bullet \longmapsto \operatorname{Hom}(L_\bullet \times M_\bullet, N_\bullet)
+\]
+est représentable. Le préfaisceau semi-simplicial qui le représente sera noté
+\[
+\mathscr{H}om_\bullet(M_\bullet, N_\bullet) .
+\]
+Le préfaisceau composant de degré \(n\) de cet objet sera noté \(\mathscr{H}om_n(M_\bullet, N_\bullet)\). On a un
+isomorphisme canonique
+\[
+\mathscr{H}om_n(M_\bullet, N_\bullet) \overset{\sim}{\longrightarrow} \mathscr{H}om_0(M_\bullet \times
+\underline{\Delta}_n^c, N_\bullet) .
+\]</p>
+<div class="thm thm-plain lemma" id="V.7.3.6">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">7.3.6</span></div>
+  <div class="thm-body">
+  <p>Soit</p>
+  <p>
+\[
+\xymatrix@C=3em@R=2.5em{
+M_\bullet \ar[r] &amp; N_\bullet \\
+\operatorname{sk}_n \underline{\Delta}_{n+1}^c \ar[r]^-{u} \ar[u] &amp; \underline{\Delta}_{n+1}^c \ar[u]
+}
+\qquad (u \text{ l'injection canonique})
+\]</p>
+  <p>un diagramme co-cartésien de préfaisceaux semi-simpliciaux. Pour tout hyper-recouvrement \(L_\bullet\), le
+morphisme :
+\[
+\mathscr{H}om_0(N_\bullet, L_\bullet) \longrightarrow \mathscr{H}om_0(M_\bullet, L_\bullet)
+\]
+est couvrant.</p>
+  </div>
+</div>
+<p><strong>Preuve.</strong> On a un diagramme cartésien :</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+\mathscr{H}om_0(N_\bullet, L_\bullet) \ar[r] \ar[d] &amp; \mathscr{H}om_0(M_\bullet, L_\bullet) \ar[d] \\
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c, L_\bullet) \ar[r]^-{(*)} &amp; \mathscr{H}om_0(\operatorname{sk}_n
+\underline{\Delta}_{n+1}^c, L_\bullet)
+}
+\]</p>
+<p>Il suffit donc de montrer que le morphisme \((*)\) est couvrant. Or le morphisme \((*)\) est isomorphe au
+morphisme :
+\[
+L_{n+1} \longrightarrow (\operatorname{cosk}_n L_\bullet)_{n+1}
+\]
+qui est couvrant par hypothèse, c.q.f.d.</p>
+<h3 id="V.7.3.7">7.3.7.</h3>
+<p><u>Démonstration de l'assertion</u> 1) <u>de</u> 7.3.2. : Le produit de deux objets \(\operatorname{HR}_p\)
+(resp. de \(\operatorname{HR}\)) est encore un objet de \(\operatorname{HR}_p\) (resp. de \(\operatorname{HR}\))
+(7.3.4). Pour démontrer que la catégorie \(\underline{\operatorname{HR}}_p^\circ\) (resp.
+\(\underline{\operatorname{HR}}^\circ\)) est filtrante, il suffit de montrer qu'étant donnés deux morphismes de
+\(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\))</p>
+<p>
+\[
+\xymatrix@C=3em{K_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0} \ar@&lt;-0.6ex&gt;[r]_-{u_1} &amp; L_\bullet}
+\]</p>
+<p>il existe un morphisme \(v : M_\bullet \longrightarrow K_\bullet\) de \(\operatorname{HR}_p\) (resp. de
+\(\operatorname{HR}\)) tel que les morphismes :</p>
+<p>
+\[
+\xymatrix@C=3em{M_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0 v} \ar@&lt;-0.6ex&gt;[r]_-{u_1 v} &amp; L_\bullet}
+\]</p>
+<p>soient homotopes, i.e. tel qu'il existe \(w : M_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet\)
+rendant commutatifs les diagrammes</p>
+<p>
+\[
+(*) \qquad
+\xymatrix@C=3em@R=2.5em{
+M_\bullet \ar[r]^-{e_i} \ar[d]_-{v} &amp; M_\bullet \times \underline{\Delta}_1^c \ar[d]^-{w} \\
+K_\bullet \ar[r]_-{u_i} &amp; L_\bullet
+}
+\qquad i = 0, 1 .
+\]</p>
+<p>Soit alors, pour tout objet semi-simplicial \(M_\bullet\) de \(\widehat{C}\) (non nécessairement un
+hyper-recouvrement), \(F(M_\bullet)\) l'ensemble des couples \((v, w) : v : M_\bullet \longrightarrow K_\bullet\),
+\(w : M_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet\) tels que les diagrammes \((*)\) soient
+commutatifs. Le foncteur \(M_\bullet \longmapsto F(M_\bullet)\) est un foncteur contravariant en \(M_\bullet\) qui
+transforme les limites inductives en limites projectives, et qui par suite est représentable par un objet
+semi-simplicial \(F_\bullet\). L'objet \(F_\bullet\) est évidemment le sommet d'un diagramme cartésien :</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+F_\bullet \ar[r] \ar[d] &amp; \mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet) \ar[d]^-{\pi} \\
+K_\bullet \ar[r]_-{u_0, u_1} &amp; L_\bullet \times L_\bullet
+}
+\]</p>
+<p>où \(\pi\) est défini par les deux inclusions de \(\underline{\Delta}_0^c\) dans \(\underline{\Delta}_1^c\). Il
+suffit donc, pour démontrer l'assertion, de montrer que \(F_\bullet\) est un objet de \(\operatorname{HR}_p\) (resp.
+de \(\operatorname{HR}\)) et pour cela, d'après 7.3.4.2) et le sorite 7.3.0, il suffit de montrer que</p>
+<p>a) \(\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)\) est semi-représentable,</p>
+<p>b) le morphisme \(\pi\) est spécial de type \(p\) (resp. spécial).</p>
+<p>On vérifie tout d'abord immédiatement que \(\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)\) est un
+objet semi-simplicial semi-représentable. En effet les composantes de cet objet se calculent par limites
+projectives finies à partir des \(L_n\), et par suite sont semi-représentables. Vérifions maintenant b). Tout
+d'abord on montre que, lorsque \(L_\bullet\) est spécial de type \(p\), le morphisme
+\[
+\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet) \longrightarrow \operatorname{cosk}_p
+\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)
+\]
+est un isomorphisme ; ce qui permet de vérifier la propriété 1) de 7.3.3. Ensuite, le morphisme :
+\[
+\pi_0 : \mathscr{H}om_0(\underline{\Delta}_1^c, L_\bullet) \longrightarrow L_0 \times L_0
+\]
+est isomorphe au morphisme canonique
+\[
+L_1 \overset{(d_0, d_1)}{\longrightarrow} L_0 \times L_0
+\]
+qui est couvrant par hypothèse (\(L_\bullet\) est hyper-recouvrement). Il reste donc à vérifier la propriété 2) de
+7.3.3, i..e. à vérifier que \(\forall n\), dans le diagramme</p>
+<p>
+\[
+\xymatrix@C=2em@R=2.5em{
+\mathscr{H}om_{n+1}(\underline{\Delta}_1^c, L_\bullet) \ar[rr]^-{\pi_{n+1}} \ar[dr]|-{\phi_{n+1}} \ar[dd] &amp; &amp;
+L_{n+1} \times L_{n+1} \ar[dd] \\
+&amp; P_{n+1} \ar[ur] \ar[dl] &amp; \\
+(\operatorname{cosk}_n \mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet))_{n+1}
+\ar[rr]_-{(\operatorname{cosk}_n \pi)_{n+1}} &amp; &amp; (\operatorname{cosk}_n L_\bullet)_{n+1} \times (\operatorname{cosk}_n
+L_\bullet)_{n+1}
+}
+\]</p>
+<p>(\(P_{n+1}\) est le produit fibré), le morphisme \(\phi_{n+1}\) est couvrant. Or un "adjoint functors chasing"
+simple montre que :
+\[
+P_{n+1} \overset{\sim}{\longrightarrow} \mathscr{H}om_0(\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times
+\underline{\Delta}_1^c), L_\bullet) ,
+\]
+\[
+\mathscr{H}om_{n+1}(\underline{\Delta}_1^c, L_\bullet) \overset{\sim}{\longrightarrow}
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c, L_\bullet) ,
+\]
+et que le morphisme \(\phi_{n+1}\) est isomorphe au morphisme
+\[
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c, L_\bullet) \longrightarrow
+\mathscr{H}om_0(\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c), L_\bullet)
+\]
+provenant de l'injection
+\[
+\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c) \hookrightarrow
+\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c
+\]
+Or il existe une suite de sous-objets de \(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c\) :
+\[
+\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c) = M_0 \hookrightarrow M_1
+\hookrightarrow \dots \hookrightarrow M_k = \underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c ,
+\]
+telle que pour tout \(o \leq i \leq k\), le morphisme
+\[
+M_i \hookrightarrow M_{i+1}
+\]
+s'insère dans un diagramme cocartésien :</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+M_i \ar[r] &amp; M_{i+1} \\
+\operatorname{sk}_{n+1} \underline{\Delta}_{n+2}^c \ar[r] \ar[u] &amp; \underline{\Delta}_{n+2}^c \ar[u]
+}
+\]</p>
+<p>(On ajoute l'un après l'autre les simplexes non dégénérés de dimension \(n+2\) de \(\underline{\Delta}_{n+1}
+\times \underline{\Delta}_1\)). D'après 7.3.6 le morphisme \(\phi_{n+1}\) est un composé de morphismes couvrants et
+par suite est lui-même couvrant, ce qui achève la démonstration de 7.3.2.</p>
+<h3 id="V.7.4">7.4. Le théorème d'isomorphisme</h3>
+<h3 id="V.7.4.0">7.4.0</h3>
+<p>Soit \(F\) un préfaisceau en groupes abéliens sur un site \(C\) satisfaisant à la condition 7.3.0. Pour tout
+hyper-recouvrement \(K_\bullet\), on posera :
+\[
+H^q(K_\bullet, F) = H^q(\operatorname{Hom}_{\widehat{C}}(K_\bullet, F))
+\]
+Les \(H^q(K_\bullet, F)\) forment un \(\delta\)-foncteur sur la catégorie des préfaisceaux abéliens sur \(C\), mais
+ils ne sont pas, en général, les foncteurs dérivés du foncteur \(H^0(K_\bullet, F)\).</p>
+<p>Posons alors :</p>
+<p>(7.4.0.1)
+\[
+{}^r\check{H}^q(C, F) = \varinjlim_{\operatorname{HR}_r} H^q(\cdot, F) \qquad (r \text{ peut être infini}) ,
+\]</p>
+<p>et</p>
+<p>(7.4.0.2)
+\[
+{}^\infty\check{H}^q(C, F) = \varinjlim_{\operatorname{HR}} H^q(\cdot, F) .
+\]</p>
+<p>Les \({}^r\check{H}^q(C, F)\) (resp. \({}^\infty\check{H}^q(C, F)\)) forment encore un \(\delta\)-foncteur car la
+catégorie \(\underline{\operatorname{HR}}_p^\circ\) (resp. \(\underline{\operatorname{HR}}^\circ\)) est filtrante
+(7.3.2). Comme les catégories \(\operatorname{HR}_p\) ne sont pas nécessairement des \(\mathcal{U}\)-catégories, ces
+\(\delta\)-foncteurs sont à valeurs dans la catégorie des \(\mathcal{V}\)-groupes abéliens, pour un univers
+\(\mathcal{V}\) convenable.</p>
+<p>Supposons maintenant que le préfaisceau \(F\) soit un faisceau. Comme le faisceau semi-simplicial associé à un
+hyper-recouvrement est acyclique (7.3.2), on a une suite spectrale fonctorielle en \(F\) et en \(K_\bullet\) :</p>
+<p>(7.4.0.3)
+\[
+H^p(K_\bullet, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) .
+\]</p>
+<p>D'où, en passant à la limite, des suites spectrales :</p>
+<p>(7.4.0.4)
+\[
+{}^r\check{H}^p(C, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) ,
+\]
+\[
+{}^\infty\check{H}^p(C, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) .
+\]</p>
+<div class="thm thm-plain theorem" id="V.7.4.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">7.4.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) un site satisfaisant la condition 7.3.0, \(F\) un faisceau abélien sur \(C\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Les suites spectrales (7.4.0.4) définissent des isomorphismes
+\[
+{}^r\check{H}^q(C, F) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) , \qquad q \leq r+1
+\]
+et un monomorphisme
+\[
+{}^r\check{H}^{r+2}(C, F) \longrightarrow H^{r+2}(\widetilde{C}, F) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>On a un isomorphisme de \(\delta\)-foncteurs :
+\[
+{}^\infty\check{H}^q(C, F) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) \qquad (\text{pour tout } q) .
+\]</p></li>
+  <li><span class="item-label">3)</span> <p>Soient \(G\) un préfaisceau de groupes abéliens et \(F\) le faisceau
+associé. Il existe des isomorphismes de foncteurs :
+\[
+{}^r\check{H}^q(C, G) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) , \qquad q \leq r-1 ,
+\]
+et un monomorphisme :
+\[
+{}^r\check{H}^r(C, G) \longrightarrow H^r(\widetilde{C}, F) .
+\]
+Lorsque \(G\) est un préfaisceau séparé, ce dernier morphisme est un isomorphisme et il existe un
+monomorphisme :
+\[
+{}^r\check{H}^{r+1}(C, G) \longrightarrow H^{r+1}(\widetilde{C}, F) .
+\]</p></li>
+  <li><span class="item-label">4)</span> <p>On a des isomorphismes :
+\[
+{}^\infty\check{H}^q(C, G) \overset{\sim}{\longrightarrow} {}^\infty\check{H}^q(C, F) \overset{\sim}{\longrightarrow}
+H^q(\widetilde{C}, F) \qquad (\text{tout } q) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve. :</strong> Il suffit de montrer que si \(N\) est un préfaisceau abélien dont le faisceau
+associé est nul, on a \({}^r\check{H}^q(C, N) = 0\) pour \(q \leq r\) (resp. \({}^\infty\check{H}^q(C, N) = 0\) pour
+tout \(q\)) ; ce qui se fait immédiatement en utilisant 3.2.</p>
+<div class="thm thm-remark remark" id="V.7.4.2">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">7.4.2</span></div>
+  <div class="thm-body">
+  <p>1) On notera que pour les sites satisfaisant à la condition de 7.3.0, les hyper-recouvrements de type \(0\)
+sont les recouvrements ordinaires et les foncteurs \({}^0\check{H}^q\) ne sont autres que les foncteurs
+\(\check{H}^q\) introduits en (2.4.5.1).</p>
+  <p>2) Soit \(C\) un site à limites projectives finies représentables tel que pour tout objet \(X\) de \(C\) et
+toute famille couvrante \((X_i \longrightarrow X)\), \(i \in I\), il existe un \(i_0 \in I\) tel que \(X_{i_0}
+\longrightarrow X\) soit couvrant. On peut montrer alors que les hyper-recouvrements de type \(p\) dont les
+composants sont représentables sont cofinaux dans \(\operatorname{HR}_p\). De même, les hyper-recouvrements
+\(K_\bullet\) tels qu'il existe un entier \(p\) tel que \(K_\bullet\) soit de type \(p\) et tels que les composants
+de \(K_\bullet\) soient représentables, sont cofinaux dans \(\operatorname{HR}\). (On peut le démontrer en
+s'inspirant de 3.5). Ces hyper-recouvrements à composants représentables suffisent donc, dans le cas envisagé,
+pour calculer la cohomologie des faisceaux associés aux préfaisceaux.</p>
+  </div>
+</div>
+<nav class="pager"><span><a href="V-6.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-8.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-7">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

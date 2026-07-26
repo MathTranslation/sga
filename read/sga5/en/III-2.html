@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 2. Functoriality of R\underline{\operatorname{Hom}} and external tensor products. — SGA 5</title>
+<meta name="description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé III, 2. Functoriality of R\underline{\operatorname{Hom}} and external tensor products.. 2.1 Let f:X\longrightarrow Y be a S-morphism, P\in\operatorname{ob}D(Y), Q\in\operatorname{ob}D^+(Y). The…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/en/III-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/III-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 2. Functoriality of R\underline{\operatorname{Hom}} and external tensor products. — SGA 5">
+<meta property="og:description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé III, 2. Functoriality of R\underline{\operatorname{Hom}} and external tensor products.. 2.1 Let f:X\longrightarrow Y be a S-morphism, P\in\operatorname{ob}D(Y), Q\in\operatorname{ob}D^+(Y). The…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/en/III-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 2. Functoriality of R\\underline{\\operatorname{Hom}} and external tensor products. — SGA 5","url":"https://grothendiecksga.com/read/sga5/en/III-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 5 — ℓ-adic Cohomology and L-functions","url":"https://grothendiecksga.com/read/sga5/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck, rédigé par L. Illusie","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga5/fr/III-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 5</a> › Exposé III</nav>
+<main>
+<h2 id="III.2">2. Functoriality of \(R\underline{\operatorname{Hom}}\) and external tensor products.</h2>
+<p id="III.2.1"><b>2.1</b> Let \(f:X\longrightarrow Y\) be a
+\(S\)-morphism, \(P\in\operatorname{ob}D(Y)\),
+\(Q\in\operatorname{ob}D^+(Y)\). The obvious canonical arrow at the level of
+complexes
+\(f^*\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(P,Q)\longrightarrow
+\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(f^*P,f^*Q)\) provides by
+derivation a canonical arrow</p>
+<p>
+\[
+f^*R\underline{\operatorname{Hom}}(P,Q)\longrightarrow
+R\underline{\operatorname{Hom}}(f^*P,f^*Q). \tag{2.1.1}
+\]
+</p>
+<p>Let \(L\in\operatorname{ob}D(X)\), \(M\in\operatorname{ob}D^+(X)\).
+Set</p>
+<p>
+\[
+\operatorname{Hom}^{(i,j)}_f((L,M),(P,Q))
+=\operatorname{Hom}^{(i)}_f(L,P)\times\operatorname{Hom}^{(j)}_f(M,Q), \tag{2.1.2}
+\]
+</p>
+<p>with the notation 1.4. For
+\((u,v)\in\operatorname{Hom}^{(2,1)}_f((L,M),(P,Q))\) we define</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u,v)\in
+\operatorname{Hom}^{(1)}_f(R\underline{\operatorname{Hom}}(L,M),
+R\underline{\operatorname{Hom}}(P,Q)) \tag{2.1.3}
+\]
+</p>
+<p>by composing 2.1.1 with the arrow
+\(R\underline{\operatorname{Hom}}(f^*P,f^*Q)\longrightarrow
+R\underline{\operatorname{Hom}}(L,M)\) defined by \(u\) and \(v\). For
+\(L=f^*P\), \(Q=f_*M\), \(u\) (resp. \(v\)) given by the identity of \(L\)
+(resp. \(Q\)), \(R\underline{\operatorname{Hom}}(u,v)\) is
+the <u>isomorphism of « trivial duality »</u></p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(P,f_*M)\xrightarrow{\sim}
+f_*R\underline{\operatorname{Hom}}(f^*P,M). \tag{2.1.4}
+\]
+
+</p>
+<p>For \((u,v)\in\operatorname{Hom}^{(3,4)}_f((L,M),(P,Q))\), we define</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u,v)\in
+\operatorname{Hom}^{(1)}_f(R\underline{\operatorname{Hom}}(L,M),
+R\underline{\operatorname{Hom}}(P,Q)) \tag{2.1.5}
+\]
+</p>
+<p>as the composite of the arrows</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(P,Q)\xrightarrow{a}
+R\underline{\operatorname{Hom}}(f_!L,Q)\xrightarrow{b}
+f_*R\underline{\operatorname{Hom}}(L,f^!Q)\xrightarrow{c}
+f_*R\underline{\operatorname{Hom}}(L,M),
+\]
+</p>
+<p>where \(a\) (resp. \(c\)) is defined by \(u\) (resp. \(v\)), and \(b\) is
+the inverse of the duality isomorphism (SGA 4 XVIII 3.1.9.6).</p>
+<p>It follows easily from the definitions that the formation of
+\(R\underline{\operatorname{Hom}}(u,v)\) is compatible with composition:
+for \((u,v)\), \((u',v')\) composable and of type (2,1) (resp. (3,4)), we have</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u'u,v'v)=
+R\underline{\operatorname{Hom}}(u',v')\,
+R\underline{\operatorname{Hom}}(u,v). \tag{2.1.6}
+\]
+
+</p>
+<p id="III.2.2"><b>2.2</b> Let \(X\) be an \(S\)-scheme. Recall that for
+\(L\in\operatorname{ob}D^-(X)\), \(M\in\operatorname{ob}D(X)\),
+\(N\in\operatorname{ob}D^+(X)\), we have the adjunction isomorphism
+(« dear to Cartan », as Grothendieck says)</p>
+<p>
+\[
+\operatorname{Hom}(L\mathbin{\overset L\otimes}M,N)=
+\operatorname{Hom}(L,R\underline{\operatorname{Hom}}(M,N)). \tag{2.2.1}
+\]
+</p>
+<p>For \(E\in\operatorname{ob}D^-(X)\), \(F\in\operatorname{ob}D^+(X)\), the
+identity arrow of \(R\underline{\operatorname{Hom}}(E,F)\) defines via
+2.2.1 an arrow</p>
+<p>
+\[
+E\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E,F)
+\longrightarrow F, \tag{2.2.2}
+\]
+</p>
+<p>called the <u>evaluation arrow</u>: it is derived from the arrow at the level of
+complexes</p>
+<p>
+\[
+\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(E,F)\otimes E
+\longrightarrow F,\qquad f\otimes x\longmapsto f(x).
+\]
+
+</p>
+<p>Let, for \(i=1,2\), \(E_i,F_i\in\operatorname{ob}D_{ctf}(X)\). By
+adjunction (2.2.1), the arrow</p>
+<p>
+\[
+E_1\mathbin{\overset L\otimes}E_2
+\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E_1,F_1)
+\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E_2,F_2)
+\longrightarrow F_1\mathbin{\overset L\otimes}F_2,
+\]
+</p>
+<p>composed of a symmetry isomorphism and of the tensor product of the evaluation
+arrows relative to \((E_1,F_1)\) and \((E_2,F_2)\), provides an arrow</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(E_1,F_1)\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(E_2,F_2)\longrightarrow
+R\underline{\operatorname{Hom}}(E_1\mathbin{\overset L\otimes}E_2,
+F_1\mathbin{\overset L\otimes}F_2). \tag{2.2.3}
+\]
+
+</p>
+<p>Let, for \(i=1,2\), \(X_i\) be an \(S\)-scheme,
+\(X=X_1\times_SX_2\), \(p_i:X\longrightarrow X_i\) the canonical projection,
+\(E_i,F_i\in\operatorname{ob}D_{ctf}(X_i)\),
+\(E=E_1\mathbin{\overset L\boxtimes}_S E_2\),
+\(F=F_1\mathbin{\overset L\boxtimes}_S F_2\). We have a canonical arrow</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(E_1,F_1)
+\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(E_2,F_2)
+\longrightarrow R\underline{\operatorname{Hom}}(E,F), \tag{2.2.4}
+\]
+</p>
+<p>composed of the tensor product of the arrows
+\(p_i^*R\underline{\operatorname{Hom}}(E_i,F_i)\longrightarrow
+R\underline{\operatorname{Hom}}(p_i^*E_i,p_i^*F_i)\) and of 2.2.3 for
+\((p_i^*E_i,p_i^*F_i)\).</p>
+<div class="thm thm-plain proposition" id="III.2.3">
+<div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span> — The arrow 2.2.4 is an isomorphism.</div>
+<div class="thm-body"><p>By localization and dévissage, we reduce to
+\(E_i=f_{i!}A_{U_i}\) for \(f_i:U_i\longrightarrow X_i\) étale. We have canonical
+isomorphisms (duality)</p></div>
+</div>
+<p>
+\[
+\begin{gathered}
+R\underline{\operatorname{Hom}}(f_{i!}A_{U_i},F_i)\xrightarrow{\sim}
+f_{i*}f_i^*F_i,\\
+R\underline{\operatorname{Hom}}(E,F)\xrightarrow{\sim}f_*f^*F
+\quad(f=f_1\times_S f_2).
+\end{gathered}
+\tag{1}
+\]
+</p>
+<p>Taking into account the Kunneth formula 1.6.4, it suffices, in order to conclude, to
+verify that these isomorphisms render commutative the square</p>
+<p>
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(f_{1!}A_{U_1},F_1)
+ \mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(f_{2!}A_{U_2},F_2)
+&amp;\xrightarrow{2.2.3}&amp;R\underline{\operatorname{Hom}}(f_!A_U,F)\\
+\downarrow\wr&amp;&amp;\downarrow\wr\\
+f_{1*}f_1^*F_1\mathbin{\overset L\boxtimes}_S f_{2*}f_2^*F_2
+&amp;\xrightarrow{1.6.4}&amp;f_*f^*F,
+\end{array}\tag{2}
+\]
+</p>
+<p>where \(U=U_1\times_S U_2\). Now, since \(f_i\) is étale, one sees at once that the isomorphism
+(1) relative to \(f_i\) (resp. \(f\)) is adjoint to the composite arrow</p>
+<p>
+\[
+f_i^*R\underline{\operatorname{Hom}}(f_{i!}A_{U_i},F_i)
+\xrightarrow{\sim}R\underline{\operatorname{Hom}}(f_i^*f_{i!}A_{U_i},f_i^*F_i)
+\longrightarrow f_i^*F_i, \tag{3}
+\]
+</p>
+<p>where the second arrow is deduced from the adjunction
+\(A_{U_i}\longrightarrow f_i^*f_{i!}A_{U_i}\) (resp. the analogous composite arrow
+with \(f\)). The commutativity of (2) is equivalent to that of the square</p>
+<p>
+\[
+\begin{array}{ccc}
+f_1^*R\underline{\operatorname{Hom}}(f_{1!}A_{U_1},F_1)
+ \mathbin{\overset L\otimes}_S
+f_2^*R\underline{\operatorname{Hom}}(f_{2!}A_{U_2},F_2)
+&amp;\longrightarrow&amp;f^*R\underline{\operatorname{Hom}}(f_!A_U,F)\\
+\downarrow&amp;&amp;\downarrow\\
+f_1^*F_1\mathbin{\overset L\otimes}f_2^*F_2
+&amp;\xrightarrow{\sim}&amp;f^*F,
+\end{array}\tag{4}
+\]
+</p>
+<p>where the vertical arrows are given by (3). Now the commutativity of (4)
+follows from the fact that 2.2.3 is functorial in \(E_i\) and reduces to the identity
+for \(E_i=A\), whence the proposition.</p>
+<p id="III.2.4"><b>2.4</b> Let, for \(i=1,2\),
+\(f_i:X_i\longrightarrow Y_i\) be an \(S\)-morphism,
+\(f=f_1\times_Sf_2:X\longrightarrow Y\),
+\(E_i,F_i\in\operatorname{ob}D_{ctf}(X_i)\),
+\(P_i,Q_i\in\operatorname{ob}D_{ctf}(Y_i)\),</p>
+<p>
+\[
+E=E_1\mathbin{\overset L\boxtimes}_S E_2,\quad
+F=F_1\mathbin{\overset L\boxtimes}_S F_2,\quad
+P=P_1\mathbin{\overset L\boxtimes}_S P_2,\quad
+Q=Q_1\mathbin{\overset L\boxtimes}_S Q_2 :
+\]
+\[
+\begin{array}{ccccc}
+X_1&amp;\longleftarrow&amp;X_1\times_S Y_2&amp;\longleftarrow&amp;X\\
+\downarrow f_1&amp;&amp;\downarrow&amp;&amp;\downarrow\\
+Y_1&amp;\longleftarrow&amp;Y&amp;\longleftarrow&amp;Y_1\times_S X_2\\
+\downarrow&amp;&amp;\downarrow&amp;&amp;\downarrow\\
+S&amp;\longleftarrow&amp;Y_2&amp;\xleftarrow{f_2}&amp;X_2.
+\end{array}\tag{2.4.0}
+\]
+
+</p>
+<p>Let us be given
+\((u_1,v_1)\in\operatorname{Hom}^{(3,4)}_{f_1}((E_1,F_1),(P_1,Q_1))\),
+\((u_2,v_2)\in\operatorname{Hom}^{(2,1)}_{f_2}((E_2,F_2),(P_2,Q_2))\)
+(notation of 2.1.2 and 1.4). By 1.8, we deduce from \((u_i,v_i)\) a square</p>
+<p>
+\[
+\begin{array}{ccc}
+(E_1\mathbin{\overset L\boxtimes}_S P_2,
+ F_1\mathbin{\overset L\boxtimes}_S Q_2)
+&amp;\longleftarrow&amp;(E,F)\\
+\downarrow{(u_1\boxtimes P_2,v_1\boxtimes Q_2)}&amp;&amp;
+\downarrow{(u_1\boxtimes E_2,v_1\boxtimes F_2)}\\
+(P,Q)&amp;\longleftarrow&amp;(P_1\mathbin{\overset L\boxtimes}_S E_2,
+ Q_1\mathbin{\overset L\boxtimes}_S F_2),
+\end{array}\tag{2.4.1}
+\]
+</p>
+<p>where the vertical (resp. horizontal) arrows are of type (3,4)
+(resp. (2,1)).</p>
+<p>We can now state the main compatibility of this section,
+which will play an essential role in the verification of the
+Lefschetz-Verdier formula.</p>
+<div class="thm thm-plain proposition" id="III.2.5">
+<div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span> — The diagram 2.5.1 below, in which the right-hand square is deduced from 2.4.1 by applying \(R\underline{\operatorname{Hom}}\) in the sense of 2.1.3 and 2.1.5, is commutative:</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(E_1,F_1)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(E_2,F_2)&amp;\xrightarrow{2.2.4}&amp;R\underline{\operatorname{Hom}}(E,F)\\
+\downarrow{R\underline{\operatorname{Hom}}(u_1,v_1)\boxtimes
+R\underline{\operatorname{Hom}}(u_2,v_2)}&amp;&amp;\downarrow\\
+R\underline{\operatorname{Hom}}(P_1,Q_1)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P_2,Q_2)&amp;\xrightarrow{2.2.4}&amp;R\underline{\operatorname{Hom}}(P,Q).
+\end{array}\tag{2.5.1}
+\]
+</div></div>
+<p id="III.2.6"><b>2.6</b> The proof of 2.5 will occupy the rest of
+nº2. It follows from 1.6.3 that, if \(w_i:L_i\longrightarrow M_i\) is an
+arrow of type 1 above \(f_i\), the arrow
+\(w=w_1\mathbin{\overset L\boxtimes}_S w_2\) renders commutative the diagram</p>
+<p>
+\[
+\xymatrix{
+&amp;L_1\mathbin{\overset L\boxtimes}_S L_2\ar[dl]_{L_1\boxtimes w_2}
+ \ar[dr]^{w_1\boxtimes L_2}&amp;\\
+L_1\mathbin{\overset L\boxtimes}_S M_2\ar[dr]_{w_1\boxtimes M_2}&amp;&amp;
+M_1\mathbin{\overset L\boxtimes}_S L_2\ar[dl]^{M_1\boxtimes w_2}\\
+&amp;M_1\mathbin{\overset L\boxtimes}_S M_2.&amp;}
+\]
+
+</p>
+<p>Applying this remark to
+\(w_i=R\underline{\operatorname{Hom}}(u_i,v_i)\), we see that it suffices to
+prove the following special cases of 2.5:</p>
+<div class="thm thm-plain corollary" id="III.2.6.1">
+<div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.6.1</span> — Let \(f:X\longrightarrow Y\) be an \(S\)-morphism, \(S'\) an \(S\)-scheme, \(f':X'\longrightarrow Y'\) the morphism deduced from \(f\) by the base change \(S'\longrightarrow S\), \(E,F\in\operatorname{ob}D_{ctf}(X)\), \(P,Q\in\operatorname{ob}D_{ctf}(Y)\), \(P',Q'\in\operatorname{ob}D_{ctf}(S')\), \((u,v)\in\operatorname{Hom}^{(2,1)}_f((E,F),(P,Q))\) (resp. \(\operatorname{Hom}^{(3,4)}_f((E,F),(P,Q))\)). We then have a commutative square, in which the vertical arrows are of type 1 above \(f'\):</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{R\underline{\operatorname{Hom}}(u,v)\boxtimes R\underline{\operatorname{Hom}}(P',Q')}&amp;&amp;
+\downarrow{R\underline{\operatorname{Hom}}(u\boxtimes P',v\boxtimes Q')}\\
+R\underline{\operatorname{Hom}}(P,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(P\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q').
+\end{array}\tag{2.6.1.1}
+\]
+</div></div>
+<p>Let us first examine the case where \((u,v)\) is of type (2,1). By
+functoriality, we may assume that \(E=f^*P\), \(F=f^*Q\), with \((u,v)\)
+being given by the identity of \((f^*P,f^*Q)\). The commutativity of 2.6.1.1
+in the case \(P'=Q'=A_{S'}\) is obvious; to establish it in the general
+case, it therefore suffices to verify that for \(L,M\in\operatorname{ob}
+D_{ctf}(Y)\), the square</p>
+<p>
+\[
+\begin{array}{ccc}
+f^*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\otimes}
+f^*R\underline{\operatorname{Hom}}(L,M)&amp;\xrightarrow{f^*(2.2.3)}&amp;
+f^*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\otimes}L,
+F\mathbin{\overset L\otimes}M)\\
+\downarrow{2.1.1\otimes2.1.1}&amp;&amp;\downarrow{2.1.1}\\
+R\underline{\operatorname{Hom}}(f^*E,f^*F)\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(f^*L,f^*M)&amp;\xrightarrow{2.2.3}&amp;
+R\underline{\operatorname{Hom}}(f^*(E\mathbin{\overset L\otimes}L),
+f^*(F\mathbin{\overset L\otimes}M))
+\end{array}
+\]
+</p>
+<p>is commutative. Now one sees at once that the two composites of this square
+are adjoint to the tensor product of the evaluation arrows</p>
+<p>
+\[
+f^*E\mathbin{\overset L\otimes}f^*R\underline{\operatorname{Hom}}(E,F)
+\longrightarrow f^*F\quad\text{and}\quad
+f^*L\mathbin{\overset L\otimes}f^*R\underline{\operatorname{Hom}}(L,M)
+\longrightarrow f^*M,
+\]
+</p>
+<p>whence the assertion.</p>
+<p>Let us now pass to the case where \((u,v)\) is of type (3,4). By
+functoriality, we may assume that \(P=f_!E\), \(F=f^!Q\), with \((u,v)\)
+being defined by \((\operatorname{Id}_P,\operatorname{Id}_F)\). We must
+prove the commutativity of the square</p>
+<p>
+\[
+\begin{array}{ccc}
+f_*R\underline{\operatorname{Hom}}(E,f^!Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{b}&amp;
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+f^!Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{a\boxtimes R\underline{\operatorname{Hom}}(P',Q')}&amp;&amp;\downarrow{a'}\\
+R\underline{\operatorname{Hom}}(f_!E,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q'),
+\end{array}
+\]
+</p>
+<p>where \(b\) is the composite of \(f'_*(2.2.4)\) and of a base-change
+isomorphism, \(a\) is the duality isomorphism (SGA 4 XVIII 3.1.9.6), and \(a'\)
+the composite of the duality isomorphism (relative to
+\(E\mathbin{\overset L\boxtimes}_S P'\) and
+\(Q\mathbin{\overset L\boxtimes}_S Q'\)) and of the base-change
+isomorphisms</p>
+<p>
+\[
+f_!E\mathbin{\overset L\boxtimes}_S P'\xrightarrow[c]{\sim}
+f'_!(E\mathbin{\overset L\boxtimes}_S P'),\qquad
+f^!Q\mathbin{\overset L\boxtimes}_S Q'\xrightarrow[d]{\sim}
+f'^!(Q\mathbin{\overset L\boxtimes}_S Q').
+\]
+</p>
+<p>Recall that \(a\) is the composite of the canonical arrow (SGA 4 XVIII
+3.1.9.5)</p>
+<p>
+\[
+f_*R\underline{\operatorname{Hom}}(E,f^!Q)\longrightarrow
+R\underline{\operatorname{Hom}}(f_!E,f_!f^!Q)
+\]
+</p>
+<p>and of the arrow defined by the adjunction arrow
+\(f_!f^!Q\longrightarrow Q\). We have an analogous description of \(a'\),
+as the composite of the arrow just cited</p>
+<p>
+\[
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+f^!Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+R\underline{\operatorname{Hom}}(f'_!(E\mathbin{\overset L\boxtimes}_S P'),
+f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')), \tag{*}
+\]
+</p>
+<p>of the arrows defined by \(c\) and \(d\), and of the arrow defined by the
+adjunction arrow
+\(f'_!f'^!(Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+Q\mathbin{\overset L\boxtimes}_S Q'\). Now, by definition, \(d\) is
+adjoint to the arrow
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+Q\mathbin{\overset L\boxtimes}_S Q'\) defined by the base-change
+isomorphism
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\simeq
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'\) and the adjunction arrow
+\(f_!f^!Q\longrightarrow Q\), in other words the square</p>
+<p>
+\[
+\begin{array}{ccc}
+f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')&amp;\xrightarrow{f'_!d}&amp;
+f'_!f'^!(Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{\text{base ch. }\sim}&amp;&amp;\downarrow{\mathrm{adj}}\\
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'&amp;\xrightarrow{\mathrm{adj}\boxtimes1}&amp;
+Q\mathbin{\overset L\boxtimes}_S Q'
+\end{array}
+\]
+</p>
+<p>is commutative. Consequently, one can also describe \(a'\) as the composite of
+(*), of the arrow defined by \(c\), and of those defined by the base-change
+isomorphism
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\xrightarrow{\sim}
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'\) and the adjunction arrow
+\(f_!f^!Q\longrightarrow Q\). This decomposition of \(a'\) and that of
+\(a\) given above, together with the commutativity of the square</p>
+<p>
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(f_!E,f_!f^!Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\longrightarrow&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow&amp;&amp;\downarrow\\
+R\underline{\operatorname{Hom}}(f_!E,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\longrightarrow&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q')
+\end{array}
+\]
+</p>
+<p>defined by 2.2.4 and the adjunction arrow \(f_!f^!Q\longrightarrow Q\),
+show that, in order to establish the commutativity of 2.6.2, it suffices to prove the
+following compatibility:</p>
+<div class="thm thm-plain lemma" id="III.2.6.3">
+<div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.6.3</span> — Let \(f\), \(f'\), \(E\), \(F\), \(P'\), \(Q'\) be as in 2.6.1. We then have a commutative square</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+f_*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{(1)}&amp;
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{(2)}&amp;&amp;\downarrow{(4)}\\
+R\underline{\operatorname{Hom}}(f_!E,f_!F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{(3)}&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!F\mathbin{\overset L\boxtimes}_S Q'),
+\end{array}
+\]
+<p>where (1) is the composite of the base-change isomorphism
+\(f_*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S-
+\xrightarrow{\sim}f'_*(R\underline{\operatorname{Hom}}(E,F)
+\mathbin{\overset L\boxtimes}_S-)\) and of \(f'_*(2.2.4)\), (2) is deduced from the
+canonical arrow \(f_*R\underline{\operatorname{Hom}}(E,F)\longrightarrow
+R\underline{\operatorname{Hom}}(f_!E,f_!F)\) (SGA 4 XVIII 3.1.9.5) by
+applying \(\mathbin{\overset L\boxtimes}R\underline{\operatorname{Hom}}
+(P',Q')\), (3) is given by 2.2.4, and finally (4) is the composite of the canonical
+arrow</p>
+\[
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+R\underline{\operatorname{Hom}}(f'_!(E\mathbin{\overset L\boxtimes}_S P'),
+f'_!(F\mathbin{\overset L\boxtimes}_S Q'))
+\]
+<p>(loc. cit.) and of the arrows defined by the base-change
+isomorphisms</p>
+\[
+f'_!(E\mathbin{\overset L\boxtimes}_S P')\xrightarrow{\sim}
+f_!E\mathbin{\overset L\boxtimes}_S P',\qquad
+f'_!(F\mathbin{\overset L\boxtimes}_S Q')\xrightarrow{\sim}
+f_!F\mathbin{\overset L\boxtimes}_S Q'.
+\]
+</div></div>
+<p>Going back to the definition of the arrow (SGA 4 XVIII 3.1.9.5), one chooses
+a compactification of \(f\)<sup class="footnote-ref"><a id="III-fn-III-1ref" href="#III-fn-III-1">(1)</a></sup>, and we are reduced to proving the lemma
+separately in the case where \(f\) is an open immersion and that where \(f\)
+is a proper morphism.</p>
+<p>a) Case where \(f\) is an open immersion. By adjunction (2.2.1), it
+suffices to see that if one tensors the square of 2.6.3 by
+\(f_!E\mathbin{\overset L\boxtimes}_S P'\) and composes with the
+evaluation arrow 2.2.2</p>
+<p>
+\[
+(f_!E\mathbin{\overset L\boxtimes}_S P')\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!F\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+f_!F\mathbin{\overset L\boxtimes}_S Q',
+\]
+
+</p>
+<p>
+the square obtained is commutative. Now the vertices of this square vanish
+outside \(X'\), so that it suffices to verify that the square induced on \(X'\)
+commutes, which is trivial.
+
+</p>
+<p>b) Case where \(f\) is a proper morphism. We then have \(f_!=f_*\),
+\(f'_!=f'_*\). One sees easily that the composite of
+\(f_*R\underline{\operatorname{Hom}}(E,F)\longrightarrow
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\) with the trivial duality isomorphism</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\xrightarrow{\sim}
+f_*R\underline{\operatorname{Hom}}(f^*f_*E,F) \tag{2.1.4}
+\]
+</p>
+<p>is none other than the arrow deduced from the adjunction arrow
+\(f^*f_*E\longrightarrow E\) by applying
+\(f_*R\underline{\operatorname{Hom}}(-,F)\). Similarly, the composite of (4) with the
+trivial duality isomorphism</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\xrightarrow{\sim}
+f'_*R\underline{\operatorname{Hom}}(f^*f_*E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')
+\]
+</p>
+<p>(\(f_*F\mathbin{\overset L\boxtimes}_S Q'\) being identified with
+\(f'_*(F\mathbin{\overset L\boxtimes}_S Q')\) by the canonical isomorphism)
+is none other than the arrow deduced from the adjunction arrow
+\(f^*f_*E\longrightarrow E\) by applying
+\(f'_*R\underline{\operatorname{Hom}}(-\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\). We are therefore reduced to verifying the
+commutativity of the square</p>
+<p>
+\[
+\xymatrix{
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\ar[r]^{(3)}\ar[d]&amp;
+R\underline{\operatorname{Hom}}(f_*E\mathbin{\overset L\boxtimes}_S P',
+f_*F\mathbin{\overset L\boxtimes}_S Q')\ar[d]\\
+f_*R\underline{\operatorname{Hom}}(f^*f_*E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\ar[r]^{(1')}&amp;
+f'_*R\underline{\operatorname{Hom}}(f^*f_*E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q'),
+}
+\]
+</p>
+<p>where the vertical arrows are the trivial duality isomorphisms and
+\((1')\) is (1) with \(E\) replaced by \(f^*f_*E\). But the latter is a special
+case of that of 2.6.1.1 in the case, already treated, where \((u,v)\) is of
+type (2,1) (take \(u:f^*f_*E\longrightarrow f_*E\) given by the identity of
+\(f^*f_*E\), and \(v:F\longrightarrow f_*F\) given by the identity of \(f_*F\)).
+We have thus proved 2.6.3. As we have seen, the commutativity of 2.6.2
+follows from it, which completes the proof of 2.6.1 and, finally, of 2.5.</p>
+<section id="footnotes"><ol><li id="III-fn-III-1">The arrow cited is defined
+by means of such a compactification, but does not depend on it: this point,
+tacitly assumed in (loc. cit.), is easily verified. <a class="backref" href="#III-fn-III-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="III-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="III-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#III-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

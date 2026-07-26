@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VII · 2. La notion de biextension de faisceaux abéliens — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VII, 2. La notion de biextension de faisceaux abéliens. 2.0. Dans toute la suite du présent numéro, P,Q,G désignent des Groupes commutatifs du topos T. Nous aurons à utiliser fréquemment…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/7-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/7-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/7-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/7-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VII · 2. La notion de biextension de faisceaux abéliens — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VII, 2. La notion de biextension de faisceaux abéliens. 2.0. Dans toute la suite du présent numéro, P,Q,G désignent des Groupes commutatifs du topos T. Nous aurons à utiliser fréquemment…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/7-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VII · 2. La notion de biextension de faisceaux abéliens — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/7-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé VII</nav>
+<main>
+<h2 id="7.2">2. La notion de biextension de faisceaux abéliens</h2>
+<p id="7.2.0"><u>2.0.</u> Dans toute la suite du présent numéro, \(P,Q,G\) désignent des Groupes
+commutatifs du topos \(T\). Nous aurons à utiliser fréquemment le diagramme
+cartésien</p>
+<p>
+
+\[(2.0.1)\qquad \xymatrix{P\ar[d]&amp;P\times Q\ar[l]\ar[d]\\e&amp;Q\ar[l]}\]
+
+</p>
+<p>et les Groupes \(G_P\) (resp. \(G_Q\) resp. \(G_{P\times Q}\)) sur \(P\) (resp. \(Q\), resp. \(P\times Q\)) images
+inverses du Groupe \(G\) sur \(e\). On identifiera \(G_{P\times Q}\) indifféremment à l'image
+inverse \((G_P)_{P\times Q}\) de \(G_P\) par \(\operatorname{pr}_1\) ou \((G_Q)_{P\times Q}\) de \(G_Q\) par \(\operatorname{pr}_2\). Dans ces notations,
+les structures de Groupes de \(P,Q,P\times Q\) n'interviennent pas. Nous n'aurons
+d'ailleurs pratiquement jamais à utiliser la structure de groupe produit
+sur \(P\times Q\). Par contre, il nous sera utile de considérer sur \(P\times Q\) la structure
+de \(P\)-Groupe image inverse de celle de \(Q\) sur \(e\),</p>
+<p>
+
+\[(2.0.2)\qquad P\times Q=Q_P,\]
+
+</p>
+<p>et de même la structure de \(Q\)-Groupe image inverse de celle de \(P\) sur \(e\),</p>
+<p>
+
+\[(2.0.3)\qquad P\times Q=P_Q.\]
+
+</p>
+<p>Ainsi, sur \(P\) on aura à considérer les deux Groupes \(G_P\) et \(Q_P\), et sur \(Q\)
+les deux Groupes \(G_Q\) et \(P_Q\). Si \(E\) est un torseur sur \(P\times Q\) de Groupe \(G_{P\times Q}\),
+il peut être envisagé indifféremment comme un torseur sur \(Q_P\) de groupe
+\(G_{P\times Q}=(G_P)_{Q_P}\), ou comme un torseur sur \(P_Q\) de groupe \(G_{P\times Q}=(G_Q)_{P_Q}\). Cela
+a donc un sens de considérer sur \(E\) une structure d'extension (commutative)
+de \(Q_P\) par \(G_P\) compatible avec sa structure de torseur, ou (symétriquement)
+une structure d'extension de \(P_Q\) par \(G_Q\) compatible avec sa structure de
+torseur. De plus, 1.6, appliqué aux topos induits \(T_{/P}\) resp. \(T_{/Q}\), nous
+fournit une façon commode d'expliciter de telles structures. Utilisant
+les isomorphismes canoniques \(T_{/P\times Q}\xrightarrow{\sim}(T_{/P})_{/P\times Q}\) et
+\(T_{/P\times Q}\xrightarrow{\sim}(T_{/Q})_{/P\times Q}\), on trouve les descriptions suivantes. Une structure d'extension de \(Q_P\) par
+\(G_P\) sur le torseur \(E\) équivaut à la donnée, pour tout objet \(S\) de \(T\) et des
+éléments \(p,p'\in P(S)\), \(q\in Q(S)\), d'un isomorphisme de torseurs sous \(G_S\)</p>
+<p>
+
+\[(2.0.4)\qquad \varphi_{p,p';q}:E_{p,q}\,E_{p',q}\xrightarrow{\sim}E_{pp',q},\]
+
+</p>
+<p>satisfaisant aux conditions qu'on va rappeler ; comme d'habitude (cf. 1.1.2.1),
+pour tout point \((p,q)\in(P\times Q)(S)=P(S)\times Q(S)\), on désigne par \(E_{p,q}\) le torseur
+sous \(G_S\) image inverse du torseur \(E\) sous \(G_{P\times Q}\) par \((p,q):S\longrightarrow P\times Q\). Les
+conditions à imposer aux données (2.0.4) sont la <u>fonctorialité en \(S\)</u>
+(i.e. la compatibilité aux images inverses par des morphismes \(S'\longrightarrow S\)
+dans \(T\)), l'<u>associativité</u> qui s'exprime par la commutativité des diagrammes
+de la forme (1.1.4.1)</p>
+<p>
+
+\[(2.0.5)\qquad \xymatrix@C=4.5em@R=3em{
+&amp;E_{pp',q}E_{p'',q}\ar[dr]^{\varphi_{pp',p'';q}}&amp;\\
+E_{p,q}E_{p',q}E_{p'',q}\ar[ur]^{\varphi_{p,p';q}\,\mathrm{id}}\ar[dr]_{\mathrm{id}\,\varphi_{p',p'';q}}&amp;&amp;E_{pp'p'',q}\\
+&amp;E_{p,q}E_{p'p'',q}\ar[ur]_{\varphi_{p,p'p'';q}}&amp;
+}\]
+
+</p>
+<p>(où \(p,p',p''\in P(S)\), \(q\in Q(S)\)), enfin la <u>commutativité</u> qui s'exprime par
+la commutativité des diagrammes de la forme (1.2.1)</p>
+<p>
+
+\[(2.0.6)\qquad \xymatrix@C=5em@R=3em{
+E_{p,q}E_{p',q}\ar[r]^{\varphi_{p,p';q}}\ar[d]_{\mathrm{sym}}&amp;E_{pp',q}\ar[d]^{\mathrm{id}}\\
+E_{p',q}E_{p,q}\ar[r]_{\varphi_{p',p;q}}&amp;E_{p'p,q}
+}\]
+
+</p>
+<p>(où \(p,p'\in P(S)\), \(q\in Q(S)\)). On explicite de même une structure d'extension
+de \(P_Q\) par \(G_Q\) sur \(E\) à l'aide d'isomorphismes de torseurs sous \(G_S\)</p>
+<p>
+
+\[(2.0.7)\qquad \psi_{p;q,q'}:E_{p,q}E_{p,q'}\xrightarrow{\sim}E_{p,qq'},\]
+
+</p>
+<p>pour \(p\in P(S)\) et \(q,q'\in Q(S)\), les \(\psi\) étant fonctoriels en \(S\), et satisfaisant
+les conditions d'associativité et de commutativité symétriques de (2.0.5) et (2.0.6),
+s'exprimant par la commutativité des diagrammes</p>
+<p>
+
+\[(2.0.8)\qquad \xymatrix@C=4.5em@R=3em{
+&amp;E_{p,qq'}E_{p,q''}\ar[dr]^{\psi_{p;qq',q''}}&amp;\\
+E_{p,q}E_{p,q'}E_{p,q''}\ar[ur]^{\psi_{p;q,q'}\,\mathrm{id}}\ar[dr]_{\mathrm{id}\,\psi_{p;q',q''}}&amp;&amp;E_{p,qq'q''}\\
+&amp;E_{p,q}E_{p,q'q''}\ar[ur]_{\psi_{p;q,q'q''}}&amp;
+}\]
+
+</p>
+<p>(\(p\in P(S)\), \(q,q',q''\in Q(S)\)),</p>
+<p>
+
+\[(2.0.9)\qquad \xymatrix@C=5em@R=3em{
+E_{p,q}E_{p,q'}\ar[r]^{\psi_{p;q,q'}}\ar[d]_{\mathrm{sym}}&amp;E_{p,qq'}\ar[d]^{\mathrm{id}}\\
+E_{p,q'}E_{p,q}\ar[r]_{\psi_{p;q',q}}&amp;E_{p,q'q}
+}\]
+
+</p>
+<p>(\(p\in P(S)\), \(q,q'\in Q(S)\)).</p>
+<div class="thm definition" id="7.2.1">
+<div class="thm-head"><span class="thm-name"><u>Définition 2.1.</u></span></div>
+<div class="thm-body"><p>Soient \(P,Q,G\) des Groupes abéliens de \(T\), \(E\) un torseur sous
+\(G_{P\times Q}\), muni de plus d'une structure d'extension de \(Q_P\) par \(G_P\) défini par
+des isomorphismes (2.0.4) (fonctoriels en \(S\), soumis aux conditions s'exprimant par la
+commutativité des diagrammes (2.0.5) et (2.0.6)), et d'une structure d'extension de
+\(P_Q\) par \(G_Q\), défini par des isomorphismes (2.0.7) (fonctoriels en \(S\), soumis aux
+conditions exprimées par la commutativité des diagrammes (2.0.8) et (2.0.9)). On dit que
+les deux structures précédentes sont compatibles si pour tout objet \(S\) de \(T\) et pour
+\(p,p'\in P(S)\), \(q,q'\in Q(S)\), on a commutativité dans le diagramme</p>
+
+\[(2.1.1)\qquad \xymatrix@C=4em@R=2em{
+&amp;E_{p,qq'}E_{p',qq'}\ar[ddr]^{\varphi_{p,p';qq'}}&amp;\\
+E_{p,q}E_{p,q'}E_{p',q}E_{p',q'}\ar[d]_{\mathrm{sym}}\ar[ur]^{\psi_{p;q,q'}\,\psi_{p';q,q'}}&amp;&amp;\\
+E_{p,q}E_{p',q}E_{p,q'}E_{p',q'}\ar[dr]_{\varphi_{p,p';q}\,\varphi_{p,p';q'}}&amp;&amp;E_{pp',qq'}\\
+&amp;E_{pp',q}E_{pp',q'}\ar[ur]_{\psi_{pp';q,q'}}&amp;
+}\]
+
+<p>où la flèche verticale est déduite de l'isomorphisme de symétrie
+\(E_{p,q'}E_{p',q}\xrightarrow{\sim}E_{p',q}E_{p,q'}\). On appelle <u>biextension</u> de \((P,Q)\) par \(G\) un
+torseur \(E\) sous \(G_{P\times Q}\), muni d'une structure d'extension de \(Q_P\) par \(G_P\) et
+d'une structure d'extension de \(P_Q\) par \(G_Q\), ces deux structures étant compatibles
+au sens précédent.</p></div></div>
+<p id="7.2.1.1"><u>2.1.1.</u> On peut dire encore qu'une structure de biextension sur le
+\(G_{P\times Q}\)-torseur \(E\) est définie par deux lois de composition non partout définies
+\(\varphi(x,y)\) et \(\psi(x,y)\) sur \(E\), la première étant définie lorsque
+\(\operatorname{pr}_2j(x)=\operatorname{pr}_2j(y)\), la deuxième lorsque
+\(\operatorname{pr}_1j(x)=\operatorname{pr}_1j(y)\) (où \(j:E\longrightarrow P\times Q\)
+est le morphisme structural du torseur). Les axiomes, en plus des associativités du type</p>
+<p>
+
+\[(2.1.1.1)\qquad \varphi(gx,y)=\varphi(x,gy)=g\varphi(x,y)
+\qquad(x,y\in E(S),\ g\in G(S))\]
+
+</p>
+<p>et des relations analogues en \(\psi\), s'exprimant alors par l'associativité et la
+commutativité de ces lois de compositions partielles, et par la relation</p>
+<p>
+
+\[(2.1.1.2)\qquad \varphi(\psi(x,y),\psi(z,t))=\psi(\varphi(x,z),\varphi(y,t))\]
+
+</p>
+<p>pour \(x,y,z,t\) respectivement dans
+\(E_{p,q}(S),E_{p,q'}(S),E_{p',q}(S),E_{p',q'}(S)\).</p>
+<h3 id="7.2.2"><u>2.2. Sections unité.</u></h3>
+<p>Il y a lieu de considérer la section unité de \(E\), considéré comme extension de \(Q_P\) par \(G_P\),</p>
+<p>
+
+\[(2.2.1)\qquad e_{E/P}\in\Gamma(E/P)=\operatorname{Hom}_P(P,E),\]
+
+</p>
+<p>et de façon symétrique la section unité de \(E\), considéré comme extension de \(P_Q\) par \(G_Q\),</p>
+<p>
+
+\[(2.2.2)\qquad e_{E/Q}\in\Gamma(E/Q)=\operatorname{Hom}_Q(Q,E).\]
+
+</p>
+<p>En particulier, <u>le torseur \(E\) au-dessus de \(P\times Q\)</u> (de Groupe \(G_{P\times Q}\)) <u>est
+canoniquement trivialisé au-dessus de \(1_P\times Q\)</u> par \(e_{E/P}\), <u>et au-dessus de
+\(P\times1_Q\)</u> par \(e_{E/Q}\). De plus, <u>ces trivialisations coïncident au-dessus de la section
+unité \(1_P\times1_Q\) de \(P\times Q\), et définissent donc une même section</u></p>
+<p>
+
+\[(2.2.3)\qquad e_E\in\Gamma(E),\]
+
+</p>
+<p>qu'on appellera par abus de langage la <u>section unité</u> (ou <u>section neutre</u>)
+de \(E\). Pour prouver l'égalité annoncée des deux sections \(e,e'\) de \(E\) déduites
+respectivement de \(e_{E/P}\) et \(e_{E/Q}\), on note qu'elles sont caractérisées
+respectivement comme les sections unités dans l'image inverse \(E_{1_P,1_Q}\) dans
+\(E\) de la section unité de \(P\times Q\), pour les deux lois de compositions \(\varphi\) et \(\psi\).
+Appliquant alors (2.1.1.2) pour les sections \(e,e',e',e\) de \(E_{1,1}\), on trouve
+que des deux membres sont égaux respectivement à \(e\) et \(e'\), d'où \(e=e'\) comme
+annoncé. On en conclut de plus que <u>les deux lois de composition \(\varphi\) et \(\psi\)
+sur \(E_{1,1}\) sont identiques</u>. En effet, il est immédiat qu'elles correspondent
+à la loi de Groupe de \(G\) par transport de structure, à l'aide des morphismes
+\(g\longmapsto g.e\) et \(g\longmapsto g.e'\) respectivement, donc elles sont identiques puisque \(e=e'\).</p>
+<p>Notons également que l'extension \(E\) de \(Q_P\) par \(G_P\) sur la base \(P\)
+donne, par restriction au-dessus de la section \(1_P\) de \(P\), une structure
+d'extension de \(Q\) par \(G\) sur l'image inverse de \(1_P\times Q\) dans \(G\). On constate
+aussitôt que l'homomorphisme \(e_{E/Q}\) est un homomorphisme multiplicatif pour
+cette structure d'extension, qui est donc canoniquement scindée. De façon
+symétrique, l'extension de \(P\) par \(G\) obtenue par restriction de l'extension
+\(E\) de \(P_Q\) par \(G_Q\) sur \(Q\) au-dessus de la section \(1_Q\) de \(Q\), est canoniquement
+scindée par \(e_{E/P}\).</p>
+<h3 id="7.2.3"><u>2.3. Morphismes de biextensions.</u></h3>
+<p>Soient \(E\) une biextension de \((P,Q)\) par \(G\),
+et de même \(E'\) une biextension de \((P',Q')\) par \(G'\), où \(P',Q',G'\) sont encore
+des Groupes commutatifs de \(T\). On appelle <u>morphisme de biextensions</u> de \(E\)
+dans \(E'\) un système \((u,v,w,f)\), où</p>
+<p>
+
+\[(2.3.1)\qquad u:P\longrightarrow P',\quad v:Q\longrightarrow Q',\quad w:G\longrightarrow G'\]
+
+</p>
+<p>sont des morphismes de Groupes, et où</p>
+<p>
+
+\[(2.3.2)\qquad f:E\longrightarrow E'\]
+
+</p>
+<p>est un morphisme des faisceaux d'ensembles sous-jacents à \(E,E'\), de telle
+façon que \(f\) soit à la fois un homomorphisme d'extensions de Groupes sur \(P\)
+resp. \(P'\) associé aux homomorphismes de Groupes relatifs</p>
+<p>
+
+\[u\times v:Q_P\longrightarrow Q'_{P'},\qquad u\times w:G_P\longrightarrow G'_{P'},\]
+
+</p>
+<p>et un homomorphisme d'extensions de Groupes sur \(Q\) resp. \(Q'\) associé aux
+homomorphismes de Groupes relatifs</p>
+<p>
+
+\[u\times v:P_Q\longrightarrow P'_{Q'},\qquad v\times w:G_Q\longrightarrow G'_{Q'}.\]
+
+</p>
+<p>On notera d'ailleurs que \(u,v,w\) sont connus par la seule connaissance de \(f\),
+car à partir de \(f\) on récupère \(u\times v\) par passage au quotient, donc aussi
+\(u\) et \(v\) par restriction à \(P\times1_Q\) resp. \(1_P\times Q\), et on récupère \(w\) par restriction de \(f\) à \(G.e_E\). Aussi il n'y a pas d'inconvénient à identifier le
+morphisme \((u,v,w,f)\) à \(f\).</p>
+<p>Moyennant la précaution habituelle de rajouter aux morphismes
+leur source et leur but (génuflexion canonique), on voit donc que <u>les
+biextensions du topos \(T\) sont les objets d'une catégorie</u> dont les objets
+et les morphismes sont ceux définis en 2.1 et 2.3, et où la composition</p>
+<p>des morphismes est définie de façon évidente. De plus, par
+\((P,Q,G,E)\longmapsto(P,Q,G)\) on obtient un foncteur canonique</p>
+<p>
+
+\[(2.3.3)\qquad \mathbf{BIEXT}(T)\longrightarrow
+\mathbf{GRAB}(T)\times\mathbf{GRAB}(T)\times\mathbf{GRAB}(T),\]
+
+</p>
+<p>où \(\mathbf{BIEXT}(T)\) désigne la catégorie des biextensions sur \(T\), et
+\(\mathbf{GRAB}(T)\) celle des Groupes abéliens sur \(T\). Il y a lieu d'ailleurs de décomposer le foncteur
+canonique précédent en deux, savoir \(E\longmapsto(P,Q)\) :</p>
+<p>
+
+\[(2.3.4)\qquad \mathbf{BIEXT}(T)\longrightarrow
+\mathbf{GRAB}(T)\times\mathbf{GRAB}(T),\]
+
+</p>
+<p>et \(E\longmapsto G\) :</p>
+<p>
+
+\[(2.3.5)\qquad \mathbf{BIEXT}(T)\longrightarrow\mathbf{GRAB}(T).\]
+
+</p>
+<h3 id="7.2.4"><u>2.4. La catégorie \(\mathbf{BIEXT}(P,Q,G)\) pour \(P,Q,G\) variables.</u></h3>
+<p>Je dis que <u>le foncteur canonique (2.3.4) est fibrant, et le foncteur canonique (2.3.5) est cofibrant</u>.
+La première assertion signifie donc notamment que pour une biextension \(E\) de
+\((P,Q)\) par \(G\), et pour des morphismes de Groupes abéliens</p>
+<p>
+
+\[u:P'\longrightarrow P,\qquad v:Q'\longrightarrow Q,\]
+
+</p>
+<p>on peut trouver une biextension \(E'\) de \((P',Q')\) par \(G\), et un morphisme de
+biextensions</p>
+<p>
+
+\[f:E'\longrightarrow E\]
+
+</p>
+<p>compatible avec \(u,v,\operatorname{id}_G\), qui jouisse de la propriété universelle habituelle
+pour les morphismes de biextensions dans \(E\) compatibles avec \(u,v,\operatorname{id}_G\). La
+seconde assertion s'explicite de même, et signifie notamment que pour une
+biextension \(E\) de \((P,Q)\) par \(G\), et un morphisme de Groupes abéliens</p>
+<p>
+
+\[w:G\longrightarrow G',\]
+
+</p>
+<p>il existe une biextension \(E'\) de \((P,Q)\) par \(G'\), et un morphisme de biextensions</p>
+<p>
+
+\[g:E\longrightarrow E'\]
+
+</p>
+<p>compatible avec \(\operatorname{id}_P,\operatorname{id}_Q\) et \(w\), qui jouisse de la propriété universelle
+habituelle pour les morphismes de biextensions de \(E\) compatibles avec
+\(\operatorname{id}_P,\operatorname{id}_Q\) et \(w\). Nous laissons au lecteur le soin d'expliciter les deux
+constructions dont nous affirmons ici l'existence, constructions qui se
+font aisément en paraphrasant simplement les constructions analogues bien
+connues dans le cas des extensions de Groupes ordinaires.</p>
+<p>Ainsi, désignant, pour trois Groupes abéliens \(P,Q,G\) de \(T\), par</p>
+<p>
+
+\[(2.4.1)\qquad \mathbf{BIEXT}(P,Q;G)\]
+
+</p>
+<p>la catégorie des biextensions de \((P,Q)\) par \(G\), définie comme la catégorie-fibre de (2.3.3) en \((P,Q,G)\) (donc en y prenant comme morphismes les morphismes
+de biextensions qui sont compatibles avec les morphismes identiques
+de \(P,Q,G\)), on voit que <u>cette catégorie "dépend de façon covariante de \(G\),
+et de façon contravariante de \(P,Q\)"</u>. De plus, pour les variances précédentes,
+<u>la catégorie \(\mathbf{BIEXT}(P,Q;G)\) dépend additivement de chacun des trois arguments</u>
+\(P,Q,G\). Explicitons la signification précise de cette assertion, pour l'argument \(G\) par exemple :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> \(\mathbf{BIEXT}(P,Q;0)\) est équivalent à la catégorie ponctuelle, et</li>
+<li><span class="item-label">b)</span> pour deux Groupes abéliens \(G,G'\) de \(T\), le foncteur</li>
+</ol>
+<p>
+
+\[(2.4.2)\qquad \mathbf{BIEXT}(P,Q;G\times G')\longrightarrow
+\mathbf{BIEXT}(P,Q;G)\times\mathbf{BIEXT}(P,Q;G')\]
+
+</p>
+<p>déduit des deux projections \(G\times G'\longrightarrow G\) et \(G\times G'\longrightarrow G'\) est une <u>équivalence
+de catégories</u>. Dans le langage de [4], on dit aussi que pour \(P,Q\) fixés,
+la catégorie des biextensions de \((P,Q)\) par des Groupes \(G\) variables est,</p>
+<p>via le foncteur \(E\longmapsto G\) induit par (2.3.5), une <u>catégorie cofibrée additive</u>
+sur la catégorie \(\mathbf{GRAB}(T)\).</p>
+<p id="7.2.4.3"><u>Remarque 2.4.3.</u> Avec la terminologie de loc. cit., la catégorie cofibrée
+précédente est d'ailleurs non seulement additive, mais même "exacte à
+gauche" [4, 2.2]. Nous ne vérifierons pas ici cette propriété, que nous
+retrouverons plus bas (3.5) comme conséquence de faits plus précis. Signalons
+seulement que la théorie générale de loc. cit. nous permettrait alors
+d'expliciter la structure de cette catégorie cofibrée en termes d'un complexe
+de chaînes \(L_\bullet\) dans \(\mathbf{GRAB}(T)\) (ne dépendant que de \(P\) et de \(Q\)), à équivalence
+de catégories fibrées près. Nous trouverons également plus bas une
+construction directe de ce complexe \(L_\bullet\) comme étant le complexe \(P\mathbin{\mathop{\otimes}^{\mathrm L}}Q\)
+(produit tensoriel pris dans une catégorie dérivée).</p>
+<h3 id="7.2.5"><u>2.5. Structure de la catégorie \(\mathbf{BIEXT}(P,Q;G)\).</u></h3>
+<p>Les considérations générales
+formelles de [4, n° 1] permettent de tirer quelques conséquences utiles
+du fait que les catégories \(\mathbf{BIEXT}(P,Q;G)\) dépendent additivement de \(G\).</p>
+<p id="7.2.5.1"><u>2.5.1.</u> Tout d'abord, pour \(G\) fixé, la catégorie \(\mathbf{BIEXT}(P,Q;G)\) est munie
+d'une <u>structure de composition</u>, permettant à deux biextensions \(E,E'\) de
+\((P,Q)\) par \(G\) de faire correspondre fonctoriellement une <u>biextension produit</u>,
+notée \(E.E'\). On peut considérer que cette construction ne fait que paraphraser
+la construction bien connue du produit de deux extensions d'un
+Groupe commutatif par un autre ; on notera de plus qu'elle est bien compatible
+avec cette dernière notion, quand on interprète \(E\) et \(E'\), soient
+comme des extensions de Groupes de \(Q_P\) par \(G_P\), soit comme des extensions
+de Groupes de \(P_Q\) par \(G_Q\). En particulier, \(EE'\) est, en tant que torseur</p>
+<p>sous \(G_{P\times Q}\), le produit des torseurs sous \(G_{P\times Q}\) définis par \(E\) et \(E'\). La formation
+de \(E.E'\) est de plus <u>associative et commutative</u> à isomorphismes
+canoniques près, et la loi de composition envisagée dans \(\mathbf{BIEXT}(P,Q;G)\) admet
+un "objet neutre bilatère", appelé la <u>biextension triviale de \((P,Q)\) par \(G\)</u>.
+Celle-ci peut être construite (loc. cit.) comme la biextension déduite de
+l'unique biextension (à isomorphisme près) \(E_0\) de \((P,Q)\) par le Groupe nul \(0\), grâce
+à l'homomorphisme \(0\longrightarrow G\). On vérifie aussitôt sur cette description
+que la biextension triviale \(E\) peut être aussi décrite comme le torseur
+trivial</p>
+<p>
+
+\[E=P\times Q\times G,\]
+
+</p>
+<p>ses deux structures de Groupes sur \(P\) resp. sur \(Q\) étant déduites des structures
+de Groupes produits de \(Q\times G\) resp. de \(P\times G\) par changement de base
+\(P\longrightarrow e\) resp. \(Q\longrightarrow e\).</p>
+<p>Enfin, pour toute biextension \(E\) de \((P,Q)\) par \(G\), on peut définir
+<u>la biextension inverse</u>, notée \(E^{-1}\), munie d'un isomorphisme de \(EE^{-1}\) avec
+la biextension triviale, ce qui détermine \(E^{-1}\) à isomorphisme unique près,
+et permet de définir la dépendance fonctorielle par rapport à \(E\).</p>
+<p>En somme, la catégorie \(\mathbf{BIEXT}(P,Q;G)\) apparaît comme l'analogue
+d'un objet-groupe de la catégorie \((\mathbf{Cat})\) des catégories, à cela près que les
+associativités, commutativités, relations d'unité et d'inverses ne sont
+valables que modulo des isomorphismes donnés près. On pourra dire que
+cette catégorie est un <u>pseudo-groupe</u> (de la 2-catégorie \((\mathbf{Cat})\)).</p>
+<p id="7.2.5.2"><u>2.5.2.</u> Pour \(P,Q,G\) fixés, il résulte des propriétés précédentes les faits
+suivants. Pour toute biextension \(E\) de \((P,Q)\) par \(G\), le monoïde des endomorphismes
+de \(E\) est canoniquement isomorphe au monoïde des endomorphismes de
+la biextension triviale \(\mathbf 1\), en associant à tout endomorphisme \(u\) de celle-ci
+l'endomorphisme \(u.\operatorname{id}_E\) de \(\mathbf 1.E\simeq E\). D'autre part, le monoïde des endomorphismes
+de \(\mathbf 1\) est un <u>groupe commutatif</u>, que nous noterons</p>
+<p>
+
+\[(2.5.2.1)\qquad \operatorname{Biext}^0(P,Q;G);\]
+
+</p>
+<p>sa loi de composition est aussi donnée par \((u,v)\longmapsto u.v\in
+\operatorname{End}(\mathbf 1.\mathbf 1)\simeq\operatorname{End}(\mathbf 1)\).
+Enfin, la loi de composition \(E,E'\longmapsto EE'\) définit dans l'ensemble</p>
+<p>
+
+\[(2.5.2.2)\qquad \operatorname{Biext}^1(P,Q;G)\]
+
+</p>
+<p>des classes d'isomorphismes de biextensions de \((P,Q)\) par \(G\) une loi de groupe
+<u>commutatif</u>, l'inverse de la classe de \(E\) étant celle du bitorseur inverse \(E^{-1}\).</p>
+<p id="7.2.5.3"><u>2.5.3.</u> Lorsqu'on se donne un homomorphisme de Groupes \(G\longrightarrow G'\), le foncteur
+correspondant</p>
+<p>
+
+\[(2.5.3.1)\qquad \mathbf{BIEXT}(P,Q;G)\longrightarrow\mathbf{BIEXT}(P,Q;G')\]
+
+</p>
+<p>est compatible avec les lois \(E.E'\) et \(E^{-1}\) envisagées dans 2.5.1, à des
+isomorphismes canoniques près. Il s'ensuit en particulier que les deux
+applications évidentes</p>
+<p>
+
+\[(2.5.3.2)\qquad \operatorname{Biext}^i(P,Q;G)\longrightarrow
+\operatorname{Biext}^i(P,Q;G')\qquad(i=0,1)\]
+
+</p>
+<p>sont des homomorphismes de groupes. De plus, si \(E\) est une biextension de
+\((P,Q)\) par \(G\), et \(E'\) la biextension correspondante de \((P,Q)\) par \(G'\), l'homomorphisme naturel</p>
+<p>
+
+\[(2.5.3.3)\qquad \operatorname{Hom}(E,E)=\operatorname{Aut}(E)\longrightarrow
+\operatorname{Hom}(E',E')=\operatorname{Aut}(E')\]
+
+</p>
+<p>n'est autre que (2.5.3.2) pour \(i=0\).</p>
+<p id="7.2.5.4"><u>2.5.4.</u> On peut d'ailleurs expliciter aisément le groupe \(\operatorname{Biext}^0(P,Q;G)\).
+En effet, si \(E\) est une biextension de \((P,Q)\) par \(G\), les automorphismes \(u\)
+de \(E\) sont d'abord des automorphismes du torseur sous \(G_{P\times Q}\) sous-jacent à \(E\),
+et à ce titre sont donnés par les morphismes</p>
+<p>
+
+\[u_0:P\times Q\longrightarrow G,\]
+
+</p>
+<p>par la formule</p>
+<p>
+
+\[u(x)=u_0(j(x))x.\]
+
+</p>
+<p>Ceci posé, pour que \(u\) soit compatible avec la première (resp. la seconde)
+structure d'extension sur \(E\), on voit tout de suite qu'il faut et il suffit
+que \(u_0\) soit additif par rapport au second (resp. par rapport au premier)
+argument. Donc <u>pour que \(u\) soit un automorphisme de la structure de biextension
+de \(E\), il faut et il suffit</u> que \(u_0\) soit bilinéaire. Il en résulte donc
+une <u>bijection canonique</u></p>
+<p>
+
+\[(2.5.4.1)\qquad \operatorname{Biext}^0(P,Q;G)\simeq
+\operatorname{Hom}(P\otimes Q,G).\]
+
+</p>
+<p>On vérifie facilement que celle-ci est indépendante de \(E\), qu'elle respecte
+les structures de groupes, et qu'elle est fonctorielle en \(G\) (pour la loi
+fonctorielle du premier membre explicitée dans (2.5.3.2)).</p>
+<p>Nous déterminerons plus bas le groupe \(\operatorname{Biext}^1(P,Q;G)\), et trouverons
+qu'il est canoniquement, et fonctoriellement en \(G\), isomorphe à
+\(\operatorname{Ext}^1(P\mathbin{\mathop{\otimes}^{\mathrm L}}Q,G)\).</p>
+<p id="7.2.6"><u>2.6.</u> Nous avons dans 2.5 fait varier uniquement \(G\), en gardant \(P\) et \(Q\) fixes.
+Il convient maintenant de dire quelques mots concernant la variation de \(P,Q\).
+Le fait essentiel, dont les autres découleront formellement, est que la
+variance contravariante de \(\mathbf{BIEXT}(P,Q;G)\) en \(P,Q\) <u>commute</u> à sa variance covariante
+en \(G\), de sorte que les catégories envisagées peuvent être considérées
+comme les catégories fibres d'une <u>catégorie cofibrée</u></p>
+<p>
+
+\[(2.6.1)\qquad \mathbf{BIEXT}'(T)\longrightarrow
+\mathbf{GRAB}(T)^o\times\mathbf{GRAB}(T)^o\times\mathbf{GRAB}(T),\]
+
+</p>
+<p>où les exposants \({}^o\) indiquent les catégories opposées, (le foncteur structural
+envisagé étant \(E\longmapsto(P,Q,G)\)). À ce titre, la catégorie cofibrée
+envisagée est additive en chacun de ces trois arguments, ou encore, comme
+nous dirons, elle est <u>tri-additive</u>. En paraphrasant des arguments standards
+que nous nous dispensons de reproduire ici, on en conclut que la structure
+de composition \(E.E'\) sur la catégorie fibre \(\mathbf{BIEXT}(P,P';G)\) peut se décrire
+indifféremment en utilisant la structure additive de l'un quelconque des
+trois arguments (i.e. les trois structures de pseudogroupe obtenues sont
+canoniquement isomorphes). Il en résulte à son tour que les groupes abéliens</p>
+<p>
+
+\[(2.6.2)\qquad \operatorname{Biext}^i(P,Q;G),\qquad i=0,1,\]
+
+</p>
+<p>peuvent être regardés comme deux foncteurs tri-linéaires en les arguments
+\(P,Q,G\) dans \(\mathbf{GRAB}(T)^o,\ \mathbf{GRAB}(T)^o\) et \(\mathbf{GRAB}(T)\), ou si on préfère comme des
+<u>foncteurs trilinéaires</u> en \(P,Q,G\) variables dans \(\mathbf{GRAB}(T)\), contravariants
+en \(P,Q\), covariants en \(G\), à valeurs dans la catégorie \(\mathbf{GRAB}\) des groupes
+abéliens. On vérifie de plus que pour cette variance ainsi précisée,
+l'isomorphisme (2.5.4.1) est fonctoriel en \(P,Q\) et \(G\), et non seulement en \(G\).
+Il en sera d'ailleurs de même plus bas pour la détermination de \(\operatorname{Biext}^1\)
+en termes d'un \(\operatorname{Ext}^1\).</p>
+<p id="7.2.7"><u>2.7. Biextension symétrique d'une biextension donnée.</u> Si \(E\) est une biextension
+de \((P,Q)\) par \(G\), il y a lieu de définir la <u>biextension symétrique</u> \({}^sE\) de \(E\),
+qui est une biextension de \((Q,P)\) par \(G\). Le faisceau d'ensembles sous-jacent
+à \({}^sE\) est celui sous-jacent à \(E\), les opérations de \(G\) sur \(E\) et sur \({}^sE\) sont
+les mêmes, le morphisme structural \({}^sE\longrightarrow P\times Q\) est le composé du morphisme
+structural \(E\longrightarrow P\times Q\) avec la symétrie \(P\times Q\longrightarrow Q\times P\), enfin les structures
+d'extensions gauches et droites de \({}^sE\) sont respectivement les structures
+d'extension droite et gauche de \(E\). Il est évident que l'opération \(E\longmapsto{}^sE\)
+est un automorphisme de la catégorie \(\mathbf{BIEXT}(T)\) des biextensions, et en fait
+un <u>automorphisme involutif</u> :</p>
+<p>
+
+\[{}^s({}^sE)=E.\]
+
+</p>
+<p>Tout énoncé concernant des bitorseurs \(E,\ldots\) permet de déduire un énoncé
+symétrique, en appliquant l'énoncé donné à \({}^sE,\ldots\). On pourra l'appeler
+l'énoncé déduit "en échangeant la gauche et la droite". Bien entendu,
+on se contentera en général d'expliciter un seul des deux énoncés symétriques,
+en choisissant entre sa gauche et sa droite, en suivant par exemple ses préférences politiques.</p>
+<p id="7.2.8"><u>2.8. Changement de topos. Localisation.</u> Supposons donné un morphisme de
+topos</p>
+<p>
+
+\[f:T'\longrightarrow T.\]
+
+</p>
+<p>Alors le foncteur "image inverse" \(f^*\) transforme une biextension de \((P,Q)\)
+par \(G\) en une biextension \(f^*(E)\) de \((f^*(P),f^*(Q))\) par \(f^*(G)\), comme chaque
+fois qu'on a une espèce de structure qui peut s'expliciter "en termes
+de limites projectives finies et de limites inductives quelconques". Pour
+montrer la compatibilité des deux structures d'extensions sur \(f^*(E)\)
+déduites de celles de \(E\), on exprimera cette compatibilité par la commutativité
+du diagramme (2.1.1) dans le cas "universel", i.e. pour
+\(S=P\times P\times Q\times Q\), \(p,p',q,q'\) étant les quatre projections de \(S\) sur ces quatre
+facteurs. Comme de juste, on obtiendra par \(E\longmapsto f^*(E)\) un foncteur canonique</p>
+<p>
+
+\[f^*:\mathbf{BIEXT}(T)\longrightarrow\mathbf{BIEXT}(T').\]
+
+</p>
+<p>Nous utiliserons par la suite sans autre mention que toutes les constructions
+que nous pourrons être amenés à effectuer au moyen de biextensions sont compatibles
+aux images inverses par morphismes de topos. Il en est en particulier
+ainsi des opérations de produit \(EE'\) et de passage à l'inverse \(E^{-1}\),
+considérées dans 2.5.</p>
+<p>On pourra prendre en particulier pour \(T'\) un <u>topos induit</u> \(T_{/S'}\),
+et pour \(f\) le morphisme canonique (dit "de localisation" (SGA 4 IV 5))</p>
+<p>
+
+\[f=i_{S'}:T_{/S'}\longrightarrow T.\]
+
+</p>
+<p>On appelle alors \(f^*(E)\) la <u>biextension induite</u> par \(E\) sur \(S'\), et on la notera
+aussi, comme d'habitude, \(E|_{S'}\) ou \(E_{S'}\). Comme l'opération de restriction
+possède évidemment les propriétés habituelles de transitivité, on en conclut
+que les catégories \(\mathbf{BIEXT}(T_{/S})\), pour un objet variable \(S\) de \(T\), forment
+les fibres d'une <u>catégorie fibrée sur \(T\)</u> (SGA 1 VI 8). En fait, on vérifie
+trivialement que cette catégorie est même un <u>champ sur \(T\)</u> au sens de Giraud
+[2], i.e. que "les morphismes et les objets des fibres de cette catégorie
+fibrée peuvent se recoller". Par exemple, pour se donner une biextension
+à isomorphisme canonique près sur \(S\), il suffit de se donner une famille
+couvrante (i.e. épimorphique) \(S_i\longrightarrow S\), pour tout \(i\in I\) une biextension
+\(E_i\) sur \(S_i\) (i.e. dans \(T_{/S_i}\)), pour tout couple \((i,j)\) un isomorphisme de \(E_i|_{S_j}\)
+avec \(E_j|_{S_i}\), ces isomorphismes étant soumis à la condition de cocycles habituelle.
+On appellera <u>champ des biextensions sur \(T\)</u> le champ qu'on vient de
+définir. Le foncteur (2.3.3), donc aussi les foncteurs déduits (2.3.4) et
+(2.3.5), lorsqu'on y remplace \(T\) par \(T_{/S}\) avec \(S\) variable, correspondent à
+des morphismes de champs sur \(T\). De même les opérations \(E.E'\) et \(E^{-1}\) (2.5.1)
+dans les catégories \(\mathbf{BIEXT}(P_S,Q_S;G_S)\) pour \(S\) variable, \(P,Q,G\) étant des Groupes
+commutatifs donnés sur \(T\).</p>
+<h3 id="7.2.9"><u>2.9. Relations avec les torseurs birigidifiés</u></h3>
+<p>Avec la terminologie de 1.3.2, nous avons vu dans 2.2 que pour
+toute biextension \(E\) de \((P,Q)\) par \(G\), la structure de torseur sous \(G_{P\times Q}\)
+sous-jacente à \(E\) est canoniquement birigidifiée relativement au couple des
+sections unités de \(P\) et de \(Q\). On trouve ainsi un foncteur canonique</p>
+<p>
+
+\[(2.9.1)\qquad \mathbf{BIEXT}(P,Q;G)\xrightarrow{\ i\ }
+\mathbf{TORSBIRIG}(P,Q;G),\]
+
+</p>
+<p>où le deuxième membre désigne la catégorie des torseurs birigidifiés sur
+\(P\times Q\) (sous \(G_{P\times Q}\)).</p>
+<p>Utilisant les sections unités de \(P\) et de \(Q\), on trouve, pour tout
+produit de \(n\) objets isomorphes à \(P\) ou \(Q\), un morphisme canonique \(\operatorname{inj}_i\) du
+\(i\)-ème facteur dans ledit produit. Si on se donne un morphisme de ce produit
+dans \(G\), on pourra ainsi parler de la restriction de ce morphisme au
+\(i\)-ème facteur. Ceci posé, nous considérons les produits</p>
+<p>
+
+\[(2.9.2)\qquad
+\left\{\begin{array}{l}
+P\times Q\\
+P\times Q\times Q,\ P\times Q\times Q\times Q\\
+P\times P\times Q,\ P\times P\times P\times Q\\
+P\times P\times Q\times Q
+\end{array}\right.\ ,\]
+
+</p>
+<p id="7.2.9.3"><u>Proposition 2.9.3.</u> <u>Supposons que tout morphisme d'un des produits (2.9.2)
+dans \(G\) qui est trivial sur chacun des facteurs de ce produit (plongés dans
+ledit grâce aux sections unité comme on vient de l'expliquer) soit trivial.
+Alors :</u></p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <u>Le foncteur canonique (2.9.1) est pleinement fidèle, et les
+deux membres de 2.9.1 sont des catégories rigides. En particulier, si \(E\)
+est un torseur sous \(G_{P\times Q}\) birigidifié pour \((e_P,e_Q)\), il existe sur \(E\) au plus
+une structure de biextension compatible avec sa structure de torseur birigidifié.</u></li>
+</ol>
+<ol class="enumerate">
+<li><span class="item-label">b)</span> <u>Pour qu'il existe une telle structure de biextension sur \(E\),
+il faut et il suffit qu'il existe sur \(E\) une structure d'extension de \(Q_P\)
+par \(G_P\) compatible avec sa structure de torseur sous \(G_P\), et qu'il existe
+sur \(E\) une structure d'extension de \(P_Q\) par \(G_Q\) compatible avec sa structure
+de torseur sous \(G_Q\) (cf. 1.3.5 b)). Il existe dans ce cas sur \(E\) une unique
+structure d'extension de \(Q_P\) par \(G_P\) compatible avec les structures de torseur
+sous \(G_P\) et la rigidification donnée sur \(P\times e_Q\), et une unique structure d'ex­tension
+de \(P_Q\) par \(G_Q\) compatible avec la structure de torseur sous \(G_Q\) et la
+rigidification donnée sur \(e_P\times Q\), et ces deux structures d'extension sont
+compatibles (2.1).</u></li>
+</ol>
+<p><u>Démonstration.</u> a) Si \(E\) est un torseur birigidifié sur \(P\times Q\), le groupe de
+ses automorphismes s'identifie au groupe des morphismes \(P\times Q\longrightarrow G\) qui
+sont triviaux sur les deux facteurs partiels, donc d'après l'hypothèse
+appliquée au produit \(P\times Q\), c'est l'automorphisme identique. Cela prouve
+l'assertion de rigidité. Pour montrer que si \(E,E'\) sont des biextensions
+de \((P,Q)\) par \(G\), tout morphisme de bitorseurs birigidifiés \(f:E\longrightarrow E'\)
+est un morphisme de biextensions, il suffit d'appliquer 1.3.5 a) aux
+deux structures d'extension définies par \(E,E'\) sur \(P\) resp. sur \(Q\) (ce qui
+amène à utiliser l'hypothèse pour les deux produits \(P\times Q\times Q\) et \(P\times P\times Q\) de (2.9.2)).</p>
+<p>b) La nécessité de la condition énoncée sur le torseur birigi­difié \(E\) pour qu'il
+provienne d'une biextension étant claire, prouvons la suffisance. Il résulte
+d'abord de 1.3.5 b) que la condition énoncée implique l'existence de structures
+d'extensions uniques de \(Q_P\) par \(G_P\) et de \(P_Q\) par \(G_Q\), compatibles avec la
+structure de torseur et les rigidifi­cations. (On utilise l'hypothèse pour les produits
+\(P\times Q\times Q\times Q\) et \(P\times P\times P\times Q\) dans (2.9.2)). Il reste à prouver que ces deux
+structures d'extension sont compatibles, i.e. qu'on a commutativité dans le diagramme
+(2.1.1). Or les deux composés de ce diagramme sont des isomorphismes de torseurs sur
+\(P\times P\times Q\times Q\), donc ils diffèrent par un morphisme</p>
+<p>
+
+\[u:P\times P\times Q\times Q\longrightarrow G.\]
+
+</p>
+<p>Utilisant le fait que les trivialisations partielles de \(E\) sont des sections
+unités pour les lois \(\varphi\) et \(\psi\) respectivement, on en conclut facilement que \(u\)
+est trivial sur chacun de ces quatre facteurs, donc par l'hypothèse appliquée
+au produit \(P\times P\times Q\times Q\) de (2.9.2), qu'il est trivial, ce qui achève la
+démonstration.</p>
+<div class="thm thm-plain"><div class="thm-head" id="7.2.9.4"><u>Corollaire 2.9.4.</u></div><div class="thm-body">
+<p><u>Soient \(P,Q,G\) des Groupes commutatifs satisfaisant les relations</u></p>
+
+\[(2.9.4.1)\qquad \underline{\operatorname{Hom}}_{pt}(P,G)=e,\qquad
+\underline{\operatorname{Hom}}_{pt}(Q,G)=e\]
+
+<p><u>(cf. 1.3.7). Alors les conditions préliminaires de 2.9.2 sont satisfaites,
+donc les conclusions a) et b) de cette proposition sont valables. De plus,
+si \(E\) est un torseur sous \(G_{P\times Q}\) birigidifié pour \((e_P,e_Q)\), pour qu'il admette
+une structure de biextension de \((P,Q)\) par \(G\) compatible avec ses structures
+données, il faut et il suffit que les deux morphismes de faisceaux d'en­sembles ponctués qu'il définit,</u></p>
+
+\[(2.9.4.2)\qquad Q\longrightarrow R^1p_*(G_P),\qquad P\longrightarrow R^1q_*(G_Q)\]
+
+<p><u>(\(p,q\) les morphismes structuraux \(P\longrightarrow e\) et \(Q\longrightarrow e\)), soient des morphismes
+de Groupes.</u></p>
+</div></div>
+<p>La première assertion de 2.9.4 a été vue dans 1.3.7. Pour la deuxième, la nécessité
+de la condition envisagée étant claire, prouvons la suffisance, en appliquant
+2.9.3 b) et 1.3.5 b). Notons que la multiplicativité du premier morphisme de
+(2.9.4.2) signifie que le torseur rigidifié \(E\) sous \(G_P\) satisfait à la condition
+de 1.3.5 b) localement sur \(P\). Nous avons déjà signalé dans 1.3.7 que cela implique
+que cette condition est vraie globalement sur \(P\), donc que sur \(E\) existe une
+structure d'exten­sion de \(Q_P\) par \(G_P\) compatible avec sa structure de torseur
+rigidifié sous \(G_P\). On procède de même pour voir que sur \(E\) existe une structure
+d'exten­sion de \(P_Q\) par \(G_Q\) compatible avec sa structure de torseur rigidifié
+sous \(G_Q\). La conclusion résulte donc de 2.9.3 b).</p>
+<p id="7.2.9.5"><u>Exemple 2.9.5.</u> Soient \(S\) un schéma, \(P\) et \(Q\) deux schémas abéliens sur \(S\), et
+\(G=G_{mS}\) le schéma en groupes multiplicatif sur \(S\). On a signalé dans 1.3.8
+qu'alors les conditions (2.9.4.1) sont vérifiées. D'autre part, la donnée d'un
+torseur birigidifié \(E\) sur \(P\times Q\) revient alors à la donnée d'un Module
+inversible birigidifié sur \(P\times Q\). Rappelons qu'on appelle <u>correspondance
+divisorielle sur \(P,Q\)</u> la classe à isomorphisme près d'un tel Module inversible
+birigidifié (cf. par exemple [1]). Travaillant avec la topologie fppf, les morphismes
+(2.9.4.2) sont ici les morphismes</p>
+<p>
+
+\[(2.9.5.1)\qquad Q\longrightarrow \underline{\operatorname{Pic}}_{P/S},\qquad
+P\longrightarrow \underline{\operatorname{Pic}}_{Q/S},\]
+
+</p>
+<p>définis par la correspondance divisorielle, et il est bien connu par le
+"théorème du carré" (loc. cit.) que ces morphismes sont nécessairement
+compatibles avec les structures de Groupes. Donc 2.9.4 nous apprend que
+<u>la catégorie des biextensions de \((P,Q)\) par \(G=G_{mS}\) est équivalente à la
+catégorie des Modules inversibles birigidifiés sur \(P\times Q\)</u>, et que c'est donc
+une catégorie rigide dont l'ensemble des classes à isomorphisme près
+s'identifie à l'ensemble des correspondances divisorielles sur \((P,Q)\).</p>
+<p>Cette identification respecte d'ailleurs, manifestement, les lois de groupes
+naturelles sur ces deux ensembles (la première étant définie dans (2.5.2.2)).</p>
+<p id="7.2.9.6"><u>Remarque 2.9.6.</u> On peut vérifier facilement que l'additivité du premier
+morphisme (2.9.4.2) équivaut à dire que le deuxième morphisme (2.9.4.2)
+se factorise par le sous-faisceau \(\underline{\operatorname{Ext}}^1(Q,G)\) (noter qu'en vertu de 1.3.5,
+le morphisme canonique</p>
+<p>
+
+\[\underline{\operatorname{Ext}}^1(Q,G)\longrightarrow R^1q_*(G_Q)\]
+
+</p>
+<p>est injectif). De même l'additivité du deuxième morphisme (2.9.4.2) signifie
+que le premier morphisme se factorise par \(\underline{\operatorname{Ext}}^1(P,G)\). De plus, on
+obtient de cette façon des isomorphismes de groupes</p>
+<p>
+
+\[(2.9.6.1)\qquad \operatorname{Biext}(P,Q;G)\mathrel{\widetilde\longrightarrow}
+\operatorname{Hom}(Q,\underline{\operatorname{Ext}}^1(P,G))
+\mathrel{\widetilde\longrightarrow}\operatorname{Hom}(P,\underline{\operatorname{Ext}}^1(Q,G)).\]
+
+</p>
+<p>Dans le cas particulier envisagé dans 2.9.5, ces isomorphismes se réduisent
+aux isomorphismes bien connus</p>
+<p>
+
+\[(2.9.6.2)\qquad \operatorname{Corr}(P,Q)\mathrel{\widetilde\longrightarrow}
+\operatorname{Hom}(P,Q')\mathrel{\widetilde\longrightarrow}\operatorname{Hom}(Q,P'),\]
+
+</p>
+<p>où \(P'=\underline{\operatorname{Ext}}^1(P,G_m)\) et \(Q'=\underline{\operatorname{Ext}}^1(Q,G_m)\) sont les schémas
+abéliens duaux de \(P\) et de \(Q\), qui s'identifient respectivement à
+\(\underline{\operatorname{Pic}}^0_{P/S}\) et \(\underline{\operatorname{Pic}}^0_{Q/S}\). Dans les deux formules précédentes, les Hom désignent
+bien entendu les groupes d'homomorphisme de Groupes.</p>
+<h3 id="7.2.10"><u>2.10. Généralisations diverses de la notion de biextension.</u></h3>
+<p>Nous les signalons par acquit de conscience, car nous n'avons pas à les utiliser.</p>
+<p id="7.2.10.1"><u>2.10.1.</u> On peut définir la notion de biextension de \((P,Q)\) par \(G\) sans
+supposer \(P\) ni \(Q\) commutatifs, \(G\) seul étant supposé commutatif : c'est un
+torseur sous \(G_{P\times Q}\), muni de structures d'extension centrale de \(Q_P\) par \(G_P\)
+et de \(P_Q\) par \(G_Q\), ces deux structures étant compatibles à la structure de
+torseur, et compatibles entre elles i.e. rendent commutatifs les diagrammes
+(2.1.1). La plupart des développements qui précèdent sont valables <em>mutatis
+mutandis</em> pour cette notion plus général. On fera attention que lorsque \(P\)
+et \(Q\) sont commutatifs également, la notion précédente est plus générale
+que celle de 2.1, qui correspond au cas où les deux structures d'extension
+sous-jacentes à \(E\) sont des structures de Groupes relatifs <u>commutatifs</u>. On
+fera attention également que dans le cas non commutatif, la catégorie des
+biextensions de \((P,Q)\) par \(G\) dépend encore additivement de \(G\), mais non pas
+de \(P\) et de \(Q\).</p>
+<p id="7.2.10.2"><u>2.10.2.</u> En paraphrasant 2.1, on définit (pour un entier donné \(n\geq1\)) la
+notion de <u>n-extension d'une suite de n Groupes commutatifs</u> \((P_1,P_2,\ldots,P_n)\)
+par un Groupe commutatif \(G\). Elle correspond à la donnée, sur un torseur \(E\)
+sous \(G_{P_1\times\cdots\times P_n}\), de \(n\) structures d'extensions partielles sur les produits
+partiels de \(n-1\) facteurs, avec une relation de compatibilité du type
+(2.1.1) pour chaque couple d'indices distincts entre 1 et \(n\).</p>
+<p>Lorsque \(n\geq3\) et que les \(P_i\) sont des schémas abéliens sur un
+schéma \(S\), \(G\) étant le groupe multiplicatif sur \(G_m\) (comparer 2.9.2), on
+trouve que toute n-extension de \((P_1,\ldots,P_n)\) par \(G\) est <u>triviale</u>.</p>
+<p id="7.2.10.3"><u>2.10.3.</u> La notion de biextension 2.1 peut-être considérée comme une
+variante de la notion d'extension commutative de Groupes commutatifs, i.e.
+de la notion d'extension de \(\mathbb Z\)-Modules. Lorsqu'on se donne un Anneau (com­mutatif pour simplifier) \(A\) de \(T\), et trois \(A\)-Modules \(P,Q,G\), on peut</p>
+<p>définir plus généralement la notion de <u>biextension de A-Modules</u> de \((P,Q)\)
+par \(G\), qui est une variante de celle d'extension de A-Modules. Une telle
+biextension est définie comme une biextension au sens de 2.1, mais les
+structures partielles d'extension sous-jacentes étant enrichies en des
+structures d'extensions de \(A_Q\)-Modules resp. de \(A_P\)-Modules (compatibles
+avec les structures de Modules relatifs qu'on a déjà sur \(Q_P,G_P\) et \(P_Q,G_Q\)).
+Les deux structures de Modules relatifs sur \(E\) peuvent s'interpréter en
+termes de deux opérations du monoïde multiplicatif sous-jacent à \(A\) sur
+le faisceau d'ensembles sous-jacent à \(E\), et on suppose que ces deux
+actions commutent l'une à l'autre; cette compatibilité s'ajoute donc à celle
+exprimée par la commutativité du diagramme (2.1.1), et s'exprime par la
+commutativité d'un diagramme analogue, que nous laissons au lecteur le
+soin d'écrire. Enfin, on suppose que la première opération de \(A\) sur \(E\)
+soit distributive, non seulement par rapport à la première loi de com­position de \(E\), mais aussi pour la seconde loi de composition de \(E\) ; et
+de même pour la deuxième opération de \(A\) sur \(E\).</p>
+<p>On observera que le dictionnaire explicité dans 1.1.6 admet aussi
+une variante A-linéaire, qui peut s'exprimer en disant que la donnée d'une
+extension du A-Module \(P\) par un autre \(G\) revient à la donnée d'une famille
+de torseurs \(E_p\) sous les \(G_S\), paramétrée par les "points" \(p\in P(S)\) (\(S\in\operatorname{ob}T\)
+étant un objet variable), \(E_p\) étant assujetti à varier de façon <u>A-linéaire</u>
+(et non seulement additive comme dans 1.1.6) en \(p\). Ceci s'explicite par
+la donnée, en plus des isomorphismes \(\varphi_{p,p'}\) (1.1.3.1), par la donnée
+d'isomorphismes</p>
+<p>
+
+\[\mu_{a,p}:a^*(P_p)\mathrel{\widetilde\longrightarrow}P_{ap}
+\qquad(p\in P(S),\ a\in A(S)),\]
+
+</p>
+<p>où le premier membre désigne l'image du \(G_S\)-torseur \(P_p\) par l'extension
+des scalaires \(g\longmapsto ag:G_S\longrightarrow G_S\). On laisse au lecteur le soin d'ex­pliciter les conditions à imposer à ces données \(\varphi,\mu\) pour qu'elles cor­respondent bien à une extension de Modules \(E\) de \(P\) par \(G\) (cf 3.5.4 b)).</p>
+<nav class="pager"><span><a href="7-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="7-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#7-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

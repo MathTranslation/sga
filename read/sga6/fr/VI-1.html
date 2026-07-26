@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 1. Calcul du K&#x27; d&#x27;un fibré projectif : cas des faisceaux localement libres de type fini — SGA 6</title>
+<meta name="description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VI, 1. Calcul du K&#x27; d&#x27;un fibré projectif : cas des faisceaux localement libres de type fini. Dans ce paragraphe, la notation K&#x27;(X) désignera le groupe de Grothendieck des…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/fr/VI-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/VI-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/VI-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/VI-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 1. Calcul du K&#x27; d&#x27;un fibré projectif : cas des faisceaux localement libres de type fini — SGA 6">
+<meta property="og:description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VI, 1. Calcul du K&#x27; d&#x27;un fibré projectif : cas des faisceaux localement libres de type fini. Dans ce paragraphe, la notation K&#x27;(X) désignera le groupe de Grothendieck des…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/fr/VI-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 1. Calcul du K' d'un fibré projectif : cas des faisceaux localement libres de type fini — SGA 6","url":"https://grothendiecksga.com/read/sga6/fr/VI-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 6 — Théorie des intersections et théorème de Riemann-Roch","url":"https://grothendiecksga.com/read/sga6/fr/","author":"A. Grothendieck et al."},"author":"Pierre BERTHELOT"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 6</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.1">1. Calcul du \(K'\) d'un fibré projectif : cas des faisceaux localement libres de type fini</h2>
+<p>Dans ce paragraphe, la notation \(K'(X)\) désignera le groupe de Grothendieck des faisceaux localement libres de type fini sur un schéma \(X\). Le but du paragraphe est de démontrer le théorème suivant :</p>
+<div class="thm thm-plain theorem" id="VI.1.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.1.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement libre de rang \(r+1\), \(X=\mathbf P(E)\) le fibré projectif associé ; le morphisme structural \(f:X\longrightarrow S\) définit un homomorphisme d'anneaux \(f^*:K'(S)\longrightarrow K'(X)\) munissant \(K'(X)\) d'une structure de \(K'(S)\)-algèbre. Soit \(\xi\in K'(X)\) la classe du faisceau \(\mathcal O_X(1)\). Alors \(K'(X)\) est un \(K'(S)\)-module libre admettant pour base \(1,\ldots,\xi^r\).</p></div>
+</div>
+<p><u>Plan de la démonstration</u> :</p>
+<p>1°) Les puissances de \(\xi\) engendrent \(K'(X)\) comme \(K'(S)\)-module. Pour le montrer, nous allons montrer les points suivants :</p>
+<p>a) Si \(F\) est un \(\mathcal O_X\)-Module localement libre de type fini, il existe un \(S(E)\)-Module module gradué \(M\) de présentation finie, plat sur \(\mathcal O_S\), tel que \(F=\operatorname{Proj}_0(M)\) (\(S(E)\) étant l'algèbre symétrique de \(E\) ; pour la notation \(\operatorname{Proj}_0\), voir EGA II 8.12.1).</p>
+<p>b) Il existe une résolution graduée finie de \(M\) par des \(S(E)\)-Modules gradués \(L_i\) localement libres de type fini : \(0\longrightarrow L_{r+1}\longrightarrow\cdots\longrightarrow L_0\longrightarrow M\longrightarrow0\).</p>
+<p>c) Les \(L_i\) admettent une filtration finie dont les quotients sont du type \(N_j\otimes_{\mathcal O_S}S(E)(j)\), les \(N_j\) étant localement libres de type fini sur \(S\).</p>
+<p>2°) \(1,\ldots,\xi^{r+1}\) sont linéairement dépendants sur \(K'(S)\).</p>
+<p>3°) \(1,\ldots,\xi^r\) sont linéairement indépendants sur \(K'(S)\).</p>
+<h3 id="VI.1.2">1.2.</h3>
+<p>Pour plus de commodité, nous allons rappeler ici quelques définitions et propriétés classiques des Modules gradués.</p>
+<p>Soient \(S\) un schéma, \(B\) une \(\mathcal O_S\)-Algèbre graduée, \(M\) un \(B\)-Module gradué, pour tout \(B\)-Module gradué \(N\), on désigne comme d'habitude par \(N(n)\) le \(B\)-Module gradué défini par :</p>
+<div class="display-formula">\[(N(n))_k=N_{n+k}\quad\text{pour tout }k.\]</div>
+<p>On dit que \(M\) est un \(B\)-Module gradué localement libre (resp. localement libre de type fini) si tout point de \(S\) possède un voisinage ouvert \(U\) tel que \(M|U\) soit isomorphe, en tant que \(B\)-Module gradué, à une somme directe de Modules de la forme \(B(n)|U\) (resp. une somme directe finie).</p>
+<p>On dit que \(M\) est un \(B\)-Module gradué de présentation finie si tout point de \(S\) possède un voisinage ouvert \(U\) tel qu'il existe une suite exacte \(P\longrightarrow Q\longrightarrow M|U\longrightarrow0\), où \(P\) et \(Q\) sont des \((B|U)\)-Modules gradués libres de type fini, et les homomorphismes compatibles aux graduations.</p>
+<h3 id="VI.1.2.1">1.2.1.</h3>
+<p>Pour tout entier \(n\), on peut définir un homomorphisme canonique de \(B\)-Modules gradués :</p>
+<div class="display-formula">\[(1.2.1)\qquad M_{-n}\otimes_{\mathcal O_S}B(-n)\longrightarrow M,\]</div>
+<p>en envoyant \(x\otimes a\), où \(x\) est une section de \(M_{-n}\), et \(a\) une section de \((B(-n))_k=B_{k-n}\) sur l'élément \(a.x\) de \(M_k\).</p>
+<h3 id="VI.1.2.2">1.2.2.</h3>
+<p>On dit qu'un \(B\)-Module gradué \(M\) est libre de type fini, et homogène de degré \(n\) s'il est isomorphe en tant que \(B\)-Module gradué à \((B(-n))^k\) pour un certain entier \(k\).</p>
+<p>Soit \(M\) un \(B\)-Module gradué libre de type fini. D'après 1.2, on peut trouver un isomorphisme gradué :</p>
+<div class="display-formula">\[(1.2.2)\qquad M\mathrel{\widetilde\longrightarrow}\bigoplus_{n=n_0}^{n_1}(B(-n))^{k_n}.\]</div>
+<p>On obtient ainsi une décomposition de \(M\) en somme directe de \(B\)-Modules gradués libres de type fini et homogènes, soit :</p>
+<div class="display-formula">\[M\mathrel{\widetilde\longrightarrow}\bigoplus_{n=n_0}^{n_1}M^{(n)},\]</div>
+<p>où \(M^{(n)}\) est libre homogène de degré \(n\) et de rang \(k_n\).</p>
+<div class="thm thm-plain proposition" id="VI.1.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2.3.</span></div>
+  <div class="thm-body"><p>Les entiers \(k_n\) intervenant dans la décomposition (1.2.2) ne dépendent pas de la décomposition choisie.</p></div>
+</div>
+<p>Supposons données deux décompositions, donc un isomorphisme gradué :</p>
+<div class="display-formula">\[\bigoplus_{n=n_0}^{n_1}(B(-n))^{k_n}\simeq\bigoplus_{n=n'_0}^{n'_1}(B(-n))^{k'_n}.\]</div>
+<p>La démonstration se fait par récurrence sur le nombre de facteurs directs libres homogènes non nuls intervenant dans la décomposition de gauche. Si c'est 0, alors \(M=0\), et la proposition est évidente. Supposons la démontrée pour \(n_1-n_0=m\), et montrons la pour \(n_1-n_0=m+1\). L'isomorphisme donné, étant compatible aux graduations, donne un isomorphisme sur les composantes homogènes des deux membres, et en particulier un isomorphisme des composantes homogènes de degré \(&lt;n_0\), ce qui montre que pour \(n&lt;n_0\), on a \(k'_n=0\), et sur les composantes homogènes de degré \(n_0\), ce qui montre qu'elles ont même rang, et par suite que \(k_{n_0}=k'_{n_0}\). L'isomorphisme donné induit donc un isomorphisme des facteurs directs libres homogènes de plus bas degré des deux décompositions et passe donc au quotient par ces facteurs directs ; on applique alors l'hypothèse de récurrence au Module quotient, d'où le résultat.</p>
+<p>Il résulte en particulier de 1.2.3 que pour tout Module gradué libre de type fini \(M\), le nombre d'éléments d'une base homogène de \(M\) ayant un degré donné ne dépend pas de la base choisie. En particulier, les entiers \(n_0\) et \(n_1\) intervenant dans la décomposition (1.2.2), définis par les conditions \(k_{n_0}\ne0\), \(k_{n_1}\ne0\), ne dépendent pas de la décomposition.</p>
+<div class="thm thm-plain proposition" id="VI.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement libre de type fini, \(X\) le fibré projectif associé. Soit \(F\) un \(\mathcal O_X\)-Module de présentation finie, plat sur \(S\). Il existe un entier \(n_0\), tel que pour \(n\geq n_0\), on ait :</p>
+  <p>i) \(R^if_*(F(n))=0\) pour \(i\geq1\) ;</p>
+  <p>ii) \(f_*(F(n))\) est localement libre de type fini sur \(S\) ;</p>
+  <p>iii) \(M=\displaystyle\bigoplus_{n\geq n_0}f_*(F(n))\) est un \(S(E)\)-Module gradué de présentation finie (1.2).</p></div>
+</div>
+<p>Les propriétés cherchées sont de nature locale sur \(S\) ; comme \(S\) est quasi-compact, on peut, en prenant le plus grand des entiers trouvés, se ramener au cas où \(S\) est affine.</p>
+<p>Supposons d'abord \(S\) noethérien.</p>
+<p>La propriété i) résulte alors du théorème de Serre.</p>
+<p>La propriété ii) résulte de EGA III 7.9.10, \(n_0\) étant choisi tel que la propriété i) soit vérifiée.</p>
+<p>D'après EGA II 3.4.5, il existe un \(S(E)\)-Module gradué quasi-cohérent \(M'\), de type fini, tel que \(F=\operatorname{Proj}_0(M')\). Par ailleurs,</p>
+<div class="display-formula">\[\Gamma_*(F)=\Gamma_*(\operatorname{Proj}_0M')=\bigoplus_{n\in\mathbb Z}f_*(F(n))\]</div>
+<p>est TN-isomorphe à \(M'\) d'après EGA III 2.3.1 ; donc il existe un entier \(n_1\) tel que \(\bigoplus_{n\geq n_1}f_*(F(n))\simeq\bigoplus_{n\geq n_1}M'_n\),</p>
+<p>donc tel que \(\bigoplus_{n\geq n_1}f_*(F(n))\) soit un \(S(E)\)-Module de type fini, donc de présentation finie d'après les hypothèses noethériennes ; le résultat est d'ailleurs valable pour tout entier \(n_1\), les \(f_*(F(n))\) étant cohérents d'après le théorème de Serre.</p>
+<p>La proposition est donc montrée dans le cas où \(S\) est noethérien.</p>
+<p>Supposons maintenant qu'on ait un carré cartésien :</p>
+<div class="display-formula">\[
+\xymatrix{
+X\ar[r]^g\ar[d]_f&amp;X_0\ar[d]^{f_0}\\
+S\ar[r]_{g_0}&amp;S_0,
+}
+\]</div>
+<p>avec \(S_0\) noethérien, \(X_0=\mathbf P(E_0)\) ; soit \(F_0\) un \(\mathcal O_{X_0}\)-Module de présentation finie, plat sur \(S_0\), et soit \(F=g^*(F_0)\). D'après ce qui précède la proposition est vraie pour \(F_0\). D'après EGA III 7.7.5 et 7.8.5, le théorème de changement de base est vrai avec les hypothèses précédentes ; on en déduit aussitôt que le théorème est vrai pour \(F\).</p>
+<p>Il suffit donc, pour achever la démonstration, de montrer que le cas général (avec \(S\) affine) peut être obtenu à partir du cas noethérien par changement de base.</p>
+<p>Comme \(S\) est affine, \(S\) est limite projective filtrante de schémas affines noethériens (si \(S=\operatorname{Spec}(A)\), on écrit \(A\) comme limite inductive de ses sous-algèbres de type fini sur \(\mathbb Z\)). Soit donc \(S=\varprojlim S_\lambda\). D'après EGA IV 8.5.2 et 8.5.5, il existe un indice \(\lambda\) et un \(\mathcal O_{S_\lambda}\)-Module localement libre de type fini \(E_\lambda\) tel que \(E=u_\lambda^*(E_\lambda)\) (en notant \(u_\lambda\) le morphisme \(S\longrightarrow S_\lambda\), et \(u_{\lambda\mu}\) les morphismes de transition \(S_\mu\longrightarrow S_\lambda\)).</p>
+<p>Si on pose, pour \(\mu\geq\lambda\), \(E_\mu=u_{\lambda\mu}^*(E_\lambda)\), et \(X_\mu=\mathbf P(E_\mu)\), on a pour tout \(\mu\), \(X=X_\mu\times_{S_\mu}S\), et \(X=\varprojlim X_\mu\). Par suite, il existe un indice \(\lambda'\geq\lambda\)</p>
+<p>et un faisceau \(F_{\lambda'}\) de présentation finie sur \(X_{\lambda'}\), tel que \(F=u_{\lambda'}'^*(F_{\lambda'})\) (\(u_{\lambda'}'\) étant le morphisme \(X\longrightarrow X_{\lambda'}\)). Comme les \(X_\mu\) et les \(F_\mu\) sont de présentation finie, on peut d'après EGA IV 11.2.6 trouver un indice \(\lambda''\) tel que \(F_{\lambda''}\) soit plat sur \(S_{\lambda''}\). Toutes les hypothèses de 1.3 sont donc vérifiées, ce qui achève la démonstration.</p>
+<div class="thm thm-plain corollaire" id="VI.1.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.4.</span></div>
+  <div class="thm-body"><p>Avec les hypothèses de 1.3, il existe un \(S(E)\)-Module gradué \(M\), de présentation finie, et plat sur \(\mathcal O_S\), tel que \(F=\operatorname{Proj}_0(M)\).</p></div>
+</div>
+<p>Soit \(n_0\) un entier tel que les propriétés de 1.3 soient vérifiées.</p>
+<p>Si \(M=\bigoplus_{n\geq n_0}f_*(F(n))\), on a vu que \(M\) est de présentation finie, et il est plat sur \(S\), puisque les \(f_*(F(n))\), pour \(n\geq n_0\), sont localement libres sur \(S\).</p>
+<p>Par ailleurs, \(F=\operatorname{Proj}_0(M)\) d'après EGA II 3.4.</p>
+<p>Passons à la partie b) de la démonstration.</p>
+<div class="thm thm-plain lemme" id="VI.1.5.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.5.1.</span></div>
+  <div class="thm-body"><p>Soient \(A\) un anneau, \(B\) une \(A\)-algèbre graduée à degrés positifs telle que \(B_0=A\), \(M\) un \(B\)-module gradué. On suppose que \(M\) est projectif de type fini, en tant que \(B\)-module non gradué. Soient \(\widetilde B\) le faisceau d'algèbres sur \(\operatorname{Spec}(A)\) défini par \(B\), \(\widetilde M\) le \(\widetilde B\)-Module associé à \(M\) ; alors \(\widetilde M\) est localement sur \(\operatorname{Spec}(A)\) libre de type fini sur \(\widetilde B\), comme \(\widetilde B\)-Module gradué (1.2).</p></div>
+</div>
+<p>Comme \(M\) est de type fini, il est à degrés bornés inférieurement. Par ailleurs, \(M\otimes_B A\) est projectif de type fini sur \(A\), et par suite n'a qu'un nombre fini de composantes homogènes non nulles, elles-mêmes projectives de type fini sur \(A\) ; en localisant sur \(\operatorname{Spec}(A)\), on peut donc supposer \(M\otimes_B A\) libre de type fini sur \(A\). Enfin, \(M\) étant projectif, \(\operatorname{Tor}_1^B(M,A)=0\). De ces propriétés résulte que \(M\) est libre de type fini sur \(B\) comme module gradué (voir Bourbaki, Alg. ch. II §11 prop. 7), donc \(\widetilde M\) est libre de type fini sur \(\widetilde B\), cqfd.</p>
+<div class="thm thm-plain lemme" id="VI.1.5.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.5.2.</span></div>
+  <div class="thm-body"><p>Soient \(A\) un anneau, \(B\) une \(A\)-algèbre de présentation finie, \(M\) un \(B\)-module de présentation finie. On suppose \(B\) et \(M\) plats sur \(A\), et que pour tout corps résiduel \(k\) de \(A\), \(M\otimes_A k\) est de dimension projective \(\leq n\) sur \(B\otimes_A k\) (ce qui est le cas si \(B=A[t_0,\ldots,t_r]\)). Sous ces conditions, \(M\) admet une résolution de longueur \(n\) par des \(B\)-modules projectifs de type fini :</p>
+  <div class="display-formula">\[0\longrightarrow L_n\longrightarrow\cdots\longrightarrow L_0\longrightarrow M\longrightarrow0.\]</div></div>
+</div>
+<p>Ce lemme résulte immédiatement de EGA IV 12.3.2.</p>
+<div class="thm thm-plain proposition" id="VI.1.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.6.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement libre de rang \(r+1\), \(B\) son algèbre symétrique, avec sa graduation habituelle, \(M\) un \(B\)-Module gradué de présentation finie, plat sur \(S\). Alors il existe une résolution graduée :</p>
+  <div class="display-formula">\[0\longrightarrow L_{r+1}\longrightarrow\cdots\longrightarrow L_0\longrightarrow M\longrightarrow0,\]</div>
+  <p>les \(L_i\) étant des \(B\)-Modules gradués qui sont localement libres de type fini (en tant que \(B\)-Modules gradués).</p></div>
+</div>
+<p>Montrons d'abord que pour tout \(B\)-Module gradué \(M\), satisfaisant aux conditions de la proposition, il existe un homomorphisme gradué surjectif : \(L\longrightarrow M\), où \(L\) est un \(B\)-Module localement libre de type fini.</p>
+<p>Comme \(M\) est de type fini, il existe un entier \(N\) tel que \(M\) soit engendré sur \(B\) par ses composantes de degré \(\leq N\). On pose alors :</p>
+<div class="display-formula">\[L=\bigoplus_{i\leq N}M_i\otimes_{\mathcal O_S}B(-i)\ ;\]</div>
+<p>l'homomorphisme de \(L\) dans \(M\) se définit grâce à (1.2.1), et il est clair qu'il est surjectif.</p>
+<p>D'après 1.5.2, \(M\) admet une résolution (non graduée) par des \(B\)-Modules localement libres de type fini sur chaque ouvert affine. Par suite, si</p>
+<p>\(M\) a une résolution partielle globale :</p>
+<div class="display-formula">\[L_i\longrightarrow L_{i-1}\longrightarrow\cdots\longrightarrow L_0\longrightarrow M\longrightarrow0,\]</div>
+<p>par des \(B\)-Modules localement libres de type fini, le noyau \(Z_i\) de \(L_i\longrightarrow L_{i-1}\) est encore un \(B\)-Module de type fini (I. 2.11). Il est même de présentation finie (en faisant le même raisonnement avec \(i+1\) au lieu de \(i\)). Enfin, il est plat sur \(S\). Il vérifie donc les mêmes hypothèses que \(M\), ce qui permet de construire de proche en proche une résolution globale graduée de \(M\) par des \(B\)-Modules gradués localement libres de type fini, d'après la remarque initiale. Pour \(i\geq r+1\), \(Z_i\) est un \(B\)-Module projectif sur tout ouvert affine (1.5.2) et par suite est localement libre en tant que \(B\)-Module gradué, d'après 1.5.1. On peut alors, dans la résolution graduée construite, remplacer \(L_{r+1}\) par \(Z_{r+1}\), et les termes suivants par 0, d'où la résolution annoncée.</p>
+<p>Montrons enfin le point c) de la démonstration.</p>
+<div class="thm thm-plain proposition" id="VI.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement libre de type fini, \(B=S(E)\), et \(L\) un \(B\)-Module gradué, localement libre de type fini (1.2). Alors il existe une filtration décroissante de \(L\) par des sous-\(B\)-Modules gradués \(L^{(m)}\), telle que :</p>
+  <p>i) \(L^{(m)}=L\) pour \(m\leq m_0\) ;</p>
+  <p>ii) \(L^{(m)}=0\) pour \(m\geq m_1\) ;</p>
+  <p>iii) pour tout \(m\), \(\operatorname{gr}^m(L)=L^{(m)}/L^{(m+1)}\) est isomorphe comme \(B\)-Module gradué à un \(B\)-Module gradué de la forme \(N_m\otimes_{\mathcal O_S}B(m)\), où \(N_m\) est un \(\mathcal O_S\)-Module localement libre de type fini.</p></div>
+</div>
+<p>Comme \(S\) est quasi-compact, on peut trouver des entiers \(n_0\) et \(n_1\) tels qu'au voisinage de chaque point de \(S\), les éléments d'une base homogène</p>
+<p>de \(L\) aient des degrés compris entre \(n_0\) et \(n_1\). On procède alors par récurrence sur \(N=n_1-n_0\).</p>
+<p>Lorsque \(N=0\), i.e. \(n_1=n_0\), soit \(n\) la valeur commune. L'homomorphisme canonique (1.2.1) :</p>
+<div class="display-formula">\[M_n\otimes_{\mathcal O_S}B(-n)\longrightarrow M\]</div>
+<p>est alors un isomorphisme. En effet, la vérification est locale, et d'après (1.2.3), on peut alors supposer que \(M\simeq(B(-n))^k\), et le résultat est trivial.</p>
+<p>Dans le cas \(N&gt;0\), on considère encore l'homomorphisme (1.2.1) :</p>
+<div class="display-formula">\[M_{n_0}\otimes_{\mathcal O_S}B(-n_0)\longrightarrow M.\]</div>
+<p>On vérifie localement que cet homomorphisme est injectif, et que son conoyau \(M'\) est localement libre de type fini, à générateurs locaux de degré compris entre \(n_0+1\) et \(n_1\) : en effet, au voisinage de tout point de \(S\), \(M_{n_0}\) est soit nul, soit la composante homogène non nulle de \(M\) dont le degré est minimum ; utilisant une décomposition de \(M\) en facteurs directs du type (1.2.2), on voit dans ce dernier cas en utilisant (1.2.3) que \(M_{n_0}\otimes_{\mathcal O_S}B(-n_0)\) est isomorphe au facteur direct \((B(-n_0))^{k_{n_0}}\) de \(M\), d'où les propriétés annoncées. On applique alors l'hypothèse de récurrence à \(M'\), d'où aussitôt la conclusion voulue.</p>
+<p><strong>1.8.</strong> Revenant à la démonstration du théorème 1.1, montrons que \(K'(X)\) est engendré comme \(K'(S)\)-module par les puissances de \(\xi\).</p>
+<p>Si \(F\) est un \(\mathcal O_X\)-Module localement libre de type fini, il existe d'après 1.4 un \(B\)-Module gradué de présentation finie \(M\), plat sur \(S\), tel que \(F=\operatorname{Proj}_0(M)\). D'après 1.6, \(M\) admet une résolution graduée par des \(B\)-Modules gradués localement libres de type fini. On en déduit une suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow\operatorname{Proj}_0(L_{r+1})\longrightarrow\cdots\longrightarrow\operatorname{Proj}_0(L_0)\longrightarrow\operatorname{Proj}_0(M)\longrightarrow0,\]</div>
+<p>et l'égalité suivante dans \(K'(X)\) :</p>
+<div class="display-formula">\[\operatorname{cl}(F)=\sum_i(-1)^i\operatorname{cl}(\operatorname{Proj}_0(L_i)).\]</div>
+<p>En utilisant la filtration sur les \(L_i\) définie en 1.7, on trouve :</p>
+<div class="display-formula">\[\operatorname{cl}(\operatorname{Proj}_0(L_i))=\sum_j\operatorname{cl}(\operatorname{Proj}_0(N_{ij}\otimes_{\mathcal O_S}B(j))).\]</div>
+<p>Or \(\operatorname{Proj}_0(N_{ij}\otimes_{\mathcal O_S}B(j))=f^*(N_{ij})(j)\) ; on trouve donc :</p>
+<div class="display-formula">\[\begin{aligned}
+\operatorname{cl}(\operatorname{Proj}_0(L_i))&amp;=\sum_j\operatorname{cl}(f^*(N_{ij}))\,\xi^j\\
+&amp;=\sum_j f^*(\operatorname{cl}(N_{ij}))\,\xi^j.
+\end{aligned}\]</div>
+<p>On a donc finalement exprimé \(\operatorname{cl}(F)\) comme combinaison linéaire à coefficients dans \(K'(S)\) des puissances de \(\xi\).</p>
+<p><strong>1.9.</strong> Pour voir que \(1,\xi,\ldots,\xi^{r+1}\) sont linéairement dépendants sur \(K'(S)\) on considère l'homomorphisme canonique surjectif : \(f^*(E)\longrightarrow\mathcal O_X(1)\), dont le noyau \(F\) est localement libre de rang \(r\). On peut donc écrire :</p>
+<div class="display-formula">\[\lambda^{r+1}(f^*(E)-\xi)=0,\qquad\text{avec }E=\operatorname{cl}E,\]</div>
+<p>les opérations \(\lambda^i\) sur \(K'(X)\) étant définies dans V 2.2. On obtient donc :</p>
+<div class="display-formula">\[\sum_{i=0}^{r+1}\lambda^i(f^*(E))\,\lambda^{r+1-i}(-\xi)=0.\]</div>
+<p>Comme \(\mathcal O_X(1)\) est un faisceau inversible, \(\lambda_t(\xi)=1+\xi t\), et par suite, \(\lambda_t(-\xi)=1/(1+\xi t)\), d'où finalement la relation :</p>
+<div class="display-formula">\[(1.9.1)\qquad\sum_{i=0}^{r+1}(-1)^{r+1-i}\xi^{r+1-i}\lambda^i(E)=0.\]</div>
+<p>Montrons enfin que \(1,\xi,\ldots,\xi^r\) sont indépendants sur \(K'(S)\)<a id="VI-fn-x1ref" href="#VI-fn-x1"><sup>(*)</sup></a>,</p>
+<div class="thm thm-plain lemma" id="VI.1.10">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.10.</span></div>
+  <div class="thm-body"><p>Avec les notations et les hypothèses de 1.1, soient \(F\) et \(G\) deux faisceaux localement libres de type fini sur \(X\), tels que :</p>
+  <div class="display-formula">\[\operatorname{cl}_{K'(X)}(F)=\operatorname{cl}_{K'(X)}(G)\ ;\]</div>
+  <p>alors il existe un entier \(n_0\), tel que pour \(n\geq n_0\), on ait :</p>
+  <p>i) \(f_*(F(n))\), \(f_*(G(n))\) sont localement libres de type fini sur \(S\) ;</p>
+  <p>ii) \(\operatorname{cl}_{K'(S)}(f_*(F(n)))=\operatorname{cl}_{K'(S)}(f_*(G(n)))\).</p></div>
+</div>
+<p>Soit \(A\) le groupe abélien libre engendré par les classes (à isomorphisme près) de faisceaux localement libres de type fini sur \(X\). Dire que, dans \(K'(X)\), \(F\) et \(G\) ont même classe, c'est dire, d'après la construction du \(K'\), qu'il existe des suites exactes de \(\mathcal O_X\)-Modules localement libres de type fini :</p>
+<div class="display-formula">\[0\longrightarrow L_i\longrightarrow M_i\longrightarrow N_i\longrightarrow0,\qquad i=1,\ldots,k,\]</div>
+<p>et des entiers \(n_i\), tels que dans \(A\) on ait l'égalité :</p>
+<div class="display-formula">\[(F)-(G)=\sum_i n_i\big((L_i)-(M_i)+(N_i)\big).\]</div>
+<p>Pour tout \(n\), la tensorisation par \(\mathcal O_X(n)\) définit un automorphisme de \(A\), d'où :</p>
+<div class="display-formula">\[(F(n))-(G(n))=\sum_i n_i\big((L_i(n))-(M_i(n))+(N_i(n))\big),\]</div>
+<p>les suites \(0\longrightarrow L_i(n)\longrightarrow M_i(n)\longrightarrow N_i(n)\longrightarrow0\) restant exactes.</p>
+<p>Soient \(B\) le groupe abélien libre engendré par les classes (à isomorphisme près) de faisceaux quasi-cohérents sur \(S\), et \(A'\subset B\) le sous-groupe engendré par les classes de faisceaux localement libres de type fini sur \(S\). Par image directe, on définit un homomorphisme \(A\longrightarrow B\), et on a donc encore :</p>
+<div class="display-formula">\[(f_*(F(n)))-(f_*(G(n)))=\sum_i n_i\big((f_*(L_i(n)))-(f_*(M_i(n)))+(f_*(N_i(n)))\big).\]</div>
+<p>D'après 1.2, pour \(n\) assez grand, les conditions suivantes seront remplies :</p>
+<div class="display-formula">\[\forall k\geq1,\ \forall i,\quad R^k f_*(L_i(n))=0\ ;\]</div>
+<p>pour tout \(i\), \(f_*(L_i(n))\), \(f_*(M_i(n))\), \(f_*(N_i(n))\), \(f_*(F(n))\), \(f_*(G(n))\) sont localement libres de type fini.</p>
+<p>Il en résulte que pour \(n\) assez grand, ces éléments sont tous dans \(A'\), et vérifient la relation écrite plus haut, et que les suites :</p>
+<div class="display-formula">\[0\longrightarrow f_*(L_i(n))\longrightarrow f_*(M_i(n))\longrightarrow f_*(N_i(n))\longrightarrow0\]</div>
+<p>sont exactes. Cela entraîne que dans \(K'(S)\), \(f_*(F(n))\) et \(f_*(G(n))\) ont même classe.</p>
+<h3 id="VI.1.11">1.11.</h3>
+<p>Supposons donnée une équation de dépendance linéaire sur \(K'(S)\) entre \(1,\xi,\ldots,\xi^r\) :</p>
+<div class="display-formula">\[(1.11.1)\qquad f^*(x_0)+f^*(x_1)\xi+\cdots+f^*(x_r)\xi^r=0.\]</div>
+<p>On peut écrire chacun des \(x_j\) comme différence des classes de deux faisceaux, soit : \(x_j=\operatorname{cl}(E_j)-\operatorname{cl}(E'_j)\), \(E_j\) et \(E'_j\) étant localement libres de type fini sur \(S\). Posons</p>
+<div class="display-formula">\[F=\bigoplus_{j=0}^r f^*(E_j)(j),\qquad F'=\bigoplus_{j=0}^r f^*(E'_j)(j).\]</div>
+<p>L'égalité (1.11.1) s'écrit alors :</p>
+<div class="display-formula">\[\operatorname{cl}_{K'(X)}(F)=\operatorname{cl}_{K'(X)}(F').\]</div>
+<p>D'après le lemme 1.10, on obtient pour \(n\) assez grand :</p>
+<div class="display-formula">\[\operatorname{cl}_{K'(S)}(f_*(F(n)))=\operatorname{cl}_{K'(S)}(f_*(F'(n))).\]</div>
+<div class="display-formula">\[\begin{aligned}
+f_*(F(n))&amp;=\bigoplus_j f_*\big(f^*(E_j)\otimes_{\mathcal O_X}\mathcal O_X(n+j)\big)\\
+&amp;=\bigoplus_j E_j\otimes_{\mathcal O_S}f_*(\mathcal O_X(n+j)).
+\end{aligned}\]</div>
+<p>Par ailleurs, \(f_*(\mathcal O_X(n+j))=S(E)^{n+j}\) ; nous noterons \(\sigma_p\) la classe dans \(K'(S)\) de \(S(E)^p\). La relation (1.11.1) donne donc finalement :</p>
+<div class="display-formula">\[(1.11.2)\qquad \forall n\geq n_0,\qquad \sum_{j=0}^r x_j\sigma_{n+j}=0.\]</div>
+<p>On considère alors le complexe :</p>
+<div class="display-formula">\[0\longrightarrow \bigwedge^{r+1}(E)\otimes_{\mathcal O_S}S(E)\longrightarrow \bigwedge^r(E)\otimes_{\mathcal O_S}S(E)\longrightarrow\cdots\longrightarrow E\otimes_{\mathcal O_S}S(E)\longrightarrow S(E)\longrightarrow0,\]</div>
+<p>dont les flèches sont définies par :</p>
+<div class="display-formula">\[(x_1\wedge\cdots\wedge x_n)\otimes(y_1\otimes\cdots\otimes y_p)\longmapsto
+\sum(-1)^{i-1}(x_1\wedge\cdots\wedge\widehat{x_i}\wedge\cdots\wedge x_n)\otimes(x_i\otimes y_1\otimes\cdots\otimes y_p).\]</div>
+<p>Si on considère \(\bigwedge^n(E)\) comme \(\mathcal O_S\)-Module gradué réduit au degré \(n\), c'est un complexe de \(S(E)\)-Modules gradués, les morphismes étant eux-mêmes gradués.</p>
+<p>Ce complexe est une résolution de \(\mathcal O_S\) : sur un ouvert où \(E\) est libre, \(S(E)\) s'identifie à une Algèbre de polynomes \(\mathcal O_S[T_0,\ldots,T_r]\), et le complexe au complexe de Koszul défini par la suite \(S(E)\)-régulière \(T_0,\ldots,T_r\) ; on sait que ce dernier est une résolution de \(S(E)/(T_0,\ldots,T_r)=\mathcal O_S\).</p>
+<p>En écrivant que chacune des composantes homogènes du complexe de degré \(\geq1\) est acyclique, on obtient donc des relations dans \(K'(S)\) :</p>
+<div class="display-formula">\[(1.11.3)\qquad \sum_{i=0}^{r+1}(-1)^i\lambda^i(E)\sigma_{p-i}=0\qquad\text{pour tout }p\geq1,\]</div>
+<p>(en posant \(\sigma_k=0\) pour \(k&lt;0\)).</p>
+<p>Supposons la relation (1.11.2) vraie pour \(n\geq n_0\) ; nous allons montrer qu'elle est encore vraie pour \(n_0-1\), ce qui permettra de redescendre par récurrence jusqu'à \(n_0=-r\) (nous verrons plus loin que cela suffit à entraîner la nullité des \(x_j\)).</p>
+<p>D'après (1.11.3), on peut écrire</p>
+<div class="display-formula">\[\sum_{j=0}^r x_j\left(\sum_{i=0}^{r+1}(-1)^i\lambda^i(E)\sigma_{p(j)-i}\right)=0,\]</div>
+<p>avec \(p(j)\geq1\). On prend \(p(j)=n_0+r+j\), ce qui est bien \(\geq1\) si \(n_0&gt;-r\). On obtient alors :</p>
+<div class="display-formula">\[\sum_{j=0}^r x_j\left(\sum_{i=0}^{r+1}(-1)^i\lambda^i(E)\sigma_{n_0+r+j-i}\right)
+=\sum_{i=0}^{r+1}(-1)^i\lambda^i(E)\left(\sum_{j=0}^r x_j\sigma_{n_0+r+j-i}\right).\]</div>
+<p>Pour \(i\neq r+1\), \(n_0+r-i\geq n_0\), donc d'après (1.11.2) :</p>
+<div class="display-formula">\[\sum_{j=0}^r x_j\sigma_{n_0+r+j-i}=0.\]</div>
+<p>Par conséquent, la relation (1.11.4) se réduit à :</p>
+<div class="display-formula">\[\lambda^{r+1}(E)\left(\sum_{j=0}^r x_j\sigma_{n_0-1+j}\right)=0.\]</div>
+<p>Or \(E\) est de rang \(r+1\), donc \(\lambda^{r+1}(E)\) est la classe d'un faisceau inversible, et est donc inversible dans \(K'(S)\). Par suite, la relation (1.11.4) se réduit à la relation (1.11.2) pour \(n_0-1\).</p>
+<p>Donc la relation (1.11.2) est vraie pour \(n\geq-r\) ; pour \(n=-r\), elle donne :</p>
+<div class="display-formula">\[x_r\sigma_0=0.\]</div>
+<p>Comme \(\sigma_0=1\), on obtient \(x_r=0\). On montre ainsi par récurrence descendante sur \(j\) que les \(x_j\) sont tous nuls, en utilisant les relations (1.11.2) pour \(n\) variant de \(-r\) à \(0\). Ceci montre que \(1,\ldots,\xi^r\) sont indépendants sur \(K'(S)\), et achève la démonstration du théorème 1.1.</p>
+<div class="thm thm-remark remarque" id="VI.1.12">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.12.</span></div>
+  <div class="thm-body"><p>Pour tout \(\mathcal O_S\)-Module localement libre de type fini \(E\), soit \(\sigma_i(E)\) la classe dans \(K'(S)\) de la \(i\)-ième puissance symétrique de \(E\) ; posons</p>
+  <div class="display-formula">\[\sigma_t(E)=1+\sum_{i\geq1}\sigma_i(E)t^i\ ;\]</div>
+  <p>les relations (1.11.3) peuvent encore s'écrire :</p></div>
+</div>
+<div class="display-formula">\[(1.12.1)\qquad \lambda_t(E)\cdot\sigma_{-t}(E)=1.\]</div>
+<p>Cette relation elle-même montre l'additivité de l'application \(\sigma_t\), qui peut donc être prolongée en un homomorphisme de \(K'(S)\) dans \(1+K'(S)[[t]]^+\).</p>
+<div class="thm thm-remark remarque" id="VI.1.13">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.13.</span></div>
+  <div class="thm-body"><p>On peut prendre pour base de \(K'(X)\) sur \(K'(S)\) n'importe quelle suite de puissances de \(\xi\) : \(\xi^k,\ldots,\xi^{k+r+1}\), car \(\xi\) est inversible, et une telle suite est donc composée d'éléments linéairement indépendants sur \(K'(S)\) ; par ailleurs, les autres puissances de \(\xi\) peuvent s'exprimer explicitement comme combinaisons linéaires à coefficients dans \(K'(S)\) de celles-ci, d'après l'égalité (1.9.1), et l'inversibilité de \(\xi\).</p>
+  <p>Posons \(x=1-\xi^{-1}\) (\(x\) s'interprète comme « classe d'une section hyperplane »). On peut alors prendre pour base de \(K'(X)\) sur \(K'(S)\) les éléments \(1,x,\ldots,x^r\). Pour obtenir l'équation de dépendance de \(1,\ldots,x^{r+1}\) on considère la suite exacte :</p>
+  <div class="display-formula">\[0\longrightarrow F\longrightarrow f^*(E)\longrightarrow\mathcal O_X(1)\longrightarrow0,\]</div>
+  <p>et la suite exacte obtenue par passage aux duals :</p>
+  <div class="display-formula">\[0\longrightarrow\mathcal O_X(-1)\longrightarrow f^*(\check E)\longrightarrow\check F\longrightarrow0.\]</div>
+  <p>On remarque alors que \(\gamma_1^{r+1}(\check F-r)=0\), d'où l'on déduit :</p>
+  <div class="display-formula">\[\gamma^{r+1}(\check F-r)=\gamma^{r+1}(\check E-r-1+x)=0,\]</div>
+  <p>soit :</p>
+  <div class="display-formula">\[(1.13.1)\qquad \sum_{k=0}^{r+1}\gamma^{r+1-k}(\check E-r-1)\,x^k=0.\]</div>
+  <p>On obtient un résultat analogue en introduisant \(x'=\xi-1\).</p>
+  <p>Notons enfin que si \(E=(\mathcal O_S)^{r+1}\), donc \(X=\mathbf P_S^r\), on a \(E=r+1\), et l'égalité (1.13.1) se réduit à :</p></div>
+</div>
+<div class="display-formula">\[(1.13.2)\qquad x^{r+1}=0.\]</div>
+<div class="thm thm-remark remarque" id="VI.1.14">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.14.</span></div>
+  <div class="thm-body"><p>En utilisant la notion de « schéma relatif » (cf [3]), on peut encore donner un sens à 1.1 en supposant que \(S\) est un topos localement annelé. Si on suppose que l'objet final du topos est quasi-compact, la démonstration donnée dans le cas des schémas se transpose sans difficultés, et le théorème reste donc valable.</p></div>
+</div>
+<section id="footnotes"><ol><li id="VI-fn-x1">Cette démonstration est due à J. P. Jouanolou. <a class="backref" href="#VI-fn-x1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VI.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#VI-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

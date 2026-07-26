@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 2. Faisceaux constructibles — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 2. Faisceaux constructibles. Soit T un topos. Rappelons qu&#x27;à chaque élément S \in \operatorname{Ob}(\mathrm{Ens}) on associe le faisceau S_T associé au préfaisceau P tel que…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IX-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 2. Faisceaux constructibles — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 2. Faisceaux constructibles. Soit T un topos. Rappelons qu&#x27;à chaque élément S \in \operatorname{Ob}(\mathrm{Ens}) on associe le faisceau S_T associé au préfaisceau P tel que…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IX-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 2. Faisceaux constructibles — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IX-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"M. Artin"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IX</nav>
+<main>
+<h2 id="IX.2">2. Faisceaux constructibles</h2>
+<h3 id="IX.2.0">2.0</h3>
+<p>Soit \(T\) un topos. Rappelons qu'à chaque élément \(S \in \operatorname{Ob}(\mathrm{Ens})\) on
+associe le faisceau \(S_T\) associé au préfaisceau \(P\) tel que \(P(X) = S\) pour
+chaque \(X \in \operatorname{Ob}(T)\). L'objet de \(T\) qui représente \(S_T\) est
+\[
+\coprod_{s \in S} e = \text{"} S \times e \text{"} ,
+\]
+\(e\) l'objet final de \(T\). \(S_T\) est appelé <u>faisceau constant</u>, de valeur \(S\) (IV).
+On définit d'une manière évidente la notion de faisceau <u>de groupes constant</u>,
+<u>de \(A\)-modules constant</u> (\(A\) un anneau), et de faisceau <u>abélien constant</u>, de
+valeur \(M\). Un morphisme \(f_T : S_T \longrightarrow S'_T\) de faisceaux constants est dit <u>constant</u>
+s'il provient d'un morphisme d'ensembles \(f : S \longrightarrow S'\).</p>
+<p>Un faisceau \(F\) est dit <u>localement constant</u> s'il existe un recouvrement
+\(\{ e_i \longrightarrow e \}\) de l'objet final tel que \(F\) devienne constant sur chaque \(e_i\).</p>
+<p>On définit d'une façon analogue la notion de faisceau <u>de groupes</u> ou de <u>\(A\)-modules</u>
+<u>localement constant</u>, et de <u>morphisme localement constant</u> \(f : F \to G\) si
+\(F\) et \(G\) sont des faisceaux localement constants. Enfin, un faisceau de groupes
+ou de \(A\)-modules localement constant est dit <u>de type fini</u> (resp. <u>de présentation</u>
+<u>finie</u>) si les valeurs locales sont des groupes ou des \(A\)-modules de type fini
+(resp. de présentation finie).</p>
+<div class="thm thm-plain lemma" id="IX.2.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Soit</u> \(f : F \to G\) <u>un morphisme de faisceaux d'ensembles</u>
+  <u>localement constant sur</u> \(T\), <u>et supposons que les valeurs locales de</u> \(F\) <u>soient</u>
+  <u>des ensembles finis. Alors</u> \(f\) <u>est localement constant.</u></p>
+  <p>(ii) <u>Soit</u> \(f : F \longrightarrow G\) <u>un morphisme de faisceaux de \(A\)-modules localement</u>
+  <u>constants, avec</u> \(F\) <u>de type fini. Alors</u> \(f\) <u>est localement constant, et le noyau</u>
+  <u>et conoyau de</u> \(f\) <u>sont localement constants.</u></p>
+  <p>(iii) <u>Soit</u> \(0 \to F' \to F \to F'' \to 0\) <u>une suite exacte de faisceaux de</u>
+  <u>\(A\)-modules</u> (resp. <u>de groupes</u>), <u>avec</u> \(F'\) <u>et</u> \(F''\) <u>localement constants,</u> \(F''\)
+  <u>étant de présentation finie. Alors</u> \(F\) <u>est localement constant.</u></p>
+  </div>
+</div>
+<p>Démonstration de (i) et (ii). On se ramène sans peine au cas où \(F\)
+et \(G\) sont constants. Traitons (ii) : soit \(F = M_T\), \(G = N_T\) (\(M, N\) des
+\(A\)-modules), et soit \(S \subset M\) un sous-ensemble fini de générateurs de \(M\). Alors
+\(f\) est déterminé par sa restriction à \(S_T\) et \(f\) sera localement constant si
+\(f | S_T\) l'est. On est donc réduit à (i) pour la première assertion de (ii), et
+la deuxième assertion est conséquence triviale de la première.</p>
+<p>Il reste donc à démontrer (i). Supposons que \(F = S_T\), \(G = S'_T\)
+soient constants, et notons aussi par \(f\) le morphisme d'objets \(f : S \times e \longrightarrow S' \times e\)
+(notation comme ci-dessus). Soient \(f_s : e \longrightarrow S' \times e\) (\(s \in S\)) les composants
+de \(f\) : puisque \(S\) est fini, il suffit évidemment de traiter le cas \(f = f_s\),
+c'est-à-dire, où \(S\) est un ensemble d'un élément. Soit \(X_{s'} \longrightarrow e\) (\(s' \in S'\))
+la famille des morphismes qui rendent cartésiens les diagrammes
+\[
+\xymatrix{
+X_{s'} \ar[r] \ar[d] &amp; e \ar[d]^{i_{s'}} \\
+e \ar[r]_-{f} &amp; S' \times e
+}
+\]
+où \(i_{s'} : e \longrightarrow S' \times e\) est "l'inclusion" dans la \(s'\)-ième composante. La famille
+\(\{ i_{s'} \}\) est trivialement couvrante, donc \(\{ X_{s'} \longrightarrow e \}\) l'est aussi. On vérifie
+immédiatement (puisque les sommes directes dans un topos sont disjointes)
+que \(f\) devient constant sur \(X_{s'}\), et que par suite \(f\) est localement
+constant.</p>
+<p>Démonstration de (iii). Traitons le cas des faisceaux de \(A\)-modules.
+On peut supposer \(F'\) et \(F''\) constants, \(F''\) de valeur \(M''\) un \(A\)-module de
+présentation finie. Si \(M''\) est libre, donc admet une base finie \((e_i)_{1 \leqslant i \leqslant n}\),
+alors les \(e_i\) définissent des sections de \(F''\), donc se relèvent localement en
+des sections de \(F\), ce qui montre que localement l'extension \(F\) de \(F''\) par
+\(F'\) se scinde, ce qui prouve que \(F\) est localement isomorphe à \(F' \times F''\), donc
+est localement constant. Dans le cas général, choisissant un homomorphisme sur-
+jectif \(\varphi : L'' \to M''\), avec \(L''\) libre de type fini; le noyau \(R\) de \(\varphi\) est
+de type fini, et posant \(L = L''_T \times_{M''_T} F\), \(F \simeq L''_T \times_{F''} F\); on voit d'une part que \(L\)
+est une extension de \(L''_T\) par \(G\), donc localement constant d'après ce qui
+précède, d'autre part qu'on a une suite exacte \(0 \longrightarrow R_T \longrightarrow L \longrightarrow F \longrightarrow 0\),
+ce qui grâce à (ii) implique que \(F\) est localement constant.</p>
+<p>A partir de maintenant, on se borne aux topos étales des schémas.</p>
+<div class="thm thm-plain lemma" id="IX.2.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Soit \(X\) un schéma et \(F\) un faisceau sur \(X\) qui est loca-
+  lement constant. Alors \(F\) est représenté par un \(Y/X\) étale. Si de plus les
+  fibres de \(F\) sont finies (resp. et non-vides), alors \(Y\) est un revêtement
+  étale (resp. et surjectif).</p></div>
+</div>
+<p>Démonstration. Descente (SGA 1 IX 4.1 si \(F\) à fibres finies,
+SGA 3 X 5.4 dans le cas général).</p>
+<div class="thm thm-plain definition" id="IX.2.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Un faisceau d'ensembles (resp. de groupes, resp. de
+  \(A\)-modules) est dit <u>constructible</u> si pour chaque ouvert affine \(U \subset X\) il existe une
+  décomposition de \(U\) en réunion d'un nombre fini de sous-schémas constructibles
+  localement fermés réduits \(U_i\) telle que le faisceau induit par \(F\) sur chaque \(U_i\) soit
+  <u>localement constant</u>, de valeur finie (resp. finie, resp. de présentation finie<sup class="footnote-ref"><a id="IX-fn2ref" href="#IX-fn2">(∗)</a></sup>).</p></div>
+</div>
+<h3 id="IX.2.3.1">2.3.1</h3>
+<p>L'hypothèse de finitude sur les valeurs locales revient à dire que pour
+chaque point géométrique \(\xi\), la fibre \(F_\xi\) est finie (resp. finie, resp. de
+présentation finie). Il s'ensuit immédiatement de 2.1 (i) qu'un faisceau de
+groupes \(F\) est constructible si et seulement si le faisceau d'ensembles sous-
+jacent à \(F\) est constructible.</p>
+<p>On fera attention que si \(F\) est un faisceau abélien, il est construc-
+tible en tant que faisceau de groupes (ou encore, en tant que faisceau d'ensem-
+bles) si et seulement s'il est constructible comme faisceau de \(\mathbb{Z}\)-modules, et
+si <u>de plus</u> ses fibres sont finies. Ainsi, \(\mathbb{Z}_X\) est constructible comme \(\mathbb{Z}\)-module,
+mais non comme faisceau de groupes.</p>
+<div class="thm proposition" id="IX.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Soit</u> \(X\) <u>quasi-compact et quasi-séparé. Alors un</u>
+  <u>faisceau</u> (resp. <u>faisceau de groupes</u>, resp. <u>faisceau de \(A\)-modules) est construc-</u>
+  <u>tible si et seulement s'il existe une décomposition de</u> \(X\) <u>en réunion de parties</u>
+  <u>localement fermées constructibles, telle que</u> \(F\) <u>devienne localement constant, et</u>
+  <u>fini</u> (resp. <u>fini</u>, resp. <u>de présentation finie), sur chaque</u> \(X_i\).</p>
+
+  <p>(ii) <u>Pour vérifier que</u> \(F\) <u>est constructible, il suffit de vérifier que</u>
+  \(F | U_i\) <u>est constructible pour les</u> \(U_i\) <u>d'un recouvrement ouvert donné de</u> \(X\).</p>
+
+  <p>(iii) <u>Soit</u> \(f : Y \longrightarrow X\) <u>un morphisme. Alors</u> \(f^* F\) <u>est constructible si</u> \(F\)
+  <u>l'est.</u></p>
+
+  <p>(iv) <u>L'ensemble des points où la fibre d'un faisceau constructible est non-</u>
+  <u>vide</u> (resp. <u>non-nulle) est un sous-ensemble localement constructible</u> (EGA \(\mathrm{O_{III}}\) 9.1.2).</p>
+
+  <p>(v) <u>Soit</u> \(X\) <u>localement noethérien. Alors un faisceau d'ensembles</u> (resp. ...)
+  \(F\) <u>sur</u> \(X\) <u>est constructible si et seulement si pour chaque</u> \(x \in X\), <u>il existe</u>
+  <u>un ouvert non-vide de l'adhérence</u> \(\bar{x}\) <u>de</u> \(x\) <u>tel que</u> \(F\) <u>induise un faisceau</u>
+  <u>localement constant de valeur finie</u> (resp. ...) <u>sur</u> \(U\).</p>
+  </div>
+</div>
+<p>Démonstration. Evidemment, si \(f : Y \longrightarrow X\) est un morphisme et s'il
+existe une décomposition de \(X\) en réunion de parties \(X_i\) localement fermées et
+constructibles, telles que \(F\) devienne localement constant sur chaque \(X_i\), il en est
+de même de \(Y\) et \(f^* F\) (cf. EGA IV 1.8.2). Cela prouve l'implication \(\Longleftarrow\) de (i).
+Supposons maintenant que \(X\) soit quasi-compact et quasi-séparé et soit
+\(\{ U_1, \ldots, U_n \}\) un recouvrement ouvert affine de \(X\) tel que \(F | U_i\) soit construc-
+tible pour chaque \(i\). Pour trouver une décomposition de \(X\) comme dans (i), il
+suffit de le faire pour \(U_n\) et pour \(Y = X - U_n\) (avec la structure induite ré-
+duite), \(U_n\) et \(Y\) étant constructibles dans \(X\) grâce à l'hypothèse "\(X\) quasi-
+séparé". Or une décomposition existe pour \(U_n\) d'après la définition de construc-
+tibilité, et \(Y\) est réunion de \(n-1\) ouverts affines \(V_i = Y \cap U_i\)
+(\(i = 1, \ldots, n-1\)) avec \(F | V_i\) constructible, d'où le résultat (i) par récurrence
+sur \(n\). Le même raisonnement démontre (ii) ; en effet, l'hypothèse implique que
+\(F | U\) est constructible pour chaque ouvert affine \(U\) "assez petit", et on peut
+recouvrir un ouvert affine \(V\) arbitraire par un nombre fini de tels ouverts.
+L'assertion (ii) montre que la notion de constructibilité est locale sur \(X\), et
+(iii), (iv) s'ensuivent immédiatement. L'implication \(\Longrightarrow\) de (v) est immédiate,
+et ne dépend pas de l'hypothèse noethérienne. Si \(X\) est noethérien on démontre
+l'implication \(\Longleftarrow\) par la "récurrence noethérienne" habituelle.</p>
+<div class="thm proposition" id="IX.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Soit \(X\) <u>quasi-compact et quasi-séparé, et</u> \(F\) <u>un faisceau</u>
+  <u>de groupes ou de \(A\)-modules constructible sur</u> \(X\). <u>Alors il existe une filtra-</u>
+  <u>tion finie de</u> \(F\) <u>dont les quotients successifs sont de la forme</u> \(i_! G\), <u>où</u> \(i : U \to X\)
+  <u>est l'inclusion d'une partie localement fermée et constructible, et où</u> \(G\) <u>est</u>
+  <u>localement constant et constructible sur</u> \(U\). <u>Si</u> \(X\) <u>est noethérien, il existe</u>
+  <u>une telle filtration, avec des</u> \(U\) <u>irréductibles.</u></p></div>
+</div>
+<p>Démonstration. D'après 2.4 (i), il existe une décomposition de \(X\) en
+réunion finie de parties localement fermées constructibles \(X_i\) telles que chaque
+\(F | X_i\) soit localement constant et fini (resp. de présentation finie). Ecrivons
+\(X_i = U_i \cap \complement V_i\), où \(U_i\) et \(V_i\) sont des ouverts constructibles, et soit \(N\)
+le nombre d'ouverts de \(X\) dans la sous-topologie \(T\) engendrée par \(\{ U_i, V_i \}\).
+Raisonnons par récurrence sur \(N\): si \(W\) est un élément non-vide minimal de \(T\),
+il est évident que \(F | W\) est localement constant et de présentation finie.
+Soit \(i : W \to X\) le morphisme d'inclusion et \(Y = X - W\). On a la suite exacte
+\[
+0 \longrightarrow i_! i^* F \longrightarrow F \longrightarrow F | Y \longrightarrow 0 ,
+\]
+et on se réduit ainsi à la même assertion pour \(Y\) et pour le faisceau \(F | Y\),
+où on peut appliquer l'hypothèse de récurrence.</p>
+<div class="thm proposition" id="IX.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body">
+  <p><u>Supposons que</u> \(A\) <u>soit un anneau noethérien.</u></p>
+
+  <p>(i) <u>Une limite projective</u> (resp. <u>inductive) finie de faisceaux de</u>
+  <u>\(A\)-modules ou d'ensembles constructibles est constructible. En particulier,</u>
+  <u>le noyau, le conoyau et l'image d'un morphisme de faisceaux de \(A\)-modules</u>
+  <u>constructibles sont constructibles.</u></p>
+
+  <p>(ibis) <u>Une limite projective finie de faisceaux d'ensembles</u> (resp. <u>de groupes)</u>
+  <u>constructibles est constructible, et si</u> \(f : F \longrightarrow G\) <u>est un morphisme de</u>
+  <u>faisceaux de groupes constructibles, le noyau, l'image, et le conoyau (si</u>
+  <u>\(\operatorname{Im}(f)\) est un sous-groupe normal) sont constructibles. Une limite inductive</u>
+  <u>finie de faisceaux d'ensembles constructibles est constructible.</u></p>
+
+  <p>(ii) <u>Soit</u> \(0 \longrightarrow M' \longrightarrow M \longrightarrow M'' \longrightarrow 0\) <u>une suite exacte de faisceaux</u>
+  <u>de \(A\)-modules</u> (resp. <u>de groupes) avec</u> \(M'\), \(M''\) <u>constructibles. Alors</u> \(M\) <u>est</u>
+  <u>constructible.</u></p>
+
+  <p>(iii) <u>Soit</u> \(M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow M_4 \longrightarrow M_5\) <u>une suite exacte de faisceaux</u>
+  <u>de \(A\)-modules. Alors si</u> \(M_i\) <u>est constructible pour</u> \(i = 1,2,4,5\), <u>il en est de</u>
+  <u>même pour</u> \(i = 3\).</p>
+  </div>
+</div>
+<p>Démonstration. (i) Nous laissons les assertions ensemblistes et pour
+les groupes au lecteur. Pour le cas des faisceaux de \(A\)-modules, il suffit de dé-
+montrer que le noyau et le conoyau d'un morphisme \(f : F \to G\) de faisceaux de
+\(A\)-modules constructibles sont constructibles. L'assertion est locale sur \(X\),
+et on peut donc supposer \(X\) affine, donc quasi-compact et quasi-séparé. Alors
+on se réduit au cas où \(F\) et \(G\) sont localement constants par 2.4. (i), et on
+termine en utilisant 2.1 (ii) et l'hypothèse noethérienne sur \(A\). On prouve
+de façon analogue l'assertion (ii) en utilisant 2.1 (iii). L'assertion (iii)
+est immédiate à partir de (i) et (ii).</p>
+<div class="thm proposition" id="IX.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Soient \(X\) <u>un schéma quasi-compact et quasi-séparé</u>, \(F\)
+  <u>un faisceau d'ensembles</u> (resp. <u>de \(A\)-modules). Pour que</u> \(F\) <u>soit constructible,</u>
+  <u>il faut et il suffit qu'il soit isomorphe au conoyau d'un couple de morphismes</u>
+  \(H \rightrightarrows G\), <u>où</u> \(H\) <u>et</u> \(G\) <u>sont des faisceaux d'ensembles représentables par des</u>
+  <u>schémas étales de présentation finie sur</u> \(X\) (resp. <u>que</u> \(F\) <u>soit isomorphe</u>
+  <u>au conoyau d'un homomorphisme</u> \(A_{V,X} \longrightarrow A_{U,X}\), <u>où</u> \(U\) <u>et</u> \(V\) <u>sont deux schémas</u>
+  <u>étales de présentation finie sur</u> \(X\)).</p></div>
+</div>
+<p>La suffisance résulte facilement de 2.6 (ibis).</p>
+<p>Supposons que \(F\) soit un faisceau d'ensembles constructibles.
+Utilisant l'existence des sommes infinies dans le site étale sur \(X\), on voit
+que l'on peut trouver un épimorphisme \(G \to F\), avec \(G\) représentable par un
+schéma étale sur \(X\), que l'on peut de plus supposer somme de schémas affines
+\(G_i\) (\(i \in I\)), donc séparé sur \(S\). Pour toute partie finie \(J\) de l'ensemble d'in-
+dices \(I\), soit \(G_J\) la somme des \(G_i\) pour \(i \in J\), \(F_J\) son image dans \(F\).
+Comme \(G_J\) et \(F\) sont constructibles, il en est de même de \(F_J\) (2.6 (ibis)),
+donc l'ensemble \(X_J\) des \(x \in X\) tels que les fibres de \(F\) et \(F_J\) en un point
+géométrique de \(X\) sur \(x\) soient égales, est localement constructible 2.4
+(iv). Comme la famille des \(X_J\) est croissante et de réunion \(X\), et que \(X\)
+est quasi-compact, l'un des \(X_J\) est égal à \(X\) (EGA IV 1.9.9). Cela montre,
+quitte à remplacer \(G\) par \(G_J\), que l'on peut supposer \(G\) affine, donc séparé
+sur \(S\), et quasi-compact sur \(X\) puisque \(X\) est quasi-séparé (EGA IV 1.2.4).
+Soit alors \(H = G \times_X G\). C'est un sous-faisceau de \(G \times_S G\) qui est représentable,
+donc est lui-même représentable (VIII 6.1). Comme \(G\) est de plus constructible
+(2.6 (ibis)), il résulte encore de l'argument précédent qu'il est quasi-compact,
+donc (étant séparé sur \(X\)) de présentation finie sur \(X\). Cela prouve la pre-
+mière assertion de 2.7, et la deuxième se prouve par la même méthode
+(NB il n'est pas nécessaire que \(A\) soit noethérien). Signalons en passant que
+la démonstration prouve aussi le corollaire suivant :</p>
+<div class="thm thm-plain corollary" id="IX.2.7.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7.1</span></div>
+  <div class="thm-body"><p>Soient \(X\) un schéma, \(F\) un schéma étale sur \(X\).
+  Pour que le faisceau étale correspondant sur \(X\) soit constructible, il faut et
+  il suffit que \(F\) soit de présentation finie sur \(X\).</p></div>
+</div>
+<p>La proposition 2.7 nous sera surtout utile ici pour déduire certaines
+propriétés de passage à la limite pour les faisceaux constructibles :</p>
+<div class="thm thm-plain corollary" id="IX.2.7.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7.2</span></div>
+  <div class="thm-body"><p>Soit \(X\) un schéma quasi-compact et quasi-séparé. Alors
+  tout faisceau d'ensembles (resp. de ind-\(p\)-groupes, resp. de \(A\)-modules) sur \(X\)
+  est limite inductive d'un système inductif filtrant de faisceaux d'ensembles
+  (resp. ...) constructibles.</p></div>
+</div>
+<p>Si \(F\) est un faisceau d'ensembles, reprenons les notations de la
+démonstration de 2.7, et soit \(L\) l'ensemble des couples \((J, H')\), où \(J\) est
+une partie finie de \(I\) et \(H'\) une partie ouverte quasi-compacte de \(H_J = G_J \times_F G_J\).
+On ordonne \(L\) de la façon évidente, et on constate que, puisque \(F\) est limite
+des \(F_J\), et que chaque \(F_J\) est limite de \(\operatorname{Coker}(H' \rightrightarrows G_J)\) pour les ouverts
+quasi-compacts \(H'\) de \(H_J\), que \(F\) est limite inductive du système inductif des
+\(F_\ell = \operatorname{Coker}(H' \rightrightarrows F_J)\) pour \(\ell = (H', J) \in L\), d'où le cas ensembliste. Le cas
+des faisceaux de \(A\)-modules se traite essentiellement de la même façon, en com-
+mençant par représenter \(F\) comme conoyau d'un homomorphisme \(A_{V,X} \longrightarrow A_{U,X}\),
+avec \(U, V\) schémas étales et séparés sur \(X\). Le cas des ind-\(p\)-groupes
+demande un peu plus d'attention. Reprenant les notations précédentes, nous dé-
+signons par \(L(G_J)\) le faisceau en groupes libre engendré par le faisceau d'en-
+sembles \(G_J\), par \(N_J\) le noyau de l'homomorphisme \(L(G_J) \to F\) déduit de
+\(G_J \to F\), par \(L\) l'ensemble des couples \((J, N')\), où \(N'\) est un sous-faisceau
+d'ensembles de \(N_J\) qui est "quasi-compact" i.e. tel qu'il existe un épimorphisme
+\(P \to N'\), avec \(P\) représentable par un \(X\)-schéma quasi-compact. On ordonne \(L\)
+en déclarant que \((J, N')\) est plus petit que \((J_1, N'_1)\) si \(J \subset J_1\) et si
+l'homomorphisme canonique \(L(G_J) \to L(G_{J_1})\) applique \(N'\) dans \(N'_1\). Il est
+immédiat que \(L\) est filtrant, et que l'on obtient un système inductif de faisceaux
+en groupes \(F_\ell\), indexé par \(L\), en prenant, pour \(\ell = (J, N')\), \(F_\ell = \) faisceau
+en groupes quotient de \(L(G_J)\) par le sous-faisceau en groupes invariant engendré
+par \(N'\). Il est immédiat de plus que \(F\) est isomorphe à la limite inductive
+des \(F_\ell\), et il reste à prouver qu'il existe une partie \(L'\) de \(L\), cofinale dans
+\(L\), telle que pour \(\ell \in L'\), \(F_\ell\) soit un faisceau en \(p\)-groupes constructible.
+Pour ceci, il suffit de prouver que pour tout \(J\), on peut trouver un sous-
+faisceau d'ensembles \(N'\) de \(N_J\) qui soit quasi-compact, contienne un sous-
+faisceau d'ensembles quasi-compact donné \(N'_0\), et soit tel que le \(F_\ell\) corres-
+pondant soit un faisceau en \(p\)-groupes constructible. Notons d'abord qu'il suf-
+fit, pour ceci, que les fibres de \(F_\ell\) soient des \(p\)-groupes finis : alors \(F_\ell\)
+sera automatiquement constructible, comme le lecteur vérifiera sans peine.
+D'autre part, le lecteur pourra vérifier également que l'ensemble \(X_{N'}\) des
+points \(x\) de \(X\) tels que la fibre de \(F_\ell\) en un point géométrique au-dessus de
+\(x\) soit un \(p\)-groupe fini est localement constructible. De plus, les parties
+\(X_{N'}\) de \(X\) sont fonction croissante de \(N'\), enfin leur réunion est \(X\) tout
+entier : ce dernier point résulte du fait que la limite inductive des \(F_\ell\),
+pour \(\ell = (N', J)\) avec \(J\) fixé, est le sous-faisceau en groupes \(F_J\) de \(F\)
+engendré par le sous-faisceau d'ensembles \(G_J\), et \(F_J\) est à fibres des \(p\)-groupes finis.
+D'autre part, dans un groupe libre à un nombre fini de générateurs, tout sous-groupe d'indice fini est un sous-groupe
+libre à un nombre fini de générateurs, donc s'il est représenté comme réunion
+filtrante de ses parties finies, l'une de celles-ci engendre tout le sous-groupe.
+De là résulte aisément que la réunion des \(X_{N'}\) est bien \(X\). Utilisant à nouveau
+(EGA IV 1.9.9) on trouve que un des \(X_{N'}\) est égal à \(X\), ce qui achève la démons-
+tration de 2.7.2.</p>
+<h3 id="IX.2.7.2.1">2.7.2.1</h3>
+<p>Notons que la démonstration un peu pénible du cas des schémas en grou-
+pes met en évidence le manque d'un sorite commode pour les conditions de cons-
+tructibilité pour des faisceaux en groupes à fibres pas nécessairement finies;
+nous nous en excusons auprès du lecteur en l'invitant au besoin à combler cette
+lacune par ses propres moyens, et lui signalons en guise de consolation que dans
+2.9 (iii) nous obtenons une démonstration plus simple lorsque \(X\) est noethérien.</p>
+<div class="thm thm-plain corollary" id="IX.2.7.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7.3</span></div>
+  <div class="thm-body"><p>Soient \(X\) un schéma quasi-compact et quasi-séparé, \(F\) un
+  faisceau d'ensembles (resp. de \(A\)-modules) constructible. Alors le foncteur \(\operatorname{Hom}(F,G)\), où \(G\) est un faisceau d'ensembles (resp. ...)
+  variable, commute aux limites inductives en \(G\). Dans le cas où \(F\) est un fais-
+  ceau de \(A\)-modules, \(A\) étant noethérien, les foncteurs \(\operatorname{Ext}^i(X; F, G)\) en le
+  \(A\)-module \(G\) commutent également aux limites inductives.</p></div>
+</div>
+<p>Ceci résulte de 2.7 et (VII 3.3) par les arguments habituels, qui
+sont laissés au lecteur. De même, la conjonction de 2.7 et des résultats de
+(VII 5) donne aisément :</p>
+<div class="thm thm-plain corollary" id="IX.2.7.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7.4</span></div>
+  <div class="thm-body"><p>Soit \(I\) une catégorie filtrante, \(i \mapsto X_i : I^{\circ} \to (\mathrm{Sch})\) un
+  foncteur qui transforme les flèches en morphismes affines et les objets en des
+  schémas quasi-compacts et quasi-séparés. Pour tout schéma \(Y\), soit
+  \(F_c(Y)\) la catégorie des faisceaux d'ensembles (resp. de ind-\(p\)-groupes, resp. de
+  \(A\)-modules) constructibles sur \(Y\). Alors on a une équivalence de catégories
+  \[
+  F_c(X) \xleftarrow{\ \sim\ } \varprojlim_i F_c(X_i) ,
+  \]
+  où \(X = \varprojlim_i X_i\) (VII 5) et où le deuxième membre désigne la catégorie \(\varprojlim\) de
+  catégories fibrées, définie dans . En particulier, tout faisceau d'ensembles
+  (resp. ...) constructible sur \(X\) est isomorphe à l'image inverse d'un faisceau de
+  même nature sur un des \(X_i\).</p></div>
+</div>
+<div class="thm proposition" id="IX.2.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Soit \(f : X \longrightarrow Y\) <u>un morphisme surjectif et localement de</u>
+  <u>présentation finie, et soit</u> \(F\) <u>un faisceau d'ensembles</u> (resp. ...) <u>sur</u> \(Y\).
+  <u>Alors</u> \(F\) <u>est constructible si et seulement si</u> \(f^*(F)\) <u>l'est.</u></p></div>
+</div>
+<p>Nous utiliserons le</p>
+<div class="thm thm-plain lemma" id="IX.2.8.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.8.1</span></div>
+  <div class="thm-body"><p>Soit \(f : X \longrightarrow Y\) <u>un morphisme surjectif et localement de présenta-</u>
+  <u>tion finie, avec</u> \(Y\) <u>quasi-compact et quasi-séparé. Alors il existe une partition</u>
+  <u>finie de</u> \(Y\) <u>en des sous-schémas</u> \(Y_i\) <u>de présentation finie sur</u> \(Y\) (<u>en</u>
+  <u>particulier chaque</u> \(Y_i\) <u>est constructible dans</u> \(X\)) <u>et pour tout</u> \(i\), <u>des morphismes</u>
+  <u>finis surjectifs</u> \(Y''_i \xrightarrow{\ g_i\ } Y'_i \xrightarrow{\ h_i\ } Y_i\), <u>avec</u> \(h_i\) <u>étale et</u> \(g_i\) <u>localement libre</u>
+  <u>(i.e. plat et de présentation finie, en plus de la condition</u> \(g_i\) <u>fini), et radiciel,</u>
+  <u>et enfin un</u> \(Y\)-<u>morphisme</u> \(Y''_i \longrightarrow X\)<sup class="footnote-ref"><a id="IX-fn3ref" href="#IX-fn3">(∗)</a></sup>.</p></div>
+</div>
+<p>Utilisant le fait que \(Y\) est quasi-compact et quasi-séparé, on se ramène
+aisément au cas où \(Y\) est quasi-affine donc séparé (en utilisant un recouvrement
+ouvert affine fini \((U_i)_{1 \leqslant i \leqslant n}\) de \(Y\) et considérant les \(Y_i = U_i - U_i \cap \bigcup_{j &lt; i} U_j\),
+puis au cas \(Y\) affine (par le même argument). Le schéma \(X\) est réunion d'ou-
+verts affines \(X_i\), et l'image \(T_i\) de \(X_i\) dans \(Y\) est constructible (EGA IV
+1.8.4), la réunion des \(T_i\) est \(Y\) puisque \(f\) est surjectif, d'où il s'ensuit
+que \(X\) est réunion d'un nombre fini des \(T_i\) (EGA IV 1.9.9), de sorte que, rem-
+plaçant \(X\) par le schéma somme des \(X_i\) correspondants, on peut supposer \(X\)
+affine. Alors le procédé de passage à la limite standard (EGA IV 8 8.1.2 c))
+nous permet de supposer de plus \(Y\) noethérien. La récurrence noethérienne habituelle,
+et le procédé de passage à la limite (EGA IV 8.1.2 a)) nous ramène au cas où \(Y\)
+est réduit au spectre d'un corps \(k\). Comme alors \(X \neq \emptyset\), il existe un point fermé
+\(x \in X\), qui correspond à une extension finie \(k'\) de \(k\), elle-même extension
+radicielle d'une extension séparable \(k'_s\) de \(k\). On prendra alors
+\(Y' = \operatorname{Spec}(k'_s)\), \(Y'' = \operatorname{Spec}(k')\), ce qui achève la démonstration de 2.8.1.</p>
+<p>La nécessité dans 2.8 étant triviale (2.4 (iii)), prouvons la suffi-
+sance. On est alors ramené, par le lemme précédent, au cas où \(f\) est de la forme
+\(g h\), où \(g\) et \(h\) satisfont aux conditions énoncées pour \(g_i, h_i\) dans le lemme.
+On peut donc supposer successivement, soit que \(f\) est fini radiciel, cas trivial
+par (VIII 1.1), soit que \(f\) est fini étale. Notons d'ailleurs que, utilisant
+l'hypothèse que \(f^*(F)\) est constructible et la définition de la constructibilité,
+nous pouvions supposer (quitte à remplacer \(X\) par un \(X\)-préschéma \(X' \simeq \coprod_i X_i\) de
+présentation finie et à morphisme structural surjectif) que \(f^*(F)\) est déjà loca-
+lement constant. Mais lorsque \(f\) est étale et surjectif, cela implique que \(F\)
+est localement constant. Comme de plus toutes les hypothèses faites sur les fibres de
+\(f^*(F)\) restent valables pour celles de \(F\), \(f\) étant surjectif, il s'ensuit bien
+que \(F\) est constructible, ce qui achève la démonstration de 2.8.</p>
+<div class="thm proposition" id="IX.2.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body">
+  <p>Soient \(X\) <u>un schéma noethérien</u>, \(A\) <u>un anneau noethérien,</u>
+  <u>et</u> \(p\) <u>un ensemble de nombres premiers.</u></p>
+
+  <p>(i) <u>La catégorie des faisceaux d'ensembles</u> (resp. <u>de ind \(p\)-groupes</u>, resp.
+  <u>de \(A\)-modules) sur</u> \(X\) <u>est localement noethérienne, c'est-à-dire, possède un</u>
+  <u>ensemble de générateurs formé d'objets noethériens.</u></p>
+
+  <p>(ii) <u>Un faisceau</u> \(F\) <u>d'ensembles</u> (resp. <u>de ind \(p\)-groupes</u>, resp. <u>de</u>
+  <u>\(A\)-modules) sur</u> \(X\) <u>est constructible si et seulement si il est noethérien.</u>
+  <u>Si</u> \(F\) <u>est un faisceau de \(A\)-modules, alors</u> \(F\) <u>est constructible si et seule-</u>
+  <u>ment si il est quotient d'une somme finie de faisceaux de la forme</u>
+  \(A_{U/X}\), <u>où</u> \(U \longrightarrow X\) <u>est étale et de type fini</u> (notation de IV.2.4 : \(A_{U/X} = A_U\)).</p>
+
+  <p>(iii) <u>Les sous-faisceaux constructibles d'un faisceau</u> \(F\) <u>d'ensembles</u>
+  (resp. ...) <u>forment un système inductif, et</u> \(F\) <u>est limite inductive de ces</u>
+  <u>sous-faisceaux.</u></p>
+  </div>
+</div>
+<p>Démonstration. On laisse l'assertion ensembliste au lecteur. Traitons
+d'abord le cas d'un faisceau de \(A\)-modules. Pour (i) il faut trouver un ensem-
+ble de générateurs dont les éléments sont des objets noethériens. Or les faisceaux
+de la forme \(A_{U/X}\), \(U \longrightarrow X\) étale et de type fini forment un ensemble de généra-
+teurs dont on voit facilement qu'ils sont constructibles, et il suffit
+donc de démontrer le lemme suivant :</p>
+<div class="thm thm-plain lemma" id="IX.2.10">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Soit \(X\) <u>noethérien. Alors tout \(A\)-Module constructible est</u>
+  <u>noethérien.</u></p></div>
+</div>
+<p>Démonstration du lemme.</p>
+<p>Par récurrence noethérienne nous supposons le lemme vrai pour chaque
+sous-schéma \(X'\) de \(X\) distinct de \(X\). Prenons un ouvert non-vide \(X_0\) de \(X\)
+tel que \(F\) induise un faisceau localement constant \(F_0\) sur \(X_0\).</p>
+<p>Soit maintenant \(\{ F_i \}\), \(i \in \mathbb{N}\) une suite croissante de sous-faisceaux
+de \(F_0\). Comme pour un point géométrique \(P\), générique pour une composante irré-
+ductible de \(X_0\), la fibre de \(F_0\) en \(P\) est de type fini, la suite des fibres
+\((F_i)_P\) est stationnaire, et nous pouvons supposer qu'elle est constante. Or soit
+\(Q\) un point géométrique de \(X_0\) spécialisation de \(P\) (VIII 7.2). Puisque \(F_0\) est
+localement constant sur \(X_0\), on voit immédiatement que le morphisme de spéciali-
+sation \(F_{0_Q} \longrightarrow F_{0_P}\) (VIII.7) est bijectif, donc \((F_i)_Q \longrightarrow (F_i)_P\) est <u>injectif</u>
+pour chaque \(i\).</p>
+<p>Soient \(V/X\) étale et \(P\)-ponctué, et \(s_1, \ldots, s_n\) des sections \(\in F_1(V)\)
+qui engendrent \((F_i)_P\). Alors les \(s_i\) engendrent \((F_i)_Q\) pour chaque \(i\) et
+chaque point géométrique \(Q\) spécialisation de \(P\) au-dessus de \(V\). La suite
+de faisceaux \(F_i\) est donc constante dans un voisinage de l'image de \(P\), disons
+dans \(X' \neq \emptyset\). Soit \(Y = X - X'\), il suffit donc de prouver que la suite des \(F_i | Y\)
+est stationnaire, ce qui résulte de l'hypothèse de récurrence noethérienne.</p>
+<p>Les assertions (ii) pour les \(A\)-modules sont maintenant immédiates :
+Comme les \(A_{U/X}\) sont des générateurs noethériens, on a évidemment \(F\) noethérien \(\Longleftrightarrow F\)
+est quotient d'une somme finie de faisceaux \(A_{U/X}\). Or \(A_{U/X}\) est constructible,
+et par suite, compte tenu de 2.6, \(F\) noethérien \(\Longrightarrow F\) constructible; l'impli-
+cation inverse étant déjà établie (2.10), cela établit (ii). Enfin, l'assertion
+(iii) pour les \(A\)-modules est une propriété des catégories localement noethériennes
+(cf. [1], Ch. IV).</p>
+<p>Traitons maintenant le cas des ind-\(p\)-groupes. Notons d'abord
+qu'un faisceau de groupes constructible \(F\) est certainement noethérien.
+En effet, puisque les fibres sont finies, on peut employer le même argument
+qu'avec les \(A\)-modules. On va maintenant démontrer l'assertion (iii) directement,
+ce qui impliquera (i) - en effet, cela démontrera que les faisceaux constructibles
+forment un ensemble de générateurs. De plus, un faisceau noethérien quelconque
+sera alors nécessairement constructible, d'où (ii).</p>
+<p>Pour démontrer (iii), il suffit évidemment de démontrer qu'un sous-
+faisceau (en groupes) \(S\) d'un faisceau \(F\) de ind \(p\)-groupes engendré par un nombre
+fini de sections \(s_i \in F(U_i)\), \(U_i \longrightarrow X\) étale de type fini, est constructible<sup class="footnote-ref"><a id="IX-fn4ref" href="#IX-fn4">(∗)</a></sup>.</p>
+<p>(Puisqu'un faisceau constructible est noethérien, il est engendré par un nombre
+fini de sections.) Par récurrence noethérienne, on peut supposer que c'est vrai
+pour chaque sous-schéma fermé \(Y\) de \(X\), distinct de \(X\). Or la notion de sous-
+faisceau engendré par des sections commute avec l'image inverse de faisceaux; en
+effet, soit \(L_{U/X}\) le faisceau qui représente le foncteur \(F \longmapsto F(U)\) dans la
+catégorie des groupes. Alors si \(f : Y \longrightarrow X\), on a \(f^*(L_{U/X}) = L_{U \times_X Y/Y}\). Comme
+\(S\) est l'image de la somme des \(L_{U_i/X}\), et comme \(f^*\) commute aux sommes, il est
+clair que \(f^* S\) est le sous-faisceau de \(f^* F\) engendré par les sections \(f^*(S_i)\).</p>
+<p>On peut donc supposer que \(S\) induit un faisceau constructible sur
+chaque fermé \(Y\) distinct de \(X\), et il suffit ainsi (2.4 (i)) de démontrer que \(S\)
+induit un faisceau constructible sur un ouvert non-vide convenable de \(X\).
+En remplaçant \(X\) par un ouvert assez petit, on peut supposer que chaque \(U_i\) est
+un revêtement étale de \(X\). Il suffit de démontrer qu'alors \(S\) est localement
+constant, à fibres finies sur un ouvert non vide convenable. C'est une assertion
+locale sur \(X\) pour la topologie étale, et on peut donc supposer chaque \(U_i\)
+est complètement décomposé, disons \(U_i = \coprod_{n_i} X\) (somme de \(n_i\) copies de \(X\)).
+Soient \(s_{ij}\) (\(j = 1, \ldots, n_i\)) les sections de \(F(X)\) telles que \(s_i\) \((s_{i1}, \ldots, s_{in_i})\).
+Evidemment, \(S\) n'est autre que le sous-faisceau de \(F\) engendré par les
+\(s_{ij} \in F(X)\). Comme \(F(X)\) est un ind \(p\)-groupe (1.5) les \(s_{ij}\) engendrent un
+sous-groupe fini 1.3. Donc on peut supposer que l'ensemble des \(s_i\) est un sous-
+groupe fini de \(F(X)\), mais alors \(S\) est identique au faisceau d'ensembles engendré
+par les \(s_i\), qui est constructible en vertu de 2.6 (i) comme faisceau d'ensembles,
+donc comme faisceau de groupes, cqfd.</p>
+<p>Dans les deux propositions suivantes, nous donnons des critères pour
+qu'un faisceau soit localement constant, ou constructible, en utilisant les homo-
+morphismes de spécialisation (VIII 7.7).</p>
+<div class="thm proposition" id="IX.2.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Soient \(X\) <u>un schéma</u>, \(F\) <u>un faisceau d'ensembles</u>
+  (resp. <u>de groupes ind-finis</u>, resp. <u>de \(A\)-modules) constructible; dans le cas</u>
+  <u>ensembliste, on suppose de plus</u> \(F\) <u>à fibres finies. Soient</u> \(x \in X\), \(\bar{x}\) <u>un point</u>
+  <u>géométrique sur</u> \(x\). <u>Pour que</u> \(F\) <u>soit localement constant au voisinage de</u> \(x\),
+  <u>il faut et il suffit que pour tout point géométrique</u> \(\bar{x}'\) <u>générisation de</u> \(\bar{x}\), <u>et</u>
+  <u>toute flèche de spécialisation</u> \(\bar{x}' \to \bar{x}\) (VIII 7.2), <u>l'homomorphisme de spécia-</u>
+  <u>lisation</u> (VIII 7.7) \(F_{\bar{x}} \to F_{\bar{x}'}\), <u>soit un isomorphisme.</u></p></div>
+</div>
+<p>Le cas d'un faisceau en groupes étant un cas particulier de celui d'un
+faisceau d'ensembles, nous nous contentons de traiter celui-ci; le cas d'un fais-
+ceau de modules se traite de façon essentiellement identique. La nécessité de la
+condition étant triviale, nous nous bornons à établir la suffisance. Comme la fibre
+\(I = F_{\bar{x}}\) est finie, quitte à remplacer \(X\) par un schéma \(X'\) étale sur \(X\) conve-
+nable, on peut supposer que l'on peut trouver un homomorphisme \(u : I_X \longrightarrow F\) du
+faisceau constant \(I_X\) dans \(F\), induisant un isomorphisme pour les fibres en \(\bar{x}\).
+Utilisant la constructibilité des deux faisceaux, et 2.6, on voit aisément que
+l'ensemble \(Z\) des points \(z\) de \(X\) tels que l'homomorphisme induit sur les fibres
+en un point géométrique \(\bar{z}\) sur \(z\) soit bijective, est une partie localement
+constructible de \(X\). L'hypothèse implique aussitôt qu'elle contient les géné-
+risations de \(x\), donc (EGA IV 1.10.1) c'est un voisinage de \(x\), ce qui prouve
+que \(F\) est localement constant (en l'occurrence, même constant) au voisinage de
+\(x\), cqfd.</p>
+<div class="thm thm-plain definition" id="IX.2.12">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.12</span><sup class="footnote-ref"><a id="IX-fn5ref" href="#IX-fn5">(∗)</a></sup></div>
+  <div class="thm-body"><p>Un schéma \(X\) est dit <u>connexe par arcs</u> si pour tout
+  couple \(P, Q\) <u>de points géométriques de</u> \(X\), <u>il existe des points géométriques</u>
+  \(P = P_0, \ldots, P_n\); \(Q_1, \ldots, Q_n = Q\) <u>et des spécialisations</u> (VIII 7.2) \(P_i \longrightarrow Q_i\) <u>et</u>
+  \(P_{i-1} \longrightarrow Q_i\) (\(i = 1, \ldots, n\)). <u>On dit que</u> \(X\) <u>est localement connexe par arcs</u> (<u>pour</u>
+  <u>la topologie étale) si pour chaque</u> \(U \longrightarrow X\) <u>étale il existe un recouvrement</u>
+  <u>étale</u> \(\{ U_i \longrightarrow U \}\) <u>de</u> \(U\) <u>tel que</u> \(U_i\) <u>est connexe par arcs pour chaque</u> \(i\).</p></div>
+</div>
+<p>On vérifie immédiatement qu'un préschéma localement noethérien est
+localement connexe par arcs.</p>
+<div class="thm proposition" id="IX.2.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Soit</u> \(X\) <u>localement connexe par arcs et soit</u> \(F\) <u>un faisceau d'ensembles</u>
+  (resp. <u>de groupes</u>, resp. <u>de \(A\)-modules) sur</u> \(X\). <u>Supposons que les fibres de</u> \(F\)
+  <u>sont finies</u> (resp. <u>finies</u>, resp. <u>de présentation finie). Alors</u> \(F\) <u>est</u>
+  <u>localement constant si et seulement si pour toute spécialisation</u> \(P \longrightarrow Q\)
+  <u>de points géométriques, le morphisme de spécialisation</u> (VIII 7.7)
+  \(F_Q \longrightarrow F_P\) <u>est bijectif.</u></p>
+
+  <p>(ii) <u>Supposons que</u> \(X\) <u>soit localement noethérien et que les fibres de</u> \(F\)
+  <u>soient finies</u> (resp. <u>finies</u>, resp. <u>de présentation finie). Alors, si pour toute</u>
+  <u>spécialisation</u> \(P \longrightarrow Q\), <u>le morphisme de spécialisation</u> \(F_Q \longrightarrow F_P\) <u>est injec-</u>
+  <u>tif</u>, \(F\) <u>est constructible.</u></p>
+
+  <p>(iii) <u>Supposons que</u> \(X\) <u>soit localement noethérien et que les fibres du</u>
+  <u>faisceau d'ensembles</u> \(F\) <u>soient finies. Soit</u> \(c : X \longrightarrow \mathbb{N}\) <u>la fonction qui à</u>
+  \(x \in X\) <u>associe le nombre d'éléments de la fibre</u> \(F_{\bar{x}}\) <u>de</u> \(F\) <u>en un point géomé-</u>
+  <u>trique</u> \(\bar{x}\) <u>au-dessus de</u> \(x\). <u>Alors</u> \(F\) <u>est constructible si et seulement si</u> \(c\)
+  <u>est une fonction constructible, i.e., si et seulement si</u> \(c^{-1}(n)\) <u>est construc-</u>
+  <u>tible pour chaque</u> \(n \in \mathbb{N}\).</p>
+  </div>
+</div>
+<p>Démonstration. (i) Soit \(P\) un point géométrique de \(X\).
+On va trouver un voisinage étale de \(P\), c'est-à-dire, un \(U \longrightarrow X\) étale
+\(P\)-ponctué, tel que \(F\) devienne constant sur \(U\). Soit \(V'\) un voisinage étale de
+\(P\) tel que \(F(V) \longrightarrow F_P\) soit surjectif. Un tel \(V'\) existe d'après l'hypothèse
+de finitude. Soit \(U \longrightarrow V'\) un voisinage étale de \(P\) dans \(V'\), tel que \(U\)
+soit connexe par arcs. Alors \(F(U) \longrightarrow F_P\) est encore surjectif. Choisissons
+un sous-ensemble \(S \subset F(U)\) qui s'envoie bijectivement sur \(F_P\). Si \(F\) est un
+faisceau de groupes (resp. de \(A\)-modules), on voit facilement qu'on peut, en chan-
+geant au besoin \(U\), trouver un tel ensemble qui soit de plus un sous-groupe
+(resp. sous-module) de \(F(U)\). On déduit un morphisme \(S_U \longrightarrow F | U\), où \(S_U\) est
+le faisceau constant à valeur \(S\). On a
+\[
+(S_U)_P \xrightarrow{\ \sim\ } F_P .
+\]</p>
+<p>Puisque chaque morphisme de spécialisation sur les fibres de \(F\) (resp. \(S_U\)) est
+bijectif, et puisque \(U\) est connexe par arc, il s'ensuit que \(S_U \xrightarrow{\sim} F | U\), d'où le
+résultat.</p>
+<p>(ii) L'assertion est locale, et on peut donc supposer \(X\) noethérien.
+Soit \(P\) un point géométrique au-dessus d'un point maximal de \(X\). Il existe
+un voisinage étale irréductible, donc connexe par arcs, \(U \longrightarrow X\) de \(P\) tel
+que \(F(U)\) s'envoie surjectivement sur \(F_P\). Il s'envoie alors surjectivement
+sur \(F_Q\) pour chaque point géométrique \(Q\) de \(V\), ou ce qui revient au même,
+pour chaque point géométrique de l'image \(U\) de \(V\) dans \(X\), car un tel point
+est spécialisation de \(P\) et \(F_Q \longrightarrow F_P\) est injectif. Donc chaque morphisme de
+spécialisation dans \(U\) est bijectif, donc \(F | U\) est localement constant. Par
+récurrence noethérienne on peut supposer que \(F | X - U\) est constructible, d'où
+le résultat.</p>
+<p>(iii) Il suffit évidemment de traiter le cas où la fonction \(c\) est cons-
+tante. Soit \(V \longrightarrow X\) un voisinage étale d'un point géométrique \(P\) au-dessus
+d'un point maximal de \(X\), tel que \(F(V)\) s'envoie surjectivement sur \(F_P\).
+Soit \(S\) un sous-ensemble de \(F(V)\) tel que \(S \xrightarrow{\sim} F_P\). Alors on a, pour le
+faisceau constant \(S_V\) et pour chaque spécialisation \(P \longrightarrow Q\) de points géomé-
+triques, un diagramme commutatif
+\[
+\xymatrix{
+(S_V)_P \ar[r]^-{\sim} &amp; F_P \\
+(S_V)_Q \ar[u] \ar[r] &amp; F_Q \ar[u]
+}
+\]
+Comme \(c(F_Q) = c(F_P)\), la flèche \(F_Q \longrightarrow F_P\) est bijective, donc \(F\) est locale-
+ment constant dans un voisinage de \(P\) d'après (i). Par récurrence noethé-
+rienne, on a gagné.</p>
+<p>Le résultat (ii) suivant aura une utilité technique dans la suite;
+il permettra de réduire certaines vérifications au cas d'un faisceau constant.</p>
+<div class="thm proposition" id="IX.2.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body">
+  <p>Soit \(X\) <u>un schéma.</u></p>
+
+  <p>(i) <u>Pour tout morphisme fini et de présentation finie</u> \(f : X' \to X\), <u>et</u>
+  <u>tout faisceau d'ensembles</u> (resp. <u>de groupes ind-finis</u>, resp. <u>de \(A\)-modules)</u>
+  <u>constructible sur</u> \(X'\), \(f_*(F)\) <u>est constructible.</u></p>
+
+  <p>(ii) <u>Supposons</u> \(X\) <u>quasi-compact et quasi-séparé, et soit</u> \(F\) <u>un faisceau</u>
+  <u>d'ensembles</u> (resp. ...) <u>constructible sur</u> \(X\). <u>Alors on peut trouver une famille</u>
+  <u>finie</u> \((p_i : X'_i \longrightarrow X)\) <u>de morphismes finis, pour tout</u> \(i\), <u>un faisceau d'en-</u>
+  <u>sembles</u> (resp. ...) <u>constructible constant</u> \(C_i\) <u>sur</u> \(X'_i\), <u>et un monomorphisme</u>
+  \[
+  F \hookrightarrow \prod_i p_{i*}(C_i) .
+  \]</p>
+  </div>
+</div>
+<p>Prouvons d'abord (i). Par définition, on peut supposer \(X\) affine,
+et utilisant alors 2.7.4, le procédé de passage à la limite standard nous
+ramène au cas où \(X\) est noethérien. Un nouveau passage à la limite, utilisant
+encore 2.7.4, et de plus 2.4. (v), nous ramène au cas où \(X\) est le spec-
+tre d'un corps. Alors la conclusion se réduit à l'assertion correspondante sur
+la fibre de \(f_*(F)\) en un point géométrique sur \(X\), laquelle résulte immédiate-
+ment de (VIII 5.5, 5.8).</p>
+<p>Prouvons (ii). En vertu de 2.4 (i), il existe une partition de \(X\)
+en sous-schémas \(Y_i\), avec des morphismes d'inclusion \(u_i : Y_i \longrightarrow X\) de
+présentation finie, tels que la restriction \(F_i\) de \(F\) à chaque \(Y_i\) soit un
+faisceau localement constant. Il est alors immédiat que les homomorphismes cano-
+niques \(F \longrightarrow u_{i*}(F_i)\) définissent un homomorphisme \(F \longrightarrow \prod_i u_{i*}(F_i)\) qui est
+un monomorphisme.</p>
+<p>On pouvait même s'arranger dans la construction précédente pour que
+chaque \(F_i\) soit, non seulement localement constant, mais de plus <u>isotrivial</u>,
+i.e. qu'il existe un morphisme étale <u>fini</u> surjectif \(q_i : Y'_i \longrightarrow Y_i\) tel que
+\(q_i^*(F_i)\) soit un faisceau constant sur \(Y'_i\), soit \(C_{i\,Y'_i}\). Cela résulte par
+exemple aisément de la définition de 2.8.1 et de (VIII 1.1). D'autre part,
+il résulte du "Main Theorem" sous la forme (EGA IV 8.12.6) qu'il existe un
+morphisme fini \(p_i : Z_i \longrightarrow X\) et une immersion ouverte \(v_i : Y'_i \longrightarrow Z_i\) de
+\(X\)-schémas.</p>
+<p>Comme \(F_i\) se plonge dans \(q_{i*}(q_i^*(F_i)) = q_{i*}(C_{i\,Y'_i})\), \(F\) se plonge dans le produit des
+\(u_{i*}(q_{i*}(C_{i\,Y'_i})) = p_{i*}(v_{i*}(C_{i\,Y'_i}))\). Si tout \(Z_i\) est normal, alors le lemme
+\((2.14.1)\) ci-dessous implique que \(v_{i*}(C_{i\,Y'_i}) \xrightarrow{\sim} C_{i\,Z_i}\), donc \(F\) se plonge
+dans le produit des \(p_{i*}(C_{i\,Z_i})\), et on a terminé. Dans le cas général, intro-
+duisons le normalisé \(\overline{Z}_i\) de \(Z_i\), l'image inverse \(\overline{Y}'_i\) de \(Y'_i\) dans \(\overline{Z}_i\),
+l'immersion \(\overline{v}_i : \overline{Y}'_i \longrightarrow \overline{Z}_i\). On voit aussitôt que \(\overline{Y}'_i\) contient les points
+maximaux de \(\overline{Z}_i\), donc est dense dans \(\overline{Z}_i\). Si \(r_i : \overline{Z}_i \to Z_i\) et \(s_i : \overline{Y}'_i \to Y'_i\)
+sont les projections, comme cette dernière est surjective, il s'ensuit que
+\(C_{i\,Y'_i}\) se plonge dans \(s_{i*}(C_{i\,\overline{Y}'_i})\), donc \(v_{i*}(C_{i\,Y'_i})\) se plonge dans
+\(v_{i*}(s_{i*}(C_{i\,\overline{Y}'_i})) = r_{i*}(\overline{v}_{i*}(C_{i\,\overline{Y}'_i}))\), qui est isomorphe à \(r_{i*}(C_{i\,\overline{Z}_i})\) en vertu
+de \((2.14.1)\) ci-dessous. Donc \(F\) se plonge dans le produit des
+\(p_{i*}(r_{i*}(C_{i\,\overline{Z}_i})) = t_{i*}(C_{i\,\overline{Z}_i})\), où \(t_i = p_i r_i\) est la projection canonique \(\overline{Z}_i \to X\).
+Lorsque ce morphisme est fini pour tout \(i\), on a donc terminé. Dans le cas
+général, on peut dire seulement que \(\overline{Z}_i\) est <u>entier</u> sur \(X\), donc de la forme
+\(\operatorname{Spec}(A_i)\), où \(A_i\) est un faisceau quasi-cohérent de \(\mathcal{O}_X\)-Algèbres, qui est
+entier sur \(\mathcal{O}_X\). Utilisant (EGA IV 1.7.7), on voit que \(A_i\) est limite induc-
+tive de ses sous-Algèbres \(A_{i,j}\) finies sur \(X\), donc \(\overline{Z}_i\) est limite projective
+(VII 5) des préschémas \(Z_{i\,j} = \operatorname{Spec}(A_{ij})\), finies sur \(X\). Appliquant (VII 5.11),
+on trouve que \(t_{i*}(C_{i\,\overline{Z}_i})\) est limite inductive des \(t_{ij*}(C_{i\,Z_{ij}})\) où
+\(t_{ij} : Z_{ij} \to X\) est la projection canonique. En vertu de (2.7.3), l'homomor-
+phisme \(F \longrightarrow t_{i*}(C_{i\,\overline{Z}_i})\) se factorise donc par un homomorphisme
+\(F \longrightarrow t_{ij*}(C_{i\,Z_{ij}})\), pour un \(j = j(i)\) convenable. On pose maintenant
+\(X'_i = Z_{i,j(i)}\), et on trouve un plongement comme annoncé dans 2.14.</p>
+<p>Il reste à prouver le</p>
+<div class="thm thm-plain lemma" id="IX.2.14.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.14.1</span></div>
+  <div class="thm-body"><p>Soient \(X\) <u>un schéma géométriquement unibranche</u> (par exemple
+  <u>normal</u>), \(i : U \longrightarrow X\) <u>une immersion ouverte quasi-compacte. Alors l'adhérence</u>
+  \(Z\) <u>de</u> \(U\), <u>munie de la structure réduite induite, est également géométriquement</u>
+  <u>unibranche, plus précisément, pour tout</u> \(z \in Z\), <u>on a</u> \(\mathcal{O}_{Z,z} \xleftarrow{\sim} \mathcal{O}_{X_{\text{red}},z}\).
+  <u>Supposons d'autre part</u> \(i\) <u>dominant, et soit</u> \(C\) <u>un ensemble</u>, \(C_U\) <u>le faisceau</u>
+  <u>constant sur</u> \(U\) <u>défini par</u> \(C\). <u>Alors l'homomorphisme naturel</u> \(C_U \longrightarrow i_*(C_U)\)
+  <u>est un isomorphisme. Mêmes conclusions si on remplace l'immersion ouverte</u> \(i\)
+  <u>par une inclusion</u> \(i : x \to X\), <u>où</u> \(x\) <u>est un point maximal de</u> \(X\).</p></div>
+</div>
+<p>Utilisant (EGA IV 2.3.11), on est ramené pour la première assertion
+au cas où \(X\) est local, de point fermé \(z\), mais alors \(X_{\text{red}}\) est intègre et \(U\)
+non vide, donc \(Z = X_{\text{red}}\) et l'assertion est évidente (il suffisait donc, au
+lieu de \(X\) géométriquement unibranche, de supposer ici que les anneaux locaux
+de \(X_{\text{red}}\) sont intègres). Pour la deuxième assertion, regardant fibre par fibre,
+on se ramène grâce à (VIII 5.3) et loc. cit. au cas où \(X\) est strictement
+local, et à prouver alors que \(H^0(X, C_X) \longrightarrow H^0(U, C_U)\) est bijectif. Or ici
+encore, \(X\) est irréductible, et \(U\) en est un ouvert non vide donc irré-
+ductible, et les deux membres de l'application précédente s'identifient à \(C\),
+d'où la conclusion voulue. (On a utilisé ici la notion "géométriquement
+unibranche" sous la forme de (EGA IV 18.8.14), comme signifiant que les an-
+neaux localisés stricts de \(X_{\text{red}}\) sont intègres. Le cas de l'inclusion d'un
+point maximal (énoncé ici pour la commodité de références futures) se traite
+exactement de la même façon.</p>
+<div class="thm thm-plain remark" id="IX.2.14.2">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">2.14.2</span></div>
+  <div class="thm-body"><p>Lorsque \(X\) est noethérien, la démonstration donnée (ou une
+  déduction immédiate) montre que dans 2.14 (ii), on peut supposer les \(X'_i\) intè-
+  gres; si de plus on suppose \(X\) universellement japonais, i.e. les anneaux
+  de ses ouverts affines universellement japonais (EGA \(\mathrm{O_{IV}}\) 23.1.1, IV 7.7.2),
+  on peut de plus supposer les \(X'_i\) normaux.</p></div>
+</div>
+<section id="footnotes"><ol><li id="IX-fn2"><p>(∗) Lorsque \(A\) n'est pas supposé noethérien, il est préférable, pour les besoins de l'Algèbre Homologique, d'exiger ici, au lieu de la seule présentation finie pour le \(A\)-module \(M\), qu'il ait une résolution gauche par des \(A\)-modules libres de type fini. La notion introduite dans (2.3) devrait alors prendre le nom : \(F\) est 1-constructible, (plus généralement, on définirait de façon évidente la \(n\)-constructibilité, pour tout entier \(n \geqslant 0\)). Nous allons provisoirement pour le présent exposé garder la terminologie sous la forme (2.3), qui est surtout raisonnable dans le cas où \(A\) est noethérien, où elle coïncide avec celle qu'on vient de signaler. Comparer SGA 6 I pour des notions de finitude dans des cas non noethériens. </p> <a class="backref" href="#IX-fn2ref">↩</a></li><li id="IX-fn3"><p>(∗) Cet énoncé est aussi donné dans EGA IV 17.16.4. </p> <a class="backref" href="#IX-fn3ref">↩</a></li><li id="IX-fn4"><p>(∗) Rappelons la définition de ce faisceau : soit \(L_{U/X}\) le faisceau qui représente le foncteur \(F \mapsto F(U)\) dans la catégorie des groupes. La section \(s_i \in F(U_i)\) induit un morphisme \(L_{U_i/X} \to F\), et \(S\) est l'image du morphisme somme \(\coprod_i L_{U_i/X} \to F\). C'est le plus petit sous-faisceau qui "contient" les sections \(s_i\). </p> <a class="backref" href="#IX-fn4ref">↩</a></li><li id="IX-fn5"><p>(∗) La terminologie est due à S. Lubkin. </p> <a class="backref" href="#IX-fn5ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IX-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IX-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IX-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 4. Finiteness conditions in a topos obtained by gluing — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VI, 4. Finiteness conditions in a topos obtained by gluing. The present paragraph will no longer be used in the sequel of the Seminar.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/VI-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 4. Finiteness conditions in a topos obtained by gluing — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VI, 4. Finiteness conditions in a topos obtained by gluing. The present paragraph will no longer be used in the sequel of the Seminar.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/VI-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 4. Finiteness conditions in a topos obtained by gluing — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/VI-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/VI-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.4">4. Finiteness conditions in a topos obtained by gluing</h2>
+<p>The present paragraph will no longer be used in the sequel
+of the Seminar.</p>
+<h3 id="VI.4.1">4.1</h3>
+<p>Let \(E\) be a topos, \(U\) an open set of \(E\) (i.e. a subobject of the final
+object of \(E\)), and let us consider the corresponding open and closed subtopoi
+of \(E\) (IV 9)
+\[
+E' = E_{/U} , \quad E'' = E_{\complement U} .
+\]
+We shall denote by
+\[
+j : E' \to E , \quad i : E'' \to E
+\]
+the canonical morphisms of topoi. Recall (3.4) that for \(j\)
+to be a quasi-compact (resp. coherent) morphism of topoi, it is necessary
+and sufficient that the inclusion
+\[
+j : U \to e
+\]
+of \(U\) into the final object of \(E\) (an inclusion that we shall also denote by \(j\))
+be a quasi-compact (resp. coherent) morphism in \(E\); on the other hand,
+\(j : E' \to E\) is always quasi-separated (for \(j : U \to e\) is (1.8.1)).
+We propose to give criteria for the topos \(E''\) to be
+coherent, and for the morphism of topoi \(i: E'' \to E\) to be coherent. Let us note
+first:</p>
+<div class="thm thm-plain proposition" id="VI.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>The notations being those of 4.1, the inclusion
+morphism \(i: E'' \to E\) is quasi-compact, i.e. for every quasi-compact
+object \(X\) of \(E\), the object \(i^*(X)\) of \(E''\) is quasi-compact; moreover,
+if \(X\) is prenoetherian (1.30), \(i^*(X)\) is prenoetherian.</p></div>
+</div>
+<p>This results from definition 1.1 and from the</p>
+<div class="thm thm-plain lemma" id="VI.4.2.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body"><p>The map \(Y \mapsto i^*(Y)\) induces an isomorphism of ordered
+sets between the set of subobjects of \(X\) which contain the
+subobject \(X_U = X \times U\) of \(X\), and the set of subobjects of \(i^*(X)\).</p></div>
+</div>
+<p>Let us note that, \(i_*\) being conservative (since fully faithful)
+and left exact (in particular, commuting with fibre products),
+it follows at once that a morphism \(u: Y \to Z\) in \(E''\) is a monomorphism
+if and only if \(i_*(u) : i_*(Y) \to i_*(Z)\) is. It
+follows at once, identifying (by \(i_*\)) \(E''\) with the full subcategory
+of \(E\) formed of the objects \(Z\) satisfying the equivalent conditions of
+IV 9.7 1), that the subobjects in \(E''\) of the object \(Z\) of \(E''\) are identified
+with the subobjects \(Y\) of \(Z\) in \(E\) which are willing to belong to \(E''\), or,
+what amounts to the same, which contain \(Z_U \xrightarrow{\ \sim\ } U\). Now for \(Z\) of the
+form \(i_* i^*(X) = X_{\complement U}\) given by the amalgamated sum IV (9.5.1),
+\[
+i_* i^* X = X_{\complement U} = X \amalg_{X_U} U ,
+\]
+the datum of a subobject \(Y\) of this latter in \(E\) is equivalent to the datum
+of a pair formed of a subobject \(Y_1\) of \(X\) and a subobject \(Y_2\) of \(U\),
+with the condition that the inverse images of these subobjects in \(X_U\)
+coincide. The condition that \(Y\) contain \(U\) then means that \(Y_2=U\),
+and the remaining condition on \(Y_1\) is that \(Y_1\) contain \(X_U\). This
+thus establishes a bijection between the set of subobjects of \(i^*(X)\)
+in \(E''\), and the set of subobjects of \(X\) which contain \(X_U\). It
+is clear that this is an isomorphism of ordered sets, and that
+the inverse map is indeed the one announced in 3.14.1.</p>
+<div class="thm thm-plain corollary" id="VI.4.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(X\) be an object of \(E\). For \(X\) to be quasi-compact,
+it suffices that \(i^*(X)\) and \(j^*(X)\) be so, and this condition is also
+necessary if \(j: U \to e\) is quasi-compact.</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(Y\) be an object of \(E''\). For \(Y\) to be quasi-compact, it suffices
+that \(i_*(Y)\) be so, and this condition is also necessary if \(U\)
+is quasi-compact.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> a) Sufficiency results from definition 1.1 and from the
+fact that the pair \((i^*,j^*)\) is conservative (IV 9.11 3)). Necessity
+results from the fact that \(i\) and \(j\) are quasi-compact (by virtue of 3.14
+and of the hypothesis that \(j\) is quasi-compact).</p>
+<p>b) Since \(Y \simeq i^* i_*(Y)\), sufficiency results from 4.2. Necessity
+results from sufficiency in a), taking into account that \(i^* i_*(Y) \simeq Y\) and
+\(j^* i_*(Y) \simeq U\).</p>
+<div class="thm thm-plain corollary" id="VI.4.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>Let \(Y\) be an object of \(E''\). If \(U\) is quasi-compact or if
+\(E\) admits a generating family formed of quasi-compact objects, then
+for \(Y\) to be quasi-separated (resp. coherent), it suffices that it be
+so of \(i_*(Y)\). If \(U\) is quasi-separated (resp. coherent) and if \(j: U \to e\)
+is a quasi-compact morphism, then for \(Y\) to be quasi-separated
+(resp. coherent), it is necessary that \(i_*(Y)\) be so.</p></div>
+</div>
+<p>The "resp." case results from the non-"resp." case, taking into account 4.3 b).
+Suppose \(i_*(Y)\) quasi-separated, and let us prove that so is \(Y\),
+under one of the two hypotheses made. It is thus necessary to prove that for
+two quasi-compact objects \(Y'\) and \(Y''\) over \(Y\), the fibre product
+\(Y' \times_Y Y''\) is quasi-compact. When one supposes \(Y\) quasi-compact, one notes
+that it suffices to prove that \(i_*(Y' \times_Y Y'')\) is quasi-compact (4.3 b)),
+which results from the fact that \(i_*(Y')\) and \(i_*(Y'')\) are (4.3 b)), using
+here the quasi-compactness of \(U\)), that \(i_*\) commutes with fibre products, and
+the hypothesis \(i_*(Y)\) quasi-separated. When one supposes that \(E\) admits a
+generating family formed of quasi-compact objects, then \(i_*(Y')\) is
+a filtered inductive limit of its quasi-compact subobjects \(X'_\alpha\), so
+\(Y' \simeq i^* i_*(Y')\) is a filtered inductive limit of the subobjects
+\(i^*(X'_\alpha)\), and since \(Y'\) is quasi-compact, it is equal to one of the \(i^*(X'_\alpha)\).
+Likewise \(Y''\) is of the form \(i^*(X''_\beta)\), where \(X''_\beta\) is a quasi-compact subobject
+of \(i_*(Y'')\). But then \(Y' \times_Y Y'' = i^*(X'_\alpha \times_{i_*(Y)} X''_\beta)\), and since \(X'_\alpha \times_{i_*(Y)} X''_\beta\)
+is quasi-compact by virtue of the hypothesis \(i_*(Y)\) quasi-separated, it
+follows that \(Y' \times_Y Y''\) is so as well by virtue of 4.2.</p>
+<p>Conversely, supposing \(U\) quasi-separated and \(j: U \to e\)
+quasi-compact, let us show that if \(Y\) is quasi-separated, so is
+\(i_*(Y)\), i.e. that for two quasi-compact objects \(X',X''\) over
+\(i_*(Y)\), the fibre product \(X' \times_{i_*(Y)} X''\) is quasi-compact. For this,
+applying 4.3 a), it suffices to prove that its image under \(i^*\) is
+quasi-compact (which results from 4.2 and from the hypothesis that \(Y\) is
+quasi-separated) and that its image under \(j^*\) is quasi-compact; now this
+latter is \(j^*(X') \times j^*(X'')\), and is indeed quasi-compact since \(j^*(X')\)
+and \(j^*(X'')\) are (\(j\) being quasi-compact) and \(U\) is quasi-separated.</p>
+<div class="thm thm-plain corollary" id="VI.4.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>Suppose that \(E\) admits a generating subcategory
+formed of quasi-compact (resp. prenoetherian) objects; then so does
+\(E''\).</p></div>
+</div>
+<p>This results from 4.2 and from the</p>
+<div class="thm thm-plain lemma" id="VI.4.5.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p>If \((X_\alpha)_\alpha\) is a generating family in \(E\), then
+\((i^*(X_\alpha))_\alpha\) is a generating family in \(E''\).</p></div>
+</div>
+<p>This means indeed that the family of functors
+\[
+Y \to \mathrm{Hom}(i^*(X_\alpha),Y)
+\]
+on \(E''\) is conservative; now one has \(\mathrm{Hom}(i^*(X_\alpha),Y) \simeq \mathrm{Hom}(X_\alpha, i_*(Y))\), and
+it suffices to use the fact that the functor \(i_*\) is conservative.</p>
+<div class="thm thm-plain proposition" id="VI.4.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body">
+  <p>The notations are those of 4.1.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>If \(E\) admits a generating family formed of coherent objects,
+so does the closed subtopos \(E''\), and the inclusion
+morphism \(i: E'' \to E\) is coherent.</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that the morphism \(j: U \to e\) in \(E\) is quasi-compact.
+If \(E\) is locally coherent (resp. coherent, resp. quasi-separated,
+resp. locally noetherian, resp. noetherian, resp. locally perfect,
+resp. perfect) so is \(E''\), and the inclusion morphism
+\(i : E'' \to E\) is coherent.</p></li>
+  </ol>
+  </div>
+</div>
+<p>a) The first assertion will result from the second and from 4.5.1.
+In any case, 4.5 implies that \(E''\) admits a generating family formed
+of quasi-compact objects, so 3.2 applies and shows us that it suffices
+to verify that for every coherent object \(X\) of \(E\), the object \(i^*(X)\) of \(E''\)
+is coherent. Using the compatibility of the formation of the topos
+complementary to an open set with localization (IV 9.13 b)), one is
+reduced to the case where \(X\) is the final object of \(E\), hence to proving that the
+final object of \(E''\) is coherent. Now, 4.4 applies, so it suffices to prove
+that \(i_*(e_{E''}) = e_E\) is coherent, which is indeed the case.</p>
+<p>b) Since under each of the hypotheses made in b), \(E\) admits a
+generating family formed of coherent objects, it already results from a)
+that \(i: E'' \to E\) is coherent. Moreover, 4.5.1 then implies that \(E''\)
+admits the full subcategory \(E''_{\mathrm{coh}}\) formed of its coherent objects
+as a generating subcategory. Suppose \(E\) coherent, and let us show
+that \(E''\) is so as well, i.e. (2.4.5) let us show that the subcategory
+\(E''_{\mathrm{coh}}\) of \(E''\) is stable under finite projective limits, knowing that this
+holds for the subcategory \(E_{\mathrm{coh}}\) of \(E\); now this results at once
+from the criterion 4.4 "resp." (which applies, since \(U\) is now coherent,
+\(e\) being so and \(j: U \to e\) being quasi-compact), taking into account that \(i_*\) is
+left exact. By localization, again using IV 9.13 b), one
+concludes that if \(E\) is locally coherent, so is \(E''\).
+If \(E\) is quasi-separated, then \(E''\) is so as well: indeed its final object
+is quasi-separated by virtue of 4.4, that of \(E\) being so, and it remains to
+prove that the product of two quasi-separated objects of \(E''\) is
+quasi-separated (knowing that this holds in \(E''\)), which again results
+from the criterion 4.4 and from the fact that \(i_*\) commutes with products (taking into account
+that the subobject \(U\) of \(e\) is quasi-separated, \(e\) being so, so that
+4.4 applies).</p>
+<p>Since a topos is locally noetherian (resp. noetherian)
+if and only if it is locally coherent (resp. coherent) and
+admits a generating family formed of prenoetherian objects (2.10
+(iii bis)), it results from what precedes and from 4.5 that if \(E\) is
+locally noetherian (resp. noetherian), so is \(E''\).
+Suppose now \(E\) perfect, and let us prove that \(E''\) is. Since one already
+knows that it is coherent, it remains to verify that it satisfies the
+criterion 1.25 (i), i.e. that every object \(Y\) of \(E''\) is a filtered inductive
+limit of coherent objects, knowing that the analogous statement is true
+in \(E\); \(i_*(Y)\) being a filtered inductive limit of coherent objects
+\(X_\alpha\), \(Y \simeq i^* i_*(Y)\) is a filtered inductive limit of the coherent objects
+\(i^*(X_\alpha)\). By localization (IV 9.13 b)) one concludes that if \(E\) is locally
+perfect, so is \(E''\). This completes the proof of 4.6.</p>
+<h3 id="VI.4.6.1">Remark 4.6.1</h3>
+<p>In fact, in 4.6 b) the hypothesis that \(j: U \to e\) be
+quasi-compact is useless, except perhaps in the case "\(E\) quasi-separated".
+It suffices indeed, by virtue of the preceding proof, to see
+that \(E\) coherent implies \(E''\) coherent. Now \(U\) is a filtered inductive limit
+of its quasi-compact subobjects \(U_\alpha\), and one will then verify in 7.
+that then \(E''\) is identified with the projective limit topos (in the sense of 7. )
+of the closed subtopoi \(E''_i\) complementary to the \(E_{/U_i}\), which by virtue of
+4.6 b) are coherent topoi with coherent transition morphisms.
+It then follows that \(E''\) is a coherent topos (7. ).</p>
+<div class="thm thm-plain corollary" id="VI.4.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body">
+  <p>Suppose that the subcategory \(E_{\mathrm{coh}}\) of \(E\) formed of the
+coherent objects is generating, and let \(X\) be an object of \(E\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>For \(X\) to be quasi-separated, it is necessary that \(i^*(X)\) and \(j^*(X)\) be,
+and this condition is also sufficient if \(j: U \to e\) is quasi-compact.</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that \(j: U \to e\) is quasi-compact. Then \(X\) is coherent
+if and only if \(i^*(X)\) and \(j^*(X)\) are.</p></li>
+  <li><span class="item-label">c)</span> <p>Suppose \(E\) coherent and \(j: U \to e\) quasi-compact. Then \(E\) is
+perfect (2.9.1) if and only if \(E'\) and \(E''\) are.</p></li>
+  </ol>
+  </div>
+</div>
+<p>a) It was pointed out in 4.1 that \(j: E' \to E\) is quasi-separated,
+and on the other hand one knows by 4.6 a) that so is \(i\), whence
+necessity. For sufficiency, let \(X'\) and \(X''\) be quasi-compact objects
+over \(X\); it is necessary to prove that \(X' \times_X X''\) is quasi-compact, and for
+this it suffices to prove that its images under \(i^*\) and \(j^*\) are (4.3 a)).
+Since \(i\) and \(j\) are quasi-compact, by virtue of 4.2 and of the hypothesis
+\(j: U \to e\) quasi-compact, the conclusion then results from the fact that
+\(i^*\) and \(j^*\) commute with fibre products, and from the hypothesis that \(i^*(X)\)
+and \(j^*(X)\) are quasi-separated.</p>
+<p>b) Results from the conjunction of a) and of 4.3 a).</p>
+<p>c) Necessity has already been seen (4.6 b)). Sufficiency results
+from the fact that, \(E\) being coherent, \(E'\) and \(E''\) are (4.6 b)), so
+that for one of the topoi considered, the fact that it is perfect means
+that the category of its coherent objects is stable under finite \(\varinjlim\).
+One concludes therefore by b).</p>
+<div class="thm thm-remark exercise" id="VI.4.8">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Solve the following question (whose answer the writer
+confesses to his embarrassment not to know): with the notations of 4.1,
+if \(E\) is quasi-separated (resp. algebraic) is the same true of \(E''\)?</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that \(E\) is equivalent to a topos of the form \(\widehat{C}\), where \(C\)
+is a category equivalent to a category \(\in \mathcal{U}\). Prove directly,
+using 2.17 c) and IV 9.24, that if \(E\) is locally coherent
+(resp. coherent, resp. algebraic, resp. quasi-separated, resp. locally
+noetherian, resp. noetherian) so is \(E''\).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.4.9">4.9</h3>
+<p>Let us keep the notations of 4.1, and recall (IV 9.16) that the
+datum of a situation \((E,U)\), formed by a topos \(E\) and an open set \(U\) of \(E\),
+is essentially equivalent to that of a triple \((E', E'', f)\), where \(E'\) and \(E''\)
+are topoi and where
+\[
+\text{(4.9.1)} \qquad f: E' \to E''
+\]
+is a "gluing functor", i.e. a functor which is <u>left exact</u> and
+<u>accessible</u>; starting from \((E,U)\) as in 4.1, the associated gluing functor
+is given by
+\[
+\text{(4.9.2)} \qquad f = i^* j_* .
+\]
+We propose to express, in terms of the data \(E'\), \(E''\), \(f\),
+the fact that \(E\) be a coherent (resp. perfect) topos and that \(U\) be a
+quasi-compact object, or what amounts to the same, that \(E\) and \(E'\) be
+coherent. We already know that this entails that \(E''\) is likewise
+coherent (4.6 b)), so that the question amounts to the following:
+given two <u>coherent</u> topoi \(E'\) and \(E''\) and a gluing functor
+\(f\) (4.9.1), under what conditions on \(f\) is the glued topos \(E\) coherent
+(resp. perfect)? We know moreover (4.7 c)) that \(E\) is perfect if
+and only if \(E\) is coherent, and \(E'\) and \(E''\) are perfect; hence the
+"resp." case of the problem posed reduces to the non-"resp." case. Let us point out however
+that the solution (4.10) of the latter is prettier if one already supposes
+\(E'\) perfect.</p>
+<h3 id="VI.4.9.3">4.9.3</h3>
+<p>Let us note first that if \(E\) is coherent, then one reconstructs the
+full subcategory \(E_{\mathrm{coh}}\) of \(E\) formed of the objects \(X = (X',X'', u: X'' \to f(X'))\)
+of \(E\) which are coherent, as being the subcategory \(E_0\) of \(E\) formed</p>
+<p>of the \(X\) for which \(X' = j^*(X)\) and \(X'' = i^*(X)\) are coherent (4.7 b)).
+A necessary condition for \(E\) to be coherent is thus that the preceding
+subcategory \(E_0\) be generating. This condition is also
+sufficient, for by virtue of 4.3 a) \(E_0\) is formed of quasi-compact objects,
+and on the other hand it is clear that \(E_0\) is stable under finite projective
+limits, and one concludes by 3.4.5.</p>
+<p>Let us now recall (IV 9.18) that the datum of a gluing
+functor (4.9.1) is equivalent to that of a <u>sheaf</u> on \(E''\), with values
+in \(\mathrm{Pro}(E')^\circ\):
+\[
+\text{(4.9.4)} \qquad G \in \mathrm{Faisc}(E'', \mathrm{Pro}(E')^\circ) , \quad G: (E'')^\circ \to \mathrm{Pro}(E')^\circ ,
+\]
+or what amounts to the same, to that of a functor \(g = G^\circ\),
+\[
+\text{(4.9.5)} \qquad g: E'' \to \mathrm{Pro}(E')
+\]
+which <u>commutes with inductive limits</u>. If \(C\) is a generating subcategory
+of \(E''\), which one equips with the induced topology, one knows (II 6.10)
+that the datum of \(G\) is also equivalent (up to unique isomorphism) to that
+of a sheaf on \(C\) with values in \(\mathrm{Pro}(E')^\circ\)
+\[
+\text{(4.9.6)} \qquad G_C \in \mathrm{Faisc}(C,\mathrm{Pro}(E')^\circ) , \quad G_C : C^\circ \to \mathrm{Pro}(E')^\circ ,
+\]
+or, what amounts to the same, to that of a functor \(g_C = G_C^\circ\),
+\[
+\text{(4.9.7)} \qquad g_C : C \to \mathrm{Pro}(E') ,
+\]
+satisfying the left exactness conditions that one knows (II 6.2 1)).
+Of course, \(g_C\) is none other than the <u>restriction of</u> \(g\) (4.9.5) <u>to</u> \(C\).
+The most interesting case for us is that where one takes \(C = E''_{\mathrm{coh}}\),
+whence objects
+\[
+\text{(4.9.8)} \qquad G_0 \in \mathrm{Faisc}(E''_{\mathrm{coh}} , \mathrm{Pro}(E')^\circ), \quad G_0: (E''_{\mathrm{coh}})^\circ \to \mathrm{Pro}(E')^\circ,
+\]
+\[
+\text{(4.9.9)} \qquad g_0 = G_0^\circ : E''_{\mathrm{coh}} \to \mathrm{Pro}(E') ,
+\]
+each of which again amounts to the datum of \(f\).</p>
+<h3 id="VI.4.9.10">4.9.10</h3>
+<p>Suppose the generating full subcategory \(C\) of \(E''\) formed
+of quasi-compact objects and stable in \(E''\) under finite sums,
+under passage to the quotient by equivalence relations, and under fibre
+products: this is the case for example for \(C = E''_{\mathrm{coh}}\) (1.15 and 1.17.1).
+It is then immediate, if \(P\) is a category where the finite projective
+limits are representable (for example \(P = \mathrm{Pro}(E')^\circ\)), that a functor
+\(G_C : C^\circ \to P\) is a sheaf with values in \(P\) if and only if the
+functor \(g_C = G_C^\circ : C \to P^\circ\) commutes with finite sums and with passage
+to the quotient by an equivalence relation. This makes precise in particular
+which are the sheaves (4.9.6) (thus expressing the gluing
+functors \(f: E' \to E''\)).</p>
+<p>These reminders being laid down, we can give the solution to the
+problem posed in 4.9:</p>
+<div class="thm thm-plain proposition" id="VI.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body">
+  <p>Let \(E'\), \(E''\) be two coherent topoi, and \(f: E' \to E''\)
+a gluing functor (IV 9.10), i.e. a functor left exact
+and accessible. Let \(E\) be the topos that one deduces from it by gluing (IV 9.16),
+and denote by \(E'_{\mathrm{coh}}\) (resp. \(E'_{\mathrm{PF}}\)) the strictly full subcategory
+of \(E'\) formed of the coherent objects (resp. of the objects \(X\) such that the
+covariant functor \(\mathrm{Hom}(X,-)\) represented by \(X\) commutes with small filtered inductive
+limits). Let us consider the following conditions:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(E\) is coherent.</p></li>
+  <li><span class="item-label">(ii)</span> <p>For every object \(X'\) of \(E'\), there exists a family of morphisms
+\[
+v_\alpha : Y'_\alpha \to X'
+\]
+with target \(X'\), with sources the coherent objects of \(E'\), such that the family of the
+\[
+f(v_\alpha) : f(Y'_\alpha) \to f(X')
+\]
+in \(E''\) is covering.</p></li>
+  <li><span class="item-label">(ii bis)</span> <p>\(f\) commutes with (small) filtered inductive limits, and
+(ii) is true for every \(X' \in\) Ob \(E'_{\mathrm{PF}}\).</p></li>
+  <li><span class="item-label">(ii ter)</span> <p>The canonical functor (IV 9.20.1)
+\[
+\text{(4.10.1)} \qquad \pi : \mathrm{Point}(E'') \to \mathrm{Pro}(E')
+\]
+defined by the gluing functor \(f\) factors (up to isomorphism)
+through \(\mathrm{Pro}(E'_{\mathrm{coh}})\) (via the fully faithful functor \(\mathrm{Pro}(E'_{\mathrm{coh}}) \to \mathrm{Pro}(E')\)
+arising from the inclusion \(E'_{\mathrm{coh}} \to E'\)):
+\[
+\text{(4.10.2)} \qquad \pi_0 : \mathrm{Point}(E'') \to \mathrm{Pro}(E'_{\mathrm{coh}}) .
+\]</p></li>
+  <li><span class="item-label">(iii)</span> <p>The functor \(f\) commutes with (small) filtered inductive limits.</p></li>
+  <li><span class="item-label">(iii bis)</span> <p>The functor \(g_0\) (4.9.9) factors (up to isomorphism)
+through a functor
+\[
+\text{(4.10.3)} \qquad E''_{\mathrm{coh}} \to \mathrm{Pro}(E'_{\mathrm{PF}}) ,
+\]
+via the fully faithful functor \(\mathrm{Pro}(E'_{\mathrm{PF}}) \to \mathrm{Pro}(E')\) deduced from
+the inclusion \(E'_{\mathrm{PF}} \to E'\).</p></li>
+  <li><span class="item-label">(iii ter)</span> <p>The canonical functor \(\pi\) (4.10.1) factors (up to isomorphism)
+as
+\[
+\text{(4.10.4)} \qquad \pi_1 : \mathrm{Point}(E'') \to \mathrm{Pro}(E'_{\mathrm{PF}}) .
+\]</p></li>
+  <li><span class="item-label">(iv)</span> <p>The functor \(g_0\) (4.9.9) factors (up to isomorphism) through
+a functor
+\[
+\text{(4.10.5)} \qquad E''_{\mathrm{coh}} \to \mathrm{Pro}(E'_{\mathrm{coh}}) .
+\]</p></li>
+  </ol>
+  <p>One then has the diagram of implications:</p>
+  <p>(4.10.6)   (iv) \(\Longrightarrow\) (i) \(\Longleftrightarrow\) (ii) \(\Longrightarrow\) (ii bis) \(\Longleftrightarrow\) (ii ter) \(\Longrightarrow\) (iii) \(\Longleftrightarrow\) (iii bis) \(\Longleftrightarrow\) (iii ter)</p>
+  </div>
+</div>
+<p>Let us point out at once the</p>
+<div class="thm thm-plain corollary" id="VI.4.11">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.11</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Suppose that \(E'\) is perfect. Then all the
+conditions considered in 4.10 are equivalent, in particular \(E\)
+is coherent if and only if \(f\) commutes with filtered inductive limits,
+or again if and only if the functor \(g_0\) (4.9.9) factors
+(up to isomorphism) through \(\mathrm{Pro}(E'_{\mathrm{coh}})\).</p></li>
+  <li><span class="item-label">b)</span> <p>For \(E\) to be perfect, it is necessary and sufficient that \(E'\) and \(E''\)
+be, and that \(f\) (resp. \(g_0\)) satisfy the condition stated in a).</p></li>
+  </ol>
+  </div>
+</div>
+<p>Indeed, a) results from the fact that \(E'\) perfect means \(E'_{\mathrm{coh}} = E'_{\mathrm{PF}}\),
+so that (iii bis) implies (iv). Assertion b) follows, as
+it results from the preliminary remarks of 4.9.</p>
+<h3 id="VI.4.12">4.12. Proof of 4.10</h3>
+<p>a) Let us make explicit the condition equivalent
+to (i) obtained in 4.9.3, namely that the full subcategory \(E_0\) of \(E\)
+is generating, i.e. that for every object \(X = (X',X'',u:X'' \to f(X'))\)
+of \(E\), the family of all the morphisms
+\[
+v = (v',v'') : Y = (Y',Y'',v:Y'' \to f(Y')) \to X ,
+\]
+with \(Y \in\) Ob \(E_0\) i.e. \(Y'\), \(Y''\) coherent, is epimorphic. Since the pair
+of functors \((i^*,j^*)\) is conservative, this also means that the family
+of the corresponding morphisms \(Y' \to X'\) is epimorphic in \(E'\), and
+that the family of the corresponding morphisms \(Y'' \to X''\) is epimorphic
+in \(E''\). Now this is clear for the first, as one sees by taking
+\(Y \in\) Ob \(E_0\) over \(U\) i.e. such that \(Y'' = \varnothing_{E''}\): one finds the family
+of all the arrows in \(E'\) with target \(X'\), with coherent source, which is
+indeed epimorphic since \(E'\) is coherent hence the subcategory \(E'_{\mathrm{coh}}\)
+is generating. It thus remains to express that the family of the \(Y'' \to X''\)
+is epimorphic, whatever the given object \(X\) of \(E\).</p>
+<p>b) Now suppose satisfied the condition (ii) for the object
+\(X'\) considered here. It results that one can find an epimorphic family
+of morphisms \(Y''_\beta \to X''\), whose composites with \(u: X'' \to f(X')\)
+each lift to a morphism \(Y''_\beta \to f(Y'_\alpha)\) for a suitable \(\alpha = \varphi(\beta)\);
+since \(E''_{\mathrm{coh}}\) is a generating subcategory of \(E''\),
+one can even suppose the \(Y''_\beta\) coherent. But then the commutative diagrams
+\[
+\xymatrix{
+Y''_\beta \ar[r] \ar[d] &amp; f(Y'_{\varphi(\beta)}) \ar[d] \\
+X'' \ar[r] &amp; f(X')
+}
+\]
+furnish the sought family of morphisms in \(E\), giving an
+epimorphic family \(Y''_\beta \to X''\). Hence (ii) \(\Longrightarrow\) (i).</p>
+<p>Conversely, suppose (i) and let us prove (ii). One applies
+the condition made explicit in a) to the case of the object
+\[
+X = j_*(X') = (X',f(X'), \mathrm{id}= f(X') \xrightarrow{\ \sim\ } f(X')) ;
+\]
+since the \(Y'' \to X'' \xrightarrow{\ \sim\ } f(X')\) form an epimorphic family, so
+does a fortiori the family of the \(f(v'): f(Y') \to f(X')\), whence
+the conclusion, since the \(Y'\) are coherent by hypothesis. Hence
+\[
+\text{(i)} \Longleftrightarrow \text{(ii)} .
+\]</p>
+<p>c) Let us note now that the condition (iv) also means
+that for every object \(X''\) of \(E''\), the pro-representable functor
+\[
+g(X'') : X' \to \mathrm{Hom}(X'',f(X'))
+\]
+on \(E'\) is pro-representable by a pro-object whose components are
+in \(E'_{\mathrm{coh}}\), or what amounts to the same, that there exists in the
+category \(E'_{/g(X'')}\), formed of the pairs of an object \(X'\) of \(E'\) and an
+element \(u \in g(X'')(X') = \mathrm{Hom}(X'',f(X'))\), \(u: X'' \to f(X')\), a cofinal
+set of objects \((X'_\alpha , u_\alpha)\), \(u_\alpha: X'' \to f(X'_\alpha)\), with \(X'_\alpha \in\) Ob \(E'_{\mathrm{coh}}\).
+The cofinality condition, since the category \(E'_{/g(X'')}\) is filtered,
+means simply that for every object \((X',u)\), \(u: X'' \to f(X')\) of \(E'_{/g(X'')}\)
+there exists a morphism from an \((X'_i,u_i)\) into the preceding object, i.e. a
+morphism \(v'_\alpha : X'_\alpha \to X'\) making commutative the triangle
+\[
+(*) \qquad
+\xymatrix@R=1.5em{
+&amp; f(X'_\alpha) \ar[dd]^-{f'(v'_\alpha)} \\
+X'' \ar[ur]^-{u_\alpha} \ar[dr]_-{u} &amp; \\
+&amp; f(X')
+}
+\]
+Hence the condition (iv) is equivalent to this:</p>
+<p>(iv bis) For every arrow \(u: X'' \to f(X')\), with \(X' \in\) Ob \(E'\) and
+\(X'' \in\) Ob \(E'_{\mathrm{coh}}\), there exists an arrow \(v: Y' \to X'\) in \(E'\) such that \(u\)
+factors through \(f(v) : f(Y') \to f(X')\). Now it is clear that the
+condition (iv bis) implies (ii), since for \(X'\) fixed, the family of the</p>
+<p>\(u: X'' \to f(X')\) with source a coherent object is epimorphic, so that so
+is a fortiori the family of all the \(f(v'_\alpha)\) in the
+corresponding diagrams (*). Hence
+\[
+\text{(iv)} \Longrightarrow \text{(i)} .
+\]</p>
+<p>d) Let us make explicit the condition (ii ter). Let \(p\) be a point of \(E''\),
+then by definition \(\pi(p)\) is the pro-object of \(E'\) which pro-represents
+the functor \(h: X' \to f(X')_p\), or again the pro-object defined by the
+canonical functor \(E'_{/h} \to E'\), where \(E'_{/h}\) denotes the category of
+pairs \((X',u)\), with \(X' \in\) Ob \(E'\) and \(u \in h(X')\) i.e. \(u \in f(X')_p\). To say
+that this pro-object is isomorphic to a pro-object arising from \(\mathrm{Pro}(E'_{\mathrm{coh}})\)
+means that the subcategory of \(E'_{/h}\) formed of the \((X',u)\) with \(X' \in\) Ob \(E'_{\mathrm{coh}}\)
+is cofinal therein, i.e. that for every object \((X',u)\), \(u \in f(X')_p\), of \(E'_{/h}\),
+there exists an object \((X'_0,u_0)\) which majorizes it, with \(X'_0\) coherent, i.e. that there
+exists a morphism \(X'_0 \to X'\) (\(X'_0\) coherent) such that \(u\) be in
+\(\operatorname{Im}(f(X'_0) \to f(X'))\). To say that this is true for every point \(p\) means
+that for every object \(X'\) of \(E'\), the family of the \(f(X'_0) \to f(X')\), with
+\(X'_0 \in\) Ob \(E'_{\mathrm{coh}/X'}\), is such that for every point \(p\) of \(X''\), the family of the
+\(f(X'_0)_p \to f(X')_p\) is surjective. Since one will see in the appendix (10. )
+that a coherent topos \(E''\) has enough points, one sees that the condition
+obtained also means that for every \(X' \in\) Ob \(E\), the family of the \(f(X'_0) \to f(X')\)
+is epimorphic. But this is none other than the condition (ii), hence
+\[
+\text{(ii)} \Longleftrightarrow \text{(ii ter)} .
+\]</p>
+<p>e) The condition that \(f\) commute with filtered inductive
+limits (condition (iii)) is equivalent, since the family of the fibre
+functors of \(E''\) is conservative, to the condition that the composite functors
+\(h: X' \to f(X')_p\) do so. Let us prove that this means that the pro-object
+\(\pi(p)\) which pro-represents this functor is in the essential image of
+\(\mathrm{Pro}(E'_{\mathrm{PF}})\): this will then prove the implications
+\[
+\text{(iii)} \Longleftrightarrow \text{(iii ter)} \Longleftarrow \text{(ii ter)} \Longrightarrow \text{(ii bis)} .
+\]
+We are thus led to prove the</p>
+<div class="thm thm-plain lemma" id="VI.4.12.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.12.1</span></div>
+  <div class="thm-body"><p>Let \(E'\) be a topos such that the subcategory \(E'_{\mathrm{coh}}\) is
+generating therein, and \(X' \in\) Ob \(\mathrm{Pro}(E')\). For \(X'\) to belong to the essential
+image of \(\mathrm{Pro}(E'_{\mathrm{PF}})\), it is necessary and sufficient that the functor
+\(h: E' \to (\mathrm{Ens})\) which it pro-represents commute with filtered inductive
+limits.</p></div>
+</div>
+<p>Since a filtered inductive limit of functors commuting
+with filtered inductive limits possesses the same property, the
+sufficiency results from the definition of \(E'_{\mathrm{PF}}\). For necessity, it
+is necessary to prove that if the functor \(h\) commutes with filtered inductive
+limits, then in the filtered category \(E'_{/h}\) of pairs \((X',u)\)
+with \(u \in h(X')\), the subcategory formed of the pairs \((X',u)\) with
+\(X' \in\) Ob \(E'_{\mathrm{PF}}\) is cofinal, i.e. that for every \((X',u)\) in \(E'_{/h}\), there
+exists a morphism \(X'_0 \to X'\), with \(X'_0 \in\) Ob \(E'_{\mathrm{PF}}\), such that
+\(u \in \operatorname{Im}(h(X'_0) \to h(X'))\). Now one knows that \(X'\) is a filtered inductive limit
+of objects \(X'_i\) of \(E'_{\mathrm{PF}}\) (1.24.2 a)), so \(h(X')\) is a filtered inductive limit
+of the \(h(X'_i)\), whence the conclusion.</p>
+<p>e) It remains only to prove the implications
+\[
+\text{(ii bis)} \Longrightarrow \text{(ii)} \quad \text{and} \quad \text{(iii)} \Longleftrightarrow \text{(iii bis)} .
+\]
+The first implication results trivially from the fact that every object \(X'\)
+of \(E'\) is a filtered inductive limit of objects \(X'_i\) of \(E'_{\mathrm{PF}}\). For the
+second, it suffices to note that the family of the functors
+\[
+Y'' \mapsto \mathrm{Hom}(X'',Y'') ,
+\]
+for \(X'' \in\) Ob \(E''_{\mathrm{coh}}\), is conservative and formed of functors commuting
+with filtered inductive limits (1.23 (ii)), hence the functor
+\(f: E' \to E''\) commutes with filtered inductive limits if and only
+if so do the composite functors
+\(X' \to \mathrm{Hom}(X'',f(X')) = \mathrm{Hom}_{\mathrm{Pro}(E')}(g_0(X''),X')\), which is equivalent to the fact
+that the \(g_0(X'')\) are in the essential image of \(\mathrm{Pro}(E'_{\mathrm{PF}})\), by virtue of 4.12.1.
+Q.E.D.</p>
+<h3 id="VI.4.13">Remarks 4.13</h3>
+<p>It is fitting to make precise, in sheaf-theoretic language, the
+meaning of the condition 4.10 (iv). Let us consider the commutative
+diagram of functors
+\[
+\text{(4.13.1)} \qquad
+\xymatrix{
+\mathrm{Pro}(E'_{\mathrm{coh}})^\circ \ar[r]^-{\alpha} \ar[d]_-{\beta_0} &amp; \mathrm{Pro}(E')^\circ \ar[d]^-{\beta} \\
+\check{E}'_{\mathrm{coh}} &amp; \check{E}' \ar[l]^-{\gamma}
+}
+\]
+where the signs \(\vee\) denote the categories of functors with values in
+(Ens), and the second horizontal arrow \(\gamma\) is the arrow of restriction
+of functors, all the other arrows denoting the well-known fully faithful
+functors. Let us note that the inclusion arrow \(\alpha\) <u>does not
+commute in general with projective limits</u>, even finite ones, so that in general
+a sheaf \(F\) on a site \(C\) (such as \(E''\)) defines a presheaf \(\alpha \circ F\)
+on this same site, with values in \(\mathrm{Pro}(E'')^\circ\), which is not necessarily
+a sheaf. Nevertheless, if a <u>presheaf</u> \(F\) on \(C\) with values in
+\(\mathrm{Pro}(E'_{\mathrm{coh}})^\circ\) is such that the corresponding presheaf \(\alpha F\) with values in
+\(\mathrm{Pro}(E')^\circ\) is a sheaf, then \(F\) is itself a sheaf. This comes
+indeed from the fact that the condition of being a sheaf is a left
+exactness property (II 6.2 1)), and that the functors \(\beta\), \(\beta_0\) and \(\gamma\)
+commute with small projective limits.</p>
+<p>On the other hand, it results from the characterization 4.9.10 of the
+sheaves on \(E''_{\mathrm{coh}}\) with values in an arbitrary category \(P\), that for
+every functor \(\alpha : P \to Q\) such that \(\alpha^\circ : P^\circ \to Q^\circ\) <u>commutes with finite sums</u>
+and with <u>passage to the quotient by equivalence relations</u>, the functor
+\(g \mapsto \alpha \circ g\) from \(\mathrm{Hom}((E''_{\mathrm{coh}})^\circ,P)\) to \(\mathrm{Hom}((E''_{\mathrm{coh}})^\circ,Q)\) transforms sheaves into
+sheaves. On the other hand, we know that in \(E''_{\mathrm{coh}}\) and in \(E'\) the finite sums
+and the quotients by equivalence relations are representable,
+and that the inclusion functor \(E'_{\mathrm{coh}} \to E'\) commutes with them (1.15 and
+1.17.1). It is therefore the same for the categories \(\mathrm{Pro}(E'_{\mathrm{coh}})\) and \(\mathrm{Pro}(E')\)
+and the inclusion functor between these categories (I 8.9.5 b) and 8.9.7),
+which is none other than \(\alpha^\circ\), where \(\alpha\) is the functor intervening in
+(4.13.1). From this one concludes that if
+\[
+\text{(4.13.2)} \qquad \varphi : (E''_{\mathrm{coh}})^\circ \to \mathrm{Pro}(E'_{\mathrm{coh}})^\circ
+\]
+is a functor, then \(\varphi\) <u>is a sheaf on</u> \(E''_{\mathrm{coh}}\) <u>with values in</u>
+\(\mathrm{Pro}(E'_{\mathrm{coh}})^\circ\) <u>if and only if</u> \(\alpha \circ \varphi\) <u>is a sheaf on</u> \(E''_{\mathrm{coh}}\) <u>with values
+in</u> \(\mathrm{Pro}(E')^\circ\). Hence the category of gluing functors \(f: E' \to E''\)
+which satisfy the condition 4.10 (iv) is canonically equivalent to
+the category of sheaves \(\varphi\) on \(E''_{\mathrm{coh}}\) with values in \(\mathrm{Pro}(E'_{\mathrm{coh}})^\circ\). One
+concludes from this, taking into account 4.10, that such a sheaf \(\varphi\) canonically defines
+a gluing functor (up to unique isomorphism), and
+that the topos \(E\) deduced from the latter is <u>coherent</u>; moreover (4.11)
+<u>if</u> \(E'\) <u>is perfect</u>, one obtains in this way <u>all</u> the <u>coherent</u> topoi that one can
+deduce from the topoi \(E'\), \(E''\) by gluing.</p>
+<p>Let us note on the other hand that \(E'_{\mathrm{coh}}\) is equivalent to a small
+category and is stable under finite projective limits, so
+that (I 8.10.14) \(\mathrm{Pro}(E'_{\mathrm{coh}})^\circ\) is equivalent, by the fully
+faithful functor \(\beta_0\) of (4.13.1), to the full subcategory of \(\check{E}'_{\mathrm{coh}} = \mathrm{Hom}(E'_{\mathrm{coh}},(\mathrm{Ens}))\)
+formed of the functors which are left exact. Hence the datum of a
+sheaf (4.13.2) is equivalent to that of a functor
+\[
+\text{(4.13.3)} \qquad F: (E''_{\mathrm{coh}})^\circ \times E'_{\mathrm{coh}} \to (\mathrm{Ens})
+\]
+which is a sheaf with respect to the first argument and which is left
+exact in the second argument; or again, to that of a functor
+\[
+\text{(4.13.4)} \qquad f_0 : E'_{\mathrm{coh}} \to E''
+\]
+which is left exact. If \(f\) is the gluing functor satisfying
+the condition 4.10 (iv) associated with \(\varphi\), one verifies immediately that \(f_0\)
+is canonically isomorphic to the restriction of the functor \(f: E' \to E''\).
+One sees therefore that <u>under the conditions considered</u> \(f_0\) <u>determines</u> \(f\)
+(up to canonical isomorphism). Let us point out finally, to summarize the
+content of 4.11:</p>
+<div class="thm thm-plain corollary" id="VI.4.14">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.14</span></div>
+  <div class="thm-body"><p>When \(E'\) is a perfect topos, then the category
+of gluing functors \(f: E' \to E''\) which give by gluing
+a coherent topos \(E\) is equivalent by \(f \mapsto f_0 = f|E'_{\mathrm{coh}}\) to the category
+of functors \(f_0 : E'_{\mathrm{coh}} \to E''\) which are left exact, or again
+to the category of sheaves \(\varphi\) on the site \(E''_{\mathrm{coh}}\) (or, what amounts
+to the same, on the topos \(E''\)) with values in the category \(\mathrm{Pro}(E'_{\mathrm{coh}})^\circ\)
+(cf. 4.9.10).</p></div>
+</div>
+<p>One will observe that the first assertion also results from 4.10
+by noting that \(E' \simeq \mathrm{Ind}(E'_{\mathrm{coh}})\) (1.25), so that the category of functors
+\(f : E' \to P\) commuting with filtered inductive limits (where \(P\) is a
+category where the small filtered inductive limits are representable)
+is equivalent, by the restriction functor, to the category of arbitrary functors
+\(f : E'_{\mathrm{coh}} \to P\); it is immediate that under these conditions,
+if in \(P\) the finite \(\varinjlim\) are representable, that \(f\) is left exact
+if and only if \(f_0\) is.</p>
+<h3 id="VI.4.15">Remarks 4.15</h3>
+<p>a) The proof given of 4.10 shows that one
+obtains conditions equivalent to (ii ter) resp. (iii ter) by
+replacing the category \(\mathrm{Point}(E'')\) by a subcategory which defines
+a <u>conservative</u> family of fibre functors.</p>
+<p>b) Taking for \(E''\) the punctual topos (IV 2.2), one sees
+at once that the conditions (ii ter) and (iii ter) are equivalent
+<u>only if</u> \(E'_{\mathrm{coh}} = E'_{\mathrm{PF}}\), i.e. if \(E'\) is perfect. Hence the condition "\(E\)
+coherent" is equivalent to the condition "\(f\) commutes with filtered inductive
+limits" only if \(E'\) is perfect. On the other hand, taking more generally
+for \(E''\) a coherent topos of the form \(\widehat{C}\), one sees that <u>in this case the
+condition</u> (i) <u>is equivalent to</u> (iv) <u>for every</u> \(E'\). In fact, the writer has
+not managed to construct in the general case an example where \(E\) is coherent,
+without the condition (iv) being satisfied. It's shameful!</p>
+<nav class="pager"><span><a href="VI-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VI-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

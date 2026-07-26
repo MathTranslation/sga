@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 1. Topologies, covering families, pretopologies — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 1. Topologies, covering families, pretopologies. Definition 1.1 A topology on a category C is the datum, for every object X of C, of a set J(X) of sieves of X, this datum being…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/II-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/II-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 1. Topologies, covering families, pretopologies — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 1. Topologies, covering families, pretopologies. Definition 1.1 A topology on a category C is the datum, for every object X of C, of a set J(X) of sieves of X, this datum being…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/II-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 1. Topologies, covering families, pretopologies — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/II-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/II-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé II</nav>
+<main>
+<h2 id="II.1">1. Topologies, covering families, pretopologies</h2>
+<div class="thm thm-remark definition" id="II.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body">
+  <p>A <em>topology</em> on a category \(C\) is the datum, for every object \(X\) of \(C\),
+of a set \(J(X)\) of sieves of \(X\), this datum being subject to the following axioms:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(T 1)</span> <p>(Stability under base change). For every object \(X\) of \(C\), every sieve
+\(R \in J(X)\), every morphism \(f : Y \to X\) (\(Y \in \mathrm{ob}\,(C)\)), the sieve \(R \times_X Y\) of \(Y\)
+belongs to \(J(Y)\).</p></li>
+  <li><span class="item-label">(T 2)</span> <p>(Local character). If \(R\) and \(R'\) are two sieves of \(X\), if \(R \in J(X)\), and
+if for every \(Y \in \mathrm{ob}\,(C)\) and every morphism \(Y \to R\) the sieve \(R' \times_X Y\) belongs to
+\(J(Y)\), then \(R'\) belongs to \(J(X)\).</p></li>
+  <li><span class="item-label">(T 3)</span> <p>For every object \(X\) of \(C\), \(X\) belongs to \(J(X)\).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="II.1.1.1">1.1.1.</h3>
+<p>The sieves belonging to \(J(X)\) will be called the <em>sieves covering \(X\)</em>, or
+also the <em>refinements of \(X\)</em>. From the axioms (T1), (T2), (T3), one deduces immediately that
+the set of sieves covering \(X\) is stable under finite intersections, and that every sieve
+containing a covering sieve is a covering sieve. The set \(J(X)\), ordered by
+inclusion, is therefore cofiltered (I 8).</p>
+<h3 id="II.1.1.2">1.1.2.</h3>
+<p>Let \(C\) be a category, and \(T\) and \(T'\) two topologies on \(C\). The topology \(T\) is said to be
+<em>finer than the topology \(T'\)</em> if for every object \(X\) of \(C\), every refinement of \(X\) for the
+topology \(T'\) is a refinement of \(X\) for the topology \(T\). In this way one defines an
+order structure on the set of topologies.</p>
+<h3 id="II.1.1.3">1.1.3.</h3>
+<p>Let \((T_i)_{i \in I}\) be a family of topologies on \(C\). The sets, for every object \(X\)
+of \(C\), of the sieves of \(X\) that are covering for all the topologies \(T_i\), satisfy the
+axioms (T 1), (T 2) and (T 3) and therefore define a topology: the <em>intersection topology</em>
+of the \(T_i\), i.e. the infimum of the \(T_i\). It is the finest of the topologies that is less
+fine than all the topologies \(T_i\). The family \((T_i)_{i \in I}\) consequently admits a <em>supremum</em>:
+the intersection topology of the topologies finer than each of the \(T_i\).</p>
+<h3 id="II.1.1.4">1.1.4.</h3>
+<p>In particular the datum \(J(X) = \) the set of all the sieves of \(X\) is a
+topology finer than every topology on \(C\), which we shall call the <em>discrete topology</em>.</p>
+<p>There exists a topology less fine than every topology on \(C\); the topology for
+which \(J(X) = \{X\}\) for every \(X\) of \(C\). This topology is called the <em>coarse topology</em>
+or <em>chaotic topology</em>.</p>
+<h3 id="II.1.1.5">1.1.5.</h3>
+<p>A category \(C\) equipped with a topology is called a <em>site</em>. The category \(C\) is
+called the <em>category underlying the site</em>.</p>
+<div class="thm thm-remark definition" id="II.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p>Let \(C\) be a site, and \(X\) an object of \(C\). A family of morphisms
+\((f_\alpha : X_\alpha \to X)\), \(\alpha \in A\), is said to be <em>covering</em> if the sieve generated by the family \(f_\alpha\)
+(I 4.3.3) is a sieve covering \(X\).</p></div>
+</div>
+<h3 id="II.1.1.6">1.1.6.</h3>
+<p>Let \(C\) be a category. For each object \(X\) of \(C\), let us give ourselves a set of
+families of morphisms with target \(X\). There then exists a topology \(T\) which is the least fine of the
+topologies for which the given families are covering, namely the intersection
+(1.1.3) of all the topologies in question. This topology is called the <em>topology
+generated by the given sets of families of morphisms</em>. It is difficult to describe,
+in general, all the covering sieves of this topology. However the situation is more
+pleasant in the following case:</p>
+<div class="thm thm-remark definition" id="II.1.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a category. A <em>pretopology</em> on \(C\) is the datum, for each
+object \(X\) of \(C\), of a set \(\mathrm{Cov}(X)\) of families of morphisms with target \(X\), this datum
+being subject to the following axioms:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(PT 0)</span> <p>For every object \(X\) of \(C\), the morphisms of the families of morphisms of
+\(\mathrm{Cov}(X)\) are squarable. (Recall that a morphism \(Y \to X\) is said to be <em>squarable</em> if for
+every morphism \(Z \to X\) the fibre product \(Z \times_X Y\) is representable).</p></li>
+  <li><span class="item-label">(PT 1)</span> <p>For every object \(X\) of \(C\), every family \((X_\alpha \to X)_{\alpha \in A}\) belonging
+to \(\mathrm{Cov}(X)\), and every morphism \(Y \to X\) (\(Y \in \mathrm{ob}\,(C)\)), the family:
+\((X_\alpha \times_X Y \to Y)_{\alpha \in A}\) belongs to \(\mathrm{Cov}(Y)\). (Stability under base change).</p></li>
+  <li><span class="item-label">(PT 2)</span> <p>If \((X_\alpha \to X)_{\alpha \in A}\) belongs to \(\mathrm{Cov}(X)\) and if for each
+\(\alpha \in A\), \((X_{\beta_\alpha} \to X_\alpha)_{\beta_\alpha \in B_\alpha}\) belongs to \(\mathrm{Cov}(X_\alpha)\), then the family
+\((X_\gamma \to X)_{\gamma \in \coprod_{\alpha \in A} B_\alpha}\) (where for every \(\gamma = (\alpha, \beta_\alpha)\), \(\alpha \in A\), \(\beta_\alpha \in B_\alpha\), the
+morphism \(X_\gamma \to X\) is the composite morphism: \(X_\gamma = X_{\beta_\alpha} \to X_\alpha \to X\)) belongs
+to \(\mathrm{Cov}(X)\). (Stability under composition).</p></li>
+  <li><span class="item-label">(PT 3)</span> <p>The family: \(X \xrightarrow{\ \mathrm{id}_X\ } X\) belongs to \(\mathrm{Cov}(X)\).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="II.1.3.1">1.3.1.</h3>
+<p>The definition of 1.1.6 allows us to consider, for a given <em>pretopology</em> on
+\(C\), the <em>topology</em> on \(C\) generated by this pretopology. Note that if \(C\) is a category
+in which the fibre products are representable, then every topology \(T\) of \(C\) can be defined
+by a pretopology, namely the one for which \(\mathrm{Cov}(X)\) is formed of <em>all</em> the families
+covering \(X\) for the topology \(T\).</p>
+<div class="thm thm-plain proposition" id="II.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p>Let \(C\) be a category, \(E\) a pretopology on \(C\), \(T\)
+the topology defined by the pretopology \(E\) (1.1.6), and \(X\) an object of \(C\). Denote by \(J_E(X)\)
+the set of sieves of \(X\) generated by the families of the pretopology, and by \(J_T(X)\)
+the set of refinements of \(X\) for the topology \(T\). Then \(J_E(X)\) is cofinal in \(J_T(X)\).
+In other words, for a sieve \(R\) of \(X\) to belong to \(J_T(X)\), it is necessary and sufficient that there
+exist a sieve \(R' \in J_E(X)\) such that \(R' \subset R\).</p></div>
+</div>
+<p>Proof. For every object \(X\) of \(C\), let \(J'(X)\) be the set of sieves of \(X\) that
+contain a sieve of \(J_E(X)\). One evidently has \(J'(X) \subset J_T(X)\). To show that
+\(J'(X) = J_T(X)\), it suffices to show that the data of the \(J'(X)\) define a topology on \(C\). Now
+the \(J'(X)\) evidently satisfy the axioms (T 1) and (T 3). It therefore remains to verify (T 2). For
+this it suffices to prove that if \(R'\) is a subsieve of \(R \in J_E(X)\) such that for every
+\(Y \to R\), the sieve \(R' \times_X Y\) of \(Y\) belongs to \(J'(X)\), then the sieve \(R'\) belongs to \(J'(X)\). Now the
+sieve \(R\) is generated by a family \((X_\alpha \to X)\) belonging to \(\mathrm{Cov}(X)\), and for every \(\alpha\) the
+sieve \(R' \times_X X_\alpha\) contains a sieve generated by a family \((X_{\beta_\alpha} \to X_\alpha)\) belonging
+to \(\mathrm{Cov}(X_\alpha)\). One deduces that the sieve \(R'\) contains a sieve generated by the family
+\((X_{\beta_\alpha} \to X)\). Therefore, by axiom (PT 2), \(R'\) contains a sieve of \(J_E(X)\) and consequently
+belongs to \(J'(X)\), q.e.d.</p>
+<nav class="pager"><span><a href="II.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#II-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

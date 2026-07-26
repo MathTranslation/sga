@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XII · Cohomological comparison theorems and existence theorems — SGA 1</title>
+<meta name="description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XII, Cohomological comparison theorems and existence theorems. The purpose of this article is to reprove the results of [ 3 ] ; the latter generalize to the case of a proper scheme the…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga1/en/XII-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga1/fr/XII-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga1/en/XII-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga1/fr/XII-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XII · Cohomological comparison theorems and existence theorems — SGA 1">
+<meta property="og:description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XII, Cohomological comparison theorems and existence theorems. The purpose of this article is to reprove the results of [ 3 ] ; the latter generalize to the case of a proper scheme the…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga1/en/XII-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XII · Cohomological comparison theorems and existence theorems — SGA 1","url":"https://grothendiecksga.com/read/sga1/en/XII-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 1 — Étale Coverings and the Fundamental Group","url":"https://grothendiecksga.com/read/sga1/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga1/fr/XII-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 1</a> › Exposé XII</nav>
+<main>
+<h2 id="XII.4">4 Cohomological comparison theorems and existence theorems</h2>
+<p>The purpose of this article is to reprove the results of
+<span class="cite">[<a class="cite-src" id="XII.3-cite-1" href="#XII.3">3</a>]</span>; the latter generalize to the case
+of a proper scheme the theorems established in <span class="cite">[<a class="cite-src" id="XII.10-cite-4" href="#XII.10">10</a>]</span> when \(X\) is projective, and extend them to the
+relative case. More general results, concerning the
+proper relative schemes over an analytic space, are
+proved in <span class="cite">[<a class="cite-src" id="XII.7-cite-1" href="#XII.7">7</a>]</span>.</p>
+<p>Let us recall that the Čech cohomology used in <span class="cite">[<a class="cite-src" id="XII.10-cite-5" href="#XII.10">10</a>]</span> coincides with the usual cohomology in the
+algebraic case as in the analytic case (EGA III 1.4.1. and <span class="cite">[<a class="cite-src" id="XII.5-cite-1" href="#XII.5">5</a>]</span>).</p>
+<h3 id="XII.4.1">1 </h3>
+<p>Let \(f \colon X \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y \) be a morphism of \(\mathbf{C}\)-schemes
+locally of finite type and consider the commutative diagram</p>
+<div class="displaymath" id="disp-XII-4-1">
+\[
+\xymatrix{{X^\mathrm{an}}\ar[r]^\varphi\ar[d]_{f^\mathrm{an}}&amp;{X}\ar[d]^f\\{Y^\mathrm{an}}\ar[r]^\psi&amp;{Y .}}
+\]
+</div>
+<p>If \(F\) is an \(\mathscr{O}_X\)-Module, one has, for every integer \(p \geqslant
+0\), morphisms</p>
+<div class="displaymath" id="disp-XII-4-2">
+\[
+\mathrm{R}^p f_* F \xrightarrow{i} \mathrm{R}^p f_* (\varphi_* F^\mathrm{an} )
+\xrightarrow{j} \mathrm{R}^p (f\cdot\varphi)_* F^\mathrm{an} \xrightarrow{k} \psi_*
+(\mathrm{R}^p f_*^\mathrm{an} F^\mathrm{an} ) ,
+\]
+</div>
+<p>where \(i\) is deduced from the canonical morphism \(F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \varphi_*
+F^\mathrm{an} \), and \(j, k\) are “edge-homomorphisms” of Leray
+spectral sequences. To the composite \(k.j.i\) is associated a
+canonical morphism</p>
+<div class="equation" id="eq:XII.4.1.1">
+\[
+\tag{4.1.1} {\theta_p \colon (\mathrm{R}^p f_* F)^\mathrm{an} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathrm{R}^p f_*^\mathrm{an}
+(F^\mathrm{an} )}
+\]
+</div>
+<div class="thm thm-plain theoreme" id="XII.4.2">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XII.4.2"></span>
+Let
+\(f \colon X \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y \) be a proper morphism of \(\mathbf{C}\)-schemes
+locally of finite type, \(F\) a coherent \(\mathscr{O}_X\)-Module.
+Then, for every integer \(p \geqslant 0\) the morphism
+(<a class="eqref" href="#eq:XII.4.1.1">4.1.1</a>)</p>
+<div class="displaymath" id="disp-XII-4-3">
+\[
+\theta_p \colon (\mathrm{R}^p f_* F)^\mathrm{an} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathrm{R}^p f_*^\mathrm{an} (F^\mathrm{an})
+\]
+</div>
+<p>is an isomorphism.</p></div>
+</div>
+<p>1) <em>Case where \(f\) is projective</em>. The proof is
+analogous to that of <span class="cite">[<a class="cite-src" id="XII.10-cite-6" href="#XII.10">10</a>]</span>. Let us recall it briefly. One
+reduces to the case where \(X\) is a projective space of type \(\mathbf{P}^r_Y
+\) over \(Y\). Let \(\mathscr{Y} = Y^\mathrm{an}\), \(\mathscr{P} = \mathbf{P}^r_\mathscr{Y}\);
+one first proves that one has</p>
+<div class="displaymath" id="disp-XII-4-4">
+\[
+f_*^\mathrm{an} \mathscr{O}_\mathscr{P} = \mathscr{O}_\mathscr{Y} , \qquad \mathrm{R}^p f_*^\mathrm{an}
+(\mathscr{O}_\mathscr{P}) = 0 \qquad \text{for } p&gt;0
+\]
+</div>
+<p>To verify the preceding relations, one may indeed
+reduce to the case where \(\mathscr{Y}\) is a ball \(\mathscr{B}\) of an
+affine space \(\mathscr{E}^n\). One considers the “standard covering” \(\{
+\mathscr{U}_i \}\) of \(\mathscr{P}\) by \(r+1\) open sets isomorphic to \(\mathscr{B}
+\times \mathscr{E}^r\). Since these open sets are of Stein type, one has, for every
+integer \(p \geqslant 0\), isomorphisms</p>
+<div class="displaymath" id="disp-XII-4-5">
+\[
+\mathrm{H}^p (\{ \mathscr{U}_i \}, \mathscr{O}_\mathscr{P}) \overset{\sim}{\longrightarrow} \mathrm{H}^p (\mathscr{P},
+\mathscr{O}_\mathscr{P})
+\]
+</div>
+<p>One may then express the sections of the structural sheaf
+\(\mathscr{O}_\mathscr{P}\) over the open sets \(\mathscr{U}_i \) and over their
+intersections in terms of Laurent series; an easy computation
+proves that one has</p>
+<div class="displaymath" id="disp-XII-4-6">
+\[
+\mathrm{H}^0 (\mathscr{P}, \mathscr{O}_\mathscr{P} ) \overset{\sim}{\longrightarrow} \mathrm{H}^0 (\mathscr{Y},
+\mathscr{O}_\mathscr{Y} ) , \qquad \mathrm{H}^p (\mathscr{P}, \mathscr{O}_\mathscr{P} ) = 0
+\qquad \text{for } p&gt;0
+\]
+</div>
+<p>The proof is then completed by copying <span class="cite">[<a class="cite-src" id="XII.10-cite-7" href="#XII.10">10</a>]</span>, the cohomology groups being replaced by the
+cohomology sheaves.</p>
+<p>2)
+<em>Case where \(f\) is proper</em>. One uses EGA III 3.1.2 to
+reduce to the projective case. Let \(\mathscr{K}\) be the category of the
+coherent \(\mathscr{O}_X\)-Modules such that \(\theta_p\) is an
+isomorphism for every \(p \geqslant 0\). It suffices to prove that, for
+every exact sequence \(0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F'' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\)
+two of whose terms are in \(\mathscr{K}\), the same holds for the
+third, that a direct factor of an object of \(\mathscr{K}\) is in
+\(\mathscr{K}\), and that, for every point \(x\) of \(X\), one can find an
+object \(F\) of \(\mathscr{K}\) such that one has \(F_x \neq 0\).</p>
+<p>The first condition results from applying the five lemma to
+the following commutative diagram whose rows are exact:</p>
+<div class="displaymath" id="disp-XII-4-7">
+\[
+\xymatrix@=.7cm{ \ar[r] &amp;{(\mathrm{R}^p f_* F')^\mathrm{an}}\ar[d]\ar[r]&amp;{(\mathrm{R}^p f_*
+F)^\mathrm{an}}\ar[d]\ar[r]&amp;{(\mathrm{R}^p f_* F'')^\mathrm{an}}\ar[d]\ar[r]&amp;{(\mathrm{R}^{p+1} f_* F' )^\mathrm{an}}\ar[r]\ar[d]&amp;{\,}\\ \ar[r] &amp;{\mathrm{R}^p
+f_*^\mathrm{an} F'^\mathrm{an}}\ar[r]&amp;{\mathrm{R}^p f_*^\mathrm{an} F^\mathrm{an}}\ar[r]&amp;{\mathrm{R}^p
+f_*^\mathrm{an} F''^\mathrm{an}}\ar[r]&amp;{\mathrm{R}^{p+1} f_*^\mathrm{an} F'^\mathrm{an}}\ar[r]&amp;{,}}
+\]
+</div>
+<p>and one verifies the second condition in an analogous manner.</p>
+<p>To verify the third condition, one may restrict oneself to the case
+where \(X\) is an irreducible scheme with generic point
+\(x\). One could suppose \(Y\) Noetherian from
+the outset. By Chow's lemma (EGA II 5.6.1), one can
+find a projective \(Y\)-scheme \(X'\) and a projective
+surjective morphism \(g \colon X' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\). On the other hand there exists an integer \(n\)
+such that one has \(\mathrm{R}^p g_* (\mathscr{O}_{X'} (n)) = 0 \) for every \(p&gt;0\) and
+such that the canonical morphism \(g^* g_* (\mathscr{O}_{X'} (n)) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\mathscr{O}_{X'} (n)\) is surjective (EGA III 2.2.1). If one sets
+\(F = g_* (\mathscr{O}_{X'} (n)) \), the sheaf \(F\) answers
+the question. Indeed one has \(F_x \neq 0\); moreover the
+Leray spectral sequence</p>
+<div class="displaymath" id="disp-XII-4-8">
+\[
+\mathrm{R}^p f_* (\mathrm{R}^q g_* (\mathscr{O}_{X'} (n))) \mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow} \mathrm{R}^{p+q}
+(f\cdot g)_* (\mathscr{O}_{X'} (n))
+\]
+</div>
+<p>being degenerate, one has an isomorphism</p>
+<div class="displaymath" id="disp-XII-4-9">
+\[
+\mathrm{R}^p f_* F \overset{\sim}{\longrightarrow} \mathrm{R}^p (f\cdot g)_* (\mathscr{O}_{X'} (n))
+\]
+</div>
+<p>As in the algebraic case one has a canonical isomorphism</p>
+<div class="displaymath" id="disp-XII-4-10">
+\[
+\mathrm{R}^p f_*^\mathrm{an} F^\mathrm{an} \overset{\sim}{\longrightarrow}
+\mathrm{R}^p (f\cdot g)_*^\mathrm{an} (\mathscr{O}_{X'}(n)^\mathrm{an} ),
+\]
+</div>
+<p>and the diagram</p>
+<div class="displaymath" id="disp-XII-4-11">
+\[
+\xymatrix@C=1cm{{(\mathrm{R}^p f_* F)^\mathrm{an}}\ar[d]_{\theta_p}\ar[r]^-{\sim}&amp;{(\mathrm{R}^p (f\cdot g)_* (\mathscr{O}_{X'} (n)))^\mathrm{an}}\ar[d]_{\psi_p}\\{\mathrm{R}^p f_*^\mathrm{an} F^\mathrm{an}}\ar[r]^-{\sim}&amp;{\mathrm{R}^p (f\cdot g)_*^\mathrm{an}
+(\mathscr{O}_{X'}(n)^\mathrm{an})}}
+\]
+</div>
+<p>is commutative. By 1) \(\psi_p \) is an isomorphism; the same
+therefore holds for \(\theta_p\), which completes the
+proof.</p>
+<div class="thm thm-plain corollaire" id="XII.4.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XII.4.3"></span>
+Let \(X\) be a proper \(\mathbf{C}\)-scheme, \(F\) a coherent \(\mathscr{O}_X\)-Module.
+Then, for every integer \(p\geqslant 0\), the canonical
+morphism</p>
+<div class="displaymath" id="disp-XII-4-12">
+\[
+\mathrm{H}^p(X,F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathrm{H}^p(X^{\mathrm{an}},F^{\mathrm{an}})
+\]
+</div>
+<p>is an isomorphism.</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="XII.4.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XII.4.4"></span>
+Let \(X\) be a proper \(\mathbf{C}\)-scheme. The functor which, to every
+coherent \(\mathscr{O}_X\)-Module \(F\), associates its inverse image
+\(F^{\mathrm{an}}\) on \(X^{\mathrm{an}}\) is an equivalence of categories.</p></div>
+</div>
+<p>1) <em>The functor is fully faithful</em>. Let indeed \(F\)
+and \(G\) be two coherent \(\mathscr{O}_X\)-Modules. The canonical morphism</p>
+<div class="displaymath" id="disp-XII-4-13">
+\[
+\operatorname{Hom}_{\mathscr{O}_X}(F,G)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Hom}_{\mathscr{O}_{X^{\mathrm{an}}}}(F^{\mathrm{an}},G^{\mathrm{an}})
+\]
+</div>
+<p>is identified with the canonical morphism</p>
+<div class="displaymath" id="disp-XII-4-14">
+\[
+\mathrm{H}^0(X,\operatorname{\mathbf{Hom}}_{\mathscr{O}_X}(F,G))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\mathrm{H}^0(X^{\mathrm{an}},\operatorname{\mathbf{Hom}}_{\mathscr{O}_X}(F,G))
+\]
+</div>
+<p>(EGA \(0_{\textup{I}}\) 6.7.6). Since \(\operatorname{\mathbf{Hom}}_{\mathscr{O}_X}(F,G)\) is
+coherent, it follows from <a class="ref" href="#XII.4.3">3</a> that this morphism is
+bijective.</p>
+<p>2) <em>The functor is essentially surjective</em>. When \(X\) is
+projective the assertion follows from <span class="cite">[<a class="cite-src" id="XII.10-cite-8" href="#XII.10">10</a>]</span>. The
+general case reduces to the preceding one by using
+Chow's lemma (EGA II 5.6.1). Indeed, let \(X'\) be a projective
+\(\mathbf{C}\)-scheme, \(f\colon X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) a surjective projective morphism, \(U\) a
+dense open subset of \(X\) such that \(f\) induces an isomorphism
+\(f^{-1}(U)\simeq U\). One argues by Noetherian induction
+on \(X\); one may therefore suppose that, for every coherent sheaf
+\(\mathscr{G}\) on \(X^{\mathrm{an}}\) such that one can find a closed
+subset \(Y\) of \(X\) distinct from \(X\), satisfying the relation
+\(Y^{\mathrm{an}}\supset \operatorname{Supp} \mathscr{G}\), there exists a coherent sheaf \(G\)
+on \(X\) such that one has an isomorphism \(G^{\mathrm{an}}\simeq \mathscr{G}\).</p>
+<p>Let \(\mathscr{F}\) be a coherent sheaf of modules on \(\mathscr{O}_{X^{\mathrm{an}}}\), \(\mathscr{K}\) and \(\mathscr{L}\) the coherent
+sheaves defined by the condition that the sequence</p>
+<div class="displaymath" id="disp-XII-4-15">
+\[
+0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{K}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} f_*^{\mathrm{an}}f^{\mathrm{an} *}\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{L}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0
+\]
+</div>
+<p>be exact. Since \(X'\) is projective, there exists a
+coherent \(\mathscr{O}_{X'}\)-Module \(F'\) such that one has
+\(F'^{\mathrm{an}}\simeq {f^{\mathrm{an}}}^*\mathscr{F}\); one then deduces
+from <a class="ref" href="#XII.4.2">2</a> that one has an isomorphism \((f_*F')^{\mathrm{an}}\simeq
+f_*^{\mathrm{an}}{f^{\mathrm{an}}}^*\mathscr{F}\). Since \(\mathscr{K}|U^{\mathrm{an}}\) and
+\(\mathscr{L}|U^{\mathrm{an}}\) are zero, there exist coherent \(\mathscr{O}_X\)-Modules
+\(K\) and \(L\) such that one has isomorphisms
+\(K^{\mathrm{an}}\simeq \mathscr{K}\), \(L^{\mathrm{an}}\simeq \mathscr{L}\). By 1) the
+morphism \(f_*^{\mathrm{an}}{f^{\mathrm{an}}}^*\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{L}\) comes from a unique
+morphism \(f_*F'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} L\); let \(I=\operatorname{Ker}(f_*F'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} L)\). The sheaf
+\(\mathscr{F}\) is then an extension of \(I^{\mathrm{an}}\) by \(K^{\mathrm{an}}\), and it suffices
+to see that this extension comes
+by inverse image from an extension of \(I\) by \(K\). It therefore suffices to
+prove that the canonical morphism</p>
+<div class="equation" id="eq:XII.4.*">
+\[
+\tag{*} \operatorname{Ext}_{\mathscr{O}_X}^q(I,K)^{\mathrm{an}}\overset{\sim}{\longrightarrow}
+\operatorname{Ext}_{\mathscr{O}_{X^{\mathrm{an}}}}^q(I^{\mathrm{an}},K^{\mathrm{an}})\quad q\neq 1
+\]
+</div>
+<p>is bijective. Now one has isomorphisms
+\(\mathbf{Ext}_{\mathscr{O}_X}^q(I,K)^{\mathrm{an}}\overset{\sim}{\longrightarrow}
+\mathbf{Ext}_{\mathscr{O}_{X^{\mathrm{an}}}}^q(I^{\mathrm{an}},K^{\mathrm{an}})\) for every integer
+\(q\geqslant 0\) (EGA \(0_{\textup{III}}\) 12.3.5), and a morphism of spectral
+sequences</p>
+<div class="displaymath" id="disp-XII-4-16">
+\[
+\xymatrix@R=.7cm@C=.5cm{{\mathrm{H}^p(X,\mathbf{Ext}_{\mathscr{O}_X}^q(I,K))}\ar@{=&gt;}[r]\ar[d]&amp;{\mathrm{Ext}_{\mathscr{O}_X}^{p+q}(I,K)}\ar[d]\\{\mathrm{H}^p(X^{\mathrm{an}},\mathbf{Ext}_{\mathscr{O}_{X^{\mathrm{an}}}}^q(I^{\mathrm{an}},K^{\mathrm{an}}))}\ar@{=&gt;}[r]&amp;{\mathrm{Ext}_{\mathscr{O}_{X^{\mathrm{an}}}}^{p+q}(I^{\mathrm{an}},K^{\mathrm{an}}).}}
+\]
+</div>
+<p>This morphism is an isomorphism because, by <a class="ref" href="#XII.4.3">3</a>, it
+is so on the terms \(E^{pq}_2\), and this proves the
+bijectivity of \((*)\).</p>
+<div class="thm thm-plain corollaire" id="XII.4.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XII.4.5"></span>
+The functor which to every proper \(\mathbf{C}\)-scheme \(X\) associates
+\(X^{\mathrm{an}}\) is fully faithful.</p></div>
+</div>
+<p>One must show that, if \(X\) and \(Y\) are two proper \(\mathbf{C}\)-schemes,
+the canonical map</p>
+<div class="displaymath" id="disp-XII-4-17">
+\[
+\operatorname{Hom}_{\mathbf{C}}(X,Y)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{Hom}(X^{\mathrm{an}},Y^{\mathrm{an}})
+\]
+</div>
+<p>is bijective. Now to give a morphism from \(X\) to \(Y\) (resp. from
+\(X^{\mathrm{an}}\) to \(Y^{\mathrm{an}}\)) amounts to giving its graph,
+i.e. a closed subscheme \(Z\) of \(X\times Y\) (resp. a
+closed analytic subspace \(\mathscr{Z}\) of \(X^{\mathrm{an}}\times
+Y^{\mathrm{an}}\)), such that the restriction of the first projection
+\(X\times Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) to \(Z\) (resp. of \(X^{\mathrm{an}}\times Y^{\mathrm{an}}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+X^{\mathrm{an}}\) to \(\mathscr{Z}\)) is
+an isomorphism. Since the datum of a closed subscheme
+of \(X\times Y\) (resp. of a closed analytic subspace
+of \(X^{\mathrm{an}}\times Y^{\mathrm{an}}\)) is equivalent to that of a coherent
+sheaf of ideals on \(\mathscr{O}_{X\times Y}\) (resp. on \(\mathscr{O}_{X^{\mathrm{an}}\times Y^{\mathrm{an}}}\)), the corollary follows
+from <a class="ref" href="#XII.4.4">4</a>.</p>
+<div class="thm thm-plain corollaire" id="XII.4.6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XII.4.6"></span>
+Let \(X\) be a proper \(\mathbf{C}\)-scheme. The functor which, to every
+finite (resp. finite étale) scheme \(X'\) over \(X\), associates
+\(X'^{\mathrm{an}}\) is an equivalence of the category of finite
+(resp. finite étale) schemes over \(X\) into the category
+of finite (resp. finite étale) analytic spaces over
+\(X^{\mathrm{an}}\).</p></div>
+</div>
+<p>Indeed, to give a finite morphism \(X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) (resp. \(X'^{\mathrm{an}}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+X^{\mathrm{an}}\)) amounts to giving a coherent sheaf
+of algebras on \(\mathscr{O}_X\) (resp. on \(\mathscr{O}_{X^{\mathrm{an}}}\))
+<span class="cite">[<a class="cite-src" id="XII.4-cite-9" href="#XII.4">4</a>]</span>. The corollary therefore follows from <a class="ref" href="#XII.4.4">4</a>
+in the non-étale case, and the étale case is deduced from it, taking
+into account <a class="ref" href="#XII.3.1">1</a> (iii).</p>
+<nav class="pager"><span><a href="XII-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XII-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga1.html#XII-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga1.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

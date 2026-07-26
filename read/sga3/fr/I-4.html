@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 4. Structures algébriques dans la catégorie des schémas — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé I, 4. Structures algébriques dans la catégorie des schémas. Nous nous permettrons, chaque fois qu&#x27;il n&#x27;y aura pas d&#x27;ambiguïté, les abus de langage suivants : on désignera par T l&#x27;objet T \xrightarrow{f} S de…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/I-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 4. Structures algébriques dans la catégorie des schémas — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé I, 4. Structures algébriques dans la catégorie des schémas. Nous nous permettrons, chaque fois qu&#x27;il n&#x27;y aura pas d&#x27;ambiguïté, les abus de langage suivants : on désignera par T l&#x27;objet T \xrightarrow{f} S de…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 4. Structures algébriques dans la catégorie des schémas — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/I-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé I</nav>
+<main>
+<h2 id="I.4">4. Structures algébriques dans la catégorie des schémas</h2>
+<p>Nous nous permettrons, chaque fois qu'il n'y aura pas d'ambiguïté, les abus de
+langage suivants : on désignera par T l'objet \(T \xrightarrow{f} S\) de \(\mathscr{C}_{/S}\), la donnée de \(f\)
+(« morphisme structural de T ») étant sous-entendue, et on identifiera \(\mathscr{C}\) à une sous-catégorie de \(\widehat{\mathscr{C}}\). Compte tenu des compatibilités énoncées aux paragraphes précédents, ces identifications peuvent se faire sans danger.
+Nous simplifierons d'autre part les appellations sur le modèle suivant : un (Sch)-groupe sera aussi appelé <em>schéma en groupes</em>, un \((\mathrm{Sch})_{/S}\)-groupe <em>schéma en groupes
+sur S</em>, ou <em>S-schéma en groupes</em>, ou <em>S-groupe</em>, ou <em>A-groupe</em> lorsque S sera le spectre de
+l'anneau A.</p>
+<h3 id="I.4.1">4.1. Schémas constants.</h3>
+<p>La catégorie des schémas satisfait aux conditions exigées
+en <a class="ref" href="#I.1.8">1.8</a>. On peut donc y définir les objets constants ; pour tout ensemble E, on a un
+schéma \(E_{\mathbb{Z}}\) et pour tout schéma S, un S-schéma \(E_S = (E_{\mathbb{Z}})_S\). Rappelons que pour
+tout schéma T, \(\mathrm{Hom}(T, E_S)\) est l'ensemble des applications localement constantes de
+l'espace topologique T dans E.
+Le foncteur
+\[
+E \longmapsto E_S
+\]
+commute aux limites projectives finies. En particulier si G est un groupe, \(G_S\) est un
+S-schéma en groupes ; si O est un anneau, \(O_S\) est un S-schéma en anneaux.</p>
+<h3 id="I.4.2">4.2. S-groupes affines.</h3>
+<p>Rappelons un certain nombre de choses sur les S-schémas
+affines (EGA II, §1). On dit que le S-schéma T est <em>affine sur S</em> si l'image réciproque
+de tout ouvert affine de S est affine. La \(\mathscr{O}_S\)-algèbre \(f_*(\mathscr{O}_T)\), que l'on désigne par
+\(\mathscr{A}(T)\), est alors quasi-cohérente (\(f\) désigne le morphisme structural de T). Réciproquement, à toute \(\mathscr{O}_S\)-algèbre quasi-cohérente \(\mathscr{A}\), on peut faire correspondre un S-schéma
+affine sur S noté \(\mathrm{Spec}\ \mathscr{A}\). Ces foncteurs \(T \mapsto \mathscr{A}(T)\) et \(\mathscr{A} \mapsto \mathrm{Spec}\ \mathscr{A}\) sont des équivalences quasi-inverses l'une de l'autre entre la catégorie des S-schémas affines sur S et la catégorie
+opposée à celle des \(\mathscr{O}_S\)-algèbres quasi-cohérentes.
+Il en résulte que se donner une structure algébrique sur un S-schéma affine T est
+équivalente à se donner la structure correspondante sur \(\mathscr{A}(T)\) dans la catégorie opposée
+à celle des \(\mathscr{O}_S\)-algèbres quasi-cohérentes. En particulier, si G est un S-groupe affine
+sur S, \(\mathscr{A}(G)\) est munie d'une structure de \(\mathscr{O}_S\)-bigèbre augmentée, c'est-à-dire que l'on
+a deux morphismes de \(\mathscr{O}_S\)-algèbres
+\[
+\Delta : \mathscr{A}(G) \longrightarrow \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ , \qquad
+\varepsilon : \mathscr{A}(G) \longrightarrow \mathscr{O}_S,
+\]
+correspondant aux morphismes de S-schémas
+\[
+\pi : G \times G \longrightarrow G \ , \qquad e_G : S \longrightarrow G.
+\]
+Les applications \(\Delta\) et \(\varepsilon\) vérifient les conditions suivantes (qui expriment que G est
+un S-monoïde) :</p>
+<p>(HA 1) \(\Delta\) est <em>co-associatif</em> : le diagramme suivant est commutatif
+\[
+\xymatrix{
+&amp; \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ar[dr]^-{\mathrm{Id}\otimes\Delta} &amp; \\
+\mathscr{A}(G) \ar[ur]^-{\Delta} \ar[dr]_-{\Delta} &amp; &amp; \mathscr{A}(G)\otimes\mathscr{A}(G)\otimes\mathscr{A}(G) \\
+&amp; \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ar[ur]_-{\Delta\otimes\mathrm{Id}} &amp;
+}
+\]</p>
+<p>(HA 2) : \(\Delta\) est compatible avec \(\varepsilon\) : les deux composés suivants sont l'identité
+\[
+\mathscr{A}(G) \xrightarrow{\ \Delta\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \mathrm{Id}\otimes\varepsilon\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{O}_S \xrightarrow{\ \sim\ } \mathscr{A}(G) \ ,
+\]
+\[
+\mathscr{A}(G) \xrightarrow{\ \Delta\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \varepsilon\otimes\mathrm{Id}\ } \mathscr{O}_S\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \sim\ } \mathscr{A}(G).
+\]
+Profitons de la circonstance pour remarquer une fois encore qu'il résulte de la définition d'une structure de S-groupe que, pour se donner une telle structure sur un
+S-schéma G affine sur S, il n'est pas nécessaire de vérifier quoi que ce soit sur \(\mathscr{A}(G)\),
+mais simplement de munir chaque \(G(S')\) pour \(S'\) au-dessus de S d'une structure de
+groupe fonctorielle en \(S'\). Cette remarque s'applique <em>mutatis mutandis</em> aux morphismes.</p>
+<h3 id="I.4.3">4.3. Les groupes \(\mathbb{G}_a\) et \(\mathbb{G}_m\). L'anneau \(\mathbb{O}\)</h3>
+<h4 id="I.4.3.1">4.3.1.</h4>
+<p>Soit \(\mathbb{G}_a\) le foncteur de \((\mathrm{Sch})^{\circ}\) dans \((\mathrm{Ens})\) défini par
+\[
+\mathbb{G}_a(S) = \Gamma(S, \mathscr{O}_S)
+\]
+muni de la structure de (Sch)-groupe définie par la structure de groupe additif de
+l'anneau \(\Gamma(S,\mathscr{O}_S)\). Il est représentable par un schéma affine que l'on notera \(\mathbb{G}_a\), et
+qui est donc un schéma en groupes
+\[
+\mathbb{G}_a = \mathrm{Spec}\ \mathbb{Z}[T].
+\]
+En effet, \(\mathbb{G}_a(S) = \mathrm{Hom}(S,\mathbb{G}_a) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[T], \Gamma(S,\mathscr{O}_S)) \simeq \Gamma(S,\mathscr{O}_S)\).
+Pour tout schéma S, on a donc un S-groupe affine sur S \(\mathbb{G}_{a,S}\), qui correspond à la
+\(\mathscr{O}_S\)-bigèbre \(\mathscr{O}_S[T]\), avec l'application diagonale et l'augmentation définies par :
+\[
+\Delta(T) = T\otimes 1 + 1\otimes T \ , \qquad \varepsilon(T) = 0.
+\]</p>
+<h4 id="I.4.3.2">4.3.2.</h4>
+<p>Soit \(\mathbb{G}_m\) le foncteur de \((\mathrm{Sch})^{\circ}\) dans \((\mathrm{Ens})\) défini par
+\[
+\mathbb{G}_m(S) = \Gamma(S,\mathscr{O}_S)^{\times},
+\]
+où \(\Gamma(S,\mathscr{O}_S)^{\times}\) désigne le groupe multiplicatif des éléments inversibles de l'anneau
+\(\Gamma(S,\mathscr{O}_S)\), muni de sa structure naturelle de (Sch)-groupe. Il est représentable par
+un schéma affine noté \(\mathbb{G}_m\)
+\[
+\mathbb{G}_m = \mathrm{Spec}\ \mathbb{Z}[T, T^{-1}] = \mathrm{Spec}\ \mathbb{Z}[\mathbb{Z}],
+\]
+où \(\mathbb{Z}[\mathbb{Z}]\) désigne l'algèbre du groupe \(\mathbb{Z}\) sur l'anneau \(\mathbb{Z}\). En effet,
+\[
+\mathbb{G}_m(S) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[T,T^{-1}], \Gamma(S,\mathscr{O}_S)) \simeq \Gamma(S,\mathscr{O}_S)^{\times}.
+\]
+Pour tout schéma S, on a donc un S-groupe affine sur S noté \(\mathbb{G}_{m,S}\) qui correspond à
+la \(\mathscr{O}_S\)-algèbre \(\mathscr{O}_S[\mathbb{Z}]\), avec l'application diagonale et l'augmentation définies par :
+\[
+\Delta(x) = x\otimes x \ , \qquad \varepsilon(x) = 1, \qquad x \in \mathbb{Z}.
+\]</p>
+<h4 id="I.4.3.3">4.3.3.</h4>
+<p>Soit \(\mathbb{O}\) le foncteur \(\mathbb{G}_a\) muni de sa structure de (Sch)-anneau. Il est
+représenté par le schéma \(\mathrm{Spec}\ \mathbb{Z}[T]\) que l'on notera \(\mathbb{O}\) lorsqu'on le considérera comme
+muni de sa structure de <em>schéma d'anneaux</em>.</p>
+<p>Pour tout schéma S, on a donc un S-anneau affine sur S noté \(\mathbb{O}_S\). (<em>Nota</em> : dans EGA
+II 1.7.13, \(\mathbb{O}_S\) est noté \(S[T]\)).</p>
+<h3 id="I.4.4">4.4. Groupes diagonalisables</h3>
+<h4 id="I.4.4.1">4.4.1.</h4>
+<p>La construction de \(\mathbb{G}_m\) se généralise comme suit : soit M un groupe
+commutatif et \(M_S\) le S-schéma en groupes qui lui est associé par le procédé de <a class="ref" href="#I.4.1">4.1</a>.
+Considérons le foncteur défini par
+\[
+\mathbf{D}(M)(S) = \mathrm{Hom}_{\mathrm{groupes}}(M, \mathbb{G}_m(S)) \simeq \mathrm{Hom}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S}).
+\]
+C'est un \((\widehat{\mathrm{Sch}})\)-groupe commutatif qui est représentable par un <em>schéma en groupes</em>
+que l'on notera \(\mathbf{D}(M)\) ; on aura donc par définition :
+\[
+\mathbf{D}(M) \simeq \underline{\mathrm{Hom}}_{(\mathrm{Sch})\text{-Gr.}}(M_{\mathbb{Z}}, \mathbb{G}_m).
+\]</p>
+<p>Posons en effet
+\[
+\mathbf{D}(M) = \mathrm{Spec}\ \mathbb{Z}[M],
+\]
+où \(\mathbb{Z}[M]\) est l'algèbre du groupe M sur l'anneau \(\mathbb{Z}\) ; on a
+\[
+\mathbf{D}(M)(S) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[M], \Gamma(S,\mathscr{O}_S)) \simeq \mathrm{Hom}_{\mathrm{groupes}}(M, \Gamma(S,\mathscr{O}_S)^{\times})
+\]
+par définition même de l'algèbre \(\mathbb{Z}[M]\).</p>
+<h4 id="I.4.4.2">4.4.2.</h4>
+<p>Pour tout schéma S on a donc un S-schéma en groupes affine sur S
+\[
+\mathbf{D}_S(M) = \mathbf{D}(M)_S = \underline{\mathrm{Hom}}_{(\mathrm{Sch})\text{-Gr.}}(M_{\mathbb{Z}}, \mathbb{G}_m)_S = \underline{\mathrm{Hom}}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S}).
+\]
+Il est associé à la \(\mathscr{O}_S\)-bigèbre \(\mathscr{O}_S[M]\), munie de l'application diagonale et de l'augmentation définies par
+\[
+\Delta(x) = x\otimes x \quad \text{et} \quad \varepsilon(x) = 1, \qquad x \in M.
+\]</p>
+<h4 id="I.4.4.3">4.4.3.</h4>
+<p>Si \(f : M \to N\) est un homomorphisme de groupes commutatifs, on définit
+de manière évidente un morphisme de S-groupes
+\[
+\mathbf{D}_S(f) : \mathbf{D}_S(N) \longrightarrow \mathbf{D}_S(M),
+\]
+d'où un foncteur
+\[
+\mathbf{D}_S : M \longmapsto \mathbf{D}_S(M)
+\]
+de la catégorie des <em>groupes abéliens</em> dans la catégorie des S-groupes affines sur S, que
+l'on peut aussi définir comme composé du foncteur \(M \mapsto M_S\) et du foncteur
+\(M_S \mapsto \underline{\mathrm{Hom}}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S})\). Ce foncteur commute aux extensions de la base.
+Un S-groupe isomorphe à un groupe de la forme \(\mathbf{D}_S(M)\) est dit <em>diagonalisable</em>.
+Notons que les éléments de M s'interprètent comme certains caractères de \(\mathbf{D}_S(M)\),
+c'est-à-dire certains éléments de \(\mathrm{Hom}_{S\text{-Gr.}}(\mathbf{D}_S(M), \mathbb{G}_{m,S})\). (<em>Confer</em> <a class="ref" href="#VIII">VIII</a> 1).</p>
+<h4 id="I.4.4.4">4.4.4.</h4>
+<p>Donnons quelques exemples de groupes diagonalisables. On a d'abord
+\[
+\mathbf{D}(\mathbb{Z}) = \mathbb{G}_m \ , \qquad \mathbf{D}(\mathbb{Z}^r) = (\mathbb{G}_m)^r.
+\]
+On pose
+\[
+\boldsymbol{\mu}_n = \mathbf{D}(\mathbb{Z}/n\mathbb{Z}),
+\]
+et on le nomme <em>groupe des racines n-ièmes de l'unité</em>. En effet, on a
+\[
+\boldsymbol{\mu}_n(S) = \mathrm{Hom}_{\mathrm{groupes}}(\mathbb{Z}/n\mathbb{Z}, \Gamma(S,\mathscr{O}_S)^{\times}) = \{f \in \Gamma(S,\mathscr{O}_S), f^n = 1\}.
+\]
+Le S-groupe \(\boldsymbol{\mu}_{n,S}\) correspond à la \(\mathscr{O}_S\)-algèbre \(\mathscr{O}_S[T]/(T^n - 1)\). Supposons en particulier que S soit le spectre d'un corps k de caractéristique \(p = n\). En posant \(T - 1 = s\), on trouve
+\[
+k[T]/(T^p - 1) = k[s]/(s^p),
+\]
+ce qui montre que l'espace topologique sous-jacent à \(\boldsymbol{\mu}_{p,k}\) est réduit à un point, l'anneau local de ce point étant la k-algèbre artinienne \(k[s]/(s^p)\). (Dans le même ordre
+d'idées, signalons que les S-schémas \(\mathbb{G}_{a,S}\), \(\mathbb{G}_{m,S}\), \(\mathbb{O}_S\) sont lisses sur S, que \(\mathbf{D}_S(M)\) est
+<em>plat</em> sur S et qu'il est formellement lisse (resp. lisse) sur S si et seulement si aucune
+caractéristique résiduelle de S ne divise la torsion de M (resp. et si de plus M est de
+type fini), cf. Exp. VIII, 2.1).</p>
+<h3 id="I.4.5">4.5. Autres exemples de groupes.</h3>
+<p>Le procédé précédent s'applique aux
+« groupes classiques » (\(\mathrm{GL}_n, \mathrm{Sp}_n, \mathrm{O}_n\dots\)). On définira par exemple \(\mathbb{GL}_n\) comme représentant le foncteur \(\mathbf{GL}_n\) tel que :
+\[
+\mathbf{GL}_n(S) = \mathrm{GL}(n, \Gamma(S,\mathscr{O}_S)) = \mathrm{Aut}_{\mathscr{O}_S}(\mathscr{O}_S^n).
+\]
+On pourra le construire par exemple comme l'ouvert de \(\mathrm{Spec}\ \mathbb{Z}[T_{ij}]\ 0 \leqslant i,j \leqslant n\)
+défini par la fonction \(f = \det((T_{ij}))\), c'est-à-dire \(\mathrm{Spec}\ \mathbb{Z}[T_{ij}, f^{-1}]\).</p>
+<h3 id="I.4.6">4.6. Foncteurs-modules dans la catégorie des schémas.</h3>
+<p>Nous nous proposons d'associer à tout \(\mathscr{O}_S\)-module sur le schéma S, un \(\mathbf{O}_S\)-module (où \(\mathbf{O}_S\) désigne le foncteur-anneau introduit en <a class="ref" href="#I.4.3.3">4.3.3</a>). Ceci
+peut se faire de deux manières différentes. De façon précise</p>
+<div class="thm thm-remark definition" id="I.4.6.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.6.1</span></div>
+  <div class="thm-body"><p>Soit S un schéma. Pour tout \(\mathscr{O}_S\)-module \(\mathscr{F}\) on note \(\mathbf{V}(\mathscr{F})\) et
+\(\mathbf{W}(\mathscr{F})\) les foncteurs sur \((\mathrm{Sch})_{/S}\) définis par :
+\[
+\mathbf{V}(\mathscr{F})(S') = \mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'}, \mathscr{O}_{S'}) \ ,
+\]
+\[
+\mathbf{W}(\mathscr{F})(S') = \Gamma(S', \mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'})
+\]
+(où \(\mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'}\) désigne l'image inverse sur \(S'\) du \(\mathscr{O}_S\)-Module \(\mathscr{F}\)).
+Alors \(\mathbf{V}(\mathscr{F})\) et \(\mathbf{W}(\mathscr{F})\) sont munis de manière évidente d'une structure de \(\mathbf{O}_S\)-modules (on rappelle que \(\mathbf{O}_S(S') = \Gamma(S',\mathscr{O}_{S'}) = \mathbf{W}(\mathscr{O}_S)(S')\)), de telle façon que
+l'on a en fait défini deux foncteurs \(\mathbf{V}\) et \(\mathbf{W}\) de la catégorie des \(\mathscr{O}_S\)-modules dans la
+catégorie des \(\mathbf{O}_S\)-modules, \(\mathbf{V}\) étant contravariant et \(\mathbf{W}\) covariant.</p></div>
+</div>
+<p>Nous nous restreignons dans la suite de ce paragraphe au cas où les \(\mathscr{O}_S\)-modules
+en question sont quasi-cohérents, c'est-à-dire que nous considérons \(\mathbf{V}\) et \(\mathbf{W}\) comme
+des foncteurs de la catégorie \((\mathscr{O}_S\text{-Mod.q.c.})\) des \(\mathscr{O}_S\)-modules quasi-cohérents dans la
+catégorie des \(\mathbf{O}_S\)-modules
+\[
+\mathbf{V} : (\mathscr{O}_S\text{-Mod.q.c.})^{\circ} \longrightarrow (\mathbf{O}_S\text{-Mod.}), \qquad
+\mathbf{W} : (\mathscr{O}_S\text{-Mod.q.c.}) \longrightarrow (\mathbf{O}_S\text{-Mod.}).
+\]
+(<em>Nota</em> : le lecteur remarquera que, dans la suite, toutes les propositions qui ne font
+intervenir que le foncteur \(\mathbf{W}\) sont valables sans cette restriction).</p>
+<div class="thm thm-plain proposition" id="I.4.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.2</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p><em>Les foncteurs \(\mathbf{V}\) et \(\mathbf{W}\) commutent à l'extension de la base</em> : si \(S'\) est au-dessus de S et \(\mathscr{F}\) est un \(\mathscr{O}_S\)-Module quasi-cohérent, on a
+\[
+\mathbf{V}(\mathscr{F} \otimes \mathscr{O}_{S'}) \simeq \mathbf{V}(\mathscr{F})_{S'} \ , \qquad \mathbf{W}(\mathscr{F} \otimes \mathscr{O}_{S'}) \simeq \mathbf{W}(\mathscr{F})_{S'}.
+\]</p></li>
+  <li><span class="item-label">(ii)</span> <p><em>Les foncteurs \(\mathbf{V}\) et \(\mathbf{W}\) sont pleinement fidèles</em> : les applications canoniques
+\[
+\mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}') \longrightarrow \mathrm{Hom}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F}))
+\]
+\[
+\mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}') \longrightarrow \mathrm{Hom}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))
+\]
+sont bijectives.</p></li>
+  <li><span class="item-label">(iii)</span> <p><em>Les foncteurs \(\mathbf{V}\) et \(\mathbf{W}\) sont additifs</em> :
+\[
+\mathbf{V}(\mathscr{F}\oplus\mathscr{F}') \simeq \mathbf{V}(\mathscr{F}) \underset{S}{\times} \mathbf{V}(\mathscr{F}') \ , \qquad \mathbf{W}(\mathscr{F}\oplus\mathscr{F}') \simeq \mathbf{W}(\mathscr{F}) \underset{S}{\times} \mathbf{W}(\mathscr{F}').
+\]</p></li>
+  </ol>
+  <p>Les parties (i) et (iii) sont évidentes sur les définitions. Pour (ii), on prend pour \(S'\)
+des ouverts de S. Nous laissons la démonstration au lecteur (pour \(\mathbf{V}\), utiliser EGA
+II, 1.7.14).</p>
+  </div>
+</div>
+<h4 id="I.4.6.3">4.6.3.</h4>
+<p>On a des morphismes canoniques dans \((\mathbf{O}_S\text{-Mod.})\) :
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')) \longrightarrow \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}')),
+\]
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')) \longrightarrow \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F})).
+\]
+Cela résulte immédiatement de (i) et (ii).
+Considérons maintenant \(\mathbf{W}(\mathscr{F})\) et \(\mathbf{V}(\mathscr{F})\) comme des foncteurs au-dessus de S. On
+sait (EGA II, 1.7.8) que \(\mathbf{V}(\mathscr{F})\) est représentable par un S-schéma affine sur S que
+l'on note \(\mathbb{V}(\mathscr{F})\) et que l'on appelle <em>fibré vectoriel</em> défini par \(\mathscr{F}\),
+\[
+\mathbb{V}(\mathscr{F}) = \mathrm{Spec}\ \mathscr{S}(\mathscr{F}),
+\]
+où \(\mathscr{S}(\mathscr{F})\) désigne l'algèbre symétrique du \(\mathscr{O}_S\)-module \(\mathscr{F}\).</p>
+<div class="thm thm-plain proposition" id="I.4.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.4</span></div>
+  <div class="thm-body"><p>Soient \(\mathscr{F}\) et \(\mathscr{F}'\) deux \(\mathscr{O}_S\)-modules quasi-cohérents, \(\mathscr{A}\) une \(\mathscr{O}_S\)-algèbre quasi-cohérente. On a un isomorphisme fonctoriel :
+\[
+\mathrm{Hom}_S(\mathrm{Spec}\ \mathscr{A}, \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F}, \mathscr{A} \otimes_{\mathscr{O}_S} \mathscr{F}').
+\]</p></div>
+</div>
+<p>En effet, si on note \(S' = \mathrm{Spec}\ \mathscr{A}\), le premier membre est canoniquement isomorphe à \(\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathbf{W}(\mathscr{F})_{S'}, \mathbf{W}(\mathscr{F}')_{S'})\), c'est-à-dire par définition à
+\[
+\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathbf{W}(\mathscr{F}\otimes\mathscr{O}_{S'}), \mathbf{W}(\mathscr{F}'\otimes\mathscr{O}_{S'}))
+\]
+(cf. 4.6.2 (i)), ce qui par 4.6.2 (ii) peut aussi s'écrire
+\[
+\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F}\otimes\mathscr{O}_{S'}, \mathscr{F}'\otimes\mathscr{O}_{S'}) = \mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F}, f_*(f^*(\mathscr{F}'))),
+\]
+où on note \(f : S' \to S\) le morphisme structural. Mais, par EGA II, 1.4.7, on a
+\(f_*(f^*(\mathscr{F}')) \simeq \mathscr{F}'\otimes\mathscr{A}\), ce qui achève la démonstration.</p>
+<div class="thm thm-plain corollaire" id="I.4.6.4.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>On a un isomorphisme canonique
+\[
+\mathbf{W}(\mathscr{A}\otimes\mathscr{F}) \simeq \underline{\mathrm{Hom}}_S(\mathrm{Spec}\ \mathscr{A}, \mathbf{W}(\mathscr{F})).
+\]
+En effet, on prend \(\mathscr{F} = \mathscr{O}_S\) dans la formule précédente ; puis on fait varier S.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.4.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.5</span></div>
+  <div class="thm-body"><p>Si \(\mathscr{F}\) et \(\mathscr{F}'\) sont deux \(\mathscr{O}_S\)-modules localement libres de type fini,
+les morphismes de 4.6.3 sont des isomorphismes.</p>
+  <p>En effet, pour tout \(S' \to S\), on a
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}'))(S') = \Gamma(S', \mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')\otimes\mathscr{O}_{S'}) = \mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F}\otimes\mathscr{O}_{S'}, \mathscr{F}'\otimes\mathscr{O}_{S'}).
+\]
+Mais le second membre est bien isomorphe à \(\underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))(S')\) et à
+\(\underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F}))(S')\), par 4.6.2 (i) et (ii).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="I.4.6.5.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.6.5.1</span></div>
+  <div class="thm-body"><p>Soit \(\mathscr{F}\) un \(\mathscr{O}_S\)-module localement libre de type fini. Posons
+\(\mathscr{F}^{\vee} = \mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{O}_S)\). On a des isomorphismes canoniques :
+\[
+\mathbf{W}(\mathscr{F}^{\vee}) \simeq \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{O}_S) \simeq \mathbf{V}(\mathscr{F}) \ ,
+\]
+\[
+\mathbf{V}(\mathscr{F}^{\vee}) \simeq \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}),\mathbf{O}_S) \simeq \mathbf{W}(\mathscr{F}).
+\]</p></div>
+</div>
+<p>On a enfin la proposition suivante :</p>
+<div class="thm thm-plain proposition" id="I.4.6.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.6</span></div>
+  <div class="thm-body"><p>Soit \(f : \mathscr{F} \to \mathscr{F}'\) un morphisme de \(\mathscr{O}_S\)-modules localement libres
+de rang fini. Pour que \(\mathbf{W}(f) : \mathbf{W}(\mathscr{F}) \to \mathbf{W}(\mathscr{F}')\) soit un monomorphisme, il faut et
+il suffit que \(f\) identifie \(\mathscr{F}\) localement à un facteur direct de \(\mathscr{F}'\).</p>
+  <p>La proposition directe est essentiellement contenue dans (EGA 0.5.5.5). La proposition réciproque est pratiquement évidente.</p></div>
+</div>
+<h3 id="I.4.7">4.7. La catégorie des G-\(\mathscr{O}_S\)-modules.</h3>
+<p>Soit G un S-groupe affine sur S et \(\mathscr{F}\)
+un \(\mathscr{O}_S\)-Module quasi-cohérent ; alors \(\mathbf{W}(\mathscr{F})\) est muni d'une structure de \(\mathbf{O}_S\)-module.</p>
+<div class="thm thm-remark definition" id="I.4.7.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.7.1</span></div>
+  <div class="thm-body"><p>On appelle structure de <em>G-\(\mathscr{O}_S\)-module</em> sur \(\mathscr{F}\) une structure de
+\(h_G\text{-}\mathbf{O}_S\)-module sur \(\mathbf{W}(\mathscr{F})\). (cf. <a class="ref" href="#I.3.2">3.2</a>).</p></div>
+</div>
+<p>Un morphisme de G-\(\mathscr{O}_S\)-Modules est par définition un morphisme des \(h_G\text{-}\mathbf{O}_S\)-modules associés. On peut donc dire que l'on a construit la catégorie \((G\text{-}\mathscr{O}_S\text{-Mod.})\)
+que l'on vient de définir par le carré cartésien :
+\[
+\xymatrix{
+(G\text{-}\mathscr{O}_S\text{-Mod.}) \ar[r] \ar[d] &amp; (h_G\text{-}\mathbf{O}_S\text{-Mod.}) \ar[d] \\
+\mathscr{O}_S\text{-Mod.} \ar[r]_-{\mathbf{W}} &amp; \mathbf{O}_S\text{-Mod.}
+}
+\]
+La catégorie \((G\text{-}\mathscr{O}_S\text{-Mod.})\) est abélienne.</p>
+<p></p>
+<h4 id="I.4.7.2h">4.7.2.</h4>
+<p>Se donner une structure de G-\(\mathscr{O}_S\)-Module sur \(\mathscr{F}\), c'est donc (par <a class="ref" href="#I.3.2">3.2</a>) se
+donner un morphisme de \((\mathrm{Sch})_{/S}\)-groupes
+\[
+h_G \longrightarrow \underline{\mathrm{Aut}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F})).
+\]
+En vertu de <a class="ref" href="#I.4.6.4">4.6.4</a>, la donnée d'un morphisme de S-foncteurs
+\[
+\rho : h_G \longrightarrow \underline{\mathrm{End}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}))
+\]
+équivaut à celle d'un morphisme de \(\mathscr{O}_S\)-Modules
+\[
+\mu : \mathscr{F} \longrightarrow \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{F}.
+\]
+Dire que \(\rho\) est un morphisme de \((\mathrm{Sch})_{/S}\)-groupes équivaut alors à dire que \(\mu\) satisfait
+aux axiomes suivants :</p>
+<p>(CM 1) le diagramme suivant est commutatif
+\[
+\xymatrix{
+\mathscr{F} \ar[r]^-{\mu} \ar[d]_-{\mu} &amp; \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G) \ar[d]^-{\mathrm{Id}\otimes\Delta} \\
+\mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G) \ar[r]_-{\mu\otimes\mathrm{Id}} &amp; \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G)
+}
+\]</p>
+<p>(CM 2) le composé
+\[
+\mathscr{F} \xrightarrow{\ \mu\ } \mathscr{F}\otimes\mathscr{A}(G) \xrightarrow{\ \mathrm{Id}\otimes\varepsilon\ } \mathscr{F}\otimes\mathscr{O}_S \longrightarrow \mathscr{F}
+\]
+est l'identité.
+Ces axiomes (CM 1) et (CM 2) sont ceux de la structure de <em>comodule</em> sur la bigèbre
+\(\mathscr{A}(G)\). En résumé :</p>
+<div class="thm thm-plain proposition" id="I.4.7.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.2</span></div>
+  <div class="thm-body"><p>La construction précédente fournit une équivalence de la caté-
+gorie des G-\(\mathscr{O}_S\)-modules quasi-cohérents (resp. G-\(\mathscr{O}_S\)-modules) sur la catégorie des
+comodules quasi-cohérents (resp. comodules) sur la \(\mathscr{O}_S\)-bigèbre \(\mathscr{A}(G)\).</p></div>
+</div>
+<h4 id="I.4.7.3h">4.7.3.</h4>
+<p>Supposons maintenant que G soit un <em>groupe diagonalisable</em>, c'est-à-dire
+que \(\mathscr{A}(G)\) soit l'algèbre d'un groupe commutatif M sur le faisceau d'anneaux \(\mathscr{O}_S\). Si
+\(\mathscr{F}\) est un \(\mathscr{O}_S\)-module, on a
+\[
+\mathscr{F} \otimes \mathscr{A}(G) = \coprod_{m\in M} \mathscr{F} \otimes m\mathscr{O}_S.
+\]
+Se donner un morphisme de \(\mathscr{O}_S\)-modules
+\[
+\mu : \mathscr{F} \longrightarrow \mathscr{F} \otimes \mathscr{A}(G)
+\]
+est donc équivalent à se donner des \(\mathscr{O}_S\)-endomorphismes \((\mu_m)_{m\in M}\) de \(\mathscr{F}\), tels que
+pour toute section \(x\) de \(\mathscr{F}\) sur un ouvert de S, \((\mu_m(x))\) soit une section de la somme
+directe \(\coprod_{m\in M} \mathscr{F}\) (cela veut dire que sur tout ouvert suffisamment petit, il n'y ait
+qu'un nombre fini de restrictions des \(\mu_m(x)\) qui soient non nulles).</p>
+<p>Pour que \(\mu\) définie par
+\[
+\mu(x) = \sum_{m\in M} \mu_m(x) \otimes m
+\]
+vérifie (CM 1) (resp. (CM 2)) il faut et il suffit que l'on ait
+\[
+\mu_m \circ \mu_{m'} = \delta_{mm'}\mu_m, \qquad \Big(\text{resp.} \sum_{m\in M} \mu_m = \mathrm{Id}_{\mathscr{F}}\Big),
+\]
+ce qui signifie que les \(\mu_m\) sont des projecteurs deux à deux orthogonaux de somme
+l'identité. On a donc prouvé :</p>
+<div class="thm thm-plain proposition" id="I.4.7.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.3</span></div>
+  <div class="thm-body"><p>Si \(G = \mathbf{D}_S(M)\) est un S-groupe diagonalisable, la catégorie des
+G-\(\mathscr{O}_S\)-modules quasi-cohérents (resp. des G-\(\mathscr{O}_S\)-modules) est équivalente à la catégorie
+des \(\mathscr{O}_S\)-Modules quasi-cohérents (resp. des \(\mathscr{O}_S\)-modules) <em>gradués de type M</em>.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="I.4.7.3.rem">
+  <div class="thm-head"><span class="thm-name">Remarque</span></div>
+  <div class="thm-body"><p>Si \(\mathscr{F}\) est muni d'une structure de \(\mathscr{O}_S\)-algèbre conservée par les opérations de G, alors la graduation de G est une graduation d'algèbre. Plus précisément :
+Le foncteur \(\mathscr{A} \mapsto \mathrm{Spec}\ \mathscr{A}\) induit une équivalence entre la catégorie des \(\mathscr{O}_S\)-algèbres quasi-cohérentes graduées de type M et la catégorie opposée à celle des S-schémas affines sur S à S-schéma en groupes d'opérateurs \(G = \mathbf{D}_S(M)\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.4.7.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.4</span></div>
+  <div class="thm-body"><p>Soit G un S-groupe diagonalisable. Si \(0 \to \mathscr{F}_1 \to \mathscr{F}_2 \to \mathscr{F}_3 \to 0\)
+est une suite exacte de G-\(\mathscr{O}_S\)-modules quasi-cohérents qui se scinde comme suite de
+\(\mathscr{O}_S\)-modules, alors elle se scinde également comme suite de G-\(\mathscr{O}_S\)-modules.</p>
+  <p>En effet chacun des \(\mathscr{F}_i\) est gradué par des \((\mathscr{F}_i)_m\) et pour chaque \(m \in M\) la suite
+\[
+0 \longrightarrow (\mathscr{F}_1)_m \longrightarrow (\mathscr{F}_2)_m \longrightarrow (\mathscr{F}_3)_m \longrightarrow 0
+\]
+de \(\mathscr{O}_S\)-modules est scindée. La proposition précédente entraîne alors le résultat.</p></div>
+</div>
+<nav class="pager"><span><a href="I-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="I-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#I-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

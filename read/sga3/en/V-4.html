@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 4. Passage to the quotient by a finite flat equivalence prerelation(proof of a special case) — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé V, 4. Passage to the quotient by a finite flat equivalence prerelation(proof of a special case). Theorem 4.1 Let \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0}…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/V-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/V-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/V-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 4. Passage to the quotient by a finite flat equivalence prerelation(proof of a special case) — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé V, 4. Passage to the quotient by a finite flat equivalence prerelation(proof of a special case). Theorem 4.1 Let \xymatrix{ X_2 \ar@&lt;1.1ex&gt;[r]^{d_0&#x27;} \ar[r]|-{d_1&#x27;} \ar@&lt;-1.1ex&gt;[r]_{d_2&#x27;} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0}…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/V-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 4. Passage to the quotient by a finite flat equivalence prerelation(proof of a special case) — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/V-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"P. Gabriel","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/V-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé V</nav>
+<main>
+<h2 id="V.4">4. Passage to the quotient by a finite flat equivalence prerelation<br>(proof of a special case)</h2>
+<div class="thm thm-plain theoreme" id="V.4.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body"><p>Let
+\[
+\xymatrix{
+X_2 \ar@&lt;1.1ex&gt;[r]^{d_0'} \ar[r]|-{d_1'} \ar@&lt;-1.1ex&gt;[r]_{d_2'} &amp; X_1 \ar@&lt;0.6ex&gt;[r]^{d_0} \ar@&lt;-0.6ex&gt;[r]_{d_1} &amp; X_0
+}
+\]
+be a \((\mathrm{Sch}/S)\)-groupoid such that \(d_1\) is finite locally free and such that, for every \(x\in X_0\),
+the set \(d_0d_1^{-1}(x)\) is contained in an affine open subset of \(X_0\). Then:</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> <p>There exists a cokernel \((Y,p)\) of \((d_0,d_1)\) in \((\mathrm{Sch}/S)\); moreover, such a \((Y,p)\) is
+a cokernel of \((d_0,d_1)\) in the category of all ringed spaces.</p></li>
+<li><span class="item-label">(ii)</span> <p>p is integral, and Y is affine if \(X_0\) is affine.</p></li>
+<li><span class="item-label">(iii)</span> <p>The morphism \(X_1 \to X_0\times_Y X_0\) with components \(d_0\) and \(d_1\) is surjective.</p></li>
+<li><span class="item-label">(iv)</span> <p>If \((d_0,d_1)\) is an equivalence pair, \(X_1 \to X_0\times_Y X_0\) is an isomorphism
+and \(p : X_0 \to Y\) is finite locally free.</p></li>
+</ol>
+  </div>
+</div>
+<p>It clearly follows from (i) that the topological space underlying Y is the quotient
+of the topological space underlying \(X_0\) by the equivalence relation defined by the
+\((\mathrm{Sch}/S)\)-groupoid \(X_*\).</p>
+<p>We shall first prove this theorem when \(X_0\) is affine and \(d_1\) is
+locally free of constant rank n. We shall then see how one can reduce
+to this special case: In the case we have placed ourselves in, \(X_0\), \(X_1\) and \(X_2\) are
+affine. We may therefore assume that we have
+\[
+X_i = \mathrm{Spec}\ A_i \ , \qquad d_j = \mathrm{Spec}\ \delta_j \ , \qquad d_k' = \mathrm{Spec}\ \delta_k',
+\]
+where the \(A_i\) are commutative rings and the \(\delta_j\), \(\delta_k'\) are ring homomorphisms.
+One may then replace the diagram (0,1,2) by the following one</p>
+<p>(0,1,2)*</p>
+<p>\[
+\xymatrix{
+A_2 &amp; A_1 \ar@&lt;1.1ex&gt;[l]_{\delta_0'} \ar[l]|-{\delta_1'} \ar@&lt;-1.1ex&gt;[l]^{\delta_2'} \\
+A_1 \ar[u] &amp; A_0 \ar@&lt;0.6ex&gt;[l]_{\delta_0} \ar@&lt;-0.6ex&gt;[l]^{\delta_1} \ar[u]
+}
+\]
+in which the two left-hand squares are cocartesian.</p>
+<p>Denote by B the subring of \(A_0\) consisting of the \(a\in A_0\) such that \(\delta_0(a) = \delta_1(a)\).</p>
+<p id="V.4.a"><!-- p.166 --><strong>a)</strong> \(A_0\) is integral over B:</p>
+<p>If a belongs to \(A_0\), let
+\[
+\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a)) = \mathrm{T}^n - \sigma_1\mathrm{T}^{n-1} + \cdots + (-1)^n\sigma_n
+\]
+be the characteristic polynomial of \(\delta_0(a)\) when \(A_1\) is regarded as an algebra over \(A_0\) by
+means of the homomorphism \(\delta_1\) (cf. Bourbaki, <em>Alg.</em> VIII, § 12 and <em>Alg. comm.</em> II, § 5,
+exercise 9). Since the left-hand squares of (0,1,2)* are cocartesian, we have
+\[
+\delta_0(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \mathrm{P}_{\delta_2'}(\mathrm{T},\delta_0'\delta_0(a)) \qquad\text{and}\qquad
+\delta_1(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \mathrm{P}_{\delta_2'}(\mathrm{T},\delta_1'\delta_0(a)).
+\]
+Since \(\delta_0'\delta_0 = \delta_1'\delta_0\), we have
+\[
+\delta_0(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a))) = \delta_1(\mathrm{P}_{\delta_1}(\mathrm{T},\delta_0(a)))
+\]
+that is, \(\delta_0(\sigma_i) = \delta_1(\sigma_i)\) for every i. On the other hand, Hamilton-Cayley teaches us
+that
+\[
+\delta_0(a)^n - \delta_1(\sigma_1)\delta_0(a)^{n-1} + \cdots + (-1)^n\delta_1(\sigma_n) = 0.
+\]
+Since \(\delta_1(\sigma_i)\) equals \(\delta_0(\sigma_i)\), we also have
+\[
+\delta_0(a)^n - \delta_0(\sigma_1)\delta_0(a)^{n-1} + \cdots + (-1)^n\delta_0(\sigma_n) = 0,
+\]
+whence
+\[
+a^n - \sigma_1a^{n-1} + \cdots + (-1)^n\sigma_n = 0,
+\]
+because there exists a homomorphism \(\tau : A_1 \to A_0\) such that \(\tau\delta_0 = \mathrm{id}_{A_0}\), so \(\delta_0\) is injective.
+It follows that \(A_0\) is integral over B.</p>
+<p id="V.4.b"><strong>b)</strong> Now consider two prime ideals x and y of \(A_0\). We shall show
+that the equality \(x\cap B = y\cap B\) implies the existence of a prime ideal z of \(A_1\) such that
+\(x = d_0(z)\) and \(y = d_1(z)\):</p>
+<p>Indeed, if the assertion were not true, x would be distinct from \(\delta_0^{-1}(t)\) for every prime
+ideal t of \(A_1\) such that \(\delta_1^{-1}(t) = y\). For such a t we would have
+\(\delta_0^{-1}(t)\cap B = \delta_1^{-1}(t)\cap B = y\cap B = x\cap B\), from which it would follow, thanks to
+Cohen-Seidenberg, that x would not be contained in any \(\delta_0^{-1}(t)\) (for there are at most n prime
+ideals t of \(A_1\) such that \(\delta_1^{-1}(t) = y\)); there would therefore be an \(a\in x\) which
+would belong to no \(\delta_0^{-1}(t)\); consequently, \(\delta_0(a)\) would belong to none of these
+t, so that the norm \(\mathrm{N}_{\delta_1}(\delta_0(a))\) would not belong to y (this norm is computed
+by regarding \(A_1\) as an algebra over \(A_0\) by means of the homomorphism \(\delta_1\); we have
+\(\mathrm{N}_{\delta_1}(\delta_0(a)) = \sigma_n\) with the notation of a)). But this norm would belong to
+\(B\cap x = B\cap y\), whence the contradiction.</p>
+<p id="V.4.c"><strong>c)</strong> <em>Proof of (i):</em></p>
+<p>Set \(Y = \mathrm{Spec}\ B\) and \(p = \mathrm{Spec}\ i\), where i is the inclusion of B into \(A_0\). We shall
+first show that \((Y,p)\) is a cokernel of \((d_0,d_1)\) in the category of all
+ringed spaces: indeed, it follows from b) that the set underlying \(\mathrm{Spec}\ B\) is obtained
+from the set underlying \(X_0\) by identifying the points x and y for which there exists
+\(z\in X_1\) with \(d_1z = y\), \(d_0z = x\). Moreover, since i is integral, \(p = \mathrm{Spec}\ i\) is closed,
+so that Y carries the quotient topology of that of \(X_0\). Finally, it follows from the choice
+of B and from the fact that p, \(d_0\) and \(d_1\) are affine, that the canonical sequence of sheaves
+of rings
+<!-- p.167 -->
+\[
+\xymatrix{
+\mathscr{O}_Y \ar[r] &amp; p_*(\mathscr{O}_{X_0}) \ar@&lt;0.6ex&gt;[r]^{p_*(\delta_0)} \ar@&lt;-0.6ex&gt;[r]_{p_*(\delta_1)} &amp; p_*(d_{0*}(\mathscr{O}_{X_1})) = p_*(d_{1*}(\mathscr{O}_{X_1}))
+}
+\]
+is exact, q.e.d.</p>
+<p>It remains to show that \((Y,p)\) is also the cokernel of \((d_0,d_1)\) in the category of
+schemes (more generally, in that of locally ringed spaces): so let
+\(q : X_0 \to Z\) be a morphism of schemes such that \(qd_0 = qd_1\). By what precedes,
+there is one and only one morphism of ringed spaces \(r : Y \to Z\) such that \(q = rp\). We must
+show that, for every \(y\in Y\), the homomorphism \(\mathscr{O}_{r(y)} \to \mathscr{O}_y\) induced by r is
+local. This follows from the fact that p is surjective, hence that y is of the form \(p(x)\), and from
+the fact that the homomorphisms \(\mathscr{O}_{q(x)} \to \mathscr{O}_x\) and \(\mathscr{O}_y \to \mathscr{O}_x\) induced by p and q are
+local.</p>
+<p id="V.4.d"><strong>d)</strong> <em>Proof of (ii):</em> Follows from a) and c).</p>
+<p id="V.4.e"><strong>e)</strong> <em>Proof of (iii):</em></p>
+<p>Recall that we denote by \(\underline{P}\) the set underlying a scheme P, and by
+\(\underline{d} : \underline{P} \to \underline{Q}\) the map induced by a morphism \(d : P \to Q\).</p>
+<p>One can then rephrase b) by saying that the map
+\[
+\underline{d_0}\boxtimes\underline{d_1} : \underline{X_1} \longrightarrow \underline{X_0}\times_{\underline{Y}}\underline{X_0}
+\]
+with components \(\underline{d_0}\) and \(\underline{d_1}\) is surjective; now this map factors as follows
+\[
+\underline{X_1} \xrightarrow{\ \underline{d_0\boxtimes d_1}\ } \underline{X_0\times_Y X_0} \xrightarrow{\ q\ } \underline{X_0}\times_{\underline{Y}}\underline{X_0}
+\]
+where q is the canonical map; the image of \(d_0\boxtimes d_1\) therefore contains all the points v
+of \(X_0\times_Y X_0\) such that \(\{v\} = q^{-1}(q(v))\). This last condition<sup>(1)</sup> will be satisfied
+in particular if v is <em>rational over Y</em>, that is, if the residue field \(\kappa(v)\)
+of v is identified with the residue field \(\kappa(w)\) of the image w of v in Y.</p>
+<p>If \(v\in X_0\times_Y X_0\) is not rational over Y, let w still denote the image of v
+in Y; there then exists a local ring C with radical \(\mathfrak{m}\) and a local flat
+homomorphism \(f : \mathscr{O}_w \to C\) such that \(C/\mathfrak{m}\) is isomorphic to \(\kappa(v)\) as a \(\kappa(w)\)-algebra. If
+we set \(Y' = \mathrm{Spec}\ C\) and if \(\pi : Y' \to Y\) is the morphism induced by f, it is clear that
+the canonical projection of \((X_0\times_Y X_0)\times_Y Y'\) to \(X_0\times_Y X_0\) sends onto v a point
+\(v'\) of \((X_0\times_Y X_0)\times_Y Y'\) which is rational over \(Y'\). Since
+\((X_0\times_Y X_0)\times_Y Y'\) is identified with \((X_0\times_Y Y')\times_{Y'}(X_0\times_Y Y')\) and since the arguments
+made above remain valid after the base change \(\pi : Y' \to Y\), \(v'\) is
+the image of an element \(u'\in X_1\times_Y Y'\) under the morphism deduced from \(d_0\boxtimes d_1\) by
+base change. If u is the image of \(u'\) in \(X_1\), we indeed have \(v = (d_0\boxtimes d_1)(u)\),
+q.e.d.</p>
+<p id="V.4.f"><strong>f)</strong> <em>Proof of (iv):</em></p>
+<p>It suffices to show that, for every prime ideal \(\mathfrak{p}\) of B, the homomorphism
+\((A_0)_{\mathfrak{p}}\otimes_{B_{\mathfrak{p}}}(A_0)_{\mathfrak{p}} \to (A_1)_{\mathfrak{p}}\) with components \(\delta_{0\mathfrak{p}}\) and \(\delta_{1\mathfrak{p}}\) is bijective.
+In other words, we may assume that B is local. It then follows from b) that \((A_0)_{\mathfrak{p}}\) is
+semi-local; indeed, if \(\mathfrak{m}\) is a maximal ideal of \((A_0)_{\mathfrak{p}}\), the other maximal ideals
+are of the form \(\delta_0^{-1}(\mathfrak{n})\), where \(\mathfrak{n}\)
+<span class="footnote"><sup>(1)</sup> N.D.E.: Note the permutation of pages in Lecture Notes 151; the true order is
+265-266-268-269-267-270-271.</span></p>
+<p><!-- p.168 -->runs through the prime ideals of \(A_1\) such that \(\delta_1^{-1}(\mathfrak{n}) = \mathfrak{m}\); the assertion thus follows
+from the fact that there are at most \(n = [A_1 : A_0]\) prime ideals \(\mathfrak{n}\). After possibly performing a faithfully
+flat base change, we may also assume that the residue field of B is infinite,
+so that we can use the following lemma:</p>
+<div class="thm thm-plain lemme" id="V.4.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Let B be a local ring with infinite residue field, A a semi-local
+ring and \(i : B \to A\) a homomorphism sending the maximal ideal \(\mathfrak{n}\) of B into the radical
+\(\mathfrak{r}\) of A. Let M be a free A-module of rank n and N a B-submodule of M which
+generates M as an A-module. Then N contains a basis of M over A.</p></div>
+</div>
+<p>Indeed, recall that a sequence \(m_1,\ldots,m_n\) of elements of M is an A-basis of
+M if and only if the canonical images of \(m_1,\ldots,m_n\) in \(M/\mathfrak{r}M\) form a
+basis of \(M/\mathfrak{r}M\) over \(A/\mathfrak{r}\). One may therefore replace M by \(M/\mathfrak{r}M\), N by
+\(N/(N\cap\mathfrak{r}M)\), A by \(A/\mathfrak{r}\) and B by \(B/\mathfrak{m}\). In this case the lemma is easy (if A is
+a product of fields \(K_1\times\cdots\times K_r\), one may identify M with the module
+\(K_1^n\times\cdots\times K_r^n\); if \(x_j\) is then an element of N whose j-th component in
+\(K_1^n\times\cdots\times K_r^n\) is nonzero, show that some linear combination x of the \(x_j\) with
+coefficients in B has all its components nonzero; then replace M by
+\(M/Ax\) and proceed by induction on n).</p>
+<p>We apply the preceding lemma in the following situation: \(B = B\), \(A = A_0\),
+i is the inclusion of B into \(A_0\), \(M = A_1\) regarded as an \(A_0\)-module by means of
+the homomorphism \(\delta_1\), \(N = \delta_0(A_0)\): indeed, since \(d_0\boxtimes d_1 : X_1 \to X_0\times_Y X_0\) is
+a monomorphism, the homomorphism \(A_0\otimes_B A_0 \to A_1\) with components \(\delta_0\) and \(\delta_1\)
+is surjective; this means precisely that \(\delta_0(A_0)\) generates the \(A_0\)-module \(A_1\).</p>
+<p>So let \(a_1,\ldots,a_n\) be elements of \(A_0\) such that \(\delta_0(a_1),\ldots,\delta_0(a_n)\) form
+a basis of \(A_1\) over \(A_0\). If we show that \(a_1,\ldots,a_n\) is a basis of \(A_0\) over B,
+it will follow that the homomorphism \(A_0\otimes_B A_0 \to A_1\) takes the basis
+\((1\otimes a_i)_{1\leqslant i\leqslant n}\) to the basis \((\delta_0(a_i))_{1\leqslant i\leqslant n}\), hence is bijective. Consequently,
+if \(\varepsilon : \mathbb{Z}^n \to A_0\) is the homomorphism of abelian groups sending the natural basis
+of \(\mathbb{Z}^n\) to \(a_1,\ldots,a_n\), it suffices to prove that the map \(B\otimes_{\mathbb{Z}}\mathbb{Z}^n \to A_0\) with
+components i and \(\varepsilon\) is bijective. Now the diagram (0,1,2)* considered at the beginning of this
+proof induces the commutative diagram
+\[
+\xymatrix{
+A_2 &amp; A_1 \ar@&lt;1.1ex&gt;[l]_{\delta_0'} \ar[l]|-{\delta_1'} \ar@&lt;-1.1ex&gt;[l]^{\delta_2'} \\
+A_1\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar[u]^{u_2} &amp; A_0\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar@&lt;0.6ex&gt;[l]^{\delta_0\otimes\mathbb{Z}^n} \ar@&lt;-0.6ex&gt;[l]_{\delta_1\otimes\mathbb{Z}^n} \ar[u]_{u_1}^{\cong} \\
+&amp; B\otimes_{\mathbb{Z}}\mathbb{Z}^n \ar[u]_{u_0} \ar[uu]_{i\otimes\mathbb{Z}^n}
+}
+\]
+where \(u_0\), \(u_1\) and \(u_2\) have as components respectively i and \(\varepsilon\), \(\delta_1\) and \(\delta_0\varepsilon\), \(\delta_2'\) and
+\(\delta_0'\delta_0\varepsilon\). We know that \(u_1\) is an isomorphism. Since the two left-hand squares
+of (0,1,2)* are cocartesian, \(u_2\) is bijective. Now the two horizontal rows of our
+diagram are exact; hence \(u_0\) is bijective.</p>
+<nav class="pager"><span><a href="V-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#V-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

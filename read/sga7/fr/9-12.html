@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 12. Modèle de Néron d&#x27;une jacobienne et formule de Picard Lefschetz — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé IX, 12. Modèle de Néron d&#x27;une jacobienne et formule de Picard Lefschetz. Rappelons d&#x27;abord les résultats généraux suivants de M. RAYNAUD [22, th.5 et th.7, 22 bis] :">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/9-12.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/9-12.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/9-12.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/9-12.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 12. Modèle de Néron d&#x27;une jacobienne et formule de Picard Lefschetz — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé IX, 12. Modèle de Néron d&#x27;une jacobienne et formule de Picard Lefschetz. Rappelons d&#x27;abord les résultats généraux suivants de M. RAYNAUD [22, th.5 et th.7, 22 bis] :">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/9-12.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 12. Modèle de Néron d'une jacobienne et formule de Picard Lefschetz — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/9-12.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck (avec un appendice par M. Raynaud)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé IX</nav>
+<main>
+<h2 id="9.12">12. Modèle de Néron d'une jacobienne et formule de Picard Lefschetz</h2>
+<p>Rappelons d'abord les résultats généraux suivants de M. RAYNAUD [22, th.5 et th.7,
+22 bis] :</p>
+<div class="thm theorem" id="9.12.1"><div class="thm-head"><u>Théorème 12.1 (M. RAYNAUD).</u></div>
+<div class="thm-body"><p><u>Soient \(S\) un trait strictement local, \(f:X\longrightarrow S\)
+un schéma propre et plat sur \(S\), à fibres de dimension 1, tel que l'on ait</u></p>
+\[(12.1.1)\qquad f_*(\mathcal O_X)\xrightarrow\sim\mathcal O_S\]
+<p><u>et que les anneaux locaux de \(X\) soient factoriels. Pour tout point maximal
+\(x_i\) de \(X_o\), soient</u></p>
+\[(12.1.2)\qquad d_i=\operatorname{long}\mathcal O_{X_o,x_i},\qquad d_i^t=\mu_i d_i,\]
+<p><u>où \(\mu_i\) est la multiplicité radicielle de \(k(x_i)\) sur \(k\) (EGA IV 4.7.4)
+(qui est une puissance de l'exposant caractéristique de \(k\)). Soit \(d\)
+(resp. \(d^t\)) le pgcd des entiers \(d_i\) (resp. \(d_i^t\)) ; donc on a
+\(d=d^t\) si \(k\) est parfait. Posons</u></p>
+\[(12.1.3)\qquad P=\operatorname{Pic}_{X/S}: (\mathrm{Sch})/S^o\longrightarrow(\mathrm{Ab})^o.\]
+
+<p>a)   <u>Considérons les conditions suivantes :</u></p>
+<ol class="enumerate">
+<li><span class="item-label">1)</span> \(d^t=1\).</li>
+<li><span class="item-label">2)</span> \(X\) possède un 0-cycle de degré 1.</li>
+<li><span class="item-label">3)</span> Il existe un Module inversible \(L\) sur
+\(X\times P^o\) tel que l'homomorphisme correspondant
+\(P^o\longrightarrow\operatorname{Pic}_{X/\eta}/n=P_\eta\) soit l'inclusion canonique.
+(NB on sait (J.P. MURRE) que \(P_\eta\) est représentable par un schéma en groupes
+localement de type fini sur \(\eta\), cf. p.ex. SGA 6 XII 1.5).</li>
+<li><span class="item-label">4)</span> \(X\) est cohomologiquement plat sur \(S\)
+(EGA III 7.8.1) (ou encore : cohomologiquement plat en dimension 0, ou encore :
+on a \(k\xrightarrow\sim H^0(X_o,\mathcal O_{X_o})\), et \(d=1\)).</li>
+<li><span class="item-label">5)</span> \(P\) est représentable (ou encore :
+représentable par un schéma en groupes lisse sur \(S\)).</li>
+<li><span class="item-label">6)</span> \(P^o\) est représentable (ou encore :
+représentable par un schéma en groupes lisse sur \(S\)). (NB Pour la définition de
+\(P^o\), cf. SGA 3 VI<sub>B</sub> 3.1.)</li>
+<li><span class="item-label">7)</span> \(P^o\) est séparé sur \(S\), i.e. satisfait
+au critère valuatif de séparation EGA II 7.2.3 (ou encore : toute section \(s\) de
+\(P^o\) sur \(S\) telle que \(s(\eta)=0\) est nulle).</li>
+<li><span class="item-label">8)</span> \(d=1\).</li>
+</ol>
+<p><u>On a alors les implications</u></p>
+\[(12.1.4)\qquad 1)\Longleftrightarrow2)\Longrightarrow3)\Longrightarrow4)
+\Longleftrightarrow5)\Longleftrightarrow6)\Longleftrightarrow7)\Longrightarrow8).\]
+<p><u>En particulier, si \(d=d^t\), par exemple si \(k\) est parfait, les conditions
+1) à 8) sont équivalentes.</u></p>
+
+<p>b)   <u>Supposons \(d^t=1\), de sorte que \(P\) est représentable par un
+schéma en groupes lisse sur \(S\). Alors l'adhérence schématique de la section unité
+de \(P\) est un sous-schéma en groupes \(E\) étale sur \(S\), et si \(I\) est
+l'ensemble des composantes irréductibles réduites \(X_o^i\) de \(X_o\), on obtient
+un isomorphisme</u></p>
+\[(12.1.5)\qquad \mathbb Z^I\xrightarrow\sim\Gamma(S,E)\]
+<p><u>en associant à tout \(i\in I\) la section \(s_i\) de \(P\) sur \(S\) (nulle en
+\(\eta\)) définie par le faisceau inversible \(\mathcal O_X(X_o^i)\) sur \(S\).
+(NB Comme les anneaux locaux de \(X\) sont factoriels en hypothèse, les cycles
+\(X_o^i\) sont bien des diviseurs, ce qui donne un sens à \(\mathcal O_X(X_o^i)\)
+comme le faisceau inversible associé au diviseur en question (EGA IV 21.2.8.1).) On a</u></p>
+\[(12.1.6)\qquad P^o\cap E=\text{section nulle de }P.\]
+
+<p>c)   <u>Sous les conditions de b), le quotient</u></p>
+\[(12.1.7)\qquad Q=P/E\]
+<p><u>est représentable par un schéma en groupes lisse et séparé sur \(S\), et ce
+dernier est néronien, i.e. satisfait la propriété universelle (1.1.2) en termes de
+sa fibre spéciale.</u></p>
+
+<p>d)   <u>Sous les conditions de c), supposons de plus que la fibre géométrique
+générique de \(X\) soit intègre. Alors on a une suite exacte canonique</u></p>
+\[(12.1.8)\qquad 0\longrightarrow A\longrightarrow Q\mathrel{\mathop{\longrightarrow}^{\deg}}
+\mathbb Z_S\longrightarrow0,\]
+<p><u>où \(\deg\) est induit par l'homomorphisme « degré » \(P\longrightarrow\mathbb Z_S\),
+et où \(A\) est un schéma en groupes lisse séparé et de type fini sur \(S\), qui est
+également néronien i.e. qui est un modèle de Néron de</u></p>
+\[(12.1.9)\qquad A_\eta=P_\eta^o=\operatorname{Pic}_{X_\eta/\eta}^o.\]
+<p><u>D'autre part, l'homomorphisme composé \(P^o\longrightarrow P\longrightarrow Q\)
+induit un isomorphisme</u></p>
+\[(12.1.10)\qquad P^o\xrightarrow\sim A^o.\]
+</div></div>
+<p id="9.12.1.11"><strong>12.1.11.</strong>   Le cas qui nous intéressera est celui
+où \(X_\eta\) est lisse sur \(\eta\), de sorte que (compte tenu de 12.1.1) la fibre
+géométrique générique de \(X\) est lisse et connexe (donc intègre), et où \(X_\eta\)
+possède un 0-cycle de degré 1. Alors toutes les conditions envisagées dans 12.1 (et
+notamment les conditions 1) à 8) de a)) sont vérifiées, d'autre part
+\(A_\eta=P_\eta^o\) est alors un schéma abélien, et d) nous donne une construction
+très explicite de son modèle de Néron \(A\). En particulier (12.1.10) nous fournit
+un isomorphisme</p>
+<p>
+\[(12.1.12)\qquad A_o^o\xrightarrow\sim\operatorname{Pic}_{X_o/k}^o,\]
+</p>
+<p>qui montre en particulier que \(A\) a réduction semi-stable sur \(S\) si et seulement
+si \(\operatorname{Pic}_{X_o/k}^o\) a un rang unipotent nul. Lorsque \(X\) est régulier
+et que \(X_o\) est séparable sur \(k\), on sait qu'il en est ainsi si et seulement si
+la fibre géométrique spéciale \(\overline X_o\) n'a comme seuls points singuliers que
+des points quadratiques ordinaires (i.e. ayant même anneau local complété que la réunion
+des deux axes de coordonnées de l'espace affine \(\mathbb E^2\) en l'origine). La
+vérification de ce fait, allant avec la description « bien connue » du schéma de Picard
+d'une courbe propre séparable sur un corps \(k\), en utilisant EGA IV 21, § 5, est laissée
+au lecteur à titre d'exercice. On notera d'ailleurs que le fait que « \(\overline X_o\)
+a singularités quadratiques ordinaires » implique « réduction semi-stable de
+\(A_\eta=\operatorname{Pic}_{X_\eta/\eta}^o\) » est aussi une conséquence immédiate du
+« théorème de monodromie géométrique » III, compte tenu du critère galoisien de réduction
+semi-stable 3.5 ; mais cet argument ne donne pas l'important isomorphisme (12.1.10) et
+sa conséquence (12.1.12).</p>
+<p id="9.12.2"><strong>12.2.</strong>   Pour la démonstration de 12.1, nous renvoyons à [22 bis] ;
+nous n'aurons besoin d'ailleurs que du cas \(X_eta\) lisse sur \(eta\). Notons d'ailleurs
+que dans [22bis] sont démontrées des relations entre schémas de Picard et modèles de
+Néron sous les conditions nettement plus générales que celles de 12.1 c) et d) ; comme
+leur énoncé est plus technique, nous avons renoncé à les inclure dans notre rappel.
+Signalons seulement que b), c), d) sont des conséquences faciles de a), et que dans a)
+les seuls points délicats sont les implications \(3\Longrightarrow4\Longrightarrow5\)
+et \(7\Longrightarrow4\), le plus difficile étant le premier. Ce point est trivial par
+contre si on suppose que \(X_o\) est séparable sur \(k\) (qui implique que \(X\) admet
+une section sur \(S\) puisque \(S\) est strictement local, donc que la condition 1),
+\(d^t=1\), est vérifiée). Nous conseillons au lecteur de faire la démonstration dans ce
+cas particulièrement simple, en supposant de plus, au besoin, que \(X_eta\) est lisse
+donc \(P_eta^o\) un schéma abélien, ce qui permet alors de disposer du modèle de Néron
+\(A\) de ce dernier, et de \(A^o\) pour représenter \(\operatorname{Pic}_{X/S}^o\). Nous
+n'utiliserons d'ailleurs 12.1 que dans ce cas particulier, et lorsque l'on suppose de
+plus que \(\overline X_o\) n'a d'autres points singuliers que des points quadratiques
+ordinaires, i.e. (12.1.11) que \(A_eta\) est à réduction semi-stable : c'est le cas
+envisagé dans 12.5.4, auquel nous nous bornons à partir de maintenant.</p>
+<p id="9.12.3"><strong>12.3.</strong>   Soit \(C\) une courbe séparable et propre sur un corps \(k\), que nous
+supposons pour simplifier séparablement clos (ou même algébriquement clos, si le lecteur
+préfère). Si \(\widetilde C\) est la normalisée de \(C\), on sait que
+\(\operatorname{Pic}_{\widetilde C/k}^o\) est de « rang réductif » nul (i.e. son tore
+maximal est nul), de sorte que le tore maximal de \(\operatorname{Pic}_{C/k}^o\) est
+contenu dans</p>
+<p>
+\[
+N=\ker(\operatorname{Pic}_{C/k}\longrightarrow\operatorname{Pic}_{\widetilde C/k}),
+\]
+</p>
+<p>donc est isomorphe canoniquement au tore maximal de ce dernier groupe.</p>
+<p>Or la structure de \(N\) s'explicite aisément à l'aide de EGA IV 21.8.5 : on trouve
+que \(N\) est canoniquement une extension d'un tore \(T\) dont on va expliciter la
+description, par un groupe unipotent connexe \(U\) (qui se dévisse de même, sur \(k\),
+avec une suite de composition à quotients isomorphes au groupe additif
+\(\mathbb G_a\)). D'ailleurs, si \(T'\) est le tore maximal de \(N\), alors
+\(T'\cap U\) est à la fois unipotent et de type multiplicatif, donc nul (SGA 3 XVII
+2.4), et l'image de \(T'\) dans \(T\) est identique à \(T\) (SGA 3 XII 7.1 e)), de
+sorte que \(T'\longrightarrow T\) est un isomorphisme. Donc \(T\) est canoniquement
+isomorphe au tore maximal de \(N\), donc de \(\operatorname{Pic}_{C/k}^o\).</p>
+<p>C'est pour expliciter la structure de \(N\) qu'il sera commode de supposer \(k\)
+séparablement clos, de sorte que les composantes irréductibles \(C_i\) de \(C\) sont
+géométriquement irréductibles, et que les points non normaux de \(C\) sont radiciels
+sur \(k\). Ceci dit, soit \(J\) l'ensemble des composantes irréductibles de
+\(\widetilde C\), et pour tout \(x\in C\), soit (J\(x\)) l'ensemble des « branches »
+de \(C\) passant par \(x\) (i.e. des points de \(\widetilde C\) au-dessus de \(x\)) ;
+soient enfin</p>
+<p>
+\[(12.3.1)\qquad R(x)=\mathbb Z^{J(x)}/\operatorname{Im}\mathbb Z,\]
+</p>
+<p>où \(\mathbb Z\longrightarrow\mathbb Z^{J(x)}\) est l'application diagonale, et</p>
+<p>
+\[(12.3.2)\qquad R=(\mathop{\bigoplus}\limits_x R_x)/\operatorname{Im}\mathbb Z^J,\]
+</p>
+<p>où il suffit évidemment d'étendre la somme à l'ensemble fini des points de \(C\)
+qui appartiennent à au moins deux branches de \(C\). Donc \(R\) est un
+\(\mathbb Z\)-module de type fini. On a alors un isomorphisme canonique</p>
+<p>
+\[(12.2.3)\qquad T\;(\mathrel{\mathop{\simeq}}\text{ tore maximal de }
+\operatorname{Pic}_{C/k}^o)\xrightarrow\sim R\mathbin{\mathop\otimes}\mathbb G_{m,k}.\]
+</p>
+<p>En d'autres termes, le groupe des caractères \(M\) de \(T\) est donné par</p>
+<p>
+\[(12.2.4)\qquad M\mathrel{\mathop=\limits^{\mathrm{dfn}}}D(T)=\check R
+\xrightarrow\sim\ker(\mathop{\bigoplus}\limits_x\check R(x)\longrightarrow\mathbb Z^J),\]
+</p>
+<p>où (check R\(x\)) peut s'interpréter aussi comme l'ensemble des fonctions à valeurs
+entières sur (J\(x\)) dont la somme des valeurs est nulle.</p>
+<p id="9.12.3.5"><strong>12.3.5.</strong>   Nous aurons à utiliser seulement le cas où par un point \(x\) de \(C\)
+passent au plus deux branches (ce qui est le cas en particulier pour les points
+quadratiques ordinaires !). Pour un point tel que \(\operatorname{card}J(x)=2\),
+(R\(x\)) est donc isomorphe à \(\mathbb Z\), mais l'isomorphisme dépendant du choix d'un
+ordre sur l'ensemble des deux branches \((C',C'')\) passant par \(x\), ou ce qui revient
+au même, le choix de l'une de ses branches \(C'\) (en associant à celle-ci l'élément de
+(R\(x\)) image canonique de \(0_{C'}+1_{C''}\)). On trouve donc alors un isomorphisme</p>
+<p>
+\[(12.3.6)\qquad R=\mathbb Z^I/\operatorname{Im}\mathbb Z^J,\quad
+T\simeq\mathbb G_m^I/\operatorname{Im}\mathbb G_m^J,\quad
+M=\ker(\mathbb Z^I\longrightarrow\mathbb Z^J),\]
+</p>
+<p>où \(I\) désigne l'ensemble des \(x\in C\) appartenant à deux branches de \(C\), et
+moyennant un choix de signes comme on vient de l'expliciter.</p>
+<p id="9.12.3.7"><u>Remarques 12.3.7.</u> Une façon parfois commode d'expliciter le groupe des
+caractères \(M\) du tore maximal \(T\) de \(\operatorname{Pic}_{C/k}^o\) est la suivante :
+on considère le « graphe (non orienté) de dimension 1 » (N. BOURBAKI, Groupes et
+Algèbres de Lie, Chap IV, Annexe) \(\Gamma(C)\) dont les sommets sont les composantes
+irréductibles de \(\widetilde C\), deux sommets \(\widetilde C_i\) et
+\(\widetilde C_j\) étant reliés par un ensemble d'arêtes en correspondance bijective
+avec l'ensemble \(\widetilde C_i\mathbin{\mathop\times_C}\widetilde C_j\) des ensembles
+de deux branches <u>distinctes</u> de \(C\) contenues dans \(\widetilde C_i\) resp.
+\(\widetilde C_j\) passant par le même point de \(C\), ensemble égal à
+\(\widetilde C_i\mathbin{\mathop\times_C}\widetilde C_j\) si \(i\ne j\), à
+\(\widetilde C_i\mathbin{\mathop\times_C}\widetilde C_i-\Delta(\widetilde C_i\))
+modulo symétrie (\(\Delta:\widetilde C\longrightarrow\widetilde C\times_C\widetilde C\)
+étant la diagonale) si \(i=j\) (donc vide si \(C_i\) est géométriquement unibranche).
+Ceci posé, on a des isomorphismes canoniques</p>
+<p>
+\[(12.3.7)\qquad M=D(T)\xleftarrow\sim H_1(\Gamma(C),\mathbb Z),\quad
+\check M=R\xrightarrow\sim H^1(\Gamma(C),\mathbb Z).\]
+</p>
+<p>Nous n'aurons pas besoin de cette interprétation combinatoire de \(M\), et allons
+nous borner à définir l'homorphisme canonique</p>
+<p>
+\[H_1(\Gamma(C),\mathbb Z)\longrightarrow M,\]
+</p>
+<p>laissant au lecteur le soin de prouver que c'est un isomorphisme. Soit donc \(I\)
+l'ensemble des points de \(C\) appartenant à au moins deux branches de \(C\), \(J\)
+(comme ci-dessus) l'ensemble des composantes irréductibles de \(\widetilde C\) (ou de
+\(C\), cela revient au même), \(K\) l'ensemble des « branches » de \(C\) en les points
+de \(I\), i.e. l'image inverse de \(I\) dans \(\widetilde C\). On a donc une application
+canonique</p>
+<p>
+\[(12.3.9)\qquad h:K\longrightarrow I\times J,\qquad h=(f,g),\]
+</p>
+<p>et la description (12.3.4) de \(M\) s'exprime en termes de \(h\) comme</p>
+<p>
+\[(12.3.10)\qquad M\xrightarrow\sim\ker\bigl(\mathbb Z^{(h)}:
+\mathbb Z^{(K)}\longrightarrow\mathbb Z^{(I\times J)}\bigr),\]
+</p>
+<p>car l'expression (12.3.3) de \(R=\check M\) peut s'interpréter manifestement comme
+le conoyau de l'homomorphisme \(\mathbb Z^{I\times J}\longrightarrow\mathbb Z^K\)
+induit par \(h\), lequel est transposé de \(\mathbb Z^{(h)}\). Notons d'ailleurs que le
+graphe \(\Gamma(C)\) s'explicite aussi de façon évidente en termes de \(h\), par
+\(\Gamma_o=J\), \(\Gamma_1=(K\times_I K-\Delta(K))/\text{symétrie}\).</p>
+<p>D'autre part, choisissant une orientation sur chacune des arêtes de \(\Gamma(C)\),
+et désignant par \(\Gamma_1\) l'ensemble de ces arêtes \((x_i,C',C'')\), on a</p>
+<p>
+\[(12.3.11)\qquad H_1(\Gamma(C),\mathbb Z)=
+\ker\bigl(d:\mathbb Z^{(\Gamma_1)}\longrightarrow\mathbb Z^{(J)}\bigr),\]
+</p>
+<p>où l'opérateur différentiel est donné par</p>
+<p>
+\[(12.3.12)\qquad d(x,C',C'')=g(C'')-g(C').\]
+</p>
+<p>Ceci posé, l'homomorphisme (12.3.8) est induit par l'homomorphisme \(v\) de complexes
+de chaînes :</p>
+<p>
+\[(12.3.13)\qquad v=(v_o,v_1):C_\bullet(\Gamma(C))=
+[\mathbb Z^{(\Gamma)}\longrightarrow\mathbb Z^{(J)}]
+\longrightarrow[\mathbb Z^{(K)}\longrightarrow\mathbb Z^{(I\times J)}]\]
+</p>
+<p>donné par</p>
+<p>
+\[(12.3.14)\qquad v_1(x,C',C'')=(x,C'')-(x,C'),\qquad
+v_o(\widetilde C_j)=(0,\widetilde C_j).\]
+
+</p>
+<p id="9.12.4"><strong>12.4.</strong>   Nous nous plaçons maintenant dans le cas envisagé à la fin de 12.2.
+En vertu de (12.1.12) et de (12.3.6) appliqué à \(C=X_o\), le groupe des caractères
+\(M\) du tore maximal \(T\) de la fibre spéciale \(A_o\) du modèle de Néron \(A\) de
+\(A=\operatorname{Pic}_{X_\eta/\eta}^o\) est donné par</p>
+<p>
+\[(12.4.1)\qquad M=\ker(\mathbb Z^I\mathrel{\mathop{\longrightarrow}\limits^d}
+\mathbb Z^J),\]
+</p>
+<p>où \(I\) est l'ensemble des points singuliers de \(X_o\), et \(J\) l'ensemble de ses
+composantes irréductibles, l'homomorphisme \(\mathbb Z^I\longrightarrow\mathbb Z^J\)
+étant donné par</p>
+<p>
+\[(12.4.2)\qquad d(x_i)=C_i'-C_i'',\]
+</p>
+<p>\(C_i'\) et \(C_i''\) étant les deux composantes irréductibles de \(\widetilde C\) qui correspondent
+aux branches passant par le point double \(x_i\). L'opérateur \(d\) dépend du choix de
+l'ordre \((C_i',C_i'')\) qu'on se donne entre ces deux branches, et l'isomorphisme
+(12.4.1) dépend évidemment de ce système de choix.</p>
+<p>Cependant, si pour \(i\in I\) on désigne par</p>
+<p>
+\[(12.4.3)\qquad \varphi_{x_i}:M\longrightarrow\mathbb Z\]
+</p>
+<p>le composé \(M\longrightarrow\mathbb Z^I\mathrel{\mathop{\longrightarrow}\limits^{\mathrm{pr}_i}}
+\mathbb Z\), où le premier homomorphisme provient de (12.4.1), on constate aussitôt
+(en revenant à l'expression (12.3.4)) que \(\varphi_{x_i}\) est bien déterminé au signe
+près ; de façon plus précise, il dépend seulement de l'ordre pris entre les deux branches
+\(C_i',C_i''\) passant par \(i\), et change de signe quand on change cet ordre. Il s'ensuit
+notamment que la forme bilinéaire</p>
+<p>
+\[(12.4.4)\qquad \varphi_{x_i}\otimes\varphi_{x_i}\in
+\check M\otimes_{\mathbb Z}\check M\simeq\operatorname{Hom}(M\otimes M,\mathbb Z)\]
+</p>
+<p>est déterminée canoniquement en termes du point singulier \(x_i\), sans ambiguïté de
+signe. On peut donc poser</p>
+<p>
+\[(12.4.5)\qquad u=\sum_i\varphi_{x_i}\otimes\varphi_{x_i}:
+M\otimes_{\mathbb Z}M\longrightarrow\mathbb Z,\]
+</p>
+<p>et on trouve ainsi un accouplement bien déterminé i.e. indépendant de tout choix de
+signes. Il est clair qu'il est <u>défini positif</u>, car c'est la restriction à
+\(M\subset\mathbb Z^I\) de la forme quadratique standard \(\sum_i X_i^2\) sur
+\(\mathbb Z^I\).</p>
+<p>La notation \(M\) pour le groupe des caractères de \(T_o\) n'est pas en accord a
+priori avec celle des paragraphes précédents, où on écrivait \(M'\), \(M\) étant le
+groupe analogue relatif au schéma abélien \(A_K'\) dual de \(A_K\). Mais comme \(A_K\)
+est une jacobienne, il est muni d'une polarisation \(\xi\) canonique [5], induisant un
+isomorphisme canonique</p>
+<p>
+\[(12.4.6)\qquad \psi_\xi:A_K\xrightarrow\sim A_K',\]
+</p>
+<p>moyennant lequel nous identifierons \(A_K\) et \(A_K'\), de sorte qu'il n'y a plus
+lieu de distinguer \(M\) et \(M'\). En particulier, pour tout nombre premier \(\ell\),
+l'accouplement de monodromie (9.1.2) peut être considéré comme un accouplement</p>
+<p>
+\[(12.4.7)\qquad u_\ell:M_\ell\otimes_{\mathbb Z_\ell}M_\ell
+\longrightarrow\mathbb Z_\ell.\]
+</p>
+<p>Ceci posé, nous pouvons énoncer le résultat principal du présent paragraphe :</p>
+<div class="thm theorem" id="9.12.5">
+<div class="thm-head"><span class="thm-name"><u>Théorème 12.5 (\(\text{« Formule de Picard--Lefschetz »}\)).</u></span></div>
+<div class="thm-body"><p><u>Soient \(S\) un trait strictement local, \(X\) un schéma régulier,
+projectif et plat sur \(S\), à fibres de dimension 1, dont la fibre géométrique générique
+est lisse et connexe, et la fibre géométrique spéciale n'admet comme seuls points
+singuliers que des points quadratiques ordinaires. Avec les notations introduites dans
+12.4, pour tout nombre premier \(\ell\), l'accouplement de monodromie (12.4.7) est égal
+à l'accouplement déduit de (12.4.5) par extension des scalaires de \(\mathbb Z\) à
+\(\mathbb Z_\ell\).</u></p></div>
+</div>
+<p id="9.12.6"><strong>12.6.</strong>   On notera que cet énoncé prouve 10.4 dans le cas particulier envisagé,
+lorsque dans 10.4 b) on prend pour \(\xi\) la polarisation canonique envisagée dans
+10.4. Comme nous l'avons montré dans 10.5, ceci suffit à entraîner 10.4 dans le cas
+général.</p>
+<p id="9.12.7"><strong>12.7.</strong>   <u>Démonstration de 12.5.</u> Cas \(\ell\ne p\). Elle s'appuie de façon essentielle
+sur la <u>formule de Picard-Lefschetz cohomologique</u> dans la situation envisagée dans
+12.5, formule donnant l'action du groupe de monodromie \(I\) sur</p>
+<p>
+\[(12.7.1)\qquad H^1(X_{\overline\eta},\mathbb Z_\ell)\simeq
+H^1(A_{\overline\eta},\mathbb Z_\ell)\simeq
+\operatorname{Hom}(T_\ell(A_{\overline\eta}),\mathbb Z_\ell)\]
+</p>
+<p>dans le cas \(\ell\ne p\). Cette formule, qui sera démontrée (dans un cas d'ailleurs
+nettement plus général) dans un exposé ultérieur (Exp XV), est en effet essentiellement
+identique à l'assertion 12.5 pour le \(\ell\) envisagé, compte tenu de la définition 9.2
+de \(u_\ell\), pour \(\ell\ne p\). Il reste alors à traiter le cas \(\ell=p\). Nous le
+ferons par une méthode de réduction au cas de la caractéristique nulle (et où de plus
+\(X_o\) n'a qu'un seul point singulier), que nous allons maintenant exposer.</p>
+<p id="9.12.7.2"><u>Remarques 12.7.2.</u> On notera d'ailleurs que, une fois la réduction annoncée faite,
+les arguments habituels nous permettraient de nous ramener au cas où on a comme corps
+de base le corps \(\mathbb C\) des complexes, et à invoquer alors la formule de
+Picard-Lefschetz sous la forme classique, — à cela près qu'il ne semble pas y avoir de
+référence satisfaisante de cette formule. La démonstration de la formule de
+Picard-Lefschetz donnée dans notre Séminaire procédera de façon analogue, par réduction
+au cas transcendant, justiciable de méthodes proprement transcendantes. On peut donc
+dire qu'en tout état de cause, la démonstration de 12.5 (donc de 10.4) que nous proposons
+ici est de nature transcendante. Signalons d'ailleurs que la seule autre démonstration
+connue de 10.4 provient de la théorie rigide-analytique [24], et à ce titre doit être
+regardée également comme étant essentiellement « transcendante ». Il serait intéressant
+de trouver des démonstrations purement algébriques de ces résultats (mais il n'est
+nullement évident que cela soit possible !).</p>
+<p id="9.12.8"><strong>12.8.</strong>   <u>Démonstration de 12.5 : réduction au cas où \(S\) est de caractéristique
+nulle.</u> Nous allons utiliser un raisonnement s'appuyant sur le même principe que la
+démonstration du « théorème d'action essentiellement modérée de la monodromie sur le
+\(\Pi_1\) » dans V. Notons qu'on peut supposer \(S\) complet grâce à 10.3. Soit \(W\)
+un \(p\)-anneau de Cohen de corps résiduel \(k\), et choisissons un homomorphisme
+\(W\longrightarrow V\) induisant l'identité sur les corps résiduels (EGA
+\(0_{\mathrm{IV}}\) 19.8.6). Soit \(L=(x_\lambda)_{\lambda\in L}\) l'ensemble des points
+singuliers de \(X_o\), et considérons le schéma formel des modules \(\underline S\) de
+\(X_o\) sur \(W\), et la « courbe universelle » \(\underline f:\underline X\longrightarrow
+\underline S\) de fibre spéciale \(X_o\) (VI). On a vu dans loc. cit. que
+\(\underline S\) est isomorphe au spectre d'un anneau de séries formelles
+\(W[[T_1,\ldots,T_N]]\), et qu'on peut trouver dans \(\underline S\) un diviseur à
+croisements normaux</p>
+<p>
+\[(12.8.1)\qquad D=\sum_{\lambda\in L}D_\lambda,\]
+</p>
+<p>dont les composantes irréductibles \(D_\lambda\) sont indexées par l'ensemble \(L\)
+précédent, chaque \(D_\lambda\) étant décrit par une équation de la forme
+\(T_{i_\lambda}=0\) (où on peut supposer, si on veut, \(i_\lambda=\lambda\), si on indexe
+\(L\) par un ensemble d'entiers \([1,r]\)), \(D_\lambda\) étant l'image par
+\(\underline f:\underline X\longrightarrow\underline S\) de la composante
+\(D_\lambda'\) passant par le point singulier \(x_\lambda\) de \(X_o\) du lieu de non
+lissité \(D'=\bigcup_{\lambda\in L}D_\lambda'\) du morphisme \(\underline f\). Par
+construction même, \(f:X\longrightarrow S\) est isomorphe à l'image inverse de
+\(\underline f:\underline X\longrightarrow\underline S\) par un \(W\)-morphisme
+convenable \(g:S\longrightarrow\underline S\) :</p>
+<p>
+\[(12.8.2)\qquad
+\begin{CD}
+X @&gt;&gt;&gt; \underline X\\
+@V f VV @VV \underline f V\\
+S @&gt;{g}&gt;&gt; \underline S.
+\end{CD}\]
+</p>
+<p>Posons</p>
+<p>
+\[(12.8.3)\qquad P=\operatorname{Pic}_{\underline X/\underline S}^o;\]
+</p>
+<p>comme la fibre spéciale de \(\underline f\) est géométriquement réduite de dimension
+1, il s'ensuit que \(\underline f\) est cohomologiquement plat en dimension 0 (EGA III
+7.8.1) et que \(P\) est formellement lisse sur \(\underline S\) (ce dernier fait
+résultant de ce que \(H^2(X_o,\mathcal O_{X_o})=0\), \(X_o\) étant de dimension 1). Pour
+simplifier, nous allons admettre que <u>\(P\) est représentable par un schéma en groupes
+sur \(\underline S\)</u> (qui sera nécessairement un schéma en groupes lisse à fibres
+connexes) ; c'est là un cas particulier d'un résultat inédit de MUMFORD cité dans [22]
+(considérablement généralisé par RAYNAUD dans la note citée, dans le cas où la base est
+un trait). Comme aucune démonstration des résultats de MUMFORD ni de RAYNAUD n'a été
+publiée, le lecteur préférera peut-être <strong>utiliser les résultats</strong> généraux de
+M. ARTIN [1], qui donnent la représentabilité de \(P\) (sous la seule hypothèse de partir
+d'un \(f\) propre, plat et cohomologiquement plat en dimension 0) par un « espace
+algébrique » au sens de ARTIN, ce qui suffirait pour notre propos. Posant</p>
+<p>
+\[(12.8.4)\qquad U=\underline S-\operatorname{supp}D,\]
+</p>
+<p>de sorte que \(U\) est le plus grand ouvert de \(\underline S\) au-dessus duquel
+\(\underline X\) soit lisse, on voit donc que</p>
+<p>
+\[P|U=\operatorname{Pic}^o_{\underline X_U/U}\]
+</p>
+<p>est un schéma abélien sur \(U\), dont l'image inverse sur \(\eta\) par
+\(g:\eta\longrightarrow U\) est le schéma abélien \(A_\eta\) sur \(\eta\) qu'on se
+propose d'étudier. Plus précisément, on a un isomorphisme canonique sur \(S\)
+(12.1.10) :</p>
+<p>
+\[(12.8.5)\qquad P\mathbin{\mathop{\times}_{\underline S}}S\simeq A^o.\]
+
+</p>
+<p>Comme la fibre spéciale \(P_o=A_o^o\) est \(\ell\)-divisible pour tout \(\ell\),
+il en est de même de \(P\) lui-même, dont toutes les fibres sont donc des extensions
+d'une variété abélienne par un tore. Considérons le pro-\(\ell\)-groupe
+\(T_\ell(P)\) sur \(\underline S\), dont l'image inverse par \(g\) n'est autre que
+\(T_\ell(A^o)\). Appliquant les constructions 7.3, on définit une filtration de ce
+pro-groupe par une « partie fixe » et une « partie torique »</p>
+<p>
+\[(12.8.6)\qquad T_\ell(P)\supset T_\ell(P)^f=T_\ell(\widehat P)
+\supset T_\ell(P)^t=T_\ell(T)\supset0,\]
+</p>
+<p>dont l'image inverse par \(g\) est la filtration analogue de \(T_\ell(A^o)\),
+étudiée dans les par. 2 et 5.</p>
+<p>Considérons la restriction de cette filtration au-dessus de l'ouvert \(U\) de
+\(\underline S\), sur lequel on dispose de l'autodualité canonique de \(P_U\), comme
+jacobienne d'un schéma en courbes lisse sur \(U\), d'où un accouplement correspondant</p>
+<p>
+\[(12.8.7)\qquad \varphi:T_\ell(P_U)\otimes T_\ell(P_U)
+\longrightarrow T_\ell(G_{mU}),\]
+</p>
+<p>qui est une autodualité (au sens des groupes de Barsotti-Tate) de \(T_\ell(P_U)\).
+On a vu dans 7.4.8 que pour cet accouplement, \(T_\ell(P_U)^f\) et
+\(T_\ell(P_U)^t\) sont les orthogonaux l'un de l'autre. De ceci résulte que</p>
+<p>
+\[E_U=T_\ell(P_U)/T_\ell(P_U)^t\]
+</p>
+<p>est canoniquement isomorphe au pro-groupe de Barsotti-Tate dual de
+\(T_\ell(P_U)^f=F_U\), donc se prolonge canoniquement en un groupe de Barsotti-Tate
+\(E\) sur \(\underline S\), savoir</p>
+<p>
+\[(12.8.8)\qquad E=D(F),\quad\text{où }F=T_\ell(P)^f.\]
+
+</p>
+<p>Nous sommes alors dans une situation typique d'extensions panachées (9.3), et nous
+pouvons reprendre les constructions de 9.4 à 9.6 (que nous nous excusons d'avoir
+rédigé dans le contexte éculé et pisseux d'un schéma de base réduit à un trait !) :
+\(T_\ell(P_U)\) est une extension panachée de \(E_U\) par \(F_U\), où \(E\) et
+\(F\) sont des groupes de Barsotti-Tate sur \(\underline S\) qui sont des extensions,
+duales l'une de l'autre :</p>
+<p>
+\[(12.8.9)\qquad
+\begin{CD}
+0 @&gt;&gt;&gt; P @&gt;&gt;&gt; F @&gt;&gt;&gt; R @&gt;&gt;&gt; 0\\
+@. @| @. @|\\
+@. T_\ell(P) @&gt;{\sim}&gt;&gt; \operatorname{Hom}(M,T_\ell(G_{m\underline S}))
+@. T_\ell(P)^f
+\end{CD}\]
+\[\begin{CD}
+0 @&gt;&gt;&gt; R @&gt;&gt;&gt; E @&gt;&gt;&gt; Q @&gt;&gt;&gt; 0\\
+@. @| @. @|\\
+@. D(R) @. @. M\otimes\mathbb Q_\ell/\mathbb Z_\ell{}_{\underline S}.
+\end{CD}\]
+</p>
+<p>(NB \(R\) est canoniquement autodual, comme il résulte de l'autodualité (12.8.7)
+et de l'énoncé d'orthogonalité signalé plus haut.) La seule différence avec loc. cit.
+est que l'accouplement qu'on trouve de \(M_\ell\times M_\ell\) est à valeurs dans un
+groupe</p>
+<p>
+\[(G_m(U)/G_m(\underline S))\otimes_{\mathbb Z}\mathbb Z_\ell\]
+</p>
+<p>qui n'est plus canoniquement isomorphe à \(\mathbb Z_\ell\), mais à
+\(\mathbb Z_\ell^L\), grâce à l'isomorphisme</p>
+<p>
+\[(12.8.10)\qquad \mathbb Z^L\xrightarrow\sim
+G_m(U)/G_m(\underline S)\]
+</p>
+<p>qui applique l'élément d'indice \(\lambda\) de la base canonique de \(\mathbb Z^L\)
+en la classe de \(T_{i_\lambda}\), dans le deuxième membre, où \(T_{i_\lambda}\) est
+une équation du diviseur \(D_\lambda\). On trouve ainsi un accouplement canonique</p>
+<p>
+\[(12.8.11)\qquad \underline u_\ell:M_\ell\otimes M_\ell
+\longrightarrow\mathbb Z_\ell^L.\]
+</p>
+<p>On vérifie de façon essentiellement triviale que l'accouplement de monodromie
+\(u_\ell\) (12.4.7) sur \(S\) que nous proposons d'étudier est le composé de
+\(\underline u_\ell\) avec l'homomorphisme \(\mathbb Z_\ell^L\longrightarrow
+\mathbb Z_\ell\) provenant, par tensorisation avec \(\mathbb Z_\ell\) sur
+\(\mathbb Z\), de l'homomorphisme</p>
+<p>
+\[\begin{CD}
+G_m(U)/G_m(\underline S) @&gt;&gt;&gt; G_m(\eta)/G_m(S)\\
+@V\wr VV @V\wr VV\\
+\mathbb Z^L @&gt;&gt;&gt; \mathbb Z
+\end{CD}\]
+</p>
+<p>induit par \(g:S\longrightarrow\underline S\) (envoyant \(\eta\) dans \(U\)).
+Cet homomorphisme est donné par un élément</p>
+<p>
+\[(12.8.12)\qquad (d_\lambda)_{\lambda\in L}\in\mathbb Z^L,
+\qquad(d_\lambda\geq1\text{ pour tout }\lambda\in L)\]
+</p>
+<p>où pour tout \(\lambda\in L\), \(d_\lambda\) est la multiplicité de l'image inverse
+dans \(S\) du diviseur \(D_\lambda\) sur \(\underline S\), qui ne dépend d'ailleurs que
+du complété \(\widehat{\mathcal O}_{X,x_\lambda}\) en tant que \(V\)-algèbre (VI).
+On sait de plus (VI) que pour un \(\lambda\) donné, on a \(d_\lambda=1\) si et seulement
+si \(X\) est <u>régulier</u> au point \(x_\lambda\). Comme dans 12.5 on a supposé
+\(X\) régulier, i.e. les \(d_\lambda\) égaux à 1, on voit donc que 12.5 sera une
+conséquence du lemme suivant, où \(X,S,g\) ne figurent plus :</p>
+<div class="thm lemma" id="9.12.8.13">
+<div class="thm-head"><span class="thm-name"><u>Lemme 12.8.13.</u></span></div>
+<div class="thm-body"><p><u>Si \(\lambda\in L\), le composé de (12.8.11) avec
+\(\operatorname{pr}_\lambda\) est égal à la forme
+\(\varphi_{x_\lambda}\otimes\varphi_{x_\lambda}\) (12.4.4).</u></p></div>
+</div>
+<p>Pour prouver ce dernier énoncé, considérons le localisé strict complété
+\(\underline S^\lambda\) de \(\underline S\) en le point maximal de \(D_\lambda\), et
+\(\underline X^\lambda=\underline X\mathbin{\mathop{\times}_{\underline S}}
+\underline S^\lambda\). Alors la fibre spéciale \(X_o^\lambda\) n'a qu'un seul point
+singulier \(y_\lambda\), lequel est encore quadratique ordinaire. Dans l'accouplement
+de monodromie correspondant</p>
+<p>
+\[(12.8.14)\qquad u_\ell^\lambda:M_\ell^\lambda\otimes M_\ell^\lambda
+\longrightarrow\mathbb Z_\ell,\]
+</p>
+<p>\(M^\lambda\) est donc de rang 1 ou zéro. Nous laissons au lecteur le soin de
+vérifier les faits faciles suivants, qui explicitent, dans le cas particulier où nous
+en avons besoin, le comportement des constructions précédentes par localisation :</p>
+<p style="margin-left:2em">a) Il existe un unique sous-tore \(T_\lambda\) de
+\(P\times_{\underline S}D_\lambda\), dont la restriction au point maximal
+\(s_\lambda\) de \(D_\lambda\) est le tore maximal de \(P_{s_\lambda}\) (lequel est
+de dimension 0 ou 1).</p>
+<p style="margin-left:2em">b) Considérons l'homomorphisme transposé
+\(M\longrightarrow M^\lambda\), sur les groupes des caractères, de l'inclusion
+\(T_{\lambda,o}\xhookrightarrow{\ \ } T_o=\) tore maximal de \(P_o\), et la
+forme \(\varphi_{y_\lambda}:M^\lambda\longrightarrow\mathbb Z\), définie au signe près,
+définie comme dans 12.4.3 (avec \(X\) remplacé par \(\underline X^\lambda\)). On a alors
+commutativité, au signe près, dans</p>
+<p>
+\[(12.8.15)\qquad
+\begin{CD}
+M @&gt;&gt;&gt; M^\lambda\\
+@V\varphi_{x_\lambda}VV @VV\varphi_{y_\lambda}V\\
+\mathbb Z @= \mathbb Z.
+\end{CD}\]
+</p>
+<p>(En fait, on constate que le choix d'un ordre sur l'ensemble des deux branches de
+\(X_o\) passant par \(x_\lambda\) permet de faire un choix analogue en le point
+\(y_\lambda\) de \(X_o^\lambda\), et pour deux choix qui se correspondent ainsi, le
+diagramme précédent est commutatif.)</p>
+<p style="margin-left:2em">c) On a commutativité dans le diagramme suivant</p>
+<p>
+\[\begin{CD}
+M_\ell\otimes M_\ell @&gt;&gt;&gt; M_\ell^\lambda\otimes M_\ell^\lambda\\
+@V\operatorname{pr}_\lambda\underline u_\ell VV @VV u_\ell^\lambda V\\
+\mathbb Z_\ell @= \mathbb Z_\ell,
+\end{CD}\]
+</p>
+<p>où les notations sont celles de 12.8.13 et (12.8.14).</p>
+<p>De ces relations résulte aussitôt que pour prouver 12.8.13, il suffit de prouver la
+relation analogue pour \(\underline X^\lambda\) :</p>
+<p>
+\[u_\ell^\lambda=(\varphi_{y_\lambda}\otimes\varphi_{y_\lambda})
+\otimes\mathbb Z_\ell,\]
+</p>
+<p>qui n'est autre que 12.5 dans le cas de \(\underline X^\lambda\) sur
+\(\underline S^\lambda\). Or \(\underline S\) est un trait de
+<u>caractéristique nulle</u>. Cela achève donc la réduction annoncée.</p>
+<p id="9.12.9"><u>Remarques 12.9.</u> On notera que cette réduction nous réduit en même temps
+au cas où \(X_o\) n'a qu'un seul point singulier, qui est celui qui était
+considéré classiquement dans la formule de Picard-Lefschetz. Notons
+d'ailleurs que dans ce cas, \(X_o\) a une ou deux composantes irréductibles,
+ces cas correspondants respectivement à \(\operatorname{rang}M=1\) et
+\(\operatorname{rang}M=0\) (ce dernier cas étant celui où la jacobienne de la
+fibre générique a bonne réduction).</p>
+<p id="9.12.10"><b>12.10.</b> La démonstration donnée dans 12.8 nous fournit un résultat
+plus général que 12.5, valable sans supposer que \(X\) soit régulier,
+en introduisant les entiers \(d_\lambda\geq1\) de (12.8.12) : on trouve alors
+que les accouplements de monodromie se déduisent tous de l'accouplement</p>
+<p>
+\[(12.10.1)\qquad u=\sum_{\lambda\in L}d_\lambda\,
+\varphi_{x_\lambda}\otimes\varphi_{x_\lambda}:
+M\otimes M\longrightarrow\mathbb Z.\]
+
+</p>
+<nav class="pager"><span><a href="9-11.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="9-13.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#9-12">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

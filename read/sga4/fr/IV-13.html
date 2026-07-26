@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 13. Morphisme de topos annelés — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 13. Morphisme de topos annelés. Définition 13.1 Soient (E,A) et (E&#x27;,A&#x27;) deux topos annelés. Un morphisme de topos annelé u : (E,A) \to (E&#x27;,A&#x27;) est un couple (m,\theta) où m : E…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IV-13.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-13.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-13.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-13.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 13. Morphisme de topos annelés — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 13. Morphisme de topos annelés. Définition 13.1 Soient (E,A) et (E&#x27;,A&#x27;) deux topos annelés. Un morphisme de topos annelé u : (E,A) \to (E&#x27;,A&#x27;) est un couple (m,\theta) où m : E…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IV-13.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 13. Morphisme de topos annelés — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IV-13.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.13">13. Morphisme de topos annelés</h2>
+<div class="thm thm-remark definition" id="IV.13.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">13.1</span></div>
+  <div class="thm-body"><p>Soient \((E,A)\) et \((E',A')\) deux topos annelés. Un <u>morphisme de topos annelé</u>
+\(u : (E,A) \to (E',A')\) est un couple \((m,\theta)\) où \(m : E \to E'\) est un morphisme de topos (IV.3.1) et \(\theta : m^*A' \to A\)
+est un morphisme d'Anneaux.</p></div>
+</div>
+<h4 id="IV.13.1.1">13.1.1.</h4>
+<p>Comme le foncteur \(m^* : E' \to E\) est adjoint à gauche au foncteur \(m_* : E \to E'\), se donner un
+morphisme de topos annelés \((m,\theta) : (E,A) \to (E',A')\) revient à se donner un morphisme de topos \(m : E \to E'\) et
+un morphisme de faisceaux d'anneaux \(\theta : A' \to m_*A\).</p>
+<h3 id="IV.13.2">13.2.</h3>
+<p>A un morphisme de topos annelés \(u = (m,\theta) : (E,A) \to (E',A')\), on associe deux foncteurs
+remarquables entre les catégories de Modules :</p>
+<h4 id="IV.13.2.1">13.2.1 Le foncteur image directe pour les Modules</h4>
+<p>Soit \(M\) un \(A\)-Module à gauche (resp. à droite). L'objet \(m_*M\) est muni d'une structure de
+\(m_*A\)-Module ; d'où, par restriction des scalaires par le morphisme canonique \(\theta' : A' \to m_*A\), un \(A'\)-Module noté
+\(u_*(M)\) et appelé <u>l'image directe de \(M\) par le morphisme \(u\)</u>.</p>
+<h4 id="IV.13.2.2">13.2.2 Le foncteur image réciproque pour les Modules</h4>
+<p>Soit \(N\) un \(A'\)-Module à gauche (resp. à droite). L'objet \(m^*N\) de \(E\) est muni d'une structure de
+\(m^*A'\)-Module à gauche (resp. à droite). Le \(A\)-Module à gauche \(A \otimes_{m^*A'} m^*N\) (resp. à droite
+\(m^*N \otimes_{m^*A'} A\)) où \(A\) est muni de la structure de \(m^*A'\)-Module définie par \(\theta : m^*A' \to A\), est noté \(u^*N\) et
+est appelé <u>l'image réciproque du Module \(N\) par le morphisme de topos annelé \(u\)</u>.</p>
+<h4 id="IV.13.2.3">13.2.3.</h4>
+<p>On notera que pour tout \(A\)-Module \(M\), le faisceau d'ensembles et le faisceau abélien sous-jacent à
+\(u_*M\) est le faisceau \(m_*M\). Aussi emploie-t-on le plus souvent la notation \(u_*\) : image directe pour les faisceaux
+d'ensembles. En revanche pour un \(A'\)-Module \(N\), le faisceau d'ensembles ou le faisceau abélien sous-jacent à
+\(u^*N\) n'est ni égal ni isomorphe en général à \(m^*N\) (sauf toutefois lorsque \(\theta\) est un isomorphisme). Il y a donc
+lieu de distinguer entre l'image réciproque pour les Modules et l'image réciproque pour les faisceaux d'ensembles
+ou les faisceaux abéliens. On utilise le plus souvent la notation \(u^{-1} : E' \to E\) pour désigner le foncteur \(m^*\)
+image inverse pour les faisceaux d'ensembles. Le foncteur \(u^{-1}\) est appelé le foncteur <u>image réciproque
+"ensembliste"</u> par le morphisme de topos annelé \(u\), par opposition avec l'image réciproque "au sens modules"
+\(u^*\).</p>
+<div class="thm thm-remark definition" id="IV.13.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">13.3</span></div>
+  <div class="thm-body"><p>Soient \((C,A)\) et \((C',A')\) deux \(\mathcal{U}\)-sites annelés. Un <u>morphisme de sites annelés</u>
+\(u : (C,A) \to (C',A')\) est un couple \((m,\theta)\) où \(m\) est un morphisme du site \(C\) dans le site \(C'\) (IV 4.9) et
+\(\theta : m^*A' \to A\) un morphisme d'Anneaux.</p></div>
+</div>
+<h4 id="IV.13.3.1">13.3.1.</h4>
+<p>Un morphisme de topos annelé est un morphisme de \(\mathcal{U}\)-sites annelés. Un morphisme de sites annelés
+donne naissance à un morphisme entre les topos annelés correspondants (11.1.1 et IV 4.9.1).</p>
+<div class="thm thm-plain proposition" id="IV.13.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">13.4</span></div>
+  <div class="thm-body">
+  <p>Soit \(u : (E,A) \to (E',A')\) un morphisme de topos annelés.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Pour un \(A\)-Module à gauche (resp. à droite) variable \(M\), et pour un \(A'\)-Module à
+gauche (resp. à droite) variable \(N\), on a des isomorphismes bifonctoriels canoniques (dits isomorphismes
+d'adjonction)
+\[
+(13.4.1) \qquad \mathrm{Hom}_A(u^*N,M) \approx \mathrm{Hom}_{A'}(N,u_*M) ,
+\]
+\[
+(13.4.2) \qquad u_* \mathscr{H}om_A(u^*N,M) \approx \mathscr{H}om_{A'}(N,u_*M) .
+\]</p></li>
+  <li><span class="item-label">b)</span> <p>Pour un objet variable \(X\) de \(E'\), on a un isomorphisme canonique, fonctoriel en \(X\) :
+\[
+(13.4.3) \qquad u^*A'_X \xrightarrow{\ \sim\ } A_{u^{-1}(X)} ,
+\]
+où \(A'_X\) et \(A_{u^{-1}(X)}\) désignent les Modules libres engendrés (11.3.3).</p></li>
+  <li><span class="item-label">c)</span> <p>Lorsque \(A'\) est commutatif et lorsque le morphisme canonique \(u^{-1}A' \to A\) est central
+(resp. lorsque le morphisme canonique \(u^{-1}A' \to A\) est un isomorphisme) on a, pour un \(A'\)-Module à droite \(M\)
+variable et un \(A'\)-Module à gauche \(N\) variable, un isomorphisme bifonctoriel canonique :
+\[
+(13.4.4) \qquad u^*M \otimes_A u^*N \approx u^*(M \otimes_{A'} N)
+\]
+\[
+(\text{resp. } (13.4.5) \qquad u^*M \otimes_A u^*N \approx u^{-1}(M \otimes_{A'} N) ).
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>On a tout d'abord un isomorphisme canonique \(\mathrm{Hom}_A(u^*N,M) \approx \mathrm{Hom}_{u^{-1}A'}(u^{-1}N,M)\) (12.12),
+puis un isomorphisme \(\mathrm{Hom}_{u^{-1}A'}(u^{-1}N,M) \approx \mathrm{Hom}_{A'}(N,u_*M)\) (III 1.7) ; d'où 13.4.1. Exhibons
+l'isomorphisme 13.4.2. Pour tout objet \(X\) de \(E'\), on a la suite d'isomorphismes fonctoriels :
+\[
+\begin{aligned}
+\mathrm{Hom}_E(X,u_*\mathscr{H}om_A(u^*N,M)) &amp;\approx \mathrm{Hom}(u^{-1}X, \mathscr{H}om_A(u^*N,M)) &amp; \text{(adjonction)}\\
+\mathrm{Hom}(u^{-1}X, \mathscr{H}om_A(u^*N,M)) &amp;\approx \mathrm{Hom}_A(u^*N, \mathscr{H}om_E(u^{-1}X,M)) &amp; (12.1)\\
+\mathrm{Hom}_A(u^*N, \mathscr{H}om_E(u^{-1}X,M)) &amp;\approx \mathrm{Hom}_A(N,u_*\mathscr{H}om_E(u^{-1}X,M)) &amp; (13.4.1)\\
+\mathrm{Hom}_A(N,u_*\mathscr{H}om_E(u^{-1}X,M)) &amp;\approx \mathrm{Hom}_{A'}(N, \mathscr{H}om_E(X,u_*M)) &amp; (10.3.1)\\
+\mathrm{Hom}_{A'}(N, \mathscr{H}om_E(X,u_*M)) &amp;\approx \mathrm{Hom}_E(X, \mathscr{H}om_{A'}(N,u_*M)) &amp; (12.1)
+\end{aligned}
+\]
+La formule 13.4.5 s'obtient alors à partir de la formule 13.3.2. par adjonction (définition du produit tensoriel
+(12.7)). La formule 13.4.4 se déduit de 13.4.5 en utilisant la commutativité du produit tensoriel lorsque l'anneau
+de base est commutatif (12.8). Enfin, pour démontrer 13.4.3, on considère la suite d'isomorphismes
+\[
+\begin{aligned}
+\mathrm{Hom}_A(u^*A'_X,M) &amp;\approx \mathrm{Hom}_{A'}(A'_X,u_*M) &amp; (13.4.1)\\
+\mathrm{Hom}_{A'}(A'_X,u_*M) &amp;\approx \mathrm{Hom}_E(X,u_*M) &amp; (11.3.3)\\
+\mathrm{Hom}_E(X,u_*M) &amp;\approx \mathrm{Hom}_E(u^{-1}X,M) &amp; \text{(adjonction)}\\
+\mathrm{Hom}_E(u^{-1}X,M) &amp;\approx \mathrm{Hom}_A(A_{u^{-1}X},M) &amp; (11.3.3)
+\end{aligned}
+\]</p>
+<div class="thm thm-plain corollary" id="IV.13.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">13.5</span></div>
+  <div class="thm-body"><p>Soient \((E,A)\) un topos annelé, \(x : P \to E\) un point de \(E\), \(F \mapsto F_x\) le foncteur
+fibre associé (IV 6.1). Le foncteur fibre en \(x\) transforme le produit tensoriel des \(A\)-Modules en produit tensoriel
+(ordinaire) des \(A_x\)-modules.</p></div>
+</div>
+<p>Le produit tensoriel dans \(P\) est le produit tensoriel ordinaire des modules (\(P\) le topos ponctuel est la
+catégorie des ensembles). L'assertion résulte donc de (13.4.4).</p>
+<div class="thm thm-plain corollary" id="IV.13.6">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">13.6</span></div>
+  <div class="thm-body"><p>Soit \(u : (E,A) \to (E',A')\) un morphisme de topos annelés. Le foncteur \(u_*\) image
+directe pour les Modules à droite ou à gauche commute aux limites projectives et en particulier est exact à
+gauche. Le foncteur \(u^*\) image réciproque pour les Modules à droite ou à gauche commute aux limites inductives
+et en particulier est exact à droite.</p></div>
+</div>
+<p>Ceci résulte de la formule 13.4.1 (I 2.11).</p>
+<h3 id="IV.13.7">13.7</h3>
+<p>On notera que le foncteur \(u^*\), image réciproque pour les Modules, n'est pas, en général, exact, alors
+que le foncteur \(u^{-1}\), image réciproque ensembliste, est exact. On peut cependant affirmer l'exactitude de \(u^*\)
+lorsque le morphisme canonique \(u^{-1}A' \to A\) est plat (à droite ou à gauche) (V 1.8). C'est en particulier le cas
+lorsque le morphisme canonique \(u^{-1}A' \to A\) est un isomorphisme.</p>
+<h3 id="IV.13.8">13.8</h3>
+<p>Soient \(C\) un \(\mathcal{U}\)-site, \(A'\) un préfaisceau d'anneaux sur \(C\), et notons \(A\) le faisceau associé à \(A'\). La
+catégorie des préfaisceaux de \(A'\)-modules qui sont des faisceaux est équivalente à la catégorie des \(A\)-Modules. On
+utilise parfois la notation \(\mathrm{Hom}_{A'}(M,N)\) pour désigner le groupe \(\mathrm{Hom}_A(M,N)\) (11.1.2). De même, et
+abusivement, on utilise les notations \(\mathscr{H}om_{A'}(M,N)\) et \(M \otimes_{A'} N\) pour désigner les faisceaux \(\mathscr{H}om_A(M,N)\)
+et \(M \otimes_A N\). Lorsque \(A' = k_E\) est le préfaisceau constant, défini par un anneau ordinaire \(k\), on écrit aussi
+\(\mathscr{H}om_k\), \(\otimes_k\) au lieu de \(\mathscr{H}om_{k_E}\), \(\otimes_{k_E}\).</p>
+<div class="thm thm-remark exercise" id="IV.13.9">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">13.9</span> (Topos localement annelés)</div>
+  <div class="thm-body">
+  <p>cf. [9] pour plus de renseignements dans l'ordre d'idées qui suit).</p>
+  <p>Soit \((E,\mathcal{O}_E)\) un topos commutativement annelé. Pour \(X \in \operatorname{ob} E\) et \(f \in \mathcal{O}_E(X)\), soit \(X_f\) le plus
+grand sous-objet de \(X\) sur lequel \(f\) soit inversible.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Montrer que pour \(X' \in \operatorname{ob} E_{/X}\), \(f_{X'}\) est inversible si et seulement si le morphisme
+structural \(X' \to X\) se factorise par \(X_f\), et que pour \(f,g \in \mathcal{O}_E(X)\), on a
+\[
+X_{fg} = X_f \cap X_g .
+\]</p></li>
+  <li><span class="item-label">b)</span> <p>Montrer que les conditions suivantes (i) à (iii) sont équivalentes :</p>
+  <p>(i) Pour \(X \in \operatorname{ob} E\) et \(f,g \in \mathcal{O}_E(X)\), on a
+\[
+X_{f+g} \subset \mathrm{Sup}(X_f, X_g)
+\]</p>
+  <p>(ii) Pour \(X \in \operatorname{ob} E\) et \(f,g \in \mathcal{O}_E(X)\) tels que \(f + g\) soit inversible, on a \(X = \mathrm{Sup}(X_f, X_g)\).</p>
+  <p>(iii) Pour \(X \in \operatorname{ob} E\) et \(f \in \mathcal{O}_E(X)\), on a
+\[
+X = \mathrm{Sup}(X_f, X_{1-f}) .
+\]</p>
+  <p>Montrer que ces conditions impliquent la condition suivante (iv), et sont équivalentes à cette dernière si \(E\)
+a suffisamment de points :</p>
+  <p>(iv) Pour tout point \(p\) de \(E\), l'anneau fibre \(\mathcal{O}_{E,p}\) est un anneau local.</p>
+  <p>Lorsque les conditions équivalentes (i) à (iii) sont satisfaites, on dira que \((E,\mathcal{O}_E)\) est un <u>topos localement
+annelé</u>, et on dit de même qu'un site annelé est un <u>site localement annelé</u> si le topos annelé correspondant est un
+topos localement annelé.</p></li>
+  <li><span class="item-label">c)</span> <p>Soient \((E,\mathcal{O}_E)\) et \((E',\mathcal{O}_{E'})\) deux topos localement annelés, et \(f\) un morphisme de topos
+annelés du premier dans le second. Montrer que la condition (i) suivante implique la condition (ii) et lui est
+équivalente si \(E\) a suffisamment de points :</p>
+  <p>(i) Pour tout \(X \in \operatorname{ob} E'\) et \(s' \in \mathcal{O}_{E'}(X)\), posant \(X = f^{-1}(X)\), \(s = f^*(s')\), on a
+\[
+X'_s = f^{-1}(X_s) .
+\]</p>
+  <p>(ii) Pour tout point \(p\) de \(E\), posant \(p' = f(p)\), l'homomorphisme naturel sur les fibres
+\[
+\mathcal{O}_{E',p'} \to \mathcal{O}_{E,p}
+\]
+est un homomorphisme <u>local</u> d'anneaux locaux.</p>
+  <p>Lorsque la condition (i) est satisfaite, on dira que \(f\) est un <u>morphisme de topos localement annelés</u>, ou
+encore un <u>morphisme admissible de topos localement annelés</u> si une confusion est à craindre. On désigne par
+\(\underline{\mathrm{Homtoplocan}}(E,E')\) la sous-catégorie pleine de la catégorie \(\underline{\mathrm{Homtopan}}(E,E')\) de tous les morphismes de topos
+annelés de \(E\) dans \(E'\) définie par les morphismes admissibles de \(E\) dans \(E'\).</p></li>
+  <li><span class="item-label">d)</span> <p>Supposons que \((E,\mathcal{O}_E)\) soit le topos annelé associé à un espace topologique annelé
+\((X,\mathcal{O}_X)\) (IV 2.1). Montrer que pour que \((E,\mathcal{O}_E)\) soit localement annelé, il faut et il suffit que \((X,\mathcal{O}_X)\) soit
+localement annelé, i.e. que pour tout \(x \in X\), la fibre \(\mathcal{O}_{X,x}\) soit un anneau local. (Noter que dans le critère (iv)
+de b), il suffit de prendre le point \(p\) dans une famille conservatrice de points de \(E\)).</p>
+  <p>Soit \(f : (X,\mathcal{O}_X) \to (X',\mathcal{O}_{X'})\) un morphisme d'espaces annelés, où \(\mathcal{O}_X\) et \(\mathcal{O}_{X'}\) sont des faisceaux
+d'anneaux locaux. Montrer que le morphisme de topos annelés correspondant \(\mathrm{Top}(X,\mathcal{O}_X) \to \mathrm{Top}(X',\mathcal{O}_{X'})\) est
+admissible si et seulement si il en est de même pour le morphisme \(f\), i.e. si et seulement si pour tout \(x \in X\),
+\(\mathcal{O}_{X',f(x)} \to \mathcal{O}_{X,x}\) est un homomorphisme <u>local</u> d'anneaux locaux.</p></li>
+  <li><span class="item-label">e)</span> <p>Soient \((E,\mathcal{O}_E)\) et \((E',\mathcal{O}_{E'})\) deux topos localement annelés, tels que \(E\) ait suffisamment de
+points et que \((E',\mathcal{O}_{E'})\) soit équivalent au topos annelé défini par un <u>schéma</u> \((X',\mathcal{O}_{X'})\) ; prouver que la
+catégorie \(\underline{\mathrm{Homtoplocan}}(E,E')\) est équivalente à une catégorie <u>discrète</u>, i.e. que c'est un groupoïde (tout
+morphisme est un isomorphisme) rigide (les groupes d'automorphismes des objets sont les groupes unité). (Hint :
+se ramener au cas où \((E,\mathcal{O}_E)\) est le topos ponctuel annelé par un corps). On se rappellera que, par contre,
+\(\underline{\mathrm{Homtop}}(E,E')\) n'est pas en général équivalent à une catégorie discrète, même si \(E\) et \(E'\) sont des topos définis
+par des schémas (et même si \(E\) est le topos ponctuel), cf. 4.2.3).</p></li>
+  <li><span class="item-label">f)</span> <p>Soient \(E\) un topos localement annelé, \(P\) le topos annelé défini par l'espace annelé \(\mathrm{Spec}\, k\),
+où \(k\) est un corps. Montrer que les morphismes admissibles de topos localement annelés \(P \to E\) correspondent
+aux couples \((p,u)\) d'un point \(p\) de \(E\), et d'une injection de \(k(p)\) dans \(k\), où \(k(p)\) est le corps résiduel de l'anneau
+local \(\mathcal{O}_{E,p}\). Généraliser en un énoncé exhibant les morphismes admissibles d'un topos localement annelé
+ponctuel dans \(E\) (généralisant EGA I 2.4.4).</p>
+  <p>On appelle <u>point géométrique d'un topos localement annelé</u> \(E\) tout morphisme admissible dans \(E\) du
+topos localement annelé défini par un espace annelé de la forme \(\mathrm{Spec}(k)\), où \(k\) est un corps <u>algébriquement
+clos</u>. Définir la <u>catégorie des points géométriques de</u> \(E\) (sous-entendu : correspondant à des corps \(k \in \mathcal{U}\)),
+notée \(\underline{\text{Ptgéom}}(E)\), et un foncteur canonique \(\underline{\text{Ptgéom}}(E) \to \underline{\mathrm{Point}}(E)\). Montrer que ce foncteur est fidèle
+
+si et seulement si \(E\) n'a pas de point i.e. \(\underline{\mathrm{Point}}(E)\) est la catégorie vide.</p></li>
+  <li><span class="item-label">g)</span> <p>Soient \(E\) un \(\mathcal{U}\)-topos, \(\mathcal{V}\) un univers tel que \(\mathcal{U} \in \mathcal{V}\). Définir une 2-catégorie
+\((\mathcal{V}\text{-}\mathcal{U}\text{-Top})_{/E}\) en termes de l'objet \(E\) de la 2-catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-Top})\) (3.3.1), en s'inspirant de
+5.14 a). Lorsque \(E\) est annelé par un Anneau \(A\), définir de même une 2-catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-Topan})_{/E}\), et
+lorsque \(E\) est localement annelé, utilisant la notion de morphisme admissible (cf. c)), définir une 2-catégorie
+\((\mathcal{V}\text{-}\mathcal{U}\text{-Topanloc})_{/E}\), admettant \(\underline{\text{Ptgéom}}(E)\) (cf. f)) comme sous-catégorie pleine.</p></li>
+  </ol>
+  </div>
+</div>
+<nav class="pager"><span><a href="IV-12.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV-14.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-13">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 2. Prorepresentable cofibered groupoids. — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VI, 2. Prorepresentable cofibered groupoids.. Let A be a cofibered groupoid over C_\Lambda, admitting a minimally-versal formal object \xi. In general we can not recover A (up to…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/6-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/6-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/6-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/6-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 2. Prorepresentable cofibered groupoids. — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VI, 2. Prorepresentable cofibered groupoids.. Let A be a cofibered groupoid over C_\Lambda, admitting a minimally-versal formal object \xi. In general we can not recover A (up to…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/6-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 2. Prorepresentable cofibered groupoids. — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/6-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"by D. S. RIM"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé VI</nav>
+<main>
+<h2 id="6.2">2. Prorepresentable cofibered groupoids.</h2>
+<p>Let \(A\) be a cofibered groupoid over \(C_\Lambda\), admitting a minimally-versal formal
+object \(\xi\). In general we can not recover \(A\) (up to \(C_\Lambda\)-equivalence) out
+of \(\xi\) alone. One has to know when two maps \(R\mathrel{\substack{f\\[-.5ex]\rightrightarrows\\[-.5ex]g}}S\)
+yield a \(C_\Lambda\)-isomorphism \(\xi(f)\longrightarrow\xi(g)\), where \(R=P(\xi)\). As an
+application of 1.11 and 1.12 we now consider the question of “recovering \(A\)” up to
+\(C_\Lambda\)-equivalence. Indeed, we shall have a quite satisfactory answer applicable to a wide class
+of cofibered groupoids.</p>
+<p>A number of cofibered groupoids which usually occur in practice enjoy a slightly stronger property
+than those of semi-homogeneous ones, as it will be defined explicitly in 2.5. To investigate them it is
+convenient to rephrase what we have done so far in terms of “smooth functors”. All the notations and
+terminologies in the previous section remain in force throughout in this section.</p>
+<div class="thm definition" id="6.2.1"><div class="thm-head"><span class="thm-name">Definition 2.1.</span></div><div class="thm-body"><p>
+Let \(\varphi:A\longrightarrow B\) be a functor of cofibered groupoids over \(C_\Lambda\).
+We say that \(\varphi\) is smooth if every surjective map \(\beta:b'\longrightarrow\varphi(a)\) in
+\(B\) can be completed to a commutative diagram
+\[\xymatrix{
+\varphi(a')\ar[r]&amp;b'\ar[d]^\beta\\
+&amp;\varphi(a)\ar@{&lt;-}[ul]_{\varphi(\alpha)}
+}\tag{*}\]
+for some \(\alpha:a'\longrightarrow a\) in \(A\). We say that \(\varphi\) is minimally smooth if it is
+smooth and
+\[\varphi(k[\varepsilon]):[A(k[\varepsilon])]\longrightarrow[B(k[\varepsilon])]\]
+is bijective.</p></div></div>
+<p id="6.2.2a"><u>Remark 2.2\(a\)</u> Let \(\varphi:A\longrightarrow B\) be a functor of cofibered groupoids over
+\(C_\Lambda\). We note that “\(\varphi\) is smooth” \(\Longleftrightarrow\) “every surjective map
+\(\beta:b'\longrightarrow\varphi(a)\) in \(B\) can be completed into a commutative diagram (*) such that
+\(\varphi(a')\longrightarrow b'\) is a \(C_\Lambda\)-isomorphism” \(\Longleftrightarrow\) “every small
+prolongation \(\beta:b'\longrightarrow\varphi(a)\) in \(B\) can be completed into a commutative diagram (*)”.</p>
+<p id="6.2.2b"><u>Remark 2.2\(b\)</u> For any cofibered groupoid \(A\) over \(C_\Lambda\), the natural functor
+\[A\longrightarrow[A]\]
+is minimally smooth.</p>
+<p id="6.2.2c"><u>Remark 2.2\(c\)</u> For each object \(R\) in \(\widehat C_\Lambda\), we set
+\(h_R:C_\Lambda\longrightarrow(\mathrm{Ens})\) to be the functor defined by
+\[h_R(S)=\operatorname{Hom}_{\Lambda\text{-alg}}(R,S)\quad\text{for all }S\text{ in }C_\Lambda.\]
+It associates a cofibered discrete groupoid \(\underline h_R\) over \(C_\Lambda\), and a map
+\(R\longrightarrow S\) in \(\widehat C_\Lambda\) induces a functor
+\(\underline h_S\longrightarrow\underline h_R\) of cofibered groupoids. The functor
+\(\underline h_S\longrightarrow\underline h_R\) induced by a map \(R\longrightarrow S\) in
+\(\widehat C_\Lambda\) is smooth if and only if \(S\) is a formal power-series ring over \(R\).</p>
+<p id="6.2.2d"><u>Remark 2.2\(d\)</u> Given an object \(R\) in \(\widehat C_\Lambda\), let us denote by
+\((R,C_\Lambda)\) the category of arrows in \(\widehat C_\Lambda\) with the source \(R\) and a target
+in \(C_\Lambda\). Let \(A\) be a cofibered groupoid over \(C_\Lambda\). Given
+\(\xi\in\operatorname{ob}\widehat A\) with \(P(\xi)=R\), let
+\(A'\longrightarrow(R,C_\Lambda)\) be the pull-back of \(A\longrightarrow C_\Lambda\) under the
+canonical functor \((R,C_\Lambda)\longrightarrow C_\Lambda\) and choose a section \(\xi^\#\) such that
+\(\xi^\#(1_R)=\xi\). (This simply means that we choose, for each map \(R\xrightarrow f S\), a
+\(f\)-map \(\xi\longrightarrow\xi(f)\)). We then obtain a functor
+\(\xi^\#:\underline h_R\longrightarrow A\) over \(C_\Lambda\) by setting
+\((R\xrightarrow f S)\longmapsto\xi(f)\). Of course this functor does not depend on the choice of
+\(\xi^\#\) up to natural equivalence of functors. Now “\(\xi^\#:\underline h_R\longrightarrow A\)
+is (minimally) smooth” means that every surjective map \(a'\xrightarrow\alpha\xi(f)\) in \(A\) can be
+completed into a commutative diagram
+\[
+\xymatrix{
+\xi(f')\ar[r]\ar[dr]&amp;a'\ar[d]^\alpha\\
+&amp;\xi(f)
+}
+\]
+(and \(\underline h_R(k[\varepsilon])\longrightarrow A(k[\varepsilon])\) is bijective), which means
+precisely that \(\xi\) is a (minimally) versal formal object of \(A\) over \(C_\Lambda\). Thus we
+conclude that the existence of a (minimally) versal formal object of \(A\) is equivalent to the
+existence of a (minimally) smooth functor \(\underline h_R\longrightarrow A\) over \(C_\Lambda\) for
+some \(R\in\operatorname{ob}(\widehat C_\Lambda)\).</p>
+<p>The following general properties on smoothness are trivial to verify.</p>
+<div class="thm proposition" id="6.2.3"><div class="thm-head"><span class="thm-name">Proposition 2.3.</span></div><div class="thm-body"><p>
+Let \(A\xrightarrow\varphi B\xrightarrow\psi C\) be functors of cofibered groupoids over
+\(C_\Lambda\).</p>
+<ol class="enumerate">
+<li><span class="item-label">\(a\)</span> If \(\varphi,\psi\) are both smooth, then so is
+\(\psi\circ\varphi\).</li>
+<li><span class="item-label">\(b\)</span> If \(\psi\circ\varphi\) is smooth and \(\varphi\) is
+surjective on isomorphism classes of objects, then \(\psi\) is smooth.</li>
+</ol></div></div>
+<p id="6.2.4"><u>Remark 2.4.</u> Let \(A\) be a cofibered groupoid over \(C_\Lambda\), admitting a
+versal formal object \(\xi\). This means, by 2.2\(d\), that
+\(\xi^\#:\underline h_R\longrightarrow A\) is smooth, where \(R=P(\xi)\). Therefore we have,
+“\(A\) is (formally) smooth over \(C_\Lambda\) (c.f. 1.13) i.e., \(R\) is a formal power-series
+algebra over \(\Lambda\)” \(\Longleftrightarrow\) “the composite functor
+\(\underline h_R\xrightarrow{\xi^\#}A\xrightarrow P C_\Lambda\;(=h_\Lambda)\) is smooth”
+\(\Longleftrightarrow\) “\(A\xrightarrow P C_\Lambda\) is a smooth functor” by 2.3\(b\).</p>
+<p>We now consider a stronger property than being semi-homogeneous.</p>
+<div class="thm definition" id="6.2.5"><div class="thm-head"><span class="thm-name">Definition 2.5.</span></div><div class="thm-body"><p>
+Let \(A\) be a cofibered groupoid over \(C_\Lambda\). It is called homogeneous if every diagram
+\[
+\xymatrix{&amp;a'\ar[d]\\b'\ar[r]&amp;a}
+\]
+where \(a'\longrightarrow a\) is surjective admits a fibre-product \(a'\times_a b'\) in \(A\) such
+that
+\[P(a'\times_a b')=P(a')\mathop{\times}_{P(a)}P(b').\]
+</p></div></div>
+<p id="6.2.6a"><u>Remark 2.6\(a\)</u> Let \(A\) be a cofibered groupoid over \(C_\Lambda\), and consider
+a diagram
+\[
+\xymatrix{&amp;a'\ar[dl]\ar[dr]&amp;&amp;R_1\times_RR_2\ar[dl]_{\pi_1}\ar[dr]^{\pi_2}\\
+a_1\ar[dr]&amp;&amp;a_2\ar[dl]&amp;R_1\ar[dr]&amp;&amp;R_2\ar[dl]\\&amp;a&amp;&amp;&amp;R}
+\tag{*}
+\]
+in \(C_\Lambda\), where \(\pi_i\) are the projections. If a fibre-product \(a_1\times_a a_2\)
+exists in \(A\), we obtain a unique map \(\varphi:a'\longrightarrow a_1\times_a a_2\) compatible
+with the projections. If \(P(a_1\times_a a_2)=R_1\times_RR_2\), then \(P(\varphi)\) is the identity
+map on \(R_1\times_RR_2\) and therefore \(\varphi\) is a \(C_\Lambda\)-isomorphism i.e.,
+\(a'=a_1\times_a a_2\). In other words, if \(A\) is a homogeneous cofibered groupoid over
+\(C_\Lambda\), every diagram (*) defines a fibre-product \(a_1\times_a a_2\) provided
+\(R_1\longrightarrow R\) is surjective in \(C_\Lambda\). This fact entails immediately that a
+homogeneous cofibered groupoid is, a fortiori, semi-homogeneous.</p>
+<p id="6.2.6b"><u>Remark 2.6\(b\)</u> Consider a diagram
+\[\xymatrix{X\ar[dr]_\varphi&amp;&amp;Y\ar[dl]^\psi\\&amp;Z}
+\]
+of categories and functors. The ordinary fibre-product \(X\times_ZY\) is a category in which an
+object is a pair \((x,y)\) such that \(\varphi(x)=\psi(y)\), and a map
+\((x,y)\longrightarrow(x',y')\) consists of a pair \(\alpha:x\longrightarrow x'\),
+\(\beta:y\longrightarrow y'\) such that \(\varphi(\alpha)=\psi(\beta)\). The fibre-product
+\(X\mathop{\times}\limits_Z^2Y\) in the sense of 2-categories is a category in which an object is a
+triple \((x,y,\gamma)\), where \(\varphi(x)\xrightarrow\gamma\psi(y)\) is an isomorphism, and a map
+\((x,y;\gamma)\longrightarrow(x',y';\gamma')\) consists of a pair \(x\xrightarrow\alpha x'\),
+\(y\xrightarrow\beta y'\) with a commutative diagram
+\[
+\xymatrix{\varphi(x)\ar[r]^{\varphi(\alpha)}\ar[d]_\gamma&amp;\varphi(x')\ar[d]^{\gamma'}\\
+\psi(y)\ar[r]_{\psi(\beta)}&amp;\psi(y').}
+\]</p>
+<p>One can rephrase the notions of (semi)homogeneous cofibered groupoid or smooth functor in terms
+of fibre-product of categories (in the sense of 2-category). Now let \(P:A\longrightarrow C_\Lambda\)
+be a cofibered category, and consider an object \(R_1\times_RR_2\) in \(C_\Lambda\). If we choose a
+direct image functor \((\pi_i)_*:A(R_1\times_RR_2)\longrightarrow A(R_i)\), where
+\(\pi_i:R_1\times_RR_2\longrightarrow R_i\) is the projection for \(i=1,2\), we obtain a functor
+\[A(R_1\times_RR_2)\longrightarrow A(R_1)\mathop{\times}\limits_{A(R)}^2A(R_2).\]
+It is clear from the definition of cofibered category that this functor, up to canonical natural
+equivalence, does not depend on the choice of direct image functors. It is now clear from the
+definition that a cofibered groupoid \(A\) over \(C_\Lambda\) is homogeneous over \(C_\Lambda\) if
+and only if
+\[A(R_1\times_RR_2)\longrightarrow A(R_1)\mathop{\times}\limits_{A(R)}^2A(R_2)\]
+is an equivalence of categories whenever \(R_1\longrightarrow R\) is surjective in \(C_\Lambda\),
+and \(A\) is semi-homogeneous if and only if
+\[[A(R_1\times_RR_2)]\longrightarrow[A(R_1)\mathop{\times}\limits_{A(R)}^2A(R_2)]\]
+is surjective whenever \(R_1\longrightarrow R\) is surjective in \(C_\Lambda\), and is bijective
+whenever \(R=k\) and \(R_1=k[\varepsilon]\). Now let \(\varphi:A\longrightarrow B\) be a functor of
+cofibered groupoids over \(C_\Lambda\). For each map \(R'\longrightarrow R\) in \(C_\Lambda\),
+\(\varphi\) induces a functor
+\[A(R')\longrightarrow A(R)\mathop{\times}\limits_{B(R)}^2B(R')\]
+uniquely determined up to a (canonical) natural equivalence. It is again trivial to see that
+\(\varphi\) is smooth if and only if the functor
+\[A(R')\longrightarrow A(R)\mathop{\times}\limits_{B(R)}^2B(R')\]
+is surjective on isomorphism classes of objects, whenever \(R'\longrightarrow R\) is surjective.</p>
+<p id="6.2.6c"><u>Remark 2.6\(c\).</u> If \(A\) is a homogeneous cofibered groupoid over \(C_\Lambda\),
+the functor
+\[A(k[V\times W])\longrightarrow A(k[V])\times A(k[W])\]
+is an equivalence of categories for any finite-dimensional vector spaces \(V,W\) over \(k\) (We
+recall our convention \(A(k)=\{e\}\)). In particular, we have
+\[\operatorname{Aut}_{A(k[V\times W])}(1_{V\times W})\simeq
+\operatorname{Aut}_{A(k[V])}(1_V)\times\operatorname{Aut}_{A(k[W])}(1_W),\]
+where \(1_V\) is the direct image of \(e\) under the unique map \(k\longrightarrow k[V]\) in
+\(C_\Lambda\). It follows that if \(A\) is homogeneous over \(C_\Lambda\),
+\(\operatorname{Aut}(1_\varepsilon)\) as well as \([A(k[\varepsilon])]\) are canonically provided
+with vector space structures over \(k\).</p>
+<p id="6.2.6d"><u>Remark 2.6\(d\).</u> For any object \(R\) in \(\widehat C_\Lambda\), the cofibered
+(discrete) groupoid \(\underline h_R\) over \(C_\Lambda\) is homogeneous.</p>
+<p>If \(A\) is semi-homogeneous, then so is \([A]\). However, the homogeneity of \(A\) does not imply
+in general the homogeneity of \([A]\). Indeed we have</p>
+<div class="thm proposition" id="6.2.7"><div class="thm-head"><span class="thm-name">Proposition 2.7.</span></div><div class="thm-body"><p>
+Let \(A\) be a homogeneous cofibered groupoid over \(C_\Lambda\). The following statements are
+equivalent.</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> \([A]\) is homogeneous i.e.
+\[[A(R'\times_RS)]\longrightarrow[A(R')]\mathop{\times}_{[A(R)]}[A(S)]\]
+is bijective for every small extension \(R'\longrightarrow R\).</li>
+<li><span class="item-label">(ii)</span> For every small prolongation \(a'\longrightarrow a\) in
+\(A\), the map
+\[\operatorname{Aut}_{A(R')}(a')\longrightarrow\operatorname{Aut}_{A(R)}(a)\]
+is surjective, where \(R'=P(a')\), \(R=P(a)\).</li>
+</ol>
+<p><em>Proof.</em> (i) \(\Rightarrow\) (ii) Let \(R'\xrightarrow{f}R\) be a small extension in
+\(C_\Lambda\) and let \(a'\longrightarrow a\) be a \(f\)-map in \(A\). Given
+\(\tau\in\operatorname{Aut}_{A(R)}(a)\), we consider \(a'\times_a a'\) and
+\(a'\times_a a'_\tau\), where \(a'_\tau\longrightarrow a\) denotes the composite map
+\(a'\longrightarrow a\xrightarrow{\tau}a\). Since
+\[[A(R'\times_RR')]\longrightarrow[A(R')]\mathop{\times}_{[A(R)]}[A(R')]\]
+is bijective, we conclude the existence of an isomorphism
+\(a'\times_a a'\xrightarrow{u}a'\times_a a'_\tau\), and \(u\) induces, via the projection on the
+second factor, an isomorphism \(a'\xrightarrow{\tau'}a'\) which is a lifting of \(\tau\).</p>
+<p>(ii) \(\Rightarrow\) (i) Let \(a_i''\;(i=1,2)\) be objects in \(A(R'\times_RS)\) which have the
+same image under
+\([A(R'\times_RS)]\longrightarrow[A(R')]\times_{[A(R)]}[A(S)]\). We then obtain a diagram of solid
+arrows
+\[
+\xymatrix{&amp;a_2''\ar[dl]\ar[dr]&amp;&amp;&amp;R'\times_RS\ar[dl]\ar[dr]&amp;\\
+a_2'\ar@{&lt;--&gt;}[r]&amp;a_1'&amp;b_2&amp;R'&amp;&amp;S\\
+&amp;a_1''\ar[ul]\ar[ur]&amp;&amp;&amp;R\ar[ul]\ar[ur]&amp;}
+\]
+where \(\bar\tau:a_1\longrightarrow a_2\) is the induced isomorphism from \(\tau\) so that the
+square box on the lower right corner is commutative. If the condition (ii) is verified, one can
+always replace the given isomorphism \(a_1'\simeq a_2'\) so that the square box on the left corner
+is also commutative. Since \(a_i''=a_i'\times_{a_i}b_i\) for \(i=1,2\) by 2.6\(a\), we obtain the
+isomorphism \(a_1''\simeq a_2''\). This proves that
+\[[A(R'\times_RS)]\longrightarrow[A(R')]\mathop{\times}_{[A(R)]}[A(S)]\]
+is injective, and hence is bijective since \(A\) is homogeneous by hypothesis.</p></div></div>
+<p>Now let \(A\) be a homogeneous cofibered groupoid over \(C_\Lambda\), and let
+\(R'\xrightarrow{f}R\) be a small extension in \(C_\Lambda\). We have a canonical map</p>
+<p>
+
+\[\widetilde f:R'\mathop{\times}_R R'\longrightarrow k[\operatorname{Ker}f]
+\quad\hbox{given by}\quad
+(r'_1,r'_2)\longmapsto r'_1(0)+(r'_1-r'_2),\]
+</p>
+<p>and \(1\times\widetilde f:R'\mathop{\times}_R R'\longrightarrow
+R'\times_k k[\operatorname{Ker}f]\) is an isomorphism. Given any two \(f\)-maps
+\(a_i\to a\;(i=1,2)\) in \(A\), \(a_1\times_a a_2\) is an object over
+\(R'\times_RR'\) and in turn we may consider
+\[\tau(a_1,a_2)=(\widetilde f)_*(a_1\times_a a_2)\]
+which is an object in \(A(k[\operatorname{Ker}f])\). Since
+\(1\times\widetilde f:R'\times_RR'\longrightarrow R'\times_k k[\operatorname{Ker}f]\)
+is an isomorphism, we have the isomorphism
+\[a_1\times_a a_2\simeq a_1\times\tau(a_1,a_2)\]
+compatible with the projections on the first factor. The statement 1.5(2) takes a more
+definite form for a homogeneous groupoid.</p>
+<div class="thm lemma" id="6.2.8"><div class="thm-head"><span class="thm-name">Lemma 2.8.</span></div><div class="thm-body"><p>
+Let \(A\) be a homogeneous cofibered groupoid over \(C_\Lambda\), and
+\(a_i\xrightarrow{\alpha_i}a\;(i=1,2)\) \(f\)-maps in \(A\). Then</p>
+<ol class="enumerate">
+<li>There exists \(\rho:a_1\to a_2\) in \(A\) with \(\alpha_2\cdot\rho=\alpha_1\) if and only if
+there exists an arrow \(a_1\to\tau(a_1,a_2)\) in \(A\).</li>
+<li>There exists \(\rho:a_1\to a_2\) with \(\alpha_2\cdot\rho=\alpha_1\) such that
+\(P(\rho)=\operatorname{id}_{R'}\) if and only if
+\(\tau(a_1,a_2)=0\) in \([A(k[\operatorname{Ker}f])]\).</li>
+</ol>
+<p><em>Proof.</em> We prove both at the same time. There exists \(\rho:a_1\to a_2\) in \(A\)
+with \(\alpha_2\cdot\rho=\alpha_1\) (such that \(P(\rho)=\operatorname{id}_{R'}\))
+\(\Leftrightarrow\) there exists \(h:a_1\to a_1\times_a a_2\) in \(A\) with
+\(\operatorname{pr}_1\cdot h=\operatorname{id}_{a_1}\) (such that \(P(h)=\) diagonal map)
+\(\Leftrightarrow\) there exists \(g:a_1\to a_1\times\tau(a_1,a_2)\) in \(A\) with
+\(\operatorname{pr}_1\cdot g=\operatorname{id}_{a_1}\) (such that
+\(P(g):R'\to R'\times_k k[\operatorname{Ker}f]\) is given by
+\(r'\mapsto(r',r'(0))\)) \(\Leftrightarrow\) there exists an arrow
+\(\gamma:a_1\to\tau(a_1,a_2)\) in \(A\) (such that
+\(P(\gamma):R'\to k[\operatorname{Ker}f]\) is given by \(r'\mapsto r'(0)\)).
+However, there exists an arrow \(\gamma:a_1\to\tau(a_1,a_2)\) in \(A\) such that
+\(P(\gamma):R'\to k[\operatorname{Ker}f]\) is factored through
+\(R'\to k\to k[\operatorname{Ker}f]\) if and only if \(\tau(a_1,a_2)=0\).</p></div></div>
+<div class="thm proposition" id="6.2.9"><div class="thm-head"><span class="thm-name">Proposition 2.9.</span></div><div class="thm-body">
+<p>\(a\) Let \(A\xrightarrow{\varphi}B\xrightarrow{\psi}C\) be functors of cofibered groupoids
+over \(C_\Lambda\). Assume that</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> \(B\) is semi-homogeneous and \(C\) is homogeneous;</li>
+<li><span class="item-label">(ii)</span> \(\psi(k[\epsilon]):[B(k[\epsilon])]\to[C(k[\epsilon])]\) is injective.</li>
+</ol>
+<p>Then the composite functor \(\psi\circ\varphi\) is smooth if and only if \(\varphi\) and
+\(\psi\) are both smooth.</p>
+<p>\(b\) Let \(\varphi:A\to B\) be a smooth functor of cofibered groupoids over \(C_\Lambda\).
+If \(A\) is semi-homogeneous and \(B\) is homogeneous, then
+\(\widehat\varphi:\widehat A\to\widehat B\) is smooth (i.e., for any surjective map
+\(b'\xrightarrow{\beta}\varphi(a)\) in \(\widehat B\), there exists
+\(a'\xrightarrow{\alpha}a\) in \(\widehat A\) and a \(\widehat C_\Lambda\)-isomorphism
+\(\rho:\varphi(a')\xrightarrow{\sim}b'\) such that \(\beta\cdot\rho=\varphi(\alpha)\)).</p>
+<p><em>Proof.</em> \(a\) Assume that the composite functor \(\psi\circ\varphi\) is smooth. If
+\(\varphi\) is smooth, then so is \(\psi\) by 2.3\(b\), and therefore it suffices to show that
+\(\varphi\) is smooth. Let a small prolongation \(b'\xrightarrow{\beta}\varphi(a)\) in \(B\)
+be given. Since the composite functor \(\psi\circ\varphi\) is smooth, there exists an arrow
+\(a'\xrightarrow{\alpha}a\) in \(A\) and a \(C_\Lambda\)-isomorphism
+\(\rho:\psi(b')\longrightarrow\psi\varphi(a')\) with a commutative diagram
+\[\xymatrix{\psi(b')\ar[r]^\rho\ar[dr]_{\psi(\beta)}&amp;\psi\varphi(a')\ar[d]^{\psi\varphi(\alpha)}\\
+&amp;\psi\varphi(a).}\]
+Since \(B\) is semi-homogeneous, we can choose a commutative diagram
+\[\xymatrix{&amp;b''\ar[dl]\ar[dr]&amp;&amp;&amp;R'\times_RR'\ar[dl]\ar[dr]\\
+b'\ar[dr]_\beta&amp;&amp;\varphi(a')\ar[dl]&amp;\text{above}&amp;R'\ar[dr]&amp;&amp;R'\ar[dl]\\
+&amp;\varphi(a)&amp;&amp;&amp;&amp;R}
+\]
+where \(R=P(a)\), \(R'=P(b')=P(a')\). Since \(C\) is homogeneous,
+\[\psi(b'')=\psi(b')\mathop{\times}_{\psi\varphi(a)}\psi\varphi(a')\quad\text{by 2.6(a)},\]
+and it follows from 2.8(2) that
+\[0=\tau(\psi\varphi(a'),\psi(b'))=(\widetilde f)_*\psi(b''),\]
+and hence \((\widetilde f)_*(b'')=0\) by the hypothesis (ii). It follows from 1.5(2) that
+there exists a map \(\gamma:b'\to\varphi(a')\) such that
+\(\beta=\varphi(\alpha)\cdot\gamma\).</p>
+<p>\(b\) Let a surjective map \(\beta:b'\to\varphi(a)\) in \(\widehat B\) be given. This means
+that we are given a sequence of commutative diagrams</p>
+\[\xymatrix{\cdots\ar[r]&amp;b'_3\ar[r]^{\beta'_2}\ar[d]^{\beta_3}&amp;b'_2\ar[r]^{\beta'_1}\ar[d]^{\beta_2}&amp;b'_1\ar[d]^{\beta_1}\\
+\cdots\ar[r]&amp;\varphi(a_3)\ar[r]^{\varphi(\alpha_2)}&amp;\varphi(a_2)\ar[r]^{\varphi(\alpha_1)}&amp;\varphi(a_1)}\]
+in \(B\), where \(\alpha_\nu,\beta_\nu,\beta'_\nu\) are surjective for all \(\nu\), such
+that \(\beta=\varprojlim_\nu\beta_\nu\). To show that \(\widehat\varphi\) is smooth, it
+suffices to prove that a commutative diagram below of solid arrows in which
+\(\alpha_n,\beta_n,\beta_{n+1},\beta'_n\) are surjective can be completed into a commutative
+diagram including dotted arrows.
+\[\xymatrix{\varphi(a'_{n+1})\ar@{--&gt;}[r]^{\varphi( )}\ar@{--&gt;}[dr]\ar@{--&gt;}[ddr]_{\varphi( )}&amp;
+\varphi(a'_n)\ar[dr]\ar[ddr]^{\varphi(\alpha'_n)}\\
+&amp;b'_{n+1}\ar[r]^{\beta'_n}\ar[d]^{\beta_{n+1}}&amp;b'_n\ar[d]^{\beta_n}\\
+&amp;\varphi(a_{n+1})\ar[r]_{\varphi(\alpha_n)}&amp;\varphi(a_n)}\]
+Now \(A\) is, by hypotheses, semi-homogeneous and \(\alpha_n:a'_{n+1}\to a_n\) is
+surjective, and therefore there exists a commutative diagram
+\[\xymatrix{&amp;a'\ar[dl]_\gamma\ar[dr]^{\gamma'}&amp;&amp;&amp;{R_{n+1}\times_{R_n}R'_n}\ar[dl]\ar[dr]\\
+a_{n+1}\ar[dr]_{\alpha_n}&amp;&amp;a'_n\ar[dl]^{\alpha'_n}&amp;{\text{in }A\text{ over}}&amp;R_{n+1}\ar[dr]&amp;&amp;R'_n\ar[dl]\\
+&amp;a_n&amp;&amp;&amp;&amp;R_n}
+\]
+in \(C_\Lambda\). The hypothesis that \(B\) is homogeneous entails that
+\[\xymatrix{&amp;\varphi(a')\ar[dl]_{\varphi(\gamma)}\ar[dr]^{\varphi(\gamma')}&amp;\\
+\varphi(a_{n+1})\ar[dr]_{\varphi(\alpha_n)}&amp;&amp;\varphi(a'_n)\ar[dl]^{\varphi(\alpha'_n)}\\
+&amp;\varphi(a_n)&amp;}
+\]
+is a diagram of a fibre-product in \(B\), and therefore we obtain a unique map
+\(\delta:b'_{n+1}\to\varphi(a')\) in \(B\) with an appropriate commutativity. Since
+\(\beta_{n+1},\beta'_n\) are both surjective, so is \(\delta\) and therefore, since
+\(\varphi\) is smooth, there exists \(a'_{n+1}\xrightarrow{\alpha'}a'\) in \(A\) and a
+\(C_\Lambda\)-isomorphism \(\varphi(a'_{n+1})\xrightarrow{\rho}b'_{n+1}\) such that
+\(\delta\cdot\rho=\varphi(\alpha')\). We then obtain the commutative diagram
+\[\xymatrix{\varphi(a'_{n+1})\ar[r]^{\varphi(\gamma'\cdot\alpha')}\ar[dr]^\rho
+\ar[ddr]_{\varphi(\gamma\cdot\alpha')}&amp;\varphi(a'_n)\ar[dr]\ar[ddr]^{\varphi(\alpha'_n)}\\
+&amp;b'_{n+1}\ar[r]&amp;b'_n\ar[d]\\
+&amp;\varphi(a_{n+1})\ar[r]&amp;\varphi(a_n).}\]</div></div>
+<div class="thm corollary" id="6.2.10"><div class="thm-head"><span class="thm-name">Corollary 2.10.</span></div><div class="thm-body">
+<p>\(a\) Let \(\varphi:A\to B\) be a smooth functor of cofibered groupoids over \(C_\Lambda\).
+Let \(\xi\) be a versal formal object of \(A\), and \(\eta\) a minimally-versal formal object
+of \(B\). If \(B\) is homogeneous, then for any map \(\beta:\eta\to\varphi(\xi)\) in
+\(\widehat B\), \(P(\xi)\) is a formal power-series ring over \(P(\eta)\) through
+\[P(\beta):P(\eta)\to P(\varphi(\xi))=P(\xi).\]</p>
+<p>\(b\) Let \(A\) be a homogeneous cofibered groupoid over \(C_\Lambda\), and let \(\xi,\eta\)
+be versal formal objects of \(A\). If \(\eta\) is minimal, then for any map
+\(\alpha:\eta\to\xi\) in \(\widehat A\), \(P(\xi)\) is a formal power-series ring over
+\(P(\eta)\) through \(P(\alpha):P(\eta)\to P(\xi)\).</p>
+<p><em>Proof.</em> \(a\) A map \(\beta:\eta\to\varphi(\xi)\) induces a commutative diagram
+\[\xymatrix{h_{P(\xi)}\ar[r]^{\widetilde\beta}\ar[d]^{\widetilde\xi}&amp;h_{P(\eta)}\ar[d]^{\widetilde\eta}\\
+A\ar[r]_\varphi&amp;B.}\]
+Since \(\widetilde\xi,\varphi\) are smooth, \(\widetilde\eta\widetilde\beta=
+\varphi\widetilde\xi\) is smooth. On the other hand,
+\(\widetilde\eta(k[\epsilon]):h_{P(\eta)}(k[\epsilon])\to[B(k[\epsilon])]\) is an
+isomorphism and therefore \(\widetilde\beta\) is smooth by 2.9\(a\), which means that
+\(P(\xi)\) is a formal power-series ring over \(P(\eta)\).</p>
+<p>\(b\) follows from \(a\) by setting \(A=B\).</p></div></div>
+<p>Finally we consider the question of “representability” of a cofibered groupoid. Let \(C\)
+be a fixed category. Each object \(R\) in \(C\) defines a functor
+\(h_R:C\to(\mathrm{Ens})\) given by \(h_R(S)=\operatorname{Hom}_C(R,S)\), and in turn we
+obtain a functor \(h:C^o\to\operatorname{Hom}(C,(\mathrm{Ens}))\) which is fully-faithful.
+A “cocategory in \(C\)” is a diagram
+\[h_{R_1}\mathop{\times}_{h_{R_0}}h_{R_1}\xrightarrow{c}h_{R_1}
+\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}h_{R_0},
+\qquad s_i\cdot\epsilon=\text{identity for }i=1,2\]
+(where \(h_{R_1}\times_{h_{R_0}}h_{R_1}=(h_{R_1})_{s_1}\times_{h_{R_0}}(h_{R_1})_{s_2}\))
+such that</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> \(c\) is associative and is compatible with \(s_i\) for \(i=1,2\);</li>
+<li><span class="item-label">(ii)</span> the two composites
+\[h_{R_1}\xrightarrow{\sim}h_{R_0}\times_{h_{R_0}}h_{R_1}
+\xrightarrow{\epsilon\times1}h_{R_1}\times_{h_{R_0}}h_{R_1}\xrightarrow c h_{R_1},\]
+\[h_{R_1}\xrightarrow{\sim}h_{R_1}\times_{h_{R_0}}h_{R_0}
+\xrightarrow{1\times\epsilon}h_{R_1}\times_{h_{R_0}}h_{R_1}\xrightarrow c h_{R_1}\]
+are both identities.</li>
+</ol>
+<p>If \((R_0,R_1,s_1,s_2,\epsilon,c)\) is a cocategory in \(C\), then for an object \(S\)
+in \(C\), we can define a category \(h_{(R_0,R_1,\ldots)}(S)\) by setting
+\[\operatorname{ob}h_{(R_0,R_1,\ldots)}(S)=\operatorname{Hom}_C(R_0,S),\qquad
+\operatorname{Fl}h_{(R_0,R_1,\ldots)}(S)=\operatorname{Hom}_C(R_1,S)\]
+in which the composition rule of arrows is given by
+\(c:h_{R_1}\times_{h_{R_0}}h_{R_1}\to h_{R_1}\). Then
+\(h_{(R_0,R_1,\ldots)}:C\to(\text{categories})\) is a functor and in turn defines a
+cofibered category \(\underline h_{(R_0,R_1,\ldots)}\) over \(C\). For instance, any object
+\(R\) in \(C\) defines a discrete cocategory
+\(h_R=h_{(R,R,s_1,s_2,\epsilon,c)}\) by setting \(s_1,s_2,\epsilon,c\) to be all equal to
+the identity map. A homomorphism \((R_0,R_1,\ldots)\to(R'_0,R'_1,\ldots)\)
+of cocategories in \(C\) is a pair of maps \(h_{R_0}\to h_{R'_0}\), \(h_{R_1}\to h_{R'_1}\), in \(C\) such that the induced map
+\[h_{(R_0,R_1,\ldots)}(S)\to h_{(R'_0,R'_1,\ldots)}(S)\]
+is a functor for every object \(S\) in \(C\). For instance, each cocategory \((R_0,R_1,\ldots)\) is provided with a homomorphism \(\epsilon:h_{R_0}\to h_{(R_0,R_1,\ldots)}\) of cocategories. A cogroupoid in \(C\) is by definition a cocategory \((R_0,R_1,\ldots)\) in \(C\) such that \(h_{(R_0,R_1,\ldots)}(S)\) is a groupoid for every object \(S\) in \(C\). In other words, a cogroupoid in \(C\) is a cocategory \((R_0,R_1,\ldots)\) in \(C\) such that \(\underline h_{(R_0,R_1,\ldots)}\) is a cofibered category in groupoids over \(C\).</p>
+<p>In practice, a cocategory or cogroupoid occurs in a following fashion: Let \(P:F\to C\) be a cofibered category, and let \(\xi\) be a fixed object in \(F\). Set \(R_0=P(\xi)\) and let \((R_0,C)\) be the category of arrows in \(C\) with the source \(R_0\). Let \(P:F'\to(R_0,C)\) be the pull-back of \(F\) under the canonical functor \((R_0,C)\to C\), and choose a cocartesian section \(\xi^\#\) of \(F'\) over \((R_0,C)\) such that \(\xi^\#(\operatorname{id}_{R_0})=\xi\). (This simply means that we choose, for each arrow \(R_0\xrightarrow f S\) in \(C\), a cocartesian \(f\)-map \(\xi\to\xi^\#(f)\).) Define the functor
+\[\operatorname{Hom}_{\xi^\#}:(R_0\amalg R_0,C)\to(\mathrm{Ens})\]
+given by
+\[X=(f_1,f_2)\longmapsto\operatorname{Hom}_{F(S)}(\xi^\#(f_1),\xi^\#(f_2))\]
+where \(S\) = the target of \(f_1\) (= the target of \(f_2\)). We note that this functor does not depend on the choice of \(\xi^\#\) up to (canonical) natural equivalence. Henceforth, by abuse of notation, we shall simply write \(\xi\) for \(\xi^\#\). If this functor is representable by an object \(X_0=(R_0\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}R_1)\) in \((R_0\amalg R_0,C)\), i.e. if there exists \(R_0\)-map \(\varphi:\xi(s_1)\to\xi(s_2)\) in \(F\) such that the induced map
+\[\widetilde\varphi:\operatorname{Hom}_{(R_0\amalg R_0,C)}(X_0,X)\to\operatorname{Hom}_\xi(X)\]
+is bijective for all \(X\) in \((R_0\amalg R_0,C)\), then the object \(X_0\) defines a cocategory \((R_0,R_1,\ldots)\) in \(C\) in a natural way. Indeed, a triple of arrows
+\[R_0\mathrel{\substack{\xrightarrow u\\[-.6ex]\xrightarrow v\\[-.6ex]\xrightarrow w{}}}S\]
+in \(C\) defines a composition
+\[\operatorname{Hom}_{F(S)}(\xi(v),\xi(w))\times\operatorname{Hom}_{F(S)}(\xi(u),\xi(v))\to\operatorname{Hom}_{F(S)}(\xi(u),\xi(w))\]
+and in turn yields the composition rule
+\[h_{R_1}(S)\mathop{\times}_{h_{R_0}(S)}h_{R_1}(S)\to h_{R_1}(S)\]
+depending functorially on \(S\). Consequently the functor \(\operatorname{Hom}_\xi\) defines the cocategory \((R_0,R_1,\ldots)\) in \(C\) and in turn defines a cofibered category \(\underline h_{(R_0,R_1,\ldots)}\) in \(C\). By definition,
+\[\operatorname{ob}\underline h_{(R_0,R_1,\ldots)}=\coprod_{S\in\operatorname{ob}(C)}\operatorname{Hom}_C(R_0,S)\]
+(disjoint union for \(S\in\operatorname{ob}(C)\)), and an arrow \((R_0\xrightarrow f S)\to(R_0\xrightarrow{f'}S')\) is a pair \(S\xrightarrow h S'\) and \(R_1\xrightarrow u S'\) in \(C\) such that \(u\cdot s_1=h\cdot f\) and \(u\cdot s_2=f'\), and the structural functor \(P:\underline h_{(R_0,R_1,\ldots)}\to C\) is given by \((R_0\xrightarrow f S)\mapsto S\). Now the pair \((\xi,\varphi)\) defines the functor
+\[(\xi,\varphi):\underline h_{(R_0,R_1,\ldots)}\to F\quad\text{over }C\]
+by \((R_0\xrightarrow f S)\mapsto\xi(f)\) and
+\[[(R_0\xrightarrow f S)\xrightarrow{(h,u)}(R_0\xrightarrow{f'}S')]\longmapsto\text{ the composite map }\xi(f)\xrightarrow{h_\#}\xi(hf)\xrightarrow{u(\varphi)}\xi(f').\]</p>
+<p>We note that, for each object \(S\) in \(C\), the functor
+\[(\xi,\varphi)(S):h_{(R_0,R_1,\ldots)}(S)\to F(S)\]
+is fully-faithful by virtue of the definition of \((R_0\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}R_1)\) coming from the representability of the functor \(\operatorname{Hom}_\xi\). Consequently the functor \((\xi,\varphi):\underline h_{(R_0,R_1,\ldots)}\to F\) is an \(C\)-equivalence if and only if \(\xi\) is a quasi-initial object of \(F\) over \(C\) i.e., for every object \(a\) in \(F\) there exists a cocartesian arrow \(\xi\to a\). Instead of this functor \(\operatorname{Hom}_\xi\) one may also consider the functor
+\[\operatorname{Isom}_\xi:(R_0\amalg R_0,C)\to(\mathrm{Ens})\]
+given by \(X=(f_1,f_2)\mapsto\operatorname{Isom}_{F(S)}(\xi(f_1),\xi(f_2))\) where \(S\) is the target of \(f_1\) (= the target of \(f_2\)). If this functor is representable by an object \((R_0\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}R_1)\) in \((R_0\amalg R_0,C)\), then it defines a cogroupoid \((R_0,R_1,\ldots)\) in \(C\) together with the functor \((\xi,\varphi):\underline h_{(R_0,R_1,\ldots)}\to F\), which, when \(F\) is a cofibered groupoid, a \(C\)-equivalence if and only if \(\xi\) is a quasi-initial object of \(F\) over \(C\).</p>
+<div class="thm proposition" id="6.2.11"><div class="thm-head"><span class="thm-name">Definition and proposition 2.11.</span></div><div class="thm-body"><p>A cogroupoid \((R_0,R_1,\ldots)\) in \(\widehat C_\Lambda\) is called smooth if any one of the following equivalent conditions holds:</p>
+<ol class="enumerate"><li><span class="item-label">(i)</span> \(R_1\) is a formal power-series ring over \(R_0\) via \(s_1\) (and \(s_2\)).</li><li><span class="item-label">(ii)</span> \(\epsilon:h_{R_0}\to h_{(R_0,R_1,\ldots)}\) is smooth over \(C_\Lambda\).</li></ol>
+<p>A minimally smooth cogroupoid or a normalized smooth cogroupoid in \(\widehat C_\Lambda\) is a smooth cogroupoid \((R_0,R_1,\ldots)\) in \(\widehat C_\Lambda\) such that \(h_{(R_0,R_1,\ldots)}(k[\epsilon])\) is totally disconnected i.e., \(s_1(k[\epsilon])=s_2(k[\epsilon])\).</p>
+<p><em>Proof.</em> \(\epsilon:h_{R_0}\to h_{(R_0,R_1,\ldots)}\) is smooth over \(C_\Lambda\) \(\Leftrightarrow\) given any surjective map \((S',f')\xrightarrow{(1,u)}(S,f)\) in \(h_{(R_0,R_1,\ldots)}\), there exists a lifting \(f''\) of \(f\) to \(S'\) together with an isomorphism \((S',f'')\xrightarrow{(1,u')}(S',f')\) given \(u\in h_{R_1}(S)\) and a lifting \(f'\) of \(s_1(u)\) to \(S'\), there exists a lifting \(u'\) of \(u\) to \(S'\) such that \(s_1(u')=f'\), where \(S'\to S\) is an arbitrary surjective map in \(C_\Lambda\) \(\Leftrightarrow s_1:h_{R_1}\to h_{R_0}\) is smooth over \(C_\Lambda\).</p></div></div>
+<div class="thm proposition" id="6.2.12"><div class="thm-head"><span class="thm-name">Proposition 2.12.</span></div><div class="thm-body"><p>Let \((R_0,R_1,\ldots)\) be a cogroupoid in \(\widehat C_\Lambda\).</p><p>\(a\) If \((R_0,R_1,\ldots)\) is smooth, then \(h_{(R_0,R_1,\ldots)}\) is homogeneous.</p><p>\(b\) If \(s_1(k[\epsilon])=s_2(k[\epsilon])\), then the following statements are equivalent:</p><ol class="enumerate"><li><span class="item-label">(i)</span> \((R_0,R_1,\ldots)\) is smooth</li><li><span class="item-label">(ii)</span> \(h_{(R_0,R_1,\ldots)}\) is homogeneous</li><li><span class="item-label">(iii)</span> \(h_{(R_0,R_1,\ldots)}\) is semi-homogeneous.</li></ol><p>\(c\) If \(h_{(R_0,R_1,\ldots)}\) is semi-homogeneous, then it is equivalent to \(h_{(S_0,S_1,\ldots)}\) for some minimally smooth cogroupoid \(S_*\).</p>
+<p><em>Proof.</em> \(a\) Consider a diagram
+\[\xymatrix{(S_1,f_1)\ar[dr]^{(h_1,u_1)}&amp;&amp;(S_2,f_2)\ar[dl]_{(h_2,u_2)}\\&amp;(S,f)&amp;}\]
+in \(h_{(R_0,R_1,\ldots)}\), where \(h_2:S_2\to S\) is surjective in \(C_\Lambda\). Since \(s_1:h_{R_1}\to h_{R_0}\) is smooth by hypothesis, \(u_1^{-1}u_2\) can be lifted to some \(v\in h_{R_1}(S_2)\) such that \(s_1(v)=f_2\). Since \(h_2\cdot s_2(v)=h_1\cdot f_1\), \(f_1\times s_2(v)\in h_{R_0}(S_1\times_S S_2)\) is defined and we obtain the commutative diagram
+\[\xymatrix{&amp;(S_1\times_S S_2,f_1\times s_2(v))\ar[dl]_{\pi_1}\ar[dr]^{(\pi_2,v^{-1})}&amp;\\
+(S_1,f_1)\ar[dr]_{(h_1,u_1)}&amp;&amp;(S_2,f_2)\ar[dl]^{(h_2,u_2)}\\
+&amp;(S,f)&amp;}\]
+We claim that the above diagram defines a fibre-product \((S_1,f_1)\times_{(S,f)}(S_2,f_2)\) in \(h_{(R_0,R_1,\ldots)}\). Indeed, for any object \((T,g)\) in \(h_{(R_0,R_1,\ldots)}\), we have
+\[\begin{aligned}\operatorname{Hom}((T,g),(S_1\times_S S_2,f_1\times s_2(v)))
+&amp;=\{(h'_1\times h'_2,w_1,w_2)\mid s_1(w_1)=s_1(w_2)=g,\\&amp;\quad s_2(w_1)=f_1,\ s_2(w_2)=s_2(v)\}\\
+&amp;=\{(h'_1\times h'_2,w_1,w_2)\mid h'_1w_1=h'_2w_2,\\&amp;\quad s_1(w_1)=h'_1g,\ s_1(w_2)=h'_2g,\ s_2(w_1)=f_1,\ s_2(w_2)=s_2(v)\}\\
+&amp;=\{(h'_1\times h'_2,v,w_1,w_2)\mid u_1^{-1}u_2h_2(v^{-1}w_2)=h_1w_1,\\&amp;\quad s_1(w_1)=h'_1g,\ s_1(w_2)=h'_2g,\ s_2(w_1)=f_1,\ s_2(w_2)=s_2(v)\}.
+\end{aligned}\]
+</p><p>\(b\) It suffices to show (iii) \(\Rightarrow\) (i). Since \(h_{(R_0,R_1,\ldots)}\) is semi-homogeneous and \(\dim[h_{(R_0,R_1,\ldots)}(k[\epsilon])]=\dim h_{R_0}(k[\epsilon])&lt;\infty\), \(h_{(R_0,R_1,\ldots)}\) admits a minimally versal formal object. On the other hand, \((R_0,1_{R_0})\) is a quasi-initial minimal object of \(\widehat h_{(R_0,R_1,\ldots)}\) since \(h_{R_0}(k[\epsilon])\to[h_{(R_0,R_1,\ldots)}(k[\epsilon])]\) is bijective, and therefore \((R_0,1_{R_0})\) is a minimally versal formal object of \(\widehat h_{(R_0,R_1,\ldots)}\) by 1.10(11), which means that \(\epsilon:h_{R_0}\to\widehat h_{(R_0,R_1,\ldots)}\) is minimally smooth.</p>
+<p>\(c\) Let \((S_0,\xi_0)\) be a minimally versal formal object for \(h_{(R_0,R_1,\ldots)}\) (1.11). For any object \(\xi:R_0\to T\) in \(h_{(R_0,R_1,\ldots)}(T)\), the functor \(\operatorname{Isom}(\xi,\xi)\) from \(C_\Lambda/T\amalg_\Lambda T\) to (sets) which to any \(R\) associates the sets of isomorphisms between the two images of \(\xi\) on \(R:R_0\xrightarrow\xi T\to T\amalg_\Lambda T\to R\), is represented by \(R_1\amalg_{R_0\amalg_\Lambda R_0}(T\amalg_\Lambda T)\). By a passage to limit, one get that \(\operatorname{Isom}(\xi_0,\xi_0)\) is pro-represented by some \(S_1\), and \(\widehat h_{(R_0,R_1,\ldots)}\) is equivalent to \(\widehat h_{(S_0,S_1,\ldots)}\). By \(b\), \(S_*\) is minimally smooth.</p></div></div>
+<div class="thm definition" id="6.2.13"><div class="thm-head"><span class="thm-name">Definition 2.13.</span></div><div class="thm-body"><p>A cofibered groupoid \(A\) over \(C_\Lambda\) is called (minimally) pro-representable if it is \(C_\Lambda\)-equivalent to \(\widehat h_{(R_0,R_1,\ldots)}\) for some (normalized) cogroupoid \((R_0,R_1,\ldots)\) in \(\widehat C_\Lambda\).</p></div></div>
+<div class="thm proposition" id="6.2.14"><div class="thm-head"><span class="thm-name">Proposition 2.14.</span></div><div class="thm-body"><p>If \((R_0,R_1,\ldots)\) is a normalized cogroupoid in \(\widehat C_\Lambda\), then every homomorphism \((a_0,a_1):(R_0,R_1,\ldots)\to(R_0,R_1,\ldots)\) which induces \(C_\Lambda\)-equivalence \(h_{(a_0,a_1)}:h_{(R_0,R_1,\ldots)}\to h_{(R_0,R_1,\ldots)}\) is an isomorphism. In particular, for any cofibered groupoid \(A\) over \(C_\Lambda\), a normalized prorepresentation, if it exists, is unique up to an isomorphism.</p>
+<p><em>Proof.</em> Consider the commutative diagram
+\[\xymatrix{h_{(R_0,R_1,\ldots)}\ar[r]^{h_{(a_0,a_1)}}&amp;h_{(R_0,R_1,\ldots)}\\
+h_{R_0}\ar[u]^\epsilon\ar[r]_{h_{a_0}}&amp;h_{R_0}\ar[u]_\epsilon}
+\]
+where \(h_{(a_0,a_1)}\) is a \(C_\Lambda\)-equivalence. Since \(h_{(R_0,R_1,\ldots)}(k[\epsilon])\) is totally disconnected, \([h_{(a_0,a_1)}(k[\epsilon])]\) and \([\epsilon(k[\epsilon])]\) are both bijections, and hence so is \(h_{a_0}(k[\epsilon])\).</p>
+<p>Consequently, \(a_0:R_0\to R_0\) is a surjective endomorphism and hence is an automorphism. It then follows that \(a_1\) is also an automorphism of \(R_1\).</p></div></div>
+<div class="thm lemma" id="6.2.15"><div class="thm-head"><span class="thm-name">Lemma 2.15.</span></div><div class="thm-body"><p>Let \(A,B\) be discrete groupoids over \(C_\Lambda\) and \(\varphi:A\to B\) a minimally smooth functor. If \(A,B\) are homogeneous, then \(\varphi\) is a \(C_\Lambda\)-equivalence.</p>
+<p><em>Proof.</em> We must show that \(\varphi(S):A(S)\to B(S)\) is bijective for all \(S\in\operatorname{ob}(C_\Lambda)\). We note that \(\varphi(S)\) is surjective for all \(S\in\operatorname{ob}(C_\Lambda)\) and bijective for \(S=k[\epsilon]\). We argue by induction on the length of \(S\). Let \(S'\xrightarrow f S\) be a small extension in \(C_\Lambda\). Since \(A,B\) are homogeneous discrete groupoids, the canonical isomorphism \(1\times\widetilde f:S'\times_S S'\xrightarrow\sim S'\times_k k[\operatorname{Ker}f]\) induces the commutative diagram
+\[\xymatrix{A(S')\times_{A(S)}A(S')\ar[r]^\sim\ar[d]&amp;A(S')\times A(k[\operatorname{Ker}f])\ar[d]\\
+B(S')\times_{B(S)}B(S')\ar[r]^\sim&amp;B(S')\times B(k[\operatorname{Ker}f]).}
+\]
+Therefore \(A(S'),B(S')\) are principal homogeneous sets over \(A(S),B(S)\) with the structural group \(A(k[\operatorname{Ker}f])\xrightarrow\sim B(k[\operatorname{Ker}f])\). Consequently if \(\varphi(S)\) is bijective, then \(\varphi(S')\) is injective and hence is bijective.</p></div></div>
+<div class="thm corollary" id="6.2.16"><div class="thm-head"><span class="thm-name">Corollary 2.16.</span></div><div class="thm-body"><p>Let \(A\) be a homogeneous groupoid over \(C_\Lambda\) such that \(\operatorname{Aut}_A(k[\epsilon])(1_\epsilon)\) is of finite-dimensional. Then for any \(\xi\in\operatorname{ob}(\widehat A)\), the functor \(\operatorname{Isom}_\xi:C_{R\widehat\otimes R}\to(\mathrm{Ens})\) is prorepresentable, where \(R=P(\xi)\).</p>
+<p><em>Proof.</em> Assume that \(\operatorname{Isom}_\xi\) is homogeneous. We then have, by 1.11, a minimally smooth functor \(\widetilde\varphi:h_{R_1}\to\operatorname{Isom}_\xi\), which is a \(C_{R\widehat\otimes R}\)-equivalence by 2.15 i.e., \(\operatorname{Isom}_\xi\) is prorepresentable. Therefore it suffices to show that \(\operatorname{Isom}_\xi\) is homogeneous. Consider a diagram
+\[\xymatrix{T_1\ar[dr]&amp;T_2\ar[dl]\\&amp;T}
+\]
+in \(C_{R\widehat\otimes R}\), where \(T_2\to T\) is surjective. Since \(A\) is homogeneous, \(\xi_i(T_1)\times_{\xi_i(T)}\xi_i(T_2)\) exists in \(A\), and we have a canonical isomorphism
+\[\xi_i(T_1\times_T T_2)\simeq\xi_i(T_1)\times_{\xi_i(T)}\xi_i(T_2)\quad\text{for }i=1,2\quad(\text{cf. }2.6(a)).\]
+It follows that
+\[\operatorname{Isom}_\xi(T_1\times_TT_2)\longrightarrow
+\operatorname{Isom}_\xi(T_1)\times_{\operatorname{Isom}_\xi(T)}\operatorname{Isom}_\xi(T_2)\]
+is an isomorphism.</p></div></div>
+<div class="thm theorem" id="6.2.17"><div class="thm-head"><span class="thm-name">Theorem 2.17.</span></div><div class="thm-body"><p>Let \(A\) be a cofibered groupoid over \(C_\Lambda\). Then it is prorepresentable by a (normalized) smooth cogroupoid if and only if</p>
+<ol class="enumerate"><li><span class="item-label">(1)</span> \(A\) is homogeneous</li><li><span class="item-label">(2)</span> \([A(k[\epsilon])]\) and \([\operatorname{Aut}(1_\epsilon)]\) are both finite-dimensional vector spaces over \(k\).</li></ol>
+<p><em>Proof.</em> Assume that \(A\) is prorepresentable by a smooth cogroupoid i.e., \(A\) is \(C_\Lambda\)-equivalent to \(h=h_{(R_0,R_1,\ldots)}\) for some smooth cogroupoid \((R_0,R_1,\ldots)\) in \(\widehat C_\Lambda\). Since \(h\) is homogeneous by 2.12\(a\), and
+\[[h(k[\epsilon])]=\operatorname{Coker}\bigl(\operatorname{Hom}_{\Lambda\text{-alg}}(R_1,k[\epsilon])\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}\operatorname{Hom}_{\Lambda\text{-alg}}(R_0,k[\epsilon])\bigr)\]
+as well as
+\[\begin{aligned}\operatorname{Aut}_h(1_\epsilon)&amp;=\operatorname{Ker}\bigl(\operatorname{Hom}_{\Lambda\text{-alg}}(R_1,k[\epsilon])\xrightarrow{s_1}\operatorname{Hom}_{\Lambda\text{-alg}}(R_0,k[\epsilon])\bigr)\\
+&amp;=\operatorname{Ker}\bigl(\operatorname{Hom}_{\Lambda\text{-alg}}(R_1,k[\epsilon])\xrightarrow{s_2}\operatorname{Hom}_{\Lambda\text{-alg}}(R_0,k[\epsilon])\bigr)
+\end{aligned}\]
+are both finite-dimensional vector spaces over \(k\), we must have the same properties on \(A\).</p>
+<p>Conversely assume (1) and (2) on \(A\). We claim that \(A\) is prorepresentable by a normalized smooth cogroupoid. Since \(A\) is homogeneous and \([A(k[\epsilon])]\) is a finite-dimensional vector space over \(k\), \(A\) admits a minimally versal formal object \(\xi\). Set \(P(\xi)=R_0\) and consider the functor \(\operatorname{Isom}_\xi:C_{R_0\widehat\otimes R_0}\to(\mathrm{Ens})\) given by
+\[T\longmapsto\operatorname{Isom}_{A(T)}(\xi_1(T),\xi_2(T))\]
+where \(\xi_i(T)=\xi(f_i)\) and \(f_i:R_0\to T\) denotes the composite maps
+\[R_0\mathrel{\substack{\xrightarrow{s_1}\\[-.6ex]\xrightarrow[s_2]{}}}R_0\widehat\otimes_\Lambda R_0\longrightarrow T.\]
+This functor is pro-representable by 2.16, i.e. there exists \(R_1\in\operatorname{ob}(\widehat C_{R_0\widehat\otimes R_0})\) and an isomorphism \(\xi_1(R_1)\xrightarrow\varphi\xi_2(R_1)\) such that \(\widetilde\varphi:h_{R_1}\to\operatorname{Isom}_\xi\) is an isomorphism over \(C_{R_0\widehat\otimes R_0}\). Then \((R_0,R_1,\ldots)\) defines a cogroupoid in \(\widehat C_\Lambda\), and the functor \((\xi,\varphi):h_{(R_0,R_1,\ldots)}\to A\) is a \(C_\Lambda\)-equivalence. Since \(\xi\) is a minimally versal formal object of \(A\), the composite functor
+\[h_{(R_0,R_0,\ldots)}\xrightarrow\epsilon h_{(R_0,R_1,\ldots)}\xrightarrow{(\xi,\varphi)}A\]
+is, by definition, minimally smooth and therefore so is \(\epsilon\) since \((\xi,\varphi)\) is a \(C_\Lambda\)-equivalence i.e., \((R_0,R_1,\ldots)\) is a normalized smooth cogroupoid in \(\widehat C_\Lambda\).</p></div></div>
+<div class="thm corollary" id="6.2.18"><div class="thm-head"><span class="thm-name">Corollary 2.18.</span></div><div class="thm-body"><p>A functor \(F:C_\Lambda\to(\mathrm{Ens})\) is pro-representable if and only if it is homogeneous and \(\dim F(k[\epsilon])&lt;\infty\).</p></div></div>
+<div class="thm corollary" id="6.2.19"><div class="thm-head"><span class="thm-name">Corollary 2.19.</span></div><div class="thm-body"><p>Every smooth cogroupoid in \(\widehat C_\Lambda\) can be normalized up to isomorphism.</p></div></div>
+<p>Given a cogroupoid \((R_0,R_1,\ldots)\) in \(\widehat C_\Lambda\), we set \(\bar R_1=R_1/J\) where \(J\) is the ideal in \(R_1\) generated by \(\{s_1(r)-s_2(r)\mid r\in R_0\}\). Then \((R_0,\bar R_1,\ldots)\) defines a formal group scheme over \(R_0\) with respect to the induced composition rule.</p>
+<p>Now let \(A\) be a cofibered groupoid over \(C_\Lambda\) prorepresented by a normalized smooth cogroupoid \((R_0,R_1,\ldots)\) via \((\xi,\varphi)\). Let \(C_k\hookrightarrow C_{R_0}\hookrightarrow C_{R_0\widehat\otimes R_0}\) be the embeddings corresponding to the surjective maps \(R_0\widehat\otimes R_0\to R_0\to k\), and let \(\operatorname{Aut}_\xi,\operatorname{Aut}^o\) be the restriction functors of \(\operatorname{Isom}_\xi\) on \(C_{R_0},C_k\) respectively. In other words, \(\operatorname{Aut}_\xi(S)=\) the automorphism group of \(\xi(S)\) for every \(S\in\operatorname{ob}(C_{R_0})\), and \(\operatorname{Aut}^o(S)=\) the automorphism group of \(1_S\) for every \(S\in\operatorname{ob}(C_k)\), where \(1_S=\) the direct image of \(1\in A(k)\) under the map \(k\to S\). Since \(R_1\) prorepresents the functor \(\operatorname{Isom}_\xi\) on \(C_{R_0\widehat\otimes R_0}\), it follows that \(\bar R_1\) prorepresents the functor \(\operatorname{Aut}_\xi\) on \(C_{R_0}\), and \(k\widehat\otimes_{R_0}\bar R_1\) prorepresents \(\operatorname{Aut}^o\) on \(C_k\). Though \(A\) is prorepresented by a smooth cogroupoid \((R_0,R_1,\ldots)\), neither \((R_0,\bar R_1,\ldots)\) nor \((k,k\widehat\otimes_{R_0}\bar R_1,\ldots)\) are in general smooth. Indeed we have</p>
+<div class="thm corollary" id="6.2.20"><div class="thm-head"><span class="thm-name">Corollary 2.20.</span></div><div class="thm-body"><p>Let \(A\) be a homogeneous cogroupoid over \(C_\Lambda\) prorepresented by a normalized smooth cogroupoid \((R_0,R_1,\ldots)\) via \((\xi,\varphi)\).</p>
+<ol class="enumerate"><li><span class="item-label">\(a\)</span> \((R_0,\bar R_1,\ldots)\) and \((k,k\widehat\otimes_{R_0}\bar R_1,\ldots)\) prorepresent the functors \(\operatorname{Aut}_\xi\) and \(\operatorname{Aut}^o\) respectively.</li><li><span class="item-label">\(b\)</span> The following statements are equivalent
+<ol class="enumerate"><li><span class="item-label">(i)</span> the formal group scheme \(h_{(R_0,\bar R_1,\ldots)}\) is formally smooth over \(R_0\);</li><li><span class="item-label">(ii)</span> for every surjective arrow \(a'\to a\) in \(A\), \(\operatorname{Aut}_{P(a')}(a')\to\operatorname{Aut}_{P(a)}(a)\) is surjective;</li><li><span class="item-label">(iii)</span> \(R_0\) prorepresents the functor \([A]\) over \(C_\Lambda\).</li></ol></li></ol>
+<p><em>Proof.</em> We have already noted \(a\). As for \(b\), (i) \(\Leftrightarrow\) (ii) is clear whereas (ii) \(\Leftrightarrow\) (iii) follows from 2.7 and 2.15, since \(\widetilde\xi:h_{R_0}\to[A]\) is minimally smooth.</p></div></div>
+<p id="6.2.21"><u>Remark 2.21.</u> Let \(A\) be a cofibered groupoid over \(C_\Lambda\), and let \(A|C_k\) be the pull-back of \(p:A\to C_\Lambda\) under \(C_k\hookrightarrow C_\Lambda\). Then it is trivial to see that if \(A\) is prorepresented by \((R_0,R_1,\ldots)\) via \((\xi,\varphi)\), then \(A|C_k\) is prorepresented by \((k\widehat\otimes_\Lambda R_0,k\widehat\otimes_\Lambda R_1,\ldots)\) via \((k\widehat\otimes_\Lambda\xi,k\widehat\otimes_\Lambda\varphi)\), where \(k\widehat\otimes_\Lambda\xi\) is its direct image under the map \(R_0\to k\widehat\otimes_\Lambda R_0\), \(k\widehat\otimes_\Lambda\varphi\) the image of \(\varphi\) under
+\[\operatorname{Isom}_{A(R_1)}(\xi(s_1),\xi(s_2))\longrightarrow\operatorname{Isom}_{A(k\widehat\otimes_\Lambda R_1)}(k\widehat\otimes_\Lambda\xi(s_1),k\widehat\otimes_\Lambda\xi(s_2)).\]
+If \((R_0,R_1,\ldots)\) is normalized, then so is \((k\widehat\otimes_\Lambda R_0,k\widehat\otimes_\Lambda R_1,\ldots)\), and the relative dimension of \(R_1\) over \(R_0\) is equal to the relative dimension of \(k\widehat\otimes_\Lambda R_1\) over \(k\widehat\otimes_\Lambda R_0\) since \(R_1\) is smooth over \(R_0\).</p>
+<p id="6.2.22"><u>Remark 2.22.</u> Let \(A\) be prorepresented by smooth cogroupoid \((R_0,R_1,\ldots)\) and \((R'_0,R'_1,\ldots)\) where we assume that \((R_0,R_1,\ldots)\) is normalized. We then obtain a homomorphism \((i_0,i_1):(R_0,R_1,\ldots)\to(R'_0,R'_1,\ldots)\). Now \(R'_0\) is a formal power-series ring over \(R_0\) by 2.10\(b\), and the homomorphism \((i_0,i_1)\) induces an isomorphism
+\[R'_0\widehat\otimes_{R_0}(R_0,R_1,\ldots)\xrightarrow\sim(R'_0,R'_1,\ldots).\]</p>
+<nav class="pager"><span><a href="6-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="6-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#6-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

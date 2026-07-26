@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 2. Fonctorialité de R\underline{\operatorname{Hom}} et produits tensoriels externes. — SGA 5</title>
+<meta name="description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 2. Fonctorialité de R\underline{\operatorname{Hom}} et produits tensoriels externes.. 2.1 Soient f:X\longrightarrow Y un S-morphisme, P\in\operatorname{ob}D(Y), Q\in\operatorname{ob}D^+(Y).…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/III-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 2. Fonctorialité de R\underline{\operatorname{Hom}} et produits tensoriels externes. — SGA 5">
+<meta property="og:description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 2. Fonctorialité de R\underline{\operatorname{Hom}} et produits tensoriels externes.. 2.1 Soient f:X\longrightarrow Y un S-morphisme, P\in\operatorname{ob}D(Y), Q\in\operatorname{ob}D^+(Y).…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/fr/III-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 2. Fonctorialité de R\\underline{\\operatorname{Hom}} et produits tensoriels externes. — SGA 5","url":"https://grothendiecksga.com/read/sga5/fr/III-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 5 — Cohomologie ℓ-adique et Fonctions L","url":"https://grothendiecksga.com/read/sga5/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck, rédigé par L. Illusie"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 5</a> › Exposé III</nav>
+<main>
+<h2 id="III.2">2. Fonctorialité de \(R\underline{\operatorname{Hom}}\) et produits tensoriels externes.</h2>
+<p id="III.2.1"><b>2.1</b> Soient \(f:X\longrightarrow Y\) un
+\(S\)-morphisme, \(P\in\operatorname{ob}D(Y)\),
+\(Q\in\operatorname{ob}D^+(Y)\). La flèche canonique évidente au niveau des
+complexes
+\(f^*\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(P,Q)\longrightarrow
+\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(f^*P,f^*Q)\) fournit par
+dérivation une flèche canonique</p>
+<p>
+\[
+f^*R\underline{\operatorname{Hom}}(P,Q)\longrightarrow
+R\underline{\operatorname{Hom}}(f^*P,f^*Q). \tag{2.1.1}
+\]
+</p>
+<p>Soient \(L\in\operatorname{ob}D(X)\), \(M\in\operatorname{ob}D^+(X)\).
+Posons</p>
+<p>
+\[
+\operatorname{Hom}^{(i,j)}_f((L,M),(P,Q))
+=\operatorname{Hom}^{(i)}_f(L,P)\times\operatorname{Hom}^{(j)}_f(M,Q), \tag{2.1.2}
+\]
+</p>
+<p>avec les notations 1.4. Pour
+\((u,v)\in\operatorname{Hom}^{(2,1)}_f((L,M),(P,Q))\) on définit</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u,v)\in
+\operatorname{Hom}^{(1)}_f(R\underline{\operatorname{Hom}}(L,M),
+R\underline{\operatorname{Hom}}(P,Q)) \tag{2.1.3}
+\]
+</p>
+<p>en composant 2.1.1 avec la flèche
+\(R\underline{\operatorname{Hom}}(f^*P,f^*Q)\longrightarrow
+R\underline{\operatorname{Hom}}(L,M)\) définie par \(u\) et \(v\). Pour
+\(L=f^*P\), \(Q=f_*M\), \(u\) (resp. \(v\)) donné par l'identité de \(L\)
+(resp. \(Q\)), \(R\underline{\operatorname{Hom}}(u,v)\) est
+l'<u>isomorphisme de « dualité triviale »</u></p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(P,f_*M)\xrightarrow{\sim}
+f_*R\underline{\operatorname{Hom}}(f^*P,M). \tag{2.1.4}
+\]
+
+</p>
+<p>Pour \((u,v)\in\operatorname{Hom}^{(3,4)}_f((L,M),(P,Q))\), on définit</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u,v)\in
+\operatorname{Hom}^{(1)}_f(R\underline{\operatorname{Hom}}(L,M),
+R\underline{\operatorname{Hom}}(P,Q)) \tag{2.1.5}
+\]
+</p>
+<p>comme composé des flèches</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(P,Q)\xrightarrow{a}
+R\underline{\operatorname{Hom}}(f_!L,Q)\xrightarrow{b}
+f_*R\underline{\operatorname{Hom}}(L,f^!Q)\xrightarrow{c}
+f_*R\underline{\operatorname{Hom}}(L,M),
+\]
+</p>
+<p>où \(a\) (resp. \(c\)) est défini par \(u\) (resp. \(v\)), et \(b\) est
+l'inverse de l'isomorphisme de dualité (SGA 4 XVIII 3.1.9.6).</p>
+<p>Il résulte facilement des définitions que la formation de
+\(R\underline{\operatorname{Hom}}(u,v)\) est compatible à la composition :
+pour \((u,v)\), \((u',v')\) composables et de type (2,1) (resp. (3,4)), on a</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(u'u,v'v)=
+R\underline{\operatorname{Hom}}(u',v')\,
+R\underline{\operatorname{Hom}}(u,v). \tag{2.1.6}
+\]
+
+</p>
+<p id="III.2.2"><b>2.2</b> Soient \(X\) un \(S\)-schéma. Rappelons que pour
+\(L\in\operatorname{ob}D^-(X)\), \(M\in\operatorname{ob}D(X)\),
+\(N\in\operatorname{ob}D^+(X)\), on a l'isomorphisme d'adjonction
+(« cher à Cartan », comme dit Grothendieck)</p>
+<p>
+\[
+\operatorname{Hom}(L\mathbin{\overset L\otimes}M,N)=
+\operatorname{Hom}(L,R\underline{\operatorname{Hom}}(M,N)). \tag{2.2.1}
+\]
+</p>
+<p>Pour \(E\in\operatorname{ob}D^-(X)\), \(F\in\operatorname{ob}D^+(X)\), la
+flèche identique de \(R\underline{\operatorname{Hom}}(E,F)\) définit via
+2.2.1 une flèche</p>
+<p>
+\[
+E\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E,F)
+\longrightarrow F, \tag{2.2.2}
+\]
+</p>
+<p>dite <u>flèche d'évaluation</u> : elle dérive de la flèche au niveau des
+complexes</p>
+<p>
+\[
+\underline{\operatorname{Hom}}^{\boldsymbol\cdot}(E,F)\otimes E
+\longrightarrow F,\qquad f\otimes x\longmapsto f(x).
+\]
+
+</p>
+<p>Soient, pour \(i=1,2\), \(E_i,F_i\in\operatorname{ob}D_{ctf}(X)\). Par
+adjonction (2.2.1), la flèche</p>
+<p>
+\[
+E_1\mathbin{\overset L\otimes}E_2
+\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E_1,F_1)
+\mathbin{\overset L\otimes}R\underline{\operatorname{Hom}}(E_2,F_2)
+\longrightarrow F_1\mathbin{\overset L\otimes}F_2,
+\]
+</p>
+<p>composée d'un isomorphisme de symétrie et du produit tensoriel des flèches
+d'évaluation relatives à \((E_1,F_1)\) et \((E_2,F_2)\), fournit une flèche</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(E_1,F_1)\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(E_2,F_2)\longrightarrow
+R\underline{\operatorname{Hom}}(E_1\mathbin{\overset L\otimes}E_2,
+F_1\mathbin{\overset L\otimes}F_2). \tag{2.2.3}
+\]
+
+</p>
+<p>Soient, pour \(i=1,2\), \(X_i\) un \(S\)-schéma,
+\(X=X_1\times_SX_2\), \(p_i:X\longrightarrow X_i\) la projection canonique,
+\(E_i,F_i\in\operatorname{ob}D_{ctf}(X_i)\),
+\(E=E_1\mathbin{\overset L\boxtimes}_S E_2\),
+\(F=F_1\mathbin{\overset L\boxtimes}_S F_2\). On a une flèche canonique</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(E_1,F_1)
+\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(E_2,F_2)
+\longrightarrow R\underline{\operatorname{Hom}}(E,F), \tag{2.2.4}
+\]
+</p>
+<p>composée du produit tensoriel des flèches
+\(p_i^*R\underline{\operatorname{Hom}}(E_i,F_i)\longrightarrow
+R\underline{\operatorname{Hom}}(p_i^*E_i,p_i^*F_i)\) et de 2.2.3 pour
+\((p_i^*E_i,p_i^*F_i)\).</p>
+<div class="thm thm-plain proposition" id="III.2.3">
+<div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span> — La flèche 2.2.4 est un isomorphisme.</div>
+<div class="thm-body"><p>Par localisation et dévissage, on se ramène à
+\(E_i=f_{i!}A_{U_i}\) pour \(f_i:U_i\longrightarrow X_i\) étale. On a des
+isomorphismes canoniques (dualité)</p></div>
+</div>
+<p>
+\[
+\begin{gathered}
+R\underline{\operatorname{Hom}}(f_{i!}A_{U_i},F_i)\xrightarrow{\sim}
+f_{i*}f_i^*F_i,\\
+R\underline{\operatorname{Hom}}(E,F)\xrightarrow{\sim}f_*f^*F
+\quad(f=f_1\times_S f_2).
+\end{gathered}
+\tag{1}
+\]
+</p>
+<p>Compte tenu de la formule de Kunneth 1.6.4, il suffit, pour conclure, de
+vérifier que ces isomorphismes rendent commutatif le carré</p>
+<p>
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(f_{1!}A_{U_1},F_1)
+ \mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(f_{2!}A_{U_2},F_2)
+&amp;\xrightarrow{2.2.3}&amp;R\underline{\operatorname{Hom}}(f_!A_U,F)\\
+\downarrow\wr&amp;&amp;\downarrow\wr\\
+f_{1*}f_1^*F_1\mathbin{\overset L\boxtimes}_S f_{2*}f_2^*F_2
+&amp;\xrightarrow{1.6.4}&amp;f_*f^*F,
+\end{array}\tag{2}
+\]
+</p>
+<p>où \(U=U_1\times_S U_2\). Or, comme \(f_i\) est étale, l'isomorphisme
+(1) relatif à \(f_i\) (resp. \(f\)) est adjoint de la flèche composée</p>
+<p>
+\[
+f_i^*R\underline{\operatorname{Hom}}(f_{i!}A_{U_i},F_i)
+\xrightarrow{\sim}R\underline{\operatorname{Hom}}(f_i^*f_{i!}A_{U_i},f_i^*F_i)
+\longrightarrow f_i^*F_i, \tag{3}
+\]
+</p>
+<p>où la seconde flèche est déduite de l'adjonction
+\(A_{U_i}\longrightarrow f_i^*f_{i!}A_{U_i}\) (resp. la flèche composée
+analogue avec \(f\)). La commutativité de (2) équivaut à celle du carré</p>
+<p>
+\[
+\begin{array}{ccc}
+f_1^*R\underline{\operatorname{Hom}}(f_{1!}A_{U_1},F_1)
+ \mathbin{\overset L\otimes}_S
+f_2^*R\underline{\operatorname{Hom}}(f_{2!}A_{U_2},F_2)
+&amp;\longrightarrow&amp;f^*R\underline{\operatorname{Hom}}(f_!A_U,F)\\
+\downarrow&amp;&amp;\downarrow\\
+f_1^*F_1\mathbin{\overset L\otimes}f_2^*F_2
+&amp;\xrightarrow{\sim}&amp;f^*F,
+\end{array}\tag{4}
+\]
+</p>
+<p>où les flèches verticales sont données par (3). Or la commutativité de (4)
+découle du fait que 2.2.3 est fonctoriel en \(E_i\) et se réduit à l'identité
+pour \(E_i=A\), d'où la proposition.</p>
+<p id="III.2.4"><b>2.4</b> Soient, pour \(i=1,2\),
+\(f_i:X_i\longrightarrow Y_i\) un \(S\)-morphisme,
+\(f=f_1\times_Sf_2:X\longrightarrow Y\),
+\(E_i,F_i\in\operatorname{ob}D_{ctf}(X_i)\),
+\(P_i,Q_i\in\operatorname{ob}D_{ctf}(Y_i)\),</p>
+<p>
+\[
+E=E_1\mathbin{\overset L\boxtimes}_S E_2,\quad
+F=F_1\mathbin{\overset L\boxtimes}_S F_2,\quad
+P=P_1\mathbin{\overset L\boxtimes}_S P_2,\quad
+Q=Q_1\mathbin{\overset L\boxtimes}_S Q_2 :
+\]
+\[
+\begin{array}{ccccc}
+X_1&amp;\longleftarrow&amp;X_1\times_S Y_2&amp;\longleftarrow&amp;X\\
+\downarrow f_1&amp;&amp;\downarrow&amp;&amp;\downarrow\\
+Y_1&amp;\longleftarrow&amp;Y&amp;\longleftarrow&amp;Y_1\times_S X_2\\
+\downarrow&amp;&amp;\downarrow&amp;&amp;\downarrow\\
+S&amp;\longleftarrow&amp;Y_2&amp;\xleftarrow{f_2}&amp;X_2.
+\end{array}\tag{2.4.0}
+\]
+
+</p>
+<p>Donnons-nous
+\((u_1,v_1)\in\operatorname{Hom}^{(3,4)}_{f_1}((E_1,F_1),(P_1,Q_1))\),
+\((u_2,v_2)\in\operatorname{Hom}^{(2,1)}_{f_2}((E_2,F_2),(P_2,Q_2))\)
+(notations de 2.1.2 et 1.4). Par 1.8, on déduit de \((u_i,v_i)\) un carré</p>
+<p>
+\[
+\begin{array}{ccc}
+(E_1\mathbin{\overset L\boxtimes}_S P_2,
+ F_1\mathbin{\overset L\boxtimes}_S Q_2)
+&amp;\longleftarrow&amp;(E,F)\\
+\downarrow{(u_1\boxtimes P_2,v_1\boxtimes Q_2)}&amp;&amp;
+\downarrow{(u_1\boxtimes E_2,v_1\boxtimes F_2)}\\
+(P,Q)&amp;\longleftarrow&amp;(P_1\mathbin{\overset L\boxtimes}_S E_2,
+ Q_1\mathbin{\overset L\boxtimes}_S F_2),
+\end{array}\tag{2.4.1}
+\]
+</p>
+<p>où les flèches verticales (resp. horizontales) sont de type (3,4)
+(resp. (2,1)).</p>
+<p>Nous pouvons maintenant énoncer la compatibilité principale de ce numéro,
+qui jouera un rôle essentiel dans la vérification de la formule de
+Lefschetz-Verdier.</p>
+<div class="thm thm-plain proposition" id="III.2.5">
+<div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span> — Le diagramme 2.5.1 ci-après, où le carré de droite est déduit de 2.4.1 par application de \(R\underline{\operatorname{Hom}}\) au sens de 2.1.3 et 2.1.5, est commutatif :</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(E_1,F_1)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(E_2,F_2)&amp;\xrightarrow{2.2.4}&amp;R\underline{\operatorname{Hom}}(E,F)\\
+\downarrow{R\underline{\operatorname{Hom}}(u_1,v_1)\boxtimes
+R\underline{\operatorname{Hom}}(u_2,v_2)}&amp;&amp;\downarrow\\
+R\underline{\operatorname{Hom}}(P_1,Q_1)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P_2,Q_2)&amp;\xrightarrow{2.2.4}&amp;R\underline{\operatorname{Hom}}(P,Q).
+\end{array}\tag{2.5.1}
+\]
+</div></div>
+<p id="III.2.6"><b>2.6</b> La démonstration de 2.5 va occuper le reste du
+nº2. Il découle de 1.6.3 que, si \(w_i:L_i\longrightarrow M_i\) est une
+flèche de type 1 au-dessus de \(f_i\), la flèche
+\(w=w_1\mathbin{\overset L\boxtimes}_S w_2\) rend commutatif le diagramme</p>
+<p>
+\[
+\xymatrix{
+&amp;L_1\mathbin{\overset L\boxtimes}_S L_2\ar[dl]_{L_1\boxtimes w_2}
+ \ar[dr]^{w_1\boxtimes L_2}&amp;\\
+L_1\mathbin{\overset L\boxtimes}_S M_2\ar[dr]_{w_1\boxtimes M_2}&amp;&amp;
+M_1\mathbin{\overset L\boxtimes}_S L_2\ar[dl]^{M_1\boxtimes w_2}\\
+&amp;M_1\mathbin{\overset L\boxtimes}_S M_2.&amp;}
+\]
+
+</p>
+<p>Appliquant cette remarque à
+\(w_i=R\underline{\operatorname{Hom}}(u_i,v_i)\), on voit qu'il suffit de
+prouver les cas particuliers suivants de 2.5 :</p>
+<div class="thm thm-plain corollary" id="III.2.6.1">
+<div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.6.1</span> — Soient \(f:X\longrightarrow Y\) un \(S\)-morphisme, \(S'\) un \(S\)-schéma, \(f':X'\longrightarrow Y'\) le morphisme déduit de \(f\) par le changement de base \(S'\longrightarrow S\), \(E,F\in\operatorname{ob}D_{ctf}(X)\), \(P,Q\in\operatorname{ob}D_{ctf}(Y)\), \(P',Q'\in\operatorname{ob}D_{ctf}(S')\), \((u,v)\in\operatorname{Hom}^{(2,1)}_f((E,F),(P,Q))\) (resp. \(\operatorname{Hom}^{(3,4)}_f((E,F),(P,Q))\)). On a alors un carré commutatif, où les flèches verticales sont de type 1 au-dessus de \(f'\) :</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{R\underline{\operatorname{Hom}}(u,v)\boxtimes R\underline{\operatorname{Hom}}(P',Q')}&amp;&amp;
+\downarrow{R\underline{\operatorname{Hom}}(u\boxtimes P',v\boxtimes Q')}\\
+R\underline{\operatorname{Hom}}(P,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(P\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q').
+\end{array}\tag{2.6.1.1}
+\]
+</div></div>
+<p>Examinons d'abord le cas où \((u,v)\) est de type (2,1). Par
+fonctorialité, on peut supposer que \(E=f^*P\), \(F=f^*Q\), \((u,v)\)
+étant donné par l'identité de \((f^*P,f^*Q)\). La commutativité de 2.6.1.1
+dans le cas \(P'=Q'=A_{S'}\) est évidente ; pour l'établir dans le cas
+général, il suffit donc de vérifier que pour \(L,M\in\operatorname{ob}
+D_{ctf}(Y)\), le carré</p>
+<p>
+\[
+\begin{array}{ccc}
+f^*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\otimes}
+f^*R\underline{\operatorname{Hom}}(L,M)&amp;\xrightarrow{f^*(2.2.3)}&amp;
+f^*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\otimes}L,
+F\mathbin{\overset L\otimes}M)\\
+\downarrow{2.1.1\otimes2.1.1}&amp;&amp;\downarrow{2.1.1}\\
+R\underline{\operatorname{Hom}}(f^*E,f^*F)\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(f^*L,f^*M)&amp;\xrightarrow{2.2.3}&amp;
+R\underline{\operatorname{Hom}}(f^*(E\mathbin{\overset L\otimes}L),
+f^*(F\mathbin{\overset L\otimes}M))
+\end{array}
+\]
+</p>
+<p>est commutatif. Or on constate aussitôt que les deux composés de ce carré
+sont adjoints du produit tensoriel des flèches d'évaluation</p>
+<p>
+\[
+f^*E\mathbin{\overset L\otimes}f^*R\underline{\operatorname{Hom}}(E,F)
+\longrightarrow f^*F\quad\text{et}\quad
+f^*L\mathbin{\overset L\otimes}f^*R\underline{\operatorname{Hom}}(L,M)
+\longrightarrow f^*M,
+\]
+</p>
+<p>d'où l'assertion.</p>
+<p>Passons maintenant au cas où \((u,v)\) est de type (3,4). Par
+fonctorialité, on peut supposer que \(P=f_!E\), \(F=f^!Q\), \((u,v)\)
+étant défini par \((\operatorname{Id}_P,\operatorname{Id}_F)\). On doit
+prouver la commutativité du carré</p>
+<p>
+\[
+\begin{array}{ccc}
+f_*R\underline{\operatorname{Hom}}(E,f^!Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{b}&amp;
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+f^!Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{a\boxtimes R\underline{\operatorname{Hom}}(P',Q')}&amp;&amp;\downarrow{a'}\\
+R\underline{\operatorname{Hom}}(f_!E,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{2.2.4}&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q'),
+\end{array}
+\]
+</p>
+<p>où \(b\) est composé de \(f'_*(2.2.4)\) et d'un isomorphisme de changement
+de base, \(a\) est l'isomorphisme de dualité (SGA 4 XVIII 3.1.9.6), \(a'\)
+le composé de l'isomorphisme de dualité (relatif à
+\(E\mathbin{\overset L\boxtimes}_S P'\) et
+\(Q\mathbin{\overset L\boxtimes}_S Q'\)) et des isomorphismes de changement
+de base</p>
+<p>
+\[
+f_!E\mathbin{\overset L\boxtimes}_S P'\xrightarrow[c]{\sim}
+f'_!(E\mathbin{\overset L\boxtimes}_S P'),\qquad
+f^!Q\mathbin{\overset L\boxtimes}_S Q'\xrightarrow[d]{\sim}
+f'^!(Q\mathbin{\overset L\boxtimes}_S Q').
+\]
+</p>
+<p>Rappelons que \(a\) est composé de la flèche canonique (SGA 4 XVIII
+3.1.9.5)</p>
+<p>
+\[
+f_*R\underline{\operatorname{Hom}}(E,f^!Q)\longrightarrow
+R\underline{\operatorname{Hom}}(f_!E,f_!f^!Q)
+\]
+</p>
+<p>et de la flèche définie par la flèche d'adjonction
+\(f_!f^!Q\longrightarrow Q\). On a une description analogue de \(a'\),
+comme composé de la flèche citée</p>
+<p>
+\[
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+f^!Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+R\underline{\operatorname{Hom}}(f'_!(E\mathbin{\overset L\boxtimes}_S P'),
+f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')), \tag{*}
+\]
+</p>
+<p>des flèches définies par \(c\) et \(d\), et de la flèche définie par la
+flèche d'adjonction
+\(f'_!f'^!(Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+Q\mathbin{\overset L\boxtimes}_S Q'\). Or, par définition, \(d\) est
+adjointe de la flèche
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+Q\mathbin{\overset L\boxtimes}_S Q'\) définie par l'isomorphisme de
+changement de base
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\simeq
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'\) et la flèche d'adjonction
+\(f_!f^!Q\longrightarrow Q\), en d'autres termes le carré</p>
+<p>
+\[
+\begin{array}{ccc}
+f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')&amp;\xrightarrow{f'_!d}&amp;
+f'_!f'^!(Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{\text{ch. base }\sim}&amp;&amp;\downarrow{\mathrm{adj}}\\
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'&amp;\xrightarrow{\mathrm{adj}\boxtimes1}&amp;
+Q\mathbin{\overset L\boxtimes}_S Q'
+\end{array}
+\]
+</p>
+<p>est commutatif. Par suite, on peut aussi décrire \(a'\) comme composé de
+(*), de la flèche définie par \(c\), et de celles définies par l'isomorphisme
+de changement de base
+\(f'_!(f^!Q\mathbin{\overset L\boxtimes}_S Q')\xrightarrow{\sim}
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q'\) et la flèche d'adjonction
+\(f_!f^!Q\longrightarrow Q\). Cette décomposition de \(a'\) et celle de
+\(a\) donnée plus haut, jointes à la commutativité du carré</p>
+<p>
+\[
+\begin{array}{ccc}
+R\underline{\operatorname{Hom}}(f_!E,f_!f^!Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\longrightarrow&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!f^!Q\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow&amp;&amp;\downarrow\\
+R\underline{\operatorname{Hom}}(f_!E,Q)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\longrightarrow&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+Q\mathbin{\overset L\boxtimes}_S Q')
+\end{array}
+\]
+</p>
+<p>défini par 2.2.4 et la flèche d'adjonction \(f_!f^!Q\longrightarrow Q\),
+montrent que, pour établir la commutativité de 2.6.2, il suffit de prouver la
+compatibilité suivante :</p>
+<div class="thm thm-plain lemma" id="III.2.6.3">
+<div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.6.3</span> — Soient \(f\), \(f'\), \(E\), \(F\), \(P'\), \(Q'\) comme en 2.6.1. On a alors un carré commutatif</div>
+<div class="thm-body">
+\[
+\begin{array}{ccc}
+f_*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{(1)}&amp;
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\\
+\downarrow{(2)}&amp;&amp;\downarrow{(4)}\\
+R\underline{\operatorname{Hom}}(f_!E,f_!F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')&amp;\xrightarrow{(3)}&amp;
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!F\mathbin{\overset L\boxtimes}_S Q'),
+\end{array}
+\]
+<p>où (1) est composé de l'isomorphisme de changement de base
+\(f_*R\underline{\operatorname{Hom}}(E,F)\mathbin{\overset L\boxtimes}_S-
+\xrightarrow{\sim}f'_*(R\underline{\operatorname{Hom}}(E,F)
+\mathbin{\overset L\boxtimes}_S-)\) et \(f'_*(2.2.4)\), (2) est déduit de la
+flèche canonique \(f_*R\underline{\operatorname{Hom}}(E,F)\longrightarrow
+R\underline{\operatorname{Hom}}(f_!E,f_!F)\) (SGA 4 XVIII 3.1.9.5) par
+application de \(\mathbin{\overset L\boxtimes}R\underline{\operatorname{Hom}}
+(P',Q')\), (3) est donné par 2.2.4, enfin (4) est composé de la flèche
+canonique</p>
+\[
+f'_*R\underline{\operatorname{Hom}}(E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+R\underline{\operatorname{Hom}}(f'_!(E\mathbin{\overset L\boxtimes}_S P'),
+f'_!(F\mathbin{\overset L\boxtimes}_S Q'))
+\]
+<p>(loc. cit.) et des flèches définies par les isomorphismes de changement de
+base</p>
+\[
+f'_!(E\mathbin{\overset L\boxtimes}_S P')\xrightarrow{\sim}
+f_!E\mathbin{\overset L\boxtimes}_S P',\qquad
+f'_!(F\mathbin{\overset L\boxtimes}_S Q')\xrightarrow{\sim}
+f_!F\mathbin{\overset L\boxtimes}_S Q'.
+\]
+</div></div>
+<p>Revenant à la définition de la flèche (SGA 4 XVIII 3.1.9.5), on choisit
+une compactification de \(f\)<sup class="footnote-ref"><a id="III-fn-III-1ref" href="#III-fn-III-1">(1)</a></sup>, et l'on est ramené à prouver le lemme
+séparément dans le cas où \(f\) est une immersion ouverte et celui où \(f\)
+est un morphisme propre.</p>
+<p>a) Cas où \(f\) est une immersion ouverte. Par adjonction (2.2.1), il
+suffit de voir que si l'on tensorise le carré de 2.6.3 par
+\(f_!E\mathbin{\overset L\boxtimes}_S P'\) et que l'on compose avec la
+flèche d'évaluation 2.2.2</p>
+<p>
+\[
+(f_!E\mathbin{\overset L\boxtimes}_S P')\mathbin{\overset L\otimes}
+R\underline{\operatorname{Hom}}(f_!E\mathbin{\overset L\boxtimes}_S P',
+f_!F\mathbin{\overset L\boxtimes}_S Q')\longrightarrow
+f_!F\mathbin{\overset L\boxtimes}_S Q',
+\]
+
+</p>
+<p>
+le carré que l'on obtient est commutatif. Or les sommets de ce carré sont nuls en
+dehors de \(X'\), de sorte qu'il suffit de vérifier que le carré induit sur \(X'\)
+commute, ce qui est trivial.
+
+</p>
+<p>b) Cas où \(f\) est un morphisme propre. On a alors \(f_!=f_*\),
+\(f'_!=f'_*\). On voit aisément que le composé de
+\(f_*R\underline{\operatorname{Hom}}(E,F)\longrightarrow
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\) avec l'isomorphisme de dualité triviale</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\xrightarrow{\sim}
+f_*R\underline{\operatorname{Hom}}(f^*f_*E,F) \tag{2.1.4}
+\]
+</p>
+<p>n'est autre que la flèche déduite de la flèche d'adjonction
+\(f^*f_*E\longrightarrow E\) par application de
+\(f_*R\underline{\operatorname{Hom}}(-,F)\). De même, le composé de (4) avec
+l'isomorphisme de dualité triviale</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\xrightarrow{\sim}
+f'_*R\underline{\operatorname{Hom}}(f^*f_*E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')
+\]
+</p>
+<p>(\(f_*F\mathbin{\overset L\boxtimes}_S Q'\) étant identifié à
+\(f'_*(F\mathbin{\overset L\boxtimes}_S Q')\) par l'isomorphisme canonique)
+n'est autre que la flèche déduite de la flèche d'adjonction
+\(f^*f_*E\longrightarrow E\) par application de
+\(f'_*R\underline{\operatorname{Hom}}(-\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q')\). On est donc ramené à vérifier la
+commutativité du carré</p>
+<p>
+\[
+\xymatrix{
+R\underline{\operatorname{Hom}}(f_*E,f_*F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\ar[r]^{(3)}\ar[d]&amp;
+R\underline{\operatorname{Hom}}(f_*E\mathbin{\overset L\boxtimes}_S P',
+f_*F\mathbin{\overset L\boxtimes}_S Q')\ar[d]\\
+f_*R\underline{\operatorname{Hom}}(f^*f_*E,F)\mathbin{\overset L\boxtimes}_S
+R\underline{\operatorname{Hom}}(P',Q')\ar[r]^{(1')}&amp;
+f'_*R\underline{\operatorname{Hom}}(f^*f_*E\mathbin{\overset L\boxtimes}_S P',
+F\mathbin{\overset L\boxtimes}_S Q'),
+}
+\]
+</p>
+<p>où les flèches verticales sont les isomorphismes de dualité triviale et
+\((1')\) est (1) avec \(E\) remplacé par \(f^*f_*E\). Mais celle-ci est un cas
+particulier de celle de 2.6.1.1 dans le cas, déjà traité, où \((u,v)\) est de
+type (2,1) (prendre \(u:f^*f_*E\longrightarrow f_*E\) donné par l'identité de
+\(f^*f_*E\), et \(v:F\longrightarrow f_*F\) donné par l'identité de \(f_*F\)).
+Nous avons donc prouvé 2.6.3. Comme on a vu, la commutativité de 2.6.2 en
+résulte, ce qui achève la démonstration de 2.6.1 et, finalement, de 2.5.</p>
+<section id="footnotes"><ol><li id="III-fn-III-1">La flèche citée est définie
+à l'aide d'une telle compactification, mais elle n'en dépend pas : ce point,
+admis tacitement dans (loc. cit.), se vérifie facilement. <a class="backref" href="#III-fn-III-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="III-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="III-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#III-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

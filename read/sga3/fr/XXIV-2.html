@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XXIV · 2. Automorphismes et sous-groupes — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XXIV, 2. Automorphismes et sous-groupes. Introduisons une notation : si H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G), et si X est un sous-foncteur de G, on note \begin{aligned}…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XXIV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XXIV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XXIV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XXIV · 2. Automorphismes et sous-groupes — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XXIV, 2. Automorphismes et sous-groupes. Introduisons une notation : si H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G), et si X est un sous-foncteur de G, on note \begin{aligned}…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XXIV-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XXIV · 2. Automorphismes et sous-groupes — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XXIV-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XXIV</nav>
+<main>
+<h2 id="XXIV.2">2. Automorphismes et sous-groupes</h2>
+<p>Introduisons une notation : si \(H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G)\), et si \(X\) est un sous-foncteur de \(G\), on note
+\[ \begin{aligned} \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, X) &amp;= \underline{\mathrm{Norm}}_H(X),\\ \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, \mathrm{id}_X) &amp;= \underline{\mathrm{Centr}}_H(X). \end{aligned} \]
+On définit de même \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, X, Y)\), …, \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, X; G', X')\), ….</p>
+<div class="thm thm-plain proposition" id="XXIV.2.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) un \(S\)-groupe réductif, \(T\) un tore maximal de \(G\) (resp. \(B\) un groupe de Borel de \(G\), resp. \(B \supset T\) un couple de Killing de \(G\)). Notons \(T^{\mathrm{ad}}\) (resp. \(B^{\mathrm{ad}}\)) le tore maximal (resp. le groupe de Borel) de \(\operatorname{ad}(G)\) correspondant à \(T\) (resp. \(B\)) :
+  \[ \begin{aligned} B^{\mathrm{ad}} &amp;\simeq B/\underline{\mathrm{Centr}}(G) = B/\underline{\mathrm{Centr}}(B),\\ T^{\mathrm{ad}} &amp;\simeq T/\underline{\mathrm{Centr}}(G). \end{aligned} \]
+  Alors \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T)\) (resp. \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B)\), resp. \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T)\)) est représentable par un sous-préschéma fermé de \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G)\), lisse sur \(S\), et la suite exacte de <a class="ref" href="#XXIV.1.3">1.3</a> induit une suite exacte
+  \[ e \longrightarrow \underline{\mathrm{Norm}}_{\operatorname{ad}(G)}(T^{\mathrm{ad}}) \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T) \longrightarrow \underline{\mathrm{Autext}}(G) \longrightarrow e \]
+  (resp.
+  \[ e \longrightarrow B^{\mathrm{ad}} \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B) \longrightarrow \underline{\mathrm{Autext}}(G) \longrightarrow e, \]
+  resp.
+  \[ e \longrightarrow T^{\mathrm{ad}} \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T) \longrightarrow \underline{\mathrm{Autext}}(G) \longrightarrow e). \]</p></div>
+</div>
+<p>Par descente des sous-préschémas fermés, on se ramène aussitôt au cas où \(G\) est épinglé et où \(B \supset T\) est son couple de Killing canonique (cf. Exp. XXII, 5.5.5 (iv)). Comme le groupe \(E\) de <a class="ref" href="#XXIV.1.2">1.2</a> normalise \(B\) et \(T\), le résultat se déduit aussitôt des théorèmes de normalisation dans \(\operatorname{ad}(G)\) (Exp. XXII, 5.3.12 et 5.6.1).</p>
+<p>Utilisant maintenant les théorèmes de conjugaison (cf. Exp. XXIII, 5.12), et raisonnant comme au n<sup>o</sup> 1, on en déduit :</p>
+<div class="thm thm-plain corollaire" id="XXIV.2.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) et \(G'\) deux \(S\)-groupes réductifs de même type en chaque point. Soit \(B \supset T\) (resp. \(B' \supset T'\)) un couple de Killing de \(G\) (resp. \(G'\)).</p>
+  <p>(i) Le \(S\)-foncteur \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T')\) est représentable par un sous-préschéma fermé lisse de \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')\) qui est principal homogène sous \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T)\).</p>
+  <p>De plus, \(\underline{\mathrm{Norm}}_{\operatorname{ad}(G)}(T^{\mathrm{ad}})\) opère librement sur ce préschéma, et on a un isomorphisme canonique
+  \[ \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T')/\underline{\mathrm{Norm}}_{\operatorname{ad}(G)}(T^{\mathrm{ad}}) \simeq \underline{\mathrm{Isomext}}(G, G'). \]</p>
+  <p>(ii) Le \(S\)-foncteur \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B; G', B')\) est représentable par un sous-préschéma fermé lisse de \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')\) qui est principal homogène sous \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B)\).</p>
+  <p>De plus, \(B^{\mathrm{ad}}\) opère librement sur ce préschéma et on a un isomorphisme canonique
+  \[ \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B; G', B')/B^{\mathrm{ad}} \simeq \underline{\mathrm{Isomext}}(G, G'). \]</p>
+  <p>(iii) Le \(S\)-foncteur \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B, T; G', B', T')\) est représentable par un sous-préschéma fermé lisse de \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')\) qui est principal homogène sous \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T)\).</p>
+  <p>De plus, \(T^{\mathrm{ad}}\) opère librement sur ce préschéma et on a un isomorphisme canonique
+  \[ \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B, T; G', B', T')/T^{\mathrm{ad}} \simeq \underline{\mathrm{Isomext}}(G, G'). \]</p></div>
+</div>
+<p>Raisonnant encore comme au n<sup>o</sup> 1, on en déduit :</p>
+<div class="thm thm-plain corollaire" id="XXIV.2.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) un \(S\)-groupe réductif, \(B \supset T\) un couple de Killing de \(G\). Le foncteur
+  \[ (G', T') \longmapsto \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T'), \]
+  resp.
+  \[ (G', B') \longmapsto \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B; B', B'), \]
+  resp.
+  \[ (G', B', T') \longmapsto \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B, T; G', B', T'), \]
+  est une équivalence entre la catégorie des couples \((G', T')\) (resp. des couples \((G', B')\), resp. des triplets \((G', B', T')\)), où \(G'\) est une forme de \(G\) et \(T'\) un tore maximal de \(G'\) (resp. \(B'\) un groupe de Borel de \(G'\), resp. \(B' \supset T'\) un couple de Killing de \(G'\)), et la catégorie des fibrés principaux homogènes sous le \(S\)-groupe \(H\), où \(H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T)\) (resp. \(H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B)\), resp. \(H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T)\)).</p>
+  <p>De plus, tout faisceau principal homogène sous \(H\) est représentable et quasi-isotrivial, de sorte qu'on a
+  \[ \mathrm{H}^1(S, H) = \mathrm{H}^1_{\text{ét}}(S, H) = \operatorname{Fib}(S, H). \]</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XXIV.2.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XXIV.2.2">2.2</a>, le morphisme noté ensemblistement \(u \mapsto u(T)\) (resp. \(u \mapsto u(B)\), resp. \(u \mapsto (u(B), u(T))\)) induit un isomorphisme
+  \[ \begin{aligned} \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')/\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T) &amp;\simeq \underline{\mathrm{Tor}}(G')\\ \text{resp.}\quad \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')/\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B) &amp;\simeq \underline{\mathrm{Bor}}(G'),\\ \text{resp.}\quad \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')/\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T) &amp;\simeq \underline{\mathrm{Kil}}(G'). \end{aligned} \]
+  La démonstration est immédiate : il suffit de la faire localement pour (fpqc), on peut donc supposer \(G \simeq G'\), et on est ramené à Exp. XXII, 5.8.3 (iii).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XXIV.2.5">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Les résultats précédents s'interprètent aussitôt en termes de restriction du groupe structural : si \(G'\) est une forme de \(G\), correspondant au fibré principal \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, G')\), se donner une restriction du groupe structural de ce fibré à \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T)\) revient à se donner un tore maximal \(T'\) de \(G'\), les bijections suggérées ci-dessus étant celle de <a class="ref" href="#XXIV.2.4">2.4</a> d'une part, l'application \(T' \mapsto \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T')\) d'autre part. De même pour groupes de Borel et couples de Killing.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XXIV.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Sous les conditions du corollaire <a class="ref" href="#XXIV.2.2">2.2</a> (i), \(T^{\mathrm{ad}}\) opère librement sur \(\underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T')\), le quotient
+  \[ P = \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, T; G', T')/T^{\mathrm{ad}} \]
+  est représentable ; c'est un fibré principal homogène sous
+  \[ \mathrm{A} = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, T)/T^{\mathrm{ad}}, \]
+  où \(\mathrm{A}\) est représentable par un \(S\)-préschéma constant tordu, extension de \(\underline{\mathrm{Autext}}(G)\) par \(W_{\operatorname{ad}(G)}(T^{\mathrm{ad}}) = \underline{\mathrm{Norm}}_{\operatorname{ad}(G)}(T^{\mathrm{ad}})/T^{\mathrm{ad}}\). De plus, si on fait opérer \(\mathrm{A}\) sur \(T\) de la manière évidente, le fibré associé à \(P\) n'est autre que \(T'\).</p></div>
+</div>
+<p>La première partie de la proposition résulte aussitôt des résultats précédents. Pour prouver la seconde, on remarque qu'il y a un morphisme évident \(P \times_S T \to T'\) (défini par \((u, t) \mapsto u(t)\)) ; pour démontrer qu'après passage au quotient par \(\mathrm{A}\) il induit un isomorphisme, on peut encore une fois supposer \((G, T) \simeq (G', T')\), auquel cas c'est immédiat.</p>
+<p>De manière absolument semblable, on a :</p>
+<div class="thm thm-plain proposition" id="XXIV.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Sous les conditions du corollaire <a class="ref" href="#XXIV.2.2">2.2</a> (ii), si on fait opérer \(\underline{\mathrm{Aut}}_{S\text{-gr.}}(G, B, T)/T^{\mathrm{ad}} \simeq \underline{\mathrm{Autext}}(G)\) de la manière évidente sur \(T\), le fibré associé à \(\underline{\mathrm{Isomext}}(G, G')\) n'est autre que \(T'\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XXIV.2.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Soient \(G\) et \(G'\) deux \(S\)-groupes réductifs qui sont des formes tordues intérieures l'un de l'autre ; soit \(B \supset T\) (resp. \(B' \supset T'\)) un couple de Killing de \(G\) (resp. \(G'\)). Alors \(T\) et \(T'\) sont isomorphes.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XXIV.2.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Il n'est pas vrai en général que \(B\) et \(B'\) soient isomorphes ; ce sont cependant des formes tordues intérieures l'un de l'autre (cf. n<sup>o</sup> 5).</p></div>
+</div>
+<p>On peut développer des variantes « \(\underline{\mathrm{Isomint}}\) » des résultats précédents. Signalons-en une :</p>
+<div class="thm thm-plain proposition" id="XXIV.2.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XXIV.2.2">2.2</a> (iii), soit \(u \in \underline{\mathrm{Isomext}}(G, G')(S)\) ; considérons
+  \[ \underline{\mathrm{Isomint}}_u(G, B, T; G', B', T') = \underline{\mathrm{Isom}}_{S\text{-gr.}}(G, B, T; G', B', T') \cap \underline{\mathrm{Isomint}}_u(G, G'). \]
+  C'est un \(S\)-préschéma lisse et affine qui est un fibré principal homogène sous \(T^{\mathrm{ad}}\). En particulier, \(\underline{\mathrm{Isomint}}_u(G, B, T; G', B', T')(S) \ne \varnothing\) si et seulement l'élément correspondant de \(\mathrm{H}^1(S, T^{\mathrm{ad}})\) est nul.</p></div>
+</div>
+<p>Pour terminer ce n<sup>o</sup>, démontrons deux résultats qui nous seront utiles par la suite :</p>
+<div class="thm thm-plain proposition" id="XXIV.2.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(G\) un \(S\)-groupe réductif, \(T\) un tore maximal de \(G\). Le morphisme évident
+  \[ T^{\mathrm{ad}} \xrightarrow{\ \sim\ } \underline{\mathrm{Aut}}_{S\text{-gr.}}(G, \mathrm{id}_T) \]
+  est un isomorphisme.</p></div>
+</div>
+<p>Cela résulte des énoncés précédents ; d'ailleurs, on a donné une démonstration directe au cours de la preuve de <a class="ref" href="#XXIV.1.5.2">1.5.2</a>.</p>
+<div class="thm thm-plain corollaire" id="XXIV.2.12">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p>Sous les conditions précédentes, il existe une équivalence entre la catégorie des couples \((G', f)\), où \(G'\) est une forme de \(G\) et \(f\) un isomorphisme de \(T\) sur un tore maximal de \(G'\), et la catégorie des fibrés principaux homogènes sous \(T^{\mathrm{ad}}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XXIV.2.13">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body"><p>Si \(\mathrm{H}^1(S, T^{\mathrm{ad}}) = 0\), et si \(G'\) est une forme de \(G\) possédant un tore maximal isomorphe à \(T\), \(G'\) est isomorphe à \(G\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XXIV.2.14">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma tel que \(\operatorname{Pic}(S) = 0\), et \(G\) un \(S\)-groupe réductif de type constant. Pour que \(G\) soit déployable, il faut et il suffit que \(G\) possède un tore maximal trivial.</p></div>
+</div>
+<p>Soient \(G\) un groupe réductif, \(\operatorname{rad}(G)\) son radical (Exp. XXII, 4.3.9) ; comme \(\operatorname{rad}(G)\) est central et caractéristique dans \(G\), on a un morphisme canonique
+\[ q : \quad \underline{\mathrm{Autext}}(G) \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(\operatorname{rad}(G)). \]</p>
+<div class="thm thm-plain proposition" id="XXIV.2.15">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p>Soit \(G\) un \(S\)-groupe réductif. La suite suivante est exacte :
+  \[ e \longrightarrow \operatorname{ad}(G) \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(G;\ \text{id. sur }\operatorname{rad}(G)) \xrightarrow{\ p\ } \underline{\mathrm{Autext}}(G) \xrightarrow{\ q\ } \underline{\mathrm{Aut}}_{S\text{-gr.}}(\operatorname{rad}(G)). \]
+  De plus, \(\operatorname{Ker}(q) = \operatorname{Im}(p)\) est un sous-préschéma ouvert et fermé de \(\underline{\mathrm{Autext}}(G)\), fini sur \(S\).</p></div>
+</div>
+<p>On peut supposer \(G\) déployé. La première assertion est immédiate ; la seconde résulte de Exp. XXI, 6.7.5 et 6.7.7.</p>
+<p>Notant \(H = \underline{\mathrm{Aut}}_{S\text{-gr.}}(G,\ \text{id. sur }\operatorname{rad}(G))\), on en déduit :</p>
+<div class="thm thm-plain corollaire" id="XXIV.2.16">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body"><p>Il existe une équivalence entre la catégorie des couples \((G', f)\), où \(G'\) est une forme de \(G\) et \(f\) un isomorphisme de \(\operatorname{rad}(G)\) sur le radical de \(G'\), et la catégorie des fibrés principaux sous un certain \(S\)-préschéma en groupes \(H\), où \(H\) est tel qu'il existe une suite exacte
+  \[ 1 \longrightarrow \operatorname{ad}(G) \longrightarrow H \longrightarrow F \longrightarrow 1, \]
+  où le \(S\)-groupe \(F\) est étale et fini sur \(S\).</p></div>
+</div>
+<nav class="pager"><span><a href="XXIV-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XXIV-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XXIV-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

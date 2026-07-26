@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XXV · 2. Théorème d&#x27;existence : construction d&#x27;un morceau de groupe — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XXV, 2. Théorème d&#x27;existence : construction d&#x27;un morceau de groupe. Choisissons une fois pour toutes un déploiement de G_k, noté (G_k, T_k, M, R) (cf. Exp. XXII, 1.13 ), un système de racines simples R_0 de R…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XXV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XXV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XXV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XXV · 2. Théorème d&#x27;existence : construction d&#x27;un morceau de groupe — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XXV, 2. Théorème d&#x27;existence : construction d&#x27;un morceau de groupe. Choisissons une fois pour toutes un déploiement de G_k, noté (G_k, T_k, M, R) (cf. Exp. XXII, 1.13 ), un système de racines simples R_0 de R…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XXV-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XXV · 2. Théorème d'existence : construction d'un morceau de groupe — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XXV-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XXV</nav>
+<main>
+<h2 id="XXV.2">2. Théorème d'existence : construction d'un morceau de groupe</h2>
+<h3 id="XXV.2.1">2.1.</h3>
+<p>Choisissons une fois pour toutes un déploiement de \(G_k\), noté
+\[ (G_k, T_k, M, R) \]
+(cf. <a class="ref" href="#XXII.1.13">Exp. XXII, 1.13</a>), un système de racines simples \(R_0\) de \(R\) (définissant le système de racines positives \(R^+\)), un système de Chevalley \((X_{\alpha, k})_{\alpha \in R}\) de \(G_k\) (<a class="ref" href="#XXIII.6.1">Exp. XXIII, 6.1</a> et <a class="ref" href="#XXIII.6.2">6.2</a>) vérifiant la condition supplémentaire suivante : si \(\alpha \in R\), on a \(X_{\alpha,k} X_{-\alpha,k} = 1\). Choisissons enfin sur le sous-groupe de \(M\) engendré par \(R\) une relation d'ordre totale compatible avec la structure de groupe, telle que les racines \(&gt; 0\) soient les éléments de \(R^+\). On notera alors les racines
+\[ -\alpha_n &lt; -\alpha_{n-1} &lt; \cdots &lt; -\alpha_1 &lt; \alpha_1 &lt; \alpha_2 &lt; \cdots &lt; \alpha_n. \]</p>
+<p>Pour \(\alpha \in R\), on notera \(U_{\alpha, k}\) le groupe vectoriel correspondant à la racine \(\alpha\) et
+\[ p_{\alpha,k} : \mathbb{G}_{a, k} \xrightarrow{\;\sim\;} U_{\alpha, k} \]
+l'isomorphisme de groupes vectoriels défini par \(X_{\alpha, k}\).</p>
+<h3 id="XXV.2.2">2.2.</h3>
+<p>Le déploiement de G comporte en particulier un isomorphisme de \(k\)-groupes
+\[ T_k \simeq \mathbf{D}_k(M). \]
+Posons \(T = \mathbf{D}(M)\) ; c'est un \(\mathbb{Z}\)-tore, et on peut considérer l'isomorphisme précédent comme un isomorphisme
+\[ T_k \simeq T \otimes_{\mathbb{Z}} k. \]
+On a
+\[ \mathrm{Hom}_{\mathbb{Z}\text{-gr.}}(T, \mathbb{G}_{m, S}) = M, \]
+et on considérera les éléments de \(R \subset M\) comme des caractères de \(T\). On considérera de même les éléments de \(R^*\) comme des morphismes de \(\mathbb{Z}\)-groupes \(\mathbb{G}_m \to T\).</p>
+<h3 id="XXV.2.3">2.3.</h3>
+<p>Pour chaque \(\alpha \in R^+\), soit \(\mathbb{G}_a(\alpha)\) une copie du groupe \(\mathbb{G}_a\) ; considérons le \(\mathbb{Z}\)-préschéma
+\[ U = \mathbb{G}_a(\alpha_1) \times \cdots \times \mathbb{G}_a(\alpha_n). \]
+Si \(U_k\) désigne la partie unipotente du groupe de Borel \(B_k\) de \(G_k\) défini par \(R^+\), notons
+\[ a : U \otimes_{\mathbb{Z}} k \xrightarrow{\;\sim\;} U_k \]
+l'isomorphisme de \(k\)-préschémas défini par
+\[ a((x_i)) = p_{\alpha_1, k}(x_1) \cdots p_{\alpha_n, k}(x_n). \]</p>
+<h3 id="XXV.2.4">2.4.</h3>
+<p>La loi de groupe de \(U_k\) se traduit par des relations de la forme
+\[ a((x_i)) \cdot a((y_j)) = a((z_h)), \]
+où chaque \(z_h\) s'exprime comme un polynôme
+\[ z_h = x_h + y_h + Q_h(x_1, \ldots, x_{h-1}, y_1, \ldots, y_{h-1}), \]
+les coefficients de \(Q_h\) étant entiers (<a class="ref" href="#XXII.5.5.8">Exp. XXII, 5.5.8</a> et <a class="ref" href="#XXIII.6.4">Exp. XXIII, 6.4</a>). De plus \(Q_h(x_1, \ldots, x_{h-1}, 0, \ldots, 0) = 0\).</p>
+<p>Munissons \(U\) de la loi de composition définie par les formules précédentes (qui sont bien « définies sur \(\mathbb{Z}\) »). Comme cette loi induit sur \(U_k\) sa loi de groupe, elle est associative, et \((0)\) en est un élément unité (en effet, les deux assertions précédentes s'expriment par des relations entre les polynômes \(Q_h\), et \(\mathbb{Z} \to k\) est injectif). Montrons que c'est une loi de groupe : si \((x_i)\) est une section de \(U\) (sur un S quelconque), on calcule l'inverse \((y_i)\) de \((x_i)\) par les formules récurrentes :
+\[ y_i = -x_i - Q_i(x_1, \ldots, x_{i-1}, y_1, \ldots, y_{i-1}) \]
+qui sont encore « définies sur \(\mathbb{Z}\) ».</p>
+<p>En résumé, nous avons construit sur \(U\) une loi de groupe telle que l'isomorphisme \(a\) précédent soit un isomorphisme de groupes.</p>
+<p>Pour chaque \(\alpha \in R^+\), considérons le morphisme
+\[ p_\alpha : \mathbb{G}_a \longrightarrow U \]
+défini par \(p_\alpha(x) = (x_i)\) où
+\[ x_i = \begin{cases} x &amp; \text{si } \alpha_i = \alpha \\ 0 &amp; \text{si } \alpha_i \neq \alpha. \end{cases} \]</p>
+<p>C'est une immersion fermée et un homomorphisme de groupes ; on notera \(U_\alpha\) son image. On a \((x_i) = p_{\alpha_1}(x_1) \cdots p_{\alpha_n}(x_n)\), ce qui prouve que \(U\) s'identifie au produit
+\[ U = U_{\alpha_1} \cdot U_{\alpha_2} \cdots U_{\alpha_n}. \]</p>
+<h3 id="XXV.2.5">2.5.</h3>
+<p>Faisons opérer \(T = \mathbf{D}(M)\) sur chaque \(U_\alpha\) par l'intermédiaire du caractère \(\alpha\) ; on vérifie aussitôt que cela définit une opération de \(T\) sur le groupe \(U\) et on peut construire le produit semi-direct \(B = T \cdot U\). On a un isomorphisme canonique de \(k\)-groupes
+\[ B \otimes_{\mathbb{Z}} k \xrightarrow{\;\sim\;} B_k. \]</p>
+<p>Si nous prenons maintenant un ordre quelconque sur \(R^+\), le morphisme
+\[ \prod_{\alpha \in R^+} U_\alpha \longrightarrow U \]
+défini par le produit dans \(U\) est encore un isomorphisme. En effet, comme les deux membres sont des \(\mathbb{Z}\)-préschémas plats et de présentation finie, on peut se contenter de vérifier l'assertion sur les fibres géométriques ; on est alors ramené à la théorie de Lazard (<em>BIBLE</em>, § 13.1, prop. 1) : on considère \(U\) comme groupe à opérateurs \(T\), et on utilise le fait que les \(U_\alpha\) sont deux à deux non isomorphes comme groupes à opérateurs (car les caractères \(\alpha \in R^+\) de \(T\) sont deux à deux distincts sur chaque fibre).</p>
+<h3 id="XXV.2.6">2.6.</h3>
+<p>Remplaçant \(R^+\) par \(R^- = -R^+\), on construit de même des groupes \(U^-\), \(B^-\), \(U_\alpha\) (\(\alpha \in R^-\)) et des isomorphismes
+\[ p_\alpha : \mathbb{G}_a \xrightarrow{\;\sim\;} U_\alpha, \qquad \alpha \in R^-. \]
+Introduisons enfin le préschéma produit
+\[ \Omega = U^- \times T \times U\,; \]
+on a un isomorphisme canonique de \(k\)-préschémas
+\[ \Omega \otimes_{\mathbb{Z}} k \xrightarrow{\;\sim\;} U_k^- \times_k T_k \times_k U_k \simeq \Omega_k, \]
+où \(\Omega_k\) est la « grosse cellule » de \(G_k\) (<a class="ref" href="#XXII.4.1.2">Exp. XXII, 4.1.2</a>).</p>
+<p>À partir de maintenant, nous identifierons \(\Omega \otimes_{\mathbb{Z}} k\) à \(\Omega_k\) par l'isomorphisme précédent ; nous considérerons \(U^-\), \(T\), \(U\) comme des sous-préschémas de \(\Omega\), par l'intermédiaire des sections unités. On notera \(e = ((0), e, (0))\) la « section unité » de \(\Omega\).</p>
+<p>Notre but est maintenant de mettre une loi de morceau de groupe sur \(\Omega\).</p>
+<div class="thm thm-plain lemme" id="XXV.2.7">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Soit \(\alpha \in R_0\), et soit \(w_{\alpha, k}\) l'élément de \(\mathrm{Norm}_{G_k}(T_k)(k)\) défini par \(X_{\alpha, k}\) (rappelons que l'on a par définition
+\[ w_{\alpha,k} = p_{-\alpha,k}(-1) \, p_{\alpha,k}(1) \, p_{-\alpha,k}(-1)\text{).} \]
+Il existe un ouvert \(V_\alpha\) de \(\Omega\), contenant la section \(e\), et un morphisme
+\[ h_\alpha : V_\alpha \longrightarrow \Omega, \]
+vérifiant les conditions suivantes :</p>
+<p>(i) \(h_\alpha(e) = e\),</p>
+<p>(ii) \((h_\alpha) \otimes_{\mathbb{Z}} k\) coïncide avec la restriction de \(\mathrm{int}(w_{\alpha,k})\) à \(V_\alpha \otimes_{\mathbb{Z}} k \subset G_k\).</p>
+<p>(iii) On a \(T \subset V_\alpha\) et \(h_\alpha\) envoie \(T\) dans \(T\). Pour tout \(\beta \in R\), on a \(U_\beta \subset V_\alpha\) et \(h_\alpha\) envoie \(U_\beta\) dans \(U_{s_\alpha(\beta)}\).</p></div>
+</div>
+<p>En vertu de la définition d'un système de Chevalley (<a class="ref" href="#XXIII.6.1">Exp. XXIII, 6.1</a>), il existe pour chaque \(\beta \in R\) un entier \(e_\beta = \pm 1\) tel que
+\[ \mathrm{int}(w_{\alpha,k}) \, p_{\beta, k}(x) = p_{s_\alpha(\beta), k}(e_\beta x) \]
+pour tout \(x \in \mathbb{G}_a(S)\), \(S \to \operatorname{Spec}(k)\).</p>
+<p>Soit \(S\) un préschéma quelconque, écrivons un élément quelconque de \(\Omega(S)\) sous la forme
+\[ n = \Bigl(\prod_{\substack{\beta \in R^- \\ \beta \neq -\alpha}} p_\beta(x_\beta)\Bigr) \cdot p_{-\alpha}(x_{-\alpha}),\; t,\; p_\alpha(x_\alpha) \cdot \Bigl(\prod_{\substack{\beta \in R^+ \\ \beta \neq \alpha}} p_\beta(x_\beta)\Bigr), \]
+où on a choisi un ordre (quelconque) sur \(R^- - \{-\alpha\}\) et \(R^+ - \{\alpha\}\) (cf. <a class="ref" href="#XXV.2.5">2.5</a>).</p>
+<p>On définit un morphisme \(d : \Omega \to \operatorname{Spec}(\mathbb{Z})\) par
+\[ d(u) = \alpha(t) + x_\alpha x_{-\alpha}. \]</p>
+<p>Soit \(V_\alpha\) l'ouvert \(\Omega_d\) (c'est-à-dire l'ouvert de \(\Omega\) défini par « \(d(u)\) inversible ») ; il contient \(e\), \(T\), et chaque \(U_\beta\), \(\beta \in R\). Soit
+\[ h_\alpha : V_\alpha \longrightarrow \Omega \]
+le morphisme défini par \(h_\alpha(u) = (a(u), b(u), c(u))\) où
+\[ a(u) = \Bigl(\prod_{\substack{\beta \in R^- \\ \beta \neq -\alpha}} p_{s_\alpha(\beta)}(e_\beta x_\beta)\Bigr) \cdot p_{-\alpha}\bigl(-x_\alpha \, d(u)^{-1}\bigr) \]
+\[ b(u) = t \cdot \alpha^*(d(u)), \]
+\[ c(u) = p_\alpha\bigl(-x_{-\alpha} \, d(u)^{-1}\bigr) \cdot \Bigl(\prod_{\substack{\beta \in R^+ \\ \beta \neq \alpha}} p_{s_\alpha(\beta)}(e_\beta x_\beta)\Bigr). \]</p>
+<p>Comme \(s_\alpha\) permute les racines positives (resp. négatives) distinctes de \(\alpha\) (resp. \(-\alpha\)), alors \(c(u)\) (resp. \(a(u)\)) est une section de \(U\) (resp. \(U^-\)) et le morphisme précédent est bien défini. Il vérifie trivialement (i) et (iii). Quant à (ii), cela résulte aussitôt de la définition des \(e_\beta\), \(\beta \in R\), et de <a class="ref" href="#XX.3.12">Exp. XX, 3.12</a>.</p>
+<div class="thm thm-plain lemme" id="XXV.2.8">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Il existe des ouverts \(V\) et \(V'\) de \(\Omega\) et des morphismes
+\[ h : V \longrightarrow \Omega, \]
+\[ h' : V' \longrightarrow \Omega, \]
+vérifiant les conditions suivantes :</p>
+<p>(i) \(V\) et \(V'\) contiennent \(e\), et \(h(e) = h'(e) = e\).</p>
+<!-- p.419 -->
+<p>(ii) Le morphisme induit par \(h' \circ h : h^{-1}(V') \to \Omega\) est la restriction du morphisme identique.</p>
+<p>(iii) Les \(k\)-morphismes \(h \otimes_{\mathbb{Z}} k\) et \(h' \otimes_{\mathbb{Z}} k\) sont la restriction à \(V \otimes_{\mathbb{Z}} k\) et \(V' \otimes_{\mathbb{Z}} k\) d'automorphismes du groupe \(G_k\).</p>
+<p>(iv) \(V\) et \(V'\) contiennent \(U\), \(T\) et \(U^-\) ; \(h\) et \(h'\) envoient \(U\) dans \(U^-\), \(U^-\) dans \(U\), et \(T\) dans \(T\).</p></div>
+</div>
+<p>Soit \(w_0\) l'élément du groupe de Weyl de \(G_k\) qui transforme \(R^+\) en \(R^-\). Écrivons
+\[ w_0 = s_{\alpha_n} \cdots s_{\alpha_1}, \qquad \alpha_i \in R_0 \]
+(aucun rapport avec la numérotation de <a class="ref" href="#XXV.2.1">2.1</a>). Posons
+\[ w_0 = w_{\alpha_n, k} \cdots w_{\alpha_1, k} \in \mathrm{Norm}_{G_k}(T_k)(k). \]
+Définissons par récurrence sur \(i \leqslant n\) un ouvert \(V_i\) de \(\Omega\) et un morphisme \(h_i : V_i \to \Omega\) par
+\[ V_0 = \Omega, \quad h_0 = \mathrm{id}, \]
+\[ V_{i+1} = h_i^{-1}(V_{\alpha_{i+1}}), \quad h_{i+1} = h_{\alpha_{i+1}} \circ h_i, \quad 0 \leqslant i &lt; n \]
+(les notations \(V_\alpha\), \(h_\alpha\) sont celles de <a class="ref" href="#XXV.2.7">2.7</a>).</p>
+<p>Prenons \(V = V_n\) et \(h = h_n\). Les conditions de (i), (iii) et (iv) portant sur \(V\) et \(h\) sont bien vérifiées ; pour (i) et (iii) cela résulte aussitôt de <a class="ref" href="#XXV.2.8">2.8</a>, pour (iv), de ce que \(h \otimes_{\mathbb{Z}} k\) est la restriction de \(\mathrm{int}(w_0)\) à \(V \otimes_{\mathbb{Z}} k\).</p>
+<p>Comme \((w_0)^2 = 1\), on a aussi
+\[ w_0 = s_{\alpha_1} \cdots s_{\alpha_n} = (s_{\alpha_1}^3) \cdots (s_{\alpha_n}^3). \]</p>
+<p>Posant
+\[ w_0' = (w_{\alpha_1, k})^3 \cdots (w_{\alpha_n, k})^3, \]
+et effectuant la même construction que ci-dessus, on en déduit un ouvert \(V'\) et un morphisme \(h'\) vérifiant également (i), (iii), (iv). De plus, \(h' \otimes_{\mathbb{Z}} k\) est la restriction de \(\mathrm{int}(w_0')\) à \(V' \otimes_{\mathbb{Z}} k\). Mais pour chaque racine simple \(\alpha \in R_0\), on a \((w_{\alpha, k})^4 = e\) (cf. <a class="ref" href="#XX.3.1">Exp. XX, 3.1</a>), donc \(w_0' \cdot w_0 = e\), ce qui montre que \(h' \circ h\) induit le morphisme identique dans un ouvert non vide de \(\Omega \otimes_{\mathbb{Z}} k\). Mais \(\Omega\) étant lisse et de présentation finie sur \(\mathbb{Z}\), \(\Omega \otimes_{\mathbb{Z}} k\) est schématiquement dense dans \(\Omega\), ce qui prouve (ii).</p>
+<div class="thm thm-plain proposition" id="XXV.2.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Il existe un ouvert \(V_1\) de \(\Omega \times \Omega\), un ouvert \(V_2\) de \(\Omega\), des morphismes
+\[ \pi : V_1 \longrightarrow \Omega, \qquad \sigma : V_2 \longrightarrow \Omega, \]
+possédant les propriétés suivantes :</p>
+<p>(i) Si \(x \in \Omega(S)\), alors \((e, x)\) (resp. \((x, e)\)) est une section de \(V_1\) et \(\pi(e, x) = \pi(x, e) = x\).</p>
+<p>(ii) \(V_2\) contient \(e\) et \(\sigma(e) = e\).</p>
+<p>(iii) \(\pi_k\) et \(\sigma_k\) sont la restriction des morphismes \(G_k \times_k G_k \to G_k\) et \(G_k \to G_k\) définis par le produit (resp. l'inverse).</p></div>
+</div>
+<div class="proof"><p><em>Démonstration.</em> — Soient \((v, t, u)\) et \((v', t', u')\) deux sections de \(\Omega\). Alors \(h(u)\) est une section de \(U^-\), \(h(v')\) est une section de \(U\) par <a class="ref" href="#XXV.2.8">2.8</a> (iv) et on peut donc considérer \((h(u), e, h(v'))\) comme une section de \(\Omega\). Soit \(V_1\) l'ouvert de \(\Omega \times \Omega\) défini par la condition :
+\[ \bigl((v, t, u),\, (v', t', u')\bigr) \in V_1(S) \iff (h(u), e, h(v')) \in V'(S) \]
+(notations de <a class="ref" href="#XXV.2.8">2.8</a>). Si \(\bigl((v, t, u),\, (v', t', u')\bigr)\) est une section de \(V_1\), alors \(h'(h(u), e, h(v'))\) est défini ; c'est une section de \(\Omega\) que l'on peut décomposer :
+\[ h'(h(u), e, h(v')) = (v'', t'', u''). \]
+On posera alors
+\[ \pi\bigl((v, t, u),\, (v', t', u')\bigr) = (v \cdot t v'' t^{-1},\; t t'' t',\; t'^{-1} u'' t' \cdot u'). \]</p>
+<p>La vérification de (i) est immédiate (par <a class="ref" href="#XXV.2.8">2.8</a> (ii)). Pour vérifier la condition de (iii) portant sur \(\pi\), on voit que
+\[ h'(h(u), e, h(v')) = u v' = v'' t'' u'' \]
+lorsque \(u \in U(S)\), \(v \in U^-(S)\), \(S \to k\), en vertu de <a class="ref" href="#XXV.2.8">2.8</a> (iii) et (ii). On construit \(\sigma\) de manière semblable : si \((v, t, u)\) est une section de \(\Omega\), \(h(u^{-1})\) est une section de \(U^-\), \(h(v^{-1})\) une section de \(U\), \(h(t^{-1})\) une section de \(T\), donc \((h(u^{-1}), h(t^{-1}), h(v^{-1}))\) est une section de \(\Omega\) et on peut définir un ouvert \(V_2\) de \(\Omega\) par
+\[ (v, t, u) \in V_2(S) \iff (h(u^{-1}), h(t^{-1}), h(v^{-1})) \in V'(S) \]
+et un morphisme \(\sigma : V_2 \to \Omega\) par
+\[ \sigma(v, t, u) = h'(h(u^{-1}), h(t^{-1}), h(v^{-1})). \]
+On vérifie les conditions sur \(\sigma\) comme ci-dessus.</p></div>
+<div class="thm thm-plain corollaire" id="XXV.2.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>\(\pi\) est « génériquement associatif » et \(\sigma\) est un « inverse générique » : si \(x, y, z \in \Omega(S)\) et si les expressions ci-dessous sont définies (ce qui se produit toujours au-dessus d'un ouvert de \(\Omega\) contenant la section unité), on a :
+\[ \pi(x, \pi(y, z)) = \pi(\pi(x, y), z), \]
+\[ \pi(x, \sigma(x)) = e = \pi(\sigma(x), x). \]</p></div>
+</div>
+<p>En effet, les deux membres de chacune de ces formules définissent des morphismes entre \(\mathbb{Z}\)-préschémas lisses et de présentation finie, qui coïncident sur les fibres génériques, par <a class="ref" href="#XXV.2.10">2.10</a> (iii).</p>
+<div class="thm thm-plain corollaire" id="XXV.2.11">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Soit \(\alpha \in R\). Pour tout S et tous \(x, y \in \mathbb{G}_a(S)\) tels que \((p_\alpha(x), p_{-\alpha}(y)) \in V_1(S)\) et \(1 + xy \in \mathbb{G}_m(S)\) (ce qui définit un ouvert de \(\mathbb{G}_{a,S}^2\) contenant la section \((0, 0)\)), on a :
+\[ \pi(p_\alpha(x),\, p_{-\alpha}(y)) = \Bigl(p_{-\alpha}\Bigl(\frac{y}{1+xy}\Bigr),\; \alpha^*(1+xy),\; p_\alpha\Bigl(\frac{x}{1+xy}\Bigr)\Bigr). \]</p></div>
+</div>
+<p>La démonstration est la même que précédemment, par <a class="ref" href="#XX.2.1">Exp. XX, 2.1</a>.</p>
+<nav class="pager"><span><a href="XXV-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XXV-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XXV-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

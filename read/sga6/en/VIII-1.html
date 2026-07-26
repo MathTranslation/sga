@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIII · 1. Complete intersection morphisms — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé VIII, 1. Complete intersection morphisms. Definition 1.1. Let f:X\longrightarrow Y be a morphism of schemes. We say that f is a complete intersection morphism if for every point x of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/VIII-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/VIII-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/VIII-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/VIII-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIII · 1. Complete intersection morphisms — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé VIII, 1. Complete intersection morphisms. Definition 1.1. Let f:X\longrightarrow Y be a morphism of schemes. We say that f is a complete intersection morphism if for every point x of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/VIII-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIII · 1. Complete intersection morphisms — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/VIII-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"Pierre BERTHELOT","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/VIII-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé VIII</nav>
+<main>
+<h2 id="VIII.1">1. Complete intersection morphisms</h2>
+<div class="thm thm-plain definition" id="VIII.1.1"><div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.1.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a morphism of schemes. We say that \(f\) is a complete intersection morphism if for every point \(x\) of \(X\), there exist an open neighborhood \(U\) of \(x\) and a smooth \(Y\)-scheme \(V\), such that the restriction of \(f\) to \(U\) factors as:</p><div class="display-formula">\[\begin{array}{ccc}&amp;U\xrightarrow{i}V&amp;\\&amp;\searrow\quad\swarrow&amp;\\&amp;Y&amp;\end{array}\]</div><p>where \(i\) is a regular immersion (VII 1.4).</p></div></div>
+<p>Up to replacing \(V\) by an open set, we may assume that \(i\) is a regular closed immersion.</p>
+<p>In this definition we may replace \(V\) by a vector bundle \(Y[T_1,\ldots,T_n]\). Indeed, the notion being local, we may assume that \(V\) is affine, and that its image in \(Y\) is contained in an affine open set \(W\) of \(Y\). There then exist an integer \(n\) and a closed \(W\)-immersion \(V\longrightarrow W[T_1,\ldots,T_n]\), whence a \(Y\)-immersion \(V\longrightarrow Y[T_1,\ldots,T_n]\), which is regular by VII 1.10. Since the composite of two regular immersions is regular, we thus find a regular \(Y\)-immersion \(U\longrightarrow Y[T_1,\ldots,T_n]\) factoring \(f\).</p>
+<div class="thm proposition" id="VIII.1.2"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a complete intersection morphism. Then every \(Y\)-immersion \(i:X\longrightarrow Z\) of \(X\) into a smooth \(Y\)-scheme is regular.</p></div></div>
+<p>We will first prove the corollary:</p>
+<div class="thm corollary" id="VIII.1.3"><div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">1.3.</span></div><div class="thm-body"><p>Consider the commutative diagram:</p><div class="display-formula">\[\begin{array}{ccc}&amp;&amp;V'\\&amp;{}^{j}\nearrow&amp;\downarrow p\\X&amp;\xrightarrow{i}&amp;V\end{array}\]</div>
+<!-- Source PDF page 2 (printed page 467) -->
+<p>where \(i\) and \(j\) are immersions, and \(p\) is a smooth morphism. Then for \(i\) to be a regular immersion, it is necessary and sufficient that \(j\) be a regular immersion.</p></div></div>
+<p>i) Suppose \(i\) regular. Set \(X'=V'\times_V X\). The datum of \(j\) defines a section \(j'\) of \(X'\) over \(X\), such that \(j=i'\circ j'\):</p>
+<div class="display-formula">\[\begin{array}{ccc}X'&amp;\xrightarrow{i'}&amp;V'\\ {\scriptstyle p'}\downarrow\!\uparrow{\scriptstyle j'}&amp;&amp;\downarrow{\scriptstyle p}\\ X&amp;\xrightarrow{i}&amp;V\end{array}\qquad j:X\longrightarrow V'.\]</div>
+<p>Now \(j'\) is a regular immersion, since it is a section of a smooth morphism (VII 1.10); \(i'\) is a regular immersion since it is deduced from \(i\) by a smooth, hence flat, base change (VII 1.5). Therefore \(j\) is a regular immersion (VII 1.7).</p>
+<p>ii) Suppose \(j\) regular, and \(p\) étale. Then \(j'\) is an open immersion (EGA IV 17.9.3), hence an isomorphism from \(X\) onto \(j'(X)\); set \(U=j'(X)\).</p>
+<p>Let \(i''\) be the restriction of \(i'\) to \(U\), and let \(U'\) be an open set of \(V'\) such that \(U=U'\cap X'\). We then have: \(i''=j\circ(j')^{-1}\), so \(i''\) is a regular immersion of \(U\) into \(U'\). Now the morphism \(U'\longrightarrow V\), being smooth, is flat and of finite presentation, hence open. It is consequently a faithfully flat and quasi-compact morphism from \(U'\) onto an open neighborhood of \(X\) in \(V\). It follows (VII 1.5) that \(i\) is a regular immersion.</p>
+<p>iii) Suppose \(j\) regular, and that \(V'\) is a vector bundle over \(V\). Since the property to be proved (\(i\) regular) is local on \(V\), we may assume \(V\) affine, \(i\) closed, and that \(V'=V[T_1,\ldots,T_n]\). Set \(V=\operatorname{Spec}(A)\),</p>
+<p>\(X=\operatorname{Spec}(B)\) ; we have the commutative diagram:</p>
+<div class="display-formula">\[\begin{array}{ccc}&amp;A[T_1,\ldots,T_n]&amp;\\ {}^{v}\swarrow&amp;\uparrow&amp;\\ B&amp;\xleftarrow{u}&amp;A\end{array}\]</div>
+<p>where the morphisms \(u\) and \(v\) are surjective. Let \(t_i\), for \(i=1,\ldots,n\), be elements of \(A\) such that for every \(i\), we have</p>
+<div class="display-formula">\[u(t_i)=v(T_i).\]</div>
+<p>We define a homomorphism \(w:A[T_1,\ldots,T_n]\longrightarrow A\) by setting \(w(T_i)=t_i\). We thus obtain a closed immersion \(s:V\longrightarrow V'\) which is a section of \(p\), and which is such that \(j=s\circ i\). Moreover, being a section of a smooth morphism, it is a regular immersion (VII 1.10). Knowing that \(s\) and \(s\circ i\) are regular, we will deduce that \(i\) is regular if we show that the sequence:</p>
+<div class="display-formula">\[0\longrightarrow i^*(K/K^2)\longrightarrow J/J^2\longrightarrow I/I^2\longrightarrow0\]</div>
+<p>is exact and locally split, \(I\), \(J\) and \(K\) denoting respectively the ideals defining \(i\), \(j\), and \(s\) (VII 1.7). For this it suffices to show that \(i^*(K/K^2)\) is a direct factor of \(J/J^2\). Now we see at once that \(j'\) is deduced from \(s\) by the base change \(i':X'\longrightarrow V'\). Moreover, the immersions \(j'\) and \(s\) are regular (VII 1.10). Consequently (VII 1.2), the ideal which defines \(j'\) is \(i'^*(K)\), and the conormal sheaf of \(j'\) is \(i^*(K/K^2)\). The exact sequence of conormal sheaves relative to the decomposition \(j=i'\circ j'\) thus gives in particular a homomorphism: \(J/J^2\longrightarrow i^*(K/K^2)\). It is immediate to verify that the composite: \(i^*(K/K^2)\longrightarrow J/J^2\longrightarrow i^*(K/K^2)\) is the identity (from the affine point of view, this corresponds to the decomposition of \(J\) into the direct sum of an ideal of \(A\) and the ideal generated by the \(T_i-t_i\)). We thus indeed have the desired splitting.</p>
+<p>iv) Finally, suppose \(j\) regular and \(p\) smooth. For every \(x\in X\), we can find an open neighborhood \(W\) of \(i(x)\), an open neighborhood \(W'\) of \(j(x)\) above \(W\), and a commutative diagram:</p>
+<div class="display-formula">\[\begin{array}{ccc}W'&amp;\xrightarrow{q}&amp;W[T_1,\ldots,T_n]\\ {\scriptstyle p}\downarrow&amp;&amp;\downarrow{\scriptstyle p_0}\\ W&amp;=&amp;W\end{array}\]</div>
+<p>where \(p_0\) is the structural morphism, and \(q\) an étale morphism (EGA IV 17.11.4). We may then assume \(V=W\), \(V'=W'\). It is easy to see that \(q\circ j\) is an immersion (introduce the fibered product \(X[T_1,\ldots,T_n]\)). Applying the results ii) and iii), we deduce that \(q\circ i\) is regular, then that \(i\) is regular.</p>
+<p>Let us now prove 1.2.</p>
+<p>The property being local on \(Z\), we may, in order to prove it, place ourselves in the neighborhood of a point \(x\) of \(X\). We can then find an open neighborhood \(U\) of \(x\) in \(X\), a smooth \(Y\)-scheme \(V\), and a regular \(Y\)-immersion \(i':U\longrightarrow V\). We then have the following commutative diagram:</p>
+<div class="display-formula">\[\begin{array}{ccc}&amp;U&amp;\\ {}^{i}\swarrow&amp;&amp;\searrow{\scriptstyle i'}\\ Z&amp;\searrow&amp;\swarrow&amp;V\\ &amp;Y&amp;\end{array}\]</div>
+<p>We deduce from it a closed immersion \(i'':U\longrightarrow Z\times_YV\), and the commutative diagram:</p>
+<div class="display-formula">\[\begin{array}{ccccc}&amp;&amp;U&amp;&amp;\\ &amp;{}^{i}\swarrow&amp;\downarrow{\scriptstyle i''}&amp;\searrow{\scriptstyle i'}&amp;\\ Z&amp;\xleftarrow{p}&amp;Z\times_YV&amp;\xrightarrow{p'}&amp;V\end{array}\]</div>
+<p>Since \(i'\) is regular, and \(p\) and \(p'\) smooth, we deduce by 1.3 that \(i''\) and \(i\) are regular.</p>
+<p>The following proposition will not be used in the rest of the Seminar:</p>
+<div class="thm proposition" id="VIII.1.4"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.4.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a flat morphism locally of finite presentation. For \(f\) to be a complete intersection morphism in the sense of 1.1, it is necessary and sufficient that it be a complete intersection morphism in the sense of EGA IV 19.3.6.</p></div></div>
+<p>Suppose that \(f\) is a complete intersection morphism in the sense of 1.1, and let \(x\in X\). Then there exist an open neighborhood \(U\) of \(x\), and a factorization:</p>
+<div class="display-formula">\[\begin{array}{ccc}U&amp;\xrightarrow{i}&amp;V\\ &amp;{}_{f}\searrow&amp;\swarrow{\scriptstyle g}\\ &amp;&amp;Y\end{array}\]</div>
+<p>where \(i\) is a regular immersion, and \(g\) a smooth morphism. Let \(y=f(x)\); then the immersion \(i_y:U_y\longrightarrow V_y\) is regular at \(x\). Indeed, we may assume, after shrinking \(V\) if necessary, that there exist a free \(\mathcal O_V\)-Module of finite type \(E\), and a regular homomorphism \(u:E\longrightarrow\mathcal O_V\) such that the Koszul complex associated to \(u\) is a resolution of \(\mathcal O_U\). We then consider the homomorphism \(u_y\) induced on the fiber at \(y\), and the associated Koszul complex \(K_\bullet(u_y)=K_\bullet(u)_y\). Since \(g\) is smooth, hence flat, \(K_\bullet(u)\) is a \(Y\)-flat resolution of \(\mathcal O_U\). Consequently, the homology groups of \(K_\bullet(u)_y\) are the \(\operatorname{Tor}^{\mathcal O_Y}_i(\mathcal O_U,k(y))\), where \(k(y)\) is the residue field of \(\mathcal O_{Y,y}\). Since \(f\) is a flat morphism, they are zero, and \(i_y\) is regular at \(x\). Moreover, since \(g\) is smooth, the local ring of \(V_y\) at \(x\) is regular. Since the local ring of \(U_y\) at \(y\) is a quotient of a regular ring by a regular ideal,</p>
+<p>it is a complete intersection ring (EGA IV 19.3.2), and consequently \(f\) is a complete intersection at \(x\) in the sense of EGA IV 19.3.6.</p>
+<p>Conversely, suppose that \(f\) is a complete intersection morphism in the sense of EGA IV 19.3.6, and let \(x\in X\). Let \(U\) be an affine neighborhood of \(x\), above an affine neighborhood \(U'\) of \(y=f(x)\). We can then find a smooth \(U'\)-scheme \(V\), and a closed immersion \(U\xrightarrow{i}V\) (by taking for example for \(V\) a vector bundle over \(U'\)). We are going to show that \(i\) is regular. Now by EGA IV 19.3.7, \(i\) is transversally regular at \(x\), since \(V\) is smooth over \(Y\), hence \(V_y\) regular at \(x\), and \(U'\) flat over \(Y\). It then follows from EGA IV 19.2.4, a) \(\Rightarrow\) c), that \(i\) is regular at \(x\). Consequently, \(f\) is a complete intersection morphism in the sense of 1.1.</p>
+<div class="thm proposition" id="VIII.1.5"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\), and \(g:Y\longrightarrow Z\) be two morphisms which are locally complete intersections. Then \(g\circ f\) is a morphism which is locally a complete intersection.</p></div></div>
+<p>Let \(x\in X\). We can find open neighborhoods \(U\), \(V\) of \(x\), \(f(x)\), and regular immersions \(i\), \(j\) such that we have the factorizations:</p>
+<div class="display-formula">\[\begin{array}{ccccc}U&amp;\xrightarrow{i}&amp;V[T_1,\ldots,T_n]&amp;&amp;\\ &amp;{}_{f}\searrow&amp;\downarrow&amp;&amp;\\ &amp;&amp;V&amp;\xrightarrow{j}&amp;Z[T'_1,\ldots,T'_m]\\ &amp;&amp;&amp;{}_{g}\searrow&amp;\downarrow\\ &amp;&amp;&amp;&amp;Z\end{array}\]</div>
+<p>We can complete this diagram with the commutative square:</p>
+<div class="display-formula">\[\begin{array}{ccc}
+V[T_1,\ldots,T_n]&amp;\xrightarrow{j'}&amp;Z[T'_1,\ldots,T'_m,T_1,\ldots,T_n]\\
+\downarrow&amp;&amp;\downarrow\\
+V&amp;\xrightarrow{j}&amp;Z[T'_1,\ldots,T'_m]
+\end{array}\]</div>
+<p>where \(j'\) is obtained from \(j\) by base change; this base change being flat, \(j'\) is a regular immersion, and consequently, \(j'\circ i\) is a regular immersion of \(U\) into a scheme smooth over \(W\), whence the result.</p>
+<div class="thm proposition" id="VIII.1.6"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.6.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a morphism, \(g:Y'\longrightarrow Y\) a flat base change. If \(f\) is a complete intersection, then the morphism \(f':X\mathbin{\times_Y}Y'\longrightarrow Y'\) deduced from \(f\) is one as well. The converse is true if \(g\) is moreover quasi-compact and surjective.</p></div></div>
+<p>We can find a covering of \(X\) by open sets \(U_i\) such that for every \(i\), the restriction of \(f\) to \(U_i\) factors as \(U_i\longrightarrow V_i\longrightarrow Y\), where \(U_i\longrightarrow V_i\) is a regular immersion, and \(V_i\longrightarrow Y\) a smooth morphism. The \(U_i\mathbin{\times_Y}Y'\) form an open covering of \(X\mathbin{\times_Y}Y'\), the immersions \(U_i\mathbin{\times_Y}Y'\longrightarrow V_i\mathbin{\times_Y}Y'\) are regular by VII 1.5, and the morphisms \(V_i\mathbin{\times_Y}Y'\longrightarrow Y'\) are smooth, whence the first result. For the converse, we first conclude from EGA IV 2.7.1 (iv) that \(f\) is locally of finite presentation, which easily reduces us, thanks to 1.2, to the case where \(f\) is a closed immersion, in which case the assertion is none other than VII 1.5.</p>
+<div class="thm proposition" id="VIII.1.7"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a complete intersection morphism. Then \(f\) is a perfect morphism.</p></div></div>
+<p>The property being local on \(X\), we may place ourselves in the neighborhood of a point \(x\) of \(X\), and assume that there exist an open set \(U\) containing \(x\), and a factorization:</p>
+<div class="display-formula">\[\begin{array}{ccc}U&amp;\xrightarrow{i}&amp;V\\&amp;{}_{f}\searrow&amp;\swarrow{\scriptstyle g}\\&amp;&amp;Y\end{array}\]</div>
+<p>where \(i\) is a regular immersion, and \(g\) a smooth morphism. Since \(g\) is smooth, it is a perfect morphism (III 4.1). By VII 1.9, \(i\) is also a perfect morphism. Since the composite of two perfect morphisms is perfect (III 4.5), we deduce the proposition.</p>
+<div class="thm proposition" id="VIII.1.8"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.8.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) be a complete intersection morphism, \(x\) a point of \(X\), and consider a factorization:</p>
+<div class="display-formula">\[\begin{array}{ccc}U&amp;\xrightarrow{i}&amp;V\\&amp;{}_{f}\searrow&amp;\swarrow{\scriptstyle g}\\&amp;&amp;Y\end{array}\]</div>
+<p>where \(U\) is an open neighborhood of \(x\), \(i\) a regular immersion, and \(g\) a smooth morphism. We denote by \(J\) the ideal of \(\mathcal O_V\) defining \(U\). Then the integer</p>
+<div class="display-formula">\[d_x=\operatorname{rang}((\Omega^1_{V/Y})_{i(x)})-\operatorname{rang}((J/J^2)_x)\]</div>
+<p>is independent of the chosen factorization of \(f\).</p></div></div>
+<p>Suppose that the restriction of \(f\) to \(U\) factors through two smooth \(Y\)-schemes \(V\) and \(V'\), and set \(V''=V\mathbin{\times_Y}V'\). Then \(V''\) is smooth over \(Y\), and also over \(V\) and \(V'\). Moreover, the immersions \(X\longrightarrow V\) and \(X\longrightarrow V'\) define an immersion \(X\longrightarrow V''\), which is regular by 1.2. We can therefore reduce to comparing the integers \(d_x\) relative to two factorizations of \(f\) through smooth \(Y\)-schemes \(V\) and \(V'\) such that there exists a commutative diagram over \(Y\):</p>
+<div class="display-formula">\[\xymatrix{&amp;V'\ar[d]^p\\X\ar[ur]^j\ar[r]_i&amp;V}\]</div>
+<p>where \(p\) is a smooth morphism. We may moreover assume \(\Omega^1_{V/Y}\), \(\Omega^1_{V'/Y}\), \(\Omega^1_{V'/V}\) of constant rank, as well as the conormal sheaves of \(i\) and \(j\).</p>
+<p>From the commutative diagram (where all the morphisms are smooth):</p>
+<div class="display-formula">\[\begin{array}{ccc}V&amp;\xleftarrow{p}&amp;V'\\&amp;\searrow\quad\swarrow&amp;\\&amp;Y&amp;\end{array}\]</div>
+<p>we deduce:</p>
+<div class="display-formula">\[(1.8.1)\qquad \operatorname{rang}(\Omega^1_{V'/Y})=\operatorname{rang}(\Omega^1_{V/Y})+\operatorname{rang}(\Omega^1_{V'/V}).\]</div>
+<p>Let \(X'=V'\mathbin{\times_V}X\); then the rank of \(\Omega^1_{V'/V}\) is equal to that of \(\Omega^1_{X'/X}\). Moreover, \(j\) defines a section \(X\xrightarrow{j'}X'\), which is a regular immersion of codimension equal to the rank of \(\Omega^1_{X'/X}\) (EGA IV 17.10.4). If \(i'\) is the immersion deduced from \(i\) by the base change \(V'\longrightarrow V\), we have \(j=i'\circ j'\) and consequently (VII 1.7):</p>
+<div class="display-formula">\[(1.8.2)\qquad \operatorname{rang}(N_{V'/X'})=\operatorname{rang}(N_{V/X})+\operatorname{rang}(\Omega^1_{V'/V}).\]</div>
+<p>Comparing (1.8.1) and (1.8.2), we deduce the proposition.</p>
+<div class="thm thm-plain definition" id="VIII.1.9"><div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.9.</span></div><div class="thm-body"><p>The integer \(d_x\) of proposition 1.8 is called the virtual relative dimension of \(X\) over \(Y\) (or of \(f\)) at the point \(x\).</p></div></div>
+<p>The virtual relative dimension of \(X\) over \(Y\) is thus a locally constant function on \(X\), with integer values (positive or negative). If \(f\) is a smooth morphism of relative dimension \(n\), its virtual relative dimension is \(n\). If \(f\) is a regular immersion of codimension \(n\), its virtual relative dimension is \(-n\).</p>
+<div class="thm proposition" id="VIII.1.10"><div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.10.</span></div><div class="thm-body"><p>Let \(f:X\longrightarrow Y\) and \(g:Y\longrightarrow Z\) be two complete intersection morphisms, and let \(x\) be a point of \(X\). Then:</p>
+<div class="display-formula">\[\operatorname{dim.rel.virt.}_x(g\circ f)=\operatorname{dim.rel.virt.}_x(f)+\operatorname{dim.rel.virt.}_{f(x)}(g).\]</div></div></div>
+<p>This follows immediately from 1.9 and from the proof of 1.5.</p>
+<nav class="pager"><span><a href="VIII.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#VIII-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

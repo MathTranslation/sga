@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIII · 6. Essentially free morphisms, and representability of certain functors of the form \prod_{\mathrm{Y}/\mathrm{S}} \mathrm{Z}/\mathrm{Y} — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé VIII, 6. Essentially free morphisms, and representability of certain functors of the form \prod_{\mathrm{Y}/\mathrm{S}} \mathrm{Z}/\mathrm{Y}. Definition 6.1 Let f : X \to S be a morphism of preschemes. We say that f…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/VIII-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIII-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIII-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIII-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIII · 6. Essentially free morphisms, and representability of certain functors of the form \prod_{\mathrm{Y}/\mathrm{S}} \mathrm{Z}/\mathrm{Y} — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé VIII, 6. Essentially free morphisms, and representability of certain functors of the form \prod_{\mathrm{Y}/\mathrm{S}} \mathrm{Z}/\mathrm{Y}. Definition 6.1 Let f : X \to S be a morphism of preschemes. We say that f…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/VIII-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIII · 6. Essentially free morphisms, and representability of certain functors of the form \\prod_{\\mathrm{Y}/\\mathrm{S}} \\mathrm{Z}/\\mathrm{Y} — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/VIII-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/VIII-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé VIII</nav>
+<main>
+<h2 id="VIII.6">6. Essentially free morphisms, and representability of certain functors
+of the form \(\prod_{\mathrm{Y}/\mathrm{S}} \mathrm{Z}/\mathrm{Y}\)</h2>
+<p><sup class="footnote-ref"><a id="VIII-fn-s1ref" href="#VIII-fn-s1">*</a></sup></p>
+<p></p>
+<div class="thm thm-remark definition" id="VIII.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a morphism of preschemes. We say that \(f\) is
+<em>essentially free</em>, or that X is essentially free over S, if one can find
+a covering of S by affine open sets \(S_i\), for each i an \(S_i\)-prescheme \(S'_i\) <em>affine
+and faithfully flat</em> over \(S_i\), and a covering \((X'_{ij})_j\) of \(X'_i = X \times_S S'_i\) by affine open sets
+\(X'_{ij}\), such that for every \((i,j)\), the ring of \(X'_{ij}\) is a <em>free</em> module over the ring
+of \(S'_i\).<sup class="footnote-ref"><a id="VIII-fn22ref" href="#VIII-fn22">22</a></sup></p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>a) If X is essentially free over S, it is flat over S, the converse
+being true if S is artinian.</p>
+<p>b) If S is the spectrum of a field, every S-prescheme is essentially free over S.</p>
+<p>c) If X is essentially free over S, and if \(S' \to S\) is a base change morphism,
+then \(X' = X \times_S S'\) is essentially free over \(S'\). The converse is true if \(S' \to S\)
+is faithfully flat and quasi-compact.</p></div>
+</div>
+<p>The proof is immediate, using for the converse in a) the fact
+that a flat module over an artinian local ring is free.<sup class="footnote-ref"><a id="VIII-fn23ref" href="#VIII-fn23">23</a></sup></p>
+<div class="thm thm-plain proposition" id="VIII.6.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body"><p>Let H be a diagonalizable S-group prescheme (more generally,
+one that becomes diagonalizable by a suitable faithfully flat quasi-compact extension
+of every affine open subset of S, i.e. H is "of multiplicative type", cf. IX 1.1). Then H is
+essentially free over S.</p></div>
+</div>
+<p>Indeed, if H is diagonalizable, it is affine over S and defined by an algebra which is
+a free \(\mathscr{O}_S\)-module.</p>
+<p>The introduction of definition 6.1 is justified by the following</p>
+<div class="thm thm-plain theoreme" id="VIII.6.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body"><p>Let S be a prescheme, Z an essentially free S-prescheme, Y
+a closed subprescheme of Z. Consider the following functor<sup class="footnote-ref"><a id="VIII-fn24ref" href="#VIII-fn24">24</a></sup>
+\[
+\mathrm{F} = \prod_{\mathrm{Z}/\mathrm{S}} \mathrm{Y}/\mathrm{Z} : (\mathrm{Sch})^{\circ}_{/S} \longrightarrow (\mathrm{Ens}), \qquad
+\mathrm{F}(S') = \Gamma(\mathrm{Y}_{S'}/\mathrm{Z}_{S'}) =
+\begin{cases}
+\varnothing &amp; \text{if } \mathrm{Z}_{S'} \neq \mathrm{Y}_{S'}\,; \\
+\{\mathrm{id}_{\mathrm{Z}_{S'}}\} &amp; \text{if } \mathrm{Z}_{S'} = \mathrm{Y}_{S'}.
+\end{cases}
+\]
+This functor is representable by a closed subprescheme of S.<sup class="footnote-ref"><a id="VIII-fn25ref" href="#VIII-fn25">25</a></sup></p></div>
+</div>
+<p><sup class="footnote-ref"><a id="VIII-fn26ref" href="#VIII-fn26">26</a></sup> Note first that F is a sheaf for the (fpqc) topology: since \(\mathrm{F}(S') =
+\varnothing\) or \(\{\mathrm{pt}\}\) for every \(S'\), this reduces to checking that if \((S_i)\) is an open covering
+of S (resp. \(S' \to S\) a faithfully flat and quasi-compact morphism), and if each \(Y_{S_i} \to Z_{S_i}\)
+(resp. if \(Y_{S'} \to Z_{S'}\)) is an isomorphism, then the same holds for \(Y \to Z\); now this is clear
+(resp. follows from SGA 1, VIII 5.4 or EGA IV<sub>2</sub>, 2.7.1).</p>
+<p>Moreover, by SGA 1, VIII 2.1 and 5.5, faithfully flat and quasi-compact
+morphisms are of <em>effective descent</em> for the fibered category of closed immersion
+arrows. This allows us to restrict ourselves, with the notation of 6.1, to the case where \(S = S'_i\).</p>
+<p>Let then \((Z_j)\) be a covering of Z by affine open sets such that \(\mathscr{O}(Z_j)\) is
+a free module over \(A = \mathscr{O}(S)\), and let \(Y_j = Y \cap Z_j\) and \(F_j : (\mathrm{Sch})^{\circ}_{/S} \to (\mathrm{Ens})\) be the
+functor defined in terms of \((Z_j, Y_j)\) as F is in terms of \((Z,Y)\). It is a subfunctor
+of the final functor, and we obviously have \(F = \bigcap_j F_j\), which reduces us to
+proving that each \(F_j\) is representable by a closed subscheme \(T_j\) of S (for then
+F will be representable by the closed subscheme T which is the intersection of the \(T_j\)). We may therefore
+assume Z affine as well, \(Z = \mathrm{Spec}(B)\), where B is a free A-module. Let J be a
+subset of B defining the subscheme Y of Z, and let K be the ideal in A generated by
+the \(u_i(J) \subseteq A\), where the \(u_i : B \to A\) are the coordinate forms with respect to the chosen
+basis. One sees immediately that \(T = V(K) = \mathrm{Spec}(A/K)\) satisfies the required
+condition, which completes the proof.</p>
+<p id="VIII.6.5"><em>Examples 6.5.</em> — Let us give some important examples of functors which reduce to
+functors \(\prod_{Z/S} Y/Z\) of the type envisaged in 6.4 and for which it is useful in the
+sequel to have representability criteria. We denote by S a prescheme, and by X,
+Y, Z etc. preschemes over S.</p>
+<p>a) Suppose given an S-morphism</p>
+<p>(x)   \(q : X \longrightarrow \underline{\mathrm{Hom}}_S(Y,Z),\)</p>
+<p>("X acts on Y, with values in Z"), i.e. a morphism</p>
+<p>(xx)   \(r : X \underset{S}{\times} Y \longrightarrow Z.\)</p>
+<p>Consider a subprescheme \(Z'\) of Z, whence a monomorphism
+\[
+\underline{\mathrm{Hom}}_S(Y,Z') \longrightarrow \underline{\mathrm{Hom}}_S(Y,Z)
+\]
+which makes the first functor a subfunctor of the second; let \(X'\) be the inverse image of
+this subfunctor under (x); it is the subfunctor of X such that \(X'(T)\) is the set of
+\(x \in X(T)\) such that \(q(x) : Y_T \to Z_T\) factors through \(Z'_T\). This functor \(X'\) can be described
+as follows: set \(P = X \times_S Y\), let \(P'\) be the inverse image of \(Z'\) under
+\(r : P \to Z\); then we have an obvious isomorphism</p>
+<p>(xxx)   \(X' \simeq \prod_{P/X} P'/P.\)</p>
+<p>One therefore obtains: <em>if Y is essentially free over S and \(Z'\) is closed in Z, the subfunctor
+\(X'\) of X is representable by a closed subprescheme of X.</em></p>
+<p>b) Suppose given two ways of making X act on Y with values in Z, i.e. two
+morphisms
+\[
+q_1, q_2 : X \rightrightarrows \underline{\mathrm{Hom}}_S(Y,Z),
+\]
+and set \(X' = \mathrm{Ker}(q_1,q_2)\): this is the subfunctor of X such that \(X'(T)\) is the set
+of \(x \in X(T)\) such that the two morphisms \(q_1(x), q_2(x) : Y_T \rightrightarrows Z_T\) are equal. Now
+giving \(q_1, q_2\) is equivalent to giving a morphism
+\[
+q : X \longrightarrow \underline{\mathrm{Hom}}_S(Y, Z\underset{S}{\times}Z),
+\]
+or again, a morphism \(r : X \times_S Y \to Z \times_S Z\); then set \(U = Z \times_S Z\), let
+\(U'\) be the diagonal subprescheme of \(Z \times_S Z\); then \(X'\) is none other than the inverse image
+of the subfunctor \(\underline{\mathrm{Hom}}_S(Y,U') \to \underline{\mathrm{Hom}}_S(Y,U)\) under q, so it can be put in the
+form (xxx), with \(P = X \times_S Y\), and \(P'\) = the inverse image of the diagonal under r, i.e. the kernel
+of \(X \times_S Y \underset{r_2}{\overset{r_1}{\rightrightarrows}} Z\). We are therefore under the conditions of (a).</p>
+<p>Consequently one sees that: <em>if Y is essentially free over S and Z is separated over S, then
+the subfunctor \(X'\) of X is representable by a closed subprescheme of X.</em></p>
+<p>c) Suppose given a morphism \(q : X \to \underline{\mathrm{Hom}}_S(Y,Y)\), i.e. "X acts on Y".
+Let \(X'\) be the "kernel" of this morphism, i.e. the subfunctor \(X'\) of X such that \(X'(T)\)
+is the set of \(x \in X(T)\) such that \(q(x) : Y_T \to Y_T\) is the identity. This functor comes
+under b), as one sees by introducing a second homomorphism
+\[
+q' : X \longrightarrow \underline{\mathrm{Hom}}_S(Y,Y)
+\]
+"by making X act trivially on Y". Hence: <em>if Y is essentially free over S
+and separated over S, the kernel subfunctor of q is representable by a closed subprescheme
+of X.</em></p>
+<p>d) Under the conditions of c), consider the subfunctor \(Y'\) of Y "of invariants
+under X", so \(Y'(T)\) is the set of \(y \in Y(T)\) such that the corresponding morphism
+\(\overline{q}(y) : X_T \to Y_T\) is "the constant T-morphism with value y". Introducing \(q'\) as
+in c), and the homomorphisms corresponding to q and \(q'\):
+\[
+\overline{q}, \overline{q'} : Y \rightrightarrows \underline{\mathrm{Hom}}_S(X,Y),
+\]
+one sees that \(Y'\) is precisely \(\mathrm{Ker}(\overline{q},\overline{q'})\), and therefore again comes under b) (with
+the roles of X, Y reversed and \(Z = Y\)).</p>
+<p>Consequently, <em>if X is essentially free over S and Y separated over S, then the subfunctor
+\(Y'\) of Y of invariants under X is representable by a closed subprescheme of Y.</em></p>
+<p>e) Constructions of the type made explicit in the preceding examples are especially
+frequent in group theory. Thus, when G is an S-group prescheme
+acting on the S-prescheme X:
+\[
+q : G \longrightarrow \underline{\mathrm{Aut}}_S(X),
+\]
+the kernel of q ("the subgroup of G acting trivially") is a closed subscheme
+of G provided that X is essentially free and separated over S (example c)), and
+the subobject \(X^G\) of invariants is a closed subprescheme of X, provided that G is
+essentially free over S, and X separated over S<sup class="footnote-ref"><a id="VIII-fn27ref" href="#VIII-fn27">27</a></sup> (example d)).</p>
+<p>Let Y, Z be subpreschemes of X; consider the subfunctor \(\underline{\mathrm{Transp}}_G(Y,Z)\)
+of G ("transporter of Y into Z") whose points with values in a T over S are
+the \(g \in G(T)\) such that the corresponding automorphism of \(X_T\) satisfies \(g(Y_T) \subseteq Z_T\),
+i.e. induces a morphism \(Y_T \to X_T\) factoring through \(Y_T \to Z_T\). Hence: <em>if Y is
+essentially free over S, and Z closed in X, then \(\underline{\mathrm{Transp}}_G(Y,Z)\) is a closed
+subprescheme of G</em> (example a)).</p>
+<p>One may also consider the <em>strict transporter</em> of Y into Z,<sup class="footnote-ref"><a id="VIII-fn28ref" href="#VIII-fn28">28</a></sup> whose points with
+values in a T over S are the \(g \in G(T)\) such that \(g(Y_T) = Z_T\), which is none other than
+\(\underline{\mathrm{Transp}}_G(Y,Z) \cap \sigma(\underline{\mathrm{Transp}}_G(Z,Y))\), where \(\sigma\) is the symmetry of G. Consequently, <em>if Y and Z
+are essentially free over S and closed in X, the strict transporter of Y into Z
+is a closed subprescheme of G.</em></p>
+<p>An important case is that where \(X = G\), with G acting on itself by inner
+automorphisms. If H is a subprescheme of G, the strict transporter of H into H is
+also called the <em>normalizer</em> of H in G, and denoted \(\underline{\mathrm{Norm}}_G H\). Hence: <em>if H is a
+closed subgroup prescheme of G, essentially free over S, then \(\underline{\mathrm{Norm}}_G H\)
+is representable by a closed subgroup prescheme of G.</em></p>
+<p>Finally, let Z be a subprescheme of G; then its <em>centralizer</em> \(\underline{\mathrm{Centr}}_G(Z)\) in G
+is the subgroup functor of G defined by the procedure of d), when one considers
+that "Z acts on G" by the operations induced by those of G; hence if Z is
+essentially free over S and G is separated over S, \(\underline{\mathrm{Centr}}_G(Z)\) is a closed subgroup
+prescheme of G. In particular, if G is essentially free and separated over
+S, then the center C of G, which is none other than \(\underline{\mathrm{Centr}}_G(G)\), is a closed subgroup
+prescheme of G.</p>
+<p>When S is the spectrum of a field, 6.3 b) shows that in examples a) through e)
+above, the "essentially free" conditions are automatically satisfied; only
+separation conditions remain. Recalling that a group prescheme
+over a field is necessarily separated, one finds for example:</p>
+<div class="thm thm-plain corollaire" id="VIII.6.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p><sup class="footnote-ref"><a id="VIII-fn29ref" href="#VIII-fn29">29</a></sup> Let G be a group prescheme over a field k. Then:</p>
+<p>– For every subprescheme Z of G, the centralizer of Z in G is a closed
+subgroup prescheme of G; this is in particular the case for the center \(\underline{\mathrm{Centr}}_G(G)\)
+of G.</p>
+<p>– More generally, if \(u,v : X \to G\) are morphisms of preschemes,
+\(\underline{\mathrm{Transp}}_G(u,v)\) is representable by a closed subprescheme of G.</p>
+<p>– For two subpreschemes Y, Z of G, with Z closed, \(\underline{\mathrm{Transp}}_G(Y,Z)\) is a
+closed subprescheme of G. If Y is also closed, the same conclusion holds for
+\(\underline{\mathrm{Transpstr}}_G(Y,Z)\).</p>
+<p>– For every subgroup prescheme<sup class="footnote-ref"><a id="VIII-fn30ref" href="#VIII-fn30">30</a></sup> H of G, the normalizer \(\underline{\mathrm{Norm}}_G(H)\)
+is a closed subgroup scheme of G.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="VIII.6.8">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body"><p><sup class="footnote-ref"><a id="VIII-fn31ref" href="#VIII-fn31">31</a></sup> Let A be a commutative ring, M an A-module, \(M^{\vee} =
+\mathrm{Hom}_A(M,A)\); equip the A-module \(\mathrm{End}_A(M)\) with the topology of discrete pointwise
+convergence, that is, a base of neighborhoods of 0 is formed by the following sub-A-modules,
+where \(n \in \mathbb{N}\) and \(m_1,\ldots,m_n \in M\):
+\[
+K(m_1,\ldots,m_n) = \{u \in \mathrm{End}_A(M) \mid u(m_i) = 0 \text{ for } i=1,\ldots,n\}.
+\]
+We say that M is a <em>quasi-free</em> A-module if the image of the canonical morphism
+\(\Theta : M\otimes_A M^{\vee} \to \mathrm{End}_A(M)\) contains \(\mathrm{id}_M\) in its closure, that is, if the following
+condition is satisfied:</p>
+<p>(*)   for all \(m_1,\ldots,m_n \in M\), there exist \(x_1,\ldots,x_r \in M\) and \(f_1,\ldots,f_r \in M^{\vee}\)
+such that \(m_i = \Theta\bigl(\sum_{s=1}^r x_s \otimes f_s\bigr)(m_i) = \sum_{s=1}^r f_s(m_i)\, x_s\) for \(i = 1,\ldots,n\).</p>
+<p>(In this case, \(\mathrm{Im}\,\Theta\) is dense in \(\mathrm{End}_A(M)\) since for every \(u \in \mathrm{End}_A(M)\), we have
+\(u(m_i) = \sum_{s=1}^r f_s(m_i)\, u(x_s) = \Theta\bigl(\sum_{s=1}^r u(x_s)\otimes f_s\bigr)(m_i)\).)</p>
+<p>Note first that this property is stable under base change. Indeed,
+let \(\varphi : A \to A'\) be a ring morphism, \(M' = M \otimes_A A'\), and \(m'_1,\ldots,m'_n \in M'\);
+then \(m'_i = \sum_j m_{ij}\otimes b_{ij}\) (\(m_{ij}\in M,\ b_{ij}\in A'\)); by hypothesis, there exist \(x_1,\ldots,x_r\in M\)
+and \(f_1,\ldots,f_r \in \mathrm{Hom}_A(M,A)\) such that \(m_{ij} = \sum_s x_s f_s(m_{ij})\) for all \(i,j\). Denote by
+\(\varphi\circ f_s\) the image of \(f_s\) in \(\mathrm{Hom}_A(M,A') = \mathrm{Hom}_{A'}(M',A')\); then for every \(i=1,\ldots,n\)
+we have:
+\[
+\Bigl(\sum_s x_s\otimes \varphi\circ f_s\Bigr)(m'_i) = \sum_{s,j} x_s\otimes\varphi(f_s(m_{ij}))\,b_{ij}
+= \sum_j \Bigl(\sum_s x_s f_s(m_{ij})\Bigr)\otimes b_{ij} = m'_i,
+\]
+which proves that \(M'\) is quasi-free over \(A'\).</p>
+<p>Note also that every projective A-module P is quasi-free (there exist A-morphisms
+\(A^{(\mathrm{I})} \xrightarrow{\ \pi\ } P \xrightarrow{\ \tau\ } A^{(\mathrm{I})}\) such that \(\pi\circ\tau = \mathrm{id}_P\); denote by \((e_i)\) the canonical basis
+of \(A^{(\mathrm{I})}\) and by \(f_i\) the linear form \(e_i^*\circ\tau\) on P; if \(m_1,\ldots,m_n\in P\), there exists a finite subset
+J of I such that \(m_k = \sum_{i\in J} f_i(m_k)\,\pi(e_i)\) for \(k=1,\ldots,n\)).</p>
+<p>Then, theorem 6.4 remains valid if in the statement of definition 6.1
+the word "free" is replaced by "projective" or, more generally, by "quasi-free". Indeed,
+proceeding as in the proof of 6.4, we are reduced to proving the following</p></div>
+</div>
+<div class="thm thm-plain lemme" id="VIII.6.8.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.8.1</span></div>
+  <div class="thm-body"><p>Let M be a quasi-free A-module, N a submodule, F the covariant
+functor \((\text{A-algebras}) \to (\mathrm{Ens})\) such that \(\mathrm{F}(B) = \{\mathrm{pt}\}\) if \(M_B = (M/N)_B\), and
+\(\mathrm{F}(B) = \varnothing\) otherwise. Then there exists an ideal K of A such that \(\mathrm{F}(B) = \{\mathrm{pt}\}\) if and
+only if the morphism \(A \to B\) factors through A/K, i.e. we have an isomorphism
+functorial in B:
+\[
+\mathrm{F}(B) \simeq \mathrm{Hom}_{\text{A-alg.}}(A/K, B).
+\]</p></div>
+</div>
+<p><em>Proof.</em> Let \((n_j)\) be a system of generators of N, and let \(F_j\) be the subfunctor
+of the final functor \(\underline{e}\) (\(\underline{e}(B) = \{\mathrm{pt}\}\) for every B) corresponding to the submodule \(An_j\).
+We have \(F(B) = \{\mathrm{pt}\}\) if and only if the image of each \(n_j\) in \(M_B\) is zero, so F
+is the intersection of the functors \(F_j\). This reduces us to the case where N is generated by a single
+element n.</p>
+<p>Let \(\varphi : A \to B\) be an A-algebra; if the image \(n\otimes 1\) of n in \(M_B\) is zero, then for
+every \(f \in M^{\vee} = \mathrm{Hom}_A(M,A)\) we have \(0 = f(n)\otimes 1 = \varphi(f(n))\). On the other hand, since M is
+quasi-free, there exist \(x_1,\ldots,x_r\in M\) and \(f_1,\ldots,f_r\in M^{\vee}\) such that \(n = \sum_s f_s(n)\,x_s\), whence
+\(n\otimes 1 = \sum_s x_s\otimes\varphi(f_s(n))\). It follows that \(n\otimes 1 = 0\) if and only if \(\varphi\) factors
+through A/K, where K is the ideal generated by the \(f_s(n)\) for \(s=1,\ldots,r\). This proves the
+lemma.</p>
+<section id="footnotes"><ol><li id="VIII-fn22"><p>N.D.E.: One may replace "free" by "projective", cf. 6.8 below. On the other hand, this
+notion should be compared with that of a flat and pure S-prescheme, introduced and developed in [RG71];
+see in particular loc. cit., part 1, 3.3.12 and part 2, 3.1.4.1. </p> <a class="backref" href="#VIII-fn22ref">↩</a></li><li id="VIII-fn23"><p>N.D.E.: Indeed, let \((A,\mathfrak{m})\) be an artinian local ring, k its residue field, M an
+arbitrary A-module, \((x_i)_{i\in I}\) elements of M whose images form a basis of M/\(\mathfrak{m}\)M
+over k. Let F be the free A-module with basis \((e_i)_{i\in I}\), and \(\varphi : F \to M\) the A-morphism defined by
+\(\varphi(e_i) = x_i\). Then \(Q = \mathrm{Coker}\,\varphi\) satisfies \(Q = \mathfrak{m}Q\), whence, since \(\mathfrak{m}\) is nilpotent, \(Q=0\).
+Suppose moreover M flat over A; then \(K = \mathrm{Ker}\,\varphi\) satisfies \(K\otimes_A k = 0\), i.e. \(K = \mathfrak{m}K\), whence
+\(K=0\). </p> <a class="backref" href="#VIII-fn23ref">↩</a></li><li id="VIII-fn24"><p>N.D.E.: cf. II.1, where this functor is denoted \(\prod_{Z/S} Y\). </p> <a class="backref" href="#VIII-fn24ref">↩</a></li><li id="VIII-fn25"><p>N.D.E.: Z has been corrected to S. </p> <a class="backref" href="#VIII-fn25ref">↩</a></li><li id="VIII-fn26"><p>N.D.E.: The original has been expanded in what follows; see also 1.7.3. </p> <a class="backref" href="#VIII-fn26ref">↩</a></li><li id="VIII-fn27"><p>N.D.E.: \(S_X\) has been corrected to S. </p> <a class="backref" href="#VIII-fn27ref">↩</a></li><li id="VIII-fn28"><p>N.D.E.: denoted \(\underline{\mathrm{Transpstr}}_G(Y,Z)\). </p> <a class="backref" href="#VIII-fn28ref">↩</a></li><li id="VIII-fn29"><p>N.D.E.: The numbering of the original has been retained: there is no 6.6. </p> <a class="backref" href="#VIII-fn29ref">↩</a></li><li id="VIII-fn30"><p>N.D.E.: Indeed, over a field k, every subgroup prescheme of G is closed, cf. VI<sub>A</sub>,
+0.6.1. </p> <a class="backref" href="#VIII-fn30ref">↩</a></li><li id="VIII-fn31"><p>N.D.E.: The original has been expanded in what follows; in particular lemma 6.8.1 has been added. </p> <a class="backref" href="#VIII-fn31ref">↩</a></li><li id="VIII-fn-s1"><p>The present section is independent of the theory of diagonalizable groups; its natural place
+would be in VI<sub>B</sub>. </p> <a class="backref" href="#VIII-fn-s1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VIII-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIII-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

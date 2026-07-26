@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé 0 · Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern — SGA 6</title>
+<meta name="description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé 0, Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern. Dans tout ce chapitre, on suppose fixé un corps de base k qu&#x27;on supposera algébriquement clos,…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/0-app-II.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé 0 · Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern — SGA 6">
+<meta property="og:description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé 0, Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern. Dans tout ce chapitre, on suppose fixé un corps de base k qu&#x27;on supposera algébriquement clos,…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé 0 · Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern — SGA 6","url":"https://grothendiecksga.com/read/sga6/fr/0-app-II.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 6 — Théorie des intersections et théorème de Riemann-Roch","url":"https://grothendiecksga.com/read/sga6/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 6</a> › Exposé 0</nav>
+<main>
+<h2 id="0.app.II">Chapitre II. Classes de faisceaux algébriques cohérents et classes de Chern</h2>
+<h3 id="0.app.II.1">§ 1. La théorie de Chow</h3>
+<p>Dans tout ce chapitre, on suppose fixé un <u>corps de base \(k\)</u> qu'on
+supposera algébriquement clos, pour simplifier. Une grande partie de ce
+qui va suivre, et peut-être tout, est cependant valable sans cette res­triction.
+Les espaces algébriques et les applications régulières considérés
+seront définis sur \(k\).</p>
+<p>Un espace algébrique est dit <u>quasi-projectif</u> s'il est isomorphe à
+une partie localement fermée d'un espace projectif.</p>
+<p>Soit \(X\) une variété non singulière quasi-projective connexe de dimen­sion
+\(n\). On désigne par \(A(X)\) et l'on appelle <u>anneau de Chow</u> de \(X\) l'anneau
+gradué des classes de cycles sur \(X\) à équivalence rationnelle près. (\(A^i(X)\)
+étant formé des classes de cycles de dimension \(n - i\)). Le fait que \(A(X)\)
+soit bien un anneau gradué résulte du théorème suivant de Chow :</p>
+<div class="thm thm-plain theorem" id="0.app.2.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.1</span><sup class="footnote-ref"><a id="0-fn10ref" href="#0-fn10">(∗)</a></sup></div>
+  <div class="thm-body"><p>Tout cycle sur \(X\) est rationnellement équivalent à un cycle
+  non singulier. Etant donnés des éléments de \(A^i(X)\) et \(A^j(X)\), on peut
+  trouver des représentants non singuliers de ces éléments, soient
+  \(Y^{n-i}\) et \(Z^{n-j}\), qui se coupent partout transversalement.</p></div>
+</div>
+<p>(Un cycle est dit non singulier si ses composantes sont des sous-variétés
+non singulières. On dit que deux cycles se coupent partout transversalement
+si toute composante de l'un coupe partout transversalement toute compo­sante
+de l'autre, i.e. si les deux variétés sécantes sont non singulières
+aux points d'intersections et si leurs variétés tangentes y sont en
+position générale ...)</p>
+<p>Soit \(f\) un morphisme (i.e. une application régulière) de \(X\) dans \(Y\)
+(\(X\) et \(Y\) étant quasi-projectives et non singulières), alors \(f\) définit
+(en utilisant le théorème précédent) un homomorphisme d'anneaux gradués :
+\[f^* \colon A(Y) \to A(X) \tag{2.1}\]
+(<u>image réciproque de classes de cycles</u>). Ainsi \(A(X)\) devient un foncteur
+contravariant en \(X\).</p>
+<p>Soit \(f\) un morphisme <u>propre</u> de \(X^n\) dans \(Y^m\) (i.e. dans la terminologie
+de Weil, le graphe de \(f\) est complet au-dessus de \(Y\), cf \([3]\)). Alors \(f\)
+définit aussi un homomorphisme additif
+\[f_* \colon A(X^n) \to A(Y^m) \tag{2.2}\]
+conservant la dimension des cycles, donc augmentant le degré de \(m - n\).</p>
+<p>Ainsi, relativement aux morphismes propres, et faisant abstraction des
+structures multiplicatives et des graduations, \(A(X)\) est un foncteur cova­riant
+en \(X\). Notons la formule classique
+\[f_*(x.f^*(y)) = f_*(x).y . \tag{2.3}\]</p>
+<p>Nous utiliserons aussi la théorie de Chow des classes de Chern. Elle
+consiste à attacher, à tout fibré vectoriel \(E\) sur \(X\) (toujours supposée
+quasi-projective non singulière) des <u>classes de Chern</u> \(C^i(E) \in A^i(X)\),
+(\(i \geq 1\)), de façon à satisfaire aux conditions suivantes ; on pose \(C^0(E) = 1\)
+et
+\[\tilde{C}(E) = \left[\operatorname{rang} E, \sum_{i \geq 0} C^i(E)\right] \in \tilde{A}(X) \tag{2.4}\]
+(voir chapitre I, § 3 pour la définition de \(\tilde{A}(X)\)). Les conditions à vé­rifier
+par une théorie des classes de Chern s'expriment alors ainsi :
+\[\tilde{C}(E) = \tilde{C}(E') + \tilde{C}(E'') \tag{2.5}\]
+si le fibré vectoriel \(E\) est extension de \(E'\) par \(E''\) (si l'on pose
+\(C(E) = \sum_{i \geq 0} C^i(E)\), cette condition s'exprime \(C(E) = C(E').C(E'')\)). La for­mule
+(2.5) permet d'étendre \(\tilde{C}\) en un homomorphisme additif de \(K(\xi(X))\)
+(cf. Chap. I, § 2, exemple 2) dans \(\tilde{A}(X)\) :
+\[\tilde{C} \colon K(\xi(X)) \to \tilde{A}(X) , \tag{2.6}\]
+et l'on veut que \(\tilde{C}\) soit un <u>\(\lambda\)-homomorphisme de \(\lambda\)-anneaux</u> ; cette dernière
+condition s'écrit aussi
+\[\tilde{C}(E \otimes F) = \tilde{C}(E) \tilde{C}(F) \qquad \tilde{C}(\wedge^i E) = \lambda^i \tilde{C}(E) , \tag{2.7}\]
+pour deux fibrés vectoriels \(E\) et \(F\) (bien entendu, \(\tilde{C}\) est automatiquement
+compatible avec les augmentations). Soient \(D\) un diviseur sur \(X\) et \(L(D)\)
+le fibré vectoriel qu'il définit ; on veut
+\[C^1(L(D)) = \ell(D) \qquad C^i(L(D)) = 0 \quad (i \geq 1) \tag{2.8}\]
+(où pour un cycle quelconque \(Z\), on note \(\ell(Z)\) sa classe dans \(A(X)\)). Enfin,
+on impose que les \(C^i\) soient <u>fonctoriels</u>, i.e. que si \(f\) est un morphisme
+de \(X\) dans \(Y\) et \(E\) un fibré vectoriel sur \(Y\), on ait
+\[C^i(f^!(E)) = f^*(C^i(E)) , \tag{2.9}\]
+où \(f^!(E)\) est l'image inverse de \(E\) sur \(X\). On peut aussi écrire (2.9) sous
+la forme suivante : la notion d'image inverse de fibré définit un \(\lambda\)-homo­morphisme
+de \(\lambda\)-anneaux augmentés<sup class="footnote-ref"><a id="0-fn11ref" href="#0-fn11">(∗)</a></sup>
+\[f^! \colon K(Y) \to K(X) \tag{2.10}\]
+(on écrit ici \(K(X)\) au lieu de \(K(\xi(X))\)), et (2.9) signifie qu'on a commuta­tivité
+dans le diagramme :
+\[\xymatrix@C=3em@R=2.5em{
+K(Y) \ar[r]^{f^!} \ar[d]_{\tilde{C}_Y} &amp; K(X) \ar[d]^{\tilde{C}_X} \\
+A(Y) \ar[r]_{f^*} &amp; A(X)
+}\]
+(on a mis en indice au symbole \(\tilde{C}\) l'espace sur lequel on le considère.)</p>
+<div class="thm thm-plain theorem" id="0.app.2.2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Il existe une théorie des classes de Chern satisfaisant
+  aux conditions (2.5), (2.7), (2.8) et (2.9).</p></div>
+</div>
+<p>Nous admettrons aussi la proposition suivante :</p>
+<div class="thm thm-plain proposition" id="0.app.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Soit \(Y\) une partie fermée de \(X\) et soit \(U\) son complémen­taire ;
+  si \(x\) est un élément de \(A(X)\) qui induit \(0\) sur \(U\), il existe un
+  représentant de \(x\) qui soit un cycle porté par \(Y\).</p></div>
+</div>
+<div class="thm thm-plain corollary" id="0.app.2.3.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Soit \(p = \dim X - \dim Y\). Alors, si \(i &lt; p\), l'homomorphisme
+  \(A^i(X) \to A^i(U)\) est bijectif. Tout élément du noyau de \(A^p(X) \to A^p(U)\)
+  est combinaisons linéaire de composantes de dimension \(n - p\) de \(Y\) (donc
+  est proportionnel à \(\ell(Y)\) si \(Y\) est irréductible)</p></div>
+</div>
+<h3 id="0.app.II.2">§ 2. Définition des classes de Chern des faisceaux algébriques cohérents</h3>
+<p>Soit \(\mathcal{C}\) une catégorie abélienne, et soit \(\mathcal{C}_o\) une sous-classe de \(\mathcal{C}\).
+On désigne par \(K(\mathcal{C}_o)\) le groupe quotient du groupe libre engendré par les
+classes (à isomorphisme près) d'éléments de \(\mathcal{C}_o\), par le sous-groupe engen­dré
+par les éléments de la forme \((E) - (E') - (E'')\), où \(E\) est une <u>extension</u>
+de \(E'\) par \(E''\) (\(E,E',E'' \in \mathcal{C}_o\)). On doit supposer que les classes d'éléments de
+\(\mathcal{C}_o\) pour la relation d'isomorphisme forment un ensemble. On désigne par
+\(\gamma_{\mathcal{C}_o}(E)\) la classe d'un \(E \in \mathcal{C}_o\) dans \(K(\mathcal{C}_o)\) et l'on omet l'indice \(\mathcal{C}_o\) quand
+il n'y a pas de risque de confusion. Le groupe \(K(\mathcal{C}_o)\) est solution d'un
+<u>problème universel</u> relatif aux fonctions \(E \to f(E)\) définies sur \(\mathcal{C}_o\), à
+valeurs dans un groupe abélien arbitraire \(A\), et qui sont <u>additives</u> en ce
+sens que \(f(E) = f(E') + f(E'')\) chaque fois que \(E\) est extension de \(E'\) par \(E''\).</p>
+<p>Soient \(F\) un foncteur additif de \(\mathcal{C}\) dans \(\mathcal{C}'\) et \(\mathcal{C}_o'\) une sous-classe de
+\(\mathcal{C}'\) satisfaisant à la même condition que \(\mathcal{C}_o\), tels que pour tout \(A \in \mathcal{C}_o\),
+les \(R^q F(A)\) soient dans \(\mathcal{C}_o'\) et nuls pour \(q\) assez grand (on suppose que dans \(\mathcal{C}\)
+existent des résolutions injectives, de sorte que les foncteurs dérivés
+\(R^q F\) de \(F\) existent) ; alors \(F\) définit un homomorphisme de \(K(\mathcal{C}_o)\) dans \(K(\mathcal{C}_o')\),
+noté encore \(F\), par la formule
+\[F(\gamma_{\mathcal{C}_o}(E)) = \sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o'}(R^i F(E)) \tag{2.11}\]
+Plus généralement, si on a un foncteur cohomologique \((F^i)\) de \(\mathcal{C}\) dans \(\mathcal{C}'\)
+tel que pour tout \(E \in \mathcal{C}_o\) les \(F^i(E)\) soient dans \(\mathcal{C}_o'\) et nuls sauf un nombre
+fini, on en déduit un homomorphisme de \(K(\mathcal{C}_o)\) dans \(K(\mathcal{C}_o')\). Ces remarques
+s'étendent aux multifoncteurs ; de plus, les suites spectrales "classiques"
+donnent des propriétés de transitivité que nous n'expliciterons pas.</p>
+<p>En particulier, si \(F\) est un foncteur exact, la formule (2.11) se
+simplifie :
+\[F(\gamma_{\mathcal{C}_o}(E)) = \gamma_{\mathcal{C}_o'}(F(E)) . \tag{2.11 bis}\]
+Ceci s'applique en particulier si \(\mathcal{C} = \mathcal{C}'\), si \(F\) est le foncteur identique
+et si \(\mathcal{C}_o \subset \mathcal{C}_o'\) : on a un homomorphisme canonique de \(K(\mathcal{C}_o)\) dans \(K(\mathcal{C}_o')\).</p>
+<div class="thm thm-plain theorem" id="0.app.2.3bis">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Soient \(\mathcal{C}\) une catégorie abélienne et \(\mathcal{C}_o \subset \mathcal{C}_1\) deux sous-classes
+  telles que les classes (à isomorphisme près) d'objets de \(\mathcal{C}_1\) forment un
+  ensemble. On suppose les conditions suivantes satisfaites</p>
+  <p>(i) Pour toute suite exacte \(0 \to A' \to A \to A'' \to 0\) dans \(\mathcal{C}\) telle
+  que \(A\) et \(A''\) soient dans \(\mathcal{C}_o\) (resp. \(\mathcal{C}_1\)), on a \(A' \in \mathcal{C}_o\) (resp. \(A' \in \mathcal{C}_1\)).</p>
+  <p>(ii) Soient \(u \colon A \to B\) et \(v \colon C \to B\) avec \(A, B, C \in \mathcal{C}_1\) et \(u\) surjectif ;
+  alors il existe \(L \in \mathcal{C}_o\) et des homomorphismes \(u' \colon L \to C\) et \(v' \colon L \to A\)
+  tels que \(u'\) soit surjectif et \(vu' = uv'\) .</p>
+  <p>(iii) Pour tout \(A \in \mathcal{C}_1\), il existe un entier \(d = d(A)\) tel que pour
+  toute résolution gauche \(L\) de \(A\) par des objets de \(\mathcal{C}_o\), on ait \(Z_d(L) \in \mathcal{C}_o\)
+  (\(Z_d\) désigne les cycles de dimension \(d\)).</p>
+  <p>Dans ces conditions, l'homomorphisme canonique de \(K(\mathcal{C}_o)\) dans \(K(\mathcal{C}_1)\)
+  est un isomorphisme.</p></div>
+</div>
+<p><u>Principe de la démonstration</u> : soit \(A \in \mathcal{C}_1\) ; il existe en vertu de
+(ii) et (iii) une résolution finie \(L\) de \(A\) par des objets de \(\mathcal{C}_o\) ; posons
+alors \(f(A) = \sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o}(L^i)\). On montre que l'élément de \(K(\mathcal{C}_o)\) ainsi cons­truit
+ne dépend pas de la résolution \(L\) choisie : si on a une deuxième réso­lution
+\(L'\), on "coiffe" \(L\) et \(L'\) par une troisième résolution \(L''\), avec des
+homomorphismes <u>surjectifs</u> de \(L''\) dans \(L\) et \(L'\) (ce qui est possible grâce
+à (i) et (ii) ; on est alors ramené à prouver \(\mathrm{E}_{\mathcal{C}_o}(L) = \mathrm{E}_{\mathcal{C}_o}(L'')\). Or la
+différence des deux est \(\mathrm{E}_{\mathcal{C}_o}(N)\) où \(N\) est le noyau de l'homomorphisme sur­jectif
+de \(L''\) sur \(L\), noyau qui est dans \(\mathcal{C}_o\) d'après (i). Or \(N\) est un complexe
+acyclique en toutes dimensions, d'où \(\mathrm{E}_{\mathcal{C}_o}(N) = 0\), d'où la conclusion (N.B.
+\(\mathrm{E}_{\mathcal{C}_o}(L)\), pour un complexe fini à valeurs dans \(\mathcal{C}_o\), désigne la caractéristique
+d'Euler-Poincaré \(\sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o}(L^i)\) de \(L\)).</p>
+<p>On prouve de façon analogue que la fonction \(f \colon \mathcal{C}_1 \to K(\mathcal{C}_o)\) ainsi
+construite est <u>additive</u>, donc définit un homomorphisme de \(K(\mathcal{C}_1)\) dans \(K(\mathcal{C}_o)\),
+et il est immédiat que cet homomorphisme est inverse de l'homomorphisme
+canonique de \(K(\mathcal{C}_o)\) dans \(K(\mathcal{C}_1)\). cqfd.</p>
+<p><u>Remarque</u> : Pour vérifier (ii), il suffit de vérifier que \(\mathcal{C}_1\) est contenu
+dans une sous-classe \(\mathcal{C}_2\) de \(\mathcal{C}\) satisfaisant aux deux conditions</p>
+<p>(ii a) Tout \(A \in \mathcal{C}_2\) est isomorphe à un quotient d'un \(L \in \mathcal{C}_o\) .</p>
+<p>(ii b) Si \(u \colon A \to B\), avec \(A,B \in \mathcal{C}_2\), alors \(\operatorname{Ker} u \in \mathcal{C}_2\) .</p>
+<div class="thm thm-plain corollary" id="0.app.2.3bis.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Soit \(X\) un espace algébrique quasi-projectif. Soient \(\mathscr{F}(X)\)
+  la catégorie des faisceaux algébriques cohérents sur \(X\), \(\xi(X)\) la catégorie
+  des faisceaux algébriques cohérents localement libres (équivalente à la
+  catégorie des fibrés vectoriels sur \(X\)), \(\mathscr{F}_o(X)\) la catégorie des faisceaux
+  algébriques cohérents \(F\) tels que pour tout \(x \in X\), \(F_x\) soit un \(\mathcal{O}_x\)-module
+  de dimension cohomologique finie (on a donc \(\xi(X) \subset \mathscr{F}_o(X) \subset \mathscr{F}(X)\)). Alors
+  l'homomorphisme canonique
+  \[K(\xi(X)) \to K(\mathscr{F}_o(X)) \tag{2.12}\]
+  est un isomorphisme.</p></div>
+</div>
+<p>On va vérifier les conditions du théorème 2.3. Les conditions (i) et
+(iii) résultent de la définition de la dimension cohomologique et du fait
+qu'un module projectif de type fini sur l'anneau local noethérien \(\mathcal{O}_x\) est
+libre. Pour vérifier (ii), on va démontrer que \(\mathcal{C} = \mathscr{F}(X)\) satisfait aux
+conditions (ii a) et (ii b) de la remarque. La deuxième est triviale ;
+il reste donc à prouver le résultat suivant :</p>
+<div class="thm thm-plain proposition" id="0.app.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.4</span> (Serre)</div>
+  <div class="thm-body"><p>Soit \(X\) un espace algébrique quasi-projectif. Alors
+  tout faisceau algébrique cohérent sur \(X\) est isomorphe au quotient d'un
+  faisceau algébrique localement libre.</p></div>
+</div>
+<p>Cette proposition est vraie si \(X\) est une partie fermée de l'espace
+projectif en vertu de \([2]\), puisque, pour \(n\) assez grand, \(F(n)\) est engendré
+par ses sections, ce qui signifie que \(F\) est un quotient d'un \(\mathcal{O}(-n)^k\). Dans le
+cas général, \(X\) est une partie ouverte d'une partie fermée d'un espace
+projectif, et il suffit d'utiliser le résultat suivant (dû à Cartier et
+Serre dans des cas particuliers) :</p>
+<div class="thm thm-plain proposition" id="0.app.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Soit \(F\) un faisceau algébrique cohérent sur une partie
+  ouverte \(U\) d'un espace algébrique \(X\). Alors \(F\) est isomorphe à la restriction
+  d'un faisceau algébrique cohérent sur \(X\).</p></div>
+</div>
+<p>En zornifiant sur les ouverts contenant \(U\) sur lesquels on peut pro­longer
+\(F\), on est ramené au cas où \(X\) est affine. Soit \(\bar{F}\) le faisceau algé­brique
+sur \(X\) dont les sections sur un ouvert \(V\) sont les sections de \(F\) sur
+\(U \cap V\). On constate facilement que \(\bar{F}\) est <u>quasi-cohérent</u> (i.e. défini sur
+tout ouvert affine \(V\) — donc ici sur \(X\) tout entier — par un module, de type
+fini ou non, sur l'anneau de coordonnées de l'ouvert en question). C'est
+immédiat si \(U\) est lui-même affine, car \(\bar{F}\) est alors défini sur l'ouvert \(V\)
+par \(\Gamma(U \cap V,F)\) considéré comme module sur \(\Gamma(V,\mathcal{O}_X)\). Dans le cas général,
+\(U\) est réunion finie d'ouverts affines \(U_i\), donc \(\bar{F}\) le noyau d'un homomor­phisme
+évident de faisceaux quasi-cohérents :
+\[\sum_i \bar{F}\,|\,U_i \to \sum_{i,j} \bar{F}\,|\,U_i \cap U_j\]
+donc est lui-même quasi-cohérent. Comme \(X\) est supposé affine, \(\bar{F}\) est donc
+engendré par ses sections. Comme \(\bar{F}\,|\,U = F\) est cohérent, il existe un
+nombre fini de sections de \(\bar{F}\) qui engendrent \(\bar{F}\,|\,U\). Ces sections engendrent
+un sous-faisceau cohérent de \(\bar{F}\), dont la restriction à \(U\) est isomorphe à \(F\).
+cqfd.</p>
+<p>Supposons maintenant \(X\) quasi-projective <u>non singulière</u>. Alors, en
+vertu du théorème des syzygies, on a, avec les notations du corollaire au
+théorème 2.3, \(\mathscr{F}_o(X) = \mathscr{F}(X)\). Dans ce cas, on a donc :
+\[K(\xi(X)) = K(\mathscr{F}(X)) . \tag{2.13}\]
+On peut exprimer ainsi cet isomorphisme :</p>
+<div class="thm thm-plain corollary" id="0.app.2.3bis.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2 au théorème 2.3</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété quasi-projective non singu­lière.
+  Pour tout groupe abélien \(A\), il y a correspondance biunivoque entre
+  les fonctions additives \(f\) de fibrés vectoriels sur \(X\), à valeurs dans \(A\), et
+  les fonctions additives \(g\) de faisceaux algébriques cohérents sur \(X\), à
+  valeurs dans \(A\). A toute \(f\) correspond l'unique \(g\) telle que l'on ait :
+  \[f(E) = g(\mathcal{O}_X(E)) \tag{2.14}\]
+  pour tout fibré vectoriel \(E\) sur \(X\), en notant \(\mathcal{O}_X(E)\) le faisceau des germes
+  de sections régulières de \(E\) sur \(X\).</p></div>
+</div>
+<p>Pour calculer \(g(F)\) pour un faisceau algébrique cohérent quelconque,
+on considère une résolution finie de \(F\) par des faisceaux de la forme \(\mathcal{O}_X(E_i)\),
+et l'on a alors :
+\[g(F) = \sum_{i \geq 0} (-1)^i f(E_i) . \tag{2.14 bis}\]
+En particulier, si \(X\) est connexe, on a envisagé au § 1 une fonction
+additive \(\tilde{C}(E)\) du fibré vectoriel \(E\), à valeurs dans le groupe \(\tilde{A} = \tilde{A}(X)\). On
+en déduit une fonction additive de faisceaux cohérents, soit \(\tilde{C}(F)\), et en
+passant aux composantes, des fonctions \(F \to C^i(F) \in A^i(X)\). Les \(C^i(F)\) sont
+appelées les <u>classes de Chern du faisceau cohérent</u> \(F\) ; elles se calculent
+théoriquement à partir des classes de Chern des fibrés vectoriels par
+(2.14 bis) (mais où il faut passer au deuxième membre à l'écriture multi­plicative).
+Quant à la composante de \(\tilde{C}(F)\) suivant \(\mathbb{Z}\), c'est le <u>rang</u> du
+faisceau \(F\), qui correspond au rang d'un module sur un anneau intègre :
+si \(X\) est affine (cas auquel on peut toujours se ramener), \(F\) est défini par
+un module de type fini sur l'anneau de coordonnées de \(X\), et l'on prend
+le rang de ce module ....</p>
+<h3 id="0.app.II.3">§ 3. Généralités fonctorielles sur \(K(X)\)</h3>
+<p>Si \(X\) est un espace algébrique, on pose pour abréger \(K(X) = K(\mathscr{F}(X))\),
+et lorsque \(X\) est quasi-projectif non singulier, on identifie ce groupe
+à \(K(\xi(X))\) en vertu du corollaire 2 au théorème 2.3. Comme \(K(\xi(X))\) est
+non seulement un groupe abélien, mais un \(\lambda\)-anneau, il s'ensuit par trans­port
+de structure que \(K(X)\) est aussi un \(\lambda\)-anneau, donc est muni d'une
+structure multiplicative et d'applications \(\lambda^i\). Il importe de définir ces
+structures directement, sans passer aux fibrés vectoriels, ce qui sera
+fait ci-dessous.</p>
+<p>Si \(E\) est un fibré vectoriel sur \(X\), on désigne par \(\gamma(E)\) sa classe
+dans \(K(X)\) ; si \(F\) est un faisceau algébrique cohérent sur \(X\), \(\gamma(F)\) désigne
+de même sa classe dans \(K(X)\). Si \(Y\) est une sous-variété irréductible de
+\(X\), on pose \(\gamma(Y) = \gamma(\mathcal{O}_Y)\), où \(\mathcal{O}_Y\) désigne le faisceau des anneaux locaux de
+\(Y\), considéré comme faisceau algébrique cohérent sur \(X\). On définit par
+linéarité le symbole \(\gamma(Y)\) lorsque \(Y\) est un cycle quelconque sur \(X\). Quand
+il y aura des risques de confusion, on écrira \(\gamma_X\) pour \(\gamma\).</p>
+<p>Soit \(X\) un espace algébrique quelconque. On introduit sur \(K(X)\) une
+<u>filtration</u>, en désignant par \(K(X)^i\) le sous-groupe de \(K(X)\) engendré par
+les \(\gamma(F)\) avec \(\dim.\operatorname{supp} F \leq n - i\) (où \(n\) est la dimension de \(X\)). Il résulte
+du "lemme de dévissage" de Serre, sous la forme donnée dans \([3]\), le résul­tat
+suivant :</p>
+<div class="thm thm-plain proposition" id="0.app.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Le groupe \(K(X)^i\) est engendré par les \(\gamma(Y)\), où \(Y\) parcourt
+  l'ensemble des sous-variétés de dimension \(\leq n - i\) de \(X\). Si \(X\) est irréduc­tible,
+  on a \(G^o(K(X)) = \mathbb{Z}\) .</p></div>
+</div>
+<p>Ce dernier isomorphisme est donné par l'homomorphisme de \(K(X)\) dans
+\(\mathbb{Z}\) défini à l'aide de la notion de <u>rang</u> d'un faisceau algébrique cohérent.</p>
+<p>Supposons maintenant \(X\) <u>non singulière</u>. S'inspirant des développements
+du début du § 2, on définit une multiplication dans \(K(X)\) en posant
+\[\gamma(F) \gamma(G) = \sum_{i \geq 0} (-1)^i \gamma(\operatorname{Tor}_i(F,G)) \tag{2.15}\]
+(les \(\operatorname{Tor}_i\) étant pris, bien entendu, par rapport aux anneaux locaux de \(X\)).
+La suite exacte des \(\operatorname{Tor}_i\) montre que la formule (2.15) définit bien une
+application biadditive de \(K(X) \times K(X)\) dans \(K(X)\) ; l'associativité résulte
+de la suite spectrale des Tor multiples. On vérifie aussi de cette façon
+que l'on peut calculer le produit de plusieurs facteurs par la formule :
+\[\gamma(F_1)\dots\gamma(F_p) = \sum_{i \geq 0} (-1)^i \gamma(\operatorname{Tor}_i(F_1,\dots,F_p)) \tag{2.16}\]
+où, dans le deuxième membre, les \(\operatorname{Tor}_i\) sont des "Tor simultanés", calculés
+par résolution projective simultanée des arguments \(F_i\).</p>
+<p>Si l'on suppose dans (2.15) que \(G\) est <u>localement libre</u>, on trouve :
+\[\gamma(F) \gamma(G) = \gamma(F \otimes G) , \tag{2.15 bis}\]
+ce qui montre en particulier que \(\gamma(\mathcal{O}_X)\) est élément unité de \(K(X)\), et que
+l'homomorphisme canonique de \(K(\xi(X))\) dans \(K(X)\) est un homomorphisme d'anneaux.</p>
+<p>La formule (2.15) est évidemment suggérée par la "formule des Tor"
+de Serre en théorie des intersections. Cette formule prouve la deuxième
+partie de la proposition suivante, la première résultant immédiatement de
+la formule (2.15) et d'un calcul de \(\operatorname{Tor}_i\) locaux :</p>
+<div class="thm thm-plain proposition" id="0.app.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Soient \(X\) une variété non singulière, \(Y\) et \(Z\) deux cycles
+  dans \(X\). Si \(Y\) et \(Z\) se coupent partout transversalement, on a :
+  \[\gamma(Y) \gamma(Z) = \gamma(Y.Z) \tag{2.17}\]
+  Si \(Y\) et \(Z\) sont homogènes et de dimension respective \(n - i\) et \(n - j\), et
+  s'ils se coupent sans composante excédentaire, on a alors :
+  \[\gamma(Y) \gamma(Z) = \gamma(Y.Z) \mod K(X)^{i+j+1} . \tag{2.18}\]</p></div>
+</div>
+<p>On fera attention à ce qu'on n'a pas en général égalité dans (2.18).
+On verra au § 4 que, si \(X\) est <u>quasi-projective non singulière</u>, la structure
+d'anneau de \(K(X)\) est compatible avec sa filtration et que l'anneau gradué
+associé \(G(K(X))\) s'identifie à un quotient de \(A(X)\) par un sous-groupe de
+torsion (peut-être toujours réduit à \(0\)<sup class="footnote-ref"><a id="0-fn12ref" href="#0-fn12">(∗)</a></sup>).</p>
+<p>Je ne sais définir directement les \(\lambda^i(F)\) en termes de faisceaux que
+si le corps \(k\) est de caractéristique \(0\) (c'est la raison qui nous a empêché
+de démontrer le théorème de Riemann-Roch lorsque \(k\) n'est pas de caracté­ristique
+\(\neq 0\)). Soit \(F\) un faisceau algébrique cohérent sur \(X\) sur lequel
+opère le groupe \(\mathfrak{S}_p\) des permutations de \(p\) lettres ; on note alors \((F)^{\mathrm{alt}}\)
+l'ensemble des \(x \in F\) tels que \(s.x = \varepsilon(s)x\) pour tout \(s \in \mathfrak{S}_p\) (\(\varepsilon(s)\) est la
+<u>signature</u> de \(s\)). C'est évidemment un sous-faisceau algébrique cohérent
+de \(F\). Ceci dit, on a :</p>
+<div class="thm thm-plain theorem" id="0.app.2.8">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété quasi-projective non singulière sur le
+  corps \(k\) de caractéristique \(0\). Soit \(F\) un faisceau algébrique cohérent sur
+  \(X\) ; on a alors
+  \[\lambda^p(\gamma(F)) = \sum_{i \geq 0} (-1)^i \gamma((\operatorname{Tor}_i(F,F,\dots,F))^{\mathrm{alt}}) \tag{2.19}\]</p></div>
+</div>
+<p>N.B. Il est clair que le groupe \(\mathfrak{S}_p\) agit sur le faisceau \(\operatorname{Tor}_i(F,F,\dots,F)\).</p>
+<p><u>Principe de la démonstration</u> : on considère une résolution finie \(L\) de \(F\)
+par des faisceaux localement libres \(L_i\), et l'on utilise le lemme général
+suivant :</p>
+<div class="thm thm-plain lemma" id="0.app.2.9">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Soit \(L = (L_i)\) un faisceau algébrique cohérent localement libre
+  gradué, ayant un nombre fini de composantes non nulles. On a dans \(K(X)\)
+  la formule :
+  \[\mathrm{E}\left(\left(\textstyle\bigotimes^p L\right)^{\mathrm{alt}}\right) = \lambda^p(\mathrm{E}(L)) \tag{2.20}\]</p></div>
+</div>
+<p>Dans cette formule, on considère \(\bigotimes^p L\) comme un faisceau où le groupe
+\(\mathfrak{S}_p\) opère en tenant compte des graduations (qui introduisent donc des signes
+de façon bien connue, cf Cartan-Eilenberg) ; de plus, si \(M\) est un faisceau
+algébrique cohérent gradué sur \(X\), on pose \(\mathrm{E}(M) = \sum_{i \geq 0} (-1)^i \gamma(M_i)\).</p>
+<p>Pour prouver la formule (2.20), on est ramené à prouver la formule
+analogue dans \(K(G)\), \(G\) étant un groupe algébrique (un produit de groupes
+\(\mathrm{Gl}(n,k)\) si l'on y tient) et \(L\) un \(G\)-module de dimension finie sur \(k\) (cf.
+Chap. I, § 2, exemple 2, pour la définition de \(K(G)\)). Dans ce cas, cette
+formule a déjà été utilisée dans le théorème 1.4, pour montrer que le
+deuxième membre de (1.33) satisfait la même équation fonctionnelle que
+le premier membre ; la vérification en est élémentaire. cqfd.</p>
+<p>Soit \(f\) un morphisme de \(X\) dans \(Y\), \(Y\) étant un espace algébrique. La
+notion d'image inverse de fibré vectoriel définit un homomorphisme
+\[f^! \colon K(\xi(Y)) \to K(\xi(X))\]
+de \(\lambda\)-anneaux. Identifiant les fibrés vectoriels à des faisceaux algébriques
+localement libres, la notion d'image réciproque de fibré vectoriel corres­pond
+à la notion d'image réciproque de faisceau algébrique (déjà utilisée
+dans [3, n° 8]). Dans le cas où \(Y\) est non singulière, on définit plus géné­ralement
+un homomorphisme de groupes :
+\[f^! \colon K(Y) \to K(X) \tag{2.21}\]
+par une formule faisant intervenir une somme alternée de Tor, inspirée par
+les développements du début du § 2, et que le lecteur explicitera. On a
+alors commutativité dans le diagramme suivant :
+\[\xymatrix@C=3em@R=2.5em{
+K(\xi(Y)) \ar[r]^{f^!} \ar[d] &amp; K(\xi(X)) \ar[d] \\
+K(Y) \ar[r]_{f^!} &amp; K(X)
+}\]
+ce qui montre en particulier, lorsque \(X\) et \(Y\) sont toutes deux non singu­lières
+et quasi-projectives, que les deux définitions de \(f^!\) coïncident
+moyennant l'identification de \(K(X)\) à \(K(\xi(X))\) et de \(K(Y)\) à \(K(\xi(Y))\).</p>
+<p>Un autre cas où l'on peut définir un homomorphisme (2.21), sans que
+\(Y\) soit nécessairement non singulier, est celui où le foncteur \(F \to f^!(F)\)
+de \(\mathscr{F}(Y)\) dans \(\mathscr{F}(X)\) est exact, i.e. lorsque les anneaux locaux de \(X\) sont
+des modules <u>plats</u> sur les anneaux locaux de \(Y\). Il suffit alors de poser
+\(f^!(\gamma_Y(F)) = \gamma_X(f^!(F))\). Ce cas se rencontre en particulier lorsque \(X\) est
+un espace fibré localement trivial sur \(Y\) (pour le voir, on est ramené
+au cas d'un produit \(X = T \times Y\)). Notons qu'on vérifie aussi que dans ce
+cas, on a \(f^!(\mathcal{O}_Z) = \mathcal{O}_{f^{-1}(Z)}\) si \(Z\) est une sous-variété irréductible de \(Y\),
+d'où :
+\[f^!(\gamma_Y(Z)) = \gamma_X(f^{-1}(Z)) \tag{2.22}\]
+si \(X\) est "plat" sur \(Y\). Sans cette dernière condition, la formule (2.22)
+devient inexacte en général, mais on a l'analogue suivant de la proposi­tion
+2.7 :</p>
+<div class="thm thm-plain proposition" id="0.app.2.8p">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Soit \(f \colon X \to Y\) un morphisme de variétés non singulières,
+  et soit \(Z\) un cycle sur \(Y\). Si \(Z\) est partout transversal à \(f\), la formule
+  (2.22) est exacte ; si \(Z\) est homogène de codimension \(i\) et si \(f^{-1}(Z)\) n'a
+  pas de composante excédentaire, on a :
+  \[f^!(\gamma_Y(Z)) \equiv \gamma_X(f^{-1}(Z)) \mod K(X)^{i+1} . \tag{2.23}\]</p></div>
+</div>
+<p>Démonstration analogue à celle de la proposition 2.7.</p>
+<p>Signalons enfin qu'on verra au § 4 que, lorsque \(X\) et \(Y\) sont quasi-projectives
+et non singulières, alors \(f^!\) est compatible avec les filtrations
+de \(K(X)\) et de \(K(Y)\).</p>
+<p>Soient de nouveau \(X\) et \(Y\) deux espaces algébriques quelconques, et \(f\)
+un morphisme <u>propre</u> de \(X\) dans \(Y\). Pour tout faisceau algébrique cohérent
+\(F\) sur \(X\), le faisceau image directe \(f_!(F)\) est algébrique cohérent, et il
+en est de même plus généralement des faisceaux \(R^q f_!(F)\) (cf. [3]). Rappelons
+que, par définition, \(R^q f_!(F)\) est le faisceau sur \(Y\) associé au préfaisceau
+qui à l'ouvert \(U\) fait correspondre le groupe \(H^q(f^{-1}(U),F)\) ; on a en
+particulier :
+\[R^0 f_!(F) = f_!(F) , \quad R^q f_!(F) = 0 \quad (q &gt; \dim X) , \tag{2.24}\]
+de plus :
+\[\Gamma(U,R^q f_!(F)) = H^q(f^{-1}(U),F) \tag{2.25}\]
+si l'ouvert \(U\) est affine. D'après le § 2, on définit un homomorphisme de
+\(K(X)\) dans \(K(Y)\), noté encore \(f_!\), par la formule
+\[f_!(\gamma_X(F)) = \sum_{q \geq 0} (-1)^q \gamma_Y(R^q f_!(F)) . \tag{2.26}\]
+Ainsi \(K(X)\) devient un <u>foncteur covariant en \(X\)</u>, relativement aux
+morphismes <u>propres</u>. La relation \((fg)_! = f_! g_!\) (tout comme la relation
+\((fg)^! = g^! f^!\) qu'on a oubliée de signaler en son lieu) est un cas parti­culier
+des relations de transitivité auxquelles nous avions fait allusion
+au § 2, et qui résultent des suites spectrales des foncteurs composés.</p>
+<p>Notons la formule suivante, valable pour \(Y\) non singulière (et parti­culièrement
+aisée à vérifier lorsque \(Y\) est de plus quasi-projective, en
+prenant pour \(y\) la classe d'un fibré vectoriel sur \(Y\)) :
+\[f_!(x.f^!(y)) = f_!(x).y \qquad (x \in K(X) , y \in K(Y)) . \tag{2.27}\]
+Dans le cas particulier où les images réciproques des points de \(Y\) par \(f\)
+sont finies, et contenues dans un ouvert affine<sup class="footnote-ref"><a id="0-fn13ref" href="#0-fn13">(∗)</a></sup>, on constate que le
+foncteur \(F \to f_!(F)\) est exact et que \(R^q f_!(F) = 0\) pour \(q &gt; 0\) ; dans
+ce cas, on a donc \(f_!(\gamma_X(F)) = \gamma_Y(f_!(F))\). En particulier, si \(X\) est un
+sous-espace algébrique de \(Y\) et si \(i\) est l'injection canonique de \(X\) dans
+\(Y\), on a :
+\[i_!(\gamma_X(F)) = \gamma_Y(F) , \tag{2.28}\]
+où, dans le deuxième membre, \(F\) est considéré comme un faisceau sur \(Y\) nul
+en dehors de \(X\).</p>
+<h3 id="0.app.II.4">§ 4. Quelques résultats techniques</h3>
+<p>Soit \(X\) un espace algébrique ; on a vu au § 3 que la projection \(p\) de
+\(X \times k\) sur \(X\) définit un homomorphisme
+\[p^! \colon K(X) \to K(X \times k) . \tag{2.29}\]</p>
+<div class="thm thm-plain proposition" id="0.app.2.9p">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>L'homomorphisme (2.29) est surjectif.</p></div>
+</div>
+<p>On raisonne par récurrence sur \(n = \dim X\) ; l'assertion est triviale
+si \(n &lt; 0\) ; supposons \(n \geq 0\) ; en vertu de la proposition 2.6, il suffit de
+vérifier que pour toute partie fermée irréductible \(Y\) de \(X \times k\), \(\gamma(Y)\) est
+dans l'image de \(p^!\). Il suffit de continuer le raisonnement en supposant
+\(X\) irréductible ; si \(p(Y)\) n'est pas dense dans \(X\), notre assertion résulte
+de l'hypothèse de récurrence ; sinon, on a \(Y = X \times k\) et l'assertion est
+triviale, ou bien \(Y\) est une hypersurface dans \(X \times k\). Soit alors \(U\) un ouvert
+affine de \(X\) formé de points non singuliers ; si \(D\) est le diviseur sur
+\(U \times k\) induit par \(Y\), on sait (algèbre commutative) qu'il est linéairement
+équivalent à un diviseur de la forme \(D' \times k\), où \(D'\) est un diviseur sur \(U\).
+Alors \(\gamma_{U \times k}(D) - \gamma_{U \times k}(D' \times k)\) appartient à \(K(U \times k)^2\) (corollaire de la
+proposition 2.10), et d'après ce qu'on a déjà démontré, cet élément est
+de la forme \(p^!(x')\) avec \(x' \in K(U)\). Donc \(\gamma_{U \times k}(D) = p^!(y')\) avec
+\(y' = x' + \gamma_U(D')\) ; mais \(y'\) est restriction d'un élément \(y\) de \(K(X)\) (prop.
+2.10), et par suite la restriction de \(\gamma_{X \times k}(D) - p^!(y)\) à \(U \times k\) est nulle ;
+d'après la proposition 2.10, \(\gamma_{X \times k}(D) - p^!(y)\) provient d'un élément de
+\(K(X \times k - U \times k) = K(X' \times k)\) avec \(X' = X - U\). La démonstration s'achève
+en appliquant de nouveau l'hypothèse de récurrence. cqfd.</p>
+<div class="thm thm-plain corollary" id="0.app.2.9p.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Soient \(X\) un espace algébrique et \(p\) la projection de \(X \times k^n\) sur
+  \(X\) ; alors l'homomorphisme \(p^! \colon K(X) \to K(X \times k^n)\) est surjectif ; il est
+  même bijectif si \(X\) est non singulier.</p></div>
+</div>
+<p>Récurrence sur \(n\) pour la première assertion. Pour la deuxième, on
+pose \(f(x) = (x,0)\) d'où \(pf = 1\) et \(f^! p^! = 1\), ce qui prouve que \(p^!\) est injectif.</p>
+<div class="thm thm-plain proposition" id="0.app.2.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Soient \(X\) un espace algébrique, \(U\) une partie ouverte de
+  \(X\) et \(Y\) son complémentaire dans \(X\). Alors la suite d'homomorphismes naturels :
+  \[K(Y) \to K(X) \to K(U) \to 0 \tag{2.30}\]
+  est exacte.</p></div>
+</div>
+<p>N.B. On comparera avec la proposition 2.3 .</p>
+<p>Le fait que \(K(X) \to K(U)\) soit surjectif résulte aussitôt de la
+proposition 2.5 (ou aussi de la proposition 2.6). Reste à prouver que si
+\(x \in K(X)\) a une restriction nulle à \(K(U)\), il est dans l'image de \(K(Y)\). Pour
+ceci, on revient à la définition explicite de \(K(X)\) et de \(K(U)\) : on a deux
+faisceaux algébriques cohérents \(F\) et \(G\) sur \(X\) avec \(x = \gamma_X(F) - \gamma_X(G)\) et
+\(\gamma_U(F) - \gamma_U(G) = 0\) ; cette dernière relation signifie qu'on peut trouver
+des faisceaux cohérents \(P'\) et \(Q'\) sur \(U\), munis de filtrations dont les
+facteurs soient deux à deux isomorphes sur \(U\), et tels que l'on ait un
+isomorphisme sur \(U\) :
+\[P = F + Q' \to Q = G + P' .\]
+En vertu de la proposition 2.5, les faisceaux \(P'\) et \(Q'\) sont des restric­tions
+à \(U\) de faisceaux cohérents sur \(X\) (notés par les mêmes lettres) ; de
+même, leurs filtrations proviennent de filtrations sur les faisceaux
+correspondants sur \(X\), en vertu du lemme 2.11 ci-dessous. On a alors :
+\[\gamma_X(F) - \gamma_X(G) = (\gamma_X(P) - \gamma_X(Q)) + (\gamma_X(P') - \gamma_X(Q')) .\]
+Introduisant les facteurs \(P'_i\) et \(Q'_j\) des filtrations de \(P'\) et \(Q'\) sur \(X\),
+le dernier terme est la somme de termes \(\gamma_X(P'_i) - \gamma_X(Q'_j)\), où \(P'_i|U \simeq Q'_j|U\).
+On est ainsi ramené à prouver le cas particulier suivant : si \(R\) et \(S\)
+sont des faisceaux cohérents sur \(X\) tels que \(R|U \simeq S|U\), alors \(\gamma_X(R) - \gamma_X(S)\)
+est dans l'image de \(K(Y)\). Or soit \(T\) le graphe de l'isomorphisme donné
+de \(R|U\) sur \(S|U\) ; c'est un sous-faisceau cohérent de \((R \times S)|U\), donc en
+vertu du lemme 2.11, c'est la restriction à \(U\) d'un sous-faisceau cohérent,
+noté encore \(T\), de \(R \times S\). On a alors \(\gamma_X(R) - \gamma_X(S) = (\gamma_X(R) - \gamma_X(T)) - (\gamma_X(S) - \gamma_X(T))\)
+et il suffit de prouver par exemple que le premier terme du second membre est
+dans l'image de \(K(Y)\). Or la projection \(u \colon T \to R\) est un isomorphisme sur \(U\),
+donc \(\gamma_X(R) - \gamma_X(T) = \gamma_X(\operatorname{Coker} u) - \gamma_X(\operatorname{Ker} u)\) et \(\operatorname{Ker} u\) et \(\operatorname{Coker} u\) ont leur
+support dans \(Y\).</p>
+<p>Il reste donc à prouver le lemme suivant :</p>
+<div class="thm thm-plain lemma" id="0.app.2.11">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Soient \(X\) un espace algébrique, \(F\) un faisceau algébrique cohérent
+  sur \(X\), \(U\) une partie ouverte de \(X\) et \(G\) un sous-faisceau cohérent de \(F|U\).
+  Alors \(G\) est la restriction à \(U\) d'un sous-faisceau cohérent de \(F\).</p></div>
+</div>
+<p>Soit \(\bar{G}\) le sous-faisceau de \(F\) dont les sections sur l'ouvert \(V\) de \(X\)
+sont les sections de \(F\) sur \(V\) dont la restriction à \(U \cap V\) est une section
+de \(G\). Tout revient à prouver que ce faisceau \(\bar{G}\) est cohérent. Pour ceci,
+on peut supposer \(X\) et \(U\) affines (car \(U\) est réunion d'ouverts affines \(U_i\),
+et \(\bar{G}\) est alors intersection des faisceaux analogues \(\overline{G|U_i}\)). Alors l'anneau
+de coordonnées de \(U\) est un anneau de fractions \(A_S\) de l'anneau de coordon­nées
+\(A\) de \(X\), et l'on vérifie aussitôt que si \(F\) est défini par le \(A\)-module
+\(M\), alors \(F|U\) est défini par le \(A_S\)-module \(M_S = A_S \otimes_A M\). Le sous-faisceau
+\(G\) de \(F|U\) est alors défini par un sous-module \(N'\) de \(M_S\), et l'on voit que
+\(\bar{G}\) est précisément défini par le sous-module \(N\) de \(M\), image inverse de \(N'\)
+par l'homomorphisme canonique de \(M\) dans \(M_S\). cqfd.</p>
+<div class="thm thm-plain corollary" id="0.app.2.10.cor1">
+  <div class="thm-head"><span class="thm-name">Corollaire 1 à la proposition 2.10</span></div>
+  <div class="thm-body"><p>Soit \(x \in K(X)\). Pour que \(x\) soit de
+  filtration \(\leq i\), il faut et il suffit qu'il existe une partie fermée \(Y\) de
+  \(X\), de dimension \(\leq n - i\), telle que la restriction de \(x\) à \(X - Y\) soit nulle.</p></div>
+</div>
+<div class="thm thm-plain corollary" id="0.app.2.10.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2</span></div>
+  <div class="thm-body"><p>Supposons \(X\) connexe de dimension \(n\), sans singularités en
+  dimension \(n - 1\). Si \(D\) et \(D'\) sont deux diviseurs linéairement équivalents
+  sur \(X\), on a \(\gamma(D) \equiv \gamma(D') \mod K(X)^2\).</p></div>
+</div>
+<p>En vertu du corollaire 1, on peut supposer \(X\) non singulière ; le corol­laire
+résulte alors de la formule générale :
+\[\gamma(D) = 1 - \gamma(L(-D)) \mod K(X)^2 , \tag{2.31}\]
+où \(L(-D)\) désigne le fibré vectoriel de rang 1 défini par le diviseur \(-D\).
+Pour vérifier (2.31), on l'écrit sous la forme :
+\[\gamma(L(-D)) = 1 - \gamma(D) \mod K(X)^2 , \tag{2.31 bis}\]
+et l'on note que les deux membres sont des homomorphismes du groupe des
+diviseurs dans le groupe multiplicatif des éléments inversibles de l'anneau
+\(K(X)/K(X)^2\) (noter que \(K(X)^1/K(X)^2\) est de carré nul, ce qui se vérifie très
+facilement sur la formule explicite (2.15), en utilisant le corollaire 1).
+On est ainsi ramené au cas où \(D\) est une hypersurface irréductible. Plus
+généralement, si \(D\) est une hypersurface dont les composantes sont dis­jointes,
+on a l'égalité :
+\[\gamma(D) = 1 - \gamma(L(-D)) \tag{2.32}\]
+comme il résulte de la suite exacte de faisceaux
+\[0 \to \mathcal{O}_X(L(-D)) \to \mathcal{O}_X \to \mathcal{O}_D \to 0 .\]</p>
+<div class="thm thm-plain theorem" id="0.app.2.12">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p>Soient \(X\) une variété quasi-projective non singulière, \(Z\) et
+  \(Z'\) deux cycles homogènes de codimension \(p\) sur \(X\) qui sont linéairement
+  équivalents. On a alors :
+  \[\gamma_X(Z) \equiv \gamma_X(Z') \mod K(X)^{p+1} . \tag{2.33}\]</p></div>
+</div>
+<p>Par hypothèse, on peut trouver un cycle \(Y\) de dimension \(n - p + 1\) sur
+\(X \times k\) (\(n\) est la dimension de \(X\)), et deux points \(a,a' \in k\) tels que l'on ait :
+\[Z = f_a^{-1}(Y) , \qquad Z' = f_{a'}^{-1}(Y) ,\]
+où l'on pose \(f_u(x) = (x,u)\). En vertu de la formule (2.23), on a alors :
+\[\gamma_X(Z) \equiv f_a^!(\gamma_{X \times k}(Y)) \mod K(X)^{p+1}\]
+et une formule analogue pour \(\gamma_X(Z')\). Il suffit alors de prouver que
+\(f_a^! = f_{a'}^!\), ce qui résulte aussitôt de la proposition 2.9. cqfd.</p>
+<div class="thm thm-plain corollary" id="0.app.2.12.cor1">
+  <div class="thm-head"><span class="thm-name">Corollaire 1</span></div>
+  <div class="thm-body"><p>La filtration de \(K(X)\) est compatible avec sa structure
+  d'anneau, i.e. on a \(K(X)^i K(X)^j \subset K(X)^{i+j}\) quels que soient les entiers
+  \(i,j \geq 0\). On a de plus un homomorphisme surjectif naturel d'anneaux gradués :
+  \[\varphi \colon A(X) \to G(K(X)) \tag{2.34}\]
+  (où le deuxième membre désigne l'anneau gradué associé à \(K(X)\) muni de la
+  filtration \((K(X)^i)_{i \geq 0}\)) défini par la condition :
+  \[\varphi(Z^{n-p}) = \gamma(Z^{n-p}) \mod K(X)^{p+1} .\]</p></div>
+</div>
+<p>Ce corollaire résulte immédiatement du théorème 2.12, des proposi­tions
+2.6 et 2.7 et du théorème de Chow 2.1, par récurrence sur l'entier
+\(i + j\).</p>
+<div class="thm thm-plain corollary" id="0.app.2.12.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2</span></div>
+  <div class="thm-body"><p>Soient \(X\) et \(Y\) deux variétés quasi-projectives non singulières
+  et \(f\) un morphisme de \(X\) dans \(Y\). Alors l'homomorphisme \(f^!\) de \(K(Y)\) dans \(K(X)\)
+  est compatible avec les filtrations, et l'on a un diagramme commutatif :
+  \[\xymatrix@C=3em@R=2.5em{
+  G(K(Y)) \ar[r]^{G(f^!)} &amp; G(K(X)) \\
+  A(Y) \ar[r]_{f^*} \ar[u]^{\varphi_Y} &amp; A(X) \ar[u]_{\varphi_X}
+  }\]</p></div>
+</div>
+<p>Utilisant le graphe de \(f\), on décompose \(f\) en produit d'une <u>immersion</u>
+de \(X\) dans \(X \times Y\) et d'une <u>projection</u> de \(X \times Y\) sur \(Y\). Pour cette dernière le
+corollaire est trivial, et pour une immersion, on procède comme pour le
+corollaire 1, en utilisant la proposition 2.8 à la place de la proposition
+2.7.</p>
+<div class="thm thm-plain proposition" id="0.app.2.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.13</span> ("décomposition cellulaire")</div>
+  <div class="thm-body"><p>Soit \(P\) un espace algébrique
+  (irréductible ou non), muni d'une famille croissante \(P^0 \subset P^1 \subset \dots \subset P^n = P\)
+  de parties fermées, telles que pour tout \(i\) avec \(0 \leq i \leq n\), les composantes con­nexes
+  de \(P^i - P^{i-1}\) soient des espaces algébriques \(V_{i,\alpha}\) isomorphes à \(k^i\)
+  (on pose \(P^{-1} = \emptyset\)). Alors :</p>
+  <p>a) Pour tout espace algébrique \(X\), l'application naturelle de
+  \(K(X) \otimes K(P)\) dans \(K(X \times P)\) déduite du produit tensoriel de faisceaux sur
+  \(X\) et \(P\), est surjective.</p>
+  <p>b) Les \(\gamma_P(V_{i,\alpha})\) forment un système de générateurs du groupe \(K(P)\).</p></div>
+</div>
+<p>La démonstration se fait par récurrence sur \(n\), en utilisant le corol­laire
+de la proposition 2.9 et la proposition 2.10. (N.B. Malheureusement,
+j'ignore si les \(\gamma_P(V_{i,\alpha})\) forment une base de \(K(P)\) et si l'homomorphisme
+envisagé dans a) est bijectif. Nous n'aurons pas besoin de le savoir pour
+la suite).</p>
+<div class="thm thm-plain theorem" id="0.app.2.14">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p>Soient \(x_i\) (\(1 \leq i \leq q\)) et \(E_j\) (\(1 \leq j \leq r\)) des lettres, \(n_j\)
+  (\(1 \leq j \leq r\)) des entiers \(&gt; 0\) ; considérons les symboles \(\lambda^k(x_i)\) avec \(k \geq 1\)
+  et \(\lambda^k(E_j)\) avec \(1 \leq k \leq n_j\) comme des indéterminées et soit \(R\) un polynôme à
+  coefficients entiers en ces indéterminées. On suppose que, pour tout anneau
+  gradué \(A\), lorsque l'on substitue dans \(R\) aux \(x_i\) des éléments \(\xi_i\) et aux
+  \(E_j\) des éléments \(\eta_j\) de \(\tilde{A}\) soumis aux restrictions \(\varepsilon(\xi_i) = 0\) et
+  \(\eta_j = [n_j, 1 + \eta_j^{(1)} + \dots + \eta_j^{(n_j)}]\) (donc \(\eta_j^{(k)} = 0\) pour \(k &gt; n_j\)), on ait
+  \[R((\lambda^k(\xi_i)),(\lambda^k(\eta_j))) \in \tilde{A}^p\]
+  Soit alors \(X\) une variété quasi-projective irréductible non singulière.
+  Quels que soient les éléments \(x_i'\) de \(K(X)\) et les fibrés vectoriels \(E_j'\) de
+  dimension \(n_j\) sur \(X\) (\(1 \leq i \leq q\), \(1 \leq j \leq r\)), on a
+  \[R((\lambda^k(x_i')),(\lambda^k(\gamma(E_j')))) \in K(X)^p\]<sup class="footnote-ref"><a id="0-fn14ref" href="#0-fn14">(∗)</a></sup>.</p></div>
+</div>
+<p><u>Démonstration</u> : En vertu du § 2, les \(x_i'\) sont eux-mêmes des différences
+d'éléments de la forme \(\gamma(E)\), \(E\) étant un fibré vectoriel. D'autre part, en
+supposant \(X\) localement fermé dans un espace projectif \(P\), il résulte du § 2
+et de la proposition 2.5 que, pour tout \(F \in \mathscr{F}(X)\), le faisceau \(F(n)\) est
+engendré par ses sections pour \(n\) assez grand. Si \(F\) est défini par un fibré
+vectoriel \(E\), cela prouve que \(E(n)\) est l'image réciproque du fibré vectoriel
+canonique sur une variété grasmannienne \(G\) par un morphisme de \(X\) dans \(G\).
+Considérant le morphisme correspondant de \(X\) dans \(P \times G\), on voit que \(E\) est
+l'image réciproque d'un fibré vectoriel sur \(P \times G\). On voit donc, appliquant
+ceci à tous les fibrés vectoriels qui interviennent, et utilisant le corol­laire
+2 du théorème 2.12, qu'<u>on est ramené au cas où \(X\) est un produit de
+grasmanniennes</u>. Dans ce cas, la conclusion résultera du lemme suivant :</p>
+<div class="thm thm-plain lemma" id="0.app.2.15">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p>Supposons que \(X\) soit un produit de grasmanniennes. Alors on peut
+  trouver un \(\lambda\)-homomorphisme de \(K(X)\) dans un \(\lambda\)-anneau sans torsion de la forme
+  \(\tilde{A}\) (où \(A\) est un anneau gradué), compatible avec les filtrations, et tel que
+  l'homomorphisme correspondant \(G(K(X)) \to G(A)\) soit injectif.</p></div>
+</div>
+<p>Pour le prouver le lemme, nous utiliserons la théorie de Chow des
+classes de Chern ; si l'on pouvait démontrer le lemme, ou le théorème 2.14
+directement, on en déduirait une théorie purement "faisceautique" des
+classes de Chern (cf. § 5).</p>
+<p>Nous considérerons l'homomorphisme \(\tilde{C}\) de \(K(X)\) dans \(\tilde{A}(X)\) et nous pose­rons
+\(A = A(X)\) ; il faut prouver que l'homomorphisme \(\psi = G(\tilde{C})\) de \(G(K(X))\)
+dans \(G(A(X)) \simeq A(X)\) est injectif. Le fait que \(\tilde{C}\) soit compatible avec les
+filtrations est vrai pour toute variété quasi-projective non singulière et
+résulte facilement du corollaire à la proposition 2.3. D'autre part comme
+\(X\) est un produit de grasmanniennes \(C_j\), on a sur \(X\) des fibrés vectoriels \(E_j\),
+images réciproques des fibrés canoniques sur les facteurs. Nous utiliserons
+les faits suivants (connus) :</p>
+<p>a) Sur \(X\), l'équivalence linéaire des cycles équivaut à l'équivalence
+numérique, et \(A(X)\) est un groupe de rang fini ;</p>
+<p>b) Les \(C^i(E_j)\) engendrent l'anneau \(A(X)\).</p>
+<p>De a) résulte que \(\varphi \colon A(X) \to G(K(X))\) est injective (donc bijective)
+en vertu du lemme suivant :</p>
+<div class="thm thm-plain lemma" id="0.app.2.15b">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p>Soient \(X^n\) une variété projective non singulière, \(Z^{n-p}\) un cycle
+  sur \(X\) tel que \(\varphi(Z) \in G^p(K(X))\) soit nul ; alors \(Z^{n-p}\) est numériquement équi­valent
+  à zéro.</p></div>
+</div>
+<p>Pour démontrer ce lemme, il suffit d'utiliser la fonction additive
+\(\chi(F) = \sum_{i \geq 0} (-1)^i \dim H^i(X,F)\) et le fait que cette fonction est égale à
+\(1\) pour \(F = \mathcal{O}_{(x)}\) pour tout \(x \in X\).</p>
+<p>Ainsi, \(A(X)\) et \(G(K(X))\) ont dans le cas envisagé même rang fini en
+tout degré, et \(G(K(X))\) est sans torsion, puisqu'il en est ainsi de \(A(X)\). De
+l'assertion b) ci-dessus résulte, de manière "formelle", que l'application
+\(\tilde{C}\) de \(K(X)\) dans \(\tilde{A}(X)\) est surjective, modulo des groupes finis. Il en
+résulte facilement, puisque \(G(K(X))\) et \(A(X)\) ont même rang fini en tout
+degré, que l'homomorphisme \(G(\tilde{C})\) de \(G(K(X))\) dans \(G(\tilde{A}(X))\) est bijectif modulo
+des groupes finis en tout degré (on utilisera une récurrence sur le degré).
+Comme \(G(K(X))\) est sans torsion, cet homomorphisme \(G(\tilde{C})\) est donc injectif.
+cqfd.</p>
+<p>N.B. L'homomorphisme \(\tilde{C}\) n'est pas surjectif en général, même si \(X\) est
+un espace projectif de dimension 2.</p>
+<h3 id="0.app.II.5">§ 5. Définition faisceautique des classes de Chern. Application à l'étude des morphismes d'injection</h3>
+<div class="thm thm-plain theorem" id="0.app.2.16">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété quasi-projective non singulière. Alors,
+  pour tout \(x \in K(X)\), et pour tout entier \(i \geq 0\), l'élément \(\gamma^i(x - \varepsilon(x))\) est
+  de filtration \(\geq i\). Soit \(c^i(x) \in G^i(K(X))\) la classe de cet élément modulo
+  \(K(X)^{i+1}\) ; si l'on pose :
+  \[\tilde{c}(x) = \left[\varepsilon(x), 1 + \sum_{i \geq 1} c^i(x)\right] \in G(K(X)) ,\]
+  alors \(\tilde{c}\) satisfait aux conditions analogues à celles du théorème 2.2.</p></div>
+</div>
+<p>La première assertion résulte du théorème 2.14, ainsi que le fait
+que \(x \to \tilde{c}(x)\) soit un homomorphisme de \(\lambda\)-anneaux (la formule (1.25) im­plique
+\(\gamma_t(x + y) = \gamma_t(x) \gamma_t(y)\), ce qui montre déjà que \(\tilde{c}\) est un homomor­phisme
+additif). La "fonctorialité" de \(\tilde{c}\) se vérifie immédiatement, et
+(2.8) résulte de (2.31). cqfd</p>
+<div class="thm thm-plain corollary" id="0.app.2.16.cor1">
+  <div class="thm-head"><span class="thm-name">Corollaire 1</span></div>
+  <div class="thm-body"><p>On a \(c^i(x) = \varphi(C^i(x))\).</p></div>
+</div>
+<p>Ceci résulte d'un théorème d'unicité pour les classes de Chern, qui se
+démontre comme chez Hirzebruch par passage aux variétés de drapeaux. On
+doit seulement montrer que si \(Y\) est une variété de drapeaux associée à
+un fibré vectoriel sur \(X\), alors \(G(K(X)) \to G(K(Y))\) est injectif, ce qui
+se vérifie par la détermination explicite de \(K(Y)\) avec toutes ses structures
+à partir de \(K(X)\) (je ne donnerai pas les détails ici).</p>
+<div class="thm thm-plain corollary" id="0.app.2.16.cor2">
+  <div class="thm-head"><span class="thm-name">Corollaire 2</span></div>
+  <div class="thm-body"><p>Supposons que pour tout élément \(Z \in A(X)\), il existe un morphisme
+  \(f\) de \(X\) dans un produit \(X'\) de grasmanniennes tel que \(Z\) soit dans l'ima­ge
+  de \(f^*\). Alors les homomorphismes canoniques
+  \[\varphi \colon A(X) \to G(K(X)) , \qquad \psi \colon G(K(X)) \to A(X) ,\]
+  vérifient en dimension \(i\) les relations suivantes :
+  \[\psi \varphi = (-1)^{i-1}(i-1)! \, 1 , \qquad \varphi \psi = (-1)^{i-1}(i-1)! \, 1 . \tag{2.35}\]</p></div>
+</div>
+<p>Comme \(\varphi\) est surjective, il suffit évidemment de prouver la première
+formule, et pour celle-ci, on peut supposer que \(X\) est un produit de gras­manniennes.
+Comme alors \(\varphi\) est injective, il suffit de prouver la deuxième
+formule (2.35), qui en vertu du corollaire 1, s'écrit
+\[\gamma^i(x - \varepsilon(x)) \equiv (-1)^{i-1}(i-1)! \, x \mod K(X)^{i+1}\]
+pour tout \(x \in K(X)^i\). Comme \(\psi\) est injective, il suffit de prouver la rela­tion
+analogue pour \(\tilde{C}(x) \in A(X)^i\), et c'est alors une conséquence de (1.22 bis).</p>
+<p><u>Remarque</u> : Le corollaire 2 rend plausible la validité de (2.35) dans tous
+les cas ; il devrait en exister une démonstration directe. On prouve en
+tout cas facilement la deuxième formule (2.35) modulo le sous-groupe de
+torsion de \(G(K(X))\), et en caractéristique \(0\), cette même formule est une
+conséquence du théorème de Riemann-Roch. L'intérêt de (2.35) (lorsqu'elle
+est vraie) tient à ce qu'elle montre que \(\varphi\) est injective modulo des groupes
+de torsion (peut-être toujours nuls !<sup class="footnote-ref"><a id="0-fn15ref" href="#0-fn15">(∗)</a></sup>), de sorte qu'on "ne perd pas beau­coup"
+à définir les classes de Chern comme des éléments de \(G(K(X))\) ; si
+l'on fait le produit tensoriel par \(\mathbb{Q}\), comme on le fera plus loin pour le
+théorème de Riemann-Roch, les deux définitions des classes de Chern seraient
+alors identiques.</p>
+<p>Soit toujours \(X\) quasi-projective non singulière ; soit de plus \(Y\) une
+sous-variété non singulière de \(X\) et soit \(i\) l'injection de \(Y\) dans \(X\). On a
+alors, pour \(i^!\) et \(i_!\) les formules suivantes :</p>
+<p>(i) \(i^!\) est un homomorphisme de \(\lambda\)-anneaux</p>
+<p>(ii) \(i_!(x.i^!(y)) = i_!(x).y\), d'où en particulier
+\(i_!i^!(y) = \xi y\) avec \(\xi = i_!i^!(1) = \gamma_X(Y)\),</p>
+<p>(iii) \(i^!(i_!(x)) = x.\lambda_{-1}(N)\), d'où en particulier
+\(i^!(\xi) = i^!i_!(1) = \lambda_{-1}(N)\),</p>
+<p>(iv) \(i_!(x) i_!(x') = i_!(xx' \lambda_{-1}(N))\),</p>
+<p>où, par définition, \(N\) est la classe dans \(K(Y)\) du fibré conormal à \(Y\) dans
+\(X\). Les formules (i) et (ii) sont vraies pour des morphismes quelconques,
+non nécessairement des injections, et (iii) et (iv) se vérifient sur la
+définition (2.15) et la formule analogue pour les images inverses (en
+prenant pour \(x\) et \(x'\) des classes de fibrés vectoriels, et en se servant
+du fait que
+\[\operatorname{Tor}_i^{\mathcal{O}_X}(\mathcal{O}_Y, \mathcal{O}_Y) = \mathcal{O}_Y(\wedge^i N) . ) \tag{2.36}\]</p>
+<p>La formule (iv) exprime que \(i_!\) est un homomorphisme d'anneaux si l'on in­troduit
+sur \(K(Y)\) une nouvelle structure multiplicative, par la définition
+\(x_N x' = xx' \lambda_{-1}(N)\) (cf. Chapitre I, § 4). Elle se complète par la formule :</p>
+<p>\(v\) \(i_!(\lambda^p(N,x)) = \lambda^p(i_!(x))\) pour \(p \geq 1\),</p>
+<p>qui signifie que \(i_!\) définit un \(\lambda\)-homomorphisme de \(K(Y)_N\) dans \(K(X)\). Cette
+formule \(v\), certainement vraie dans tous les cas, n'est démontrée pour
+l'instant qu'en caractéristique \(0\), car elle résulte de la conjonction des
+théorèmes 1.4 et 2.8.</p>
+<p>On a des formules analogues pour \(i_*\) et \(i^*\) :</p>
+<p>(i bis) \(i^*\) est un homomorphisme d'anneaux gradués.</p>
+<p>(ii bis) \(i_*(x.i^*(y)) = i_*(x).y\), d'où en particulier
+\(i_*(i^*(y)) = \xi' y\) avec \(\xi' = i_*(1)\),</p>
+<p>(iii bis) \(i^*(i_*(x)) = x.(-1)^q N^q\), d'où en particulier
+\(i^*(\xi') = (-1)^q N^q\),</p>
+<p>(iv bis) \(i_*(x) i_*(x') = i_*(xx' (-1)^q N^q)\),</p>
+<p>(v bis) \(i_*\) augmente les degrés de \(q\) unités.</p>
+<p>Dans ces formules, \(q\) est la codimension de \(Y\) dans \(X\), et l'on pose
+\(N^i = C^i(N)\). Seules les formules (iii bis) et (iv bis) demandent une démons­tration ;
+j'ignore si elles sont bien connues (et même si elles sont
+vraies !!!) et me borne à noter qu'elles résultent par réduction des for­mules
+(ii) et (iv), <u>pourvu qu'on se place dans \(G(K(Y))\) et \(G(K(X))\) et non
+dans \(A(Y)\) et \(A(X)\)</u>. On utilise alors le fait que \(i_*\) et \(i^*\) proviennent par
+passage au quotient de \(i_!\) et \(i^!\), en notant que \(i_!\) décale la filtration de
+\(q\) unités.</p>
+<p>N.B. Toutes les formules "universelles" liant \(i_!\) et \(i^!\) (resp. \(i_*\) et \(i^*\))
+sont conséquences formelles des précédentes, comme on peut s'en convaincre
+sans grande difficulté.</p>
+<p>De la formule \(v\) résulte la formule
+\[i_!(\gamma^p(N,x)) = \gamma^p(i_!(x)) .\]
+La conjonction du théorème 2.14 et de la proposition 1.5 montre que \(\gamma^p(N,x)\)
+est, pour \(p = q + j\), de filtration \(\geq j\) ; si l'on note \(G_p(N,x)\) sa classe
+dans \(G^j(K(Y))\), le théorème 2.16 montre que l'on a
+\[i_*(G_p(N,x)) = c^p(i_!(x)) .\]
+Enfin, la proposition 1.5 jointe au théorème 2.14 permet d'exprimer \(G_p(N,x)\)
+comme un polynôme à coefficients entiers en les \(c^i(N)\), les \(c^i(x)\) et \(\varepsilon(x)\) ;
+on en déduit le théorème :</p>
+<div class="thm thm-plain theorem" id="0.app.2.17">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.17</span></div>
+  <div class="thm-body"><p>Supposons le corps \(k\) de caractéristique \(0\) et soit \(i \colon Y \to X\)
+  un morphisme d'injection de variétés quasi-projectives non singulières. On
+  a alors les formules (i) à \(v\), et de plus, pour tout entier \(j \geq 0\), la
+  formule :
+  \[c^{q+j}(i_!(x)) = i_*\!\left(\frac{\tilde{C}(x) \ast \lambda_{-1}(\tilde{C}(N))}{(-1)^q N^q}\right)^{(j)} . \tag{2.37}\]</p></div>
+</div>
+<p>Le deuxième membre de la formule (2.37) est une façon abrégée de dé­signer
+le polynôme en les composantes de \(\tilde{c}(x)\) et \(\tilde{C}(N)\) décrit dans la pro­position
+1.5.</p>
+<div class="thm thm-plain corollary" id="0.app.2.17.cor">
+  <div class="thm-head"><span class="thm-name">Corollaire</span></div>
+  <div class="thm-body"><p>Dans les conditions précédentes, on a :
+  \[\operatorname{ch}(\tilde{c}(i_!(x))) = i_*(\operatorname{ch}(\tilde{c}(x)) \, \mathscr{T}(\check{N})^{-1}) \tag{2.38}\]
+  où \(\operatorname{ch}\) est l'homomorphisme de Chern défini par la formule (1.26).</p></div>
+</div>
+<p>Il suffit d'utiliser (2.37) écrit sous la forme :
+\[\tilde{c}(i_!(x)) = 1 + i_*\!\left(\frac{\tilde{C}(x) \ast \lambda_{-1}(c(N)) - 1}{(-1)^q N^q}\right) , \tag{2.37 bis}\]
+la formule explicite (1.29), la formule (iv bis) et enfin (1.30).</p>
+<p>On peut écrire (2.38) sous la forme
+\[\operatorname{ch}_X(F) = i_*(\operatorname{ch}_Y(F) \, \mathscr{T}(T_{X/Y})^{-1}) , \tag{2.38 bis}\]
+où \(F\) est un faisceau algébrique cohérent sur \(Y\) (considéré au premier membre
+comme un faisceau sur \(X\) nul en dehors de \(Y\)), \(\operatorname{ch}_X\) et \(\operatorname{ch}_Y\) sont les homomor­phismes
+de Chern pris respectivement sur \(X\) et \(Y\), et \(T_{X/Y}\) est le fibré
+normal à \(Y\) dans \(X\).</p>
+<p><u>Remarques</u> : Contrairement à (2.38), la formule (2.37) est une "formule sans
+dénominateur". Elle n'a été démontrée (même en caractéristique \(0\)) qu'en
+se plaçant dans \(G(K(X))\) et non dans \(A(X)\), ce qui n'est peut-être pas la
+même chose. Elle est certainement vraie en toute caractéristique et dans
+\(A(X)\). Notons que l'on vérifie tout de suite que les images des deux membres
+par \(i^*\) sont les mêmes, d'où résulte en appliquant \(i_*\) que le produit de leur
+différence par \(N^q\) est nulle. Cela suggère une méthode de démonstration
+complètement différente, en essayant d'obtenir \(Y\) comme image réciproque
+transversale d'une sous-variété \(Y'\) dans une variété \(X'\), qui soit telle qu'en
+dimension \(\leq n = \dim X\), la classe de \(Y'\) dans \(A(X')\) ne soit pas diviseur de
+\(0\).... Malheureusement on ne peut espérer que \(X'\) soit une grasmannienne ou
+quelque chose d'approchant.</p>
+<p>On notera que, si l'on néglige les éléments de torsion, la formule
+(2.38) est équivalente à (2.37).</p>
+<h3 id="0.app.II.6">§ 6. Le théorème de Riemann-Roch</h3>
+<p>Son énoncé est le suivant : soit \(f\) un morphisme propre d'une variété
+quasi-projective non singulière \(Y\) dans une variété \(X\) de même espèce. Alors,
+on a :
+\[f_*(\operatorname{ch}_Y(x) \, \mathscr{T}(Y)) = \operatorname{ch}_X(f_!(x)) \, \mathscr{T}(X) . \tag{2.39}\]
+(Les deux membres sont dans \(A(X) \otimes \mathbb{Q}\) et \(\mathscr{T}(X) = \mathscr{T}(C(T_X))\).)</p>
+<p>Il permet de calculer, aux éléments de torsion près, les classes de
+Chern de \(f_!(x)\) connaissant les classes de Chern de \(x\), celles de \(T_X\) et \(T_Y\)
+et l'homomorphisme \(f_*\). Ou encore, il permet de déterminer l'homomorphisme
+\(f_!\) de \(K(Y) \otimes \mathbb{Q}\) dans \(K(X) \otimes \mathbb{Q}\), lorsqu'on identifie au moyen des homomorphis­mes
+\(\operatorname{ch}_Y\) et \(\operatorname{ch}_X\) ces groupes respectivement à \(A(Y) \otimes \mathbb{Q}\) et \(A(X) \otimes \mathbb{Q}\) (si la
+formule (2.35) est vraie !), à l'aide de \(f_*\) et des classes de Chern de
+\(T_X\) et de \(T_Y\).</p>
+<p>Je ne sais démontrer la formule (2.39) qu'en caractéristique \(0\)<sup class="footnote-ref"><a id="0-fn16ref" href="#0-fn16">(∗)</a></sup>,
+et comme égalité dans \(G(K(X)) \otimes \mathbb{Q}\). Pour ceci \(Y\) étant localement fermé dans
+un espace projectif \(P\), on décompose \(f\) en le produit d'un morphisme d'in­jection
+de \(Y\) dans \(P \times X\), et d'un morphisme de projection de \(P \times X\) sur \(X\),
+et l'on démontre (2.39) pour chacun de ces deux morphismes.</p>
+<p>Pour un morphisme d'injection, on voit immédiatement que les formules
+(2.38) et (2.39) sont équivalentes (l'hypothèse de caractéristique \(0\) est
+intervenue uniquement par l'intermédiaire du théorème 2.8 qui permet d'ex­primer
+les \(\lambda^i(\gamma(F))\), pour un faisceau algébrique cohérent \(F\), par des inva­riants
+cohomologiques <u>locaux</u> de \(F\)).</p>
+<p>Pour un morphisme de projection \(f \colon P \times X \to X\), on peut, grâce à la
+proposition 2.13, supposer que \(x\) est de la forme \(y \otimes z\), avec \(y \in K(P)\) et
+\(z \in K(X)\). Alors, la formule de Künneth donne \(f_!(x) = \chi(y)z\), où pour un
+faisceau algébrique cohérent \(F\) sur \(P\), l'on pose :
+\[\chi(F) = \sum_{i \geq 0} (-1)^i \dim H^i(P,F) .\]
+On est alors aussitôt ramené à prouver la formule
+\[\chi(F) = \varkappa_r(\operatorname{ch}_P(F) \, \mathscr{T}(P)) \tag{2.40}\]
+où \(\varkappa_r\) désigne la composante de degré \(r = \dim P\). En vertu de la proposition
+2.13, on peut supposer que \(F = \mathcal{O}_Q\), où \(Q\) est une sous-variété linéaire de \(P\).
+Alors \(\chi(F) = 1\), puisque c'est le genre arithmétique de \(Q\) ; reste à voir que
+le deuxième membre de la formule (2.40) vaut \(1\).</p>
+<p>Si en effet \(V\) est un hyperplan de \(P\) et si l'on pose \(\xi = \gamma_P(\mathcal{O}_V)\) et
+\(L = \ell(V)\), on aura :
+\[1 - \xi = \gamma_P(E(-L))\]
+(où \(E(-L)\) est le fibré vectoriel défini par \(-L\)), d'où :
+\[C_P(1 - \xi) = [1, 1 - L] ,\]
+et par suite
+\[\operatorname{ch}_P(1 - \xi) = e^{-L} , \quad \text{d'où} \quad \operatorname{ch}_P(\xi) = 1 - e^{-L} ,\]
+et donc
+\[\operatorname{ch}_P(\xi^p) = (1 - e^{-L})^p .\]
+Or si \(p\) est la dimension de \(Q\) dans \(P\), on a \(\xi^p = \gamma_P(Q)\) ; on en déduit
+\[\operatorname{ch}_P(F) \, \mathscr{T}(P) = (L/(1 - e^{-L}))^{r+1}(1 - e^{-L})^p\]
+et il faut vérifier que le coefficient de \(L^r\) dans cette série formelle
+en \(L\) vaut \(1\), ce qui résulte de la propriété caractéristique de la série
+formelle \(L/(1 - e^{-L})\), à savoir que le coefficient de \(L^q\) dans \((L/(1 - e^{-L}))^{q+1}\)
+vaut \(1\) (poser \(q = r + 1 - p\)).</p>
+<h3 id="0.app.refs">Références bibliographiques</h3>
+<p>[1] HIRZEBRUCH : <em>Neue topologischen Methoden in der algebraischen
+Geometrie</em>.</p>
+<p>[2] SERRE : <em>Faisceaux algébriques cohérents</em>, Ann. of Maths.</p>
+<p>[3] GROTHENDIECK : <em>Sur les faisceaux algébriques cohérents</em>, in Séminaire
+Cartan 1956/57.</p>
+<section id="footnotes"><ol><li id="0-fn10"><p>(∗) Par suite d'un malentendu de la part de l'auteur, le théorème énonce plus qu'il n'est actuellement connu. En fait, on utilise seulement le "moving lemma" de Chow, disant qu'on peut bouger deux cycles dans leurs classes de sorte que leur intersection soit non excédentaire ; cf. Séminaire Chevalley 1958, Anneau de Chow et applications. </p> <a class="backref" href="#0-fn10ref">↩</a></li><li id="0-fn11"><p>(∗) La notation \(f^!\) utilisée ici est en conflit avec celle utilisée en théorie de la dualité (cf par exemple R. Hartshorne, <em>Residues and Duality</em>, Lecture Notes in Math. n° 20, Springer, 1966). C'est pourquoi dans ce Séminaire nous la remplaçons par la notation \(f^*\). </p> <a class="backref" href="#0-fn11ref">↩</a></li><li id="0-fn12"><p>(∗) Non ; pour un contre-exemple cf. ce Séminaire XIV 4.7. </p> <a class="backref" href="#0-fn12ref">↩</a></li><li id="0-fn13"><p>(∗) Cette dernière condition est évidemment conséquence de la première (chose que l'auteur ignorait encore en 1957 !). </p> <a class="backref" href="#0-fn13ref">↩</a></li><li id="0-fn14"><p>(∗) On prouve facilement que l'hypothèse faite implique, si \(R\) est exprimé en termes des \(\gamma^k(\xi_i)\), \(\gamma^k(E_i - \varepsilon(E_i))\), que tous les termes de \(R\) sont de poids \(\geq p\) (où \(\gamma^k\) est de poids \(k\)). Alors 2.14 est un cas particulier de X 1.3.2. </p> <a class="backref" href="#0-fn14ref">↩</a></li><li id="0-fn15"><p>(∗) Non, cf. note de la page 30. </p> <a class="backref" href="#0-fn15ref">↩</a></li><li id="0-fn16"><p>(∗) Voir plus bas une démonstration valable en toutes caractéristiques, basée sur un principe différent (p.51). </p> <a class="backref" href="#0-fn16ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="0-app-I.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="0-app-demo.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#0-app-II">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

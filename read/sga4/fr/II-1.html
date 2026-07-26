@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 1. Topologies, familles couvrantes, prétopologies — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé II, 1. Topologies, familles couvrantes, prétopologies. Définition 1.1 Une topologie sur une catégorie C est la donnée, pour tout objet X de C, d&#x27;un ensemble J(X) de cribles de X,…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/II-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 1. Topologies, familles couvrantes, prétopologies — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé II, 1. Topologies, familles couvrantes, prétopologies. Définition 1.1 Une topologie sur une catégorie C est la donnée, pour tout objet X de C, d&#x27;un ensemble J(X) de cribles de X,…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/II-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 1. Topologies, familles couvrantes, prétopologies — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/II-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé II</nav>
+<main>
+<h2 id="II.1">1. Topologies, familles couvrantes, prétopologies</h2>
+<div class="thm thm-remark definition" id="II.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body">
+  <p>Une <em>topologie</em> sur une catégorie \(C\) est la donnée, pour tout objet \(X\) de \(C\),
+d'un ensemble \(J(X)\) de cribles de \(X\), cette donnée étant soumise aux axiomes suivants :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(T 1)</span> <p>(Stabilité par changement de base). Pour tout objet \(X\) de \(C\), tout crible
+\(R \in J(X)\), tout morphisme \(f : Y \to X\) (\(Y \in \mathrm{ob}\,(C)\)), le crible \(R \times_X Y\) de \(Y\)
+appartient à \(J(Y)\).</p></li>
+  <li><span class="item-label">(T 2)</span> <p>(Caractère local). Si \(R\) et \(R'\) sont deux cribles de \(X\), si \(R \in J(X)\), et
+si pour tout \(Y \in \mathrm{ob}\,(C)\) et tout morphisme \(Y \to R\) le crible \(R' \times_X Y\) appartient à
+\(J(Y)\), alors \(R'\) appartient à \(J(X)\).</p></li>
+  <li><span class="item-label">(T 3)</span> <p>Pour tout objet \(X\) de \(C\), \(X\) appartient à \(J(X)\).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="II.1.1.1">1.1.1.</h3>
+<p>Les cribles appartenant à \(J(X)\) seront appelés les <em>cribles couvrant \(X\)</em>, ou
+encore les <em>raffinements de \(X\)</em>. Des axiomes (T1), (T2), (T3), on déduit immédiatement que
+l'ensemble des cribles couvrant \(X\) est stable par intersections finies, et que tout crible
+contenant un crible couvrant est un crible couvrant. L'ensemble \(J(X)\), ordonné par
+inclusion, est donc cofiltrant (I 8).</p>
+<h3 id="II.1.1.2">1.1.2.</h3>
+<p>Soient \(C\) une catégorie, \(T\) et \(T'\) deux topologies sur \(C\). La topologie \(T\) est dite
+<em>plus fine que la topologie \(T'\)</em> si pour tout objet \(X\) de \(C\), tout raffinement de \(X\) pour la
+topologie \(T'\) est un raffinement de \(X\) pour la topologie \(T\). On définit, de cette façon, une
+structure d'ordre sur l'ensemble des topologies.</p>
+<h3 id="II.1.1.3">1.1.3.</h3>
+<p>Soit \((T_i)_{i \in I}\) une famille de topologies sur \(C\). Les ensembles, pour tout objet \(X\)
+de \(C\), des cribles de \(X\) qui sont couvrants pour toutes les topologies \(T_i\), vérifient les
+axiomes (T 1), (T 2) et (T 3) et définissent donc une topologie : la <em>topologie intersection</em>
+des \(T_i\), i.e. la borne inférieure des \(T_i\). C'est la plus fine des topologies qui soit moins
+fine que toutes les topologies \(T_i\). La famille \((T_i)_{i \in I}\) admet par suite une <em>borne
+supérieure</em> : la topologie intersection des topologies plus fines que chacune des \(T_i\).</p>
+<h3 id="II.1.1.4">1.1.4.</h3>
+<p>En particulier la donnée \(J(X) = \) l'ensemble de tous les cribles de \(X\), est une
+topologie plus fine que toute topologie sur \(C\), que nous appellerons <em>topologie discrète</em>.</p>
+<p>Il existe une topologie moins fine que toute topologie sur \(C\) ; la topologie pour
+laquelle \(J(X) = \{X\}\) pour tout \(X\) de \(C\). Cette topologie est appelée la <em>topologie grossière</em>
+ou <em>chaotique</em>.</p>
+<h3 id="II.1.1.5">1.1.5.</h3>
+<p>Une catégorie \(C\) munie d'une topologie est appelée un <em>site</em>. La catégorie \(C\) est
+appelée la <em>catégorie sous-jacente au site</em>.</p>
+<div class="thm thm-remark definition" id="II.1.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p>Soient \(C\) un site, \(X\) un objet de \(C\). Une famille de morphismes
+\((f_\alpha : X_\alpha \to X)\), \(\alpha \in A\), est dite <em>couvrante</em> si le crible engendré par la famille \(f_\alpha\)
+(I 4.3.3) est un crible couvrant \(X\).</p></div>
+</div>
+<h3 id="II.1.1.6">1.1.6.</h3>
+<p>Soit \(C\) une catégorie. Donnons-nous pour chaque objet \(X\) de \(C\), un ensemble de
+familles de morphismes de but \(X\). Il existe alors une topologie \(T\) qui est la moins fine des
+topologies pour lesquelles les familles données soient couvrantes, à savoir l'intersection
+(1.1.3) de toutes les topologies en question. On appelle cette topologie la <em>topologie
+engendrée par les ensembles de familles de morphismes donnés</em>. Il est malaisé de décrire,
+en général, tous les cribles couvrants de cette topologie. Cependant la situation est plus
+agréable dans le cas suivant :</p>
+<div class="thm thm-remark definition" id="II.1.3">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body">
+  <p>Soit \(C\) une catégorie. Une <em>prétopologie</em> sur \(C\) est la donnée, pour chaque
+objet \(X\) de \(C\), d'un ensemble \(\mathrm{Cov}(X)\) de familles de morphismes de but \(X\), cette donnée
+étant soumise aux axiomes suivants :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(PT 0)</span> <p>Pour tout objet \(X\) de \(C\), les morphismes des familles de morphismes de
+\(\mathrm{Cov}(X)\) sont quarrables. (Rappelons qu'un morphisme \(Y \to X\) est dit <em>quarrable</em> si pour
+tout morphisme \(Z \to X\) le produit fibré \(Z \times_X Y\) est représentable).</p></li>
+  <li><span class="item-label">(PT 1)</span> <p>Pour tout objet \(X\) de \(C\), toute famille \((X_\alpha \to X)_{\alpha \in A}\) appartenant
+à \(\mathrm{Cov}(X)\), et tout morphisme \(Y \to X\) (\(Y \in \mathrm{ob}\,(C)\)), la famille :
+\((X_\alpha \times_X Y \to Y)_{\alpha \in A}\) appartient à \(\mathrm{Cov}(Y)\). (Stabilité par changement de base).</p></li>
+  <li><span class="item-label">(PT 2)</span> <p>Si \((X_\alpha \to X)_{\alpha \in A}\) appartient à \(\mathrm{Cov}(X)\) et si pour chaque
+\(\alpha \in A\), \((X_{\beta_\alpha} \to X_\alpha)_{\beta_\alpha \in B_\alpha}\) appartient à \(\mathrm{Cov}(X_\alpha)\), alors la famille
+\((X_\gamma \to X)_{\gamma \in \coprod_{\alpha \in A} B_\alpha}\) (où pour tout \(\gamma = (\alpha, \beta_\alpha)\), \(\alpha \in A\), \(\beta_\alpha \in B_\alpha\), le
+morphisme \(X_\gamma \to X\) est le morphisme composé : \(X_\gamma = X_{\beta_\alpha} \to X_\alpha \to X\)) appartient
+à \(\mathrm{Cov}(X)\). (Stabilité par composition).</p></li>
+  <li><span class="item-label">(PT 3)</span> <p>La famille : \(X \xrightarrow{\ \mathrm{id}_X\ } X\) appartient à \(\mathrm{Cov}(X)\).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="II.1.3.1">1.3.1.</h3>
+<p>La définition de 1.1.6 nous permet de considérer, pour une <em>prétopologie</em> donnée sur
+\(C\), la <em>topologie</em> sur \(C\) engendrée par cette prétopologie. Notons que si \(C\) est une catégorie
+où les produits fibrés sont représentables, alors toute topologie \(T\) de \(C\) peut être définie
+par une prétopologie, savoir celle pour laquelle \(\mathrm{Cov}(X)\) est formé de <em>toutes</em> les familles
+couvrant \(X\) pour la topologie \(T\).</p>
+<div class="thm thm-plain proposition" id="II.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p>Soient \(C\) une catégorie, \(E\) une prétopologie sur \(C\), \(T\)
+la topologie définie par la prétopologie \(E\) (1.1.6), \(X\) un objet de \(C\). Désignons par \(J_E(X)\)
+l'ensemble des cribles de \(X\) engendrés par les familles de la prétopologie, et par \(J_T(X)\)
+l'ensemble des raffinements de \(X\) pour la topologie \(T\). Alors \(J_E(X)\) est cofinal dans \(J_T(X)\).
+En d'autres termes, pour qu'un crible \(R\) de \(X\) appartienne à \(J_T(X)\), il faut et il suffit qu'il
+existe un crible \(R' \in J_E(X)\) tel que \(R' \subset R\).</p></div>
+</div>
+<p>Preuve. Soit, pour tout objet \(X\) de \(C\), \(J'(X)\) l'ensemble des cribles de \(X\) qui
+contiennent un crible de \(J_E(X)\). On a évidemment \(J'(X) \subset J_T(X)\). Pour montrer que
+\(J'(X) = J_T(X)\), il suffit de montrer que la donnée des \(J'(X)\) définit une topologie sur \(C\). Or
+les \(J'(X)\) vérifient évidemment les axiomes (T 1) et (T 3). Il reste donc à vérifier (T 2). Pour
+cela il suffit de démontrer que si \(R'\) est un sous-crible de \(R \in J_E(X)\) tel que pour tout
+\(Y \to R\), le crible \(R' \times_X Y\) de \(Y\) appartienne à \(J'(X)\), le crible \(R'\) appartient à \(J'(X)\). Or le
+crible \(R\) est engendré par une famille \((X_\alpha \to X)\) appartenant à \(\mathrm{Cov}(X)\), et pour tout \(\alpha\) le
+crible \(R' \times_X X_\alpha\) contient un crible engendré par une famille \((X_{\beta_\alpha} \to X_\alpha)\) appartenant
+à \(\mathrm{Cov}(X_\alpha)\). On en déduit que le crible \(R'\) contient un crible engendré par la famille
+\((X_{\beta_\alpha} \to X)\). Donc, d'après l'axiome (PT 2), \(R'\) contient un crible de \(J_E(X)\) et par suite
+appartient à \(J'(X)\), cqfd.</p>
+<nav class="pager"><span><a href="II.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="II-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#II-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

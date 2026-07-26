@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 5. Cohomologie des groupes — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé I, 5. Cohomologie des groupes. Soient \mathscr{C} une catégorie, G un \widehat{\mathscr{C}}-groupe, O un \widehat{\mathscr{C}}-anneau et F un G-O-module. On pose \mathrm{C}^n(G,F) = \mathrm{Hom}(G^n, F) \ , \qquad…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/I-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/I-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/I-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/I-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 5. Cohomologie des groupes — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé I, 5. Cohomologie des groupes. Soient \mathscr{C} une catégorie, G un \widehat{\mathscr{C}}-groupe, O un \widehat{\mathscr{C}}-anneau et F un G-O-module. On pose \mathrm{C}^n(G,F) = \mathrm{Hom}(G^n, F) \ , \qquad…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/I-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 5. Cohomologie des groupes — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/I-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé I</nav>
+<main>
+<h2 id="I.5">5. Cohomologie des groupes</h2>
+<h3 id="I.5.1">5.1. Le complexe standard.</h3>
+<p>Soient \(\mathscr{C}\) une catégorie, G un \(\widehat{\mathscr{C}}\)-groupe, O
+un \(\widehat{\mathscr{C}}\)-anneau et F un G-O-module. On pose
+\[
+\mathrm{C}^n(G,F) = \mathrm{Hom}(G^n, F) \ , \qquad \underline{\mathrm{C}}^n(G,F) = \underline{\mathrm{Hom}}(G^n, F), \qquad n \geqslant 0,
+\]
+où \(G^0\) est l'objet final \(\underline{e}\). Alors \(\underline{\mathrm{C}}^n(G,F)\) (resp. \(\mathrm{C}^n(G,F)\)) est muni de manière évidente d'une structure de O-module (resp. \(\Gamma(O)\)-module) et on a
+\[
+\mathrm{C}^n(G,F) \cong \Gamma(\underline{\mathrm{C}}^n(G,F)) \ , \qquad \underline{\mathrm{C}}^n(G,F)(S) = \mathrm{C}^n(G_S, F_S).
+\]
+Se donner un élément de \(\mathrm{C}^n(G,F)\), c'est se donner pour chaque \(S \in \mathrm{Ob}(\mathscr{C})\) une
+n-cochaîne de \(G(S)\) dans \(F(S)\), fonctoriellement en S. L'opérateur bord
+\[
+\partial : \mathrm{C}^n(G(S), F(S)) \longrightarrow \mathrm{C}^{n+1}(G(S), F(S)),
+\]
+qui, rappelons-le, est donné par la formule
+\[
+\partial f(g_1,\ldots,g_{n+1}) = g_1 f(g_2,\ldots,g_{n+1}) + \sum_{i=1}^{n} (-1)^i f(g_1,\ldots,g_i g_{i+1},\ldots,g_n)
++ (-1)^{n+1} f(g_1,\ldots,g_n),
+\]
+est fonctoriel en S et définit donc un homomorphisme :
+\[
+\partial : \mathrm{C}^n(G,F) \longrightarrow \mathrm{C}^{n+1}(G,F)
+\]
+tel que \(\partial \circ \partial = 0\). On a donc défini un complexe de groupes abéliens (et même de
+\(\Gamma(O)\)-modules) noté \(\mathrm{C}^*(G,F)\). On définit de la même manière le complexe de
+O-modules \(\underline{\mathrm{C}}^*(G,F)\) et on a :
+\[
+\mathrm{C}^*(G,F) = \Gamma(\underline{\mathrm{C}}^*(G,F)).
+\]
+On note \(\mathrm{H}^n(G,F)\) (resp. \(\underline{\mathrm{H}}^n(G,F)\)) les groupes (resp. les \(\widehat{\mathscr{C}}\)-groupes) d'homologie
+du complexe \(\mathrm{C}^*(G,F)\) (resp. \(\underline{\mathrm{C}}^*(G,F)\)).
+On a en particulier
+\[
+\underline{\mathrm{H}}^0(G,F) = F^G \ , \qquad \mathrm{H}^0(G,F) = \Gamma(F^G).
+\]
+Nous nous proposons maintenant de montrer que les foncteurs \(\underline{\mathrm{H}}^n\) (resp. \(\mathrm{H}^n\)) sont
+bien les foncteurs dérivés de \(\underline{\mathrm{H}}^0\) (resp. \(\mathrm{H}^0\)). Soit P un O-module ; considérons
+l'objet \(\underline{\mathrm{Hom}}(G,P)\) de \(\widehat{\mathscr{C}}\). On peut le munir d'une structure de G-O-module en
+faisant opérer G sur le premier facteur et O sur le second.
+De manière précise on a \(\underline{\mathrm{Hom}}(G,P)(S) = \mathrm{Hom}_S(G_S, P_S)\), et on fait opérer \(g \in G(S)\)
+et \(a \in O(S)\) par les formules :
+\[
+(gf)(x) = f(xg) \ , \qquad (af)(x) = af(x) \ , \qquad x \in G(S').
+\]
+Soit maintenant F un G-O-module ; notons \(\mathrm{E}(F)\) l'objet \(\underline{\mathrm{Hom}}(G,F)\) muni de sa
+structure de G-O-module précédente. Il existe un morphisme de G-O-module
+\[
+\mu_F : F \longrightarrow \mathrm{E}(F)
+\]
+défini de la manière suivante : à toute flèche \(S' \to S''\) de \(\mathscr{C}\), il faut associer de manière
+fonctorielle une application de \(F(S')\) dans l'ensemble \(\mathrm{Hom}(G(S'), F(S'))\) ; pour ce faire,
+on associe à tout \(f \in F(S')\) l'application \(k_f\) définie par \(k_f(g) = gf\). On vérifie aussitôt</p>
+<p>que \(\mu_F\) est bien compatible avec les structures de G-O-modules et que c'est même un
+monomorphisme.</p>
+<div class="thm thm-plain proposition" id="I.5.2.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.2.1</span></div>
+  <div class="thm-body"><p>Si G est représentable, les foncteurs \(\mathrm{H}^n(G,\ )\) (resp. \(\underline{\mathrm{H}}^n(G,\ )\))
+sont les foncteurs dérivés du foncteur exact à gauche \(\mathrm{H}^0(G,\ )\) (resp. \(\underline{\mathrm{H}}^0(G,\ )\)) sur
+la catégorie des G-O-modules.</p>
+  <p>En vertu des résultats généraux bien connus, il suffit de vérifier que les \(\mathrm{H}^n(G,\ )\)
+(resp. \(\underline{\mathrm{H}}^n(G,\ )\)) forment un foncteur cohomologique effaçable en dimensions \(&gt; 0\). Or
+\(\underline{\mathrm{C}}^n(G,\ )\) considéré comme foncteur sur \((G\text{-}O\text{-Mod.})\) à valeurs dans la catégorie des
+\((O\text{-Mod.})\) est exact. Ceci montre que les \(\underline{\mathrm{H}}^n(G,\ )\) forment bien un foncteur cohomologique. Comme le foncteur \(\Gamma\) est exact, il en est de même pour les \(\mathrm{H}^n(G,\ )\). Il nous
+suffira maintenant de démontrer :</p></div>
+</div>
+<div class="thm thm-plain lemme" id="I.5.2.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">5.2.2</span></div>
+  <div class="thm-body"><p>Pour tout \(P \in \mathrm{Ob}(O\text{-Mod.})\), on a :
+\[
+\mathrm{H}^n(G, \underline{\mathrm{Hom}}(G,P)) = 0, \qquad \underline{\mathrm{H}}^n(G, \underline{\mathrm{Hom}}(G,P)) = 0, \qquad n &gt; 0.
+\]</p>
+  <p>Il nous suffit de démontrer que \(\underline{\mathrm{C}}^*(G, \underline{\mathrm{Hom}}(G,P))\) et \(\mathrm{C}^*(G, \underline{\mathrm{Hom}}(G,P))\) sont
+homotopiquement triviaux en dimensions \(&gt; 0\). Il suffit même de le faire pour le second,
+le résultat correspondant pour le premier s'en déduisant par changement de base. Or
+on a l'opérateur d'homotopie suivant :
+\[
+(sf)(g_1,g_2,\ldots,g_n)(g) = f(g,g_0,g_1,\ldots,g_n)(e)
+\]
+où \(e\) désigne l'élément unité de \(G(S)\) et \(f\) une \((n+1)\)-cochaîne de \(G(S)\) dans
+\(\underline{\mathrm{Hom}}(G,P)(S)\).</p></div>
+</div>
+<h3 id="I.5.3">5.3. Cohomologie des G-\(\mathscr{O}_S\)-modules.</h3>
+<p>Soient S un schéma, G un S-groupe affine sur S et \(\mathscr{F}\)
+un G-\(\mathscr{O}_S\)-module quasi-cohérent. On définit les groupes de cohomologie de G à
+valeurs dans \(\mathscr{F}\) par
+\[
+\mathrm{H}^n(G, \mathscr{F}) = \mathrm{H}^n(h_G, \mathbf{W}(\mathscr{F}))
+\]
+(pour les notations, cf. <a class="ref" href="#I.4.6">4.6</a>).</p>
+<p>Vu la proposition <a class="ref" href="#I.4.6.4">4.6.4</a>, cette cohomologie se calcule de la façon suivante :
+\(\mathrm{H}^n(G,\mathscr{F})\) est le n-ième groupe d'homologie du complexe \(\mathrm{C}^n(G,\mathscr{F})\) défini comme
+suit :
+\[
+\mathrm{C}^n(G,\mathscr{F}) = \Gamma(S, \underline{\mathrm{C}}^n(G,\mathscr{F})) \ , \qquad \underline{\mathrm{C}}^n(G,\mathscr{F}) = \mathscr{F} \otimes \underbrace{\mathscr{A}(G) \otimes \cdots \otimes \mathscr{A}(G)}_{n \text{ fois}}.
+\]
+Si \(f\) (resp. \(a_i\)) est une section de \(\mathscr{F}\) (resp. de \(\mathscr{A}(G)\)) sur un ouvert de S, on a
+\[
+\partial(f\otimes a_1\otimes\cdots\otimes a_n) = \mu_{\mathscr{F}}(f)\otimes a_1\otimes a_2\otimes\cdots\otimes a_n
+\]
+\[
+{} + \sum_{i=1}^{n} (-1)^i f\otimes a_1\otimes\cdots\otimes \Delta a_i\otimes\cdots\otimes a_n
++ (-1)^{n+1} f\otimes a_1\otimes a_2\cdots\otimes a_n\otimes 1,
+\]
+où \(\mu_{\mathscr{F}} : \mathscr{F} \to \mathscr{F}\otimes\mathscr{A}(G)\) et \(\Delta : \mathscr{A}(G) \to \mathscr{A}(G)\otimes\mathscr{A}(G)\) décrivent la structure de
+comodule de \(\mathscr{F}\). Remarquons en passant que la cohomologie de G à valeurs dans \(\mathscr{F}\)</p>
+<p>ne dépend donc que de la structure de comodule de \(\mathscr{F}\), et en particulier que de la
+structure de S-monoïde de G.
+On a en particulier
+\[
+\mathrm{H}^0(G, \mathscr{F}) = \Gamma(S, \mathscr{F}^G),
+\]
+où \(\mathscr{F}^G\), le <em>faisceau des invariants</em> de \(\mathscr{F}\), est défini comme le faisceau dont les
+sections sur l'ouvert U de S sont les sections de \(\mathscr{F}\) sur U dont l'image inverse dans
+tout \(S'\) au-dessus de U est invariante par \(G(S')\).</p>
+<div class="thm thm-plain theoreme" id="I.5.3.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.3.1</span></div>
+  <div class="thm-body"><p>Soient S un schéma affine, G un S-groupe affine et plat sur S.
+Les foncteurs \(\mathrm{H}^n(G,\ )\) sont les foncteurs dérivés de \(\mathrm{H}^0(G,\ )\) sur la catégorie des
+G-\(\mathscr{O}_S\)-modules quasi-cohérents.</p>
+  <p>Comme S est affine, et comme G est affine et plat, on voit aussitôt que \(\mathrm{C}^*(G,\ )\)
+est bien un foncteur exact sur la catégorie précédente.
+Il ne reste plus qu'à construire pour tout \(\mathscr{F}\) un monomorphisme de \(\mathscr{F}\) dans un
+G-\(\mathscr{O}_S\)-module \(\mathrm{E}(\mathscr{F})\) tel que \(\mathrm{H}^n(G,\mathrm{E}(\mathscr{F})) = 0\), \(n &gt; 0\). Or considérons \(\mathrm{E}(\mathscr{F}) =
+\mathscr{A}(G) \otimes \mathscr{F}\) muni de la structure de G-\(\mathscr{O}_S\)-module définie par celle de \(\mathscr{A}(G)\).
+Considérons l'homomorphisme canonique \(\mu_{\mathscr{F}} : \mathscr{F} \to \mathrm{E}(\mathscr{F})\) ; l'axiome (CM 1) de
+<a class="ref" href="#I.4.7.2">4.7.2</a> dit exactement que \(\mu_{\mathscr{F}}\) est un morphisme de G-\(\mathscr{O}_S\)-modules. Il suffit de remarquer maintenant que l'image de \(\mu_{\mathscr{F}}\) par le foncteur \(\mathbf{W}\) n'est autre que l'effacement
+\(\mu_{\mathbf{W}(\mathscr{F})} : \mathbf{W}(\mathscr{F}) \to \mathrm{E}(\mathbf{W}(\mathscr{F}))\) défini dans <a class="ref" href="#I.5">5.2</a> (comparer avec le corollaire 1 à la
+proposition <a class="ref" href="#I.4.6.4">4.6.4</a>).
+Remarquons maintenant que l'axiome (CM 2) montre que, considéré comme
+\(\mathscr{O}_S\)-module, \(\mathscr{F}\) est un facteur direct dans \(\mathrm{E}(\mathscr{F})\). Cela entraîne :</p></div>
+</div>
+<p></p>
+<div class="thm thm-plain proposition" id="I.5.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.3.2</span></div>
+  <div class="thm-body"><p>Soient S un schéma affine et G un S-groupe affine et plat ; supposons
+que toute suite exacte \(0 \to \mathscr{F}_1 \to \mathscr{F}_2 \to \mathscr{F}_3 \to 0\) de G-\(\mathscr{O}_S\)-modules quasi-cohérents, qui se scinde comme suite de \(\mathscr{O}_S\)-modules, se scinde également comme suite de G-\(\mathscr{O}_S\)-modules.
+Les foncteurs \(\mathrm{H}^n(G,\ )\), \(n &gt; 0\), sont nuls (ou ce qui revient au même, le foncteur
+\(\mathrm{H}^0(G,\ )\) est exact).</p>
+  <p>En effet, d'après l'hypothèse, la suite \(0 \to \mathscr{F} \to \mathrm{E}(\mathscr{F}) \to \mathrm{E}(\mathscr{F})/\mathscr{F} \to 0\) est
+scindée ; \(\mathscr{F}\) est donc facteur direct dans \(\mathrm{E}(\mathscr{F})\), or la cohomologie de ce dernier est
+nulle.</p></div>
+</div>
+<p>On tire immédiatement de là et de la proposition <a class="ref" href="#I.4.7.4">4.7.4</a> :</p>
+<div class="thm thm-plain theoreme" id="I.5.3.3">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">5.3.3</span></div>
+  <div class="thm-body"><p>Soient S un schéma affine et G un S-groupe diagonalisable. Pour tout
+G-\(\mathscr{O}_S\)-module quasi-cohérent \(\mathscr{F}\), on a \(\mathrm{H}^n(G,\mathscr{F}) = 0\), \(n &gt; 0\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="I.5.3.3.rem">
+  <div class="thm-head"><span class="thm-name">Remarque</span></div>
+  <div class="thm-body"><p>La proposition <a class="ref" href="#I.5.3.2">5.3.2</a> reste valable, lorsque G n'est pas nécessairement plat sur S ; la démonstration fait alors appel à la cohomologie relative.</p></div>
+</div>
+<nav class="pager"><span><a href="I-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="II.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#I-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

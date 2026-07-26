@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>1 · Topologies de Grothendieck — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 1, Topologies de Grothendieck. A l&#x27;origine, les topologies de Grothendieck sont apparues comme sous-jacentes à sa théorie de la descente (cf. SGA 1 VI, VIII); l&#x27;usage des théorie de cohomologie correspondantes est plus…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/I_1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/I_1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/I_1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/I_1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1 · Topologies de Grothendieck — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 1, Topologies de Grothendieck. A l&#x27;origine, les topologies de Grothendieck sont apparues comme sous-jacentes à sa théorie de la descente (cf. SGA 1 VI, VIII); l&#x27;usage des théorie de cohomologie correspondantes est plus…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/I_1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"1 · Topologies de Grothendieck — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/I_1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 1</nav>
+<main>
+<h2 id="I:1">1 Topologies de Grothendieck</h2>
+<p>A l'origine, les topologies de Grothendieck sont apparues comme sous-jacentes 
+à sa théorie de la descente (cf. SGA 1 VI, VIII); l'usage des théorie de 
+cohomologie correspondantes est plus tardif. La même démarche est suivi 
+ici: en formalisant les notions classiques de localisation, de propriété 
+locale et de recollement (<a class="ref" href="#I:1-1">1.1</a>, <a class="ref" href="#I:1-2">1.2</a>, <a class="ref" href="#I:1-3">1.3</a>), en dégage le 
+concept général de topologie de Grothendieck (<a class="ref" href="#I:1-6">1.6</a>); pour en justifier 
+l'introduction en géométrie algébrique, on démontre un théorème 
+de descente fidèlement plat (<a class="ref" href="#I:1-4">1.4</a>), généralisation du classique théorème 
+de Hilbert (<a class="ref" href="#I:1-5">1.5</a>).</p>
+<p>Le lecteur trouvera une exposition plus compète, mais concise, du 
+formalisme dans Giraud <span class="cite">[<a class="cite-src" id="gi64-cite-1" href="#gi64">19</a>]</span>. Les notes de M. Artin: “Grothendieck 
+topologies” <span class="cite">[<a class="cite-src" id="ar62-cite-1" href="#ar62">1</a>]</span> (chapitres I à III) restent également utiles. Les 
+866 pages des exposés I à V de SGA 4 sont précieuses lorsqu'on 
+considère des topologies exotiques, telle celle qui donne naissance à la 
+cohomologie cristalline; pour utiliser la topologie étale si proche de 
+l'intuition classique, il n'est pas indispensable de les lire.</p>
+<h3 id="I:1-1">1.1 Cribles</h3>
+<p>Soient \(X\) un espace topologique et \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{R}\) une fonction à valeur 
+réelles sur \(X\). La continuité de \(f\) est une propriété de nature 
+locale; autrement dit, si \(f\) est continue sur tout ouvert suffisamment petit 
+de \(X\), \(f\) est continue sur \(X\) tout entier. Pour formaliser la notion de 
+“propriété de nature locale,” nous introduirons quelques définitions.</p>
+<p>On dit qu'un ensemble \(\mathscr{U}\) d'ouverts de \(X\) est un <em>crible</em> si pour tout 
+\(U\in\mathscr{U}\) et \(V\subset U\), on a \(V\in\mathscr{U}\). On dit qu'un crible est 
+<em>couvrant</em> si la réunion de tout les ouverts appartenant à ce crible est 
+égale à \(X\).</p>
+<p>Etant donnée une famille \(\{U_i\}\) d'ouverts de \(X\), le crible engendré par 
+\(\{U_i\}\) est par définition l'ensemble des ouverts \(U\) de \(X\) tels que \(U\) 
+soit contenu dans l'un des \(U_i\).</p>
+<p>On dit qu'une propriété \(P(U)\), définie pour tout ouvert \(U\) de \(X\), est 
+<em>locale</em> si, pour tout crible couvrant \(\mathscr{U}\) de tout ouvert \(U\) de \(X\), 
+\(P(U)\) est vraie si et seulement si \(P(V)\) est vraie pour tout \(V\in \mathscr{U}\). Par 
+exemple, étant donné \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{R}\), la propriété “\(f\) est continue sur \(U\)” 
+est locale.</p>
+<h3 id="I:1-2">1.2 Faisceaux</h3>
+<p>Précisons la notion de fonction donnée localement sur \(X\).</p>
+<h3 id="I:1-2-1">1.2.1 Point de vue des cribles</h3>
+<p>Soit \(\mathscr{U}\) un crible d'ouverts de \(X\). On appelle fonction donnée 
+\(\mathscr{U}\)-localement sur \(X\) la donnée pour tout \(U\in \mathscr{U}\) d'une fonction \(f_U\) 
+sur \(U\) telle que, si \(V\subset U\), on ait \(f_V=f_U|V\).</p>
+<h3 id="I:1-2-2">1.2.2 Pointe de vue de Čech</h3>
+<p>Si le crible \(\mathscr{U}\) est engendré par une famille d'ouverts \(U_i\) de \(X\), se 
+donner une fonction \(\mathscr{U}\)-localement revient à se donner une fonction \(f_i\) 
+sur chaque \(U_i\), telle que \(f_i|{U_i\cap U_j} = f_j|{U_i\cap U_j}\).</p>
+<p>Autrement dit, si \(Z=\coprod U_i\), se donner une fonction \(\mathscr{U}\)-localement 
+revient à se donner une fonction sur \(Z\) qui soit constante sur les fibres de 
+la projection naturelle \(Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\).</p>
+<h3 id="I:1-2-3">1.2.3 </h3>
+<p>Les fonctions continues forment un faisceau; cela signifie que pour tout crible 
+couvrant \(\mathscr{U}\) d'un ouvert \(V\) de \(X\) et toute fonction donnée 
+\(\mathscr{U}\)-localement \(\{f_U\}\) telle que chaque \(f_U\) soit continue sur \(U\), il 
+existe une unique fonction continue \(f\) sur \(V\) telle que \(f|U=f_U\) pour tout 
+\(U\in \mathscr{U}\).</p>
+<h3 id="I:1-3">1.3 Champs</h3>
+<p>Précisons maintenant la notion de fibré vectoriel donné localement sur \(X\).</p>
+<h3 id="I:1-3-1">1.3.1 Point de vue des cribles</h3>
+<p>Soit \(\mathscr{U}\) un crible d'ouverts de \(X\). On appelle fibré vectoriel donné 
+\(\mathscr{U}\)-localement sur \(X\) les données de</p>
+<ol class="enumerate">
+<li><p>un fibré vectoriel \(E_U\) sur chaque \(U\in \mathscr{U}\),</p></li>
+<li><p>si \(V\subset U\), un isomorphisme \(\rho_{U,V} : E_V\xrightarrow{\sim} E_U|V\), vérifiant</p></li>
+<li><p>si \(W\subset V\subset U\), le diagramme</p>
+<div class="displaymath" id="disp-I:1-1">
+\[
+\xymatrix{
+      E_W \ar[r]^-{\rho_{U,W}} \ar[dr]_-{\rho_{V,W}}
+        &amp; E_U|W \\
+      &amp; E_V|W \ar[u]_-{\rho_{U,V}|W}
+    }
+\]
+</div>
+<p>commute, c'est-à-dire 
+    \(\rho_{U,V} = (\rho_{U,V} \mbox{ restreint à } W) \circ \rho_{V,W}\).</p></li>
+</ol>
+<h3 id="I:1-3-2">1.3.2 Point de vue de Čech</h3>
+<p>Si le crible \(\mathscr{U}\) est engendré par une famille d'ouverts \(U_i\) de \(X\), se 
+donner un fibré vectoriel \(\mathscr{U}\)-localement revient à se donner:</p>
+<ol class="enumerate">
+<li><p>un fibré vectoriel \(E_i\) sur chaque \(U_i\),</p></li>
+<li><p>si \(U_{ij} = U_i\cap U_j = U_i\times_X U_j\), un isomorphisme 
+    \(\rho_{ji} : E_i|U_{ij} \xrightarrow{\sim} E_j|U_{ij}\), de sorte que</p></li>
+<li><p>si \(U_{ijk} = U_i\times_X U_j\times_X U_k\), le diagramme</p>
+<div class="displaymath" id="disp-I:1-2">
+\[
+\xymatrix{
+      E_i |U_{ijk} \ar[r]^-{\rho_{ki}|U_{ijk}} \ar[dr]_-{\rho_{ji}|U_{ijk}} 
+        &amp; E_k|U_{ijk} \\
+      &amp; E_j|U_{ijk} \ar[u]_-{\rho_{kj}|U_{ijk}}
+    }
+\]
+</div>
+<p>commute, c'est-à-dire \(\rho_{ki} = \rho_{kj}\circ \rho_{ji}\) sur 
+    \(U_{ijk}\).</p></li>
+</ol>
+<p>Autrement dit, si \(Z=\coprod U_i\) et si \(\pi:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est la projection 
+naturelle, se donner un fibré vectoriel \(\mathscr{U}\)-localement revient à se donner:</p>
+<ol class="enumerate">
+<li><p>un fibré vectoriel \(E\) sur \(Z\),</p></li>
+<li><p>si \(x\) et \(y\) sont deux points de \(Z\) tels que \(\pi(x) = \pi(y)\), un 
+    isomorphisme \(\rho_{y x}:E_x\xrightarrow{\sim} E_y\) entre les fibres de \(E\) en \(x\) et en 
+    \(y\), dépendant continûment de \((x,y)\) et tel que,</p></li>
+<li><p>si \(x\), \(y\) et \(z\) sont trois points de \(Z\) tels que 
+  \(\pi(x)=\pi(y)=\pi(z)\), on ait \(\rho_{zx} = \rho_{zy}\circ \rho_{yx}\).</p></li>
+</ol>
+<h3 id="I:1-3-3">1.3.3 </h3>
+<p>Une fibré vectoriel \(E\) sur \(X\) définit un fibré vectoriel donné 
+\(\mathscr{U}\)-localement \(E_\mathscr{U}\); le système des restrictions \(E_U\) de \(E\) aux objets 
+de \(\mathscr{U}\). Le fait que la notion de fibré vectoriel est de nature locale peut 
+s'exprimer ainsi: pour tout crible couvrant \(\mathscr{U}\) de \(X\), le foncteur 
+\(E\mapsto E_\mathscr{U}\), des fibrés vectoriels sur \(X\) dans les fibrés vectoriels 
+donnés \(\mathscr{U}\)-localement, est une équivalence de catégories.</p>
+<h3 id="I:1-3-4">1.3.4 </h3>
+<p>Si dans <a class="ref" href="#I:1">1</a> on remplace “ouvert de \(X\)” par “partie de 
+\(X\),” on obtient la notion de crible de sous-espaces de \(X\). Dans ce cadre 
+aussi on dispose de théorèmes de recollement. Par exemple: soient \(X\) un 
+espace et \(\mathscr{C}\) un crible de sous-espaces de \(X\) engendré par un recouvrement 
+fermé localement fini de \(X\), alors le foncteur \(E\mapsto E_\mathscr{C}\), des fibrés 
+vectoriels sur \(X\) dans les fibrés vectoriels donnés \(\mathscr{C}\)-localement est une 
+équivalence de catégories.</p>
+<p>En géométrie algébrique, il est utile de considérer aussi des “cribles 
+d'espaces au-dessus de \(X\)”; c'est ce que nous verrons au paragraphe suivant.</p>
+<h3 id="I:1-4">1.4 Descente fidèlement plat</h3>
+<h3 id="I:1-4-1">1.4.1 </h3>
+<p>Dans le cadre des schémas, la topologie de Zariski n'est pas assez fine pour 
+l'étude des problèmes non linéaires et on est amené à remplacer dans les 
+définitions précédentes les immersions ouvertes par des morphismes plus 
+généraux. De ce point de vue, les techniques de descente apparaissent comme des 
+techniques de localisation. Ainsi l'énoncé de descente suivant peut sexprimer 
+en disant que les propriétés considérées sont de nature locale pour la 
+topologie fidèlement plate (on dit qu'un morphisme de schémas est fidèlement 
+plat s'il est plat est surjectif).</p>
+<div class="thm thm-plain proposition" id="I:1-4-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.4.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:1-4-2"></span>
+Soient \(A\) un anneau et \(B\) une \(A\)-algèbre fidèlement plate. Alors:</p>
+<ol class="enumerate">
+<li><p>Une suite \(\Sigma=(M'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M'')\) de \(A\)-modules est exacte dés 
+    que la suite \(\Sigma_{(B)}\) qui s'en déduit par extension des scalaires 
+    à \(B\) est exacte.</p></li>
+<li><p>Un \(A\)-module \(M\) est de type fini (resp. de présentation finie, 
+    plat, localement libre de rang fini, inversible (i.e. localement libre 
+    de rang un)) dés que le \(B\)-module \(M_{(B)}\) l'est.</p></li>
+</ol></div>
+</div>
+<div class="proof" id="proof-I:1-3">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>(i) Le foncteur \(M\mapsto M_{(B)}\) étant exact (platitude de \(B\)), il suffit 
+de montrer que, si un \(A\)-module \(N\) est non nul, \(N_{(B)}\) est non nul. Si 
+\(N\) est non nul, \(N\) contient un sous-module monogène non nul \(A/\mathfrak{a}\); alors 
+\(N_{(B)}\) contient un sous-module monogène \((A/\mathfrak{a})_{(B)} = B/\mathfrak{a} B\), non nul 
+par surjectivité du morphisme structural \(\varphi:\operatorname{Spec}(B)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{Spec}(A)\) (si 
+\(V(\mathfrak{a})\) est non vide, \(\varphi^{-1}(V(\mathfrak{a}))=V(\mathfrak{a} B)\) est non vide).</p>
+<p>(ii) Pour toute famille \((x_i)\) d'éléments de \(M_{(B)}\), il existe un 
+sous-module de type fini \(M'\) de \(M\) tel que \(M'_{(B)}\) contienne les \(x_i\). Si 
+\(M_{(B)}\) est de type fini et si les \(x_i\) engendrent \(M_{(B)}\), on a 
+\(M'_{(B)}=M_{(B)}\), donc \(M'=M\) et \(M\) est de type fini.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<p>Si \(M_{(B)}\) est de présentation finie, on peut, d'aprés ce qui précède, 
+trouver une surjection \(A^n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M\). Si \(N\) est le noyau de cette surjection, le 
+\(B\)-module \(N_{(B)}\) est de type fini, donc \(N\) l'est, et \(M\) est de 
+présentation finie. L'assertion pour “flat” résulte aussitôt de (i); 
+“localement libre de rang fini” signifie “plat et de présentation finie” 
+et le rang se teste par extension des scalaires à des corps.</p>
+<h3 id="I:1-4-3">1.4.3 </h3>
+<p>Soient \(X\) un schéma et \(\mathscr{S}\) une classe de \(X\)-schémas stable par produit 
+fibré sur \(X\). Une classe \(\mathscr{U}\subset \mathscr{S}\) est un <em>crible</em> sur \(X\) 
+(relativement à \(\mathscr{S}\)) si, pour tout morphisme \(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) de 
+\(X\)-schémas, avec \(U,V\in \mathscr{S}\) et \(U\in\mathscr{U}\), on a \(V\in \mathscr{U}\). Le crible 
+<em>engendré</em> par une famille \(\{U_i\}\) de \(X\)-schémas dans \(\mathscr{S}\) est la 
+classe des \(V\in\mathscr{S}\) tels qu'il existe un morphisme de \(X\)-schémas de \(V\) dans 
+l'un des \(U_i\).</p>
+<h3 id="I:1-4-4">1.4.4 </h3>
+<p>Soit \(\mathscr{U}\) un crible sur \(X\). On appelle module quasi-cohérent donné 
+\(\mathscr{U}\)-localement sur \(X\) la donnée de</p>
+<ol class="enumerate">
+<li><p>un module quasi-cohérent \(E_U\) sur chaque \(U\in\mathscr{U}\),</p></li>
+<li><p>pour tout \(U\in\mathscr{U}\) et pour tout morphisme \(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) de 
+    \(X\)-schémas dans \(\mathscr{S}\), un isomorphisme 
+    \(\rho_\varphi:E_V\xrightarrow{\sim} \varphi^* E_U\), ceux-ci étant tels que</p></li>
+<li><p>si \(\psi:W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V\) est un morphisme de \(X\)-schémas dans \(\mathscr{S}\), le 
+    diagramme</p>
+<div class="displaymath" id="disp-I:1-4">
+\[
+\xymatrix{
+      E_W \ar[r]^-{\rho_{\varphi\circ\psi}} \ar[dr]_-{\rho_\psi} 
+        &amp; \psi^*\varphi^* E_U \\
+      &amp; \psi^* E_V \ar[u]_-{\psi^*\rho_\varphi}
+    }
+\]
+</div>
+<p>commute, c'est-à-dire 
+    \(\rho_{\varphi\circ\psi}=(\psi^*\rho_\varphi)\circ \rho_\psi\).</p></li>
+</ol>
+<p>Si \(E\) est un module quasi-cohérent sur \(X\), on note \(E_\mathscr{U}\) le module 
+donné \(\mathscr{U}\)-localement valant \(\varphi_U^* E\) sur \(\varphi:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) et tel que, 
+pour tout morphisme \(\psi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) l'isomorphisme de restriction \(\rho_\psi\) 
+soit l'isomorphisme canonique 
+\(E_V=(\varphi_U\circ \psi)^* E\xrightarrow{\sim} \psi^* \varphi_U^* E = \psi^* E_U\).</p>
+<div class="thm thm-plain theorem" id="I:1-4-5">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.4.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:1-4-5"></span>
+Soit \(\{U_i\}\in\mathscr{S}\) une famille finie de \(X\)-schémas plats sur \(X\) telle que 
+\(X\) soit le réunion des images des \(U_i\), et soit \(\mathscr{U}\) le crible engendré par 
+\(\{U_i\}\). Alors le foncteur \(E\mapsto E_\mathscr{U}\) est une équivalence de la 
+catégorie des modules quasi-cohérents sur \(X\) avec la catégorie des modules 
+quasi-cohérents donnés \(\mathscr{U}\)-localement.</p></div>
+</div>
+<div class="proof" id="proof-I:1-5">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>Nous ne traiterons que le cas où \(x\) est affine et où \(\mathscr{U}\) est engendré par 
+un \(X\)-schéma affine \(U\) fidèlement plat sur \(X\). La réduction à ce cas est 
+formelle. On pose \(X=\operatorname{Spec}(A)\) et \(U=\operatorname{Spec}(B)\).</p>
+<p>Si le morphisme \(U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) admet une section, \(X\) appartient au crible \(\mathscr{U}\) et 
+l'assertion est évidente. Nous nous réduirons à ce cas.</p>
+<p>Un module quasi-cohérent donné \(\mathscr{U}\)-localement définit des modules \(M'\), \(M''\) 
+et \(M'''\) sur \(U\), \(U\times_X U\) et \(U\times_X U\times_X U\), et des 
+isomorphismes \(\rho:p^* M^\bullet\simeq M^\bullet\) pour tout morphisme de 
+projection \(p\) entre ces espaces; c'est là un <em>diagramme cartésien</em></p>
+<div class="displaymath" id="disp-I:1-6">
+\[
+\xymatrix{
+  M^* : M' \ar@&lt;2pt&gt;[r] \ar@&lt;-2pt&gt;[r] 
+    &amp; M'' \ar[r] \ar@&lt;4pt&gt;[r] \ar@&lt;-4pt&gt;[r] 
+    &amp; M'''
+}
+\]
+</div>
+<p>au-dessus de</p>
+<div class="displaymath" id="disp-I:1-7">
+\[
+\xymatrix{
+  U_* : U 
+    &amp; U\times_X U \ar@&lt;2pt&gt;[l] \ar@&lt;-2pt&gt;[l] 
+    &amp; U\times_X U\times_X U \ar[l] \ar@&lt;4pt&gt;[l] \ar@&lt;-4pt&gt;[l] .
+}
+\]
+</div>
+<p>Réciproquement \(M^*\) détermine le module donné \(\mathscr{U}\)-localement: pour 
+\(V\in\mathscr{U}\), il existe \(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) et on pose \(M_U=\varphi^* M'\); 
+pour \(\varphi_1,\varphi_2:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\), on a une identification naturelle 
+\(\varphi_1^* M'\simeq (\varphi_1\times \varphi_2)^* M'' \simeq \varphi_2^* M'\), 
+et on voit en utilisant \(M'''\) ue ces identifications sont compatibles, de 
+sorte que la définition est légitime. Bref, il revient au même de se donner un 
+module \(\mathscr{U}\)-localement ou un diagramme \(M^*\) cartésien sur \(U_*\).</p>
+<p>Traduisons en termes algébriques: se donner \(M^*\) revient à se donner un 
+diagramme cartésien de modules</p>
+<div class="displaymath" id="disp-I:1-8">
+\[
+\xymatrix{
+  M' \ar@&lt;3pt&gt;[r]|-{\partial_0} \ar@&lt;-3pt&gt;[r]|-{\partial_1} 
+    &amp; M'' \ar@&lt;6pt&gt;[r]|-{\partial_0} \ar[r]|-{\partial_1} \ar@&lt;-6pt&gt;[r]|-{\partial_2}
+    &amp; M'''
+}
+\]
+</div>
+<p>au-dessus du diagramme d'anneaux</p>
+<div class="displaymath" id="disp-I:1-9">
+\[
+\xymatrix{
+  B \ar@&lt;3pt&gt;[r]|-{\partial_0} \ar@&lt;-3pt&gt;[r]|-{\partial_1} 
+    &amp; B\otimes_A B \ar@&lt;6pt&gt;[r]|-{\partial_0} \ar[r]|-{\partial_1} \ar@&lt;-6pt&gt;[r]|-{\partial_2} 
+    &amp; B\otimes_A B\otimes_A B
+}
+\]
+</div>
+<p>(précisons: on a \(\partial_i(b m)=\partial_i(b)\cdot\partial_i(m)\), les 
+identités usuelles telles que \(\partial_0\partial_1=\partial_0\partial_0\) 
+sont vraies, et “cartésien” signifie que les morphismes 
+\(\partial_i:M'\otimes_{B,\partial_i}(B\otimes_A B)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M''\) et 
+\(M''\otimes_{B\otimes_A B,\partial_i}(B\otimes_A B\otimes_A B)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M'''\) sont 
+des isomorphismes).</p>
+<p>Le foncteur \(E\mapsto E_\mathscr{U}\) devient le foncteur qui, à un \(A\)-module \(M\), 
+associe</p>
+<div class="displaymath" id="disp-I:1-10">
+\[
+\xymatrix{
+  M^* = (M\otimes_A B \ar@&lt;2pt&gt;[r] \ar@&lt;-2pt&gt;[r] 
+    &amp; M\otimes_A B\otimes_A B \ar@&lt;-4pt&gt;[r] \ar[r] \ar@&lt;4pt&gt;[r] 
+    &amp; M\otimes_A B\otimes_A B\otimes_A B).
+}
+\]
+</div>
+<p>Il admet pour adjoint à droite le foncteur</p>
+<div class="displaymath" id="disp-I:1-11">
+\[
+\xymatrix{
+  (M' \ar@&lt;2pt&gt;[r] \ar@&lt;-2pt&gt;[r] 
+    &amp; M'' \ar@&lt;-4pt&gt;[r] \ar[r] \ar@&lt;4pt&gt;[r]
+    &amp; M''') \ar@{|-&gt;}[r] 
+    &amp; \ker(M' \ar@&lt;2pt&gt;[r] \ar@&lt;-2pt&gt;[r] 
+    &amp; M''').
+}
+\]
+</div>
+<p>Il nous faut prouver que les flèches d'adjonction</p>
+<div class="displaymath" id="disp-I:1-12">
+\[
+M \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\ker(M\otimes_A B\rightrightarrows M\otimes_A B\otimes_A B)
+\]
+</div>
+<p>et</p>
+<div class="displaymath" id="disp-I:1-13">
+\[
+\ker(M'\rightrightarrows M'')\otimes_A B \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M'
+\]
+</div>
+<p>sont des isomorphismes. D'après (<a class="ref" href="#I:1-4-2">1.4.2</a>.i), il suffit de le prouver 
+après un changement de base fidèlement plat \(A\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} A'\) (\(B\) devenant 
+\(B'=B\otimes_A A'\)). Prenant \(A'=B\), ceci nous ramène au cas où \(U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) 
+admet une section.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<h3 id="I:1-5">1.5 Un cas particulier: le théorème 90 de Hilbert</h3>
+<h3 id="I:1-5-1">1.5.1 </h3>
+<p>Soient \(k\) un corps, \(k'\) une extension galoisienne de \(k\) et \(G=\operatorname{Gal}(k'/k)\). 
+Alors l'homo~morphisme</p>
+<div class="displaymath" id="disp-I:1-14">
+\begin{align*}
+k'\otimes_k k' &amp;\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \oplus_{\sigma\in G} k' \\
+  x\otimes y     &amp;\mapsto \{x\cdot \sigma(y)\}_{\sigma\in G}
+\end{align*}
+</div>
+<p>est bijectif.</p>
+<p>On en déduit qu'il revient au même de se donner un module localement pour 
+le crible engendré par \(\operatorname{Spec}(k')\) sur \(\operatorname{Spec}(k)\) ou de se donner un 
+\(k'\)-espace vectoriel muni d'une action semi-linéaire de \(G\), c'est-à-dire:</p>
+<ol class="enumerate">
+<li><p>un \(k'\)-espace vectoriel \(V'\),</p></li>
+<li><p>pour tout \(\sigma\in G\), un endomorphisme \(\varphi_\sigma\) de la 
+    structure de groupe de \(V'\) tel que 
+    \(\varphi_\sigma(\lambda v) = \sigma(\lambda) \varphi_\sigma(v)\), pour 
+    tout \(\lambda\in k'\) et \(v\in V'\), vérifiant la condition</p></li>
+<li><p>pour tout \(\sigma,\tau\in G\), on a 
+    \(\varphi_{\tau\sigma} = \varphi_\tau\circ\varphi_\sigma\).</p></li>
+</ol>
+<p>Soit \(V={V'}^G\) le groupe des invariants par cette action de \(G\); c'est un 
+\(k\)-espace vectoriel et, d'après le théorème <a class="ref" href="#I:1-4-5">1.4.5</a>, on a:</p>
+<div class="thm thm-plain proposition" id="I:1-5-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:1-5-2"></span>
+L'inclusion de \(V\) dans \(V'\) définit un isomorphisme 
+\(V\otimes_k k' \xrightarrow{\sim} V'\).</p></div>
+</div>
+<p>En particulier, si \(V'\) est de dimension \(1\) et si \(v'\in V\) est non nul, 
+\(\varphi_\sigma\) est déterminé par la constante 
+\(c(\sigma)\in {k'}^\times\) telle que \(\varphi_\sigma(v')=c(\sigma)v'\) et la 
+condition c) s'écrit</p>
+<div class="displaymath" id="disp-I:1-15">
+\[
+c(\tau\sigma) = c(\tau)\cdot \tau(c(\sigma))\text{.}
+\]
+</div>
+<p>D'après la proposition il existe un vecteur invariant non nui 
+\(v=\mu v'\), \(\mu\in {k'}^\times\). On a donc pour tout \(\sigma\in G\),</p>
+<div class="displaymath" id="disp-I:1-16">
+\[
+c(\sigma) = \mu\cdot \sigma(\mu^{-1})\text{.}
+\]
+</div>
+<p>Autrement dit tout \(1\)-cocycle de \(G\) à valeurs dans \({k'}^\times\) est un 
+cobord:</p>
+<div class="thm thm-plain corollary" id="I:1-5-3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.5.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:1-5-3"></span>
+On a \(\underline{\operatorname{H}}^1(G,{k'}^\times)=0\).</p></div>
+</div>
+<h3 id="I:1-6">1.6 Topologies de Grothendieck</h3>
+<p>Nous transcrivons maintenant les définitions des paragraphes précédents 
+dans un cadre abstrait englobant à la fois le cas des espaces topologiques 
+et celui des schémas.</p>
+<h3 id="I:1-6-1">1.6.1 </h3>
+<p>Soient \(\mathscr{S}\) une catégorie et \(U\) un objet de \(\mathscr{S}\). On appelle <em>crible</em> 
+sur \(U\) un sous-ensemble \(\mathscr{U}\) de \(\operatorname{Ob}(\mathscr{S}/U)\) tel que si \(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) 
+appartient à \(\mathscr{U}\) et si \(\psi:W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V\) est un morphisme dans \(\mathscr{S}\), alors 
+\(\varphi\circ\psi:W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) appartient à \(\mathscr{U}\).</p>
+<p>Si \(\{\varphi_i:U_i\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\}\) est une famille de morphismes, le crible 
+engendré par les \(U_i\) est par définition l'ensemble des morphismes 
+\(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) qui se factorisent à travers l'un des \(\varphi_i\).</p>
+<p>Si \(\mathscr{U}\) est un crible sur \(U\) et si \(\varphi:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) est un morphisme, la 
+restriction \(\mathscr{U}_V\) de \(\mathscr{U}\) à \(V\) est par définition le crible sur \(V\) 
+constitué oar les morphismes \(\psi:w\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V\) tels que 
+\(\varphi\circ\psi:W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) appartienne à \(\mathscr{U}\).</p>
+<h3 id="I:1-6-2">1.6.2 </h3>
+<p>La donnée d'une <em>topologie de Grothendieck</em> sur \(\mathscr{S}\) consiste en la 
+donnée pour tout objet \(U\) de \(\mathscr{S}\) d'un ensemble \(C(U)\) de cribles sur \(U\), 
+dits cribles couvrants, de telle sorte que les axiomes suivants soient 
+satisfaits:</p>
+<ol class="enumerate">
+<li><p>Le crible engendré par l'identité de \(U\) est couvrant.</p></li>
+<li><p>Si \(\mathscr{U}\) est un crible couvrant sur \(U\) et si \(V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) est un 
+    morphisme, le crible \(\mathscr{U}_V\) est couvrant.</p></li>
+<li><p>Un crible localement couvrant est couvrant. Autrement dit, si \(\mathscr{U}\) est 
+    un crible couvrant sur \(U\) et si \(\mathscr{U}'\) est un crible sur \(U\) tel que, pour 
+    tout \(V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) appartenant à \(\mathscr{U}\), le crible \(\mathscr{U}_V'\) est couvrant, alors 
+    \(\mathscr{U}'\) est couvrant.</p></li>
+</ol>
+<p>On appelle <em>site</em> la donnée d'une catégorie munie d'une topologie de 
+Grothendieck.</p>
+<h3 id="I:1-6-3">1.6.3 </h3>
+<p>Étant donnée un site \(\mathscr{S}\), on appelle préfaisceau sur \(\mathscr{S}\) un foncteur 
+contravariant \(\mathscr{F}\) de \(\mathscr{S}\) dans la catégorie des ensembles. Pour tout 
+objet \(U\) de \(\mathscr{S}\), on appelle section de \(\mathscr{F}\) au-dessus de \(U\) les 
+éléments de \(\mathscr{F}(U)\). Pour tout morphisme \(V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) et pour tout 
+\(s\in \mathscr{F}(U)\), on note \(s|V\) (\(s\) restreint à \(V\)) l'image de \(s\) dans 
+\(\mathscr{F}(V)\).</p>
+<p>Si \(\mathscr{U}\) est un crible sur \(U\), on appelle section donnée \(\mathscr{U}\)-localement la 
+donnée, pour tout \(V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) appartenant à \(\mathscr{U}\), d'une section 
+\(s_V\in\mathscr{F}(V)\) telle que, pour tout morphisme \(W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V\), on sit \(s_V|W=s_W\). On 
+dit que \(\mathscr{F}\) est un <em>faisceau</em> si, pour tout objet \(U\) de \(\mathscr{S}\), pour 
+tout crible couvrant \(\mathscr{U}\) sur \(U\) et pour tout section donnée 
+\(\mathscr{U}\)-localement \(\{s_V\}\), il existe une unique section \(s\in\mathscr{F}(U)\) telle que 
+\(s|V=s_V\), pour tout \(V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\) appartenant à \(\mathscr{U}\).</p>
+<p>On définit de manière analogue les <em>faisceaux abéliens</em> en 
+remplaçant la catégorie des ensembles par celle des groupes abéliens. On 
+montre que la catégorie des faisceaux abéliens sur \(\mathscr{S}\) est une 
+catégorie abélienne possédant suffisamment d'injectifs. Une suite 
+\(\mathscr{F}\xrightarrow f \mathscr{G}\xrightarrow g \mathscr{H}\) de faisceaux est exacte si, pour 
+tout objet \(U\) de \(\mathscr{S}\), et pour tout \(s\in \mathscr{G}(U)\) telle que \(g(s)=0\), 
+il existe localement \(t\) tel que \(f(t)=s\); i.e. s'il existe un crible couvrant 
+\(\mathscr{U}\) sur \(U\) et pour tout \(V\in\mathscr{U}\), une section \(t_V\) de \(\mathscr{F}\) sur \(V\) telle 
+que \(f(t_V)=s|V\).</p>
+<h3 id="I:1-6-4">1.6.4 Exemples</h3>
+<p>Nous en avons vu deux plus haut.</p>
+<ol class="enumerate">
+<li><p>Soient \(X\) un espace topologique et \(\mathscr{S}\) la catégorie dont les objets 
+    sont les ouverts de \(X\) et les morphismes les inclusions naturelles. La 
+    topologique de Grothendieck sur \(\mathscr{S}\) correspondant à la topologie usuelle 
+    de \(X\) est celle pour laquelle un crible \(\mathscr{U}\) sur un ouvert \(U\) de \(X\) est 
+    couvrant si la réunion des ouverts appartenant à ce crible est égale à 
+    \(U\). Il est clair que la catégorie des faisceaux sur \(\mathscr{S}\) est équivalente 
+    à la catégorie des faisceaux sur \(X\) au sens usuel.</p></li>
+<li><p>Soient \(X\) un schéma et \(\mathscr{S}\) la catégorie des schémas sur \(X\). On 
+    appelle topologie fpqc (fidèlement plate quasi-compacte) sur \(\mathscr{S}\) la 
+    topologie de Grothendieck pour laquelle un crible sur un \(X\)-schéma \(U\) est 
+    couvrant s'il est engendré par une famille finie de morphismes plats dont  
+    les images recouvrent \(U\).</p></li>
+</ol>
+<h3 id="I:1-6-5">1.6.5 Cohomologie</h3>
+<p>On supposera toujours que la catégorie \(\mathscr{S}\) a un objet final \(X\). Alors on 
+appelle sections globales d'un faisceaux abélien \(\mathscr{F}\), et on note 
+\(\Gamma\mathscr{F}\) ou \(\underline{\operatorname{H}}^0(X,\mathscr{F})\), le groupe \(\mathscr{F}(X)\). Le foncteur 
+\(\mathscr{F}\mapsto\Gamma\mathscr{F}\) est un foncteur exact á gauche de la catégorie des 
+faisceaux abéliens sur \(\mathscr{S}\) dans la catégorie des groupes abéliens, ou 
+note \(\underline{\operatorname{H}}^i(X,-)\) ses dérivés (ou satellites). Ces groupes de cohomologie 
+représentent les obstructions à passer du local au global. Par définition, si 
+\(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{G}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{H}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) est une suite exacte de faisceaux abéliens, on a une 
+suite exacte longue de cohomologie:</p>
+<div class="displaymath" id="disp-I:1-17">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,\mathscr{F}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,\mathscr{G}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,\mathscr{H}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^1(X,\mathscr{F}) \ar[r] 
+    &amp; \cdots \\
+  \ldots \ar[r] 
+    &amp; \underline{\operatorname{H}}^n(X,\mathscr{F}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^n(X,\mathscr{G}) \ar[r]
+    &amp; \underline{\operatorname{H}}^n(X,\mathscr{H}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^{n+1}(X,\mathscr{F}) \ar[r] 
+    &amp; \cdots
+}
+\]
+</div>
+<h3 id="I:1-6-6">1.6.6 </h3>
+<p>Étant donné un faisceau abélien \(\mathscr{F}\) sur \(\mathscr{S}\), on appelle 
+<em>\(\mathscr{F}\)-torseur</em> un faisceau \(\mathscr{G}\) muni d'une action \(\mathscr{F}\times\mathscr{G}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{G}\) 
+de \(\mathscr{F}\) telle que localement (après restriction à tous les objets d'un 
+crible couvrant l'objet final \(X\)) \(\mathscr{G}\) muni de l'action de \(\mathscr{F}\) soit 
+isomorphe à \(\mathscr{F}\) muni de l'action canonique \(\mathscr{F}\times \mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}\) par 
+translations.</p>
+<p>On peut montrer que \(\underline{\operatorname{H}}^1(X,\mathscr{F})\) s'interprète comme l'ensemble des classes 
+à isomorphisme près de \(\mathscr{F}\)-torseurs.</p>
+<nav class="pager"><span><a href="I.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="I_2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#I:1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

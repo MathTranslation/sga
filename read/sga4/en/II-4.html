@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 4. Exactness properties of the category of sheaves — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 4. Exactness properties of the category of sheaves. The exactness properties of the category of sheaves are deduced from the exactness properties of the category of presheaves via…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/II-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/II-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/II-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/II-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 4. Exactness properties of the category of sheaves — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 4. Exactness properties of the category of sheaves. The exactness properties of the category of sheaves are deduced from the exactness properties of the category of presheaves via…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/II-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 4. Exactness properties of the category of sheaves — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/II-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/II-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé II</nav>
+<main>
+<h2 id="II.4">4. Exactness properties of the category of sheaves</h2>
+<p>The exactness properties of the category of sheaves are deduced from the exactness properties
+of the category of presheaves via theorem 3.4. The present section
+makes this philosophy explicit on some of the most useful type-statements.</p>
+<div class="thm thm-plain theoreme" id="II.4.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-site, \(\widetilde{C}\) the category of sheaves, \(a : \widehat{C} \to \widetilde{C}\) the
+associated sheaf functor, and \(i : \widetilde{C} \to \widehat{C}\) the inclusion functor.</p>
+  <p>1) The functor \(a\) commutes with inductive limits and is exact.</p>
+  <p>2) The \(\mathcal{U}\)-inductive limits in \(\widetilde{C}\) are representable. For every small
+category \(I\) and every functor \(E : I \to \widetilde{C}\), the canonical morphism
+\[
+\varinjlim_I E \longrightarrow a(\varinjlim_I i \circ E)
+\]
+is an isomorphism.</p>
+  <p>3) The \(\mathcal{U}\)-projective limits in \(\widetilde{C}\) are representable. For every object \(X\) of \(C\),
+the functor on \(\widetilde{C}\): \(F \mapsto F(X)\) commutes with projective limits, i.e. the inclusion
+functor \(i : \widetilde{C} \to \widehat{C}\) commutes with projective limits.</p>
+  </div>
+</div>
+<p>Proof. These properties follow essentially from theorem 3.4 and from (I 2.11).</p>
+<p>Thus, in the category of sheaves, the products indexed by an element of \(\mathcal{U}\),
+fibre products, sums indexed by an element of \(\mathcal{U}\), amalgamated sums, kernels,
+cokernels, images, coimages are representable.</p>
+<div class="thm thm-plain corollaire" id="II.4.1.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site and \(F\) a sheaf of sets on \(C\).
+The canonical homomorphism
+\[
+\varinjlim_{C/F} aX \longrightarrow F
+\]
+is an isomorphism.</p></div>
+</div>
+<p>Proof. Follows from (I 3.4) and from the fact that \(a\) commutes with inductive limits.</p>
+<div class="thm thm-plain proposition" id="II.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Every morphism of \(\widetilde{C}\) which is at the same time an epimorphism and
+a monomorphism is an isomorphism.</p></div>
+</div>
+<p>Proof. Let \(u : G \to H\) be a morphism of \(\widetilde{C}\) which is an epimorphism and a
+monomorphism. Let us first remark that the morphism \(u\) is a monomorphism of
+presheaves (4.1 1)). Let us construct the amalgamated sum \(H \coprod_G H = K\) and the two
+canonical morphisms \(i_1, i_2 : H \rightrightarrows K\) in the category of presheaves. Since \(u\) is a
+monomorphism of presheaves, one verifies immediately that the diagram below is
+cartesian and cocartesian (I 10.1):
+\[
+\xymatrix{
+G \ar[r]^-{u} \ar[d]_-{u} &amp; H \ar[d]^-{i_2} \\
+H \ar[r]_-{i_1} &amp; K
+}
+\]
+On applying the "associated sheaf" functor, one therefore obtains a cartesian and
+cocartesian diagram of the category of sheaves (4.1 1)):
+\[
+(*) \qquad
+\xymatrix{
+G \ar[r]^-{u} \ar[d]_-{u} &amp; H \ar[d]^-{a i_2} \\
+H \ar[r]_-{a i_1} &amp; aK
+}
+\]
+Since \(u\) is an epimorphism of sheaves, the morphism \(a i_1\) is an isomorphism and
+since the diagram (*) is cartesian, the morphism \(u\) is an isomorphism.</p>
+<div class="thm thm-plain proposition" id="II.4.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body">
+  <p>1) The inductive limits in \(\widetilde{C}\) that are representable are universal
+(I 2.5).</p>
+  <p>2) Every epimorphic family (I 10.2) of morphisms is universal effective
+epimorphic (2.6).</p>
+  <p>3) Every equivalence relation is universal effective (I 10.6).</p>
+  <p>4) The filtered \(\mathcal{U}\)-inductive limits commute with finite projective limits
+(I 2.6).</p>
+  </div>
+</div>
+<p>Proof. The assertions 1) to 4) are true in the category of sets, hence in
+the category of presheaves (I 3.1). The assertions 1) and 4) then follow immediately
+from the corresponding assertions for presheaves and from 4.1. Let us prove 3). Let
+\(p_1, p_2 : R \rightrightarrows X\) be an equivalence relation of \(\widetilde{C}\). The diagram \(R \rightrightarrows X\) is then an
+equivalence relation of presheaves (4.1 1)). There therefore exists a morphism of presheaves
+\(u : X \to Y\) such that the diagram
+\[
+\xymatrix{
+R \ar[r]^-{p_2} \ar[d]_-{p_1} &amp; X \ar[d]^-{u} \\
+X \ar[r]_-{u} &amp; Y
+}
+\]
+is cartesian and cocartesian in the category of presheaves. On applying the
+"associated sheaf" functor, one obtains a cartesian and cocartesian diagram in the category of
+sheaves (4.1 1)). Consequently \(R \rightrightarrows X\) is an effective equivalence relation. Since every
+equivalence relation is effective by what precedes, every equivalence relation is
+universal effective. Let us prove 2). Let \((u_i : X_i \to X)\), \(i \in I\), be an epimorphic family of
+\(\widetilde{C}\). By (II 2.6) and (I 2.12), it suffices to prove the following assertions:</p>
+<p>a) For every morphism of sheaves \(v : Y \to X\), the family of morphisms
+\(\mathrm{pr}_{2,i} : X_i \times_X Y \to Y\), \(i \in I\), is an epimorphic family of \(\widetilde{C}\).</p>
+<p>b) For every sheaf \(Z\) the diagram of sets:
+\[
+\mathrm{Hom}(X,Z) \longrightarrow \prod_{i \in I} \mathrm{Hom}(X_i,Z) \rightrightarrows \coprod_{(i,k) \in I \times I} \mathrm{Hom}(X_i \times_X X_k, Z)
+\]
+is exact.</p>
+<p>Let \(X'\) be the union of the images of the morphisms \(u_i\) in the sense of presheaves and
+\(j : X' \hookrightarrow X\) the canonical injection. For every \(i \in I\), the morphism \(u_i : X_i \to X\) factors into
+a morphism \(u'_i : X_i \to X'\) and the morphism \(j\), and the family \(u'_i : X_i \to X'\), \(i \in I\), is an
+epimorphic family of \(\widehat{C}\). Since \(j\) is a monomorphism, the morphism \(aj : aX' \to X\) is
+a monomorphism of sheaves (4.1). Since for every \(i \in I\), one has \(u_i = aj \circ au'_i\), \(aj\) is an
+epimorphism of sheaves. Consequently \(aj\) is an isomorphism (4.2). Let \(v : Y \to X\) be a
+morphism of sheaves. One deduces from it by base change a morphism
+\(j_v : X' \times_X Y \to Y\) and morphisms \(u'_{i,v} : X_i \times_X Y \to X' \times_X Y\). Since \(a\) commutes with
+fibre products, \(aj_v\) is an isomorphism. Since the epimorphic families of \(\widehat{C}\)
+preserve this character under base change, the family \(u'_{i,v}\), \(i \in I\), is epimorphic
+in \(\widehat{C}\). Since \(a\) commutes with inductive limits, the family
+\(au'_{i,v} : X_i \times_X Y \longrightarrow a(X' \times_X Y)\), \(i \in I\), is epimorphic in \(\widetilde{C}\), whence a).
+Let us prove b). Let \(Z\) be a sheaf. Since \(aj\) is an isomorphism, the map
+\[
+\mathrm{Hom}(X,Z) \longrightarrow \mathrm{Hom}(X',Z)
+\]
+is a bijection. Since the \(u'_i\), \(i \in I\), form an epimorphic family of \(\widehat{C}\), the
+diagram of sets:
+\[
+\mathrm{Hom}(X',Z) \longrightarrow \prod_{i \in I} \mathrm{Hom}(X_i,Z) \rightrightarrows \coprod_{(i,k) \in I \times I} \mathrm{Hom}(X_i \times_X X_k, Z)
+\]
+is exact. Finally, since \(X'\) is a subpresheaf of \(X\), the presheaf \(X_i \times_{X'} X_k\),
+\((i,k) \in I \times I\), is canonically isomorphic to \(X_i \times_X X_k\), whence b).</p>
+<div class="thm thm-remark remarque" id="II.4.3.1">
+  <div class="thm-head"><span class="thm-name">Remarks</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body">
+  <p>1) Proposition 4.3 2) furnishes us formally a second
+proof of 4.2: It is clear that, in every category, a morphism which is at the same time
+a universal effective epimorphism and a monomorphism is in fact an isomorphism.</p>
+  <p>2) One deduces from the preceding propositions that every morphism in the category of
+sheaves factors in a unique way into an effective epimorphism and an effective monomorphism.
+This property generalizes in a natural way, for non-additive categories,
+the axiom (AB2) of abelian categories (\(\mathrm{coim} \xrightarrow{\ \sim\ } \mathrm{im}\)) [Tohoku].</p>
+  </div>
+</div>
+<h3 id="II.4.4.0">4.4.0.</h3>
+<p>Let \(C\) be a \(\mathcal{U}\)-site. The functor \(h : C \to \widehat{C}\) (I 1.3.1), composed with the
+associated sheaf functor, furnishes a functor
+\[
+\varepsilon_C : C \longrightarrow \widetilde{C} ,
+\]
+called the <em>canonical functor</em> of \(C\) into \(\widetilde{C}\), which will be constantly used in the sequel. The
+functor \(\varepsilon_C\) commutes with finite projective limits. When the topology of \(C\) is less fine
+than the canonical topology, \(\varepsilon_C\) is fully faithful, and commutes with projective limits; it
+is then, moreover, defined when \(C\) does not necessarily possess a small topologically
+generating family. We shall not study in detail the behaviour of \(\varepsilon_C\) with
+respect to inductive limits (cf. [SGA 3 IV]). We shall however need the
+following propositions.</p>
+<div class="thm thm-plain theoreme" id="II.4.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site and \((u_i : X_i \to X)\), \(i \in I\), a family of
+morphisms of \(C\) with target \(X\). The following conditions are equivalent
+<sup class="footnote-ref"><a id="II-fn2ref" href="#II-fn2">(∗)</a></sup>:</p>
+  <p>i) The family \((\varepsilon_C u_i : \varepsilon_C X_i \longrightarrow \varepsilon_C X)\), \(i \in I\), is an epimorphic family of
+\(\widetilde{C}\) (I 10.2).</p>
+  <p>ii) The family \((u_i : X_i \to X)\), \(i \in I\), is a covering family of \(C\) (1.2).</p></div>
+</div>
+<p>Proof. ii) \(\Longrightarrow\) i). Let \(R \hookrightarrow X\) be the sieve generated by the \(u_i\), \(i \in I\) (I 4.3.3), and
+\(u'_i : X_i \to R\) the morphisms induced by the \(u_i\). The family of the \(u'_i\), \(i \in I\), is a family
+epimorphic in \(\widehat{C}\), and \(R\) is a sieve covering \(X\). Consequently, for every sheaf \(F\),
+the map
+\[
+\mathrm{Hom}(X,F) \longrightarrow \mathrm{Hom}(R,F)
+\]
+is bijective and the map
+\[
+\mathrm{Hom}(R,F) \longrightarrow \prod_i \mathrm{Hom}(X_i,F)
+\]
+is injective. Hence the map
+\[
+\mathrm{Hom}(X,F) \longrightarrow \prod_i \mathrm{Hom}(X_i,F)
+\]
+is injective and consequently the map
+\[
+\mathrm{Hom}(aX,F) \longrightarrow \prod_i \mathrm{Hom}(aX_i,F)
+\]
+is injective, whence i).</p>
+<p>i) \(\Longrightarrow\) ii). With the notations introduced previously, let \(J_R : R \hookrightarrow X\) be the canonical
+injection into \(X\) of the sieve generated by the \(u_i\), \(i \in I\). It follows from i) that the morphism of
+sheaves \(aJ_R : aR \to aX\) is at the same time an epimorphism of sheaves and a monomorphism
+of sheaves. It is therefore an isomorphism of sheaves (4.2). One has, with the notations of
+n° 3, a commutative diagram:
+\[
+\xymatrix{
+X \ar[r]^-{\ell(X)} &amp; LX \ar[r]^-{\ell(LX)} &amp; aX \\
+R \ar[u]^-{J_R} \ar[r]_-{\ell(R)} &amp; LR \ar[u]^-{LJ_R} \ar[r]_-{\ell(LR)} &amp; aR \ar[u]_-{aJ_R}^-{\wr}
+}
+\]
+First of all, by 3.1 2), there exist a covering sieve \(J_{S_1} : S_1 \hookrightarrow X\) and a morphism
+\(u_1 : S_1 \to LR\) such that
+\[
+(4.6.1) \qquad \ell(LX) \circ \ell(X) \circ J_{S_1} = aJ_R \circ \ell(LR) \circ u_1 = \ell(LX) \circ LJ_R \circ u_1 .
+\]
+Set \(m = \ell(X) \circ J_{S_1}\) and \(n = LJ_R \circ u_1\). The morphisms \(m\) and \(n\) are morphisms from \(S_1\)
+into \(LX\). Let \(S_2 \hookrightarrow S_1\) be the kernel of the pair of arrows \((m,n)\). For every object \(Y\) of \(C\) and every
+morphism \(\alpha : Y \to S_1\), one has, by virtue of (4.6.1), \(\ell(LX) \circ m \circ \alpha = \ell(LX) \circ n \circ \alpha\). It then follows
+from (3.1.3)) that the kernel \(S_2 \times_{S_1} Y\) of the pair of arrows \((m \circ \alpha, n \circ \alpha)\) is a sieve
+covering \(Y\). Consequently, by axiom (T2) of topologies, \(J_{S_2} : S_2 \hookrightarrow X\) is a sieve
+covering \(X\). One therefore has a morphism \(u_2 : S_2 \to LR\) and a commutative diagram:
+\[
+(4.6.2) \qquad
+\xymatrix{
+S_2 \ar[rr]^-{J_{S_2}} \ar[dd]_-{u_2} &amp; &amp; X \ar[dd]^-{\ell(X)} \\
+&amp; R \ar[ur]_-{J_R} \ar[dl]^-{\ell(R)} &amp; \\
+LR \ar[rr]_-{LJ_R} &amp; &amp; LX
+}
+\]
+Let \(Y\) be an object of \(C\) and \(\beta : Y \to S_2\) a morphism. By 3.1 1), there exist a covering
+sieve \(J_{Q_1} : Q_1 \hookrightarrow Y\) and a morphism \(v_1 : Q_1 \to LR\) such that
+\(u_2 \circ \beta \circ J_{Q_1} = \ell(R) \circ v_1\). Set \(f = J_{S_2} \circ \beta \circ J_{Q_1}\), \(g = J_R \circ v_1\). Let \(Q_2\) be the kernel of the
+pair \((f,g) : Q_1 \rightrightarrows X\) and \(J_{Q_2} : Q_2 \hookrightarrow Y\) the canonical injection. For every object \(Z\) of \(C\) and every
+morphism \(\gamma : Z \to Q_1\), one has, by virtue of the commutativity of (4.6.2):
+\[
+\ell(X) \circ f \circ \gamma = \ell(X) \circ J_{S_2} \circ \beta \circ J_{Q_1} \circ \gamma = LJ_R \circ u_2 \circ \beta \circ J_{Q_1} \circ \gamma =
+\]
+\[
+= LJ_R \circ \ell(R) \circ v_1 \circ \gamma = \ell(X) \circ J_R \circ v_1 \circ \gamma = \ell(X) \circ g \circ \gamma .
+\]
+It then follows from 3.1.2) that the kernel \(Q_2 \times_{Q_1} Z\) of the pair \((f \circ \gamma, g \circ \gamma)\) is a sieve
+covering \(Z\). By axiom (T 2) of topologies, \(J_{Q_2} : Q_2 \hookrightarrow Y\) is a sieve covering \(Y\).
+For every morphism \(\beta : Y \to S\), there therefore exist a covering sieve \(J_{Q_2} : Q_2 \hookrightarrow Y\) and a
+morphism \(v_2 : Q_2 \to R\) such that the diagram below is commutative:
+\[
+\xymatrix{
+Y \ar[r]^-{\beta} &amp; S_2 \ar[r]^-{J_{S_2}} &amp; X \\
+Q_2 \ar[u]^-{J_{Q_2}} \ar[rr]_-{v_2} &amp; &amp; R \ar[u]_-{J_R}
+}
+\]
+Denote then by \(S_2 \cap R\) the fibre product of \(S_2\) and \(R\) over \(X\). The sieve (of \(Y\)):
+\((S_2 \cap R) \times_{S_2} Y\) contains the sieve \(Q_2\) and consequently \((S_2 \cap R) \times_{S_2} Y\) is a sieve covering \(Y\). It
+then follows from axiom (T 2) of topologies that \(S_2 \cap R\) is a sieve covering \(X\) and consequently
+the sieve \(R\) which contains \(S_2 \cap R\) is a sieve covering \(X\), q.e.d.</p>
+<div class="thm thm-plain corollaire" id="II.4.4.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.4.4</span></div>
+  <div class="thm-body"><p>Let \(T\) be the topology of the \(\mathcal{U}\)-site \(C\), and \(T'\) (resp. \(T''\)) the
+finest topology on \(C\) among those for which the objects of \(\widetilde{C}\) are sheaves
+(resp. presheaves) (2.2). Then \(T = T' = T''\).</p></div>
+</div>
+<p>Indeed, one has trivially \(T \leq T' \leq T''\), and 4.4 and 2.2 imply that \(T'' \leq T\), q.e.d.</p>
+<div class="thm thm-remark definition" id="II.4.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>An <em>initial object</em> of a category \(A\) is an object \(\varnothing_A\) which
+represents the empty inductive limit, i.e. such that for every \(X \in \mathrm{ob}\, A\), there exists one and
+only one arrow \(\varnothing_A \to X\). An object \(\varnothing_A\) is said to be <em>strict initial</em> if it is initial and if every
+morphism with target \(\varnothing_A\) is an isomorphism. Let \((S_i)\), \(i \in I\), be a family of objects of a
+category \(A\). Suppose that the sum \(s = \coprod_{i \in I} S_i\) is representable. The sum
+\(S\) is said to be <em>disjoint</em> if the structural morphisms \(S_i \to S\) are squarable, if they are
+monomorphisms and if for every pair \(i,j\), \(i \neq j\) the product \(S_i \times_S S_j\) is an initial object
+of \(A\). The sum \(S\) is said to be <em>universal disjoint</em> if it is disjoint and if it remains
+a disjoint sum after every base change \(T \to S\); it follows that for every pair
+\(i,j\), \(i \neq j\), the objects \(S_i \times_S S_j\) are strict initial objects of \(A\).</p></div>
+</div>
+<div class="thm thm-remark exemple" id="II.4.5.1">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p>In the category of sets, direct sums are
+disjoint and universal. The same therefore holds in every category of presheaves
+of sets (I 3.1) and consequently in every category of sheaves of sets on a
+\(\mathcal{U}\)-site (4.1); in particular, the initial object of \(\widetilde{C}\) is strict.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="II.4.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category and \((s_i : X_i \to X)\), \(i \in I\), a family of
+morphisms of \(C\). For every \(\mathcal{U}\)-topology \(\mathscr{C}\) on \(C\) (3.0.2), denote by \(\widetilde{C}_{\mathscr{C}}\) the category
+of corresponding sheaves and by \(\varepsilon_{\mathscr{C}} : C \to \widetilde{C}_{\mathscr{C}}\) the corresponding functor.</p>
+  <p>1) Let \(\mathscr{C}\) be a \(\mathcal{U}\)-topology such that
+\[
+\coprod_{i \in I} \varepsilon_{\mathscr{C}}(X_i) \xrightarrow{\ (\varepsilon_{\mathscr{C}}(s_i))\ } \varepsilon_{\mathscr{C}}(X)
+\]
+is an isomorphism. Then for every topology \(\mathscr{C}'\) finer than \(\mathscr{C}\), the morphism:
+\[
+\coprod_{i \in I} \varepsilon_{\mathscr{C}'}(X_i) \xrightarrow{\ (\varepsilon_{\mathscr{C}'}(s_i))\ } \varepsilon_{\mathscr{C}'}(X)
+\]
+is an isomorphism.</p>
+  <p>2) Let \(\mathscr{C}\) be a \(\mathcal{U}\)-topology on \(C\). The following properties (i) and (ii) are
+equivalent:</p>
+  <p>i) a) The family \((s_i : X_i \to X)\), \(i \in I\), is covering for \(\mathscr{C}\).</p>
+  <p style="margin-left:1.5em;">b) For every \(i \in I\), the diagonal morphism of presheaves
+\(\Delta_i : X_i \hookrightarrow X_i \times_X X_i\) is transformed by the "associated sheaf" functor (for \(\mathscr{C}\)) into an
+isomorphism (which is the case if the \(s_i\) are monomorphisms).</p>
+  <p style="margin-left:1.5em;">c) For every pair \((i,j)\), \(i \neq j\), of elements of \(I\), the presheaf
+\(X_i \times_X X_j\) is transformed by the "associated sheaf" functor (for \(\mathscr{C}\)) into the initial object of \(\widetilde{C}_{\mathscr{C}}\).</p>
+  <p>ii) \(\varepsilon_{\mathscr{C}}(X)\) is a sum of the \(\varepsilon_{\mathscr{C}}(X_i)\).</p>
+  </div>
+</div>
+<p>Proof.</p>
+<p>1) A sheaf \(F\) for \(\mathscr{C}'\) is a sheaf for \(\mathscr{C}\). Consequently, for every sheaf \(F\)
+for \(\mathscr{C}'\), the morphism
+\[
+\mathrm{Hom}_{\widehat{C}}(X,F) \longrightarrow \prod_{i \in I} \mathrm{Hom}_{\widehat{C}}(X_i,F)
+\]
+is an isomorphism, which entails the assertion.</p>
+<p>2) By definition, one has property ii) if and only if the morphism of presheaves
+\[
+\Phi = (h(s_i), i \in I) : \coprod_i h(X_i) \longrightarrow h(X)
+\]
+is transformed by the "associated sheaf" functor into an isomorphism, i.e. (4.2) if and
+only if \(a(\Phi)\) is an epimorphism and monomorphism of sheaves. By (4.4), the
+morphism \(a(\Phi)\) is an epimorphism if and only if one has property a). The diagonal
+morphism
+\[
+\Delta : \coprod_i h(X_i) \longrightarrow \Bigl(\coprod_i h(X_i)\Bigr) \times_{h(X)} \Bigl(\coprod_i h(X_i)\Bigr)
+\]
+is the direct sum of a family \(\Delta_{i,j}\), \((i,j) \in I \times I\), of morphisms defined as follows:</p>
+<p>β) When \(i = j\), \(\Delta_{i,i}\) is the diagonal morphism \(h(X_i) \to h(X_i) \times_{h(X)} h(X_i)\).</p>
+<p>γ) When \(i \neq j\), \(\Delta_{i,j}\) is the morphism \(\varnothing_{\widehat{C}} \to h(X_i) \times_{h(X)} h(X_j)\)
+(\(\varnothing_{\widehat{C}}\) denotes the initial object of \(\widehat{C}\)).</p>
+<p>The morphism \(a(\Phi)\) is a monomorphism if and only if \(a(\Delta)\) is an
+isomorphism, and by (4.1) \(a(\Delta)\) is an isomorphism if and only if the \(a(\Delta_{i,j})\) are
+isomorphisms, i.e. if and only if one has properties b) and c).</p>
+<div class="thm thm-plain corollaire" id="II.4.6.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.1</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category and \(X\) an object of \(C\).</p>
+  <p>1) Let \(\mathscr{C}\) be a \(\mathcal{U}\)-topology on \(C\). The object \(X\) of \(C\) is transformed by the
+"associated sheaf" functor (for the topology \(\mathscr{C}\)) into the initial object of \(\widetilde{C}_{\mathscr{C}}\) if and only if the empty sieve
+covers \(X\).</p>
+  <p>2) When \(X\) is a strict initial object of \(C\), the sheaf associated to \(X\), for every
+\(\mathcal{U}\)-topology finer than the canonical topology, is an initial object.</p>
+  </div>
+</div>
+<p>Proof.</p>
+<p>1) One takes for the set \(I\) in 4.6 2) the empty set.</p>
+<p>2) By 1) and 4.6 1), it suffices to show that the empty sieve covers \(X\) for the
+canonical topology, i.e. (2.6) it suffices to show that for every object \(Y \to X\) over
+\(X\), \(Y\) is an initial object of \(X\), which follows from the definition (4.5).</p>
+<div class="thm thm-plain corollaire" id="II.4.6.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.2</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-site and \((s_i : X_i \to X)\), \(i \in I\), a family of
+squarable morphisms of \(C\) with the same target, possessing the following properties:</p>
+  <p>α) The family of the \(s_i\), \(i \in I\), is covering.</p>
+  <p>β) For every \(i \in I\), \(s_i : X_i \to X\) is a monomorphism.</p>
+  <p>γ) For every pair \((i,j)\), \(i \neq j\), of elements of \(I\), \(X_i \times_X X_j\) is covered by the
+empty sieve, i.e. for every sheaf \(F\) on \(C\), \(F(X_i \times_X X_j)\) is a set reduced to one
+element.</p>
+  <p>Then \(\varepsilon_C(X)\) is the sum of the \(\varepsilon_C(X_i)\), \(i \in I\).</p>
+  </div>
+</div>
+<p>Proof. Follows immediately from 4.6 2) and from 4.6.1 1).</p>
+<div class="thm thm-plain corollaire" id="II.4.6.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.3</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category and \((s_i : X_i \to X)\), \(i \in I\), a family
+of squarable morphisms with the same target. Suppose that the canonical topology of \(C\) is a
+\(\mathcal{U}\)-topology. The following conditions are equivalent:</p>
+  <p>i) There exists a \(\mathcal{U}\)-topology \(\mathscr{C}\) on \(C\), less fine than the canonical topology, such
+that \(\varepsilon_{\mathscr{C}}(X)\) is the sum of the \(\varepsilon_{\mathscr{C}}(X_i)\), \(i \in I\).</p>
+  <p>ii) The object \(X\) is the disjoint and universal sum (4.5) (in \(C\)) of the \(X_i\).</p>
+  </div>
+</div>
+<p>Proof. ii) \(\Longrightarrow\) i). Since \(X\) is the universal sum of the \(X_i\), \(i \in I\), the family of the \(s_i\),
+\(i \in I\), is covering for the canonical topology of \(C\) (2.6). Condition α) of 4.6.2 is therefore
+satisfied when one equips \(C\) with the canonical topology. Condition β) is evidently
+satisfied and property γ) follows from 4.6.1) 2), whence i).</p>
+<p>i) \(\Longrightarrow\) ii). Let \(\mathscr{C}\) be a topology on \(C\) less fine than the canonical topology such that
+\(\varepsilon_{\mathscr{C}}(X)\) is the sum of the \(\varepsilon_{\mathscr{C}}(X_i)\). For every sheaf \(F\), for \(\mathscr{C}\), the canonical map
+\(\mathrm{Hom}(X,F) \to \prod_i \mathrm{Hom}(X_i,F)\) is a bijection. Moreover, every representable presheaf is
+a sheaf. It follows immediately that \(X\) is the sum in \(C\) of the \(X_i\), \(i \in I\). Applying this to the
+case where the set \(I\) is empty, one sees that if an object of \(C\) is transformed into the initial object
+of \(\widetilde{C}\), this object is an initial object of \(C\). The functor \(\varepsilon_C : C \to \widetilde{C}\) is fully faithful and
+commutes with finite projective limits. Consequently condition b) of 4.6 2) entails that the
+\(s_i\), \(i \in I\), are monomorphisms of \(C\), and condition c) entails, by what precedes,
+that the \(X_i \times_X X_j\), \(i \neq j\), are initial objects of \(C\). Consequently \(X\) is the disjoint sum of the
+\(X_i\). Since \(\varepsilon_{\mathscr{C}}\) commutes with fibre products, this last property is stable under every
+base change \(Y \to X\), and consequently \(X\) is the disjoint and universal sum of the \(X_i\), \(i \in I\).</p>
+<div class="thm thm-plain corollaire" id="II.4.6.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.4</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category and \(X\) an object of \(C\). Suppose that the
+canonical topology on \(C\) is a \(\mathcal{U}\)-topology. The following properties are
+equivalent:</p>
+  <p>i) There exists on \(C\) a topology less fine than the canonical topology such that
+\(\varepsilon_{\mathscr{C}}(X)\) is an initial object of \(\widetilde{C}_{\mathscr{C}}\).</p>
+  <p>ii) \(X\) is a strict initial object of \(C\).</p>
+  </div>
+</div>
+<p>Proof. One takes for the set \(I\) the empty set in 4.6.3 .</p>
+<div class="thm thm-plain proposition" id="II.4.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-category, \(\widetilde{C}\) the category of sheaves on \(C\)
+for the canonical topology, \(\varepsilon_C : C \to \widetilde{C}\) the canonical functor (4.4.0), \(R \rightrightarrows X\) an
+equivalence relation in \(C\) admitting a cokernel \(Y\) in \(C\). Let \(\pi : X \to Y\) be the morphism
+canonical and suppose it squarable. Consider then the following properties:</p>
+  <p>i) \(\varepsilon_C(Y)\) is the quotient of the equivalence relation \(\varepsilon_C(R) \rightrightarrows \varepsilon_C(X)\).</p>
+  <p>ii) The equivalence relation \(R \rightrightarrows X\) is universal effective (cf. n° 7).</p>
+  <p>One has ii) \(\Longrightarrow\) i). When \(C\) possesses a \(\mathcal{U}\)-topology less fine than the canonical
+topology, one has i) \(\Longrightarrow\) ii).</p>
+  </div>
+</div>
+<p>Proof. ii) \(\Longrightarrow\) i). The canonical morphism \(R \to X \times_Y X\) is an isomorphism. Let
+\(S \hookrightarrow Y\) be the sieve generated by \(\pi : X \to Y\). For every presheaf \(F\), one has an exact diagram
+(I 2.12):
+\[
+\mathrm{Hom}(S,F) \longrightarrow \mathrm{Hom}(X,F) \rightrightarrows \mathrm{Hom}(R,F) .
+\]
+It therefore suffices to show that for every sheaf \(F\) for the canonical topology, the map
+\[
+\mathrm{Hom}(X,F) \longrightarrow \mathrm{Hom}(S,F)
+\]
+is a bijection, i.e. it suffices to show that \(S\) is covering for the canonical topology, or
+again that the sieve generated by \(\pi : X \to Y\) is covering, which follows from definition 2.5.</p>
+<p>i) \(\Longrightarrow\) ii). The functor \(\varepsilon_C : C \to \widetilde{C}\) commutes with finite projective limits and is
+fully faithful. Now the canonical morphism
+\(\varepsilon_C(R) \to \varepsilon_C(X) \times_{\varepsilon_C(Y)} \varepsilon_C(X)\) is an isomorphism (4.3). Consequently the morphism
+canonical \(R \to X \times_Y X\) is an isomorphism. The morphism \(\varepsilon_C(X) \to \varepsilon_C(Y)\) is an
+epimorphism, which entails (4.4) that \(\pi : X \to Y\) is a covering morphism of \(C\) for the
+canonical topology, q.e.d.</p>
+<div class="thm thm-plain proposition" id="II.4.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-site. The category of sheaves on \(C\) possesses the
+following properties:</p>
+  <p style="margin-left:1.5em;">a) The finite projective limits are representable.</p>
+  <p style="margin-left:1.5em;">b) The direct sums indexed by an element of \(\mathcal{U}\) are
+representable. They are disjoint and universal. (4.5)</p>
+  <p style="margin-left:1.5em;">c) The equivalence relations are universal effective.</p>
+  </div>
+</div>
+<p>This has been seen in 4.1, 2) and 3), 4.3, 3), and 4.5.1.</p>
+<p>These properties have been brought out because they will later allow one to
+characterize the \(\mathcal{U}\)-categories equivalent to categories of sheaves on categories
+belonging to \(\mathcal{U}\) (IV 1.2).</p>
+<div class="thm thm-remark remarque" id="II.4.8.remarque">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>Let us recall that property a) is equivalent to the property:
+there exists a final object, and the fibre products are representable (I 2.3.1).</p></div>
+</div>
+<h3 id="II.4.9">4.9.</h3>
+<p>Let \(C\) be a site whose underlying category is a \(\mathcal{U}\)-category. Then the
+category \(\widetilde{C}\) of \(\mathcal{U}\)-sheaves on \(C\) satisfies the conditions envisaged in I 7.3 ((i) or
+(ii), as one wishes), hence by loc. cit. the various variants envisaged in I 7.1 for the notion
+of <em>generating family</em> in \(\widetilde{C}\) coincide. This being posited:</p>
+<div class="thm thm-plain proposition" id="II.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body"><p>With the preceding notations, consider the functor
+canonical \(\varepsilon : C \to \widetilde{C}\) (4.4.0), and let \(G \subset \mathrm{ob}\, C\) be a topologically generating family
+in \(C\) (3.0.1). Then the family \((\varepsilon(X))_{X \in G}\) of objects of \(\widetilde{C}\) is a generating family. In
+particular the family \((\varepsilon(X))_{X \in \mathrm{ob}\, C}\) of objects of \(C\) is generating.</p></div>
+</div>
+<p>One must prove that every morphism \(u : F \to F'\) in \(\widetilde{C}\) such that
+\[
+(4.10.1) \qquad \mathrm{Hom}(\varepsilon(X),F) \longrightarrow \mathrm{Hom}(\varepsilon(X),F')
+\]
+is a bijection for every \(X \in G\), is an isomorphism. Now the preceding map
+is identified with the map
+\[
+(4.10.2) \qquad u(X) : F(X) \longrightarrow F'(X) ,
+\]
+and one must show that if this is bijective for every \(X \in G\), the same holds for every
+\(X \in \mathrm{ob}\, C\). Now let \((X_i \to X)_{i \in I}\) be a family covering \(X\) by objects of \(G\), and for every
+pair of indices \((i,j)\) of \(I\), consider the set of all the morphisms
+\(X_{ijk} \to X_i \times_X X_j\) in \(\widetilde{C}\), with \(X_{ijk} \in G\) (\(k\) ranging over an index set \(I_{i,j}\)). One
+then obtains a homomorphism of exact diagrams of sets
+\[
+\xymatrix{
+F(X) \ar[r] \ar[d] &amp; \prod_i F(X_i) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] \ar[d]^-{\wr} &amp; \prod_{ijk} F(X_{ijk}) \ar[d]^-{\wr} \\
+F'(X) \ar[r] &amp; \prod_i F'(X_i) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; \prod_{ijk} F'(X_{ijk})
+}
+\]
+where by hypothesis the last two vertical arrows are bijections. The same therefore holds for
+the first vertical arrow, q.e.d.</p>
+<div class="thm thm-plain corollaire" id="II.4.11">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.11</span></div>
+  <div class="thm-body"><p>Suppose that \(C\) is a \(\mathcal{U}\)-site (3.0.2). Then the category
+\(\widetilde{C}\) is a \(\mathcal{U}\)-category and admits a \(\mathcal{U}\)-small generating family.</p></div>
+</div>
+<p>Indeed, by hypothesis one may take in 4.10 for \(G\) a small generating
+family, which proves the existence of a small generating family. On the other hand, if
+\(F, F' \in \mathrm{ob}\, \widetilde{C}\), a homomorphism from \(F\) into \(F'\) is known when one knows the homomorphism
+(4.10.1) i.e. (4.10.2) for every \(X \in \mathrm{ob}\, G\) (I 7.1.1), whence it follows that the map
+\[
+\mathrm{Hom}(F,F') \longrightarrow \prod_{X \in G} \mathrm{Hom}(F(X), F'(X))
+\]
+is injective. Since the second member is \(\mathcal{U}\)-small, the same holds for the first, which
+proves that \(\widetilde{C}\) is a \(\mathcal{U}\)-category.</p>
+<div class="thm thm-plain corollaire" id="II.4.12">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.12</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site. Then for every object of \(\widetilde{C}\), the set
+of subobjects of \(X\) and the set of quotient objects of \(X\) is \(\mathcal{U}\)-small.</p></div>
+</div>
+<p>This follows from I 7.4 resp. I 7.5, which apply thanks to 4.11.</p>
+<section id="footnotes"><ol><li id="II-fn2"><p>(∗) When the site \(C\) does not necessarily possess a small topologically generating family and when the topology of \(C\) is less fine than the canonical topology, one has ii) \(\Longrightarrow\) i) (cf. the proof of 4.4). </p> <a class="backref" href="#II-fn2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="II-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#II-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 4. Calcul du K&#x27; d&#x27;un fibré de drapeaux — SGA 6</title>
+<meta name="description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VI, 4. Calcul du K&#x27; d&#x27;un fibré de drapeaux. Soient S un schéma, et E un \mathcal O_S-Module localement libre de rang n.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/fr/VI-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/VI-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/VI-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/VI-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 4. Calcul du K&#x27; d&#x27;un fibré de drapeaux — SGA 6">
+<meta property="og:description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé VI, 4. Calcul du K&#x27; d&#x27;un fibré de drapeaux. Soient S un schéma, et E un \mathcal O_S-Module localement libre de rang n.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/fr/VI-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 4. Calcul du K' d'un fibré de drapeaux — SGA 6","url":"https://grothendiecksga.com/read/sga6/fr/VI-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 6 — Théorie des intersections et théorème de Riemann-Roch","url":"https://grothendiecksga.com/read/sga6/fr/","author":"A. Grothendieck et al."},"author":"Pierre BERTHELOT"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 6</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.4">4. Calcul du \(K'\) d'un fibré de drapeaux</h2>
+<h3 id="VI.4.1">4.1.</h3>
+<p>Soient \(S\) un schéma, et \(E\) un \(\mathcal O_S\)-Module localement libre de rang \(n\).</p>
+<p>Soit \(\pi=(p_1,\ldots,p_k)\) une suite d'entiers \(\geq1\), telle que :</p>
+<div class="display-formula">\[\sum_{i=1}^{k}p_i=n.\]</div>
+<p>Rappelons qu'on appelle foncteur des drapeaux de type \(\pi\) de \(E\) le foncteur sur la catégorie des \(S\)-schémas, à valeurs dans la catégorie des ensembles, qui à un \(S\)-schéma \(X\xrightarrow{f}S\) associe l'ensemble des suites de quotients de \(f^*(E)\) :</p>
+<div class="display-formula">\[(L_{k-1},\ldots,L_1),\]</div>
+<p>où, pour tout \(i\), \(L_i\) est un quotient de \(L_{i+1}\), localement libre de rang \(p_1+\cdots+p_i\).</p>
+<p>Un tel foncteur est représentable par un \(S\)-schéma \(D_\pi(E)\), qui est muni d'une suite de quotients canonique de l'image inverse de \(E\), localement libres de rang \(p_1,p_1+p_2,\ldots\)</p>
+<p>Si \(\pi=(1,n-1)\), alors \(D_\pi(E)=\mathbf P(E)\).</p>
+<p>Si \(\pi=(r,n-r)\), alors \(D_\pi(E)=G_{r,n}(E)\), grassmannienne de type \((r,n-r)\) de \(E\).</p>
+<p>Si tous les \(p_i\) sont égaux à 1, on trouve le fibré en drapeau usuel de \(E\), noté \(D(E)\).</p>
+<div class="thm lemma" id="VI.4.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.2.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma, \(E\) un \(\mathcal O_S\)-Module localement libre de rang \(n\), \(\pi=(p_1,\ldots,p_i,\ldots,p_k)\), avec \(p_1+\cdots+p_k=n\) ; soient \(p'\), \(p''\) deux entiers \(\geq1\), tels que \(p'+p''=p_i\) ; posons \(\pi'=(p_1,\ldots,p_{i-1},p',p'',p_{i+1},\ldots,p_k)\), \(\pi''=(p',p'')\). Soient \(L_1,\ldots,L_{k-1}\) les quotients canoniques de l'image inverse de \(E\) sur \(D_\pi(E)\), et soit \(F\) le noyau de \(L_i\longrightarrow L_{i-1}\). Alors on a un \(S\)-isomorphisme canonique :</p>
+
+<!-- Source PDF page 31 (printed page 395) -->
+<div class="display-formula">\[D_{\pi'}(E)\simeq D_{\pi''}(F).\]</div></div>
+</div>
+<p>La démonstration, immédiate sur la définition fonctorielle des schémas de drapeaux, est laissée au lecteur.</p>
+<div class="thm lemma" id="VI.4.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.3.</span></div>
+  <div class="thm-body"><p>Soient \(A\) un anneau commutatif avec unité, \(n\) un entier \(&gt;0\), \((c_i)_{1\leq i\leq n}\) une famille d'éléments de \(A\) ; soit \(C\) la \(A\)-algèbre engendrée par des générateurs \(\xi_i\), \(i=1,\ldots,n\), soumis aux relations :</p>
+  <div class="display-formula">\[\sigma_i(\xi_1,\ldots,\xi_n)=c_i,\qquad i=1,\ldots,n,\]</div>
+  <p>où les \(\sigma_i\) désignent les fonctions symétriques élémentaires. Soient \(p_1,\ldots,p_k\) des entiers \(\geq1\), de somme \(n\), et pour \(1\leq j\leq k\),</p>
+  <div class="display-formula">\[\xi^{(j)}=(\xi_1^{(j)},\ldots,\xi_{p_j}^{(j)}),\]</div>
+  <p>avec</p>
+  <div class="display-formula">\[\xi_i^{(j)}=\xi_{\sum_{\alpha&lt;j}p_\alpha+i}.\]</div>
+  <p>Posons :</p>
+  <div class="display-formula">\[c_i^{(j)}=\sigma_i(\xi_1^{(j)},\ldots,\xi_{p_j}^{(j)}),\qquad 1\leq j\leq k,\quad 1\leq i\leq p_j,\]</div>
+  <p>et soit \(B\) la sous-algèbre de \(C\) engendrée par les \(c_i^{(j)}\). Alors :</p>
+  <p>i) les éléments de la forme :</p>
+  <div class="display-formula">\[(\xi^{(1)})^{\alpha(1)}\cdots(\xi^{(k)})^{\alpha(k)},\]</div>
+  <p>où \(\alpha(j)=(\alpha_1^{(j)},\ldots,\alpha_{p_j}^{(j)})\), et \(0\leq\alpha_i^{(j)}\leq p_j-i\), forment une base de \(C\) considéré comme \(B\)-module.</p>
+  <p>ii) les générateurs \(c_i^{(j)}\) de la \(A\)-algèbre \(B\) satisfont aux \(n\) relations isobares déduites de la relation :</p>
+  <div class="display-formula">\[\sum_{i=1}^{n}c_i=\prod_{j=1}^{k}\left(\sum_{i=1}^{p_j}c_i^{(j)}\right)\]</div>
+
+<!-- Source PDF page 32 (printed page 396) -->
+  <p>(\(c_i\) et \(c_i^{(j)}\) étant effectués du poids \(i\)), et ces \(n\) relations engendrent l'idéal des relations entre les \(c_i^{(j)}\).</p></div>
+</div>
+<div class="thm corollary" id="VI.4.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.4.</span></div>
+  <div class="thm-body"><p>Les éléments de \(C\) de la forme :</p>
+  <div class="display-formula">\[\xi_1^{\alpha_1}\cdots\xi_{n-1}^{\alpha_{n-1}},\qquad 0\leq\alpha_i\leq n-i,\]</div>
+  <p>forment une base de \(C\) considéré comme module sur \(A\).</p></div>
+</div>
+<p>Pour la démonstration du lemme et du corollaire, nous renvoyons à [2], exposé 4, pages 4, 19, auquel ils sont empruntés.</p>
+<h3 id="VI.4.5">4.5.</h3>
+<p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement libre de rang \(n\), \(\pi=(p_1,\ldots,p_k)\) une suite d'entiers \(\geq1\), de somme \(n\). Posons \(X=D_\pi(E)\) ; \(X\) est muni d'une suite de quotients canonique \(L_i\) ; on pose \(L_0=0\), \(L_k=f^*(E)\), \(f\) étant le morphisme structural \(X\longrightarrow S\). Pour \(1\leq i\leq k\) on note \(F_i\) le noyau de \(L_i\longrightarrow L_{i-1}\). Soit \(K'(X)\) le groupe de Grothendieck des faisceaux localement libres de type fini sur \(X\) (resp. des complexes parfaits). On note \(F_j\) la classe de \(F_j\), et \(\lambda_i^{(j)}\) la classe de \(\Lambda^i(F_j)\). Dans le cas où \(K'(X)\) est défini en termes de complexes parfaits, on donne encore un sens évident aux séries \(\lambda_t(E)\), \(\lambda_t(F_j)\), où \(E\) est la classe de \(E\). Enfin, on remarque que :</p>
+<div class="display-formula">\[\sum_{j=1}^{k}F_j=E.\]</div>
+<div class="thm thm-plain theorem" id="VI.4.6">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.</span></div>
+  <div class="thm-body"><p>Avec les hypothèses et les notations de 4.5, la \(K'(S)\)-algèbre \(K'(X)\) est engendrée par les \(\lambda_i^{(j)}\) ; l'idéal des relations entre les \(\lambda_i^{(j)}\) est engendré par les relations déduites de :</p>
+  <div class="display-formula">\[\lambda_t(E)=\prod_{j=1}^{k}\lambda_t(F_j).\]</div>
+
+<!-- Source PDF page 33 (printed page 397) -->
+  <p>En d'autres termes, \(K'(X)\) est la \(K'(S)\)-\(\lambda\)-algèbre engendrée par les générateurs \(F_1,\ldots,F_k\) soumis aux relations (cf. V 4.6) :</p>
+  <p>i) \(\lambda^p(F_i)=0\) pour \(p&gt;p_i\) ;</p>
+  <p>ii) \(\sum_iF_i=E\).</p></div>
+</div>
+<p>On commence par le cas où tous les \(p_i\) sont égaux à 1 ; le théorème s'énonce alors :</p>
+<div class="thm corollary" id="VI.4.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7.</span></div>
+  <div class="thm-body"><p>Soient \(S\) un schéma quasi-compact, \(E\) un \(\mathcal O_S\)-Module localement de rang \(n\), \(X\) le fibré en drapeaux de \(E\), \(\xi_1,\ldots,\xi_n\) les classes des faisceaux inversibles \(F_1,\ldots,F_n\) (notation de 3.5). Alors \(K'(X)\) est la \(K'(S)\)-algèbre engendrée par les \(\xi_i\), soumis aux relations :</p>
+  <div class="display-formula">\[\sigma_i(\xi_1,\ldots,\xi_n)=\lambda^i(E).\]</div></div>
+</div>
+<p>On procède par récurrence sur \(n\). Pour \(n=1\), le théorème est trivial. Supposons qu'il soit montré pour \(n-1\) ; on considère alors \(\mathbf P(E)\), et sur \(\mathbf P(E)\) la suite exacte :</p>
+<div class="display-formula">\[0\longrightarrow F\longrightarrow g^*(E)\longrightarrow \mathcal O_{\mathbf P(E)}(1)\longrightarrow0,\]</div>
+<p>\(g\) étant le morphisme structural de \(\mathbf P(E)\). D'après le lemme 4.2, \(X\) s'identifie au fibré en drapeaux usuel \(D(F)\) sur \(\mathbf P(E)\), les faisceaux canoniques se correspondant dans cette identification. Le diagramme :</p>
+<div class="display-formula">\[\xymatrix{D(E)=D(F)\ar[r]^h\ar[dr]_f&amp;\mathbf P(E)\ar[d]^g\\&amp;S,}\]</div>
+<p>montre que \(K'(S)\longrightarrow K'(X)\) se factorise par \(K'(\mathbf P(E))\). D'après l'hypothèse de récurrence appliquée à \(D(F)\), et le corollaire 3.4, \(K'(X)\) admet pour base sur \(K'(\mathbf P(E))\) les éléments de la forme :</p>
+<div class="display-formula">\[\xi_2^{\alpha_2}\cdots\xi_{n-1}^{\alpha_{n-1}},\qquad\text{avec }0\leq\alpha_i\leq n-i\ ;\]</div>
+<p>par ailleurs, \(K'(\mathbf P(E))\) admet pour base sur \(K'(S)\) les éléments \(1,\xi_1,\ldots,\xi_1^{n-1}\) ; donc \(K'(X)\) admet pour base sur \(K'(S)\) les éléments :</p>
+<div class="display-formula">\[\xi_1^{\alpha_1}\cdots\xi_{n-1}^{\alpha_{n-1}},\qquad\text{avec }0\leq\alpha_i\leq n-i.\]</div>
+<p>De plus l'additivité de \(\lambda_t\) entraîne que \(\prod(1+\xi_it)=\lambda_t(E)\), et les relations du corollaire sont vérifiées.</p>
+<p>Si \(C\) est la \(K'(S)\)-algèbre engendrée par des générateurs \(\xi_i\), soumis aux relations :</p>
+<div class="display-formula">\[\sigma_i(\xi_1,\ldots,\xi_n)=\lambda^i(E),\]</div>
+<p>il existe donc un homomorphisme surjectif de \(C\) sur \(K'(X)\). D'après 4.4, cet homomorphisme transforme une base de \(C\) en une base de \(K'(X)\), c'est donc un isomorphisme, ce qui achève la démonstration du corollaire.</p>
+<p>Traitons le cas général d'un fibré en drapeaux de type \(\pi\). Le fibré en drapeaux usuel \(D(E)\) peut s'obtenir à partir de \(D_\pi(E)\) en construisant successivement les fibrés en drapeaux des \(F_j\) (4.2). Il en résulte que \(K'(D(E))\), considéré comme module sur \(K'(X)\), admet une base formée des éléments considérés dans 4.3.i), les \(\xi_i^{(j)}\) étant les classes des faisceaux analogues aux \(F_j\) intervenant dans le scindage des images inverses des \(F_j\) sur \(D(E)\) (notations de 3.5 et 3.7). Donc \(K'(X)\) est un sous-anneau de \(K'(D(E))\) ; de plus, l'additivité de \(\lambda_t\) entraîne que :</p>
+<div class="display-formula">\[\lambda_i^{(j)}=\sigma_i(\xi_1^{(j)},\ldots,\xi_{p_j}^{(j)}),\]</div>
+<p>et \(K'(X)\) contient la sous-\(K'(S)\)-algèbre de \(K'(D(E))\) engendrée par les \(\lambda_i^{(j)}\). Soit \(B\) cette sous-algèbre ; d'après 4.3.i), et ce qui vient d'être dit, on a dans \(K'(D(E))\) une famille d'éléments qui forme une base à la fois pour la structure de \(B\)-module et pour la structure de \(K'(X)\)-module ; par suite, \(K'(X)=B\), ce qui montre que \(K'(X)\) est engendré par les \(\lambda_i^{(j)}\). L'idéal des relations entre les \(\lambda_i^{(j)}\) est alors donné par 4.3.ii), compte
+
+<!-- Source PDF page 35 (printed page 399) -->
+tenu de la structure de \(K'(D(E))\) sur \(K'(S)\), déterminée par 4.7, et du fait que les \(\xi_i^{(j)}\) sont les classes des faisceaux intervenant dans le scindage de l'image inverse de \(E\) sur \(D(E)\). Cela achève la démonstration de la première forme de 4.6.</p>
+<p>Pour en déduire la deuxième forme, on remarque que les éléments \(F_i\) de la \(K'(S)\)-\(\lambda\)-algèbre \(K'(X)\) vérifient les relations i) et ii). Si \(A\) est la \(K'(S)\)-\(\lambda\)-algèbre engendrée par des éléments \(F'_i\) satisfaisant i) et ii), il existe donc un \(K'(S)\)-\(\lambda\)-homomorphisme de \(A\) dans \(K'(X)\) envoyant \(F'_i\) sur \(F_i\) (V 4.7). D'après 4.6, c'est homomorphisme est surjectif. Comme le \(\lambda\)-idéal engendré par les relations i) et ii) dans \(K'(S)[F_1,\ldots,F_k]\) contient l'idéal usuel engendré par les relations de 4.6, cet homomorphisme est aussi injectif, donc est un isomorphisme.</p>
+<div class="thm corollary" id="VI.4.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.8.</span></div>
+  <div class="thm-body"><p>Avec les hypothèses et les notations de 4.5, posons :</p>
+  <div class="display-formula">\[c_i^{(j)}=\gamma^i(F_j-p_j),\qquad 1\leq i\leq p_j\ ;\]</div>
+  <p>alors la \(K'(S)\)-algèbre \(K'(X)\) est engendrée par les \(c_i^{(j)}\) ; l'idéal des relations entre les \(c_i^{(j)}\) est engendré par les relations déduites de :</p>
+  <div class="display-formula">\[\gamma_t(E-n)=\prod_{j=1}^{k}\gamma_t(F_j-p_j).\]</div></div>
+</div>
+<p>Ce n'est qu'un autre énoncé de 4.6. On peut en effet exprimer les \(c_i^{(j)}\) en fonction des \(\lambda_i^{(j)}\), et réciproquement. De plus, la relation : \(\lambda_t(E)=\prod\lambda_t(F_j)\) équivaut à la relation : \(\gamma_t(E-n)=\prod\gamma_t(F_j-p_j)\).</p>
+<h3 id="VI.4.9">4.9.</h3>
+<p>Soit \(S\) un schéma ; notons \(G_S^{n,r}\) la grassmannienne de type \((n,r-n)\) de \((\mathcal O_S)^r\), avec \(r\geq n\). Pour \(r\) variable, les \(G_S^{n,r}\) forment un système inductif, le morphisme \(G_S^{n,r}\longrightarrow G_S^{n,r+1}\) étant défini en considérant \((\mathcal O_{G_S^{n,r}})^r\) comme
+
+<!-- Source PDF page 36 (printed page 400) -->
+quotient de \((\mathcal O_{G_S^{n,r}})^{r+1}\) par le \((r+1)\)-ième facteur. Dans ce système de morphismes, les quotients canoniques se correspondent donc par image inverse. Le système inductif ainsi défini sera noté \(G_S^{n,\infty}\).</p>
+<p>On définit son \(K'\) par la formule :</p>
+<div class="display-formula" id="VI.4.9.1">\[
+K'(G_S^{n,\infty})=\varprojlim_r\bigl(K'(G_S^{n,r})\bigr). \tag{4.9.1}
+\]</div>
+<p>Soient \(F_1\), \(F_2\) les faisceaux canoniques sur \(G_S^{n,r}\) (4.5), et \(F_1\), \(F_2\) leur classe dans \(K'(G_S^{n,r})\). Posons \(c_i=\gamma^i(F_1-n)\). Si on fait varier \(r\), les \(c_i\) se correspondent par les morphismes de transition, et définissent par conséquent des éléments, encore notés \(c_i\), de \(K'(G_S^{n,\infty})\).</p>
+<div class="thm proposition" id="VI.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.10.</span></div>
+  <div class="thm-body"><p>Soit \(S\) un schéma quasi-compact. Alors, avec les notations de 4.9, on a un isomorphisme :</p>
+  <div class="display-formula">\[
+  K'(G_S^{n,\infty})\simeq K'(S)[[c_1,\ldots,c_n]].
+  \]</div></div>
+</div>
+<p>D'après 4.8, \(K'(G_S^{n,r})\) est la \(K'(S)\)-algèbre engendrée par les \(c_i=\gamma^i(F_1-n)\), \(1\leq i\leq n\), et les \(\gamma^j(F_2-r+n)\), \(1\leq j\leq r-n\), soumis aux relations déduites de :</p>
+<div class="display-formula">\[
+\gamma_t(F_1-n)\cdot\gamma_t(F_2-r+n)=\gamma_t(r-r)=1,
+\]</div>
+<p>soit encore :</p>
+<div class="display-formula">\[
+\gamma_t(F_2-r+n)=1/\gamma_t(F_1-n).
+\]</div>
+<p>Cette relation permet d'exprimer les \(\gamma^j(F_2-r+n)\) en fonction des \(c_i\), et donne une série de relations isobares entre les \(c_i\) (\(c_i\) étant supposé de poids \(i\)) en écrivant que les coefficients de \(1/\gamma_t(F_1-n)\) sont nuls en degré \(&gt;r-n\) ; de plus, ces relations engendrent l'idéal des relations entre les \(c_i\). On peut donc écrire :</p>
+<div class="display-formula">\[
+K'(G_S^{n,r})=K'(S)[c_1,\ldots,c_n]/I_r,
+\]</div>
+<p>où \(I_r\) est un idéal homogène de \(K'(S)[c_1,\ldots,c_n]\), de degré \(&gt;r-n\). Il résulte alors de la définition (4.9.1) que \(K'(G_S^{n,\infty})\) est le séparé complété de \(K'(S)[c_1,\ldots,c_n]\) pour la topologie définie par les \(I_r\). Cette topologie est plus fine que la topologie définie par le poids ; nous allons montrer qu'elle lui est équivalente, ce qui entraînera la proposition.</p>
+<p>Posons \(A=K'(S)[c_1,\ldots,c_n]/I_r\), et soit \(C\) la \(A\)-algèbre engendrée par des générateurs \(x_1,\ldots,x_n\) soumis aux relations :</p>
+<div class="display-formula">\[
+\sigma_j(x_1,\ldots,x_n)=c_j,
+\]</div>
+<p>où les \(\sigma_j\) désignent les fonctions symétriques élémentaires. D'après 4.4, l'homomorphisme canonique \(A\longrightarrow C\) est injectif. On obtient :</p>
+<div class="display-formula">\[
+\gamma_t(F_1-n)=1+c_1t+\cdots+c_nt^n=\prod_{i=1}^n(1+x_it).
+\]</div>
+<p>Comme \(1/\gamma_t(F_1-n)\) est un polynôme, il en est de même pour \(1/(1+x_it)\) pour tout \(i\). Par suite, les \(x_i\) sont nilpotents, et il existe un entier \(N\) tel que tout polynôme de degré \(&gt;N\) par rapport aux \(x_i\), à coefficients dans \(K'(S)\), soit nul. Par conséquent, tout polynôme de \(A\), de poids \(&gt;N\), est nul, i.e. tout polynôme de \(K'(S)[c_1,\ldots,c_n]\) de poids \(&gt;N\) appartient à \(I_r\). Il s'ensuit que les deux topologies considérées sont équivalentes, ce qui achève la démonstration.</p>
+<nav class="pager"><span><a href="VI-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#VI-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

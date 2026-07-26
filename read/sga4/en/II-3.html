@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 3. Sheaf associated to a presheaf — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 3. Sheaf associated to a presheaf. Definition 3.0.1 Let C be a site. A topologically generating family (or, when no confusion results, generating family ) of C is a set G of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/II-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/II-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/II-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/II-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 3. Sheaf associated to a presheaf — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 3. Sheaf associated to a presheaf. Definition 3.0.1 Let C be a site. A topologically generating family (or, when no confusion results, generating family ) of C is a set G of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/II-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 3. Sheaf associated to a presheaf — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/II-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/II-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé II</nav>
+<main>
+<h2 id="II.3">3. Sheaf associated to a presheaf</h2>
+<div class="thm thm-remark definition" id="II.3.0.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.0.1</span></div>
+  <div class="thm-body"><p>Let \(C\) be a site. A <em>topologically
+generating family</em> (or, when no confusion results, <em>generating family</em>) of \(C\) is a
+set \(G\) of objects of \(C\) such that every object of \(C\) is the target of a covering family of
+morphisms of \(C\) (1.2) whose sources are elements of \(G\).</p></div>
+</div>
+<div class="thm thm-remark definition" id="II.3.0.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.0.2</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{U}\) be a universe. A <em>\(\mathcal{U}\)-site</em> is a site \(C\) whose
+underlying category is a \(\mathcal{U}\)-category (I 1.1), and which possesses a small topologically
+generating family. Let \(C\) be a \(\mathcal{U}\)-category; a <em>\(\mathcal{U}\)-topology</em> on \(C\) is a
+topology on \(C\) making \(C\) a \(\mathcal{U}\)-site. A site \(C\) is said to be <em>\(\mathcal{U}\)-small</em>, or by abuse of
+language, <em>small</em>, if the category underlying \(C\) is small (I 1.0).</p></div>
+</div>
+<h3 id="II.3.0.3">3.0.3.</h3>
+<p>It follows immediately from the definitions that every topology finer than a
+\(\mathcal{U}\)-topology is a \(\mathcal{U}\)-topology, and that a small site is a \(\mathcal{U}\)-site.</p>
+<div class="thm thm-plain proposition" id="II.3.0.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.0.4</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a \(\mathcal{U}\)-site, and \(G\) a small topologically generating family
+of \(C\). For every \(X \in \mathrm{ob}\, C\), denote by \(J_G(X)\) the set of sieves covering \(X\) generated
+by a family of morphisms \((Y_\alpha \xrightarrow{\ u_\alpha\ } X)\), \(\alpha \in A\), where \(Y_\alpha \in G\).</p>
+  <p>1) The set \(J_G(X)\) is small.</p>
+  <p>2) The set \(J_G(X)\) is cofinal in the set \(J(X)\) of all the sieves covering \(X\),
+ordered by inclusion.</p>
+  <p>3) For every \(R \in J_G(X)\), there exists a small epimorphic family (I 10.2)
+\((u_\alpha : Y \to R)\), \(\alpha \in A\), with \(Y \in G\).</p>
+  </div>
+</div>
+<p>Proof. 1) Set \(A(X) = \coprod_{Y \in G} \mathrm{Hom}(Y,X)\). The set \(A(X)\) is small (I 0) and
+\(\mathrm{card}(J_G(X)) \leq 2^{\mathrm{card}(A(X))}\). Consequently \(J_G(X)\) is small.</p>
+<p>2) Let \(R \in J(X)\). Set \(A(R) = \coprod_{Y \in G} \mathrm{Hom}(Y,R)\) and let \(R'\) be the sieve of \(X\)
+generated by the family \((Y \xrightarrow{\ u\ } R \hookrightarrow X)\), \(u \in A(R)\). One has \(R' \subset R\) and it suffices to
+show that \(R'\) is covering. By axiom (T2) of 1.1, it suffices to show that for
+every morphism \(Z \to R\), \(Z \in \mathrm{ob}\, C\), the sieve \(R' \times_X Z\) of \(Z\) is covering. Now the sieve
+\(R' \times_X Z\) contains the sieve generated by the family of all the morphisms \(Y \to Z\) with
+\(Y \in G\), a family which is, by hypothesis, covering. The sieve \(R' \times_X Z\) of \(Z\) is therefore covering
+(axiom T2 of 1.1).</p>
+<p>3) Let \(R \in J_G(X)\). The family \((Y \xrightarrow{\ u\ } R)\), \(u \in A(R) = \coprod_{Y \in G} \mathrm{Hom}(Y,R)\) is, by
+hypothesis, epimorphic. Now, for every \(Y \in \mathrm{ob}\, C\), \(\mathrm{Hom}(Y,R)\) is contained in \(\mathrm{Hom}(Y,X)\)
+which is small. Consequently \(A(R)\) is small.</p>
+<h3 id="II.3.0.5">3.0.5.</h3>
+<p>Let \(C\) be a \(\mathcal{U}\)-site, \(\mathcal{V}\) a universe such that \(C \in \mathcal{V}\) and \(\mathcal{U} \subset \mathcal{V}\), and \(G\) a \(\mathcal{U}\)-small
+topologically generating family of \(C\). The category \(\widehat{C}\) of presheaves of
+\(\mathcal{U}\)-sets on \(C\) is a \(\mathcal{V}\)-category (I 1.1.1). Let \(X\) be an object of \(C\). The set \(J(X)\) of
+sieves covering \(X\) is \(\mathcal{V}\)-small and, ordered by inclusion, it is cofiltered (1.1.1). For every
+\(\mathcal{U}\)-presheaf \(F\), the inductive limit \(\varinjlim_{J(X)} \mathrm{Hom}_{\widehat{C}}(R,F)\) is therefore representable by an
+element of \(\mathcal{V}\) (I 2.4.1). Moreover, it follows from (3.0.4 3)) that, for every \(R \in J_G(X)\),
+\(\mathrm{Hom}_{\widehat{C}}(R,F)\) is \(\mathcal{U}\)-small, and since \(J_G(X)\) is a \(\mathcal{U}\)-small set cofinal in \(J(X)\)
+(loc. cit.), it follows from (I 2.4.2) that \(\varinjlim \mathrm{Hom}_{\widehat{C}}(R,F)\) is \(\mathcal{U}\)-small. Let us then choose, for
+every \(F\) and every \(X\), an element of \(\mathcal{U}\) that represents this inductive limit and set
+\[
+LF(X) = \varinjlim_{J(X)} \mathrm{Hom}_{\widehat{C}}(\,\cdot\,, F) .
+\]
+Let \(g : Y \to X\) be a morphism of \(C\). The base-change functor
+\(g^* : J(X) \to J(Y)\) defines a map:
+\[
+LF(g) : LF(X) \longrightarrow LF(Y)
+\]
+which makes \(X \mapsto LF(X)\) a presheaf on \(C\).</p>
+<p>Since the morphism \(\mathrm{id}_X : X \to X\) is an element of \(J(X)\), one has, for every object \(X\) of \(C\),
+a map:
+\[
+\ell(F)(X) : F(X) \longrightarrow LF(X),
+\]
+visibly defining a morphism of functors:
+\[
+\ell(F) : F \longrightarrow LF .
+\]
+It is moreover clear that \(F \mapsto LF\) is a functor in \(F\) and that the morphisms \(\ell(F)\)
+define a morphism
+\[
+\ell : \mathrm{Id} \longrightarrow L .
+\]
+Finally, let \(R \hookrightarrow X\) be a refinement of \(X\). The definition of \(LF(X)\) and (I 1.4)
+furnish us a map:
+\[
+Z_R : \mathrm{Hom}_{\widehat{C}}(R,F) \longrightarrow \mathrm{Hom}_{\widehat{C}}(X,LF) ,
+\]
+and for every morphism of \(C\), \(Y \xrightarrow{\ g\ } X\), the definition of the functor \(LF\) shows us that the
+diagram below is commutative:
+\[
+(*) \qquad
+\xymatrix{
+Z_R : \mathrm{Hom}_{\widehat{C}}(R,F) \ar[r] \ar[d] &amp; \mathrm{Hom}_{\widehat{C}}(X,LF) \ar[d] \\
+Z_{R \times_X Y} : \mathrm{Hom}_{\widehat{C}}(R \times_X Y, F) \ar[r] &amp; \mathrm{Hom}_{\widehat{C}}(Y,LF)
+}
+\]
+(the vertical arrows are the evident arrows).</p>
+<p>Let us then copy [2].</p>
+<div class="thm thm-plain lemme" id="II.3.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.1</span></div>
+  <div class="thm-body">
+  <p>1) For every refinement \(i_R : R \hookrightarrow X\) and every \(u : R \to F\), the diagram:
+\[
+(**) \qquad
+\xymatrix{
+F \ar[r]^-{\ell(F)} &amp; LF \\
+R \ar[u]^-{u} \ar[r]_-{i_R} &amp; X \ar[u]_-{Z_R(u)}
+}
+\]
+is commutative.</p>
+  <p>2) For every morphism \(v : X \to LF\), there exist a refinement \(R\) of \(X\) and a
+morphism \(u : R \to F\) such that \(Z_R(u) = v\).</p>
+  <p>3) Let \(Y\) be an object of \(C\) and \(u, v : Y \rightrightarrows F\) two morphisms such that
+\(\ell(F) \circ u = \ell(F) \circ v\). Then the kernel of the pair \((u,v)\) is a refinement of \(Y\).</p>
+  <p>4) Let \(R\) and \(R'\) be two refinements of \(X\), \(u : R \to F\) and \(u' : R' \to F\) two
+morphisms. For \(Z_R(u) = Z_{R'}(u')\), it is necessary and sufficient that \(u\) and \(u'\) coincide on a
+refinement \(R'' \to R \times_X R'\).</p>
+  </div>
+</div>
+<p>Proof. The only non-trivial assertion is assertion 1). One must show that
+\(Z_R(u) \circ i_R = \ell(F) \circ u\). For this it suffices to show (I 3.4) that the composites of these
+morphisms with every morphism \(Y \xrightarrow{\ g\ } R\) (\(Y\) an object of \(C\)) are equal. Now, consider
+\(f = i_R \circ g\) and the fibre product \(R \times_X Y\):
+\[
+\xymatrix{
+F \ar[r]^-{\ell(F)} &amp; LF \\
+R \ar[u]^-{u} \ar[r]^-{T_R} &amp; X \ar[u]_-{Z_R(u)} \\
+R \times_X Y \ar[u]^-{g'} \ar[r]_-{i'}^-{\sim} &amp; Y \ar[u]_-{f}
+}
+\]
+In this diagram above, \(i'\) is a monomorphism which admits a section. Consequently
+(1.3.3) \(i'\) is an isomorphism. Now by definition of the morphism \(\ell(F)\), the morphism
+\(Z_{R \times_X Y}(u \circ g')\) is equal to \(\ell(F) \circ u \circ g\). On the other hand, the commutativity of the diagram
+(*) furnishes us the equality \(Z_{R \times_X Y}(u \circ g') = Z_R(u) \circ f\), and consequently one indeed has the equality
+\(\ell(F) \circ u \circ g = Z_R(u) \circ i_R \circ g\).</p>
+<div class="thm thm-plain proposition" id="II.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2</span></div>
+  <div class="thm-body">
+  <p>1) The functor \(L\) is left exact (I 2.3.2).</p>
+  <p>2) For every presheaf \(F\), \(LF\) is a separated presheaf.</p>
+  <p>3) The presheaf \(F\) is separated if and only if the morphism \(\ell(F) : F \to LF\) is
+a monomorphism. The presheaf \(LF\) is then a sheaf.</p>
+  <p>4) The following properties are equivalent:</p>
+  <p>i) \(\ell(F) : F \to LF\) is an isomorphism.</p>
+  <p>ii) \(F\) is a sheaf.</p>
+  </div>
+</div>
+<p>Proof</p>
+<p>1) It suffices to show (I 3.1) that for every object \(X\) of \(C\), the functor \(F \mapsto LF(X)\)
+commutes with finite projective limits. Now by definition of the projective limit, the functor
+\[
+F \mapsto \mathrm{Hom}_{\widehat{C}}(R,F) \qquad R \hookrightarrow X \in \mathrm{ob}(J(X))
+\]
+commutes with projective limits, and the inductive limit \(\varinjlim_{J(X)}\) commutes with finite
+projective limits because \(J(X)\) is a cofiltered set (I 2.7).</p>
+<p>2) Let \(X\) be an object of \(C\) and \(f, g : X \rightrightarrows LF\) two morphisms which coincide on a
+refinement \(R \hookrightarrow X\) of \(X\). By virtue of 3.1 2), there exist a covering sieve \(R' \hookrightarrow X\), which one
+may always suppose contained in \(R\), and two morphisms \(u, v : R' \rightrightarrows F\) such that
+\(Z_{R'}(u) = f\) and \(Z_{R'}(v) = g\). By virtue of 3.1 1) one then has \(\ell(F) \circ u = \ell(F) \circ v\). Consequently
+(3.1 4)) \(u\) and \(v\) coincide on a refinement \(R'' \hookrightarrow R'\). Let \(w\) be the restriction of \(u\) to \(R''\). One has
+\(Z_{R''}(w) = Z_{R'}(u) = Z_{R'}(v)\) and consequently \(f = g\). The presheaf \(LF\) is therefore separated.</p>
+<p>3) If \(F\) is separated, the morphism \(\ell(F)\) is a monomorphism, because a filtered inductive
+limit of monomorphisms is a monomorphism. If \(\ell(F)\) is a
+monomorphism, the presheaf \(F\) is a subpresheaf of a separated presheaf, hence it
+is separated. Let us show that \(LF\) is then a sheaf. Let \(i : R \hookrightarrow X\) be a sieve covering an
+object \(X\) of \(C\), and \(u : R \to LF\) a morphism. It suffices for us to show that \(u\) factors through
+\(X\). Set \(R' = F \times_{LF} R\) and \(v = Z_{R'}(\mathrm{pr}_1)\):
+\[
+\xymatrix{
+F \ar[r]^-{\ell(F)} &amp; LF &amp; \\
+R' \ar[u]^-{\mathrm{pr}_1} \ar[r]^-{\mathrm{pr}_2} &amp; R \ar[u]^-{u} \ar[r]^-{i} &amp; X \ar[ul]_-{v} \\
+R'' \ar[u]^-{p_1} \ar[r]^-{p_2} &amp; Y \ar[u]^-{m} &amp;
+}
+\]
+To show that \(u = v \circ i\), it suffices to show (I 3.4) that for every morphism
+\(m : Y \to R\) (\(Y\) an object of \(C\)), \(v \circ i \circ m = u \circ m\). Set \(R'' = Y \times_R R'\) and let \(p_1\) and \(p_2\) be the
+projections. The projection \(R'' \xrightarrow{\ p_2\ } Y\) is a monomorphism and makes \(R''\) a sieve
+covering \(Y\) (3.1.2)). One has \(v \circ i \circ \mathrm{pr}_2 = \ell(F) \circ \mathrm{pr}_1\) (3.1 1)), and consequently
+\(v \circ i \circ \mathrm{pr}_2 = u \circ \mathrm{pr}_2\). One deduces \(v \circ i \circ \mathrm{pr}_2 \circ p_1 = u \circ \mathrm{pr}_2 \circ p_1\), i.e.
+\(v \circ i \circ m \circ p_2 = u \circ m \circ p_2\). Since the presheaf \(LF\) is separated, one has \(v \circ i \circ m = u \circ m\),
+q.e.d.</p>
+<p>4) Clear.</p>
+<div class="thm thm-remark remarque" id="II.3.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">3.3</span></div>
+  <div class="thm-body"><p>Let \(J'(X)\) be a cofinal subset of \(J(X)\). One has
+\[
+LF(X) = \varinjlim_{J'(X)} \mathrm{Hom}_{\widehat{C}}(\,\cdot\,, F) .
+\]
+In particular, if the topology of \(C\) is defined by a pretopology \(X \mapsto \mathrm{Cov}(X)\) (1.1.3), the
+functor \(L\) can be described by means of the covering families of \(\mathrm{Cov}(X)\) (I 2.12 and I 3.5). On
+making the formulas explicit one recovers the construction of [1].</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="II.3.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">3.4</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site. The inclusion functor \(i : \widetilde{C} \hookrightarrow \widehat{C}\)
+of sheaves into presheaves admits a left adjoint \(a\), left exact
+(I 2.3.2):
+\[
+\xymatrix{
+\widetilde{C} \ar@{^{(}-&gt;}@&lt;-0.7ex&gt;[r]_-{i} &amp; \widehat{C} \ar@&lt;-0.7ex&gt;[l]_-{a}
+}
+\]
+The functor \(i \circ a\) is canonically isomorphic to the functor \(L \circ L\) (cf. 3.0.5). For every
+presheaf \(F\) the adjunction morphism \(F \to i \circ a(F)\) is deduced, by the preceding
+isomorphism, from the morphism \(\ell(LF) \circ \ell(F) : F \longrightarrow L \circ L(F)\).</p></div>
+</div>
+<div class="thm thm-remark definition" id="II.3.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.5</span></div>
+  <div class="thm-body"><p>The sheaf \(aF\) is called the <em>sheaf associated to the presheaf
+\(F\)</em>.</p></div>
+</div>
+<p>Theorem 3.4 follows immediately from proposition 3.2.</p>
+<div class="thm thm-plain proposition" id="II.3.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.6</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site and \(\mathcal{V} \supset \mathcal{U}\) a universe. Denote by
+\(\widehat{C}_{\mathcal{U}}\) and \(\widetilde{C}_{\mathcal{U}}\) (resp. \(\widehat{C}_{\mathcal{V}}\) and \(\widetilde{C}_{\mathcal{V}}\)) the categories of \(\mathcal{U}\)-presheaves and of
+\(\mathcal{U}\)-sheaves (resp. of \(\mathcal{V}\)-presheaves and of \(\mathcal{V}\)-sheaves) and \(a_{\mathcal{U}} : \widehat{C}_{\mathcal{U}} \to \widetilde{C}_{\mathcal{U}}\)
+(resp. \(a_{\mathcal{V}} : \widehat{C}_{\mathcal{V}} \to \widetilde{C}_{\mathcal{V}}\)) the corresponding "associated sheaf" functors. The
+diagram
+\[
+\xymatrix{
+\widehat{C}_{\mathcal{U}} \ar[r]^-{a_{\mathcal{U}}} \ar@{^{(}-&gt;}[d] &amp; \widetilde{C}_{\mathcal{U}} \ar@{^{(}-&gt;}[d] \\
+\widehat{C}_{\mathcal{V}} \ar[r]^-{a_{\mathcal{V}}} &amp; \widetilde{C}_{\mathcal{V}}
+}
+\]
+where the vertical functors are the canonical inclusions, is commutative up to canonical
+isomorphism.</p></div>
+</div>
+<p>Proof. Follows from the construction of the functors \(a_{\mathcal{U}}\) and \(a_{\mathcal{V}}\) (3.4 and 3.0.5).</p>
+<nav class="pager"><span><a href="II-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#II-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 4. Algebraic structures in the category of schemes — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé I, 4. Algebraic structures in the category of schemes. We will allow ourselves, whenever there is no ambiguity, the following abuses of language: we will denote by T the object T \xrightarrow{f} S of \mathscr{C}_{/S},…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/I-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/I-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/I-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 4. Algebraic structures in the category of schemes — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé I, 4. Algebraic structures in the category of schemes. We will allow ourselves, whenever there is no ambiguity, the following abuses of language: we will denote by T the object T \xrightarrow{f} S of \mathscr{C}_{/S},…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/I-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 4. Algebraic structures in the category of schemes — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/I-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/I-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé I</nav>
+<main>
+<h2 id="I.4">4. Algebraic structures in the category of schemes</h2>
+<p>We will allow ourselves, whenever there is no ambiguity, the following abuses of
+language: we will denote by T the object \(T \xrightarrow{f} S\) of \(\mathscr{C}_{/S}\), the datum of \(f\)
+(the "structural morphism of T") being understood, and we will identify \(\mathscr{C}\) with a subcategory of \(\widehat{\mathscr{C}}\). In view of the compatibilities stated in the preceding sections, these identifications can be made without danger.
+We will moreover simplify the terminology on the following model: a (Sch)-group will also be called a <em>group scheme</em>, a \((\mathrm{Sch})_{/S}\)-group a <em>group scheme
+over S</em>, or an <em>S-group scheme</em>, or an <em>S-group</em>, or an <em>A-group</em> when S is the spectrum of
+the ring A.</p>
+<h3 id="I.4.1">4.1. Constant schemes.</h3>
+<p>The category of schemes satisfies the conditions required
+in <a class="ref" href="#I.1.8">1.8</a>. One can therefore define constant objects in it; for every set E, we have a
+scheme \(E_{\mathbb{Z}}\) and, for every scheme S, an S-scheme \(E_S = (E_{\mathbb{Z}})_S\). Recall that for
+every scheme T, \(\mathrm{Hom}(T, E_S)\) is the set of locally constant maps from
+the topological space T to E.
+The functor
+\[
+E \longmapsto E_S
+\]
+commutes with finite projective limits. In particular, if G is a group, \(G_S\) is an
+S-group scheme; if O is a ring, \(O_S\) is an S-ring scheme.</p>
+<h3 id="I.4.2">4.2. Affine S-groups.</h3>
+<p>Let us recall a certain number of facts about S-schemas
+affine over S (EGA II, §1). We say that the S-scheme T is <em>affine over S</em> if the inverse image
+of every affine open subset of S is affine. The \(\mathscr{O}_S\)-algebra \(f_*(\mathscr{O}_T)\), which we denote by
+\(\mathscr{A}(T)\), is then quasi-coherent (\(f\) denotes the structural morphism of T). Conversely, with every quasi-coherent \(\mathscr{O}_S\)-algebra \(\mathscr{A}\) one can associate an S-scheme
+affine over S, denoted \(\mathrm{Spec}\ \mathscr{A}\). These functors \(T \mapsto \mathscr{A}(T)\) and \(\mathscr{A} \mapsto \mathrm{Spec}\ \mathscr{A}\) are equivalences quasi-inverse to each other between the category of S-schemes affine over S and the category
+opposite to that of quasi-coherent \(\mathscr{O}_S\)-algebras.
+It follows that giving an algebraic structure on an S-scheme T affine over S is
+equivalent to giving the corresponding structure on \(\mathscr{A}(T)\) in the category opposite
+to that of quasi-coherent \(\mathscr{O}_S\)-algebras. In particular, if G is an S-group affine
+over S, \(\mathscr{A}(G)\) is equipped with a structure of augmented \(\mathscr{O}_S\)-bigebra, that is, we
+have two morphisms of \(\mathscr{O}_S\)-algebras
+\[
+\Delta : \mathscr{A}(G) \longrightarrow \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ , \qquad
+\varepsilon : \mathscr{A}(G) \longrightarrow \mathscr{O}_S,
+\]
+corresponding to the morphisms of S-schemes
+\[
+\pi : G \times G \longrightarrow G \ , \qquad e_G : S \longrightarrow G.
+\]
+The maps \(\Delta\) and \(\varepsilon\) satisfy the following conditions (which express that G is
+an S-monoid):</p>
+<p>(HA 1) \(\Delta\) is <em>co-associative</em>: the following diagram is commutative
+\[
+\xymatrix{
+&amp; \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ar[dr]^-{\mathrm{Id}\otimes\Delta} &amp; \\
+\mathscr{A}(G) \ar[ur]^-{\Delta} \ar[dr]_-{\Delta} &amp; &amp; \mathscr{A}(G)\otimes\mathscr{A}(G)\otimes\mathscr{A}(G) \\
+&amp; \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{A}(G) \ar[ur]_-{\Delta\otimes\mathrm{Id}} &amp;
+}
+\]</p>
+<p>(HA 2): \(\Delta\) is compatible with \(\varepsilon\): the two following composites are the identity
+\[
+\mathscr{A}(G) \xrightarrow{\ \Delta\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \mathrm{Id}\otimes\varepsilon\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{O}_S \xrightarrow{\ \sim\ } \mathscr{A}(G) \ ,
+\]
+\[
+\mathscr{A}(G) \xrightarrow{\ \Delta\ } \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \varepsilon\otimes\mathrm{Id}\ } \mathscr{O}_S\otimes_{\mathscr{O}_S}\mathscr{A}(G) \xrightarrow{\ \sim\ } \mathscr{A}(G).
+\]
+Let us take advantage of the occasion to note once more that it follows from the definition of an S-group structure that, in order to give such a structure on an
+S-scheme G affine over S, it is not necessary to verify anything whatsoever on \(\mathscr{A}(G)\),
+but simply to equip each \(G(S')\), for \(S'\) over S, with a group structure
+functorial in \(S'\). This remark applies <em>mutatis mutandis</em> to morphisms.</p>
+<h3 id="I.4.3">4.3. The groups \(\mathbb{G}_a\) and \(\mathbb{G}_m\). The ring \(\mathbb{O}\)</h3>
+<h4 id="I.4.3.1">4.3.1.</h4>
+<p>Let \(\mathbb{G}_a\) be the functor from \((\mathrm{Sch})^{\circ}\) to \((\mathrm{Ens})\) defined by
+\[
+\mathbb{G}_a(S) = \Gamma(S, \mathscr{O}_S)
+\]
+equipped with the (Sch)-group structure defined by the additive group structure of
+the ring \(\Gamma(S,\mathscr{O}_S)\). It is representable by an affine scheme which we will denote \(\mathbb{G}_a\), and
+which is therefore a group scheme
+\[
+\mathbb{G}_a = \mathrm{Spec}\ \mathbb{Z}[T].
+\]
+Indeed, \(\mathbb{G}_a(S) = \mathrm{Hom}(S,\mathbb{G}_a) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[T], \Gamma(S,\mathscr{O}_S)) \simeq \Gamma(S,\mathscr{O}_S)\).
+For every scheme S, we therefore have an S-group affine over S, \(\mathbb{G}_{a,S}\), which corresponds to the
+\(\mathscr{O}_S\)-bigebra \(\mathscr{O}_S[T]\), with the diagonal map and the augmentation defined by:
+\[
+\Delta(T) = T\otimes 1 + 1\otimes T \ , \qquad \varepsilon(T) = 0.
+\]</p>
+<h4 id="I.4.3.2">4.3.2.</h4>
+<p>Let \(\mathbb{G}_m\) be the functor from \((\mathrm{Sch})^{\circ}\) to \((\mathrm{Ens})\) defined by
+\[
+\mathbb{G}_m(S) = \Gamma(S,\mathscr{O}_S)^{\times},
+\]
+where \(\Gamma(S,\mathscr{O}_S)^{\times}\) denotes the multiplicative group of invertible elements of the ring
+\(\Gamma(S,\mathscr{O}_S)\), equipped with its natural (Sch)-group structure. It is representable by
+an affine scheme denoted \(\mathbb{G}_m\)
+\[
+\mathbb{G}_m = \mathrm{Spec}\ \mathbb{Z}[T, T^{-1}] = \mathrm{Spec}\ \mathbb{Z}[\mathbb{Z}],
+\]
+where \(\mathbb{Z}[\mathbb{Z}]\) denotes the algebra of the group \(\mathbb{Z}\) over the ring \(\mathbb{Z}\). Indeed,
+\[
+\mathbb{G}_m(S) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[T,T^{-1}], \Gamma(S,\mathscr{O}_S)) \simeq \Gamma(S,\mathscr{O}_S)^{\times}.
+\]
+For every scheme S, we therefore have an S-group affine over S, denoted \(\mathbb{G}_{m,S}\), which corresponds to
+the \(\mathscr{O}_S\)-algebra \(\mathscr{O}_S[\mathbb{Z}]\), with the diagonal map and the augmentation defined by:
+\[
+\Delta(x) = x\otimes x \ , \qquad \varepsilon(x) = 1, \qquad x \in \mathbb{Z}.
+\]</p>
+<h4 id="I.4.3.3">4.3.3.</h4>
+<p>Let \(\mathbb{O}\) be the functor \(\mathbb{G}_a\) equipped with its structure of (Sch)-ring. It is
+represented by the scheme \(\mathrm{Spec}\ \mathbb{Z}[T]\), which we will denote \(\mathbb{O}\) when we consider it as
+equipped with its structure of <em>ring scheme</em>.</p>
+<p>For every scheme S, we therefore have an S-ring affine over S, denoted \(\mathbb{O}_S\). (<em>Nota</em>: in EGA
+II 1.7.13, \(\mathbb{O}_S\) is denoted \(S[T]\)).</p>
+<h3 id="I.4.4">4.4. Diagonalizable groups</h3>
+<h4 id="I.4.4.1">4.4.1.</h4>
+<p>The construction of \(\mathbb{G}_m\) generalizes as follows: let M be a commutative
+group and \(M_S\) the S-group scheme associated with it by the procedure of <a class="ref" href="#I.4.1">4.1</a>.
+Consider the functor defined by
+\[
+\mathbf{D}(M)(S) = \mathrm{Hom}_{\mathrm{groups}}(M, \mathbb{G}_m(S)) \simeq \mathrm{Hom}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S}).
+\]
+It is a commutative \((\widehat{\mathrm{Sch}})\)-group which is representable by a <em>group scheme</em>
+which we will denote \(\mathbf{D}(M)\); by definition we will thus have:
+\[
+\mathbf{D}(M) \simeq \underline{\mathrm{Hom}}_{(\mathrm{Sch})\text{-Gr.}}(M_{\mathbb{Z}}, \mathbb{G}_m).
+\]</p>
+<p>Indeed, set
+\[
+\mathbf{D}(M) = \mathrm{Spec}\ \mathbb{Z}[M],
+\]
+where \(\mathbb{Z}[M]\) is the algebra of the group M over the ring \(\mathbb{Z}\); we have
+\[
+\mathbf{D}(M)(S) = \mathrm{Hom}_{\mathrm{Alg.}}(\mathbb{Z}[M], \Gamma(S,\mathscr{O}_S)) \simeq \mathrm{Hom}_{\mathrm{groups}}(M, \Gamma(S,\mathscr{O}_S)^{\times})
+\]
+by the very definition of the algebra \(\mathbb{Z}[M]\).</p>
+<h4 id="I.4.4.2">4.4.2.</h4>
+<p>For every scheme S we therefore have an S-group scheme affine over S
+\[
+\mathbf{D}_S(M) = \mathbf{D}(M)_S = \underline{\mathrm{Hom}}_{(\mathrm{Sch})\text{-Gr.}}(M_{\mathbb{Z}}, \mathbb{G}_m)_S = \underline{\mathrm{Hom}}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S}).
+\]
+It is associated with the \(\mathscr{O}_S\)-bigebra \(\mathscr{O}_S[M]\), equipped with the diagonal map and the augmentation defined by
+\[
+\Delta(x) = x\otimes x \quad \text{and} \quad \varepsilon(x) = 1, \qquad x \in M.
+\]</p>
+<h4 id="I.4.4.3">4.4.3.</h4>
+<p>If \(f : M \to N\) is a homomorphism of commutative groups, one defines
+in an obvious way a morphism of S-groups
+\[
+\mathbf{D}_S(f) : \mathbf{D}_S(N) \longrightarrow \mathbf{D}_S(M),
+\]
+whence a functor
+\[
+\mathbf{D}_S : M \longmapsto \mathbf{D}_S(M)
+\]
+from the category of <em>abelian groups</em> to the category of S-groups affine over S, which
+can also be defined as the composite of the functor \(M \mapsto M_S\) and the functor
+\(M_S \mapsto \underline{\mathrm{Hom}}_{S\text{-Gr.}}(M_S, \mathbb{G}_{m,S})\). This functor commutes with base extensions.
+An S-group isomorphic to a group of the form \(\mathbf{D}_S(M)\) is said to be <em>diagonalizable</em>.
+Note that the elements of M can be interpreted as certain characters of \(\mathbf{D}_S(M)\),
+that is, certain elements of \(\mathrm{Hom}_{S\text{-Gr.}}(\mathbf{D}_S(M), \mathbb{G}_{m,S})\). (<em>Confer</em> <a class="ref" href="#VIII">VIII</a> 1).</p>
+<h4 id="I.4.4.4">4.4.4.</h4>
+<p>Let us give some examples of diagonalizable groups. We have first
+\[
+\mathbf{D}(\mathbb{Z}) = \mathbb{G}_m \ , \qquad \mathbf{D}(\mathbb{Z}^r) = (\mathbb{G}_m)^r.
+\]
+We set
+\[
+\boldsymbol{\mu}_n = \mathbf{D}(\mathbb{Z}/n\mathbb{Z}),
+\]
+and call it the <em>group of n-th roots of unity</em>. Indeed, we have
+\[
+\boldsymbol{\mu}_n(S) = \mathrm{Hom}_{\mathrm{groups}}(\mathbb{Z}/n\mathbb{Z}, \Gamma(S,\mathscr{O}_S)^{\times}) = \{f \in \Gamma(S,\mathscr{O}_S), f^n = 1\}.
+\]
+The S-group \(\boldsymbol{\mu}_{n,S}\) corresponds to the \(\mathscr{O}_S\)-algebra \(\mathscr{O}_S[T]/(T^n - 1)\). Suppose in particular that S is the spectrum of a field k of characteristic \(p = n\). Setting \(T - 1 = s\), we find
+\[
+k[T]/(T^p - 1) = k[s]/(s^p),
+\]
+which shows that the topological space underlying \(\boldsymbol{\mu}_{p,k}\) is reduced to a point, the local ring of this point being the artinian k-algebra \(k[s]/(s^p)\). (In the same vein,
+let us point out that the S-schemes \(\mathbb{G}_{a,S}\), \(\mathbb{G}_{m,S}\), \(\mathbb{O}_S\) are smooth over S, that \(\mathbf{D}_S(M)\) is
+<em>flat</em> over S, and that it is formally smooth (resp. smooth) over S if and only if no
+residue characteristic of S divides the torsion of M (resp. and if moreover M is of
+finite type), cf. Exp. VIII, 2.1).</p>
+<h3 id="I.4.5">4.5. Other examples of groups.</h3>
+<p>The preceding procedure applies to the
+"classical groups" (\(\mathrm{GL}_n, \mathrm{Sp}_n, \mathrm{O}_n\dots\)). For example, one will define \(\mathbb{GL}_n\) as representing the functor \(\mathbf{GL}_n\) such that:
+\[
+\mathbf{GL}_n(S) = \mathrm{GL}(n, \Gamma(S,\mathscr{O}_S)) = \mathrm{Aut}_{\mathscr{O}_S}(\mathscr{O}_S^n).
+\]
+One can construct it, for example, as the open subscheme of \(\mathrm{Spec}\ \mathbb{Z}[T_{ij}]\ 0 \leqslant i,j \leqslant n\)
+defined by the function \(f = \det((T_{ij}))\), that is, \(\mathrm{Spec}\ \mathbb{Z}[T_{ij}, f^{-1}]\).</p>
+<h3 id="I.4.6">4.6. Module functors in the category of schemes.</h3>
+<p>We propose to associate with every \(\mathscr{O}_S\)-module on the scheme S an \(\mathbf{O}_S\)-module (where \(\mathbf{O}_S\) denotes the ring functor introduced in <a class="ref" href="#I.4.3.3">4.3.3</a>). This
+can be done in two different ways. Precisely:</p>
+<div class="thm thm-remark definition" id="I.4.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.6.1</span></div>
+  <div class="thm-body"><p>Let S be a scheme. For every \(\mathscr{O}_S\)-module \(\mathscr{F}\), we denote by \(\mathbf{V}(\mathscr{F})\) and
+\(\mathbf{W}(\mathscr{F})\) the functors on \((\mathrm{Sch})_{/S}\) defined by:
+\[
+\mathbf{V}(\mathscr{F})(S') = \mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'}, \mathscr{O}_{S'}) \ ,
+\]
+\[
+\mathbf{W}(\mathscr{F})(S') = \Gamma(S', \mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'})
+\]
+(where \(\mathscr{F} \otimes_{\mathscr{O}_S} \mathscr{O}_{S'}\) denotes the inverse image on \(S'\) of the \(\mathscr{O}_S\)-Module \(\mathscr{F}\)).
+Then \(\mathbf{V}(\mathscr{F})\) and \(\mathbf{W}(\mathscr{F})\) are equipped in an obvious way with a structure of \(\mathbf{O}_S\)-modules (recall that \(\mathbf{O}_S(S') = \Gamma(S',\mathscr{O}_{S'}) = \mathbf{W}(\mathscr{O}_S)(S')\)), in such a way that
+we have in fact defined two functors \(\mathbf{V}\) and \(\mathbf{W}\) from the category of \(\mathscr{O}_S\)-modules to the
+category of \(\mathbf{O}_S\)-modules, \(\mathbf{V}\) being contravariant and \(\mathbf{W}\) covariant.</p></div>
+</div>
+<p>In the rest of this section we restrict ourselves to the case where the \(\mathscr{O}_S\)-modules
+in question are quasi-coherent, that is, we consider \(\mathbf{V}\) and \(\mathbf{W}\) as
+functors from the category \((\mathscr{O}_S\text{-Mod.q.c.})\) of quasi-coherent \(\mathscr{O}_S\)-modules to the
+category of \(\mathbf{O}_S\)-modules
+\[
+\mathbf{V} : (\mathscr{O}_S\text{-Mod.q.c.})^{\circ} \longrightarrow (\mathbf{O}_S\text{-Mod.}), \qquad
+\mathbf{W} : (\mathscr{O}_S\text{-Mod.q.c.}) \longrightarrow (\mathbf{O}_S\text{-Mod.}).
+\]
+(<em>Nota</em>: the reader will note that, in the sequel, all the propositions which involve
+only the functor \(\mathbf{W}\) are valid without this restriction).</p>
+<div class="thm thm-plain proposition" id="I.4.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.2</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p><em>The functors \(\mathbf{V}\) and \(\mathbf{W}\) commute with base extension</em>: if \(S'\) is over S and \(\mathscr{F}\) is a quasi-coherent \(\mathscr{O}_S\)-Module, we have
+\[
+\mathbf{V}(\mathscr{F} \otimes \mathscr{O}_{S'}) \simeq \mathbf{V}(\mathscr{F})_{S'} \ , \qquad \mathbf{W}(\mathscr{F} \otimes \mathscr{O}_{S'}) \simeq \mathbf{W}(\mathscr{F})_{S'}.
+\]</p></li>
+  <li><span class="item-label">(ii)</span> <p><em>The functors \(\mathbf{V}\) and \(\mathbf{W}\) are fully faithful</em>: the canonical maps
+\[
+\mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}') \longrightarrow \mathrm{Hom}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F}))
+\]
+\[
+\mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}') \longrightarrow \mathrm{Hom}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))
+\]
+are bijective.</p></li>
+  <li><span class="item-label">(iii)</span> <p><em>The functors \(\mathbf{V}\) and \(\mathbf{W}\) are additive</em>:
+\[
+\mathbf{V}(\mathscr{F}\oplus\mathscr{F}') \simeq \mathbf{V}(\mathscr{F}) \underset{S}{\times} \mathbf{V}(\mathscr{F}') \ , \qquad \mathbf{W}(\mathscr{F}\oplus\mathscr{F}') \simeq \mathbf{W}(\mathscr{F}) \underset{S}{\times} \mathbf{W}(\mathscr{F}').
+\]</p></li>
+  </ol>
+  <p>Parts (i) and (iii) are obvious from the definitions. For (ii), one takes for \(S'\)
+open subsets of S. We leave the proof to the reader (for \(\mathbf{V}\), use EGA
+II, 1.7.14).</p>
+  </div>
+</div>
+<h4 id="I.4.6.3">4.6.3.</h4>
+<p>We have canonical morphisms in \((\mathbf{O}_S\text{-Mod.})\):
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')) \longrightarrow \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}')),
+\]
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')) \longrightarrow \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F})).
+\]
+This follows immediately from (i) and (ii).
+Let us now consider \(\mathbf{W}(\mathscr{F})\) and \(\mathbf{V}(\mathscr{F})\) as functors over S. It is
+known (EGA II, 1.7.8) that \(\mathbf{V}(\mathscr{F})\) is representable by an S-scheme affine over S, which
+is denoted \(\mathbb{V}(\mathscr{F})\) and called the <em>vector bundle</em> defined by \(\mathscr{F}\),
+\[
+\mathbb{V}(\mathscr{F}) = \mathrm{Spec}\ \mathscr{S}(\mathscr{F}),
+\]
+where \(\mathscr{S}(\mathscr{F})\) denotes the symmetric algebra of the \(\mathscr{O}_S\)-module \(\mathscr{F}\).</p>
+<div class="thm thm-plain proposition" id="I.4.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.4</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{F}\) and \(\mathscr{F}'\) be two quasi-coherent \(\mathscr{O}_S\)-modules, \(\mathscr{A}\) a quasi-coherent \(\mathscr{O}_S\)-algebra. We have a functorial isomorphism:
+\[
+\mathrm{Hom}_S(\mathrm{Spec}\ \mathscr{A}, \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F}, \mathscr{A} \otimes_{\mathscr{O}_S} \mathscr{F}').
+\]</p></div>
+</div>
+<p>Indeed, if we write \(S' = \mathrm{Spec}\ \mathscr{A}\), the left-hand side is canonically isomorphic to \(\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathbf{W}(\mathscr{F})_{S'}, \mathbf{W}(\mathscr{F}')_{S'})\), that is, by definition, to
+\[
+\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathbf{W}(\mathscr{F}\otimes\mathscr{O}_{S'}), \mathbf{W}(\mathscr{F}'\otimes\mathscr{O}_{S'}))
+\]
+(cf. 4.6.2 (i)), which by 4.6.2 (ii) can also be written
+\[
+\mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F}\otimes\mathscr{O}_{S'}, \mathscr{F}'\otimes\mathscr{O}_{S'}) = \mathrm{Hom}_{\mathscr{O}_S}(\mathscr{F}, f_*(f^*(\mathscr{F}'))),
+\]
+where \(f : S' \to S\) denotes the structural morphism. But, by EGA II, 1.4.7, we have
+\(f_*(f^*(\mathscr{F}')) \simeq \mathscr{F}'\otimes\mathscr{A}\), which completes the proof.</p>
+<div class="thm thm-plain corollaire" id="I.4.6.4.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>We have a canonical isomorphism
+\[
+\mathbf{W}(\mathscr{A}\otimes\mathscr{F}) \simeq \underline{\mathrm{Hom}}_S(\mathrm{Spec}\ \mathscr{A}, \mathbf{W}(\mathscr{F})).
+\]
+Indeed, one takes \(\mathscr{F} = \mathscr{O}_S\) in the preceding formula; then one lets S vary.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.4.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.5</span></div>
+  <div class="thm-body"><p>If \(\mathscr{F}\) and \(\mathscr{F}'\) are two locally free \(\mathscr{O}_S\)-modules of finite type,
+the morphisms of 4.6.3 are isomorphisms.</p>
+  <p>Indeed, for every \(S' \to S\), we have
+\[
+\mathbf{W}(\mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}'))(S') = \Gamma(S', \mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{F}')\otimes\mathscr{O}_{S'}) = \mathrm{Hom}_{\mathscr{O}_{S'}}(\mathscr{F}\otimes\mathscr{O}_{S'}, \mathscr{F}'\otimes\mathscr{O}_{S'}).
+\]
+But the right-hand side is indeed isomorphic to \(\underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{W}(\mathscr{F}'))(S')\) and to
+\(\underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}'),\mathbf{V}(\mathscr{F}))(S')\), by 4.6.2 (i) and (ii).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="I.4.6.5.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.5.1</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{F}\) be a locally free \(\mathscr{O}_S\)-module of finite type. Set
+\(\mathscr{F}^{\vee} = \mathscr{H}om_{\mathscr{O}_S}(\mathscr{F},\mathscr{O}_S)\). We have canonical isomorphisms:
+\[
+\mathbf{W}(\mathscr{F}^{\vee}) \simeq \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}),\mathbf{O}_S) \simeq \mathbf{V}(\mathscr{F}) \ ,
+\]
+\[
+\mathbf{V}(\mathscr{F}^{\vee}) \simeq \underline{\mathrm{Hom}}_{\mathbf{O}_S}(\mathbf{V}(\mathscr{F}),\mathbf{O}_S) \simeq \mathbf{W}(\mathscr{F}).
+\]</p></div>
+</div>
+<p>Finally, we have the following proposition:</p>
+<div class="thm thm-plain proposition" id="I.4.6.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.6</span></div>
+  <div class="thm-body"><p>Let \(f : \mathscr{F} \to \mathscr{F}'\) be a morphism of locally free \(\mathscr{O}_S\)-modules
+of finite rank. For \(\mathbf{W}(f) : \mathbf{W}(\mathscr{F}) \to \mathbf{W}(\mathscr{F}')\) to be a monomorphism, it is necessary and
+sufficient that \(f\) identify \(\mathscr{F}\) locally with a direct factor of \(\mathscr{F}'\).</p>
+  <p>The direct assertion is essentially contained in (EGA 0.5.5.5). The converse
+assertion is practically obvious.</p></div>
+</div>
+<h3 id="I.4.7">4.7. The category of G-\(\mathscr{O}_S\)-modules.</h3>
+<p>Let G be an S-group affine over S and \(\mathscr{F}\)
+a quasi-coherent \(\mathscr{O}_S\)-Module; then \(\mathbf{W}(\mathscr{F})\) is equipped with a structure of \(\mathbf{O}_S\)-module.</p>
+<div class="thm thm-remark definition" id="I.4.7.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.7.1</span></div>
+  <div class="thm-body"><p>A structure of <em>G-\(\mathscr{O}_S\)-module</em> on \(\mathscr{F}\) is a structure of
+\(h_G\text{-}\mathbf{O}_S\)-module on \(\mathbf{W}(\mathscr{F})\). (cf. <a class="ref" href="#I.3.2">3.2</a>).</p></div>
+</div>
+<p>A morphism of G-\(\mathscr{O}_S\)-Modules is by definition a morphism of the associated \(h_G\text{-}\mathbf{O}_S\)-modules. We can therefore say that we have constructed the category \((G\text{-}\mathscr{O}_S\text{-Mod.})\)
+just defined by the cartesian square:
+\[
+\xymatrix{
+(G\text{-}\mathscr{O}_S\text{-Mod.}) \ar[r] \ar[d] &amp; (h_G\text{-}\mathbf{O}_S\text{-Mod.}) \ar[d] \\
+\mathscr{O}_S\text{-Mod.} \ar[r]_-{\mathbf{W}} &amp; \mathbf{O}_S\text{-Mod.}
+}
+\]
+The category \((G\text{-}\mathscr{O}_S\text{-Mod.})\) is abelian.</p>
+<p></p>
+<h4 id="I.4.7.2h">4.7.2.</h4>
+<p>To give a structure of G-\(\mathscr{O}_S\)-Module on \(\mathscr{F}\) is thus (by <a class="ref" href="#I.3.2">3.2</a>) to
+give a morphism of \((\mathrm{Sch})_{/S}\)-groups
+\[
+h_G \longrightarrow \underline{\mathrm{Aut}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F})).
+\]
+By virtue of <a class="ref" href="#I.4.6.4">4.6.4</a>, the datum of a morphism of S-functors
+\[
+\rho : h_G \longrightarrow \underline{\mathrm{End}}_{\mathbf{O}_S}(\mathbf{W}(\mathscr{F}))
+\]
+is equivalent to that of a morphism of \(\mathscr{O}_S\)-Modules
+\[
+\mu : \mathscr{F} \longrightarrow \mathscr{A}(G) \otimes_{\mathscr{O}_S} \mathscr{F}.
+\]
+To say that \(\rho\) is a morphism of \((\mathrm{Sch})_{/S}\)-groups is then equivalent to saying that \(\mu\) satisfies
+the following axioms:</p>
+<p>(CM 1) the following diagram is commutative
+\[
+\xymatrix{
+\mathscr{F} \ar[r]^-{\mu} \ar[d]_-{\mu} &amp; \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G) \ar[d]^-{\mathrm{Id}\otimes\Delta} \\
+\mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G) \ar[r]_-{\mu\otimes\mathrm{Id}} &amp; \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{A}(G)
+}
+\]</p>
+<p>(CM 2) the composite
+\[
+\mathscr{F} \xrightarrow{\ \mu\ } \mathscr{F}\otimes\mathscr{A}(G) \xrightarrow{\ \mathrm{Id}\otimes\varepsilon\ } \mathscr{F}\otimes\mathscr{O}_S \longrightarrow \mathscr{F}
+\]
+is the identity.
+These axioms (CM 1) and (CM 2) are those of the structure of <em>comodule</em> over the bigebra
+\(\mathscr{A}(G)\). In summary:</p>
+<div class="thm thm-plain proposition" id="I.4.7.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.2</span></div>
+  <div class="thm-body"><p>The preceding construction yields an equivalence of the category
+of quasi-coherent G-\(\mathscr{O}_S\)-modules (resp. G-\(\mathscr{O}_S\)-modules) with the category of
+quasi-coherent comodules (resp. comodules) over the \(\mathscr{O}_S\)-bigebra \(\mathscr{A}(G)\).</p></div>
+</div>
+<h4 id="I.4.7.3h">4.7.3.</h4>
+<p>Suppose now that G is a <em>diagonalizable group</em>, that is,
+that \(\mathscr{A}(G)\) is the algebra of a commutative group M over the sheaf of rings \(\mathscr{O}_S\). If
+\(\mathscr{F}\) is an \(\mathscr{O}_S\)-module, we have
+\[
+\mathscr{F} \otimes \mathscr{A}(G) = \coprod_{m\in M} \mathscr{F} \otimes m\mathscr{O}_S.
+\]
+Giving a morphism of \(\mathscr{O}_S\)-modules
+\[
+\mu : \mathscr{F} \longrightarrow \mathscr{F} \otimes \mathscr{A}(G)
+\]
+is therefore equivalent to giving \(\mathscr{O}_S\)-endomorphisms \((\mu_m)_{m\in M}\) of \(\mathscr{F}\), such that
+for every section \(x\) of \(\mathscr{F}\) over an open subset of S, \((\mu_m(x))\) is a section of the direct
+sum \(\coprod_{m\in M} \mathscr{F}\) (this means that on every sufficiently small open subset, only
+finitely many of the restrictions of the \(\mu_m(x)\) are non-zero).</p>
+<p>For \(\mu\) defined by
+\[
+\mu(x) = \sum_{m\in M} \mu_m(x) \otimes m
+\]
+to satisfy (CM 1) (resp. (CM 2)), it is necessary and sufficient that we have
+\[
+\mu_m \circ \mu_{m'} = \delta_{mm'}\mu_m, \qquad \Big(\text{resp.} \sum_{m\in M} \mu_m = \mathrm{Id}_{\mathscr{F}}\Big),
+\]
+which means that the \(\mu_m\) are pairwise orthogonal projectors with sum
+the identity. We have thus proved:</p>
+<div class="thm thm-plain proposition" id="I.4.7.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.3</span></div>
+  <div class="thm-body"><p>If \(G = \mathbf{D}_S(M)\) is a diagonalizable S-group, the category of
+quasi-coherent G-\(\mathscr{O}_S\)-modules (resp. of G-\(\mathscr{O}_S\)-modules) is equivalent to the category
+of quasi-coherent \(\mathscr{O}_S\)-Modules (resp. of \(\mathscr{O}_S\)-modules) <em>graded of type M</em>.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="I.4.7.3.rem">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>If \(\mathscr{F}\) is equipped with a structure of \(\mathscr{O}_S\)-algebra preserved by the operations of G, then the grading of G is an algebra grading. More precisely:
+The functor \(\mathscr{A} \mapsto \mathrm{Spec}\ \mathscr{A}\) induces an equivalence between the category of quasi-coherent \(\mathscr{O}_S\)-algebras graded of type M and the category opposite to that of S-schemes affine over S with S-group scheme of operators \(G = \mathbf{D}_S(M)\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.4.7.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.4</span></div>
+  <div class="thm-body"><p>Let G be a diagonalizable S-group. If \(0 \to \mathscr{F}_1 \to \mathscr{F}_2 \to \mathscr{F}_3 \to 0\)
+is an exact sequence of quasi-coherent G-\(\mathscr{O}_S\)-modules which splits as a sequence of
+\(\mathscr{O}_S\)-modules, then it also splits as a sequence of G-\(\mathscr{O}_S\)-modules.</p>
+  <p>Indeed, each of the \(\mathscr{F}_i\) is graded by \((\mathscr{F}_i)_m\), and for each \(m \in M\) the sequence
+\[
+0 \longrightarrow (\mathscr{F}_1)_m \longrightarrow (\mathscr{F}_2)_m \longrightarrow (\mathscr{F}_3)_m \longrightarrow 0
+\]
+of \(\mathscr{O}_S\)-modules is split. The preceding proposition then implies the result.</p></div>
+</div>
+<nav class="pager"><span><a href="I-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#I-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

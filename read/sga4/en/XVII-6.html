@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XVII · 6. The functor f_!. — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XVII, 6. The functor f_!.. We propose to give a direct construction of the functor f_! of 5.1.11. We shall then use this construction to define the &quot;trace morphism&quot; (6.2.3) for flat…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/XVII-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XVII-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XVII-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XVII-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XVII · 6. The functor f_!. — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XVII, 6. The functor f_!.. We propose to give a direct construction of the functor f_! of 5.1.11. We shall then use this construction to define the &quot;trace morphism&quot; (6.2.3) for flat…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/XVII-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XVII · 6. The functor f_!. — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/XVII-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"P. Deligne (∗) Appendice de B. Saint-Donat","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/XVII-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé XVII</nav>
+<main>
+<h2 id="XVII.6">6. The functor \(f_!\).</h2>
+<p>We propose to give a direct construction of the functor \(f_!\) of 5.1.11. We shall then use this construction to define the "trace morphism" (6.2.3) for flat quasi-finite morphisms of finite presentation.</p>
+<h3 id="XVII.6.1">6.1. New construction of the functor \(f_!\).</h3>
+<p>Let \(f : X \longrightarrow S\) be a morphism locally of finite type. A subset \(P\) of \(X\) is said to be <u>proper over</u> \(S\) if it is the image of a subscheme of \(X\) proper over \(S\).</p>
+<div class="thm thm-plain proposition" id="XVII.6.1.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.1.1</span></div>
+  <div class="thm-body">
+  <p><u>Let</u> \(f : X \longrightarrow S\) <u>be a morphism locally of finite type and quasi-separated.</u></p>
+  <p>(i) <u>A subset of</u> \(X\) <u>proper over</u> \(S\) <u>is locally closed, and is closed if</u> \(f\) <u>is separated.</u></p>
+  <p>(ii) <u>If</u> \(f\) <u>is separated, the union of two subsets of</u> \(X\) <u>proper over</u> \(S\) <u>is proper over</u> \(S\).</p>
+  <p>(iii) <u>For every</u> \(S\)-<u>scheme</u> \(U\), <u>denote by</u> \(\varphi_X(U)\) <u>the set of subsets of</u> \(U \times_S X\) <u>proper over</u> \(U\). <u>The functor</u> \(\varphi_X\) <u>is a sheaf for the fpqc topology. If</u> \(f\) <u>is separated,</u> \(\varphi\) <u>is a sheaf of filtered ordered sets for the inclusion relation.</u></p>
+  </div>
+</div>
+<p>Assertions (i) and (ii) are trivial, and the second assertion of (iii) follows from (ii). The functor \(U \longmapsto \mathfrak{P}(U \times_S X)\) is a sheaf for every topology for which the coverings are surjective. It follows from EGA IV 2.3.14 and EGA IV 2.7.1 (vii) that \(\varphi_X\) is a subsheaf of it.</p>
+<p>If \(\mathfrak{F}\) is an étale sheaf of pointed sets on a scheme \(X\), recall (IV 8.5.2) that the support of a section \(s\) of \(\mathfrak{F}\) is the complement of the largest open subset where \(s = 0\), \(0\) denoting the marked section.</p>
+<div class="thm thm-remark definition" id="XVII.6.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1.2</span></div>
+  <div class="thm-body"><p><u>Let</u> \(f : X \longrightarrow S\) <u>be a morphism locally of finite type and separated, and</u> \(\mathfrak{F}\) <u>a sheaf of pointed sets on</u> \(X\). <u>We denote by</u> \(f_! \mathfrak{F}\) <u>the subsheaf of</u> \(f_* \mathfrak{F}\) <u>whose sections over</u> \(U\) (<u>étale over</u> \(S\)) <u>are the sections of</u> \(\mathfrak{F}\) <u>over</u> \(U \times_S X\) <u>with support proper over</u> \(U\).</p></div>
+</div>
+<p>It follows from 6.1.1 that \(f_! \mathfrak{F}\) is indeed a sheaf.</p>
+<p>One easily verifies that:</p>
+<div class="thm thm-plain lemma" id="XVII.6.1.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.1.3</span></div>
+  <div class="thm-body"><p><u>If</u> \(f\) <u>is the composite</u> \(g h\) <u>of two separated morphisms locally of finite type, there exists one and only one functor isomorphism</u> \(f_! \xrightarrow{\;\sim\;} g_! h_!\) <u>making the diagram commutative</u></p></div>
+</div>
+<p>
+
+\[\xymatrix@C=2.4em@R=2.4em{
+f_! \ar[r]^-{\sim} \ar[d] &amp; g_! h_! \ar[d] \\
+f_* \ar@{=}[r] &amp; g_* h_*
+}\]
+
+</p>
+<p>If \(f\) is an open immersion (resp. a proper morphism), the functor \(f_!\) is the extension-by-zero functor (resp. the functor \(f_*\)). By 6.1.3, the definitions 6.1.2 and 5.1.11 therefore coincide in their common domain of validity.</p>
+<p>The properties of the functor \(f_!\) verified in § 5 remain valid in the more general case 6.1.2.</p>
+<div class="thm thm-plain proposition" id="XVII.6.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.1.4</span></div>
+  <div class="thm-body">
+  <p><u>Let</u> \(f : X \longrightarrow S\) <u>be a separated morphism locally of finite type.</u></p>
+  <p>(i) <u>The functor</u> \(f_!\) <u>is left exact</u> (i.e. <u>commutes with finite projective limits</u>) <u>and commutes with filtered inductive limits.</u></p>
+  <p>(ii) <u>If</u> \(f\) <u>is quasi-finite, the functor</u> \(f_!\) <u>is an exact functor from the category of abelian sheaves on</u> \(X\) <u>to that of abelian sheaves on</u> \(S\).</p>
+  <p>(iii) <u>For every cartesian diagram</u></p>
+  <p>\[\xymatrix@C=2.4em@R=2em{
+  X' \ar[r]^{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\
+  S' \ar[r]_{g} &amp; S
+  }\]</p>
+  <p><u>there exists a base-change isomorphism making the diagram commutative</u></p>
+  <p>\[\xymatrix@C=2.4em@R=2.4em{
+  g^*f_! \ar@{=}[r] \ar[d] &amp; f'_! g'^* \ar[d] \\
+  g^*f_* \ar[r] &amp; f'_* g'^*
+  }\]</p>
+  <p><u>in which the second horizontal arrow is the base-change arrow</u> XII 4.1.</p>
+  </div>
+</div>
+<p><u>Proof.</u> For every \(U \in \operatorname{Ob} S_{\mathrm{ét}}\), we have</p>
+<p>
+
+\[f_! \mathfrak{F}(U) = \varinjlim_{P \in \varphi(U)} \Gamma_P(\mathfrak{F}) \, ,\]
+
+</p>
+<p>and for \(U\) quasi-compact quasi-separated, the functor \(\mathfrak{F} \longmapsto f_! \mathfrak{F}(U)\) commutes with finite projective limits and with filtered inductive limits, being a filtered inductive limit (6.1.1) (iii) of functors having these properties.</p>
+<p>This proves (i). Assertion (ii) follows immediately from (iii) (take as base changes the geometric points of \(S\)).</p>
+<p>Assertion (iii) is local in nature on \(S\), which we may assume to be affine. Let \(I\) be the filtered ordered set of open subsets of \(X\) of finite type over \(S\). If \(U \xrightarrow{\;j\;} X\) is an open subset of \(X\), \((fj)_!(\mathfrak{F}|U) = f_!(j_!(\mathfrak{F}|U))\) maps into \(f_!(\mathfrak{F})\). Moreover</p>
+<p>
+
+\[f_!(\mathfrak{F}) = \varinjlim_{U \in I} (fj)_!(\mathfrak{F}|U) \, .\]
+
+</p>
+<p>This allows us to assume \(X\) of finite type over \(S\) and to apply Chow's lemma (EGA II 2nd ed.  ) to find a projective surjective morphism \(p^0 : X^0 \longrightarrow X\) such that \(f p^0\) is compactifiable. Let \(X^1 = X^0 \times_X X^0\) and \(p^1\) the natural arrow from \(X^1\) to \(X\). The sequence</p>
+<p>
+
+\[0 \longrightarrow \mathfrak{F} \longrightarrow p^0_* p^{0*}\mathfrak{F} \rightrightarrows p^1_* p^{1*}\mathfrak{F}\]
+
+</p>
+<p>is exact (VII 9.2).</p>
+<p>Taking into account the functoriality of the base-change arrow, and (i), it suffices to verify (iii) for the sheaves \(p^0_* p^{0*}\mathfrak{F}\) and \(p^1_* p^{1*}\mathfrak{F}\). By the change of notation (\(p^1 \longmapsto p^0\)) we thus reduce to assuming \(\mathfrak{F}\) of the form \(p^0_* \mathfrak{G}\). Assertion (iii) for the pair \((f, p^0_* \mathfrak{G})\) is equivalent to assertion (iii) for the pairs \((p^0, \mathfrak{G})\) and \((f p^0, \mathfrak{G})\). We conclude by 5.2.7 (i), applicable since \(p^0\) and \(fp^0\) are compactifiable.</p>
+<div class="thm thm-remark remark" id="XVII.6.1.6">
+  <div class="thm-head"><span class="thm-name">Counterexample</span> <span class="thm-num">6.1.6</span></div>
+  <div class="thm-body"><p><u>The functor</u> \(Rf_!\) <u>does not in general coincide with the derived functor of the functor</u> \(f_!\).</p></div>
+</div>
+<p>If \(X\) is affine over an algebraically closed field \(k\), we indeed have</p>
+<p>
+
+\[f_! \mathfrak{F} = \sum_{x \in X(k)} H^0_x(\mathfrak{F}) \, ,\]
+
+</p>
+<p>and the \(i^{\text{th}}\) derived functor of \(f_!\) therefore equals, at \(\mathfrak{F}\),</p>
+<p>
+
+\[\sum_{x \in X(k)} H^i_x(\mathfrak{F}) \, .\]
+
+</p>
+<p>On the other hand, if \(X\) is smooth and irreducible, and of dimension 1,</p>
+<p>
+
+\[H^2_c(X, \mu_{\ell^n}) \simeq \mathbb{Z}/\ell^n\]
+
+</p>
+<p>for \(\ell\) prime to the characteristic of \(k\).</p>
+<h3 id="XVII.6.2">6.2. The trace morphism in relative dimension 0.</h3>
+<p>The main result of this n° is Theorem 6.2.3. The reader is advised not to read the technical preliminaries 6.2.1, 6.2.2. These allow one, in the proof of 6.2.3, to consider only finite morphisms \(f\), a reduction which, via EGA IV 18.12, is in any case fairly obvious.</p>
+<p><strong>6.2.1.</strong> Let \(f : X \longrightarrow S\) be a <u>quasi-finite separated</u> morphism. For every \(U \in \operatorname{Ob} S_{\mathrm{ét}}\), denote by \(\psi_f(U)\) the category of pairs consisting of a finite pointed set \(I\), with marked point denoted \(0\), and a decomposition of \(f^*U\) into open and closed subsets \(f^*U = \coprod_{i \in I} V_i\), with \(V_i\) finite over \(U\) for \(i \neq 0\). A morphism from \(\varphi = (V_i)_{i \in I}\) to \(\varphi' = (V'_i)_{i \in I'}\) is a morphism \(\sigma\) from \(I'\) to \(I\) such that for \(i \in I\), we have \(V_i = \bigcup_{j \in \sigma^{-1}(i)} V'_j\). We say that \(\varphi'\) <u>refines</u> \(\varphi\) if there exists a morphism from \(\varphi\) to \(\varphi'\).</p>
+<p>Let \(\mathfrak{F}\) be a sheaf of abelian groups on \(S\), \(U \in \operatorname{Ob} S_{\mathrm{ét}}\), \(\varphi = (V_i)_{i \in I} \in \operatorname{Ob} \psi_f(U)\), \(I^* = I \setminus \{0\}\), and \(f_i\) the projection of \(V_i\) onto \(U\). We have</p>
+<p>
+
+\[f_! f^* \mathfrak{F}|U = f_{0!} f_0^*(\mathfrak{F}|U) \oplus \bigoplus_{i \neq 0} f_{i*} f_i^*(\mathfrak{F}|U) \, ,\]
+
+</p>
+<p>whence a composite arrow</p>
+<p>
+
+\[(6.2.1.1) \qquad \tau_\varphi : \mathfrak{F}^{I^*}|U \longrightarrow \bigoplus_{i \neq 0} f_{i*} f_i^*(\mathfrak{F}|U) \longrightarrow f_! f^* \mathfrak{F}|U \, .\]
+
+</p>
+<p>If \(\sigma : I \longrightarrow J\) is a morphism of pointed sets, we denote by \(t_\sigma : \mathfrak{F}^{J^*} \longrightarrow \mathfrak{F}^{I^*}\) the arrow with coordinates \(t_\sigma^i = \operatorname{Id}\) if \(\sigma(i) = j\), and \(t_\sigma^i = 0\) if \(\sigma(i) \neq j\). If \(\sigma : I' \longrightarrow I\) is a morphism from \(\varphi\) to \(\varphi'\), the diagram</p>
+<p>
+
+\[(6.2.1.2) \qquad \xymatrix@C=3em@R=2.5em{
+\mathfrak{F}^{I^*}|U \ar[rr]^{t_\sigma} \ar[dr]_{\tau_\varphi} &amp; &amp; \mathfrak{F}^{I'^*}|U \ar[dl]^{\tau_{\varphi'}} \\
+&amp; f_! f^* \mathfrak{F}|U &amp;
+}\]
+
+</p>
+<p>is commutative. Moreover, \(t_{(\sigma\rho)} = t_\rho t_\sigma\). The \(\psi_f(U)\) form a fibred category \(\psi_f\) over \(S_{\mathrm{ét}}\); the preceding constructions commute with localization and hence define an \(S_{\mathrm{ét}}\)-functor \(\varphi = (V_i)_{i \in I} \in \psi_f(U) \longmapsto \mathfrak{F}^{I^*}|U\) from \(\psi\) to the \(S_{\mathrm{ét}}\)-category of sheaves on étale open subsets of \(S\), and a functor morphism \(\tau_\varphi : \mathfrak{F}^{I^*}|U \longrightarrow f_! f^*\mathfrak{F}|U\).</p>
+<div class="thm thm-plain proposition" id="XVII.6.2.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2.2</span></div>
+  <div class="thm-body">
+  <p>(i) <u>The category</u> \(\psi_f\) <u>is locally filtered on the right</u> (IV 14  ) <u>over</u> \(S_{\mathrm{ét}}\).</p>
+  <p>(ii) <u>The arrows</u> (6.2.1.1) <u>define an isomorphism</u></p>
+  <p>\[\tau : \varinjlim_{\varphi = (V_i)_{i \in I} \in \psi_f(U)} \mathfrak{F}^{I^*}|U \xrightarrow{\;\sim\;} f_! f^*\mathfrak{F} \, .\]</p>
+  </div>
+</div>
+<p>If \(S\) is strictly local with closed point \(s\), the \(S\)-scheme \(X\) admits a decomposition \(\varphi \in \psi_f(S)\) into open and closed subsets \(X = \coprod_{i \in I} X_i\) indexed by a pointed set \(I\) such that the fibre of \(X_0\) at \(s\) is empty, the \(X_i\) (\(i \neq 0\)) are finite over \(S\) and the fibre of \(X_i\) (\(i \neq 0\)) at \(s\) is reduced to a single point (EGA IV 18.12.1). Such a decomposition is a final object of \(\psi(S)\). Moreover, by 6.1.4 (iii) (or because it is obvious) the fibre at \(s\) of the arrow \(\tau_\varphi\) (6.2.1.1) is an isomorphism.</p>
+<p>In the general case, let \(x\) be a geometric point of \(S\) and \(\psi_x\) the fibre of \(\psi_f\) at \(x\),</p>
+<p>
+
+\[\psi_x = \varinjlim_{U(x)} \psi_f(U) \, ,\]
+
+</p>
+<p>for \(U\) an étale neighbourhood of \(x\). Let \(S_x\) be the strict localization of \(S\) at \(x\), \(X_x = X \times_S S_x\) and \(f_x : X_x \longrightarrow S_x\). The sorites of passage to the limit show that the category \(\psi_x\) is equivalent to the category \(\psi_{f_x}(S_x)\), hence filtered on the right. It follows that \(\psi\) is locally filtered on the right. Moreover, the fibre at \(x\) of \(\tau\) is identified with the arrow</p>
+<p>
+
+\[\tau_x : \varinjlim_{\psi_x} \mathfrak{F}^{I_x}_x \longrightarrow (f_! f^*\mathfrak{F})_x\]
+
+</p>
+<p>and, by what precedes, this arrow is an isomorphism.</p>
+<div class="thm thm-plain theorem" id="XVII.6.2.3">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">6.2.3</span></div>
+  <div class="thm-body">
+  <p><u>One can, in one and only one way, define, for every morphism</u> \(f : X \longrightarrow S\), <u>separated, flat of finite presentation and quasi-finite, and every abelian sheaf</u> \(\mathfrak{F}\) <u>on</u> \(S\), <u>a trace morphism</u></p>
+  <p>\[\operatorname{Tr}_f : f_! f^*\mathfrak{F} \longrightarrow \mathfrak{F}\]</p>
+  <p><u>such that the following conditions are satisfied:</u></p>
+  <p>(Var 1) \(\operatorname{Tr}_f\) <u>is functorial in</u> \(\mathfrak{F}\).</p>
+  <p>(Var 2) \(\operatorname{Tr}_f\) <u>is compatible with every base change, i.e. for every cartesian diagram</u></p>
+  <p>\[\xymatrix@C=2.4em@R=2em{
+  X' \ar[r]^{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\
+  S' \ar[r]_{g} &amp; S
+  }\]</p>
+  <p><u>the following diagram of functors is commutative:</u></p>
+  <p>\[\xymatrix@C=2.4em@R=3em{
+  f'_! f'^* g^* \ar@{=}[r] \ar[d]_{\operatorname{Tr}_{f'} * g^*} &amp; f'_! g'^* f^* \ar@{=}[r] &amp; g^* f_! f^* \ar[d]^{g^* * \operatorname{Tr}_f} \\
+  g^* \ar@{=}[rr] &amp; &amp; g^*
+  }\]</p>
+  <p>(Var 3) \(\operatorname{Tr}_f\) <u>is compatible with composition, i.e. if</u> \(f\) <u>is the composite</u> \(f = gh\) <u>of two separated, flat, finite-presentation and quasi-finite morphisms, the following diagram is commutative:</u></p>
+  <p>\[\xymatrix@C=2.4em@R=2.5em{
+  f_! f^* \ar@{=}[r] \ar[ddr]_{\operatorname{Tr}_f} &amp; g_! h_! h^* g^* \ar[d]^{g_! * \operatorname{Tr}_h * g^*} \\
+  &amp; g_! g^* \ar[d]^{\operatorname{Tr}_g} \\
+  &amp; \operatorname{Id}
+  }\]</p>
+  <p>(Var 4) (<u>Normalization</u>). <u>If</u> \(f\) <u>is finite of constant rank</u> \(n\), <u>the composite homomorphism</u></p>
+  <p>\[\mathfrak{F} \longrightarrow f_* f^*\mathfrak{F} = f_! f^*\mathfrak{F} \xrightarrow{\operatorname{Tr}_f} \mathfrak{F}\]</p>
+  <p><u>is multiplication by</u> \(n\).</p>
+  </div>
+</div>
+<p>Let us first note that conditions (Var 2) to (Var 4) imply that</p>
+<div class="thm thm-plain lemma" id="XVII.6.2.3.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.2.3.1</span></div>
+  <div class="thm-body"><p><u>If</u> \(X = X' \sqcup X''\) <u>then, setting</u> \(f' = f|X'\) <u>and</u> \(f'' = f|X''\), <u>the morphism</u> \(\operatorname{Tr}_f\):</p>
+  <p>\[f_! f^*\mathfrak{F} = f'_! f'^*\mathfrak{F} \oplus f''_! f''^*\mathfrak{F} \longrightarrow \mathfrak{F}\]</p>
+  <p><u>is the sum of</u> \(\operatorname{Tr}_{f'}\) <u>and</u> \(\operatorname{Tr}_{f''}\).</p></div>
+</div>
+<p>
+
+\[\xymatrix@C=2.4em@R=1.6em{
+X' \ar[dr]^{j'} &amp; &amp; \\
+&amp; X \ar[r]^{f} &amp; S \\
+X'' \ar[ur]_{j''} &amp; &amp;
+}\]
+
+</p>
+<p>If we apply (Var 2) to \(j'\), for the base change by \(j'\), and (Var 4) for the identity map, we see that</p>
+<p>
+
+\[\operatorname{Tr}_{j'} : j'_! j'^* f^*\mathfrak{F} \longrightarrow f^*\mathfrak{F}\]
+
+</p>
+<p>is the canonical map defined by the decomposition of \(f^*\mathfrak{F}\) into a direct sum</p>
+<p>
+
+\[f^*\mathfrak{F} = j'_! j'^* f^*\mathfrak{F} \oplus j''_! j''^* f^*\mathfrak{F} \, .\]
+
+</p>
+<p>If we apply (Var 3) to \(f' = f \circ j'\), we see that the following diagram is commutative</p>
+<p>
+
+\[\xymatrix@C=3em@R=2.5em{
+f'_! f'^*\mathfrak{F} \ar[rr] \ar[dr]_{\operatorname{Tr}_{f'}} &amp; &amp; f_! f^*\mathfrak{F} \ar[dl]^{\operatorname{Tr}_f} \\
+&amp; \mathfrak{F} &amp;
+} \, ,\]
+
+</p>
+<p>which, together with the analogous statement for \(f''\), is nothing other than 6.2.3.1.</p>
+<p>Let \(f : X \longrightarrow S\) be a quasi-finite separated flat morphism of finite presentation. For every \(U \in \operatorname{Ob} S_{\mathrm{ét}}\), let \(\psi'_f(U)\) be the full subcategory of \(\psi_f(U)\) (6.2.1) consisting of the decompositions \((V_i)_{i \in I}\) such that, for \(i \neq 0\), \(V_i\) is locally free of constant rank over \(U\). The categories \(\psi'_f(U)\) form a fibred subcategory of \(\psi_f\), cofinal in \(\psi_f\).</p>
+<p>Let \(\mathfrak{F}\) and \(\mathfrak{G}\) be abelian sheaves on \(S\). By 6.2.2 (ii), giving a morphism \(g : f_! f^*\mathfrak{F} \longrightarrow \mathfrak{G}\) amounts to the same thing as giving, for each decomposition \(\varphi = (V_i)_{i \in I} \in \psi'_f(U)\), a morphism \(g_\varphi : \mathfrak{F}^{I^*}|U \longrightarrow \mathfrak{G}|U\), compatible with the morphisms \(t_\sigma\) of (6.2.1.2). If \(f_i\) is the projection of \(V_i\) onto \(U\), \(g_\varphi\) is the arrow whose coordinates are the composite arrows:</p>
+<p>
+
+\[g_\varphi^i : \mathfrak{F}|U \longrightarrow f_{i*} f_i^* \mathfrak{F}|U \longrightarrow f_! f^*\mathfrak{F}|U \xrightarrow{\;g\;} \mathfrak{G}|U\]
+
+</p>
+<p>We deduce from this that there exists one and only one arrow \(\operatorname{Tr}_f\), compatible with étale localization and satisfying (Var 4) and 6.2.3.1. It is clear that this arrow satisfies (Var 1) and (Var 2).</p>
+<p>To verify (Var 3), we reduce by base change to the easy case where \(S\) is the spectrum of an algebraically closed field.</p>
+<p><strong>6.2.4.</strong> A <u>weighting</u> of a quasi-finite separated morphism \(f : X \longrightarrow S\) is the datum, for each geometric point \(x\) of \(X\), of an integer \(n(x)\), depending only on the point of \(X\) that is the image of \(x\), this datum satisfying:</p>
+<p>(*) <u>For all</u> \(U \in \operatorname{Ob} S_{\mathrm{ét}}\) <u>and every open and closed subset</u> \(X_1\) <u>of</u> \(f^{-1}(U)\), <u>finite over</u> \(U\), <u>the function that associates to each geometric point</u> \(s\) <u>of</u> \(U\) <u>the number</u> \(\sum_{x \in X_1(s)} n(x)\) <u>is locally constant.</u></p>
+<p>If \(f = g h\) is the composite of two weighted morphisms, we weight \(f\) by setting \(n_f(x) = n_h(x) \cdot n_g(h(x))\).</p>
+<p>If the morphism \(f'\) is obtained by a base change \(g\) from a weighted morphism \(f\), we weight \(f'\) by setting \(n_{f'}(x) = n_f(g'(x))\).</p>
+<p>The preceding arguments in fact prove:</p>
+<div class="thm thm-plain proposition" id="XVII.6.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2.5</span></div>
+  <div class="thm-body">
+  <p><u>One can, in one and only one way, define, for every weighted quasi-finite separated morphism</u> \(f : X \longrightarrow S\) <u>and every abelian sheaf</u> \(\mathfrak{F}\) <u>on</u> \(S\), <u>a trace morphism</u> \(\operatorname{Tr}_f : f_! f^*\mathfrak{F} \longrightarrow \mathfrak{F}\), <u>which is functorial in</u> \(\mathfrak{F}\), <u>compatible with base changes and with composition, and satisfies:</u></p>
+  <p>(Var'4) <u>If</u> \(f\) <u>is finite and if there exists an integer</u> \(n\) <u>such that, for every geometric point</u> \(s\) <u>of</u> \(S\), <u>we have</u> \(\sum_{x \in X(s)} n(x) = n\), <u>then the composite arrow</u></p>
+  <p>\[\mathfrak{F} \longrightarrow f_* f^*\mathfrak{F} = f_! f^*\mathfrak{F} \xrightarrow{\operatorname{Tr}_f} \mathfrak{F}\]</p>
+  <p><u>is multiplication by</u> \(n\).</p>
+  </div>
+</div>
+<div class="thm thm-remark remark" id="XVII.6.2.6">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">6.2.6</span></div>
+  <div class="thm-body"><p>Let \(S\) be a geometrically unibranch noetherian scheme (for example normal), and \(f : X \longrightarrow S\) a quasi-finite separated morphism. For every geometric point \(x\) of \(X\) with image \(s\) in \(S\), let \(\mathcal{O}_x\) (resp. \(\mathcal{O}_s\)) be the strictly local ring of \(X\) at \(x\) (resp. of \(S\) at \(s\)). The scheme \(\operatorname{Spec}(\mathcal{O}_s)\) is reduced and has a unique maximal point \(\eta\). Moreover, \(\mathcal{O}_x\) is finite over \(\mathcal{O}_s\). We set \(n(x) = \operatorname{rg}_\eta(\mathcal{O}_x)\). One verifies that \(n(x)\) is a weighting of \(f\), whence a trace morphism \(\operatorname{Tr}_f\).</p></div>
+</div>
+<p><strong>6.2.7.</strong> Let \(u : X \longrightarrow Y\) be a separated quasi-finite flat morphism of finite presentation. Since the trace morphism (6.2.3) is functorial, it defines, for every complex of abelian sheaves \(K\) on \(Y\), a morphism of complexes</p>
+<p>
+
+\[(6.2.7.1) \qquad \operatorname{Tr}_u : u_! u^* K \longrightarrow K \, .\]
+
+</p>
+<p>We shall also call, as we please, <u>trace morphism</u>, <u>Gysin morphism</u> or <u>morphism</u> \(u_*\) any morphism deduced from (6.2.7.1) or 6.2.3 by application of a functor. For example the following ones:</p>
+<p>Consider a commutative diagram</p>
+<p>
+
+\[\xymatrix@C=2em@R=2em{
+X \ar[rr]^{u} \ar[dr]_{f} &amp; &amp; Y \ar[dl]^{g} \\
+&amp; S &amp;
+}\]
+
+</p>
+<p>with \(g\) separated locally of finite type. For every abelian sheaf \(\mathfrak{F}\) on \(Y\), the trace morphism defines a morphism</p>
+<p>
+
+\[(6.2.7.2) \qquad \operatorname{Tr}_u \text{ ou } u_* : f_! u^* \mathfrak{F} \xrightarrow{\;\sim\;} g_! u_! u^* \mathfrak{F} \xrightarrow{g_!(\operatorname{Tr}_u)} g_! \mathfrak{F} \, .\]
+
+</p>
+<p>If \(g\) is compactifiable, and if \(K\) is a bounded-below complex with torsion cohomology, or a complex of \(g^*\mathcal{A}\)-modules for \(\mathcal{A}\) a sheaf of torsion rings on \(S\), the trace morphism (6.2.7.1) likewise induces</p>
+<p>
+
+\[(6.2.7.3) \qquad \operatorname{Tr}_u \text{ ou } u_* : Rf_! u^*K \xrightarrow{\;\sim\;} Rg_! u_! u^*K \xrightarrow{Rg_!(\operatorname{Tr}_u)} Rg_! K \, ,\]
+
+\[(6.2.7.4) \qquad \operatorname{Tr}_u \text{ ou } u_* : R^q f_! u^*K \xrightarrow{\;\sim\;} R^q g_! u_! u^*K \xrightarrow{R^q g_!(\operatorname{Tr}_u)} R^q g_! K \, .\]
+
+</p>
+<p>For \(S\) the spectrum of an algebraically closed field, (6.2.7.4) is a morphism</p>
+<p>
+
+\[(6.2.7.5) \qquad u_* : H_c^q(X, u^*K) \longrightarrow H_c^q(Y, K)\]
+
+</p>
+<p>We thus see that <u>cohomology with proper supports presents a covariant character with respect to quasi-finite morphisms</u>.</p>
+<p><strong>6.2.8.</strong> Let \(u : X \longrightarrow Y\) be as in 6.2.7, \(\Delta_n = [0,n]\) the standard set with \(n + 1\) elements and \(X_n\) the iterated \((n + 1)\)-fold fibre product of \(X\) over \(Y\). The \(X_n\) form a simplicial scheme augmented towards \(Y\) (cf. VI\(_B\)). We shall denote by \(u_n : X_n \longrightarrow Y\) the augmentation morphism. If \(\mathfrak{F}\) is an abelian sheaf on \(Y\), the sheaves \(\mathfrak{F}_n = u_{n!} u_n^*\mathfrak{F}\) form, by virtue of (6.2.7.2) (applied after the change of language \(S \longrightarrow Y\), \(X \longrightarrow X_n\), \(Y \longrightarrow Y\) or \(X_m\)), a <u>simplicial</u> sheaf augmented <u>towards</u> \(\mathfrak{F}\). The differential sheaf of "<u>non-degenerate chains</u>" of this simplicial sheaf has by definition as its \(n^{\text{th}}\) component the quotient of \(\mathfrak{F}_n\), the cokernel of the direct sum of the degeneracy operators with target \(\mathfrak{F}_n\) and of the morphisms \(\sigma \sim \varepsilon(\sigma)\) for \(\sigma\) a symmetry operator.</p>
+<div class="thm thm-plain proposition" id="XVII.6.2.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2.9</span></div>
+  <div class="thm-body">
+  <p><u>Under the preceding hypotheses, for</u> \(u\) <u>étale separated of finite type surjective and for every abelian sheaf</u> \(\mathfrak{F}\) <u>on</u> \(Y\), <u>we have</u></p>
+  <p>(i) <u>The sheaves</u> \(\mathfrak{F}_n\) <u>form a resolution</u> (left) <u>of</u> \(\mathfrak{F}\).</p>
+  <p>(ii) <u>The differential complex of non-degenerate chains of the simplicial sheaf</u> \((\mathfrak{F}_n)\) <u>is a resolution</u> (left) <u>of</u> \(\mathfrak{F}\). <u>If the geometric fibres of</u> \(u\) <u>all have at most</u> \(d\) <u>points, this resolution is of length</u> \(\leq d\).</p>
+  </div>
+</div>
+<p>By base change, it suffices to verify this statement for \(Y\) the spectrum of an algebraically closed field, in which case 6.2.8 reduces to the computation of the simplicial homology of a simplex.</p>
+<p>Let \((U_i)_{i \in I}\) be a finite open covering of the scheme \(Y\), \(\mathfrak{F}\) an abelian sheaf on \(Y\) and, for each subset \(P\) of \(I\), let \(j_P\) be the inclusion of \(U_P = \bigcap_{i \in P} U_i\) into \(X\). Suppose a total order on \(I\) has been chosen. If \(X = \coprod_{i \in I} U_i\) and if \(u\) is the projection of \(X\) onto \(Y\), the resolution 6.2.9 (ii) of \(\mathfrak{F}\) is given by</p>
+<p>
+
+\[(6.2.9.1) \qquad (\mathfrak{F}_n)_{n\ \mathrm{dég}} = \bigoplus_{|P|=n+1} j_{P!} j_P^* \mathfrak{F} \, .\]
+
+</p>
+<p>This resolution retains a meaning for \(I\) infinite.</p>
+<p><strong>6.2.10.</strong> Under the hypotheses of 6.2.9, let \(\mathcal{A}\) be a sheaf of torsion rings on \(Y\) and \(K \in \operatorname{Ob} D^-(Y, \mathcal{A})\). We ring \(X\) by \(u^*\mathcal{A}\). The resolution 6.2.9 (i) (resp. 6.2.9 (ii)), being functorial in \(\mathfrak{F}\), defines a resolution of \(K\) by a double complex \(K_1\). This resolution is called the <u>extraordinary Čech resolution</u> (resp. <u>extraordinary alternating</u>) of \(K\).</p>
+<p>Consider a commutative diagram</p>
+<p>
+
+\[\xymatrix@C=2em@R=2em{
+X \ar[rr]^{u} \ar[dr]_{f} &amp; &amp; Y \ar[dl]^{g} \\
+&amp; S &amp;
+}\]
+
+</p>
+<p>with \(g\) compactifiable. With the notation of 6.2.8, if \(f_n\) is the projection of \(X_n\) onto \(S\), we have \(Rf_{n!} = Rg_! u_{n!}\). The complex \(K_1\), filtered by the semi-simplicial degree, therefore defines a spectral sequence</p>
+<p>
+
+\[(6.2.10.1) \qquad E_1^{-p,q} = R^q f_{p!} (u_p^* K) \Longrightarrow R^{-p+q} g_! K \, .\]
+
+</p>
+<p>The differentials \(d_1\) come from the simplicial arrows, so that</p>
+<p>
+
+\[(6.2.10.2) \qquad E_2^{-p,q} = \mathscr{H}^p (R^q f_{p!} (u_p^* K)) \Longrightarrow R^{-p+q} g_! K \, .\]
+
+</p>
+<p>Under the hypotheses of (6.2.9.1), we likewise find a spectral sequence</p>
+<p>
+
+\[(6.2.10.3) \qquad E_1^{-p,q} = \bigoplus_{|P|=p+1} R^q f_{P!} (j_P^* K) \Longrightarrow R^{-p+q} g_! K \, .\]
+
+</p>
+<p>The spectral sequences (6.2.10.1) and (6.2.10.3) are called the <u>upper localization spectral sequences</u>.</p>
+<div class="thm thm-plain proposition" id="XVII.6.2.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2.11</span></div>
+  <div class="thm-body"><p><u>If</u> \(f\) <u>is an étale morphism, separated of finite type, the functor</u> \(f_!\) <u>is a left adjoint of the functor</u> \(f^*\), <u>and admits the trace morphism as adjunction arrow.</u></p></div>
+</div>
+<p>It is known that if \(X\) is an object of a site \(S\), the functor \(f^*\) of restriction of abelian sheaves to \(X\) admits a left adjoint \(f_!\). If \(F\) is an abelian sheaf on \(X\), \(f_! F\) is the sheaf generated by the presheaf</p>
+<p>
+
+\[V \longrightarrow \bigoplus_{\xi \in \operatorname{Hom}(V,X)} F(\xi) \, .\]
+
+</p>
+<p>In the étale case, let us provisionally denote this functor \(f^0_!\). From its adjunction property it follows immediately that its formation commutes with every base change. The trace morphism defines a morphism \(t\) from \(f_! \mathfrak{F}\) to \(f^0_! \mathfrak{F}\), compatible with every base change. It suffices to see that \(t\) is an isomorphism fibre by fibre, i.e. for \(S\) the spectrum of a separably closed field, where this is trivial.</p>
+<p><strong>6.2.11.1.</strong> One should take care that this interpretation of \(f^0_!\) is specific to the case of the étale site and does not extend to the fpqf site of a prescheme, for example.</p>
+<h3 id="XVII.6.3">6.3. Variant of the trace for continuous coefficients.</h3>
+<p>In this n° we prove the assertions of GROTHENDIECK [1, n°6], and we apply these results to the definition of a "trace morphism" for suitable fppf sheaves.</p>
+<p><strong>6.3.1.</strong> Let \(A\) be a commutative ring. If \(L\) and \(M\) are two projective \(A\)-modules of finite type, the map \(u \longmapsto \wedge^m u\), from \(\operatorname{Hom}(L,M)\) to \(\operatorname{Hom}(\wedge^m L, \wedge^m M)\), is compatible with every base change and \(m\)-ic (5.5.2). By 5.5.2, it defines a morphism</p>
+<p>
+
+\[(6.3.1.1) \qquad \wedge^m : \Gamma^m \operatorname{Hom}(L,M) \longrightarrow \operatorname{Hom}(\wedge^m L, \wedge^m M)\]
+
+</p>
+<p>such that, after every base change, for \(u \in \operatorname{Hom}(L,M)\), we have \(\wedge^m(\gamma^m(u)) = \wedge^m u\). Since \(\operatorname{Hom}(L,M)\) is flat, this morphism is identified (5.5.2) with a morphism</p>
+<p>
+
+\[(6.3.1.2) \qquad \wedge^m : \mathrm{TS}^m \operatorname{Hom}(L,M) \longrightarrow \operatorname{Hom}(\wedge^m L, \wedge^m M) \, .\]
+
+</p>
+<p><strong>N.B.</strong> One can also define such a homomorphism as soon as 2 is invertible in \(A\): a symmetric element of \(\otimes^m \operatorname{Hom}(L,M)\) defines a symmetric homomorphism from \(\otimes^m L\) to \(\otimes^m M\), and this passes to the quotient to define a homomorphism from \(\wedge^m L\) to \(\wedge^m M\).</p>
+<p>Given three projective \(A\)-modules of finite type, the diagram</p>
+<p>
+
+\[(6.3.1.3) \qquad \xymatrix@C=2em@R=3em{
+\Gamma^m \operatorname{Hom}(L,M) \otimes \Gamma^m \operatorname{Hom}(M,N) \ar[r] \ar[d]_{\wedge^m \otimes \wedge^m} &amp; \Gamma^m \operatorname{Hom}(L,N) \ar[d]^{\wedge^m} \\
+\operatorname{Hom}(\wedge^m L, \wedge^m M) \otimes \operatorname{Hom}(\wedge^m M, \wedge^m N) \ar[r] &amp; \operatorname{Hom}(\wedge^m L, \wedge^m N)
+} \, ,\]
+
+</p>
+<p>in which the horizontal arrows are deduced from the composition arrows (and, for the first, from (5.5.2.8)), is commutative. This translates the formula \(\wedge^m(vu) = \wedge^m v \circ \wedge^m u\).</p>
+<p>If \(L\) is a free \(A\)-module of rank \(n\), (6.3.1.2) defines a canonical morphism</p>
+<p>
+
+\[(6.3.1.4) \qquad \det : \Gamma^n \operatorname{End}_A(L) = \mathrm{TS}^n \operatorname{End}_A(L) \longrightarrow A \, ,\]
+
+</p>
+<p>which is an algebra homomorphism by 6.3.1.3. By definition, we have</p>
+<p>
+
+\[(6.3.1.5) \qquad \det(u^{\otimes n}) = \det(u ; L) \, .\]
+
+</p>
+<p>If \(L\) is moreover a module over an \(A\)-algebra \(B\), (6.3.1.4) defines by composition an algebra homomorphism</p>
+<p>
+
+\[(6.3.1.6) \qquad \det_L : \mathrm{TS}^n_A(B) \longrightarrow A \, .\]
+
+</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.2</span></div>
+  <div class="thm-body"><p><u>Suppose that</u> \(L\) <u>fits into an exact sequence</u></p>
+  <p>\[F : 0 \longrightarrow L' \longrightarrow L \longrightarrow L'' \longrightarrow 0\]</p>
+  <p><u>with</u> \(L'\) (resp. \(L''\)) <u>locally free of rank</u> \(n_1\) (resp. \(n_2\)). <u>Let</u> \(n = n_1 + n_2\), \(\alpha\) <u>the "associated graded" morphism from the group</u> \(\operatorname{End}(E)\) <u>of endomorphisms of the extension</u> \(E\) <u>to</u> \(\operatorname{End}(L') \oplus \operatorname{End}(L'')\) <u>and, for</u> \(X\) <u>and</u> \(Y\) <u>two</u> \(A\)-<u>flat modules, let</u> \(\beta\) <u>be the morphism from</u> \(\mathrm{TS}^n(X \oplus Y)\) <u>to</u> \(\mathrm{TS}^{n_1}(X) \otimes \mathrm{TS}^{n_2}(Y)\) <u>deduced from the isomorphism</u> (5.5.2.6)</p>
+  <p>\[\mathrm{TS}^n(X \oplus Y) \xrightarrow{\;\sim\;} \sum_{n'+n''=n} \mathrm{TS}^{n'}(X) \otimes \mathrm{TS}^{n''}(Y) \, .\]</p>
+  <p><u>The following diagram is commutative:</u></p></div>
+</div>
+<p>
+\[\xymatrix@C=1.6em@R=3em{
+\mathrm{TS}^n(\operatorname{End}(E)) \ar[r]^-{\mathrm{TS}^n(\alpha)} \ar[d] &amp; \mathrm{TS}^n(\operatorname{End}(L') \oplus \operatorname{End}(L'')) \ar[r]^-{\beta} &amp; \mathrm{TS}^{n_1}(\operatorname{End}(L')) \otimes \mathrm{TS}^{n_2}(\operatorname{End}(L'')) \ar[d]^{\det \otimes \det} \\
+\mathrm{TS}^n(\operatorname{End}(L)) \ar[rr]_-{\det} &amp; &amp; A
+}\]
+
+</p>
+<p>By the universal property 5.5.2 of \(\mathrm{TS}^n\), it suffices to verify that for \(u \in \operatorname{End}(E)\) the two images of \(u^{\otimes n}\) coincide. If \(\alpha(u) = (u', u'')\), these images are respectively \(\det(u)\) and \(\det(u').\det(u'')\), whence the conclusion.</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.3</span></div>
+  <div class="thm-body"><p><u>Let</u> \(A\) <u>be a ring,</u> \(B\) <u>an</u> \(A\)-<u>algebra,</u> \(C\) <u>a</u> \(B\)-<u>algebra not necessarily commutative,</u> \(E\) <u>a</u> \(B\)-<u>module free of rank</u> \(n\) <u>over</u> \(B\), <u>and</u> \(F\) <u>a</u> \(C\)-<u>module free of rank</u> \(m\) <u>over</u> \(C\). <u>Suppose</u> \(C\) <u>flat over</u> \(A\). <u>By the universal property</u> 5.5.2.2 <u>of</u> \(\Gamma^{nm}\) <u>and</u> 5.5.2.3, <u>there exists a unique arrow</u> \(\sigma : \mathrm{TS}^{nm}_A(C) \longrightarrow \mathrm{TS}^n_A \mathrm{TS}^m_B(C)\) <u>such that after every change of rings</u> \(A \longrightarrow A'\), <u>we have</u> \(\sigma(c^{\otimes nm}) = (c^{\otimes m})^{\otimes n}\). <u>The following diagram is then commutative:</u></p></div>
+</div>
+<p>
+
+\[\xymatrix@C=3em@R=3em{
+\mathrm{TS}^n_A(B) \ar[d]_{\det_E} &amp; \mathrm{TS}^n_A \mathrm{TS}^m_B(C) \ar[l]_-{\mathrm{TS}^n_A(\det_F)} \\
+A &amp; \mathrm{TS}^{nm}_A(C) \ar[l]^-{\det_{E \otimes_B F}} \ar[u]_{\sigma}
+}\]
+
+</p>
+<p><u>Proof.</u> By 5.5.2.2 and 5.5.2.3, it suffices to show that the two images of an element \(u^{\otimes nm}\) of \(\mathrm{TS}^{nm}_A(C)\) coincide. These images are \(\det_E(\det_F(u))\) and \(\det_{E \otimes_B F}(u)\); they are expressed in terms of \(A\), \(B\), \(E\), \(F\) and \(u \in \operatorname{End}_B(F)\) and, to verify that they coincide, we may first replace \(B\) by its (commutative) image \(B_1\) in \(\operatorname{End}(E)\), and \(F\) by \(F \otimes_B B_1\). The formula to be proved is then the block-computation formula for determinants (BOURBAKI, Alg. Ch. 8 § 12 lemma 2 p.140).</p>
+<p>When \(C\) is no longer necessarily flat over \(A\), the same proof provides more generally a commutative diagram of algebras</p>
+<p>
+
+\[(6.3.3.1) \qquad \xymatrix@C=3em@R=3em{
+\Gamma^n_A(B) \ar[d]_{\det_E} &amp; \Gamma^n_A \Gamma^m_B(C) \ar[l]_-{\Gamma^n_A(\det_F)} \\
+A &amp; \Gamma^{nm}_A(C) \ar[l]^-{\det_{E \otimes_B F}} \ar[u]_{\sigma}
+} \, .\]
+
+</p>
+<p><strong>6.3.4.</strong> If \(B\) is a commutative \(A\)-algebra, \(\operatorname{Spec}(\mathrm{TS}^n(B))\) is nothing other than the \(n^{\text{th}}\) symmetric power of \(\operatorname{Spec}(B)\) over \(\operatorname{Spec}(A)\), i.e. the quotient of \((\operatorname{Spec}(B)/\operatorname{Spec}(A))^n\) by the symmetric group (SGA 1 IV 3).</p>
+<p>If \(X\) is a separated \(S\)-scheme, we shall say that a quasi-coherent \(\mathcal{O}_X\)-module \(\mathfrak{F}\) on \(X\) is <u>finite locally free</u> (resp. <u>and of rank</u> \(n\)) <u>over</u> \(S\) if its support is finite over \(S\) and if its direct image is locally free of finite rank (resp. of rank \(n\)) over \(S\). By <u>support</u> of \(\mathfrak{F}\), we shall again mean the <u>subscheme</u> of \(X\) defined by the vanishing of \(\mathfrak{F}\) (which is a quasi-coherent Ideal, \(\mathfrak{F}\) being quasi-coherent of finite type).</p>
+<p>If \(\mathfrak{F}\) is finite locally free over \(S\), of rank \(n\) and with support \(E\), the scheme \(E\) is affine over \(S\); by globalization over \(S\), \(\mathfrak{F}\) defines, via (6.3.1.6), a section \(\sigma_E(\mathfrak{F})\) of \(\operatorname{Sym}^n_S(E)\), whence, by functoriality, a section \(\sigma(\mathfrak{F})\) of the algebraic space<sup class="footnote-ref"><a id="XVII-fn6ref" href="#XVII-fn6">(∗)</a></sup> \(\operatorname{Sym}^n_S(X)\),</p>
+<p>
+
+\[(6.3.4.1) \qquad \sigma(\mathfrak{F}) \in \Gamma(\operatorname{Sym}^n_S(X)/S) \, .\]
+
+</p>
+<p>In particular, if \(f : S' \longrightarrow S\) is finite locally free of rank \(n\), we obtain, for \(\mathfrak{F} = \mathcal{O}_{S'}\), a canonical section</p>
+<p>
+
+\[(6.3.4.2) \qquad t \in \Gamma(\operatorname{Sym}^n_S(S')/S) \, .\]
+
+</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.5</span></div>
+  <div class="thm-body"><p><u>Let</u> \(X\) <u>be a separated scheme over</u> \(S\) <u>and</u> \(\mathfrak{F}_1\), \(\mathfrak{F}_2\) <u>two</u> \(\mathcal{O}_X\)-<u>modules finite locally free of rank</u> \(n_1\) <u>and</u> \(n_2\) <u>over</u> \(S\). <u>Set</u> \(n = n_1 + n_2\). <u>Let</u> \(d\) <u>be the canonical arrow</u> \(d : \operatorname{Sym}^{n_1}_S(X) \times \operatorname{Sym}^{n_2}_S(X) \longrightarrow \operatorname{Sym}^n_S(X)\). <u>If</u> \(\mathfrak{F}\) <u>is an extension of</u> \(\mathfrak{F}_1\) <u>by</u> \(\mathfrak{F}_2\), <u>we have</u></p>
+  <p>\[\sigma(\mathfrak{F}) = d(\sigma(\mathfrak{F}_1), \sigma(\mathfrak{F}_2)) \, .\]</p></div>
+</div>
+<p>We may replace \(X\) by the support (finite over \(S\)) of \(\mathfrak{F}_1 \oplus \mathfrak{F}_2\) and assume \(S\) affine. Translated in terms of rings, the proposition then follows from 6.3.2.</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.6</span></div>
+  <div class="thm-body"><p><u>If</u> \(X\) <u>is a separated scheme over</u> \(S\), \(\mathfrak{F}\) <u>a</u> \(\mathcal{O}_X\)-<u>module finite locally free of rank</u> \(n\) <u>over</u> \(S\) <u>and if</u> \(\mathcal{L}\) <u>is an invertible sheaf on</u> \(X\), <u>we have</u></p>
+  <p>\[\sigma(\mathfrak{F}) = \sigma(\mathfrak{F} \otimes \mathcal{L}) \, .\]</p></div>
+</div>
+<p>Let us replace \(X\) by the support (6.3.4) of \(\mathfrak{F}\); locally on \(S\), \(\mathcal{L}\) is then isomorphic to \(\mathcal{O}_X\), and the assertion becomes trivial.</p>
+<p>The reader will verify:</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.7</span></div>
+  <div class="thm-body"><p><u>For every diagram of</u> \(S\)-<u>schemes separated over</u> \(S\)</p>
+  <p>\[\xymatrix@C=2em@R=2em{
+  X \ar[rr]^{u} \ar[dr]_{f} &amp; &amp; Y \ar[dl]^{g} \\
+  &amp; S &amp;
+  }\]</p>
+  <p><u>and every</u> \(\mathcal{O}_X\)-<u>module</u> \(\mathfrak{F}\) <u>finite locally free of rank</u> \(n\) <u>over</u> \(S\), <u>the</u> \(\mathcal{O}_Y\)-<u>module</u> \(u_* \mathfrak{F}\) <u>is finite locally free of rank</u> \(n\) <u>over</u> \(S\), <u>and</u></p>
+  <p>\[u(\sigma(\mathfrak{F})) = \sigma(u_* \mathfrak{F}) \, .\]</p></div>
+</div>
+<p><strong>6.3.7.1.</strong> Let us finally note that the construction of the morphisms \(\sigma\) (6.3.4.1) and \(t\) (6.3.4.2) is <u>compatible with every base change</u>, which makes sense by 5.5.2.7.</p>
+<p><u>Application 1. The case of smooth curves.</u></p>
+<p><strong>6.3.8.</strong> Let \(f : X \longrightarrow S\) be a smooth quasi-projective curve over \(S\), i.e. a smooth quasi-projective morphism purely of relative dimension 1. The theory of Hilbert schemes [GROTHENDIECK [1]] shows that the fpqc sheaf \(\underline{\mathrm{Div}}^n_{X/S}\) which, to each \(S\)-scheme \(S'\), associates the set of relative divisors on \(X' = X \times_S S'\) that are <u>finite</u> over \(S\) and of degree \(n\), is a representable sheaf.</p>
+<p>For each relative divisor \(E\) on \(X\), finite of degree \(n\) over \(S\), we have a canonical element (6.3.4.2) \(t(E) \in \operatorname{Sym}^n_S(E)\), with image \(\sigma(E)\) in \(\operatorname{Sym}^n_S(X)\). This construction, being compatible with every base change, defines</p>
+<p>
+
+\[(6.3.8.1) \qquad \sigma : \underline{\mathrm{Div}}^n_{X/S} \longrightarrow \operatorname{Sym}^n_S(X) : E \longrightarrow \sigma(\mathcal{O}_E) \, .\]
+
+</p>
+<p>Each section \(s\) of \(f\) defines a relative divisor finite over \(S\) of degree 1, the divisor \(s(S)\). The morphism</p>
+<p>
+
+\[(X/S)^n \longrightarrow \underline{\mathrm{Div}}^n_{X/S} : (s_i)_{0 &lt; i \leq n} \longmapsto \sum s_i(S)\]
+
+</p>
+<p>is symmetric, and hence induces a morphism</p>
+<p>
+
+\[(6.3.8.2) \qquad \alpha : \operatorname{Sym}^n_S(X) \longrightarrow \underline{\mathrm{Div}}^n_{X/S} \, .\]
+
+</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.9</span></div>
+  <div class="thm-body"><p><u>The morphisms</u> \(\sigma\) <u>and</u> \(\alpha\) <u>of</u> 6.3.8 <u>are mutually inverse isomorphisms.</u></p></div>
+</div>
+<p><u>Proof.</u> a) \(\sigma \alpha = \operatorname{Id}\). It suffices to prove that the composite arrow</p>
+<p>
+
+\[(X/S)^n \xrightarrow{\;\pi\;} \operatorname{Sym}^n_S(X) \xrightarrow{\;\alpha\;} \underline{\mathrm{Div}}^n_{X/S} \xrightarrow{\;\sigma\;} \operatorname{Sym}^n_S(X)\]
+
+</p>
+<p>is \(\pi\). For \(n = 1\), the assertion is clear; the general case follows from it via the</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.9.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.9.1</span></div>
+  <div class="thm-body"><p><u>With the notation of</u> 6.3.5 <u>and</u> (6.3.8.1), <u>we have</u></p>
+  <p>\[\sigma(E + F) = d(\sigma(E), \sigma(F)) \, .\]</p></div>
+</div>
+<p>This lemma follows from 6.3.5, 6.3.6 and from the exact sequence</p>
+<p>
+
+\[0 \longrightarrow \mathcal{O}(-F) \otimes \mathcal{O}_E \longrightarrow \mathcal{O}_{E+F} \longrightarrow \mathcal{O}_F \longrightarrow 0 \, .\]
+
+</p>
+<p>b) It is known that \(\underline{\mathrm{Div}}^n_{X/S}\) is smooth over \(S\) (there is no obstruction to lifting divisors on a curve infinitesimally (cf. SGA 3 XI 1)). The morphism \(\alpha \pi : (X/S)^n \longrightarrow \underline{\mathrm{Div}}^n_{X/S}\) is a quasi-finite surjective morphism between schemes smooth over \(S\) whose source has equidimensional fibres. It is therefore flat (EGA \(\mathrm{O}_{IV}\) 17.3.5), hence \(\alpha \pi\) is an epimorphism of fppf sheaves, hence so is \(\alpha\). Taking a) into account, this completes the proof of 6.3.9.</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.10</span></div>
+  <div class="thm-body"><p><u>Let</u> \(k\) <u>be a commutative ring,</u> \(M\) <u>a free</u> \(k\)-<u>module and</u> \(u\) <u>an endomorphism of</u> \(M\). <u>Denote by</u> \(N_{\det(u-T)=0}\) <u>the norm from</u> \(k[T]/\det(u-T)\) <u>to</u> \(k\). <u>For</u> \(P \in k[T]\), <u>we then have</u></p>
+  <p>\[N_{\det(u-T)=0}(P(T)) = \det(P(u), M) \, .\]</p></div>
+</div>
+<p>It is a matter of verifying an algebraic identity between the coefficients of the matrix of \(u\) and the coefficients of \(P\). To prove 6.3.10, it therefore suffices (thanks to familiar arguments) to treat the case where \(k\) is an algebraically closed field and \(u\) is semi-simple, with eigenvalues \(a_i\).</p>
+<p>We then have</p>
+<p>
+
+\[\det(u - T) = \prod (a_i - T)\]
+
+\[N_{\det(u - T) = 0}(P(T)) = \prod P(a_i) \qquad \text{and}\]
+
+\[\det(P(u), M) = \prod P(a_i) \, .\]
+
+</p>
+<p><strong>6.3.11.0.</strong> Let \(f : X \longrightarrow S\) be a quasi-projective morphism, of finite presentation, flat with fibres purely of dimension 1 and Cohen-Macaulay; these conditions are thus satisfied if \(X\) is a smooth quasi-projective curve over \(S\). Let \(\mathfrak{F}\) be an \(\mathcal{O}_X\)-module, finite locally free <u>over</u> \(S\). Since the module \(\mathfrak{F}\) is zero on a fibrewise dense open subset of \(X\), we have a canonical arrow \(\psi : \mathcal{O}_X \longrightarrow \det{}^*(\mathfrak{F})\) (SGA 6 XI or MUMFORD [1 Ch. 5 § 3]). We shall denote by \(\delta(\mathfrak{F})\) the divisor defined by the annihilator ideal of \(\operatorname{coker}(\psi)\) (Ibidem); this divisor is finite over \(S\).</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.11.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.11.1</span></div>
+  <div class="thm-body"><p><u>Under the hypotheses</u> 6.3.11.0 <u>and with the notation of</u> 6.3.8 <u>and</u> (6.3.4.1), <u>if</u> \(\mathfrak{F}\) <u>is of rank</u> \(n\), <u>then</u> \(\delta(\mathfrak{F})\) <u>is of degree</u> \(n\) <u>and</u></p>
+  <p>\[\sigma(\mathfrak{F}) = \sigma(\delta(\mathfrak{F})) \, .\]</p></div>
+</div>
+<p><u>Proof.</u> a) <u>Case</u> \(f\) <u>smooth</u>. We reduce in the standard way to the case \(S\) local artinian with algebraically closed residue field. The additivity (6.3.5) of \(\sigma\) allows us to assume the support of \(\mathfrak{F}\) concentrated at a rational point \(x\) of \(X\). One verifies immediately that if \(T\) is a uniformizer at \(x\), defining \(p : X \longrightarrow \mathbb{E}^1_S\), then \(p_*(\mathcal{O}_{\delta(\mathfrak{F})}) \xrightarrow{\;\sim\;} \mathcal{O}_{\delta(p_*\mathfrak{F})}\) (since the constructions carried out commute with passage to the completion). By this and 6.3.7 we reduce to the case where \(X = \mathbb{E}^1_S\).</p>
+<p>If \(X = \mathbb{E}^1_S\) and if \(S\) is affine, \(S = \operatorname{Spec}(k)\), then \(\mathfrak{F}\) is identified with a locally free \(k\)-module \(M\), equipped with an endomorphism \(u\) (the action of \(T\)). The module \(M\), as a \(k[T]\)-module, admits the resolution</p>
+<p>
+
+\[0 \longrightarrow k[T] \otimes_k M \xrightarrow{\;\varphi\;} k[T] \otimes_k M \xrightarrow{\;\varepsilon\;} M \longrightarrow 0 \, ,\]
+
+</p>
+<p>where \(\varepsilon(P \otimes m) = P(u)(m)\) and where \(\varphi(1 \otimes m) = 1 \otimes um - T \otimes m\). From the formula \(\varphi = u - T\), we deduce that the divisor \(\delta(\mathfrak{F})\) has equation \(\det(u - T, M) = 0\).</p>
+<p>To verify 6.3.11, it suffices to show that, after every base change and for every \(\varphi\) a section of \(\mathcal{O}_X\), we have</p>
+<p>
+
+\[\det_k(\varphi, M) = \det_k(\varphi, \mathcal{O}_{\delta(\mathfrak{F})}) \quad (= N_{\delta(\mathfrak{F})/S}(\varphi)) \, .\]
+
+</p>
+<p>For \(f = P(T)\), this is what 6.3.10 asserts.</p>
+<p>b) <u>General case.</u> Let us first make explicit the statement to be proved in the following more concrete form:</p>
+<div class="thm thm-plain corollary" id="XVII.6.3.11.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.3.11.2</span></div>
+  <div class="thm-body"><p><u>Under the hypotheses</u> 6.3.11.0 <u>on</u> \(f : X \longrightarrow S\), <u>let</u> \(M\) <u>be a locally free module of finite type on</u> \(X\), <u>and</u> \(u\) <u>an endomorphism of</u> \(M\) <u>such that</u> \(\det u\) <u>is a section of</u> \(\underline{\mathcal{O}}_X\) <u>regular on each fibre</u> \(X_s\) (<u>from which it follows that</u> \(\operatorname{Coker} u = M/u(M)\) <u>and</u> \(\operatorname{Coker} \det u = \underline{\mathcal{O}}_X/\det u\) <u>are both flat of finite presentation over</u> \(S\) <u>and with quasi-finite fibres</u>). <u>Suppose that the common support of these sheaves is finite over</u> \(S\), <u>so that they define locally free sheaves of finite type over</u> \(S\). <u>Then for every section</u> \(\varphi\) <u>of</u> \(\underline{\mathcal{O}}_X\), <u>the determinants with respect to</u> \(\underline{\mathcal{O}}_S\) <u>of</u> \(\varphi\) <u>acting on</u> \(\operatorname{Coker} u\) <u>and on</u> \(\operatorname{Coker} \det u\) <u>are equal:</u></p>
+  <p>\[(6.3.11.3) \qquad \det_S(\varphi, M/u(M)) = \det_S(\varphi, \underline{\mathcal{O}}_X/\det u) \, .\]</p></div>
+</div>
+<p>Note that this statement implies the equality of the ranks of the two locally free Modules considered over \(S\), for reasons of homogeneity (when one replaces \(\varphi\) by \(T \varphi\), \(T\) an "indeterminate" section of \(\underline{\mathcal{O}}_S\)). Moreover, replacing \(\varphi\) by \(1 + T \varphi\), where \(T\) is such an indeterminate (more precisely, one makes a base change \(S' = S[T] \longrightarrow S\)), one deduces from (6.3.11.3) the apparently more general formula</p>
+<p>
+
+\[(6.3.11.4) \qquad \operatorname{Pol}_S(\varphi, M/uM)(T) = \operatorname{Pol}_S(\varphi, \underline{\mathcal{O}}_X/\det u)(T)\]
+
+</p>
+<p>on the characteristic polynomials.</p>
+<p>To prove 6.3.11.3, we shall reduce to the smooth case already proved. By étale localization on \(S\), we reduce to the case where \(S\) is strictly local with closed point \(s\), then by additivity we reduce to the case where the support of \(M/u(M)\) has a single point over \(X_s\), say \(x\). Up to making a flat extension of the base, we may assume the residue extension \(k(x)/k(s)\) trivial, and up to replacing \(X\) by a sufficiently small neighbourhood of \(x\), and adding to \(\varphi\) a function that induces the zero operation on \(M/u(M)\) and on \(\underline{\mathcal{O}}_X/\det u\) (which does not modify the formula to be proved), one easily sees that we may assume that \(\varphi\) induces a section of \(\underline{\mathcal{O}}_{X_s}\) regular at \(x\), hence (up to shrinking \(X\)) defines a quasi-finite flat morphism</p>
+<p>
+
+\[p : X \longrightarrow X' = S[T] \, .\]
+
+</p>
+<p>By étale localization on \(X\) and on \(X'\), we may therefore assume that we have a <u>finite</u> and <u>flat</u> morphism \(p\) as above, with \(X'\) smooth over \(S\), and \(\varphi = p^*(\varphi')\), where \(\varphi'\) is a section of \(\underline{\mathcal{O}}_{X'}\). Let us then set</p>
+<p>
+
+\[\begin{aligned}
+&amp; M' = p_*(M) \, , \quad u' = p_*(u) \, , \\
+&amp; P = \operatorname{Coker} u, \quad Q = \operatorname{Coker} \det u \, , \\
+&amp; P' = \operatorname{Coker} u', \quad Q' = \operatorname{Coker} \det u' \, .
+\end{aligned}\]
+
+</p>
+<p>It is known that we have</p>
+<p>
+
+\[\det u' = N_{X'/X} \det u, \quad \text{hence} \quad Q' = \operatorname{Coker} N_{X'/X}(\det u) \, .\]
+
+</p>
+<p>We have trivially</p>
+<p>
+
+\[\det_S(\varphi, P) = \det_S(\varphi', P') \, ,\]
+
+</p>
+<p>and by the formula (6.3.11.3) proved in the smooth case,</p>
+<p>
+
+\[\det_S(\varphi', P') = \det_S(\varphi', Q') \, ,\]
+
+</p>
+<p>so that it remains to prove the formula</p>
+<p>
+
+\[\det_S(\varphi', Q') = \det_S(\varphi, Q) \, ,\]
+
+</p>
+<p>which <u>is equivalent</u> to the formula (6.3.11.3) to be established. We thus see that its validity depends only on the section \(\det u\) of \(\underline{\mathcal{O}}_X\), or again that it is equivalent to the same formula in the case where \(M\) is replaced by \(\underline{\mathcal{O}}_X\), and \(\varphi\) by \(\det u\). But in the case \(M = \underline{\mathcal{O}}_X\) the formula (6.3.11.3) is tautological! This completes the proof.</p>
+<div class="thm thm-remark remark" id="XVII.6.3.11.5">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.3.11.5</span></div>
+  <div class="thm-body"><p>In the case where \(S\) is artinian, the equality of the ranks over \(S\) of \(\operatorname{Coker} u\) and \(\operatorname{Coker} \det u\) (notation of 6.3.11.2) is a special case of EGA IV 21.10.17.3, of which (6.3.11.3) may be regarded as a "relative" version.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XVII.6.3.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.12</span></div>
+  <div class="thm-body">
+  <p><u>Let</u> \(X\) <u>and</u> \(Y\) <u>be two quasi-projective curves of finite presentation, flat with Cohen-Macaulay fibres over</u> \(S\), <u>and</u> \(u : X \longrightarrow Y\) <u>a quasi-finite flat morphism.</u></p>
+  <p><u>The following diagram</u></p>
+  <p>\[\xymatrix@C=3em@R=2.5em{
+  \underline{\mathrm{Div}}^n_{X/S} \ar[r]^{u_*} \ar[d]_{\sigma_X} &amp; \underline{\mathrm{Div}}^n_{Y/S} \ar[d]^{\sigma_Y} \\
+  \operatorname{Sym}^n_S(X) \ar[r]_{\operatorname{Sym}^n(u)} &amp; \operatorname{Sym}^n_S(Y)
+  }\]</p>
+  <p><u>is then commutative</u><sup class="footnote-ref"><a id="XVII-fn7ref" href="#XVII-fn7">(∗)</a></sup>.</p>
+  </div>
+</div>
+<p>Since \(u_*(D) = \delta(u_* \mathcal{O}_D)\), 6.3.12 follows from 6.3.7 and 6.3.11.1.</p>
+<p><u>Application 2. The trace morphism.</u></p>
+<p><strong>6.3.13.</strong> Let \(G\) be an abelian sheaf on the large fppf site of a scheme \(S\) (0.10). Suppose that \(G\) satisfies the following condition.</p>
+<p>(6.3.13.1). <u>For every affine flat morphism of finite presentation</u> \(f : X \longrightarrow Y\) <u>of</u> \(S\)-<u>schemes, and for every integer</u> \(n \geq 1\), <u>the morphism</u></p>
+<p>
+
+\[\operatorname{Hom}_S(\operatorname{Sym}^n_Y(X), G) \longrightarrow \operatorname{Hom}_S((X/Y)^n, G)\]
+
+</p>
+<p><u>is injective and has as image the set of symmetric morphisms from</u> \((X/Y)^n\) <u>to</u> \(G\).</p>
+<p>This condition is stable under base change.</p>
+<p>Let \(f : T \longrightarrow S\) be a finite locally free morphism of rank \(n\). Let \(\operatorname{pr}_i\) be the \(i^{\text{th}}\) projection of \((T/S)^n\) into \(T\), and \(t\) the section (6.3.4.2) of \(\operatorname{Sym}^n_S(T)\). If \(u \in G(T)\), then \(\sum \operatorname{pr}_i^*(u)\) is a symmetric element of \(G((T/S)^n)\) and hence defines</p>
+<p>
+
+\[u_n \in G(\operatorname{Sym}^n_S(T)) \, .\]
+
+</p>
+<p>We set</p>
+<p>
+
+\[\operatorname{Tr}_f(u) = t^*(u_n) \, .\]
+
+</p>
+<p>When \(f\) is finite locally free, we define \(\operatorname{Tr}_f(u)\), locally on \(S\), by the preceding formula. This construction is compatible with every base change and hence defines a <u>trace morphism</u></p>
+<p>
+
+\[(6.3.13.2) \qquad \operatorname{Tr}_f : f_* f^*G \longrightarrow G \, .\]
+
+</p>
+<p><strong>6.3.14.</strong> The condition (6.3.13.1) is satisfied in the following cases</p>
+<p>a) If \(G\) is representable, by definition of the symmetric powers.</p>
+<p>b) For \(G\) the inverse image on \(S_{\mathrm{fppf}}\) of a sheaf on the small étale site of \(S\) (0.10).</p>
+<p>c) For \(G\) defined by a quasi-coherent \(\mathcal{O}_S\)-module \(G_0\).</p>
+<p>Statement c) reduces to (5.5.2.7).</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.15">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.15</span></div>
+  <div class="thm-body">
+  <p><u>For</u> \(G\) <u>satisfying</u> (6.3.13.1), <u>we have:</u></p>
+  <p>(i) <u>The morphism</u> \(\operatorname{Tr}_f\) <u>is functorial in</u> \(G\), <u>hence additive.</u></p>
+  <p>(ii) <u>Its formation is compatible with every base change</u> \(S' \longrightarrow S\).</p>
+  <p>(iii) <u>If</u> \(T = \coprod_i T_i\), <u>so that</u> \(f_* G \xrightarrow{\;\sim\;} \sum f_{i*} G\), <u>we have</u> \(\operatorname{Tr}_f = \sum \operatorname{Tr}_{f_i}\).</p>
+  <p>(iv) <u>If</u> \(T\) <u>is of constant rank</u> \(n\) <u>over</u> \(S\), <u>the composite morphism</u></p>
+  <p>\[G \longrightarrow f_* f^*G \xrightarrow{\operatorname{Tr}_f} G\]</p>
+  <p><u>is multiplication by</u> \(n\).</p>
+  <p>(v) <u>The trace morphism is compatible with composition</u> (cf. 6.2.3 Var 3).</p>
+  </div>
+</div>
+<p>Assertions (i) and (ii) are clear, and (iii) is an easy consequence of 6.3.5. With the notation of 6.3.13, if \(u \in G(S)\), then \(u_n\) is \(n\) times the inverse image of \(u\), so that \(\operatorname{Tr}_f(f^*u) = t^*(u_n) = n u\).</p>
+<p>To prove (v), we reduce, by étale localization on \(S\) and using (iii), to proving that for</p>
+<p>
+
+\[f = gh : S'' \xrightarrow{\;h\;} S' \xrightarrow{\;g\;} S \, ,\]
+
+</p>
+<p>with \(f\) and \(g\) finite locally free of constant ranks \(n\) and \(m\), the diagram</p>
+<p>
+
+\[(6.3.15.1) \qquad \xymatrix@C=3em@R=2.5em{
+G(S'') \ar[rr]^{\operatorname{Tr}_h} \ar[dr]_{\operatorname{Tr}_f} &amp; &amp; G(S') \ar[dl]^{\operatorname{Tr}_g} \\
+&amp; G(S) &amp;
+}\]
+
+</p>
+<p>is commutative. For \(u \in G(S'')\), let us consider the diagram</p>
+<p>
+\[(6.3.15.2) \qquad \xymatrix@C=2.6em@R=3em{
+\operatorname{Sym}^n_S(S') \ar[rr]^{\operatorname{Sym}^n(t)} \ar[dr]|-{\operatorname{Tr}_g(u)_n} &amp; &amp; \operatorname{Sym}^n_S \operatorname{Sym}^m_{S'}(S'') \ar[dl]|-{(u_m)_n} \\
+&amp; G &amp; \\
+S \ar[uu]^{t} \ar[rr]_{t} \ar@/^0.7em/[ur]|-{\operatorname{Tr}_f \operatorname{Tr}_g(u)} \ar@/_0.9em/[ur]|-{\operatorname{Tr}_{fg}(u)} &amp; &amp; \operatorname{Sym}^{nm}_S(S'') \ar[uu]_{\sigma} \ar[ul]|-{u_{nm}}
+}\]
+
+</p>
+<p>The right vertical arrow is defined because \(S'\) is flat over \(S\); each triangle is commutative and (v) will therefore be a consequence of the commutativity of the outer boundary.</p>
+<p>Translating in terms of rings, this is a consequence of the special case \(B = E\) and \(C = F\) of 6.3.3.</p>
+<p><strong>6.3.16.</strong> Let now \(f : T \longrightarrow S\) be a quasi-finite flat morphism of finite presentation. If \(\mathfrak{F}\) is an fppf sheaf on \(T\), we define its <u>direct image with proper support</u> \(f_! \mathfrak{F}\) on \(S\) as the presheaf which to \(S'/S\) associates the set of sections of \(F\) on \(T'\) whose support is proper over \(S'\). This presheaf is a sheaf by 6.1.1. With the notation of 6.1.1, we can also express it as a local inductive limit (IV 14.  ).</p>
+<p>
+
+\[f_! F = \varinjlim_{V \in \varphi(U)} f_*(F|V) \, ,\]
+
+</p>
+<p>a formula which accounts for the fairly obvious fact that the properties of \(f_!\) reduce to those of \(f'_*\) for \(f'\) finite. We thus find:</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.17">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.17</span></div>
+  <div class="thm-body">
+  <p><u>One can, in one and only one way, define, for every morphism</u> \(f : T \longrightarrow S\) <u>quasi-finite flat of finite presentation and for every fppf sheaf</u> \(G\) <u>on</u> \(S\) <u>satisfying</u> (6.3.13.1), <u>a trace morphism</u></p>
+  <p>\[\operatorname{Tr}_f : f_! f^*G \longrightarrow G\]</p>
+  <p><u>satisfying:</u></p>
+  <p>(i) <u>For</u> \(f\) <u>finite we recover the morphism</u> (6.3.13.2).</p>
+  <p>(ii) <u>The conditions</u> (Var 1) <u>to</u> (Var 4) <u>of</u> 6.2.3 <u>are fulfilled, mutatis mutandis.</u></p>
+  </div>
+</div>
+<p>The quasi-finite morphism \(f\) induces a commutative diagram (cf. (0.11)) of sites (in which \(\alpha_*\) is the "restriction" functor):</p>
+<p>
+
+\[\xymatrix@C=2.4em@R=2.5em{
+T_{\mathrm{fppf}} \ar[r]^{\alpha} \ar[d]_{f} &amp; T_{\mathrm{ét}} \ar[d]^{f_{\mathrm{ét}}} \\
+S_{\mathrm{fppf}} \ar[r]_{\alpha} &amp; S_{\mathrm{ét}}
+}\]
+
+</p>
+<p>We have, for \(G\) on \(T_{\mathrm{fppf}}\),</p>
+<p>
+
+\[f_! \alpha_* \xrightarrow{\;\sim\;} \alpha_* f_! \, .\]
+
+</p>
+<p>We also have a "base-change" morphism</p>
+<p>
+
+\[c : f_{\mathrm{ét}}^* \alpha_* \longrightarrow \alpha_* f^* \, .\]
+
+</p>
+<p>We leave to the reader the task of verifying the following compatibility between the trace morphisms 6.2.3 and 6.3.17. For \(G\) on \(S_{\mathrm{fppf}}\) satisfying (6.3.13.1), the following diagram is commutative:</p>
+<p>
+
+\[(6.3.17.1) \qquad \xymatrix@C=2.6em@R=3em{
+f_{\mathrm{ét}!} f_{\mathrm{ét}}^* \alpha_* G \ar[r]^-{f_! \mathrm{ch}} \ar[d]_{\operatorname{Tr}_f} &amp; f_{\mathrm{ét}!} \alpha_* f^*G &amp; \alpha_* f_! f^*G \ar[l]_-{\sim} \ar[d]^{\alpha_* \operatorname{Tr}_f} \\
+\alpha_* G \ar@{=}[rr] &amp; &amp; \alpha_* G
+}\]
+
+</p>
+<p>In more concrete terms, this means that if \(G\) is an fppf sheaf on \(S\), which by restriction to the étale site defines an étale sheaf \(\alpha_*G\), and if \(u\) is a section with proper support of the inverse image \(f_{\mathrm{ét}}^*(\alpha_*G)\), with image \(u_1\) in \(f^*G\), the elements \(\operatorname{Tr}_f(u)\) (in the sense of 6.2.3) and \(\operatorname{Tr}_f(u_1)\) (in the sense of 6.2.17) coincide in \(G(S)\).</p>
+<div class="thm thm-remark remark" id="XVII.6.3.18">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">6.3.18</span></div>
+  <div class="thm-body"><p>Let \(f : S' \longrightarrow S\) be a finite locally free morphism of rank \(n\) and \(u \in \Gamma(S', \mathcal{O}_{S'}) = \operatorname{Hom}_S(S', \mathbb{E}^1_S)\). The morphism \(u\) defines a morphism</p>
+  <p>\[\operatorname{Sym}(u) : \operatorname{Sym}^n_S(S') \longrightarrow \operatorname{Sym}^n_S(\mathbb{E}^1_S) = \operatorname{Spec}(S[\sigma_1 \ldots \sigma_n]) \, ,\]</p>
+  <p>where the \(\sigma_i\) are elementary symmetric functions (cf. BOURBAKI, Alg. 5, App. I n°2). We then have (by an easy computation left to the reader):</p>
+  <p>\[(6.3.18.1) \qquad [\operatorname{Sym}(u) \circ t]^*(\sigma_i) = \sigma_i(u) \, ,\]</p>
+  <p>where \(t \in \Gamma(\operatorname{Sym}^n_S(S')/S)\) is the canonical element (6.3.4.2), and where \(\sigma_i(u)\) denotes the \(i^{\text{th}}\) coefficient of the characteristic polynomial of multiplication by \(u\) in \(f_* \mathcal{O}_{S'}\). We deduce from this that the "trace" maps</p>
+  <p>\[\begin{cases} \mathbb{G}_a(S') \longrightarrow \mathbb{G}_a(S) \\[4pt] \mathbb{G}_m(S') \longrightarrow \mathbb{G}_m(S) \end{cases}\]</p>
+  <p>are respectively the usual <u>trace</u> and <u>norm</u>; indeed, the morphism \(\operatorname{Sym}^n_S(\mathbb{E}^1_S) \longrightarrow \mathbb{E}^1_S\) deduced from the additive (resp. multiplicative) law on \(\mathbb{E}^1_S\) is given by the function \(\sigma_1\) (resp. \(\sigma_n\)) on \(\operatorname{Sym}^n_S(\mathbb{E}^1_S) \simeq \operatorname{Spec}(S[\sigma_1,\ldots,\sigma_n])\).</p>
+  <p>We then deduce from (6.3.17.1) that for \(n\) invertible on \(S\) the diagram of étale sheaves</p>
+  <p>\[(6.3.18.2) \qquad \xymatrix@C=2em@R=3em{
+  0 \ar[r] &amp; f_* \mu_n \ar[r] \ar[d]_{\operatorname{Tr}_f} &amp; f_* \mathbb{G}_m \ar[r] \ar[d]^{N_f} &amp; f_* \mathbb{G}_m \ar[r] \ar[d]^{N_f} &amp; 0 \\
+  0 \ar[r] &amp; \mu_n \ar[r] &amp; \mathbb{G}_m \ar[r] &amp; \mathbb{G}_m \ar[r] &amp; 0
+  }\]</p>
+  <p>is commutative.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XVII.6.3.19">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.19</span></div>
+  <div class="thm-body">
+  <p><u>Let there be a commutative diagram</u></p>
+  <p>\[\xymatrix@C=2em@R=2em{
+  X \ar[rr]^{u} \ar[dr]_{p} &amp; &amp; Y \ar[dl]^{q} \\
+  &amp; S &amp;
+  }\]</p>
+  <p><u>in which</u> \(X\) <u>and</u> \(Y\) <u>are smooth quasi-projective curves over</u> \(S\) <u>and</u> \(u\) <u>a quasi-finite morphism.</u></p>
+  <p>(i) <u>If</u> \(D\) <u>is a divisor on</u> \(X\) <u>finite over</u> \(S\) (see note p.192) <u>and</u> \(g\) <u>a section of</u> \(G_Y\) <u>over</u> \(Y\), <u>we have</u></p>
+  <p>\[\operatorname{Tr}_{D/S}(u^*g) = \operatorname{Tr}_{(u_* D)/S}(g) \, .\]</p>
+  <p>(ii) <u>If</u> \(E\) <u>is a divisor on</u> \(Y\) <u>finite over</u> \(S\), \(g\) <u>a section of</u> \(G_X\) <u>over</u> \(X\) <u>and if</u> \(u\) <u>is finite, we have</u></p>
+  <p>\[\operatorname{Tr}_{E/S}(\operatorname{Tr}_{X/Y}(g)) = \operatorname{Tr}_{(u^* E)/S}(g) \, .\]</p>
+  </div>
+</div>
+<p><u>Proof.</u> (i) Let \(g_n\) be the section of \(G\) over \(\operatorname{Sym}^n_S(Y)\) deduced from \(g\) (6.3.13). By 6.3.12, we have</p>
+<p>
+
+\[\operatorname{Tr}_{D/S}(u^*g) \underset{\mathrm{dfn}}{=} \sigma(D)^*(u^*g)_n = \sigma(D)^*(u^*g_n) = (u \circ \sigma(D))^*(g_n) = \sigma(u_* D)^*(g_n) = \operatorname{Tr}_{u_* D}(g_n) \, .\]
+
+</p>
+<p>(ii) Formula (ii) follows from 6.3.15 (ii) and (v):</p>
+<p>
+
+\[\operatorname{Tr}_{E/S}(\operatorname{Tr}_{X/Y}(g)) = \operatorname{Tr}_{E/S}(\operatorname{Tr}_{u^*E/E}(g)) = \operatorname{Tr}_{u^*E/S}(g) \, .\]
+
+</p>
+<p><u>Application 3. Trace of a torsor.</u></p>
+<p><strong>6.3.20.</strong> Let \(G\) be a sheaf on the big fppf site of \(S\) satisfying (6.3.13.1). Let \(u : X \longrightarrow Y\) be a finite locally free morphism of \(S\)-schemes and \(K\) a \(G_X\)-torsor on \(X\). Suppose that, locally fppf over \(Y\), the torsor \(K\) on \(X\) is trivial. This is the case if \(K\) is trivial locally for the étale topology.</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.21">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.21</span></div>
+  <div class="thm-body"><p><u>Under the hypotheses</u> 6.3.20, <u>there exists, up to unique isomorphism, one and only one torsor</u> \(\operatorname{Tr}_u(K)\) <u>under</u> \(G_Y\) <u>on</u> \(Y\), <u>equipped with a morphism</u> \(\operatorname{Tr}_u\) <u>or</u> \(\operatorname{Tr}_u^K : u_*K \longrightarrow \operatorname{Tr}_u(K)\), <u>which, for</u> \(g\) <u>a local section</u> (<u>in the fppf sense</u>) <u>of</u> \(G\) <u>on</u> \(Y\) <u>and</u> \(k\) <u>a local section of</u> \(u_*K\), <u>satisfies</u></p>
+  <p>\[\operatorname{Tr}_u^K(g\, k) = \operatorname{Tr}_u(g) \cdot \operatorname{Tr}_u^K(k) \, .\]</p></div>
+</div>
+<p>The problem is local on \(Y\); we may therefore assume \(K\) trivial: \(K = G_X\). A solution of the problem is to take \(K = G_Y\) and, as trace morphism, the morphism (6.3.13.2). One checks at once that it is the only one.</p>
+<p>The trace functor 6.3.20 is defined in particular when \(G\) satisfies the following condition</p>
+<p>(6.3.21.1) <u>For every</u> \(S\)-<u>scheme</u> \(X\), <u>every torsor under</u> \(G_X\) <u>on</u> \(X\) <u>is locally trivial for the étale topology.</u></p>
+<p>This condition is satisfied for \(G\) a smooth group, for \(G\) the inverse image of a sheaf on the small étale site of \(S\), or for \(G\) defined by a quasi-coherent sheaf on \(S\).</p>
+<p>By construction, we have</p>
+<p>
+
+\[(6.3.21.2) \qquad \operatorname{Tr}_u(K) = u_*(K) \times_{u_* G_X} G_Y \, .\]
+
+</p>
+<p><strong>6.3.22.</strong> To define a trace functor under more general hypotheses, the key point is, for \(f : X \longrightarrow T\) a flat quasi-projective morphism of finite presentation of \(S\)-schemes, to define a reasonable functor \(K \longmapsto K_n\) from the \(G_X\)-torsors on \(X\) to the \(G_Z\)-torsors on \(Z = \operatorname{Sym}^n_T(X)\).</p>
+<p>First of all, \(f_n\) denoting the projection of \(\operatorname{Sym}^n_T(X)\) onto \(T\), we have the following lemma, which is proved like 6.3.21:</p>
+<div class="thm thm-plain lemma" id="XVII.6.3.22.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.3.22.1</span></div>
+  <div class="thm-body"><p><u>With the preceding notation and if, locally on</u> \(T\), <u>the torsor</u> \(K\) <u>is trivial, then there exists, up to unique isomorphism, one and only one torsor</u> \(K_n\) <u>on</u> \(\operatorname{Sym}^n_T(X)\), <u>equipped with a morphism</u> \(\alpha : f_*K \longrightarrow f_{n*}(K_n)\), <u>which for</u> \(g\) <u>a local section</u> (fppf) <u>of</u> \(f_* G_X\) <u>and</u> \(k\) <u>a local section of</u> \(u_*K\) <u>satisfies</u></p>
+  <p>\[\alpha(g\, k) = g_n \circ \alpha(k)\]</p>
+  <p>(<u>notation of</u> 6.3.13 <u>for</u> \(g_n\) ; <u>the definition of</u> \(g_n\) <u>here uses the flatness hypothesis etc</u>).</p></div>
+</div>
+<p>The general case will be treated by a somewhat contrived descent argument. First of all:</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.23">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.23</span></div>
+  <div class="thm-body">
+  <p><u>Let there be a commutative diagram</u></p>
+  <p>\[(6.3.23.1) \qquad \xymatrix@C=2.4em@R=2em{
+  X \ar[rr]^{u} \ar[dr] &amp; &amp; Y \ar[dl] \\
+  &amp; T &amp;
+  }\]</p>
+  <p><u>of</u> \(T\)-<u>schemes flat of finite presentation and quasi-projective, with</u> \(u\) <u>étale surjective. Then the semi-simplicial system of schemes</u> \(\operatorname{Sym}^n_T((X/Y)^{k+1})\) <u>is a hypercovering for the étale topology of the scheme</u> \(\operatorname{Sym}^n_T(Y)\).</p>
+  </div>
+</div>
+<p><u>Proof.</u> a) We shall need to use the auxiliary result:</p>
+<p><strong>6.3.23.2.</strong> <u>Let</u> \((X,Y,T)\) <u>be as above,</u> \(t \in T\), \(Z\) <u>a</u> \(T\)-<u>scheme which is the sum of a finite number of</u> \(T\)-<u>schemes</u> \(\operatorname{Spec}(k_i)\), <u>for</u> \(k_i\) <u>a finite extension of</u> \(k_t\), <u>and a commutative diagram of</u> \(T\)-<u>schemes</u></p>
+<p>
+
+\[(6.3.23.3) \qquad \xymatrix@C=2em@R=2em{
+&amp; Z \ar[dl]_{x} \ar[dr]^{y} &amp; \\
+X_t \ar[rr]_{u} &amp; &amp; Y_t
+} \, ,\]
+
+</p>
+<p><u>such that</u> \(x\) <u>and</u> \(y\) <u>are closed immersions. Let</u> \(z \in \operatorname{Sym}^n_T(Z)\), <u>and let</u> \(x(Z)\) <u>and</u> \(y(Z)\) <u>be its images in</u> \(\operatorname{Sym}^n_T(X)\) <u>and</u> \(\operatorname{Sym}^n_T(Y)\). <u>Then</u> \(\operatorname{Sym}^n_T(u)\) <u>is étale at</u> \(x(Z)\).</p>
+<p>The formation of the scheme \(\operatorname{Sym}^n_T(X)\) is compatible with every base change \(S' \longrightarrow S\) (5.5.2.7). By reduction to the noetherian case, we deduce that \(\operatorname{Sym}^n_T(X)\) is of finite presentation over \(S\); moreover it is flat over \(S\) (5.5.2.4). Thanks to the fibrewise flatness criterion, to prove (6.3.23.2) we reduce to the case where \(S\) is the spectrum of a field. The completion of \(\operatorname{Sym}^n_T(X)\) at \(Z\) then has as affine algebra the projective limit of the affine algebras localized at \(x(Z)\) of the schemes \(\operatorname{Sym}^n_T(Z_k)\), for \(Z_k\) an infinitesimal neighbourhood of \(Z\) in \(X\). By hypothesis, \(u\) induces isomorphisms between the infinitesimal neighbourhoods of \(Z\) in \(X\) and in \(Y\). The completion of \(\operatorname{Sym}^n_T(u)\) at \(x(z)\) and \(y(z)\) is therefore an isomorphism, and this proves (6.3.23.2).</p>
+<p>We deduce from 6.3.23.2 that the sum scheme, for \(z \in \operatorname{Sym}^n_T(Z)\), of the henselizations at \(y(z)\) of \(\operatorname{Sym}^n_T(Y)\) depends only on \(Z\) and on the \(T\)-scheme \(X_Z^h\), the sum of the henselizations of \(X\) at the various points of \(Z\). We shall denote this scheme by the notation \(\operatorname{Sym}^{h,n}_T(X_Z^h)\) ; it is functorial in \(X_Z^h\).</p>
+<p>b) By passage to the limit, to prove 6.3.23, it suffices to show that for \(y \in \operatorname{Sym}^n_T(Y)\), closed in its fibre, the inverse image on the henselization of \(\operatorname{Sym}^n_T(Y)\) at \(y\) of the simplicial scheme \(\operatorname{Sym}^n_T((X/Y)^{k+1})\) is a hypercovering for the étale topology. This problem is local on \(T\) for the étale topology; we thereby reduce to the case where there exists a diagram (6.3.23.3) with \(y = x(Z)\) (by killing the residue extensions by a separable extension of \(k_t\)). The semi-simplicial system under consideration is then deduced from the system</p>
+<p>
+
+\[\operatorname{Sym}^{h,n}_T((X^h_{u^{-1}(Z)}/Y^h_Z)^{k+1}), \quad \text{augmented to} \quad \operatorname{Sym}^{h,n}_T(Y^h_Z)\]
+
+</p>
+<p>by base change, so that it suffices to consider the latter. The semi-simplicial system of the \((X^h_{u^{-1}(Z)}/Y^h_Z)^{k+1}\) is semi-simplicially homotopic to the constant system \(Y^h_Z\), since \(X^h_{u^{-1}(Z)}/Y^h_Z\) admits a section. The system \(\operatorname{Sym}^{h,n}_T((X^h_{u^{-1}(Z)}/Y^h_Z)^{h+1})\) is therefore likewise homotopic to \(\operatorname{Sym}^{h,n}_T(Y^h_Z)\), and in particular is a hypercovering of it. This proves 6.3.23.</p>
+<p><strong>6.3.24.</strong> Let \(f : Y \longrightarrow T\) be a flat quasi-projective morphism of finite presentation of \(S\)-schemes, and \(K\) a \(G_Y\)-torsor on \(Y\). Consider the following problem:</p>
+<p><strong>6.3.24.0.</strong> To define, for every morphism \(u : X \longrightarrow Y\), with \(X\) quasi-projective flat of finite presentation over \(T\), a torsor \((u^*K)_n\) on \(\operatorname{Sym}^n_T(X)\), and for every \(v : X' \longrightarrow X\) an isomorphism \(c_v : (v^*u^*K)_n \xrightarrow{\;\sim\;} \operatorname{Sym}^n_T(v)^*K_n\), such that</p>
+<p>(i) the isomorphisms \(c_v\) are compatible with composition;</p>
+<p>(ii) for \(u^*K\) locally trivial over \(T\), one recovers the torsor of 6.3.22.1, and its variance.</p>
+<p>By 6.3.23, the question of existence and uniqueness of a solution to 6.3.24.0, for every torsor deduced from \(K\) by an inverse image of the type considered in 6.3.24.0, is a local question for the étale topology on \(Y\). In particular, if \(G\) satisfies (6.3.21.1), the problem 6.3.24.0 admits one and only one solution.</p>
+<p>Suppose now that \(G\) satisfies:</p>
+<p>(6.3.24.1) <u>For every integer</u> \(n\) <u>and for every diagram of affine</u> \(S\)-<u>schemes</u></p>
+<p>
+
+\[\xymatrix@C=2em@R=2em{
+X \ar[rr]^{u} \ar[dr]_{f} &amp; &amp; Y \ar[dl]^{g} \\
+&amp; T &amp;
+}\]
+
+</p>
+<p><u>with</u> \(f\) <u>and</u> \(g\) <u>flat of finite presentation and</u> \(u\) <u>finite locally free surjective, the truncated semi-simplicial scheme</u> \((\operatorname{Sym}^n_T((X/Y)^{k+1}))_{0 \leq k \leq 2}\), <u>augmented to</u> \(\operatorname{Sym}^n_T(Y)\), <u>is of descent</u> (GIRAUD [1]) <u>for the category of</u> \(G\)-<u>torsors.</u></p>
+<p><strong>6.3.24.1 bis.</strong> One deduces in a standard way from 6.3.23 that condition (6.3.24.1) implies the analogous condition, where one assumes only \(f\) and \(g\) flat of finite presentation and quasi-projective and \(u\) flat surjective. Indeed, locally for the étale topology, \(u\) admits finite locally free quasi-sections, and one concludes by 6.3.23 and GIRAUD [1] applied to a diagram forming a square of descent data.</p>
+<p>Given a \(G_Y\)-torsor \(K\) on a quasi-projective \(T\)-scheme \(Y\) flat of finite presentation, there exists by definition a faithfully flat morphism of finite presentation \(u : X \longrightarrow Y\) such that \(u^*K\) is trivial. If \(u_i\) denotes the projection of \((X/Y)^{i+1}\) onto \(Y\) (\(i \geq 0\)), the torsors \((u_i^*K)_n\) (6.3.22.1) on the schemes \(\operatorname{Sym}^n_T((X/Y)^{i+1})\) form a descent datum (\(i=0,1,2\)) on this semi-simplicial scheme augmented to \(\operatorname{Sym}^n_T(Y)\). Suppose that \(G\) satisfies the condition:</p>
+<p>(6.3.24.2) <u>The descent data constructed above are all effective</u> (cf. 6.3.24.1).</p>
+<p>Then we shall denote by \(K_n\) the torsor on \(\operatorname{Sym}^n_T(Y)\) (determined up to unique isomorphism) defined by this descent datum.</p>
+<p><strong>6.3.25.</strong> Suppose that \(G\) satisfies (6.3.21.1) or the conditions (6.3.24.1) (6.3.24.2). We leave to the reader the task of giving a meaning to the following list of formulae and of verifying it:</p>
+<p><strong>6.3.25.1.</strong> <u>Base change.</u> Let there be a commutative square</p>
+<p>
+
+\[\xymatrix@C=2.4em@R=2em{
+X' \ar[r]^{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\
+T' \ar[r]_{g} &amp; T
+}\]
+
+</p>
+<p>Let us denote by \(g'_n\) the arrow from \(\operatorname{Sym}^n_{T'}(X')\) to \(\operatorname{Sym}^n_T(X)\). For \(K\) a torsor under \(G\) on \(X\), we have</p>
+<p>
+
+\[g'^*_n K_n \xrightarrow{\;\sim\;} (g'^*K)_n \, .\]
+
+</p>
+<p>Let now \(f : X \longrightarrow T\) and \(K\) a \(G_X\)-torsor on \(X\).</p>
+<p><strong>6.3.25.2.</strong> <u>Change of group.</u> Let \(r : G_1 \longrightarrow G_2\) be a morphism between groups both satisfying (6.3.21.1) or (6.3.24.1), (6.3.24.2). We have</p>
+<p>
+
+\[r(K_n) \xrightarrow{\;\sim\;} r(K)_n \, .\]
+
+</p>
+<p><strong>6.3.25.3.</strong> <u>Additivity in</u> \(K\): We have</p>
+<p>
+
+\[(K' + K'')_n \xrightarrow{\;\sim\;} K'_n + K''_n \, .\]
+
+</p>
+<p><strong>6.3.25.4.</strong> <u>Additivity in</u> \(n\). Let \(n_1\) and \(n_2\) be two integers, \(n = n_1+n_2\) and</p>
+<p>
+
+\[d : \operatorname{Sym}^{n_1}_T(X) \times_T \operatorname{Sym}^{n_2}_T(X) \longrightarrow \operatorname{Sym}^n_T(X)\]
+
+</p>
+<p>the canonical arrow; we then have</p>
+<p>
+
+\[d^*K_n \xrightarrow{\;\sim\;} \operatorname{pr}_1^* K_{n_1} + \operatorname{pr}_2^* K_{n_2} \, .\]
+
+</p>
+<p><strong>6.3.25.5.</strong> <u>Multiplicativity in</u> \(n\). Let \(n\) and \(m\) be two integers and \(\alpha\) the canonical arrow from \(\operatorname{Sym}^n_T(\operatorname{Sym}^m_T(X))\) to \(\operatorname{Sym}^{nm}_T(X)\) (cf. 6.3.3). We have</p>
+<p>
+
+\[\alpha^*(K_{nm}) \xrightarrow{\;\sim\;} (K_m)_n \, .\]
+
+</p>
+<p><strong>6.3.26.</strong> Suppose that \(G\) satisfies (6.3.21.1) or (6.3.24.1), (6.3.24.2). If \(f : X \longrightarrow T\) is a finite locally free morphism of rank \(n\) between \(S\)-schemes, if \(t\) is the section (6.3.4.2) of \(\operatorname{Sym}^n_T(X)\), and if \(K\) is a \(G_X\)-torsor on \(X\), one defines a \(G_T\)-torsor \(\operatorname{Tr}_f(K)\) on \(T\) by the formula</p>
+<p>
+
+\[(6.3.26.1) \qquad \operatorname{Tr}_f(K) = t^*(K_n) \, .\]
+
+</p>
+<p>If \(f\) is finite locally free, one defines \(\operatorname{Tr}_f(K)\), locally on \(T\), by the same formula. This definition, via a canonical and functorial isomorphism, is equivalent to definition 6.3.21 in their common domain of validity (definition 6.3.21 providing a solution to the descent problem posed). One deduces at once from (6.3.25.1), (6.3.25.2) and (6.3.25.3) that the functor \(\operatorname{Tr}_f\) is <u>compatible with base changes</u> \(T' \longrightarrow T\), <u>compatible with changes of group</u> \(r : G_1 \longrightarrow G_2\), <u>compatible with the addition of torsors.</u></p>
+<p>The commutativity of the outer boundary of diagram (6.3.15.2), together with (6.3.25.1) (6.3.25.4), provides a <u>compatibility with the composition of morphisms</u>:</p>
+<p>
+
+\[\operatorname{Tr}_{fg}(K) \xrightarrow{\;\sim\;} \operatorname{Tr}_f(\operatorname{Tr}_g(K)) \, .\]
+
+</p>
+<p><strong>6.3.27.</strong> In the particular case of relative curves, we moreover have:</p>
+<div class="thm thm-plain construction" id="XVII.6.3.27.1">
+  <div class="thm-head"><span class="thm-name">Construction</span> <span class="thm-num">6.3.27.1</span></div>
+  <div class="thm-body"><p><u>If</u> \(f : X \longrightarrow S\) <u>is a smooth quasi-projective curve over</u> \(S\), \(D_1\) <u>and</u> \(D_2\) <u>two relative divisors finite over</u> \(S\) <u>and</u> \(K\) <u>a</u> \(G\)-<u>torsor on</u> \(X\), <u>then, setting</u> \(\operatorname{Tr}_{D/S}(K) = \operatorname{Tr}_{D/S}(K|D)\), <u>we have a canonical isomorphism</u></p>
+  <p>\[\operatorname{Tr}_{D_1+D_2}(K) \xrightarrow{\;\sim\;} \operatorname{Tr}_{D_1}(K) + \operatorname{Tr}_{D_2}(K) \, .\]</p></div>
+</div>
+<p>This isomorphism follows at once from the isomorphism (6.3.25.4) and from 6.3.9.1. Finally, the arguments of 6.3.19 again yield:</p>
+<div class="thm thm-plain construction" id="XVII.6.3.27.2">
+  <div class="thm-head"><span class="thm-name">Construction</span> <span class="thm-num">6.3.27.2</span></div>
+  <div class="thm-body">
+  <p><u>Let there be a commutative diagram</u></p>
+  <p>\[\xymatrix@C=2em@R=2em{
+  X \ar[rr]^{u} \ar[dr]_{p} &amp; &amp; Y \ar[dl]^{q} \\
+  &amp; S &amp;
+  }\]</p>
+  <p><u>in which</u> \(X\) <u>and</u> \(Y\) <u>are smooth quasi-projective curves over</u> \(S\) <u>and</u> \(u\) <u>a quasi-finite morphism.</u></p>
+  <p>(i) <u>If</u> \(D\) <u>is a divisor on</u> \(X\) <u>finite over</u> \(S\) <u>and</u> \(K\) <u>a torsor under</u> \(G\) <u>on</u> \(Y\), <u>we have</u> (cf. note p.192):</p>
+  <p>\[\operatorname{Tr}_{D/S}(u^*K) \xrightarrow{\;\sim\;} \operatorname{Tr}_{(u_* D)/S}(K) \, .\]</p>
+  <p>(ii) <u>If</u> \(E\) <u>is a divisor on</u> \(Y\) <u>finite over</u> \(S\), \(K\) <u>a torsor under</u> \(G\) <u>on</u> \(X\) <u>and if</u> \(u\) <u>is finite, we have</u></p>
+  <p>\[\operatorname{Tr}_{E/S}(\operatorname{Tr}_{X/Y}(K)) \xrightarrow{\;\sim\;} \operatorname{Tr}_{u^*E/S}(K) \, .\]</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="XVII.6.3.28">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.28</span></div>
+  <div class="thm-body"><p><u>Let</u> \(A\) <u>and</u> \(B\) <u>be two</u> \(R\)-<u>algebras</u> (<u>commutative</u>) <u>and</u> \(u : A \longrightarrow B\) <u>a homomorphism which makes</u> \(B\) <u>an</u> \(A\)-<u>module locally free of finite type and faithful. Then the semi-simplicial complex of algebras</u> \((\mathrm{TS}^n_R(\otimes_A^{k+1} B))_{k \geq 0}\) <u>is, as a</u> \(\mathrm{TS}^n_R(A)\)-<u>semi-simplicial differential module, a split resolution of</u> \(\mathrm{TS}^n_R(A)\).</p></div>
+</div>
+<p><u>Proof.</u> The complex of modules associated with the semi-simplicial module \(\mathrm{TS}^n_R(\otimes_A^{k+1} B)\) depends only on the \(A\)-module \(B\), equipped with a module homomorphism \(u : A \longrightarrow B\). As an \(A\)-module, \(B\) can be written \(B = A \oplus L\), and this allows one to make explicit a homotopy operator.</p>
+<p>Let us recall that:</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.29">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.29</span></div>
+  <div class="thm-body"><p><u>Let</u> \(A\) <u>be a ring</u>, \(B^*\) <u>a co-semi-simplicial</u> \(A\)-<u>algebra, and</u> \(c : A \longrightarrow B^*\) <u>the structural morphism. For the inverse image functor of modules</u> (= <u>extension of scalars</u>) \(\varepsilon^*\) <u>to be faithful</u> (resp. <u>fully faithful</u>) <u>it suffices that the sequence of</u> \(A\)-<u>modules</u></p>
+  <p>\[0 \longrightarrow A \longrightarrow B^0\]</p>
+  <p>(resp. \(0 \longrightarrow A \longrightarrow B^0 \xrightarrow{j_0 - j_1} B^1\))</p>
+  <p><u>be exact, and remain so after tensoring by any</u> \(A\)-<u>module.</u></p></div>
+</div>
+<p>The proof is trivial and left to the reader.</p>
+<p>One deduces in a standard way from (6.3.28) (6.3.29) the</p>
+<div class="thm thm-plain corollary" id="XVII.6.3.30">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.3.30</span></div>
+  <div class="thm-body"><p><u>Condition</u> (6.3.24.1) <u>is satisfied by every affine group</u> \(G\).</p></div>
+</div>
+<p>(Use that a torsor under \(G\) is representable by an affine scheme over \(T\).)</p>
+<p>It should not be difficult to extend 6.3.30 to every group \(G\) representable by an algebraic space<sup class="footnote-ref"><a id="XVII-fn8ref" href="#XVII-fn8">(∗)</a></sup>. I conjecture that condition (6.3.24.2) is satisfied by every group representable by an algebraic space, and flat. We have the hoax-like statement:</p>
+<div class="thm thm-plain proposition" id="XVII.6.3.31">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.31</span></div>
+  <div class="thm-body"><p><u>Let there be an exact sequence over</u> \(S\)</p>
+  <p>\[0 \longrightarrow G \xrightarrow{\;r\;} G' \xrightarrow{\;u\;} H \longrightarrow 0 \, .\]</p>
+  <p><u>Suppose that</u> \(G'\) <u>and</u> \(H\), <u>hence</u> \(G\) <u>satisfy</u> (6.3.13.1), <u>that</u> \(G'\) <u>satisfies</u> (6.3.21.1) <u>and that</u> \(G\) <u>satisfies</u> (6.3.24.1). <u>Then</u> \(G\) <u>satisfies</u> (6.3.24.2).</p></div>
+</div>
+<p>This applies for example to an affine group which is the kernel of an epimorphism of representable and smooth groups.</p>
+<p><u>Proof of 6.3.31.</u> Let \(K\) be a \(G\)-torsor on \(X\). By 6.3.23, the question is local on \(X\) for the étale topology; it therefore suffices to treat the case where \(r(K)\) is trivial. The \(G\)-torsors \(K\) such that \(r(K)\) is trivial are identified with the trivial \(G'\)-torsors \(K'\) equipped with an isomorphism \(k : H \xrightarrow{\;\sim\;} u(K')\). Set \(Z = \operatorname{Sym}^n_T(X)\). The morphism of trivial torsors \(k\) induces \(k_n : H_Z \xrightarrow{\;\sim\;} u(K'_n)\), and the corresponding \(G\)-torsor on \(\operatorname{Sym}^n(X)\) represents the descent datum under consideration.</p>
+<section id="footnotes"><ol><li id="XVII-fn6"><p>(∗) M. ARTIN, Algebraization of formal moduli I. One will need to use the preceding construction only when \(\operatorname{Sym}^n_S(X)\) exists as a scheme, which is the case for \(X\) quasi-projective over \(S\). </p> <a class="backref" href="#XVII-fn6ref">↩</a></li><li id="XVII-fn7"><p>(∗) The morphism \(u_*\) is defined because one restricts to divisors <u>finite</u> over \(S\). One takes for example as definition \(u_*(D) = \delta(u_* \mathcal{O}_D)\), a formula which coincides with EGA IV 21.5.5 for \(u\) finite. </p> <a class="backref" href="#XVII-fn7ref">↩</a></li><li id="XVII-fn8"><p>(∗) Algebraic Spaces by M. ARTIN. Yale University, Whittemore Lectures, May 1969. </p> <a class="backref" href="#XVII-fn8ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XVII-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XVII-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XVII-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 5. Topos induit — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 5. Topos induit. Soient E un topos, X un objet de E. Alors la catégorie E_{/X} des objets de E au-dessus de X est un topos, comme il résulte par exemple immédiatement du critère…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 5. Topos induit — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 5. Topos induit. Soient E un topos, X un objet de E. Alors la catégorie E_{/X} des objets de E au-dessus de X est un topos, comme il résulte par exemple immédiatement du critère…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 5. Topos induit — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IV-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.5">5. Topos induit</h2>
+<h3 id="IV.5.1">5.1.</h3>
+<p>Soient \(E\) un topos, \(X\) un objet de \(E\). Alors la catégorie \(E_{/X}\) des objets de \(E\) au-dessus de
+\(X\) est un topos, comme il résulte par exemple immédiatement du critère de Giraud 1.2 ii) : On peut aussi,
+grâce à 1.2.1, réaliser \(E\) comme une catégorie de faisceaux \(\widetilde{C}\), où \(C\) est une sous-catégorie génératrice
+de \(E\) qu'on peut choisir telle que \(X \in \operatorname{ob} C\) ; alors on sait que \(E_{/X} = \widetilde{C}_{/X}\) est équivalente à
+\((C_{/X})^{\sim}\) (III 5.4 ), donc c'est un topos.</p>
+<p>On appelle le topos \(E_{/X}\) le <u>topos induit</u> sur l'objet \(X\) de \(E\).</p>
+<h3 id="IV.5.2">5.2.</h3>
+<p>On va définir un morphisme de topos canonique
+\[
+(5.2.1) \qquad j_X : E_{/X} \to E ,
+\]
+qui est appelé <u>morphisme d'inclusion</u> du topos induit \(E_{/X}\) dans le topos ambiant \(E\), ou mieux (cf. 5.7),
+<u>morphisme de localisation de \(E\) en \(X\)</u>. Ce morphisme correspond à une suite de trois foncteurs adjoints
+(cf. 3.1.3)
+\[
+(5.2.2) \qquad j_{X!} , \qquad j_X^* , \qquad j_{X*} ,
+\]
+qui peuvent s'expliciter de la façon suivante :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <p>Le foncteur
+\[
+j_{X!} : E_{/X} \to E
+\]
+est le foncteur "<u>oubli de la flèche structurale</u>" de \(E_{/X}\) dans \(E\).</p></li>
+<li><span class="item-label">b)</span> <p>Le foncteur
+\[
+j_X^* : E \to E_{/X}
+\]
+est défini par
+\[
+j_X^*(Z) = (X \times Z, \mathrm{pr}_1) ,
+\]
+où \(\mathrm{pr}_1 : X \times Z \to X\) est la première projection. On peut aussi l'interpréter comme le <u>foncteur
+changement de base</u> relativement au morphisme
+\[
+X \to e_E ,
+\]
+où \(e_E\) est l'objet final de \(E\). Il est trivial, par définition du foncteur changement de base, que \(j_X^*\) est
+bien adjoint à droite de \(j_{X!}\). Il commute en particulier aux limites projectives. Il commute également aux
+limites inductives, en vertu des propriétés d'exactitude spéciales des topos (II 4).</p></li>
+<li><span class="item-label">c)</span> <p>De ce dernier fait résulte (1.6) que \(j_X^*\) admet un adjoint à gauche
+\[
+j_{X*} : E_{/X} \to E .
+\]
+Pour un objet \(X'\) au-dessus de \(X\), l'objet \(j_{X*}(X')\) est aussi parfois noté par l'un des symboles
+\(\prod_{X/e_E}(X'/X)\), ou \(\underline{\mathrm{Hom}}_{X/e_E}(X,X')\), ou \(\mathrm{Res}_{X/e_E}(X'/X)\) ("restriction de Weil"), dont l'un ou
+l'autre est sans doute déjà familier au savant lecteur de notre modeste ouvrage.</p></li>
+</ol>
+<h3 id="IV.5.3">5.3.</h3>
+<p>On fera attention que le foncteur \(j_{X!}\) commute aux produits fibrés, et transforme
+monomorphismes en monomorphismes, mais il n'est pas en général exact à gauche pour autant. Il ne l'est
+que si \(X\) est un objet final de \(E\) (puisque \(X = j_{X!}(X, \mathrm{id}_X)\), et \((X, \mathrm{id}_X)\) est un objet final de \(E_{/X}\)),
+c'est-à-dire si et seulement si \(j_X\) est en fait une équivalence de topos (donc si tous les foncteurs (5.2.2)
+sont des équivalences).<sup class="footnote-ref"><a id="IV-fn13ref" href="#IV-fn13">(∗)</a></sup></p>
+<p>De même, le foncteur \(j_{X*}\) n'est pas en général exact à droite, et ne transforme pas
+nécessairement épimorphismes en épimorphismes.</p>
+<p>On conclut de ces observations que la direction du morphisme de topos reliant \(E_{/X}\) à \(E\), pour
+un objet \(X\) du topos \(E\), est déterminée sans ambiguité possible.</p>
+<h3 id="IV.5.4">5.4.</h3>
+<p>Le foncteur \(j_X^*\) est souvent appelé <u>foncteur de localisation</u> ou <u>foncteur restriction</u>. Cette
+dernière terminologie se justifie en identifiant les objets de \(E\) resp. sur \(E_{/X}\) aux faisceaux sur \(E\) resp.
+sur \(E_{/X}\) (1.2 iii)), et en notant qu'avec cette identification, la formule d'adjonction entre \(j_{X!}\) (foncteur
+oubli) et \(j_X^*\) s'interprète en disant que \(j_X^*(F)\) est le faisceau <u>restriction à \(E_{/X}\)</u> du faisceau \(F\) sur \(E\)
+(en prenant "restriction" au sens généralisé : composé avec le foncteur "d'inclusion" \(j_{X!} : E_{/X} \to E\).
+Conformément à des notations familières en d'autres contextes, on écrira aussi souvent, indifféremment :
+\[
+(5.4.1) \qquad j_X^*(F) = F|X = F_X = \text{restriction de } F \text{ à } X .
+\]</p>
+<p>De même, lorsque \(E\) est de la forme \(\widetilde{C}\), où \(C\) est un (petit) site, et que \(X\) est de la forme
+\(\varepsilon(S)\) avec \(S \in \operatorname{ob} C\), de sorte qu'on a une équivalence de catégories rappelée dans 5.1
+\[
+E_{/X} \approx \widetilde{C}_{/\varepsilon(S)} \xrightarrow{\ \sim\ } (C_{/S})^{\sim}
+\]
+(\(C_{/S}\) étant munie de la topologie induite par celle de \(C\)), le foncteur \(j_X^*\) s'identifie simplement au
+foncteur "restriction" d'un faisceau variable \(F\) sur \(C\) à la catégorie \(C_{/S}\).</p>
+<p>Ces réflexions permettent de prévoir d'ailleurs le rôle important que joueront les topos induits et
+les morphismes de localisation (5.2.1) dans toutes les questions où on est amené à raisonner par
+"localisation sur \(E\)" (cf. 8), c'est-à-dire pratiquement dans toutes les questions faisant intervenir des sites
+ou des topos.</p>
+<h3 id="IV.5.5">5.5.</h3>
+<p>Soit
+\[
+f : X \to Y
+\]
+une flèche de \(E\), qui permet donc d'interpréter \(X\) (ou plus correctement, \((X,f)\)) comme un objet de
+\(E_{/Y}\). Il est évident qu'on a un isomorphisme canonique
+\[
+(5.5.1) \qquad (E_{/Y})_{/X} \xrightarrow{\ \sim\ } E_{/X}
+\]
+(<u>transitivité des topos induits</u>). Appliquant la construction de 5.1 à \(E_{/Y}\) au lieu de \(E\), on trouve donc
+un morphisme de topos canonique
+\[
+(5.5.2) \qquad \mathrm{loc}(f) \ \text{ou} \ f : E_{/X} \to E_{/Y} ,
+\]
+appelé également <u>morphisme de localisation</u> (associé à \(f\)). Lorsque \(Y\) est l'objet final de \(E\), on retrouve
+essentiellement (5.2.1). Le morphisme de localisation pour \(f\) est associé à une suite de trois foncteurs
+adjoints
+\[
+(5.5.3) \qquad f_! , \qquad f^* , \qquad f_* ,
+\]
+qui peuvent s'interpréter respectivement comme foncteur d'oubli, comme foncteur restriction, et comme un
+foncteur noté au choix (\(X'\) étant l'argument) \(\prod_{X/Y}(X'/X)\), \(\underline{\mathrm{Hom}}_{X/Y}(X,X')\) ou \(\mathrm{Res}_{X/Y}(X'/X)\).</p>
+<h3 id="IV.5.6">5.6.</h3>
+<p>La transitivité des foncteurs oubli implique que pour deux morphismes composables
+\[
+X \xrightarrow{\ f\ } Y \xrightarrow{\ g\ } Z
+\]
+de \(E\), on a un isomorphisme canonique de morphismes de topos
+\[
+\mathrm{loc}(gf) \xrightarrow{\ \sim\ } \mathrm{loc}(g)\mathrm{loc}(f) : E_{/X} \to E_{/Y} \to E_{/Z} .
+\]
+De plus, pour trois morphismes composables, on a la relation de compatibilité habituelle pour les
+isomorphismes de transitivité précédents. Ceci permet donc de considérer, moyennant l'abus de langage
+habituel, que
+\[
+X \mapsto E_{/X}
+\]
+est un foncteur covariant de \(E\) dans la catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-top})\) (3.3.1). Plus précisément, on trouve un
+2-foncteur (non strict en général) de \(E\) dans la 2-catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-top})\).</p>
+<p>Avant de continuer les généralités sur les topos induits (5.10), donnons quelques exemples
+instructifs.</p>
+<h3 id="IV.5.7">5.7.</h3>
+<p>Soit \(X\) un espace topologique, d'où un topos \(\mathrm{Top}(X)\) (2.1). Soit \(X'\) un objet de \(\mathrm{Top}(X)\),
+qu'il sera commode d'interpréter comme un espace étalé sur \(X\), \(p : X' \to X\). La catégorie \(\mathrm{Top}(X)_{/X'}\)
+s'identifie alors à la catégorie des espaces étalés \(X''\) sur \(X\), munis d'un \(X\)-morphisme \(X'' \to X'\). On sait
+qu'un tel morphisme fait de \(X''\) un espace étalé sur \(X'\), et on trouve de cette façon une équivalence de
+topos canonique
+\[
+\mathrm{Top}(X)_{/X'} \xrightarrow{\ \sim\ } \mathrm{Top}(X') .
+\]
+Le morphisme de localisation s'identifie donc à un morphisme de topos \(\mathrm{Top}(X') \to \mathrm{Top}(X)\), et on constate
+aussitôt que ce dernier n'est autre que le morphisme
+\[
+\mathrm{Top}(p) : \mathrm{Top}(X') \to \mathrm{Top}(X)
+\]
+associé à l'application continue structurale \(p : X' \to X\). Intuitivement, le morphisme de localisation n'est
+donc autre que la traduction, en langage de topos, du morphisme d'étalement \(p : X' \to X\). Ceci explique à
+la fois le bien-fondé de la terminologie "morphisme de localisation", et incite à la prudence dans l'emploi
+du terme de "morphisme d'inclusion", celui-ci semblant surtout approprié dans le cas où \(p\) est une
+immersion ouverte. Il sera prudent par conséquent de réserver dans 5.1 le terme de "morphisme
+d'inclusion" au cas où le morphisme \(X \to e_E\) est un monomorphisme, i.e. où \(X\) s'identifie à un
+sous-objet de l'objet final de \(E\).</p>
+<h3 id="IV.5.8">5.8.</h3>
+<p>Soient \(E\) un topos, \(G\) un Groupe de \(E\), \(H\) un sous-groupe de \(G\),
+\[
+X = G/H
+\]
+l'espace homogène quotient, qu'on regarde comme un objet de \(E\) avec groupe d'opérateurs gauche \(G\), i.e.
+comme un objet du topos classifiant \(B_G\) (2.4).
+
+Nous allons déterminer le topos induit
+\[
+(B_G)_{/X} \qquad (X = G/H) ,
+\]
+en définissant une équivalence de topos
+\[
+(5.8.1) \qquad c : B_H \xrightarrow{\ \sim\ } (B_G)_{/X} ,
+\]
+telle que l'on ait commutativité à isomorphisme canonique près dans le diagramme
+\[
+(5.8.2) \qquad
+\xymatrix@C=3em{
+B_H \ar[r]^-{c} \ar[dr]_-{B_i} &amp; (B_G)_{/X} \ar[d]^-{j_X} \\
+&amp; B_G
+}
+\]
+où \(j_X\) est le morphisme de localisation dans \(B_G\), et où
+\[
+B_i : B_H \to B_G
+\]
+est le morphisme déduit de l'inclusion \(i : H \to G\) (4.5).</p>
+<p>Pour définir (5.8.1), nous allons simplement indiquer la description des foncteurs image inverse
+\(c^*\) et image directe \(c_*\), laissant au lecteur le soin de vérifier que ce sont bien là des équivalences
+quasi-inverses l'une de l'autre, donnant lieu au diagramme commutatif (5.8.2) de morphismes de topos. Soit
+\(e\) le sous-objet de \(E\) sous-jacent à \(X\), image de la section de \(X\) (sur un objet final \(e_E\) choisi de \(E\)) déduite
+de la section unité de \(G\). Si \(X'\) est un objet de \(B_G\) au-dessus de \(G\), alors on désigne par \(c^*(X')\) l'image
+inverse de \(e\) dans \(X'\),
+\[
+c^*(X') = X' \times_X e ,
+\]
+qui est stable par l'opération gauche de \(H\) sur \(X'\), restriction de l'opération donnée de \(G\) sur \(X'\). Cela
+définit bien un foncteur
+\[
+c^* : (B_G)_{/X} \to B_H .
+\]
+D'autre part, si \(X'\) est un objet de \(B_H\), alors le morphisme de \(X'\) dans l'objet final \(e_H\) de \(B_H\) (i.e.
+l'objet final \(e_E\) de \(E\) avec opération triviale de \(H\)) donne, par application du foncteur \(i_!\) (4.5) un
+morphisme de \(B_G\)
+\[
+i_!(X') \to i_!(e_H) \xrightarrow{\ \sim\ } X ,
+\]
+qui permet d'interpréter \(i_!(X')\) comme un objet de \((B_G)_{/X}\), d'où le foncteur cherché
+\[
+c_* : X' \mapsto (i_!(X') \to X) : B_H \to B_G .
+\]</p>
+<h4 id="IV.5.8.3">5.8.3.</h4>
+<p>On voit donc, grâce à (5.8.2) que si \(G\) est un Groupe d'un topos, \(H\) un sous-Groupe, <u>le
+foncteur "restriction des opérateurs de \(G\) à \(H\)"</u> peut s'interpréter comme un foncteur de localisation. En
+particulier, prenant pour \(H\) le sous-groupe unité, on voit que le foncteur "<u>oubli des opérations de \(G\)</u>"
+s'interprète comme un foncteur de localisation. On en conclut, plus généralement, que si \((X,G)\) est un objet
+de \(E\) avec opération de \(G\) (i.e. un objet du topos classifiant \(B_G\)), alors le foncteur "oubli des opérations
+de \(G\)",
+\[
+E' = (B_G)_{/(X,G)} \to E_{/X}
+\]
+peut s'interpréter comme un foncteur de localisation, relativement à un objet \(E_{G,(X,G)}\) de \(E'\) convenable
+couvrant l'objet final. Il suffit de prendre \(E_{G,(X,G)} = E_G \times (X,G)\), d'où le diagramme cartésien (où
+\(E_G = G_s = G\) avec opération de \(G\) par translation à gauche)
+\[
+(5.8.3.1) \qquad
+\xymatrix{
+E_G \ar[d] &amp; E_{G,(X,G)} = Z \ar[l] \ar[d] \\
+e_G &amp; (X,G) \ar[l]
+}
+\]
+et de noter que par transitivité des topos induits, le topos induit \(E' = ((B_G)_{X/G})/Z\) est équivalent au
+topos \(((B_G)_{/E_G})_{/Z}\) ; comme \((B_G)_{/E_G}\) est équivalent à \(E\) par le foncteur \(c^*\) de (5.8.1) (avec
+\(H = e\)), il suffit de vérifier que cette équivalence transforme \(Z\) en l'objet \(X\) de \(E\) (ce qui est trivial) pour
+déduire l'équivalence cherchée de catégories
+\[
+E'_{/Z} \xrightarrow{\ \sim\ } E_{/X} .
+\]
+On laisse au lecteur le soin de vérifier que le composé de celle-ci avec le foncteur de localisation
+\[
+E' = (B_G)_{/(X,G)} \to E'_{/Z}
+\]
+est le foncteur "oubli des opérations de \(G\)". On voit ainsi que le diagramme cartésien ci-dessus donne, par
+passage aux topos induits, un diagramme, commutatif à isomorphisme canonique près (5.6), de morphismes
+de topos :
+\[
+(5.8.3.2) \qquad
+\xymatrix{
+(B_G)_{/E_G} \approx E \ar[d]_-{j} &amp; (B_G)_{/Z} \approx E'_{/Z} \approx E_{/X} \ar[l]_-{i} \ar[d]^-{j'} \\
+B_G &amp; (B_G)_{/(X,G)} = E' \ar[l]^-{f}
+}
+\]
+où les foncteurs images inverses associés aux flèches verticales \(j\), \(j'\) sont les foncteurs "oubli des
+opérations de \(G\)", et où le foncteur image inverse \(i^*\) s'identifie au foncteur de localisation \(E \to E_{/X}\). Ce
+diagramme est d'ailleurs "2-cartésien" au sens 5.11 ci-dessous.</p>
+<h4 id="IV.5.8.4">5.8.4.</h4>
+<p>On laisse au lecteur le soin d'étendre les réflexions qui précèdent au cas d'un pro-groupe
+\(\underline{G} = (G_i)\), dans le cas particulier où \(H\) est défini comme "noyau" de \(\underline{G} \to G_{i_o}\). (Dans le cas des
+groupes pro-finis, cela signifie qu'on se limite aux sous-groupes \(H\) de \(G\) <u>ouverts</u>, i.e. fermés et
+d'<u>indice fini</u>.)</p>
+<div class="thm thm-remark exercise" id="IV.5.9">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un topos, \(G\) un Groupe de \(E\), \(B_G\) le topos classifiant de \(G\) (2.4),
+\[
+\pi : B_G \to E
+\]
+le morphisme de topos déduit de l'homomorphisme de \(G\) dans le Groupe unité \(e\) de \(E\) (compte tenu que
+\(B_e \approx E\)).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit
+\[
+E_G = G_s
+\]
+l'objet de \(B_G\) dont le \(E\)-objet sous-jacent est \(G\), les opérations de \(G\) étant définies par translation à
+gauche. Considérons \(\pi^*(G)\) comme un Groupe de \(B_G\) (c'est le Groupe \(G\) de \(E\) avec les opérations
+triviales de \(G\) dessus). Montrer que le morphisme de \(E\)
+\[
+G_s \times G \to G_s
+\]
+défini par les translations droites de \(G\) sur \(G_s\), est compatible avec les opérations de \(G\) sur \(G_s\) et sur
+\(G = \pi^*(G)\), et définit un morphisme de \(B_G\)
+\[
+E_G \times \pi^*(G) \to E_G .
+\]
+Montrer que ce morphisme fait de \(E_G\) un objet de \(B_G\) avec une opération à droite du \(B_G\)-Groupe
+\(\pi^*(G)\), et que cette dernière fait de \(E_G\) un <u>torseur</u> sous \(\pi^*(G)\) (i.e. l'objet final de \(B_G\) peut se
+recouvrir par des objets \(X_i\) tels que pour tout \(i\), la restriction de \(E_G\) à \(X_i\) soit isomorphe au fibré à
+opérateurs trivial \((\pi^*(G)_{X_i})_d\)).</p></li>
+  <li><span class="item-label">b)</span> <p>Soit
+\[
+q : E' \to E
+\]
+un topos sur \(E\). Pour tout topos \(B\) sur \(E\), définir la catégorie \(\underline{\mathrm{Homtop}}_E(E',B)\) des morphismes de
+topos de \(E'\) dans \(B\) compatibles avec les morphismes structuraux \(E' \to E\) et \(B \to E\) à isomorphisme donné
+près. Prenant \(B = B_G\), définir par la formule \(f \mapsto f^*(E_G)\) une équivalence de catégories
+\[
+\underline{\mathrm{Homtop}}_E(E',B_G) \to \underline{\mathrm{Tors}}(E,q^*(G)) ,
+\]
+où le deuxième membre désigne la catégorie des \(q^*(G)\)-torseurs (à droite) sur \(E\).</p></li>
+  <li><span class="item-label">c)</span> <p>Soit \(H\) un sous-Groupe de \(G\), de sorte que \(\pi^*(H)\) est un sous-Groupe de
+\(p^*(G)\), et opère donc sur \(E_G\) par restriction du Groupe d'opérateurs, d'où un objet quotient
+\[
+X = E_G/\pi^*(H) ,
+\]
+qui n'est autre que l'objet \(G/H\) muni de l'opération à gauche habituelle de \(G\). Soit \(e_G\) l'objet final de \(B_G\)
+(i.e. l'objet final \(e_E\) de \(E\) avec opération triviale - il n'y a pas le choix - de \(G\)), et considérons dans \(B_G\)
+le diagramme de morphismes
+\[
+\xymatrix{
+&amp; E_G \ar[dl] \ar[dr] &amp; \\
+e_G &amp; &amp; X = E_G/\pi^*(H)
+}
+\]
+d'où, en passant aux topos induits par \(B_G\) sur ces objets, un diagramme de morphismes de topos,
+commutatif à isomorphisme canonique près (5.6). Montrer que ce diagramme est équivalent au diagramme
+\[
+\xymatrix{
+E = B_e \ar[r] \ar[d] &amp; B_H \ar[dl] \\
+B_G &amp;
+}
+\]
+dont les trois flèches sont les flèches associées par 4.5 aux morphismes de Groupes \(e \to H \to G\) de \(E\).
+(Ainsi, <u>le topos classifiant \(B_H\) s'interprète intuitivement comme un espace homogène au-dessus de \(B_G\),
+de groupe \(\pi^*(G)\), associé au torseur</u> (= fibré principal homogène) <u>universel \(E_G\) sur \(B_G\)</u>).</p></li>
+  <li><span class="item-label">d)</span> <p>Reprendre l'exemple 5.7 dans le cas où \(X'\) est un <u>revêtement</u> étale
+(localement trivial, cf. 2.7.4) de \(X\), en l'interprétant en termes des considérations du présent exercice.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="IV.5.10">5.10. Images inverses de topos induits</h3>
+<p>Soient
+\[
+f : E' \to E
+\]
+un morphisme de \(\mathcal{U}\)-topos, \(X\) un objet de \(E\), et \(X' = f^*(X)\) son image inverse dans \(E\). On va alors
+définir un diagramme de morphismes de topos
+\[
+(5.10.1) \qquad
+\xymatrix{
+E_{/X} \ar[d]_-{j_X} &amp; E'_{/X'} \ar[l]_-{f_{/X}} \ar[d]^-{j_{X'}} \\
+E &amp; E' \ar[l]^-{f}
+}
+\]
+où \(j_X\) et \(j_{X'}\) sont les morphismes de localisation (5.1), et où \(f_{/X}\) est défini ci-dessous, diagramme
+qui sera commutatif à isomorphisme canonique près. Nous définirons ici \(f_{/X}\) à l'aide du foncteur image
+inverse
+\[
+(5.10.2) \qquad (f_{/X})^* : E_{/X} \to E'_{/X'} ,
+\]
+pour lequel nous prendrons simplement le foncteur "induit" par \(f^*\), en un sens évident. Comme les
+foncteurs d'inclusion \(j_{X'!} : E'_{/X'} \to E'\) et \(j_{X!} : E_{/X} \to E\) commutent aux \(\mathcal{U}\)-limites inductives et
+aux produits fibrés, et qu'ils sont conservatifs, il s'ensuit aussitôt que le foncteur \((f_{/X})^*\) commute aux
+\(\mathcal{U}\)-limites inductives et aux produits fibrés tout comme le foncteur \(f^*\) qui l'induit ; comme de plus
+\((f_{/X})^*\) transforme évidemment objet final \(X\) en l'objet final \(X'\), il est exact à gauche, donc est associé à
+un morphisme de topos
+\[
+(5.10.3) \qquad f_{/X} : E'_{/X'} \to E_{/X} ,
+\]
+défini à isomorphisme unique près (3.1.1). D'autre part, le diagramme déduit de (5.10.1) par passage aux
+foncteurs images inverses est commutatif (à isomorphisme canonique près) par construction et grâce au fait
+que \(f^*\) commute aux produits \(X \times Y\), donc (5.10.1) lui-même est commutatif, à un unique isomorphisme
+près induisant l'isomorphisme canonique sur les foncteurs images réciproques des deux composés
+\(f \circ j_{X'}\), et \(j_X \circ f_{/X}\) (3.2.1).</p>
+<h4 id="IV.5.10.4">5.10.4.</h4>
+<p>Lorsque \(f : E' \to E\) est associé à une application continue \(Y' \to Y\) d'espaces topologiques
+(4.1), de sorte que \(X\) s'identifie à un espace étalé au-dessus de \(Y\), et \(X'\) au produit fibré \(X \times_Y Y'\),
+alors, identifiant les topos induits \(\mathrm{Top}(Y)_{/X}\) et \(\mathrm{Top}(Y')_{/X'}\) à \(\mathrm{Top}(X)\) et \(\mathrm{Top}(X')\) respectivement
+(5.7), on constate que le morphisme \(f_{/X}\) qu'on vient de construire est (à isomorphisme unique près) le
+morphisme \(\mathrm{Top}(X') \to \mathrm{Top}(X)\) déduit de l'application continue canonique \(X' \to X\). On peut donc dire, à la
+lumière de cet exemple, que le topos \(E'_{/X'}\) joue le rôle d'un produit fibré de \(E_{/X}\) et de \(E'\) sur \(E\). Cette
+intuition se précise à l'aide du résultat suivant :</p>
+<div class="thm thm-plain proposition" id="IV.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body"><p>Les notations étant celles de 5.10, le diagramme (5.10.1), muni de
+l'isomorphisme de compatibilité \(\alpha : f \circ j_{X'} \xrightarrow{\ \sim\ } j_X \circ f_{/X}\), est "2-cartésien" ; de façon
+précise, pour tout \(\mathcal{U}\)-topos \(F\), si on associe à tout morphisme de topos \(g : F \to E'_{/X'}\), le triplet
+\((f_{/X} \circ g, j_{X'} \circ g, \alpha * g) = (g_1, g_2, \beta)\), où \(g_1 : F \to E_{/X}\) et \(g_2 : F \to E'\) sont des
+morphismes de topos, et \(\beta : j_X \circ g_1 \xrightarrow{\ \sim\ } f \circ g_2\) est un isomorphisme de morphismes de topos
+de \(F\) dans \(E\), on trouve une équivalence de catégories de \(\underline{\mathrm{Homtop}}(F,E'_{/X'})\) avec la catégorie
+\(\underline{\mathrm{Homtop}}(F,E_{/X}) \times^{2}_{\underline{\mathrm{Homtop}}(F,E)} \underline{\mathrm{Homtop}}(F,E')\) de tous les triples \((g_1, g_2, \beta)\) comme
+ci-dessus.</p></div>
+</div>
+<p>(NB. On a mis un 2 au-dessus du signe du produit cartésien pour rappeler qu'il ne s'agit pas d'un
+produit fibré ordinaire de catégories, mais d'un "2-produit fibré", dans le sens explicité dans l'énoncé.)</p>
+<p>Pour prouver 5.11, on explicite les morphismes de topos à l'aide des foncteurs image inverse
+associés. Nous aurons besoin pour cela de résultats auxiliaires, donnés dans 5.11.1 à 5.12 plus bas.</p>
+<h4 id="IV.5.11.1">5.11.1.</h4>
+<p>Considérons de façon générale la situation où on se donne deux catégories \(E\), \(E'\), un objet \(X\)
+de \(E\) qu'on suppose quarrable i.e. tel que le foncteur
+\[
+j : A \mapsto A \times X : E \to E_{/X}
+\]
+
+soit défini, enfin un foncteur exact à gauche
+\[
+(*) \qquad \varphi : E_{/X} \to E' .
+\]
+Comme \(E_{/X}\) a un objet final, savoir \((X,\mathrm{id}_X) = X\), il en est donc de même de \(E'\), qui admet l'objet final
+\[
+e' \xrightarrow{\ \sim\ } \varphi(X) .
+\]
+Supposant choisi l'objet final \(e'\) de \(E'\), on va à tout \(\varphi\) comme ci-dessus associer un couple
+\[
+(**) \qquad (\psi , u) , \quad \text{avec } \psi = \varphi \circ j : E \to E', \text{ et } u \in \mathrm{Hom}(e',\psi(X)) .
+\]
+Pour définir \(u\), on note que
+\[
+\psi(X) = X \times X
+\]
+a une section canonique \(\delta_X\) sur l'objet final \(X\) de \(E_{/X}\), savoir la section diagonale, et on définit
+\[
+u = \varphi(\delta_X) : \varphi(X) = e' \to \varphi(X \times X) = \psi(X) .
+\]
+Je dis que la connaissance du couple (**) permet de réconstituer le foncteur \(\varphi\) de (*) à isomorphisme
+unique près. Pour ceci, pour tout objet
+\[
+p : X' \to X
+\]
+de \(E_{/X}\), considérons le diagramme cartésien suivant de \(E_{/X}\) :
+\[
+\xymatrix{
+X' \ar[r] \ar[d] &amp; j(X') = X' \times X \ar[d]^-{j(p)} \\
+X \ar[r]_-{\delta_X} &amp; j(X) = X \times X
+}
+\]
+où la première flèche horizontale est le morphisme graphe \(\Gamma_p = (\mathrm{id}_X, p)\). Appliquant le foncteur exact à
+gauche \(\varphi\) à ce diagramme, et utilisant la définition de \(\psi\) comme \(\varphi \circ j\), on trouve un diagramme
+cartésien
+\[
+\xymatrix{
+\varphi(X',p) \ar[r] \ar[d] &amp; \psi(X') \ar[d]^-{\psi(p)} \\
+e' \ar[r] &amp; \psi(X)
+}
+\]
+en d'autres termes on trouve un isomorphisme canonique
+\[
+(5.11.1.1) \qquad \varphi(X',p) \xrightarrow{\ \sim\ } \psi(X') \times_{\psi(X)} e' .
+\]
+On constate aussitôt qu'il est fonctoriel en l'objet \((X',p)\) de \(E_{/X}\), ce qui explique comment on réconstitue
+à isomorphisme près le foncteur \(\varphi : E_{/X} \to E'\) à l'aide du couple \((\psi,u)\) de (**). Notons d'ailleurs que le
+foncteur \(\psi\) est exact à gauche ; plus généralement, \(\psi\) commute à tout type de limites projectives auquel
+commute \(\varphi\), car \(j\) commute aux limites projectives.</p>
+<p>Inversement, supposant maintenant que dans \(E\) et \(E'\) les limites projectives finies sont
+représentables, et partant d'un couple
+\[
+(\psi,u) , \quad \psi : E \to E' , \quad u \in \mathrm{Hom}(e',\psi(X)) ,
+\]
+où le foncteur \(\psi\) est exact à gauche, on définit par la formule (5.11.1.1) un foncteur \(\varphi : E_{/X} \to E'\). On
+vérifie aussitôt que ce foncteur est exact à gauche, plus généralement, qu'il commute à tout type de limites
+projectives représentables dans \(E\) auquel commute \(\psi\). Cela résulte aussitôt du diagramme cartésien
+\[
+\xymatrix{
+\varprojlim_I^E X'_i \ar[d] &amp; \varprojlim_I^{E/X} X'_i \ar[l] \ar[d] \\
+\varprojlim_I^E X &amp; X \ar[l]^-{\delta}
+}
+\]
+reliant les limites projectives calculées dans \(E\) ou dans \(E_{/X}\) (où \(\delta\) désigne le morphisme diagonal dans la
+limite projective du foncteur constant de valeur \(X\)), en lui appliquant le foncteur \(\psi\), d'où un diagramme
+cartésien dans \(E'\), et en composant ce dernier avec le carré cartésien déduit de \(\psi(X) \leftarrow e'\), faisant
+apparaître un carré cartésien composé qui exprime la compatibilité de \(\varphi\) à la limite projective envisagée.</p>
+<p>On réconstitue à isomorphisme près le couple \((\psi,u)\) à l'aide de \(\varphi\), en notant que l'on a un
+isomorphisme canonique
+\[
+(5.11.1.2) \qquad \psi(X') = \varphi(j(X')) ,
+\]
+déduit de (5.11.1.1) en y remplaçant \((X',p)\) par \(j(X') = (X' \times X, \mathrm{pr}_2)\), et notant que
+\(\psi(X' \times X) \xrightarrow{\ \sim\ } \psi(X') \times \psi(X)\). L'isomorphisme précédent est manifestement fonctoriel en \(X'\),
+i.e. il donne un isomorphisme
+\[
+\psi \xrightarrow{\ \sim\ } \varphi \circ j ,
+\]
+et on vérifie de même que moyennant cet isomorphisme, \(u : e' \to \psi(X)\) s'identifie à \(\varphi(\delta_X)\). On a ainsi
+obtenu l'essentiel du</p>
+<div class="thm thm-plain lemma" id="IV.5.11.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">5.11.2</span></div>
+  <div class="thm-body"><p>Soient \(E\) et \(E'\) deux catégories où les limites projectives finies sont
+représentables, \(X\) un objet de \(E\), \(\underline{\mathrm{Sex}}(E,E')\) la catégorie des foncteurs exacts à gauche \(\psi\) de \(E\) dans
+\(E'\), et \(\underline{\mathrm{Sex}}(E_{/X},E')\) la catégorie analogue des foncteurs exacts à gauche \(\varphi\) de \(E_{/X}\) dans \(E'\). On a
+alors une équivalence entre la catégorie \(\underline{\mathrm{Sex}}(E_{/X},E')\) et la catégorie \(\underline{\mathrm{Sex}}(E,E')_{/\Gamma}\) des couples
+\((\psi,u)\), avec \(\psi \in \operatorname{ob} \underline{\mathrm{Sex}}(E,E')\) et \(u : e' \to \psi(X)\) (où \(e'\) est l'objet final de \(E'\)), dont la définition est
+explicitée dans 5.11.1, ainsi que celle d'un foncteur quasi-inverse. Si \(\varphi\) et \((\psi,u)\) se correspondent, alors
+\(\varphi\) commute à un type déterminé de limites projectives si et seulement si il en est ainsi de \(\psi\). Si dans \(E\) et
+\(E'\) les foncteurs changement de base commutent à un type déterminé de limites inductives, alors pour que \(\varphi\)
+commute aux limites inductives dudit type, il faut et il suffit qu'il en soit ainsi de \(\psi\).</p></div>
+</div>
+<p>Nous laissons au lecteur le soin d'expliciter la structure de catégorie \(\underline{\mathrm{Sex}}(E,E')_{/\Gamma}\)
+correspondant aux couples \((\psi,u)\). Définissant le foncteur \(\Gamma : \underline{\mathrm{Sex}}(E,E') \to (\mathrm{Ens})\) par
+\(\Gamma(\psi) = \mathrm{Hom}(e',\psi(X))\), on peut interpréter \(u\) dans le couple \((\psi,u)\) comme un élément de \(\Gamma(\psi)\)
+i.e. un homomorphisme \(\psi \to \Gamma\) dans la catégorie des préfaisceaux sur \(\underline{\mathrm{Sex}}(E,E')^\circ\), ce qui justifie la
+notation \({}_{/\Gamma}\) utilisée dans l'énoncé de 5.11.1. Il reste, pour prouver 5.11.2, à expliciter dans 5.11.1 le
+caractère fonctoriel des constructions envisagées pour \(\varphi\) resp. \((\psi,u)\) variable, ce qui est essentiellement
+trivial et laissé au lecteur, et enfin à vérifier l'assertion concernant les propriétés de commutation aux
+limites inductives, ce qui est également trivial à l'aide des formules explicites (5.11.1.1) et (5.11.1.2) reliant
+ces foncteurs.</p>
+<p>On trouve en particulier, lorsque \(E\) et \(E'\) sont des \(\mathcal{U}\)-topos, et en interprétant les morphismes
+de topos à l'aide des foncteurs images inverses associés :</p>
+<div class="thm thm-plain proposition" id="IV.5.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.12</span></div>
+  <div class="thm-body"><p>Soient \(E\) et \(E'\) deux \(\mathcal{U}\)-topos, \(X\) un objet de \(E\), et considérons sur
+\(\underline{\mathrm{Homtop}}(E',E)\) le foncteur contravariant
+\[
+\gamma : f \mapsto \Gamma(E',f^*(X)) = \mathrm{Hom}(e',f^*(X)) : \underline{\mathrm{Homtop}}(E',E)^\circ \to (\mathrm{Ens}) .
+\]
+On a alors une équivalence de catégories
+\[
+(5.12.1) \qquad \underline{\mathrm{Homtop}}(E',E_{/X}) \xrightarrow{\ \sim\ } \underline{\mathrm{Homtop}}(E',E)_{/\gamma} ,
+\]
+où le deuxième membre est la sous-catégorie pleine de \(\widehat{\underline{\mathrm{Homtop}}}(E',E)_{/\gamma}\) formée des couples
+\((f, u)\), avec \(f \in \underline{\mathrm{Homtop}}(E',E)\) et \(u \in \gamma(f)\) i.e. \(u \in \Gamma(E',f^*(X))\). Ce foncteur s'obtient en associant
+à tout morphisme de topos \(h : E' \to E_{/X}\) le couple \((f,u)\) formé du composé
+\[
+f = j_X \circ h : E' \to E_{/X} \to E ,
+\]
+et du morphisme
+\[
+u : e' = h^*(X,\mathrm{id}_X) \to f^*(X) = h^*(j_X^*(X)) = h^*(X \times X)
+\]
+déduit du morphisme diagonal \(\delta_X : X \to X \times X\) en lui appliquant \(h^*\).</p></div>
+</div>
+<h4 id="IV.5.12.2">5.12.2.</h4>
+<p>Utilisant 5.12, la démonstration de 5.11 devient à peu près évidente, et se réduit
+essentiellement à ceci (qui tiendra lieu d'une démonstration "en forme" qui ne serait pas plus instructive) :
+se donner un morphisme de topos \(g : F \to E'_{/X'}\), "revient au même" que de se donner un morphisme de
+topos \(g_2 : F \to E'\) et une section \(u\) de \(g_2^*(X')\) ; or \(g_2^*(X') = g_2^*(f^*(X)) = (fg_2)^*(X)\), donc la
+donnée de \(u\) équivaut aussi à la donnée d'un relèvement du morphisme de topos \(fg_2 : F \to E\) en un
+morphisme de topos \(g_1 : F \to E_{/X}\). Cela exprime bien que la donnée d'un morphisme de topos
+\(g : F \to E'_{/X'}\), équivaut essentiellement à la donnée d'un triple \((g_1,g_2,\alpha)\) comme dans 5.11.</p>
+<div class="thm thm-remark remark" id="IV.5.13">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">5.13</span></div>
+  <div class="thm-body"><p>Nous verrons (§ 15) que pour tout diagramme
+\[
+\xymatrix{
+E_1 \ar[d] &amp; \\
+E &amp; E_2 \ar[l]
+}
+\]
+de topos, il existe un 2-produit fibré au sens de la 2-catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-Top})\) des \(\mathcal{U}\)-topos \(\in \mathcal{V}\) (ne
+dépendant pas, à équivalence près, du choix d'un univers \(\mathcal{V}\) tel que \(\mathcal{U} \in \mathcal{V}\)). Pour d'autres exemples
+naturels que 5.11 de "produits fibrés de topos", voir le dernier chapitre du livre de GIRAUD [3].</p></div>
+</div>
+<div class="thm thm-remark exercise" id="IV.5.14">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">5.14</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soient \(F\), \(G\) deux topos au-dessus d'un topos \(E\). Définir la catégorie
+\(\underline{\mathrm{Homtop}}_E(F,G)\) des couples \((f,\alpha)\), où \(f : F \to G\) est un morphisme de topos et
+\(\alpha : p \xrightarrow{\ \sim\ } q \circ f\) est un isomorphisme de morphismes de topos de \(E\) dans \(G\) (\(p : F \to E\) et
+\(q : G \to E\) étant les morphismes de topos structuraux). Définir des foncteurs d'accouplement
+\[
+\underline{\mathrm{Homtop}}_E(F,G) \times \underline{\mathrm{Homtop}}_E(G,H) \to \underline{\mathrm{Homtop}}_E(F,H) ,
+\]
+et des isomorphismes d'associativité.</p></li>
+  <li><span class="item-label">b)</span> <p>Soient \(X\) et \(Y\) deux objets d'un topos \(E\). Définir un foncteur naturel de la
+catégorie discrète définie par l'ensemble \(\mathrm{Hom}(X,Y)\), dans la catégorie \(\underline{\mathrm{Homtop}}_E(E_{/X},E_{/Y})\).
+Compatibilité avec les compositions de morphismes dans \(E\) et les accouplements envisagés dans a).</p></li>
+  <li><span class="item-label">c)</span> <p>Prouver que le foncteur envisagé dans b) est une équivalence de catégories. En
+particulier, un objet \(X\) d'un topos \(E\) se réconstitue à isomorphisme unique près, quand on connait "à
+\(E\)-équivalence près" le topos induit \(E_{/X}\) comme topos <u>au-dessus de \(E\)</u>.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn13"><p>(∗) Pour une propriété de commutation de \(j_{X!}\) au changement de topos, cf. XVII 5.1.2. </p> <a class="backref" href="#IV-fn13ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV-6.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

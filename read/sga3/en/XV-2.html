@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XV · 2. Infinitesimal lifting of subtori — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé XV, 2. Infinitesimal lifting of subtori. We are going to give an infinitesimal lifting theorem for the subtori of a group prescheme which does not appeal to smoothness hypotheses (contrary to Exp. IX 3.6 bis ) and…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/XV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XV-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/XV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XV · 2. Infinitesimal lifting of subtori — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé XV, 2. Infinitesimal lifting of subtori. We are going to give an infinitesimal lifting theorem for the subtori of a group prescheme which does not appeal to smoothness hypotheses (contrary to Exp. IX 3.6 bis ) and…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/XV-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XV · 2. Infinitesimal lifting of subtori — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/XV-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Raynaud","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/XV-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé XV</nav>
+<main>
+<h2 id="XV.2">2. Infinitesimal lifting of subtori</h2>
+<h3 class="subsection" id="XV.2.s1">1. Statement of the theorem</h3>
+<p>We are going to give an infinitesimal lifting theorem for the subtori of a group prescheme which does not appeal to smoothness hypotheses (contrary to <a class="ref" href="#IX.3.6">Exp. IX 3.6 bis</a>) and which, moreover, answers a very natural question<sup class="footnote-ref"><a id="XV-fn1ref" href="#XV-fn1">1</a></sup>: does the ability to lift "sufficiently many" points of finite order of a subtorus \(\mathrm{T}_0\) suffice to guarantee that \(\mathrm{T}_0\) can be lifted (infinitesimally, of course)?</p>
+<div class="thm thm-plain theoreme" id="XV.2.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>Let S be a noetherian affine scheme, \(\mathrm{S}_0\) a closed subscheme of S defined by an ideal J of square zero, G an S-group prescheme of finite type, \(\mathrm{G}_0 = \mathrm{G} \times_\mathrm{S} \mathrm{S}_0\), \(\mathrm{T}_0\) a subtorus of \(\mathrm{G}_0\), \(q\) an integer \(&gt; 0\) invertible on S. Suppose that for every integer \(n\) equal to a power of \(q\), there exists a subscheme \(\mathrm{M}_n\) of G, flat over S, such that \(\mathrm{M}_n \times_\mathrm{S} \mathrm{S}_0 = {}_n\mathrm{T}_0\). Then there exists a subtorus T of G such that \(\mathrm{T} \times_\mathrm{S} \mathrm{S}_0 = \mathrm{T}_0\).</p></div>
+</div>
+<p>Theorem <a class="ref" href="#XV.2.1">2.1</a> will be useful to us through the two following corollaries:</p>
+<div class="thm thm-plain corollaire" id="XV.2.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Let S be a locally noetherian prescheme, \(\mathrm{S}_0\) a closed subprescheme of S defined by a locally nilpotent sheaf of ideals, G an S-group prescheme of finite type, \(\mathrm{T}_0\) a subtorus of \(\mathrm{G}_0 = \mathrm{G} \times_\mathrm{S} \mathrm{S}_0\), \(q\) an integer \(&gt; 0\) invertible on S; finally, the integer \(n\) running over the powers of \(q\), let \((\mathrm{M}_n)\) be a coherent system of S-subgroup schemes of G, of multiplicative type, lifting the \({}_n\mathrm{T}_0\) (N.B. The system of subgroups of multiplicative type \((\mathrm{M}_n)\) is said to be coherent if \(\mathrm{M}_m = {}_m(\mathrm{M}_n)\) whenever the integer \(m\) divides \(n\).) Then there exists one and only one subtorus T of G such that \(\mathrm{T} \times_\mathrm{S} \mathrm{S}_0 = \mathrm{T}_0\) and \({}_n\mathrm{T} = \mathrm{M}_n\) for every \(n\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XV.2.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Let G be an S-group prescheme, flat and of finite presentation over S, \(\mathrm{S}_0\) a closed subprescheme of S defined by a sheaf of ideals of finite type and locally nilpotent, \(\mathrm{T}_0\) a central torus of \(\mathrm{G}_0 = \mathrm{G} \times_\mathrm{S} \mathrm{S}_0\). Then there exists one and only one subtorus T of G which lifts \(\mathrm{T}_0\). Moreover T is central.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XV.2.4">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>We leave to the reader the task of formulating the analogue of the statements <a class="ref" href="#XV.2.1">2.1</a>, <a class="ref" href="#XV.2.2">2.2</a>, <a class="ref" href="#XV.2.3">2.3</a>, where instead of lifting a subtorus of \(\mathrm{G}_0\), one is given a torus T over S and one proposes to lift a morphism
+  \[ u_0 : \mathrm{T}_0 \longrightarrow \mathrm{G}_0 \]
+  (one reduces to the preceding cases by considering the graph of \(u_0\)).</p></div>
+</div>
+<p>Let us show how corollaries <a class="ref" href="#XV.2.2">2.2</a> and <a class="ref" href="#XV.2.3">2.3</a> are deduced from <a class="ref" href="#XV.2.1">2.1</a>.</p>
+<p><em>Proof of corollary <a class="ref" href="#XV.2.2">2.2</a>.</em> The uniqueness of T follows from <a class="ref" href="#IX.4.8">Exp. IX 4.8 b)</a> and from <a class="ref" href="#IX.4.10">Exp. IX 4.10</a>. To prove the existence of T, we may therefore reduce to the case where S is affine, hence noetherian, and to the case where \(\mathrm{S}_0\) is defined by an ideal of square zero.</p>
+<div class="thm thm-plain lemme" id="XV.2.5">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Let G be an S-group prescheme of finite presentation, and H a subgroup scheme of G, of multiplicative type, smooth over S. Then \(\underline{\operatorname{Centr}}_\mathrm{G}(\mathrm{H})\) is representable by a subgroup prescheme of G, of finite presentation.</p></div>
+</div>
+<p>The lemma follows from <a class="ref" href="#VIII.6.5">Exp. VIII 6.5 e)</a>, without any smoothness hypothesis on H, when G is separated over S. In the present case, we remark that the assertion to be proved is local for the fpqc topology, which allows us to assume H diagonalizable, hence of the form \(\mathrm{D}_\mathrm{S}(\mathrm{M})\). We may also assume S affine, then S noetherian thanks to EGA IV 8. Since H is smooth over S and of finite type, the order \(q\) of the torsion subgroup of M is invertible on S (<a class="ref" href="#VIII.2.1">Exp VIII 2.1 e)</a>). It is then immediate (cf. <a class="ref" href="#IX.4.10">Exp. IX 4.10</a>) that the subgroups \({}_n\mathrm{H}\), where \(n\) runs over the powers of \(q\), are schematically dense in H (<a class="ref" href="#IX.4.1">Exp. IX 4.1</a>). But \({}_n\mathrm{H}\) is a completely decomposed covering of S (that is to say, is isomorphic to a finite direct sum of copies of S), so \(\underline{\operatorname{Centr}}_\mathrm{G}({}_n\mathrm{H}) = \mathrm{Z}_n\) is representable by the intersection of the centralizers in G of the sections of \({}_n\mathrm{H}\) over S. It then suffices to apply the lemma:</p>
+<div class="thm thm-plain lemme" id="XV.2.5bis">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.5 bis</span></div>
+  <div class="thm-body"><p>Let S be a noetherian prescheme, G an S-group prescheme of finite type, H a subgroup of multiplicative type of G, \(\mathrm{H}_i\) an increasing filtered family of subgroups of multiplicative type of G, and suppose that \(\mathrm{Z}_i = \underline{\operatorname{Centr}}_\mathrm{G}(\mathrm{H}_i)\) is representable by a subgroup prescheme of G. Then the family of the \(\mathrm{Z}_i\) is stationary. If moreover the \(\mathrm{H}_i\) are schematically dense in H, we have \(\mathrm{Z}_i = \underline{\operatorname{Centr}}_\mathrm{G}(\mathrm{H})\) for \(i\) large enough.</p></div>
+</div>
+<p>To see that the family of the \(\mathrm{Z}_i\) is stationary, it suffices to show that the family of underlying sets \(\operatorname{ens}(\mathrm{Z}_i)\) is stationary. Indeed, the stationary value will be a closed part of an open subset U of G, and after replacing G by U, we are reduced to studying a decreasing filtered family of <em>closed</em> subpreschemes of a noetherian prescheme. An easy constructibility argument reduces us to the case where S is integral. We must then show that the family of the \(\operatorname{ens}(\mathrm{Z}_i)\) is stationary over a non-empty open subset of S. Now the generic fibre of G is separated (<a class="ref" href="#VIA.0.3">Exp. VI<sub>A</sub> 0.3</a>), so, after restricting S if necessary, we may assume G separated over S (EGA IV 8). But then \(\mathrm{Z}_i\) is closed in G (<a class="ref" href="#VIII.6.5">Exp. VIII 6.5 e)</a>).</p>
+<p>To establish the last assertion of the lemma, denote by Z the stationary value of the family \(\mathrm{Z}_i\). It is clear that \(\underline{\operatorname{Centr}}_\mathrm{G}(\mathrm{H})\) is a subfunctor of Z; let us show that Z centralizes H. Now let E be the subprescheme of \(\mathrm{H} \times_\mathrm{S} \mathrm{Z}\) that is the kernel of the pair of morphisms:
+\[ \mathrm{H} \underset{\mathrm{S}}{\times} \mathrm{Z} \rightrightarrows \mathrm{G}, \qquad
+\begin{aligned} (h, c) &amp;\longmapsto c \\ (h, c) &amp;\longmapsto hch^{-1}. \end{aligned} \]
+The prescheme E dominates \(\mathrm{H}_i \times_\mathrm{S} \mathrm{Z}\) for every \(i\). On the other hand the \(\mathrm{H}_i\) are flat over S, so (EGA IV 11.10.9) for every point \(s\) of S, the \((\mathrm{H}_i)_s\) are schematically dense in \(\mathrm{H}_s\) and the \(\mathrm{H}_i \times_\mathrm{S} \mathrm{Z}\) are schematically dense in \(\mathrm{H} \times_\mathrm{S} \mathrm{Z}\). Since \(\mathrm{G}_s\) is separated, \(\mathrm{E}_s\) is closed in \((\mathrm{H} \times_s \mathrm{Z})_s\) and consequently is equal to it. But then E is closed in \(\mathrm{H} \times_\mathrm{S} \mathrm{Z}\), hence is equal to \(\mathrm{H} \times_\mathrm{S} \mathrm{Z}\). That is to say, Z centralizes H.</p>
+<p>Let us return to the proof of <a class="ref" href="#XV.2.2">2.2</a>. By <a class="ref" href="#XV.2.5">2.5</a>, \(\mathrm{Z}_n = \underline{\operatorname{Centr}}_\mathrm{G}(\mathrm{M}_n)\) is representable, and by <a class="ref" href="#XV.2.5bis">2.5 bis</a>, the decreasing family of subpreschemes \(\mathrm{Z}_n\) is stationary; let Z be the stationary value. The group Z dominates \(\mathrm{T}_0\) and the \(\mathrm{M}_n\). After replacing G by Z, we may therefore assume the \(\mathrm{M}_n\) central. We are then within the conditions of application of theorem <a class="ref" href="#XV.2.1">2.1</a>, and there exists a subtorus T of G lifting \(\mathrm{T}_0\). The groups \({}_n\mathrm{T}\) and \(\mathrm{M}_n\) are then two liftings of \({}_n\mathrm{T}_0\), hence are conjugate (<a class="ref" href="#IX.3.2">Exp. IX 3.2 bis</a>) and consequently coincide, \(\mathrm{M}_n\) being central. The torus T answers the question.</p>
+<p><em>Proof of corollary <a class="ref" href="#XV.2.3">2.3</a>.</em> The uniqueness of T follows from <a class="ref" href="#IX.5.1">Exp. IX 5.1 bis</a>, and the fact that T is central follows from <a class="ref" href="#IX.5.6">IX 5.6 b)</a>. This remark allows us to reduce, by the usual procedure, to the case where S is affine (hence \(\mathrm{S}_0\) defined by a nilpotent ideal of finite type), then to the case where S is noetherian. Restricting S if need be, we may assume that there exists an integer \(q\) invertible on S. Corollary <a class="ref" href="#XV.2.3">2.3</a> is then a consequence of <a class="ref" href="#XV.2.2">2.2</a> and of <a class="ref" href="#XV.1.2">1.2</a>.</p>
+<div class="thm thm-remark remarque" id="XV.2.6">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>One easily shows that corollary <a class="ref" href="#XV.2.3">2.3</a> remains true if one replaces the torus \(\mathrm{T}_0\) by a smooth and central subgroup of multiplicative type of \(\mathrm{G}_0\).</p></div>
+</div>
+<h3 class="subsection" id="XV.2.s2">2. Proof of 2.1</h3>
+<p><strong>a) Reduction to the case where \(\mathrm{T}_0 = \mathbb{G}_{m\,\mathrm{S}_0}\).</strong></p>
+<p>Thanks to <a class="ref" href="#XV.1.1">1.1</a>, we may assume that \(\mathrm{M}_n\) is a subgroup of multiplicative type. Using <a class="ref" href="#IX.3.2">Exp. IX 3.2 bis</a>, we may assume that the family of the \(\mathrm{M}_n\) is coherent (<a class="ref" href="#XV.2.2">2.2</a>). The centralizer \(\mathrm{Z}_n\) of \(\mathrm{M}_n\) in G is representable (<a class="ref" href="#XV.2.5">2.5</a>) and the filtered family of the \(\mathrm{Z}_n\) is stationary (<a class="ref" href="#XV.2.5bis">2.5 bis</a>). After replacing G by \(\mathrm{Z}_n\) for \(n\) large enough, we may therefore assume \(\mathrm{T}_0\) and the \(\mathrm{M}_n\) central. The uniqueness of the lifting of \(\mathrm{T}_0\) is then guaranteed (<a class="ref" href="#IX.5.1">Exp. IX 5.1 bis</a>).</p>
+<p>Proceeding as in the proof of <a class="ref" href="#XV.1.1">1.1</a>, we may assume that there exist an S-torus T and an \(\mathrm{S}_0\)-isomorphism:
+\[ u_0 : \mathrm{T} \underset{\mathrm{S}}{\times} \mathrm{S}_0 \xrightarrow{\ \sim\ } \mathrm{T}_0 \]
+and it is equivalent to lift \(u_0\) or to lift \(\mathrm{T}_0\). In view of the uniqueness, it suffices to prove the existence of a lifting of \(u_0\) after making a faithfully flat affine extension \(\mathrm{S}' \to \mathrm{S}\) of finite type (fpqc descent), which allows us to assume \(\mathrm{T} = \mathbb{G}^r_{m\,\mathrm{S}}\) (<a class="ref" href="#X.4.5">Exp. X 4.5</a>). If the restriction of \(u_0\) to each factor \(\mathbb{G}\) lifts to an S-morphism, necessarily central, we immediately deduce from this a lifting of \(u_0\). In short, we may assume \(\mathrm{T}_0 = \mathbb{G}_{m,\,\mathrm{S}_0}\).</p>
+<p><strong>b) Definition of the obstruction to the existence of a lifting of \(\mathrm{T}_0\).</strong></p>
+<p>To prove <a class="ref" href="#XV.2.1">2.1</a>, it suffices by <a class="ref" href="#XV.1.1">1.1</a> to find a subscheme of G, flat over S, which lifts \(\mathrm{T}_0\). We are going to see that one can define the obstruction to the existence of such a lifting as an element of a certain \(\operatorname{Ext}^1(\ ,\ )\) of sheaves of modules.</p>
+<p>Let U be an open subset of G such that \(\mathrm{T}_0\) is closed in U, and denote again by U (resp. \(\mathrm{U}_0\)) the open subscheme of G (resp. \(\mathrm{G}_0\)) having U as underlying space. The sheaf \(\mathscr{O}_{\mathrm{T}_0}\), considered as a sheaf on U, is thus a quotient of \(\mathscr{O}_{\mathrm{U}_0}\). Let \(h\) be the canonical epimorphism:
+\[ h : \mathscr{O}_{\mathrm{U}_0} \longrightarrow \mathscr{O}_{\mathrm{T}_0}. \]</p>
+<div class="thm thm-plain lemme" id="XV.2.7">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>The canonical map:
+  \[ h' = \operatorname{id}_\mathrm{J} \otimes h : \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{U}_0} \longrightarrow \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0} \]
+  factors (obviously in a unique way) as \(i \circ j_\mathrm{U}\) where \(j_\mathrm{U}\) is the canonical epimorphism:
+  \[ \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{U}_0} \longrightarrow \mathrm{J}\mathscr{O}_\mathrm{U} \simeq \mathrm{J}\mathscr{O}_{\mathrm{U}_0}. \]</p></div>
+</div>
+<p>We must show that \(h'(\mathrm{K}) = 0\), where K is the kernel of \(j_\mathrm{U}\). Now for every integer \(n\) equal to a power of \(q\), we have an epimorphism:
+\[ h_n : \mathscr{O}_{\mathrm{T}_0} \longrightarrow \mathscr{O}_{{}_n\mathrm{T}_0} \]
+and since \({}_n\mathrm{T}_0\) lifts to a scheme \(\mathrm{M}_n\) flat over S, the canonical morphism:
+\[ j_n : \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{{}_n\mathrm{T}_0} \longrightarrow \mathrm{J}\mathscr{O}_{\mathrm{M}_n} \]
+is an isomorphism. The commutative diagram below:
+\[ \xymatrix{
+  \mathrm{K} \ar[r] &amp; \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{U}_0} \ar[r]^-{j_\mathrm{U}} \ar[d]_{h'} &amp; \mathrm{J}\mathscr{O}_\mathrm{U} \subset \mathscr{O}_\mathrm{U} \\
+  &amp; \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0} \ar[ur]_i \ar[d]_{h'_n} &amp; \\
+  &amp; \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{{}_n\mathrm{T}_0} \ar[r]^-{\sim}_-{j_n} &amp; \mathrm{J}\mathscr{O}_{\mathrm{M}_n} \subset \mathscr{O}_{\mathrm{M}_n}
+} \]
+proves that \(h'(\mathrm{K})\) is contained in \(\operatorname{Ker} h'_n\) for every \(n\), hence is contained in \(\bigcap_n \operatorname{Ker} h'_n\), and it suffices to show that the latter is zero. Now the sheaf \(\mathscr{O}_{\mathrm{T}_0}\) equals the sheaf \(\mathscr{O}_{\mathrm{S}_0}[\mathbb{Z}]\), the algebra of the group \(\mathbb{Z}\) with coefficients in \(\mathscr{O}_{\mathrm{S}_0}\), while \(\mathscr{O}_{{}_n\mathrm{T}_0}\) is the quotient algebra \(\mathscr{O}_{\mathrm{S}_0}[\mathbb{Z}/n\mathbb{Z}]\).</p>
+<p>Let \(a = \sum_{m \in \mathbb{Z}} a_m \otimes m\) be an element of \(\mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}\). The \(a_m\) are thus sections of J, almost all zero. Take \(n\) large enough so that the indices \(m\) for which \(a_m\) is non-zero have distinct images in \(\mathbb{Z}/n\mathbb{Z}\). Then if \(a \in \operatorname{Ker} h'_n\), we necessarily have \(a = 0\). This proves that \(\bigcap_n \operatorname{Ker} h'_n = 0\), and proves <a class="ref" href="#XV.2.7">2.7</a>.</p>
+<p>Now let \(\mathrm{K}_0\) be the kernel of \(h\); consider the following diagram:
+\[ \xymatrix{
+  &amp; &amp; &amp; 0 \ar[d] &amp; \\
+  &amp; \mathrm{J}\mathscr{O}_\mathrm{U} \ar[d]_l &amp; &amp; \mathrm{K}_0 \ar[d] &amp; \\
+  0 \ar[r] &amp; \mathrm{J}\mathscr{O}_{\mathrm{U}_0} \ar[r]^-i \ar[d] &amp; \mathscr{O}_\mathrm{U} \ar[r] &amp; \mathscr{O}_{\mathrm{U}_0} \ar[r] \ar[d]^h &amp; 0 \\
+  &amp; \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0} &amp; &amp; \mathscr{O}_{\mathrm{T}_0} \ar[d] &amp; \\
+  &amp; &amp; &amp; 0 &amp;
+} \]
+The sheaf \(\mathscr{O}_\mathrm{U}\) defines an element \(\Phi\) of the group \(\operatorname{Ext}^1_{\mathscr{O}_\mathrm{U}}(\mathscr{O}_{\mathrm{U}_0}, \mathrm{J}\mathscr{O}_{\mathrm{U}_0})\). Let \(\Psi\) be the element of \(\operatorname{Ext}^1_{\mathscr{O}_\mathrm{U}}(\mathrm{K}_0, \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0})\) deduced from \(\Phi\) by the bifunctoriality of \(\operatorname{Ext}^1(\ ,\ )\) thanks to the morphisms \(\mathrm{K}_0 \to \mathscr{O}_{\mathrm{U}_0}\) and \(i : \mathrm{J}\mathscr{O}_{\mathrm{U}_0} \to \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}\). It follows from <a class="ref" href="#III.4.1">Exp. III 4.1</a> and from the infinitesimal criterion of flatness (see <a class="ref" href="#III.4.3">Exp. III 4.3</a>) that there exists a subscheme of U, <em>flat over S</em>, which lifts \(\mathrm{T}_0\), if and only if \(\Psi\) is zero.</p>
+<p>But note that \(\mathrm{T}_0\) is affine; it therefore suffices (<a class="ref" href="#III.4.5">Exp. III 4.5 and 4.6</a>) to show that there exists, locally on U, a subscheme flat over S which lifts \(\mathrm{T}_0\). In short, it suffices to show that the image of \(\Psi\) in the sheaf:
+\[ \mathscr{E} = \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{U}}(\mathrm{K}_0, \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}) \]
+is zero. We shall again denote by \(\Psi\) this element of \(\Gamma(\mathrm{U}, \mathscr{E})\).</p>
+<p><strong>c) Reduction to the case of S local artinian, with algebraically closed residue field.</strong></p>
+<p>Since \(\mathrm{K}_0\) and \(\mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}\) are coherent sheaves, so is the sheaf \(\mathscr{E}\); moreover \(\mathscr{E}\) has its support in \(\mathrm{T}_0\), since this is the case for \(\mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}\). To show that the section \(f\) of \(\mathscr{E}\) is zero, it suffices to see that for every point \(u\) of \(\mathrm{T}_0\), the image of \(f\) in the fibre of \(\mathscr{E}\) at the point \(u\) is zero. But the formation of the \(\mathscr{E}\mkern-2mu xt^i(\ ,\ )\) of coherent sheaves commutes with flat extensions of the base<sup class="footnote-ref"><a id="XV-fn2ref" href="#XV-fn2">2</a></sup>, so that we are reduced to proving the existence of a lifting of \(\mathrm{T}_0 \cap \operatorname{Spec} \mathscr{O}_u\) which is flat over S. Let \(s\) be the projection of \(u\) onto S; we may then replace S by \(\operatorname{Spec} \mathscr{O}_s\) and G by \(\mathrm{G} \times_\mathrm{S} \operatorname{Spec} \mathscr{O}_s\). After making, again, a faithfully flat extension, we may assume that \(\mathscr{O}_s\) has an algebraically closed residue field (EGA \(0_{\text{IV}}\) 10.3.1).</p>
+<p>Let \(\mathfrak{m}\) be the maximal ideal of \(\mathscr{O}_s\) and \(\mathrm{S}_n = \operatorname{Spec} \mathscr{O}_s/\mathfrak{m}^n\). Suppose we have shown that for every \(n &gt; 0\), the obstruction to lifting \(\mathrm{T}_0 \times_\mathrm{S} \mathrm{S}_n = (\mathrm{T}_0)_n\) to a subscheme of \(\mathrm{G}_n = \mathrm{G} \times_\mathrm{S} \mathrm{S}_n\), flat over \(\mathrm{S}_n\), is zero, and let \(\mathrm{T}_n\) be the unique lifting of \((\mathrm{T}_0)_n\), flat over \(\mathrm{S}_n\), which is a subtorus of \(\mathrm{G}_n\). It is clear that if \(n &gt; n'\), we have:
+\[ (\mathrm{T}_n) \underset{\mathrm{S}_{n'}}{\times} \mathrm{S}_{n'} = \mathrm{T}_{n'}. \]</p>
+<p>If then \(u\) is a point of \(\mathrm{T}_0\) projecting onto \(s\), it follows from the lemma below, applied to the coherent system of liftings \((\mathrm{T}_n \cap \operatorname{Spec} \mathscr{O}_u)\) of \((\mathrm{T}_0)_n \cap \operatorname{Spec} \mathscr{O}_u\), that there does exist a lifting of \(\mathrm{T}_0 \cap \operatorname{Spec} \mathscr{O}_u\) flat over \(\mathscr{O}_s\). We are therefore reduced to proving that \(\Psi\) is zero when \(\mathrm{S} = \mathrm{S}_n\) is the spectrum of a local artinian ring with algebraically closed residue field, and to proving the:</p>
+<div class="thm thm-plain lemme" id="XV.2.8">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Let \(\mathrm{A} \to \mathrm{B}\) be a local homomorphism of noetherian local rings, \(\mathfrak{m}\) the maximal ideal of A, J an ideal of square zero of A, M a B-module of finite type, \(\mathrm{A}_0 = \mathrm{A}/\mathrm{J}\), \(\mathrm{B}_0 = \mathrm{B}/\mathrm{JB}\), \(\mathrm{M}_0 = \mathrm{M}/\mathrm{JM}\), \(\mathrm{N}_0\) a \(\mathrm{B}_0\)-module quotient of \(\mathrm{M}_0\) which is flat over \(\mathrm{A}_0\). For every integer \(n &gt; 0\) denote by \(\mathrm{A}_n\), \(\mathrm{A}_{0,n}\), etc. the objects obtained by the base extension \(\mathrm{A} \to \mathrm{A}/\mathfrak{m}^n = \mathrm{A}_n\), and let \(\overline{\mathrm{J}}_n\) be the image of J in \(\mathrm{A}_n\). For every integer \(n &gt; 0\), let \(\mathrm{N}_n\) be a B-module quotient of \(\mathrm{M}_n\), flat over \(\mathrm{A}_n\), which lifts \(\mathrm{N}_{0,n}\), and suppose that for \(n \geqslant n'\), \(\mathrm{N}_{n'}\) is obtained from \(\mathrm{N}_n\) by the base extension \(\mathrm{A}_n \to \mathrm{A}_{n'}\). Then there exists a B-module N, quotient of M, flat over A, which lifts \(\mathrm{N}_0\).</p></div>
+</div>
+<p><em>Proof of <a class="ref" href="#XV.2.8">2.8</a>.</em> Denote by \(\mathrm{P}_0\) the kernel of the epimorphism \(\mathrm{M}_0 \to \mathrm{N}_0\). For every \(n &gt; 0\), we thus have the following commutative diagram, in which the horizontal rows are exact:
+\[ \xymatrix@C=1.4em@R=1.6em{
+  &amp; &amp; &amp; 0 \ar[d] &amp; &amp; \\
+  &amp; &amp; &amp; \mathrm{P}_{0,n} &amp; &amp; \\
+  (\ast)_n &amp; 0 \ar[r] &amp; \overline{\mathrm{J}}_n\mathrm{M}_n \ar[r] \ar[d] &amp; \mathrm{M}_n \ar[r] \ar[d] &amp; \mathrm{M}_{0,n} \ar[r] \ar[d] &amp; 0 \\
+  &amp; &amp; \overline{\mathrm{J}}_n \otimes_{\mathrm{A}_{0,n}} \mathrm{M}_{0,n} \ar[u] \ar[d] &amp; &amp; &amp; \\
+  &amp; 0 \ar[r] &amp; \overline{\mathrm{J}}_n \otimes_{\mathrm{A}_{0,n}} \mathrm{N}_{0,n} \ar[r] &amp; \mathrm{N}_n \ar[r] \ar[d] &amp; \mathrm{N}_{0,n} \ar[r] \ar[d] &amp; 0 \\
+  &amp; &amp; &amp; 0 &amp; 0 &amp;
+} \]
+Moreover, by hypothesis, the diagram \((\ast)_{n+1}\) reduces to \((\ast)_n\) modulo \(\mathfrak{m}^n\).</p>
+<p>The Artin-Rees lemma (Bourbaki, <em>Alg. comm.</em>, Chap. 3 §3 cor. 1) shows that the filtration defined on JM (resp. \(\mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{M}_0\) and \(\mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0\)) by the kernels of the morphisms:
+\[ \mathrm{JM} \longrightarrow \overline{\mathrm{J}}_n\mathrm{M}_n, \quad (\text{resp. } \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{M}_0 \longrightarrow \overline{\mathrm{J}}_n \otimes_{\mathrm{A}_{0,n}} \mathrm{M}_{0,n} \text{ and } \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0 \longrightarrow \overline{\mathrm{J}}_n \otimes_{\mathrm{A}_{0,n}} \mathrm{N}_{0,n}) \]
+is \(\mathfrak{m}\mathrm{B}\)-good, so that, passing to the projective limit over the diagrams \((\ast)_n\) and denoting by \(\widehat{\mathrm{Q}}\) the separated completion of a B-module Q for the \(\mathfrak{m}\mathrm{B}\)-adic topology, we obtain the following commutative diagram in which the two horizontal rows are still exact:
+\[ \xymatrix@C=1.4em@R=1.6em{
+  &amp; &amp; &amp; 0 \ar[d] &amp; &amp; \\
+  &amp; &amp; &amp; \widehat{\mathrm{P}}_0 &amp; &amp; \\
+  \widehat{(\ast)} &amp; 0 \ar[r] &amp; \widehat{\mathrm{JM}} \ar[r] \ar[d] &amp; \widehat{\mathrm{M}} \ar[r] \ar[d] &amp; \widehat{\mathrm{M}}_0 \ar[r] \ar[d] &amp; 0 \\
+  &amp; &amp; \mathrm{J}\widehat{\otimes}_{\mathrm{A}_0}\mathrm{M}_0 \ar[u] \ar[d] &amp; &amp; &amp; \\
+  &amp; 0 \ar[r] &amp; \mathrm{J}\widehat{\otimes}_{\mathrm{A}_0}\mathrm{N}_0 \ar[r] &amp; \varprojlim_n \mathrm{N}_n \ar[r] \ar[d] &amp; \widehat{\mathrm{N}}_0 \ar[r] \ar[d] &amp; 0 \\
+  &amp; &amp; &amp; 0 &amp; 0 &amp;
+} \]
+Now \((\mathrm{B}, \mathfrak{m}\mathrm{B})\) is a Zariski ring and \(\mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0\) is of finite type over B, hence is separated for the \(\mathfrak{m}\mathrm{B}\)-adic topology. The diagram \(\widehat{(\ast)}\) then shows that the morphism:
+\[ \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{M}_0 \longrightarrow \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0 \]
+deduced from the epimorphism \(\mathrm{M}_0 \to \mathrm{N}_0\) factors through JM:
+\[ \xymatrix{
+  \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{M}_0 \ar[r]^-{\text{can.}} \ar[dr] &amp; \mathrm{JM} \ar[d] \\
+  &amp; \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0
+} \]</p>
+<p>Under these conditions, it follows from <a class="ref" href="#III.4.1">Exp. III 4.1</a> and <a class="ref" href="#III.4.3">Exp. III 4.3</a> that there exists a B-module quotient N of M, flat over A, which lifts \(\mathrm{N}_0\), if and only if a certain element \(g\) of \(\mathrm{E} = \operatorname{Ext}^1_\mathrm{B}(\mathrm{P}_0, \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0)\) is zero. More precisely, the exact sequence:
+\[ 0 \longrightarrow \mathrm{JM} \longrightarrow \mathrm{M} \longrightarrow \mathrm{M}_0 \longrightarrow 0 \]
+defines an element \(f\) of F, where F is the B-module \(\operatorname{Ext}^1_\mathrm{B}(\mathrm{M}_0, \mathrm{JM})\), and \(g\) is the image of \(f\) under the natural morphism \(\mathrm{F} \to \mathrm{E}\) coming, by bifunctoriality, from the morphisms:
+\[ \mathrm{P}_0 \longrightarrow \mathrm{M}_0 \qquad \text{and} \qquad \mathrm{JM} \longrightarrow \mathrm{J} \otimes_{\mathrm{A}_0} \mathrm{N}_0. \]
+It follows from the diagram \(\widehat{(\ast)}\) and from <a class="ref" href="#III.4.1">Exp. III 4.1</a> that the image of \(g\) in \(\widehat{\mathrm{E}}\), canonically identified with \(\operatorname{Ext}^1_{\widehat{\mathrm{B}}}(\widehat{\mathrm{P}}_0, \mathrm{J}\widehat{\otimes}_{\mathrm{A}_0}\mathrm{N}_0)\), is zero. But E is of finite type over B, hence is separated for the \(\mathfrak{m}\mathrm{B}\)-adic topology, and consequently \(g\) is indeed equal to 0, which completes the proof of <a class="ref" href="#XV.2.8">2.8</a>.</p>
+<p><strong>d) Study of \(\mathscr{E}\).</strong> We therefore suppose that S is the spectrum of a local artinian ring A, with algebraically closed residue field \(k\). Let \(\mathrm{A}_0\) be the ring of \(\mathrm{S}_0\), \(\mathfrak{m}_0\) the maximal ideal of \(\mathrm{A}_0\). Since \(\mathrm{S}_0\) is artinian, \(\mathrm{T}_0\) is closed in G (<a class="ref" href="#VIB.1.4">Exp. VI<sub>B</sub> 1.4.2</a>); we may therefore take the open subset U equal to G, so that:
+\[ \mathscr{E} = \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0}). \]</p>
+<p>Let \(\mathrm{B}_0\) be the ring of the affine \(\mathrm{S}_0\)-scheme \(\mathrm{T}_0 = \mathbb{G}_{m,\,\mathrm{S}_0}\) and \(\overline{\mathrm{B}}_0\) the ring of the special fibre \(\mathrm{T}_0 \times_{\mathrm{S}_0} \operatorname{Spec}(k) = \mathbb{G}_{m,\,k}\) of \(\mathrm{T}_0\). The sheaf \(\mathscr{E}\) is a coherent \(\mathscr{O}_{\mathrm{T}_0}\)-module, hence is defined by a \(\mathrm{B}_0\)-module of finite type which we shall denote by E.</p>
+<p>Consider the graded module associated to E and to the \(\mathfrak{m}_0\mathrm{B}_0\)-adic filtration:
+\[ \mathrm{E}_r = \mathfrak{m}_0^r\mathrm{E}/\mathfrak{m}_0^{r+1}\mathrm{E}. \]
+Each \(\mathrm{E}_r\) is thus a \(\overline{\mathrm{B}}_0\)-module of finite type, and \(\mathrm{E}_r = 0\) for \(r\) large enough, \(\mathrm{S}_0\) being artinian.</p>
+<p>Now let \(g\) be a section of G over S which over \(\mathrm{S}_0\) induces a section \(g_0\) of \(\mathrm{T}_0\). Translation (on the left, to fix ideas) by the element \(g\) defines an "automorphism of the situation" from the point of view of the obstruction problem under consideration. In particular, to \(g\) corresponds an \(\mathrm{S}_0\)-automorphism of the sheaf \(\mathscr{E}\) which leaves the obstruction \(\Psi\) fixed. More precisely, \(g\) defines a semi-linear automorphism of the \(\mathrm{B}_0\)-module E (relative to the \(\mathrm{A}_0\)-automorphism of \(\mathrm{B}_0\) defined by the translation by \(g_0\) in the group \(\mathrm{T}_0\)). By reduction modulo \(\mathfrak{m}_0^{r+1}\), \(g\) thus defines a semi-linear automorphism of \(\mathrm{E}_r\) (relative to the \(k\)-automorphism of \(\overline{\mathrm{B}}_0\) defined by the translation by \(g_0 \times_{\mathrm{S}_0} \operatorname{Spec}(k)\) in \(\mathrm{T}_0 \times_{\mathrm{S}_0} \operatorname{Spec}(k)\)).</p>
+<div class="thm thm-plain lemme" id="XV.2.9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>For every integer \(r \geqslant 0\), \(\mathrm{E}_r\) is a locally free \(\mathrm{B}_0\)-module.</p></div>
+</div>
+<p>Let \(x\) be a point of \(\mathrm{T}_0\), \(\kappa(x)\) its residue field, \((\mathrm{E}_r)_x\) "the fibre" of \(\mathrm{E}_r\) at \(x\), equal to \(\mathrm{E}_r \otimes_{\overline{\mathrm{B}}_0} \kappa(x)\), \(\ell(x)\) the rank of \((\mathrm{E}_r)_x\) over \(\kappa(x)\), \(\ell\) the maximum value of \(\ell(x)\) as \(x\) runs over the points of \(\mathrm{T}_0\). Denote by L the largest closed subscheme of \(\operatorname{Spec} \overline{\mathrm{B}}_0 = \mathbb{G}_{m,\,k}\) over which \(\mathrm{E}_r\) is locally free of rank \(\ell\) (TDTE IV Lemma 3.6). Let \(\beta\) be a point of \(\mathrm{L}(k)\) (one exists, L being of finite type over \(k\) algebraically closed) and let \(\alpha\) be a point of \(\mathbb{G}_{m,\,k}(k)\) of order equal to a power \(n\) of \(q\). The point \(\alpha\) is thus rational over \(k\), and since, by hypothesis, \({}_n\mathrm{T}_0\) lifts to a subscheme \(\mathrm{M}_n\) étale over S, there exists a section \(a\) of G over S which lifts \(\alpha\) and which, over \(\mathrm{S}_0\), is a section of \(\mathrm{T}_0\). The remarks made above then show that the fibres of \(\mathrm{E}_r\) are \(k\)-isomorphic at the points \(\beta\) and \(\alpha\beta\) of \(\mathbb{G}_{m,\,k}(k)\). But the points of order a power of \(q\) are dense in \(\mathbb{G}_{m,\,k}\), and the same holds for their translates by \(\beta\). Since L is closed in \(\mathbb{G}_{m,\,k}\) and \(\mathbb{G}_{m,\,k}\) is reduced, L is equal to \(\mathbb{G}_{m,\,k}\) and \(\mathrm{E}_r\) is locally free over \(\overline{\mathrm{B}}_0\), of rank \(\ell\).</p>
+<p><strong>e) End of the proof of theorem <a class="ref" href="#XV.2.1">2.1</a>.</strong></p>
+<p>Let \(\mathrm{K}_0(n)\) be the sheaf of ideals of \(\mathscr{O}_{\mathrm{G}_0}\) defining the closed subscheme \({}_n\mathrm{T}_0\). The sheaf \(\mathrm{K}_0\)<sup class="footnote-ref"><a id="XV-fn3ref" href="#XV-fn3">3</a></sup> is thus a subsheaf of \(\mathrm{K}_0(n)\). Let us set, for simplicity:
+\[ \mathrm{R} = \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{\mathrm{T}_0} \qquad \text{and} \qquad \mathrm{R}(n) = \mathrm{J} \otimes_{\mathrm{S}_0} \mathscr{O}_{{}_n\mathrm{T}_0}. \]
+The sheaf \(\mathrm{R}(n)\) is thus a quotient of R, and we have the diagram of maps:
+\[ \xymatrix{
+  &amp; \mathrm{K}_0 \ar[d] &amp; &amp; \\
+  &amp; \mathrm{K}_0(n) \ar[d] &amp; &amp; \\
+  0 \ar[r] &amp; \mathrm{J}\mathscr{O}_\mathrm{G} \ar[r] \ar[d] &amp; \mathscr{O}_\mathrm{G} \ar[r] &amp; \mathscr{O}_{\mathrm{G}_0} \ar[r] &amp; 0 \\
+  &amp; \mathrm{R} \ar[d] &amp; &amp; \\
+  &amp; \mathrm{R}(n) &amp; &amp;
+} \]
+Using then the bifunctoriality of \(\mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\ ,\ )\), we obtain the following commutative diagram:
+\[ \xymatrix@C=1.4em{
+  \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathscr{O}_{\mathrm{G}_0}, \mathrm{J}\mathscr{O}_\mathrm{G}) \ar[dr] &amp; &amp; \\
+  &amp; \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0(n), \mathrm{R}) \ar[r] \ar[d] &amp; \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}) = \mathscr{E} \ar[d] \\
+  &amp; \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0(n), \mathrm{R}(n)) \ar[r] &amp; \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}(n))
+} \]
+Denote again by \(\Phi\) the element of \(\mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathscr{O}_{\mathrm{G}_0}, \mathrm{J}\mathscr{O}_\mathrm{G})\) defined by the exact sequence:
+\[ 0 \longrightarrow \mathrm{J}\mathscr{O}_\mathrm{G} \longrightarrow \mathscr{O}_\mathrm{G} \longrightarrow \mathscr{O}_{\mathrm{G}_0} \longrightarrow 0 \]
+so that \(\Psi\) is the image of \(\Phi\) in \(\mathscr{E}\). Since \({}_n\mathrm{T}_0\) lifts to a subscheme \(\mathrm{M}_n\) of G, flat over S, the image of \(\Phi\) in the sheaf \(\mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0(n), \mathrm{R}(n))\) is zero (<a class="ref" href="#III.4.1">Exp. III 4.1</a>); a fortiori the image of \(\Phi\) in \(\mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}(n))\), which is also the image of \(\Psi\), is zero.</p>
+<div class="thm thm-plain lemme" id="XV.2.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>The canonical morphism:
+  \[ \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}) \otimes_{\mathrm{B}_0} \mathscr{O}_{{}_n\mathrm{T}_0} \longrightarrow \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}(n)) \]
+  is injective for every integer \(n\).</p></div>
+</div>
+<p>Indeed, the affine scheme \(\mathrm{T}_0 = \mathbb{G}_{m,\,\mathrm{S}_0}\) has ring:
+\[ \mathrm{B}_0 = \mathrm{A}_0[\mathrm{T}, \mathrm{T}^{-1}]. \]
+The subscheme \({}_n\mathrm{T}_0\) is defined by the vanishing of the following section of \(\mathrm{B}_0\):
+\[ h(n) = \mathrm{T}^n - 1, \]
+which is regular (EGA \(0_{\text{IV}}\) 15.2.2) and remains regular after any base change \(\mathrm{S}'_0 \to \mathrm{S}_0\). We therefore have an exact sequence of sheaves:
+\[ 0 \longrightarrow \mathscr{O}_{\mathrm{T}_0} \xrightarrow{\ h(n)\ } \mathscr{O}_{\mathrm{T}_0} \longrightarrow \mathscr{O}_{{}_n\mathrm{T}_0} \longrightarrow 0. \]
+Since \({}_n\mathrm{T}_0\) is flat over S, we obtain, by tensoring with J over \(\mathscr{O}_{\mathrm{S}_0}\), the exact sequence:
+\[ 0 \longrightarrow \mathrm{R} \xrightarrow{\ h(n)\ } \mathrm{R} \longrightarrow \mathrm{R}(n) \longrightarrow 0. \]
+Then the exact sequence of the \(\mathscr{E}\mkern-2mu xt\):
+\[ \cdots \longrightarrow \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}) \xrightarrow{\ h(n)\ } \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}) \longrightarrow \mathscr{E}\mkern-2mu xt^1_{\mathscr{O}_\mathrm{G}}(\mathrm{K}_0, \mathrm{R}(n)), \]
+which completes the proof of the lemma.</p>
+<p>The above shows that for every integer \(n\) equal to a power of \(q\), the image of \(\Psi\) in \(\mathrm{E}/h(n)\mathrm{E}\) is zero. To show that \(\Psi\) is zero, it suffices to see that if \(\Psi \in \mathfrak{m}_0^r\mathrm{E}\), then \(\Psi \in \mathfrak{m}_0^{r+1}\mathrm{E}\). Let \(\overline{\Psi}\) be the image of \(\Psi\) in \(\mathrm{E}_r\). There exists an element \(\Psi(n)\) of E such that we have:
+\[ \Psi = \Psi(n)h(n) \qquad (n \text{ equal to a power of } q). \]
+We have remarked that the image \(\overline{h(n)}\) of \(h(n)\) in \(\overline{\mathrm{B}}_0\) is still \(\overline{\mathrm{B}}_0\)-regular. Since \(\mathrm{E}_s\) is locally free over \(\overline{\mathrm{B}}_0\) for every \(s\) (<a class="ref" href="#XV.2.9">2.9</a>), multiplication by \(\overline{h(n)}\) in \(\mathrm{E}_s\) is injective. One immediately deduces that \(\Psi(n)\) is in \(\mathfrak{m}_0^r\mathrm{E}\). Let \(\overline{\Psi(n)}\) be its image in \(\mathrm{E}_r\), so that we have the relation:
+\[ \overline{\Psi} = \overline{h(n)}\,\overline{\Psi(n)} \qquad (n \text{ equal to a power of } q). \]
+This shows that the set F of points of \(\mathbb{G}_{m,\,k}\) at which \(\overline{\Psi}\) takes the value 0 contains the dense set of points of order a power of \(q\). Moreover F is closed (since \(\mathrm{E}_r\) is locally free over \(\overline{\mathrm{B}}_0\)) and \(\mathbb{G}_{m,\,k}\) is reduced, so \(\overline{\Psi}\) is zero.</p>
+<p>This completes the proof of theorem <a class="ref" href="#XV.2.1">2.1</a>.</p>
+<section id="footnotes"><ol><li id="XV-fn1">N.D.E.: The idea of approximating a torus by its finite subgroups appears in Grothendieck's proof of the connectedness of centralizers of tori, see § 4.6 of BIBLE. <a class="backref" href="#XV-fn1ref">↩</a></li><li id="XV-fn2">N.D.E.: cf. EGA \(0_{\text{III}}\), 12.3.5. <a class="backref" href="#XV-fn2ref">↩</a></li><li id="XV-fn3">N.D.E.: introduced after lemma <a class="ref" href="#XV.2.7">2.7</a>. <a class="backref" href="#XV-fn3ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XV-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XV-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XV-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

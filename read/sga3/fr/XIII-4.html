@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIII · 4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XIII, 4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan. Dans la suite de cet exposé, nous reprenons la théorie développée par Chevalley dans son livre « Théorie des Groupes de…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XIII-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XIII-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/XIII-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XIII-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIII · 4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XIII, 4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan. Dans la suite de cet exposé, nous reprenons la théorie développée par Chevalley dans son livre « Théorie des Groupes de…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XIII-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIII · 4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XIII-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XIII</nav>
+<main>
+<h2 id="XIII.4">4. Algèbres de Lie sur un corps : rang, éléments réguliers, sous-algèbres de Cartan</h2>
+<p>Dans la suite de cet exposé, nous reprenons la théorie développée par Chevalley dans son livre « Théorie des Groupes de Lie III » (Act. Sc. Ind. 1226, Paris 1955), la technique des schémas nous permettant d'éliminer l'hypothèse de caractéristique nulle. Nous commençons par rappeler dans le présent n° certaines notions et résultats bien connus.</p>
+<p>Soit \(\mathfrak{g}\) une algèbre de Lie sur un anneau \(k\). Pour tout \(a \in \mathfrak{g}\), on désigne par \(\mathrm{ad}(a)\) l'endomorphisme
+\[
+\mathrm{ad}(a)\cdot x = [a,x]
+\]
+de \(\mathfrak{g}\), qui est une dérivation de l'algèbre de Lie \(\mathfrak{g}\). Or pour toute dérivation D de l'algèbre de Lie \(\mathfrak{g}\), le nil-espace de D, i.e. la réunion des noyaux des itérés de D, est une sous-algèbre de Lie de \(\mathfrak{g}\), comme on voit sur la formule de Leibniz
+\[
+\mathrm{D}^m([x,y]) = \sum_{0\leqslant p\leqslant m} \binom{m}{p} [\mathrm{D}^px, \mathrm{D}^{m-p}y].
+\]
+Nous poserons
+\[
+\mathrm{Nil}(a,\mathfrak{g}) = \text{ nil-espace de } \mathrm{ad}(a) = \bigcup_{m\geqslant 0} \mathrm{Ker}\,\mathrm{ad}(a)^m;
+\]
+quand aucune confusion ne sera à craindre, nous le noterons simplement \(\mathrm{Nil}(a)\), et l'appellerons le nil-espace de \(a\) (dans \(\mathfrak{g}\)).</p>
+<div class="thm thm-plain proposition" id="XIII.4.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body"><p>Pour tout \(a \in \mathfrak{g}\), son nil-espace \(\mathrm{Nil}(a,\mathfrak{g})\) est une sous-algèbre de Lie de \(\mathfrak{g}\), égale à son propre normalisateur.</p></div>
+</div>
+<p>Il reste à prouver que c'est son propre normalisateur, i.e. que tout élément de \(\mathfrak{g}/\mathrm{Nil}\) annulé par la représentation adjointe de Nil dans \(\mathfrak{g}/\mathrm{Nil}\) est nul, ce qui est trivial (car tout élément dans ce quotient annulé par \(\mathrm{Ad}(a)\) est nul).</p>
+<p>Dans la suite de ce N°, nous supposons que \(k\) est un corps, et \(\mathfrak{g}\) de dimension finie sur \(k\). Nous désignerons par \(\mathrm{W}(\mathfrak{g})\) le schéma sur \(k\) défini par \(\mathfrak{g}\), dont les points dans la \(k\)-algèbre A sont les éléments de \(\mathfrak{g}\otimes_k \mathrm{A}\). Si \(a \in \mathfrak{g}\), le polynôme caractéristique de \(\mathrm{ad}(a)\) est aussi appelé <em>polynôme caractéristique</em> ou <em>polynôme de Killing</em> de \(a\) dans \(\mathfrak{g}\), soit
+\[
+\mathrm{P}_{\mathfrak{g}}(a,t) = t^n + c_1(a)t^{n-1} + \cdots + c_n(a),
+\]
+où \(n = \mathrm{rang}_k\,\mathfrak{g}\), les \(c_i(a) \in k\). Prenant également ce polynôme pour \(a \in \mathfrak{g}\otimes_k \mathrm{A}\)<sup class="footnote-ref"><a id="XIII-fn8ref" href="#XIII-fn8">8</a></sup>, où A est une \(k\)-algèbre quelconque, on voit que les \(c_i(a)\) proviennent de sections bien déterminées \(c_i\) du faisceau structural de \(\mathrm{W}(\mathfrak{g})\) i.e. d'éléments de l'algèbre symétrique \(\mathrm{A} = \mathrm{Sym}_k(\mathfrak{g}^{\vee})\), où \(\mathfrak{g}^{\vee}\) est le dual du \(k\)-module \(\mathfrak{g}\). (Lorsque \(k\) est un corps infini, les \(c_i\) sont déterminés par la connaissance des fonctions polynômiales correspondantes \(\mathfrak{g} \to k\), mais il n'en est plus ainsi si \(k\) est un corps fini). Soit \(r\) le plus grand entier tel que le polynôme de Killing
+\[
+\mathrm{P}_{\mathfrak{g}}(t) = t^n + c_1t^{n-1} + \cdots + c_n \in \mathrm{A}[t]
+\]
+soit divisible par \(t^r\), i.e. on a :
+\[
+\mathrm{P}_{\mathfrak{g}}(t) = t^n + c_1t^{n-1} + \ldots + c_{n-r}t^r, \qquad c_{n-r} \neq 0.
+\]
+L'entier \(r\) est appelé le <em>rang nilpotent</em> de l'algèbre de Lie \(\mathfrak{g}\). Il est invariant par extension du corps de base.</p>
+<div class="thm thm-plain proposition" id="XIII.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Soit \(r\) le rang nilpotent de \(\mathfrak{g}\), et soit \(a \in \mathfrak{g}\). Alors on a
+  \[
+  \mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{g}) \geqslant r,
+  \]
+  et on a égalité si et seulement si on a
+  \[
+  c_{n-r}(a) \neq 0.
+  \]
+  Dans ce cas, \(\mathrm{Nil}(a,\mathfrak{g})\) est une algèbre de Lie nilpotente, (et nous verrons dans 5.7 b) la réciproque, lorsque \(\mathfrak{g}\) est l'algèbre de Lie d'un groupe algébrique G lisse sur \(k\)).</p></div>
+</div>
+<p>La première assertion est triviale, car par définition on a \(\mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{g}) =\) multiplicité de la racine nulle dans \(\mathrm{P}_{\mathfrak{g}}(a,t)\). Prouvons que si \(c_{n-r}(a) \neq 0\), alors \(\mathrm{Nil}(a)\) est nilpotente, ce qui signifie aussi que pour tout \(x \in \mathrm{Nil}(a)\), \(\mathrm{ad}_{\mathrm{Nil}(a)}(x)\) est un endomorphisme nilpotent. On peut supposer \(k\) algébriquement clos, alors comme \(\mathrm{ad}(a)_{\mathfrak{g}/\mathrm{Nil}(a)}\) est injectif, il existe un ouvert non vide U de \(\mathrm{W}(\mathrm{Nil}(a))\) tel que pour tout \(x \in \mathrm{U}(k)\), \(\mathrm{ad}(x)_{\mathfrak{g}/\mathrm{Nil}(a)}\) soit injectif donc \(\mathrm{Nil}(x) \subset \mathrm{Nil}(a)\) ; on peut supposer de plus U contenu dans l'ouvert des points où \(c_{n-r}\) ne s'annule pas (puisque cet ouvert est non vide en vertu de \(c_{n-r}(a) \neq 0\)) et alors \(\mathrm{Nil}(x)\) ayant même dimension que \(\mathrm{Nil}(a)\), on aura \(\mathrm{Nil}(x) = \mathrm{Nil}(a)\). Par suite, pour tout \(x \in \mathrm{U}(k)\), \(\mathrm{ad}(x)_{\mathrm{Nil}(a)}\) est nilpotent, et par le principe de prolongement des identités algébriques, cela restera vrai pour tout \(x \in \mathrm{Nil}(a)\), donc \(\mathrm{Nil}(a)\) est nilpotent.</p>
+<p>On dit que l'élément \(a\) de \(\mathfrak{g}\) est <em>régulier</em>, si \(c_{n-r}(a) \neq 0\) i.e. si \(\mathrm{rang}_k(\mathrm{Nil}(a,\mathfrak{g}) = r\). Lorsque \(k\) est infini, cela signifie donc aussi que \(\mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{g})\) est le plus petit possible (pour \(a\) variable dans \(\mathfrak{g}\)). En tous cas, la notion d'élément régulier de \(\mathfrak{g}\) est invariante par extension du corps de base, et l'ensemble des points de \(\mathrm{W}(\mathfrak{g})\) qui sont réguliers, (i.e. qui proviennent de points réguliers de \(\mathrm{W}(\mathfrak{g})\) à valeur dans une extension convenable de \(k\)) est ouvert, car identique à \(\mathrm{W}(\mathfrak{g})_{c_{n-r}}\) (ensemble des points où \(c_{n-r}\) est inversible).</p>
+<div class="thm thm-plain corollaire" id="XIII.4.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p>Soit \(a\) un élément régulier de \(\mathfrak{g}\), \(\mathfrak{h}\) une sous-algèbre de Lie de \(\mathfrak{g}\) qui contient \(a\). Alors \(\mathfrak{h}\) est nilpotente si et seulement si \(\mathfrak{h} \subset \mathrm{Nil}(a,\mathfrak{g})\) ; en particulier, \(\mathrm{Nil}(a,\mathfrak{g})\) est une sous-algèbre nilpotente maximale de \(\mathfrak{g}\).</p></div>
+</div>
+<p>Comme \(\mathrm{Nil}(a)\) est nilpotente, la relation \(\mathfrak{h} \subset \mathrm{Nil}(a)\) implique en effet que \(\mathfrak{h}\) est nilpotente, et inversement, si \(\mathfrak{h}\) est nilpotente, elle est contenue dans le nil-espace de son élément \(a\), i.e. \(\mathfrak{h} \subset \mathrm{Nil}(a)\).</p>
+<div class="thm thm-plain proposition" id="XIII.4.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>Supposons \(k\) infini. Soit \(\mathfrak{d}\) une sous-algèbre de Lie de \(\mathfrak{g}\). Considérons les conditions suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(\mathfrak{d}\) est nilpotente maximale et contient un élément régulier de \(\mathfrak{g}\).</p></li>
+  <li><span class="item-label">(i bis)</span> <p>\(\mathfrak{d}\) est de la forme \(\mathrm{Nil}(a,\mathfrak{g})\), où \(a\) est un élément régulier de \(\mathfrak{g}\).</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(\mathfrak{d}\) est nilpotente et de la forme \(\mathrm{Nil}(a,\mathfrak{g})\), où \(a \in \mathfrak{g}\).</p></li>
+  <li><span class="item-label">(ii bis)</span> <p>\(\mathfrak{d}\) est nilpotente, et il existe \(a \in \mathfrak{d}\) tel que \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) soit injectif.</p></li>
+  <li><span class="item-label">(iii)</span> <p>\(\mathfrak{d}\) est nilpotente et identique à son propre normalisateur.</p></li>
+  </ol>
+  <p>On a les implications :
+  \[
+  (\mathrm{i}) \Leftrightarrow (\mathrm{i\ bis}) \Rightarrow (\mathrm{ii}) \Leftrightarrow (\mathrm{ii\ bis}) \Leftrightarrow (\mathrm{iii})
+  \]
+  (et nous verrons dans 5.7 a) que si \(\mathfrak{g}\) est l'algèbre de Lie d'un groupe algébrique lisse, alors toutes les conditions précédentes sont équivalentes).</p></div>
+</div>
+<p>L'équivalence de (i) et (i bis) est triviale par 4.3, et ces conditions impliquent trivialement (ii). L'équivalence de (ii) et (ii bis) est également triviale, ainsi que (ii bis) \(\Rightarrow\) (iii) (cf. 4.1). Reste à prouver l'implication (iii)\(\Rightarrow\)(ii bis), la seule d'ailleurs qui utilise le fait que \(k\) soit infini, et qui résulte aussitôt du</p>
+<div class="thm thm-plain lemme" id="XIII.4.5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>Soit \(\mathfrak{d}\) une algèbre de Lie nilpotente sur un corps infini \(k\), opérant sur un vectoriel V de dimension finie. Supposons que pour tout \(x \in \mathfrak{d}\), l'endomorphisme \(u(x)\) soit non injectif. Alors il existe un élément \(v\) non nul de V annulé par \(\mathfrak{d}\).</p></div>
+</div>
+<p>On peut supposer \(k\) algébriquement clos et \(\mathfrak{d}\) de dimension finie. On sait alors que V est somme directe d'un nombre fini de sous-espaces vectoriels stables non nuls \(\mathrm{V}_i\) (\(1 \leqslant i \leqslant n\)), tels que pour tout \(i\), et tout \(x \in \mathfrak{d}\), \(u(x)|_{\mathrm{V}_i}\) ait une seule valeur propre \(\lambda_i(x)\), (cf. Bourbaki, <em>Groupes et Algèbres de Lie</em>, Chap. I, § 4, Exercice 22). Soit \(c_i(x)\) le terme constant du polynôme caractéristique de \(u(x)|_{\mathrm{V}_i}\), de sorte que \(\lambda_i(x) = 0\) si et seulement si \(c_i(x) = 0\). Alors \(c_i\) est une fonction polynômiale sur \(\mathfrak{d}\), et l'hypothèse signifie que \(\mathfrak{d}\) est la réunion des ensembles de zéros des \(c_i\). Donc un des \(c_i\) est nul, ce qui nous ramène (remplaçant V par \(\mathrm{V}_i\)) au cas où V est tel que les \(u(x)\) (\(x \in \mathfrak{d}\)) sont nilpotents. Mais alors le théorème d'Engel (Bourbaki <em>loc. cit.</em> th. 1) implique qu'il existe \(v\) non nul dans V annulé par \(\mathfrak{d}\). C.Q.F.D.</p>
+<p>On voit facilement que (\(k\) étant toujours un corps infini) les conditions (i) (i bis) de 4.4 sont invariantes par toute extension du corps de base. Si elles sont remplies, on dira que \(\mathfrak{d}\) est une <em>sous-algèbre de Cartan</em> de \(\mathfrak{g}\) ; dans le cas général (\(k\) non nécessairement infini) on dira que \(\mathfrak{d}\) est une sous-algèbre de Cartan de \(\mathfrak{g}\), si elle devient une sous-algèbre de Cartan pour une (et par suite, toute) extension du corps de base \(k \to k'\), avec \(k'\) infini. Cela implique donc que \(\mathfrak{d}\) est nilpotente et égale à son propre normalisateur.</p>
+<div class="thm thm-plain proposition" id="XIII.4.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(a\) un élément de \(\mathfrak{g}\). Si \(a\) est régulier, il est contenu dans une sous-algèbre de Cartan et une seule de \(\mathfrak{g}\) (et nous verrons dans 6.1 d) la réciproque lorsque \(k\) est algébriquement clos et \(\mathfrak{g}\) l'algèbre de Lie d'un groupe algébrique lisse).</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(\mathfrak{d}\) une sous-algèbre de Cartan de \(\mathfrak{g}\), \(a\) un élément de \(\mathfrak{d}\), alors \(a\) est régulier dans \(\mathfrak{g}\) si et seulement si \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) est injectif.</p></li>
+  </ol></div>
+</div>
+<p>En effet, pour a) on note que si \(a\) est régulier, alors \(\mathrm{Nil}(a,\mathfrak{g})\) est une sous-algèbre de Cartan de \(\mathfrak{g}\) (car c'est vrai sur une extension infinie \(k'\) de \(k\)), et il résulte alors aussitôt de 4.3 que toute sous-algèbre de Cartan de \(\mathfrak{g}\) contenant \(a\) est identique à la précédente. Pour b) on note que la nullité<sup class="footnote-ref"><a id="XIII-fn9ref" href="#XIII-fn9">9</a></sup> de \(\mathrm{ad}(a)_{\mathfrak{g}}\) est égale à la somme des nullités de \(\mathrm{ad}(a)_{\mathfrak{d}}\) et de \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\), et comme la première vaut \(r\), la somme est égale à \(r\) si et seulement si \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) est injectif. C.Q.F.D.</p>
+<div class="thm thm-plain corollaire" id="XIII.4.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>Soient \(a\) un élément régulier de \(\mathfrak{g}\), \(\mathfrak{d}\) une sous-algèbre de Cartan de \(\mathfrak{g}\) contenant \(a\), A une algèbre sur \(k\), \(\mathfrak{g}_{\mathrm{A}}\) et \(\mathfrak{d}_{\mathrm{A}} \subset \mathfrak{g}_{\mathrm{A}}\) les A-algèbres de Lie déduites de \(\mathfrak{g}, \mathfrak{d}\) par changement de base, \(a_{\mathrm{A}}\) l'image de \(a\) dans \(\mathfrak{g}_{\mathrm{A}}\). Soit \(u\) un automorphisme de \(\mathfrak{g}_{\mathrm{A}}\). Pour que \(u(\mathfrak{d}_{\mathrm{A}}) = \mathfrak{d}_{\mathrm{A}}\), il faut et suffit que l'on ait \(u(a_{\mathrm{A}}) \in \mathfrak{d}_{\mathrm{A}}\).</p></div>
+</div>
+<p>La condition est trivialement nécessaire, prouvons qu'elle est aussi suffisante. Si elle est remplie, alors \(\mathfrak{d}' = u(\mathfrak{d}_{\mathrm{A}})\) est une sous-algèbre de Lie contenant \(a_{\mathrm{A}}\), et dont tout élément \(b\) est tel que \(\mathrm{ad}(b)_{\mathfrak{d}'}\) soit nilpotent (car \(\mathfrak{d}'\) est isomorphe à \(\mathfrak{d}_{\mathrm{A}}\) qui a cette propriété, comme il résulte aussitôt de la définition de « nilpotent » dans Bourbaki, <em>Groupes et Algèbres de Lie</em>, Chap. I, § 4, déf. 1). Prenant \(b = a_{\mathrm{A}}\), on voit que le nil-espace \(\mathrm{Nil}(b,\mathfrak{g}_{\mathrm{A}})\) contient \(\mathfrak{d}'\), d'autre part il est égal à \(\mathfrak{d}_{\mathrm{A}}\) et comme \(\mathfrak{d}'\) est localement facteur direct dans le module \(\mathfrak{g}_{\mathrm{A}}\) (\(\mathfrak{d}\) l'étant) donc dans \(\mathfrak{d}_{\mathrm{A}}\), et que c'est un module projectif de même rang \(r\) que ce dernier, on conclut qu'il lui est égal. C.Q.F.D.</p>
+<div class="thm thm-plain proposition" id="XIII.4.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body"><p>Soit \(\mathfrak{h}\) une sous-algèbre de Lie de \(\mathfrak{g}\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Les conditions suivantes sont équivalentes si \(k\) est infini :</p>
+    <ol class="enumerate">
+    <li><span class="item-label">(i)</span> <p>\(\mathfrak{h}\) contient une sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}\).</p></li>
+    <li><span class="item-label">(ii)</span> <p>\(\mathfrak{h}\) contient un élément régulier \(a\) de \(\mathfrak{g}\), et un élément \(b\) tel que \(\mathrm{ad}(b)_{\mathfrak{g}/\mathfrak{h}}\) soit injectif.</p></li>
+    <li><span class="item-label">(iii)</span> <p>\(\mathfrak{h}\) a même rang nilpotent que \(\mathfrak{g}\), et contient un élément régulier de \(\mathfrak{g}\).</p></li>
+    </ol>
+    <p>Ces conditions sont invariantes par extension du corps de base \(k\).</p></li>
+  <li><span class="item-label">b)</span> <p>Supposons que ces conditions soient vérifiées sur une extension infinie convenable \(k'\) de \(k\). Soit \(a \in \mathfrak{h}\), alors \(a\) est régulier dans \(\mathfrak{g}\) si et seulement si il est régulier dans \(\mathfrak{h}\) et \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{h}}\) est injectif, i.e. si et seulement si \(\mathrm{Nil}(a,\mathfrak{h}) = \mathrm{Nil}(a,\mathfrak{g})\) et si c'est une sous-algèbre de Cartan de \(\mathfrak{h}\).</p></li>
+  <li><span class="item-label">c)</span> <p>Sous les conditions de b), soit \(\mathfrak{d}\) une sous-algèbre de Lie de \(\mathfrak{h}\) ; pour que ce soit une sous-algèbre de Cartan de \(\mathfrak{h}\), il suffit que ce soit une sous-algèbre de Cartan de \(\mathfrak{g}\) (et nous verrons dans 5.8 que la condition est aussi nécessaire si \(\mathfrak{g}\) est l'algèbre de Lie d'un groupe algébrique lisse G, et \(\mathfrak{h}\) l'algèbre de Lie d'un sous-groupe algébrique lisse H de G).</p></li>
+  </ol></div>
+</div>
+<p>On voit tout de suite que les conditions (ii) et (iii) de a) sont invariantes par extension du corps de base \(k\) (supposé infini), et que dans les énoncés b) et c), on peut supposer \(k\) infini, ce que nous ferons. Si \(\mathfrak{h}\) contient la sous-algèbre de Cartan \(\mathfrak{d} = \mathrm{Nil}(a,\mathfrak{g})\), alors \(a\) est un élément régulier de \(\mathfrak{g}\) tel que \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{h}}\) soit injectif, donc (i)\(\Rightarrow\) (ii). Réciproquement, si (ii) est vérifié, alors pour un élément \(a\) « assez général » de \(\mathfrak{h}\), \(a\) satisfait simultanément aux deux conditions envisagées dans (ii), donc \(\mathrm{Nil}(a,\mathfrak{g})\) est une sous-algèbre de Cartan de \(\mathfrak{g}\) et est contenue dans \(\mathfrak{h}\), donc on a (i). Donc (i) et (ii) sont équivalentes. Supposons-les vérifiées, soit \(a\) un élément variable de \(\mathfrak{h}\), alors
+\[
+(x) \qquad \mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{g}) = \mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{h}) + \mathrm{rang}_k\,\mathrm{Nil}(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{h}}),
+\]
+d'autre part, les deux termes du deuxième membre sont respectivement \(\geqslant r' =\) rang nilpotent de \(\mathfrak{h}\), et \(\geqslant 0\), les égalités étant d'ailleurs atteintes<sup class="footnote-ref"><a id="XIII-fn10ref" href="#XIII-fn10">10</a></sup> pour un élément « assez général » de \(\mathfrak{h}\). D'ailleurs, on a également \(\mathrm{rang}_k\,\mathrm{Nil}(a,\mathfrak{g}) \geqslant r =\) rang nilpotent de \(\mathfrak{g}\), l'égalité étant atteinte pour un élément « assez général » de \(\mathfrak{h}\), et étant atteinte si et seulement si \(a\) est régulier dans \(\mathfrak{g}\). On conclut de ceci que l'on a \(r = r'\), et que \(a\) est régulier si et seulement si les deux termes du second membre de (x) sont égaux respectivement à \(r'\) et à 0, i.e. si et seulement si \(a\) est régulier dans \(\mathfrak{h}\) et \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{h}}\) est injectif, ce qui prouve b), et c) en résulte trivialement en prenant un élément \(a\) dans \(\mathfrak{d}\) régulier dans \(\mathfrak{g}\), de sorte que \(\mathrm{Nil}(a,\mathfrak{g}) = \mathfrak{d}\). De plus, le résultat précédent montre que (i)\(\Rightarrow\)(iii), enfin (iii)\(\Rightarrow\)(i), car moyennant (iii), un élément assez général \(a\) de \(\mathfrak{h}\) est régulier dans \(\mathfrak{h}\) et dans \(\mathfrak{g}\), donc \(\mathrm{Nil}(a,\mathfrak{h}) \subset \mathrm{Nil}(a,\mathfrak{g})\) sont respectivement des sous-algèbres de Cartan de \(\mathfrak{h}\) et de \(\mathfrak{g}\), et comme elles ont même rang sur \(k\), elles sont identiques, ce qui prouve (i). Cela achève la démonstration de 4.8.</p>
+<section id="footnotes"><ol><li id="XIII-fn8">N.D.E. : on a corrigé \(\mathrm{W}\otimes_k \mathrm{A}\) en \(\mathfrak{g}\otimes_k \mathrm{A}\). <a class="backref" href="#XIII-fn8ref">↩</a></li><li id="XIII-fn9">N.D.E. : c.-à-d., la dimension du nil-espace. <a class="backref" href="#XIII-fn9ref">↩</a></li><li id="XIII-fn10">N.D.E. : on a remplacé « l'égalité » par « les égalités ». <a class="backref" href="#XIII-fn10ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XIII-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XIII-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XIII-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

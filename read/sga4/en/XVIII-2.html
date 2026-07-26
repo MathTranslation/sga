@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XVIII · 2. The trace morphism — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XVIII, 2. The trace morphism. The present § is devoted to the proof of Theorems 2.9 and 2.12. The proof of 2.9 uses only n°1 of § 1.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/XVIII-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XVIII-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XVIII-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XVIII-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XVIII · 2. The trace morphism — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XVIII, 2. The trace morphism. The present § is devoted to the proof of Theorems 2.9 and 2.12. The proof of 2.9 uses only n°1 of § 1.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/XVIII-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XVIII · 2. The trace morphism — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/XVIII-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"P. Deligne","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/XVIII-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé XVIII</nav>
+<main>
+<h2 id="XVIII.2">2. The trace morphism</h2>
+<p>The present § is devoted to the proof of Theorems 2.9 and 2.12. The proof of 2.9 uses only n°1 of § 1.</p>
+<div class="thm thm-plain lemma" id="XVIII.2.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a compactifiable morphism (XVII 3.2.1) of relative dimension \(\leqslant d\) and \(j : U \hookrightarrow X\) an open subscheme of finite type of \(X\), whose complement is fibre by fibre of dimension \(&lt; d\) (for example: \(U\) dense fibre by fibre in \(X\)). If \(F\) is a torsion sheaf on \(X\), the canonical arrow</p>
+  <p>\[R^{2d}(fj)_! j^*F \xrightarrow{\ \sim\ } R^{2d}f_! F\]</p>
+  <p>is an isomorphism.</p></div>
+</div>
+<p>Let \(i\) be the inclusion of \(Y = X - U\) in \(X\). The exact sequence (XVII 5.1.16.2) provides us with an exact sequence</p>
+<p>\[R^{2d-1}(fi)_! i^*F \to R^{2d}(fj)_! j^*F \to R^{2d}f_! F \to R^{2d}(fi)_! i^*F\]</p>
+<p>whose extreme terms are zero by virtue of (XVII 5.2.8.1).</p>
+<div class="thm thm-plain lemma" id="XVIII.2.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a compactifiable morphism of relative dimension \(\leqslant d\), and \(u_i : X_i \to X\) a family of étale, separated, finite-type morphisms; let \(u_{ij} : X_{ij} = X_i \times_X X_j \to X\). For every torsion sheaf \(F\) on \(X\), the sequence</p>
+  <p>\[\bigoplus_{i,j} R^{2d}(fu_{ij})_! u_{ij}^*F \rightrightarrows \bigoplus_i R^{2d}(fu_i)_! u_i^*F \to R^{2d}f_! F \to 0\]</p>
+  <p>of arrows (XVII 6.2.7.2) is exact.</p></div>
+</div>
+<p>This follows immediately from the right exactness of the functor \(R^{2d}f_!\) and from XVII 6.2.9.</p>
+<div class="thm thm-plain lemma" id="XVIII.2.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a flat morphism of finite presentation. The open subset of \(X\) on which \(f\) is Cohen-Macaulay (EGA IV 6.8.1 and 12.2.1(vii)) is relatively of finite presentation and dense fibre by fibre.</p></div>
+</div>
+<p>The question is local on \(S\), which we may assume noetherian, whence the 1st assertion. The second is verified fibre by fibre, hence for \(S\) the spectrum of a field. The local rings of \(X\) at the maximal points of \(X\) are artinian, hence Cohen-Macaulay, whence the assertion, since "Cohen-Macaulay" is an "open" property.</p>
+<div class="thm thm-plain lemma" id="XVIII.2.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a flat, finite-presentation, Cohen-Macaulay morphism, with \(S\) quasi-separated. Every point of \(X\) has an open (Zariski) neighbourhood \(U\) such that there exists a quasi-finite and flat \(S\)-morphism of finite presentation from \(U\) to the standard vector bundle \(\mathbb{E}^d_S\).</p></div>
+</div>
+<p>This is a special case of EGA IV 15.4.3.</p>
+<div class="thm thm-plain lemma" id="XVIII.2.5">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Let \(\underline{u} = (u_1, \ldots, u_d)\) and \(\underline{v} = (v_1, \ldots, v_d)\) be two systems of parameters of a Cohen-Macaulay local ring \(A\), of dimension \(d\) and with maximal ideal \(\underline{m}\). There exists a sequence \(\underline{w}_0 \ldots \underline{w}_n\) of systems of parameters of \(A\), such that \(\underline{w}_0 = \underline{u}\), \(\underline{w}_n = \underline{v}\) and each \(\underline{w}_{i+1}\) is obtained from \(\underline{w}_i\) by modifying a single one of the parameters.</p></div>
+</div>
+<p>We argue by induction on \(d\), the assertion being vacuous for \(d &lt; 2\); we therefore assume \(d \geqslant 2\). For an element \(x \in \underline{m}\) to be \(A/u_1\)-regular (resp. \(A/v_1\)-regular), it is necessary and sufficient that \(x\) belong to no element of \(\operatorname{Ass}(A/u_1)\) (resp. \(\operatorname{Ass}(A/v_1)\)); since no finite union of prime ideals \(\neq \underline{m}\) equals \(\underline{m}\), there exists \(x \in \underline{m}\) which is \(A/u_1\)- and \(A/v_1\)-regular, hence also systems of parameters \(\underline{a} = (u_1, x, \ldots)\) and \(\underline{b} = (v_1, x, \ldots)\). We conclude by applying the induction hypothesis to \(\underline{u} - \{u_1\}\) and \(\underline{a} - \{u_1\}\) in \(A/u_1\), to \(\underline{a} - \{x\}\) and \(\underline{b} - \{x\}\) in \(A/x\), and to \(\underline{b} - \{v_1\}\) and \(\underline{v} - \{v_1\}\) in \(A/v_1\).</p>
+<div class="thm thm-plain lemma" id="XVIII.2.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Let \(X\) be a Cohen-Macaulay scheme of finite type over an algebraically closed field \(k\) and \(u, v : X \to \mathbb{E}^d_k\) two quasi-finite and flat morphisms from \(X\) to a standard vector bundle. Every closed point \(x\) of \(X\) has an open (Zariski) neighbourhood \(U\), such that there exists a sequence of morphisms \(w_0 \ldots w_n : U \to \mathbb{E}^d_k\), such that \(w_0 = u|U\), \(w_n = v|U\) and \(w_{i+1}\) differs from \(w_i\) only by a single coordinate.</p></div>
+</div>
+<p>Suppose first that \(u(x) = v(x) = 0\). The germs at \(x\) of quasi-finite flat morphisms from \(X\) to \(\mathbb{E}^d_k\) sending \(x\) to 0 are then identified with the systems of parameters of the local ring \(\mathcal{O}_{X,x}\), and 2.6 follows from 2.5. In the general case, we begin by joining \(u\) and \(u - u(x)\) (resp. \(v\) and \(v - v(x)\)) by the chain of morphisms</p>
+<p>\[u - (u_1(x), \ldots, u_d(x), 0 \ldots 0) \quad (\text{resp. } v - (v_1(x), \ldots, v_d(x), 0 \ldots 0)) \;.\]</p>
+<p><strong>2.7.</strong> Let \(X \xrightarrow{\ g\ } Y \xrightarrow{\ f\ } S\) be a composable pair of \(S\)-compactifiable morphisms. Suppose that \(f\) is of relative dimension \(\leqslant d\) and \(g\) of relative dimension \(\leqslant e\). For every torsion sheaf \(F\) on \(X\), the composition spectral sequence</p>
+<p>\[(2.7.1)\qquad R^pf_! R^qg_! F \Longrightarrow R^{p+q}(fg)_! F\]</p>
+<p>then provides us (maximal cycle argument) with an isomorphism</p>
+<p>\[(2.7.2)\qquad R^{2d}f_! R^{2e}g_! F \simeq R^{2(d+e)}(fg)_! F \;.\]</p>
+<p><strong>2.8.</strong> Let</p>
+<p>\[a^d : \mathbb{E}^d_S \to S\]</p>
+<p>be the standard vector bundle over a coherent scheme (i.e. quasi-compact quasi-separated) \(S\). If \(F\) is a torsion sheaf on \(S\), prime to the residue characteristics of \(S\), we define as follows, by induction on \(d\), a trace morphism</p>
+<p>\[(2.8.1)\qquad \operatorname{Tr}_{a^d} : R^{2d}a^d_! F(d) \xrightarrow{\ \sim\ } F \;.\]</p>
+<p>For \(d = 0\), \(\operatorname{Tr}_{a^0}\) is the identity. For \(d = 1\), \(\operatorname{Tr}_{a^1}\) is the isomorphism (1.1.6) (cf. 1.1.9). Finally, we have a canonical isomorphism</p>
+<p>\[\mathbb{E}^{d+1}_S \simeq \mathbb{E}^1_S \times_S \mathbb{E}^d_S = \mathbb{E}^1_{\mathbb{E}^d_S}\]</p>
+<p>and we define \(\operatorname{Tr}_{a^{d+1}_S}\) as the composite of the isomorphisms \(\operatorname{Tr}_{a^d_S}\) and \(Ra^d_{S!}(\operatorname{Tr}_{a^1_{\mathbb{E}^d_S}})\). (cf. the diagram Var 3 of 2.9).</p>
+<p>The source (and target) of 2.8.1 are of formation compatible with any base change. Any algebraic group over \(S\) acting on \(\mathbb{E}^d_S\) thus acts on these sheaves; a connected algebraic group necessarily acts trivially. The group of permutations of the coordinates, contained in the affine group, thus acts trivially on the source (and target) of 2.8.1.</p>
+<p>(2.8.2) The isomorphism 2.8.1 is invariant under permutation of the coordinates.</p>
+<p>This point could also be verified by interpreting (2.8.1) in terms of cup-products (XVII 5.4.2.2 and 5.4.3.5.).</p>
+<div class="thm thm-plain theorem" id="XVIII.2.9">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Consider the triples \((f, d, F)\) formed by a compactifiable morphism (XVII 6.3.) \(f : X \to Y\), an integer \(d\) and a torsion sheaf \(F\) on \(Y\) prime to the residue characteristics of \(Y\), the morphism \(f\) satisfying the condition: \((*)_d\) There exists an open subset \(U\) of \(X\) such that the restriction of \(f\) to \(U\) is a flat morphism of finite presentation with fibres of dimension \(\leqslant d\), and such that the fibres \(X - U\) are of dimension \(&lt; d\).</p>
+  <p>It is possible in one and only one way to associate to each triple \((f, d, F)\) as above a trace morphism</p>
+  <p>\[\operatorname{Tr}_f : R^{2d}f_! f^*F(d) \to F\]</p>
+  <p>in such a way that the following conditions are satisfied:</p>
+  <p>(Var 1) (<em>Functoriality</em>). The trace morphism is functorial in \(F\).</p>
+  <p>(Var 2) (<em>Compatibility with base change</em>). For every cartesian square</p>
+  <p>\[\xymatrix@C=3em{ X' \ar[r]^-{g'} \ar[d]_{f'} &amp; X \ar[d]^{f} \\ Y' \ar[r]_-{g} &amp; Y }\]</p>
+  <p>with \(Y'\) quasi-compact quasi-separated, the diagram</p>
+  <p>\[\xymatrix@C=1.4em{ R^{2d}f'_! f'^* g^*F(d) \ar@{=}[r] \ar[d]_{\operatorname{Tr}_{f'}} &amp; R^{2d}f'_! g'^* f^*F(d) &amp; g^* R^{2d}f_! f^*F(d) \ar[l]_-{\sim} \ar[d]^{g^*(\operatorname{Tr}_f)} \\ g^*F \ar@{=}[rr] &amp; &amp; g^*F }\]</p>
+  <p>in which the horizontal isomorphism is the base change arrow (XVII 5.5.2.1), is commutative.</p>
+  <p>(Var 3) (<em>Compatibility with composition</em>). For every composable pair of \(Z\)-compactifiable morphisms</p>
+  <p>\[X \xrightarrow{\ g\ } Y \xrightarrow{\ f\ } Z \;,\]</p>
+  <p>integers \(d\) and \(e\) such that \(f\) satisfies \((*)_d\) and \(g\) satisfies \((*)_e\), and torsion sheaf \(F\) on \(Z\), the composite morphism \(fg\) satisfies \((*)_{d+e}\) and the diagram</p>
+  <p>\[\xymatrix@C=2em{ R^{2d}f_! R^{2e}g_! g^*f^*F(d)(e) \ar[r]^-{R^{2d}f_!(\operatorname{Tr}_g)} \ar[d]_{\wr} &amp; R^{2d}f_! f^*F(d) \ar[d]^{\operatorname{Tr}_f} \\ R^{2(d+e)}(fg)_! (fg)^*F(d+e) \ar[r]_-{\operatorname{Tr}_{fg}} &amp; F }\]</p>
+  <p>in which the vertical isomorphism is the arrow (2.7.2), is commutative.</p>
+  <p>(Var 4) (<em>Normalizations</em>).</p>
+  <p>(I) If \(f\) is finite locally free of rank \(n\) and if \(d = 0\), the composite morphism</p>
+  <p>\[F \to f_*f^*F = f_!f^*F \xrightarrow{\ \operatorname{tr}_f\ } F\]</p>
+  <p>is multiplication by \(n\).</p>
+  <p>(II) If \(f\) is the standard affine line \(f : \mathbb{E}^1_Y \to Y\), and if \(d = 1\), the trace morphism</p>
+  <p>\[\operatorname{Tr}_f \quad R^2f_!f^*F(1) \to F\]</p>
+  <p>is the isomorphism (2.8.1)</p></div>
+</div>
+<p>a) For \(d = 0\), the condition \((*)_d\) is that \(f\) be quasi-finite flat of finite presentation. By virtue of (XVII 6.2.3), for \(d = 0\), the trace morphism must coincide with the morphism constructed in loc. cit.</p>
+<p>When \(f\) is the projection of the standard affine space \(\mathbb{E}^d_S\) onto \(S\), it follows from (Var 4 (II)) and (Var 3) that \(\operatorname{Tr}_f\) must be the isomorphism (2.8.1) (2.8.1).</p>
+<p>b) Let \(f : X \to Y\) be a compactifiable morphism satisfying the condition: \((**)_d\) There exists a quasi-finite and flat \(Y\)-morphism of finite presentation \(u\) from \(X\) to the standard vector bundle \(a^d : \mathbb{E}^d_Y \to Y\).</p>
+<p>Let \(t(f, u)\) be the morphism "composite of the trace morphisms (2.8.1) and (SGA XVII 6.2.3 ) (cf. (Var 3))</p>
+<p>\[t(f, u) = \operatorname{Tr}_{a^d} \circ R^{2d}a^d_!(\operatorname{Tr}_u) \;.\]</p>
+<p>This morphism \(t(f, u)\) satisfies (Var 1) and (Var 2). By base change, to verify that \(t(f, u)\) depends only on \(f\) and \(d\), and not on \(u\), it suffices to verify it for \(Y\) the spectrum of an algebraically closed field \(k\). By 2.2, the question is local on \(X\), so that by 2.6, it suffices to show that \(t(f, u) = t(f, v)\) when \(u\) and \(v\) differ only by a single coordinate which, by 2.8.2, we may suppose to be the first. Setting \(E = \mathbb{E}^{d-1}_Y\), we thus have a commutative diagram</p>
+<p>\[\xymatrix@R=2em@C=2.2em{ X \ar[r]^-{u} \ar[dr]|(0.4){v} \ar[ddr]|(0.55){x} \ar[dddr]_{f} &amp; \mathbb{E}^1_E \ar[dd]|{a} \ar[r]^-{g} &amp; \mathbb{E}^1_E \\ &amp; &amp; \\ &amp; E \ar[d]|{w} &amp; \\ &amp; Y &amp; }\]</p>
+<p>By construction (2.8) we have</p>
+<p>\[\operatorname{Tr}_{wa} = \operatorname{Tr}_w \circ R^{2(d-1)}w_!(\operatorname{Tr}_a) \;;\]</p>
+<p>we deduce that \(t(f, u)\) is the "composite" of \(\operatorname{Tr}_w\) and \(t(x, u)\):</p>
+<p>\[\begin{aligned} t(f, u) &amp;= \operatorname{Tr}_{wa} \circ R^{2d}(wa)_! (\operatorname{Tr}_u) \\ &amp;= \operatorname{Tr}_w \circ R^{2(d-1)}w_! (\operatorname{Tr}_a) \circ R^{2d}(wa)_! \operatorname{Tr}_u \\ &amp;= \operatorname{Tr}_w \circ R^{2(d-1)}w_! (\operatorname{Tr}_a \circ R^2a_! (\operatorname{Tr}_u)) \;. \end{aligned}\]</p>
+<p>Moreover (1.1.7), \(t(x, u)\) is none other than the morphism \(\operatorname{Tr}_x\) of 1.1.6; we thus have \(t(x, u) = t(x, v) = \operatorname{Tr}_x\) and \(t(f, u) = t(f, v)\).</p>
+<p>We denote by \(\operatorname{Tr}_f\) the morphism \(t(f, u)\) constructed above. By XVII 6.2.3, this trace morphism satisfies (Var 1), (Var 2), (Var 3) for \(e = 0\), and (Var 4). When it is defined, it necessarily coincides with the sought trace morphism, if the latter exists.</p>
+<p>c) Let \(f : X \to Y\) be a Cohen-Macaulay compactifiable morphism, flat of finite presentation, purely of relative dimension \(d\). Let \((U_i)_{i \in I}\) be a covering of \(X\) by quasi-compact open subsets, such that there exists a quasi-finite and flat \(Y\)-morphism from \(U_i\) to \(\mathbb{E}^d_Y\) (2.4). By 2.2 and b), there then exists one and only one morphism \(\operatorname{Tr}_f\) making the following diagram commute, where the notations of 2.2 are used:</p>
+<p>\[\xymatrix@C=1.4em@R=3em{ \bigoplus_{i,j} R^{2d}(fu_{ij})_!(fu_{ij})^*F(d) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; \bigoplus_i R^{2d}(fu_i)_!(fu_i)^*F(d) \ar[r] \ar[dr]_{\bigoplus_i \operatorname{Tr}_{fu_i}} &amp; R^{2d}f_!f^*F(d) \ar[d]^{\operatorname{Tr}_f} \\ &amp; &amp; F }\]</p>
+<p>This trace morphism does not depend on the chosen open covering (compare the two to the sum covering); it satisfies the conditions (Var 1), (Var 2), (Var 3) for \(e = 0\), (Var 4), as follows immediately from b).</p>
+<p>d) Let \(f : X \to Y\) be a compactifiable morphism satisfying \((*)_d\), and \(j : U \hookrightarrow X\) the open subset promised by \((*)_d\). By 2.3, up to replacing \(U\) by a smaller open subset, we may suppose that \(fj\) is Cohen-Macaulay, and purely of dimension \(d\).</p>
+<p>By 2.1, the canonical morphism</p>
+<p>\[R^{2d}(fj)_!(fj)^*F(d) \xrightarrow{\ \sim\ } R^{2d}f_!f^*F(d)\]</p>
+<p>is an isomorphism, and we define \(\operatorname{Tr}_f\) as being the composite</p>
+<p>\[\operatorname{Tr}_f : R^{2d}f_!f^*F(d) \xleftarrow{\ \sim\ } R^{2d}(fj)_!(fj)^*F(d) \xrightarrow{\ \operatorname{Tr}_{fj}\ } F \;.\]</p>
+<p>It is immediate, thanks to (Var 3) for \(e = 0\) established in c), that \(\operatorname{Tr}_f\) does not depend on the choice of \(U\). The trace morphism satisfies (Var 1), (Var 2), (Var 3) for \(e = 0\), (Var 4), and is the only one that can satisfy the imposed conditions. It remains to prove that it satisfies (Var 3), and to do so we reduce, by the preceding arguments, to considering only pairs \((f, d)\), \((g, e)\) satisfying \((**)_d\) and \((**)_e\) .</p>
+<p>The reader who wishes to polish the arguments that follow will first verify the</p>
+<div class="thm thm-plain lemma" id="XVIII.2.9.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.9.1</span></div>
+  <div class="thm-body"><p>Let \((f, g, h)\) be three composable \(T\)-compactifiable morphisms, satisfying \((**)_k\), \((**)_\ell\) and \((**)_m\).</p>
+  <p>\[X \xrightarrow{\ h\ } Y \xrightarrow{\ g\ } Z \xrightarrow{\ f\ } T \;.\]</p>
+  <p>If the pairs \((f, g)\) and \((g, h)\) satisfy (Var 3), then for \((f, gh)\) to satisfy (Var 3), it is necessary and sufficient that \((fg, h)\) satisfy (Var 3).</p></div>
+</div>
+<p>The condition considered in the conclusion also means that \(\operatorname{Tr}_{fgh}\) is the "composite" of \(\operatorname{Tr}_f\), \(\operatorname{Tr}_g\) and \(\operatorname{Tr}_h\).</p>
+<p>e) Consider a commutative diagram:</p>
+<p>\[\xymatrix@R=2.2em@C=2.4em{ X \ar[r]^-{v} \ar[d]_{g} &amp; \mathbb{E}^e_Y \ar[r]^-{u'} \ar[d]|{c} &amp; \mathbb{E}^{d+e}_Z \ar[d]^{b} \\ Y \ar[r]^-{u} \ar[dr]_{f} &amp; \mathbb{E}^d_Z \ar[d]^{a} &amp; \\ &amp; Z &amp; }\]</p>
+<p>The trace morphism relative to \(fg\) is the "composite" of the trace morphisms relative to \(ab\) and \(u'v\); it is also, by construction for \(ab\), and by XVII 6.2.3 for \(u'v\), the "composite" of the trace morphisms relative to \(a\), \(b\), \(u'\) and \(v\). On the other hand, the "composite" of the trace morphisms relative to \(f\) and \(g\) is the "composite" of those relative to \(a\), \(u\), \(e\) and \(v\). We thus have to verify that for every cartesian diagram</p>
+<p>\[(2.9.2)\qquad \xymatrix@C=3em{ \mathbb{E}^e_S \ar[r]^-{u'} \ar[d]_{b'} &amp; \mathbb{E}^e_T \ar[d]^{b} \\ S \ar[r]_-{u} &amp; T }\]</p>
+<p>with \(u\) quasi-finite and flat of finite presentation, the diagram of trace morphisms (2.8.1) and XVII 6.2. )</p>
+<p>\[(2.9.3)\qquad \xymatrix@C=2.6em{ R^{2e}b_! u'_! u'^*b^*F(e) \ar[r]^-{R^{2e}b_!(\operatorname{Tr}_{u'})} \ar@{=}[d] &amp; R^{2e}b_! b^*F(e) \ar[r]^-{\operatorname{Tr}_b} \ar@{=}[d] &amp; F \ar@{=}[d] \\ u_! R^{2e}b'_! b'^* u^*F(e) \ar[r]_-{u_!(\operatorname{Tr}_{b'})} &amp; u_! u^*F \ar[r]_-{\operatorname{Tr}_u} &amp; F }\]</p>
+<p>is commutative.</p>
+<p>By base change, it suffices to verify it for \(T\) the spectrum of an algebraically closed field \(k\). If \(S\) is a sum of schemes \(S_i\), we reduce to verifying the commutativity of (2.9.3) only for the diagrams (2.9.2) with base \(u_i : S_i \to T\). This allows us to suppose that \(S\) is the spectrum of a local artinian \(k\)-algebra \(A\), of finite degree \(n = [A : k]\). If we then identify the sheaves on \(T\) (resp. on \(\mathbb{E}^e_T\)) with the sheaves on \(S\) (resp. on \(\mathbb{E}^e_S\)) via the functor \(u^*\) (resp. \(u'^*\)) (VIII 1.1), the morphism \(\operatorname{Tr}_b\) is identified with the morphism \(\operatorname{Tr}_{b'}\) (compatibility of (2.8.1) with base change), while \(\operatorname{Tr}_u\) and \(\operatorname{Tr}_{u'}\) are identified with multiplication by \(n\), whence the assertion. This completes the proof of 2.9.</p>
+<p>We have seen in the course of the proof that we have:</p>
+<div class="thm thm-plain proposition" id="XVIII.2.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>The trace morphisms XVII 6.2.3, 1.1.6 and (2.8.1) are special cases of the trace morphism 2.9.</p></div>
+</div>
+<div class="thm thm-plain remark" id="XVIII.2.10.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">2.10.1</span></div>
+  <div class="thm-body"><p>One can show without difficulty that the trace morphism of 2.9 is an isomorphism if and only if the geometric fibres of \(f\) have exactly one irreducible component of dimension \(d\), and the "multiplicity" of the latter is prime to \(n\). We shall not give here the direct proof of this fact, which will follow immediately from the "global duality theorem" of § 3.</p></div>
+</div>
+<p><strong>2.11.</strong> Let \(f : X \to S\) and \(g : Y \to S\) be two \(S\)-compactifiable morphisms satisfying respectively \((*)_d\) and \((*)_e\).</p>
+<p>\[\xymatrix@R=2.2em@C=1.4em{ &amp; X \times_S Y \ar[dl]_{\operatorname{pr}_1} \ar[dd]|{f \times g} \ar[dr]^{\operatorname{pr}_2} &amp; \\ X \ar[dr]_{f} &amp; &amp; Y \ar[dl]^{g} \\ &amp; S &amp; }\]</p>
+<p>The Kunneth isomorphism (XVII 5.4.3)</p>
+<p>\[Rf_!(\mathbb{Z}/n) \overset{L}{\otimes}_{\mathbb{Z}/n} Rg_!(\mathbb{Z}/n) \xrightarrow{\ \sim\ } R(f\times g)_!(\mathbb{Z}/n)\]</p>
+<p>induces an isomorphism</p>
+<p>\[(2.11.1)\qquad R^{2d}f_!\mathbb{Z}/n \otimes R^{2e}g_!\mathbb{Z}/n \xrightarrow{\ \sim\ } R^{2(d+e)}(f\times g)_!(\mathbb{Z}/n)\]</p>
+<p>It is clear that \(f\times g\) satisfies \((*)_{d+e}\); we have the compatibility:</p>
+<div class="thm thm-plain proposition" id="XVIII.2.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p>The following diagram</p>
+  <p>\[(2.12.1)\qquad \xymatrix@C=3em{ R^{2d}f_!\mathbb{Z}/n(d) \otimes R^{2e}g_!\mathbb{Z}/n(e) \ar[r]^-{\sim} \ar[d]_{\operatorname{Tr}_f \otimes \operatorname{Tr}_g} &amp; R^{2(d+e)}(f\times g)_!\mathbb{Z}/n(d+e) \ar[d]^{\operatorname{Tr}_{f\times g}} \\ \mathbb{Z}/n \ar@{=}[r] &amp; \mathbb{Z}/n \;, }\]</p>
+  <p>in which the first horizontal arrow is a twisted form of (2.11.1), is commutative.</p></div>
+</div>
+<p>To verify it, it suffices to use (Var 3), and the asymmetric interpretation of the Kunneth arrow used in the proof of XVII 5.4.3. (XVII 5.4.3.5).</p>
+<p><strong>2.13.</strong> Let \(f : X \to S\) be an \(S\)-compactifiable morphism satisfying \((*)_d\), \(\mathcal{A}\) a sheaf of rings on \(S\) and \(n\) an integer invertible on \(S\) such that \(n\mathcal{A} = 0\).</p>
+<p>For every \(K \in D(S, \mathcal{A})\), we have (XVII 5.2.6)</p>
+<p>\[(2.13.1)\qquad K \overset{L}{\otimes}_{\mathbb{Z}/n} Rf_!\mathbb{Z}/n(d) \xrightarrow{\ \sim\ } Rf_!(f^*K(d)) \;.\]</p>
+<p>The trace morphism</p>
+<p>\[\operatorname{Tr}_f : R^{2d}f_!\mathbb{Z}/n(d) \to \mathbb{Z}/n\]</p>
+<p>can also be interpreted as a morphism</p>
+<p>\[\operatorname{Tr}_f : Rf_!\mathbb{Z}/n(d)[2d] \to \mathbb{Z}/n \;.\]</p>
+<p>By tensoring with \(K\), this morphism defines, via (2.13.1), a trace morphism</p>
+<p>\[(2.13.2)\qquad \operatorname{Tr}_f : Rf_!(f^*K(d)[2d]) \to K \;.\]</p>
+<p>As we shall see in 3.2.5. the following theorem is essentially equivalent to the global duality theorem in étale cohomology.</p>
+<div class="thm thm-plain theorem" id="XVIII.2.14">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p>Let \(f : X \to S\) be a smooth and compactifiable morphism purely of relative dimension \(d\), and \(n\) an integer \(\geqslant 1\) invertible on \(S\). For every geometric point \(x\) of \(X\) with image \(s\) in \(S\), there exists an étale neighbourhood \(V\) of \(s\) in \(S\) and an étale neighbourhood \(U\) of \(x\) in \(f^{-1}(V)\)</p>
+  <p>\[(2.14.1)\qquad \xymatrix@C=2em@R=2.4em{ U \ar[r]^-{j} \ar[d]_{f'_V} &amp; f^{-1}(V) \ar[r] \ar[d]|{f_V} &amp; X \ar[d]^{f} \\ V \ar@{=}[r] &amp; V \ar[r] &amp; S }\]</p>
+  <p>such that the morphism (XVII 6.2.7.2)</p>
+  <p>\[R^i f'_{V!} \mathbb{Z}/n \to R^i f_V \mathbb{Z}/n\]</p>
+  <p>is zero for \(i &lt; 2d\), and such that the morphism</p>
+  <p>\[\operatorname{Tr}_{f'_V} : R^{2d}f'_{V!} \mathbb{Z}/n(d) \to \mathbb{Z}/n\]</p>
+  <p>is an isomorphism.</p></div>
+</div>
+<p>Let us first prove the</p>
+<div class="thm thm-plain lemma" id="XVIII.2.14.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.14.2</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{A}\) be an abelian category, \(k\) an integer \(\geqslant 0\), \((K_i)_{0 \leqslant i \leqslant 2k}\) objects of \(D^b(\mathcal{A})\) such that \(H^p(K_i) = 0\) for \(p \notin [0, k]\), \(f_i : K_i \to K_{i+1}\) (\(0 \leqslant i \leqslant 2k-1\)) morphisms and \(f\) their composite. If \(H^p(f_i) = 0\) for \(p &lt; k\), then there exists in \(D^b(\mathcal{A})\) a morphism \(\varphi\) from the complex \(H^k(K_0)[-k]\), reduced to \(H^k(K_0)\) placed in degree \(k\), to \(K_{2k}\), which makes the diagram commute</p>
+  <p>\[\xymatrix@C=3em{ K_0 \ar[r]^-{f} \ar[d] &amp; K_{2k} \\ \sigma_{\geqslant k}(K_0) \ar@{=}[r] &amp; H^k(K_0)[-k] \ar[u]_{\varphi} }\]</p></div>
+</div>
+<p>The lemma is trivial for \(k = 0\). Let us prove it by induction on \(k\). The induction hypothesis applied to the complexes \(\sigma_{\geqslant 1}(K_i)[1]\) provides the existence of a morphism \(\varphi' : H^k(K_0)[-k] \to \sigma_{\geqslant 1} K_{2k-2}\) which makes the following diagram commute, where \(f' = f_{2k-3}\ldots f_0\):</p>
+<p>\[\xymatrix@C=3em{ K_0 \ar[r]^-{f'} \ar[d] &amp; \sigma_{\geqslant 1}K_{2k-2} \\ \sigma_{\geqslant k}(K_0) \ar@{=}[r] &amp; H^k(K_0)[-k] \ar[u]_{\varphi'} }\]</p>
+<p>For every complex \(L\), the distinguished triangle</p>
+<p>\[\xymatrix@R=1.4em@C=0.8em{ &amp; \sigma_{\geqslant 1}(L) \ar[dl] &amp; \\ \sigma_{\leqslant 0}(L) \ar[rr] &amp; &amp; L \ar[ul] }\]</p>
+<p>provides, for every complex \(M\), an exact sequence</p>
+<p>\[\ldots \to \operatorname{Hom}(M, \sigma_{\leqslant 0}(L)) \to \operatorname{Hom}(M, L) \to \operatorname{Hom}(M, \sigma_{\geqslant 1}L) \xrightarrow{\ j\ } \operatorname{Ext}^1(M, \sigma_{\leqslant 0}L) \;.\]</p>
+<p>In particular, we have a diagram</p>
+<p>\[(2.14.3)\qquad \xymatrix@C=0.9em@R=3em{ \operatorname{Hom}(\sigma_{\geqslant k}K_0, \sigma_{\leqslant 0}K_{2k-2}) \ar[r] \ar[d] &amp; \operatorname{Hom}(\sigma_{\geqslant k}K_0, K_{2k-2}) \ar[r] \ar[d] &amp; \operatorname{Hom}(\sigma_{\geqslant k}K_0, \sigma_{\geqslant 1}K_{2k-2}) \ar[r] \ar[d] &amp; \operatorname{Ext}^1(\sigma_{\geqslant k}K_0, \sigma_{\leqslant 0}K_{2k-2}) \ar[d] \\ \operatorname{Hom}(K_0, \sigma_{\leqslant 0}K_{2k-2}) \ar[r] &amp; \operatorname{Hom}(K_0, K_{2k-2}) \ar[r] &amp; \operatorname{Hom}(K_0, \sigma_{\geqslant 1}K_{2k-2}) \ar[r] &amp; \operatorname{Ext}^1(K_0, \sigma_{\leqslant 0}K_{2k-2}) }\]</p>
+<p>which maps into the analogous diagrams relative to \(K_{2k-1}\) and \(K_{2k}\). By hypothesis, the morphism \(f'\) at ① has an image at ② which lifts to ③. The obstruction ④ to the element ③ lifting to ⑤ has zero image in the diagram (2.14.3) relative to \(K_{2k-1}\). In this new diagram, ③ therefore lifts to ⑤, and the difference between ① and the image of ⑤ has zero image at ⑥, hence is the image of an element ⑦. This element ⑦ has zero image in the diagram (2.14.3) relative to \(K_{2k}\); in this new diagram, \(f\) is therefore the image of ⑤, and this solves the posed problem.</p>
+<p>Let us prove that, for a given value of \(d\), the statement 2.14 implies the</p>
+<div class="thm thm-plain corollary" id="XVIII.2.14.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.14.4</span></div>
+  <div class="thm-body"><p>Under the hypotheses of 2.14, there exists a diagram (2.14.1) such that the morphism XVII 6.2.4, in \(D^b(V, \mathbb{Z}/n)\) admits a factorization</p>
+  <p>\[\xymatrix@R=2.4em@C=1em{ Rf'_{V!}\mathbb{Z}/n(d) \ar[rr] \ar[dr]_{t} &amp; &amp; Rf_{V!}\mathbb{Z}/n(d) \\ &amp; \mathbb{Z}/n[-2d] \ar[ur]_{\varphi} &amp; }\]</p>
+  <p>where \(t\) is the arrow</p>
+  <p>\[t : Rf'_{V!}\mathbb{Z}/n(d) \to \sigma_{\geqslant 2d}Rf'_{V!}\mathbb{Z}/n(d) = H^{2d}(Rf'_{V!}\mathbb{Z}/n(d))[-2d] \xrightarrow{\ \operatorname{Tr}\ } \mathbb{Z}/n[-2d] \;.\]</p></div>
+</div>
+<p>Set \(f'_0 = f\) and let us construct, by induction, \(4d\) diagrams</p>
+<p>\[(2.14.1)\qquad \xymatrix@C=1.4em@R=2.4em{ U'_{i+1} \ar[r] \ar[d]_{f'_{i+1}} &amp; f_i^{-1}(V'_{i+1}) \ar[r] \ar[d] &amp; U'_i \ar[d]^{f'_i} \\ V'_{i+1} \ar@{=}[r] &amp; V'_{i+1} \ar[r] &amp; V'_i }\]</p>
+<p>satisfying 2.14. Set \(V = V'_{4d}\) and \(U_i = U'_i \times_{V'_i} V\). We obtain a diagram</p>
+<p>\[\xymatrix@C=1.4em@R=2.4em{ U_{4d} \ar[r] \ar@/_/[drrr]_{f_{4d}} &amp; \cdots \ar[r] &amp; U_1 \ar[r] \ar[dr]|{f_1} &amp; U_0 \ar[r] \ar[d]|{f_0} &amp; X \ar[d]^{f} \\ &amp; &amp; &amp; V \ar@{=}[r] &amp; S \;, }\]</p>
+<p>with \(U_0 = f^{-1}(V)\), such that the arrows</p>
+<p>\[R^i f_{k+1!}\mathbb{Z}/n(d) \to R^i f_{k!}\mathbb{Z}/n(d)\]</p>
+<p>are zero and such that the arrow</p>
+<p>\[\operatorname{Tr} : R^{2d}f_{4d!}\mathbb{Z}/n(d) \to \mathbb{Z}/n\]</p>
+<p>is an isomorphism. By 2.14.2, the corollary is verified for \(U = U_{4d}\).</p>
+<p>We are now ready to prove 2.14 by induction on \(d\). The case \(d = 0\) is trivial and the case \(d = 1\) is none other than 1.6.9. We thus suppose \(d \geqslant 2\).</p>
+<p>The problem being of local nature on \(X\) and \(S\), we may suppose that \(f\) admits a factorization \(f = gh\), with \(g\) and \(h\) smooth compactifiable, purely of dimension \(d'\) and \(d''\) and with \(d'\), \(d'' &lt; d = d' + d''\). Let us apply 2.14.4 to \(g\) and to the morphisms deduced from \(h\) by base change, so as to obtain a diagram</p>
+<p>\[\xymatrix@C=1.6em@R=2.2em{ U \ar[r]^-{u} \ar[dr]_{h'_0} &amp; f^{-1}W \ar[r] \ar[d]|{h_0} &amp; X \ar[d]^{h} \\ V \ar[r]^-{v} \ar[dr]_{g'_0} &amp; g^{-1}W \ar[r] \ar[d]|{g_0} &amp; Y \ar[d]^{g} \\ W \ar@{=}[r] &amp; W \ar[r] &amp; S \;, }\]</p>
+<p>such that the morphisms (XVII 6.2.7.3) admit factorizations</p>
+<p>\[Rh'_{0!}\mathbb{Z}/n(d'') \xrightarrow{\ \operatorname{Tr}\ } \mathbb{Z}/n[-2d''] \xrightarrow{\ \varphi\ } Rh_{0!}\mathbb{Z}/n(d'')\]</p>
+<p>\[Rg'_{0!}\mathbb{Z}/n(d') \xrightarrow{\ \operatorname{Tr}\ } \mathbb{Z}/n[-2d'] \xrightarrow{\ \psi\ } Rg_{0!}\mathbb{Z}/n(d')\]</p>
+<p>and such that \(\operatorname{Tr}_{h_0}\) and \(\operatorname{Tr}_{g_0}\) are isomorphisms.</p>
+<p>Let \(h_1\) and \(h_1'\) be the morphisms deduced from \(h_0\) and \(h'\) by the base change \(V\), and let \(f' = g_0'h_1'\), \(f_W = g_0h_0\) .</p>
+<p>The following diagram is commutative:</p>
+<p>\[\xymatrix@C=1.6em{ Rf'_!\mathbb{Z}/n(d) \ar[rr] \ar@{=}[d] &amp; &amp; Rf_{W!}\mathbb{Z}/n(d) \ar@{=}[d] \\ Rg'_{0!} Rh'_{1!}\mathbb{Z}/n(d) \ar[r] &amp; Rg_{0!} Rh'_{0!}\mathbb{Z}/n(d) \ar[r] &amp; Rg_{0!} Rh_{0!}\mathbb{Z}/n(d) \;, }\]</p>
+<p>as well as the diagram</p>
+<p>\[\xymatrix@C=1.2em@R=1.8em{ Rg'_{0!} Rh'_{1!}\mathbb{Z}/n(d) \ar@{=}[d] \ar@/_5em/[dddd] &amp; &amp; \\ Rg'_{0!} v^* Rh'_{0!}\mathbb{Z}/n(d) \ar[rr]^-{Rg'_{0!}v^*(t)(d')} &amp; &amp; Rg'_{0!}\mathbb{Z}/n(d')[-2d''] \ar[d]^{t[-2d'']} \\ &amp; &amp; \mathbb{Z}/n[-2d] \ar[d]^{\psi[-2d'']} \\ &amp; &amp; Rg_{0!}\mathbb{Z}/n(d')[-2d''] \ar[dr]^{Rg_{0!}(\psi)(d')} &amp; \\ Rg_{0!} Rh'_{0!}\mathbb{Z}/n(d) \ar[urr]^-{Rg_{0!}(t)(d')} \ar[rrr] &amp; &amp; &amp; Rg_{0!} Rh_{0!}\mathbb{Z}/n(d) }\]</p>
+<p>For the diagram</p>
+<p>\[\xymatrix@C=1.6em@R=2.2em{ U_1 \ar[r] \ar[dr]_{f'} &amp; f^{-1}W \ar[r] \ar[d]|{f_W} &amp; X \ar[d]^{f} \\ &amp; W \ar@{=}[r] &amp; S \;, }\]</p>
+<p>the canonical arrow from \(Rf'_!\mathbb{Z}/n(d)\) to \(Rf_{W!}\mathbb{Z}/n(d)\) thus factors through \(\mathbb{Z}/n[-2d]\); the arrows from \(R^i f'_!\mathbb{Z}/n(d)\) to \(R^i f_{W!}\mathbb{Z}/n(d)\) are thus zero for \(i &lt; 2d\). Finally, \(\operatorname{Tr}_{f'}\) is an isomorphism as the composite of the isomorphisms \(\operatorname{Tr}_{g'_0}\) and \(Rg'_{0!} \operatorname{Tr}_{h'_1}\).</p>
+<p>This completes the proof of 2.14.</p>
+<nav class="pager"><span><a href="XVIII-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XVIII-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XVIII-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

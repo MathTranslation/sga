@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 4. Topologies and sheaves — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé IV, 4. Topologies and sheaves. The notion of a sieve , and the presentation of the notion of a topology ( 4.2.1 ) adopted here (more intrinsic and more convenient in many respects than that by covering families of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/IV-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/IV-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/IV-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 4. Topologies and sheaves — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé IV, 4. Topologies and sheaves. The notion of a sieve , and the presentation of the notion of a topology ( 4.2.1 ) adopted here (more intrinsic and more convenient in many respects than that by covering families of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/IV-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 4. Topologies and sheaves — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/IV-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure (*)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/IV-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.4">4. Topologies and sheaves</h2>
+<p>The notion of a <em>sieve</em>, and the presentation of the notion of a topology (<a class="ref" href="#IV.4.2.1">4.2.1</a>) adopted here
+(more intrinsic and more convenient in many respects than that by covering families
+of [MA]), are due to J. GIRAUD [AS].</p>
+<h3 id="IV.4.1">4.1. Sieves</h3>
+<div class="thm thm-remark definition" id="IV.4.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p>A <em>sieve</em> of the category \(\mathscr{C}\) is a subfunctor C of the final
+functor \(\underline{e} : \mathscr{C}^{\circ} \to (\mathrm{Ens})\).</p>
+<p>To every sieve C of \(\mathscr{C}\) we associate the set E(C) of objects X of \(\mathscr{C}\) such that
+\(C(X) \neq \varnothing\), that is, such that the structural morphism \(X \to \underline{e}\) factors through C. We
+thus have the equivalences
+\[
+(+) \qquad \begin{cases} X \in E(C) \iff C(X) = \underline{e}(X) = \{\varnothing\}. \\ X \notin E(C) \iff C(X) = \varnothing. \end{cases}
+\]
+The set E(C) enjoys the following property:</p>
+<p>\[
+(++) \qquad \text{If } X \in E(C) \text{ and if } \mathrm{Hom}(Y,X) \neq \varnothing, \text{ then } Y \in E(C).
+\]</p>
+<p>Conversely, if E is a subset of \(\mathrm{Ob}\,\mathscr{C}\) enjoying property (++),
+then E can be written in a unique way in the form E(C), where C is defined by the formulas
+(+). There is thus a one-to-one correspondence between the sieves of \(\mathscr{C}\) and the subsets
+of \(\mathrm{Ob}\,\mathscr{C}\) satisfying condition (++). By <em>abuse of language</em>, we shall sometimes say that
+the set E(C) is a sieve of \(\mathscr{C}\).</p>
+<p>If we equip the set \(\mathrm{Ob}\,\mathscr{C}\) with its natural preorder structure (Y dominating X
+if there exists an arrow from Y to X), the sets E(C) are thus the subsets of
+\(\mathrm{Ob}\,\mathscr{C}\) which contain every object dominating one of their elements. The set of sieves of
+\(\mathscr{C}\) carries an order structure; we say that C is <em>finer</em> than C' if \(C \subset C'\), or,
+what comes to the same thing, \(E(C) \subset E(C')\). We have \(E(C) \cap E(C') = E(C \times C')\) and the set
+of sieves of \(\mathscr{C}\) is <em>filtered</em>.</p>
+<p>Every subset E of \(\mathrm{Ob}\,\widehat{\mathscr{C}}\), for example a subset of \(\mathrm{Ob}\,\mathscr{C}\), defines a
+sieve C(E): the set of \(X \in \mathrm{Ob}\,\mathscr{C}\) such that \(F(X) \neq \varnothing\) for at least one \(F \in E\)
+satisfies condition (++) and defines the desired sieve.</p>
+<p>This sieve may also be defined as the <em>image</em> of the family of morphisms
+\(\{F \to \underline{e}, F \in E\}\) in the sense of the following definition:</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.2</span></div>
+  <div class="thm-body"><p>Let \(\{F_i \to F\}\) be a family of morphisms of \(\widehat{\mathscr{C}}\) with the same target F.
+The <em>image</em> of this family is the subfunctor of F defined by
+\[
+S \rightsquigarrow \bigcup_i \mathrm{Im}\,F_i(S) \subset F(S).
+\]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span></div>
+  <div class="thm-body"><p>The formation of the image commutes with base extension: in
+the preceding notation, denote by I the image of the family \(\{F_i \to F\}\); for every
+morphism \(G \to F\) of \(\widehat{\mathscr{C}}\), the image of the family of morphisms \(\{F_i \times_F G \to G\}\) is the
+subfunctor \(I \times_F G\) of G.</p></div>
+</div>
+<p>If C is a sieve of \(\mathscr{C}\) and E a subset of \(\mathrm{Ob}\,\mathscr{C}\) such that \(C(E) = C\), we say
+that E is a <em>base</em> of C. Every sieve C has a base, for example the set
+E(C). We propose to describe the set Hom(C,F), where C is a sieve of \(\mathscr{C}\)
+and F an object of \(\widehat{\mathscr{C}}\), using a base of C.</p>
+<p>Let \(\{S_i\}\) be a base of the sieve C; for each pair \((i,j)\), we have a diagram
+\[
+\xymatrix{
+S_i\times S_j \ar[r] \ar[d] &amp; S_i \ar[d] \\
+S_j \ar[r] &amp; \underline{e}
+}
+\]
+whence a diagram of sets
+\[
+\xymatrix{ \Gamma(F) = \mathrm{Hom}(\underline{e},F) \ar[r]^-{i} &amp; \prod_i \mathrm{Hom}(S_i,F) \ar@&lt;0.6ex&gt;[r]^-{j_1} \ar@&lt;-0.6ex&gt;[r]_-{j_2} &amp; \prod_{i,j} \mathrm{Hom}(S_i\times S_j,F) }
+\]
+such that \(j_1 i = j_2 i\). We thus have a morphism
+\[
+\mathrm{Hom}(\underline{e},F) \longrightarrow \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right).
+\]
+One checks immediately:</p>
+<div class="thm thm-plain proposition" id="IV.4.1.3.bis">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1.3</span></div>
+  <div class="thm-body"><p>We have an isomorphism, functorial in F,
+\[
+\mathrm{Hom}(C,F) \xrightarrow{\ \sim\ } \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right),
+\]
+such that the diagram
+\[
+\xymatrix{
+\mathrm{Hom}(\underline{e},F) \ar[r] \ar@{=}[d] &amp; \mathrm{Ker}\left(\prod_i \mathrm{Hom}(S_i,F) \rightrightarrows \prod_{i,j}\mathrm{Hom}(S_i\times S_j,F)\right) \ar[d]^-{\wr} \\
+\mathrm{Hom}(\underline{e},F) \ar[r] &amp; \mathrm{Hom}(C,F)
+}
+\]
+where the last row is induced by the canonical morphism \(C \to \underline{e}\), is commutative.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.1.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.1.4</span></div>
+  <div class="thm-body"><p>Suppose that the fiber products \(S_i \times S_j\) are representable, for
+example that the \(S_i\) are squarable. Then for every \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) we have an isomorphism
+\[
+\mathrm{Hom}(C,F) \xrightarrow{\ \sim\ } \mathrm{Ker}\left[\prod_i F(S_i) \rightrightarrows \prod_{i,j} F(S_i\times S_j)\right].
+\]</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.1.5">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.1.5</span></div>
+  <div class="thm-body"><p>Let R be a sieve of \(\mathscr{C}\); denote by \(\bar{\mathrm{R}}\) the full subcategory
+of \(\mathscr{C}\) whose set of objects is E(R) and by
+\[
+i_{\mathrm{R}} : \bar{\mathrm{R}} \longrightarrow \mathscr{C}
+\]
+the inclusion functor. We have an isomorphism, functorial in \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\),
+\[
+\mathrm{Hom}(R,F) \longrightarrow \Gamma(F \circ i_{\mathrm{R}})
+\]
+such that the diagram
+\[
+\xymatrix{
+\mathrm{Hom}(\underline{e},F) \ar[r] \ar[d]_-{\wr} &amp; \mathrm{Hom}(R,F) \ar[d]^-{\wr} \\
+\Gamma(F) \ar[r] &amp; \Gamma(F\circ i_{\mathrm{R}})
+}
+\]
+where the second row is induced by the functor \(i_{\mathrm{R}}\), is commutative.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.1.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.6</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. A <em>sieve</em> of the object S of \(\mathscr{C}\) is a sieve
+of the category \(\mathscr{C}_{/S}\).</p>
+<p>A sieve of S is thus a sub-\(\widehat{\mathscr{C}}\)-object of S. To it corresponds canonically
+a subset of \(\mathrm{Ob}\,\mathscr{C}_{/S}\) containing the source of every arrow whose target it
+contains. By abuse of language, such a set will also be called a <em>sieve</em> of S.</p></div>
+</div>
+<h3 id="IV.4.2">4.2. Topologies: definitions</h3>
+<div class="thm thm-remark definition" id="IV.4.2.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. A <em>topology</em> on \(\mathscr{C}\) is the datum, for
+each S of \(\mathscr{C}\), of a set J(S) of sieves of S, called <em>covering sieves</em> or <em>refinements</em>
+of S, this datum satisfying the following axioms:
+</p>
+<p>(T 1) For every refinement R of S and every morphism \(T \to S\), the sieve \(R \times_S T\) of
+T is covering ("stability under <em>base change</em>").</p>
+<p>(T 2) If R,C are two sieves of S, if R is covering and if for every \(T \in \mathrm{Ob}\,\mathscr{C}\) and
+every morphism \(T \to R\), the sieve \(C \times_S T\) of T is covering, then C is a refinement
+of S.</p>
+<p>(T 3) If \(C \supset R\) are two sieves of S and if R is covering, then C is covering.</p>
+<p>(T 4) For every S, S is a refinement of S.</p>
+<p>These axioms may be reformulated as follows: for every object F of
+\(\widehat{\mathscr{C}}\), denote by J(F) the set of subfunctors R of F such that for every morphism
+\(T \to F\) of \(\widehat{\mathscr{C}}\), where T is <em>representable</em>, \(R \times_F T\), which is a sieve of T, is <em>covering</em>.
+By virtue of (T 1), this notation is indeed compatible with the preceding one. We shall</p></div>
+</div>
+<p>also say that \(R \in J(F)\) is a <em>refinement</em> of F. One checks immediately that the
+preceding axioms imply the following properties:</p>
+<p>(T' 0) If \(F \supset G\) are two objects of \(\widehat{\mathscr{C}}\), and if for every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every morphism
+\(S \to F\), \(G \times_F S \in J(S)\), then \(G \in J(F)\).</p>
+<p>(T' 1) If \(G \in J(F)\), and if \(H \to F\) is a morphism of \(\widehat{\mathscr{C}}\), then \(G \times_F H \in J(H)\).</p>
+<p>(T' 2) If \(F \supset G \supset H\) are three objects of \(\widehat{\mathscr{C}}\), if \(G \in J(F)\) and \(H \in J(G)\), then
+\(H \in J(F)\).</p>
+<p>(T' 3) If \(F \supset G \supset H\) are three objects of \(\widehat{\mathscr{C}}\) and if \(H \in J(F)\), then \(G \in J(F)\).</p>
+<p>(T' 4) For every \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\), \(F \in J(F)\).</p>
+<p>Conversely, if we are given for every \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) a set J(F) of subobjects
+of F satisfying properties (T' 0) to (T' 4), the map \(S \mapsto J(S)\) defines a
+topology on \(\mathscr{C}\), and the two preceding constructions are inverse to each other.</p>
+<p>From (T' 1), (T' 2) and (T' 3) results the following property:</p>
+<p>(T' 5) If G and H are two subobjects of F, and if \(G,H \in J(F)\), then \(G \cap H \in J(F)\).</p>
+<p>The set J(H), ordered by the relation \(\supset\), is therefore <em>filtered</em>; this remark will
+serve us later.</p>
+<h4 id="IV.4.2.2">4.2.2.</h4>
+<p>We say that the topology defined by J is <em>finer</em> than the topology defined
+by J' if for every \(S \in \mathrm{Ob}\,\mathscr{C}\), \(J(S) \supset J'(S)\) (it comes to the same thing to say that for every
+\(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\), \(J(F) \supset J'(F)\)).</p>
+<p>Every set of topologies on \(\mathscr{C}\) has a <em>greatest lower bound</em>: let I be an index
+set, and for each \(i \in I\), let \(S \mapsto J_i(S)\) be a topology on \(\mathscr{C}\). Put \(J(S) =
+\bigcap_{i \in I} J_i(S)\); it is immediate that we have thus defined a topology on \(\mathscr{C}\), and that it is
+indeed the greatest lower bound of the given set.</p>
+<p>In particular, let us give ourselves for each \(S \in \mathrm{Ob}\,\mathscr{C}\) a set E(S) of sieves of
+S. The <em>topology generated</em> by these sets is the coarsest topology for
+which the elements of E(S) are refinements of S for every S.</p>
+<div class="thm thm-remark definition" id="IV.4.2.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.2.3</span></div>
+  <div class="thm-body"><p>Let \(\{F_i \to F\}\) be a family of morphisms of \(\widehat{\mathscr{C}}\). Let \(G \subset F\)
+be the image (<a class="ref" href="#IV.4.1.2">4.1.2</a>) of this family. The family is said to be <em>covering</em> if \(G \in J(F)\).</p>
+<p>A morphism is said to be <em>covering</em> if the family reduced to this morphism is covering.</p>
+<p>This definition applies in particular to an inclusion: a sieve C of S is
+covering if and only if the canonical morphism \(C \to S\) is covering.</p>
+<p>Axioms (T' 0) to (T' 5) imply the following properties for covering
+families:</p>
+<p>(C 0) Let \(\{F_i \to F\}\) be a family of morphisms of \(\widehat{\mathscr{C}}\). If for every <em>representable</em>
+base change \(S \to F\), the family \(\{F_i \times_F S \to S\}\) is covering, then the initial family
+is covering as well.</p>
+<p>(C 1) For every covering family \(\{F_i \to F\}\) and every morphism \(G \to F\), the family
+\(\{F_i \times_F G \to G\}\) is covering ("<em>stability under base change</em>").</p></div>
+</div>
+<p>(C 2) If \(\{F_i \to F\}\) is a covering family and if, for each \(i\), \(\{F_{ij} \to F_i\}\) is
+a covering family, then the composite family \(\{F_{ij} \to F\}\) is covering ("<em>stability
+under composition</em>").</p>
+<p>(C 3) If \(\{G_j \to F\}\) is a covering family, and if \(\{F_i \to F\}\) is a family of
+morphisms with target F such that for each \(j\) there exists an \(i\) such that \(G_j \to F\) factors
+through \(F_i \to F\), then \(\{F_i \to F\}\) is covering ("<em>saturation</em>").</p>
+<p>(C 4) Every family reduced to an isomorphism is covering.</p>
+<p>Note that (C 2) and (C 3) also imply:</p>
+<p>(C 5) If \(\{F_i \to F\}\) is a family of morphisms with target F such that there exists a
+covering family \(\{G_j \to F\}\) such that for every \(j\) the family \(\{F_i \times_F G_j \to G_j\}\) is
+covering, then the family \(\{F_i \to F\}\) is covering ("<em>a locally covering family
+is covering</em>").</p>
+<h4 id="IV.4.2.4">4.2.4.</h4>
+<p>Conversely, let \(\mathscr{C}\) be a category <em>having fiber products</em>, and let
+us give ourselves for each \(S \in \mathrm{Ob}\,\mathscr{C}\) a set of families of morphisms of
+\(\mathscr{C}\) with target S, said to be <em>covering</em>, satisfying axioms (C 1) to (C 4) (hence also (C 5),
+which is a consequence of them). For every \(S \in \mathrm{Ob}\,\mathscr{C}\), let J(S) be the set of sieves
+of S having a covering base (or, what comes to the same thing by (C 3), all
+of whose bases are covering). Then \(S \mapsto J(S)\) defines a topology on \(\mathscr{C}\).
+The two preceding constructions are inverse to each other.</p>
+<p>In fact, in applications, it is impractical to consider <em>all</em> covering
+families, since one sometimes has rather simple descriptions of a "sufficient"
+number of these families. This leads to the following</p>
+<div class="thm thm-remark definition" id="IV.4.2.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.2.5</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. A <em>pretopology</em> on \(\mathscr{C}\) is the datum,
+for each \(S \in \mathrm{Ob}\,\mathscr{C}\), of a set R(S) of families of morphisms \(\{S_i \to S\}\) with
+target S, said to be <em>covering</em> for the pretopology in question, satisfying the following axioms:</p>
+<p>(P 1) For every family \(\{S_i \to S\} \in R(S)\) and every morphism \(T \to S\), the fiber
+products \(S_i \times_S T\) exist and \(\{S_i \times_S T \to T\} \in R(T)\).</p>
+<p>(P 2) If \(\{S_i \to S\} \in R(S)\) and if for each \(i\) \(\{T_{ij} \to S_i\} \in R(S_i)\), then the composite
+family \(\{T_{ij} \to S\}\) belongs to R(S).</p>
+<p>(P 3) Every family reduced to an isomorphism is covering.</p>
+<p>The topology <em>generated</em> by R is the coarsest topology for which the
+given families are covering.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.6</span></div>
+  <div class="thm-body"><p>Let, for every S, J(S) be the set of sieves of S which are covering for
+the topology generated by the pretopology R. Let \(J_R(S)\) be the part of J(S) consisting
+of the sieves defined by the families of R(S). Then \(J_R(S)\) is <em>cofinal</em> in J(S): every
+refinement of S contains a sieve defined by a family of R(S).</p>
+<p>Let, for every S, J'(S) be the set of sieves of S containing a sieve of \(J_R(S)\).
+We evidently have \(J'(S) \subset J(S)\). To show that \(J(S) = J'(S)\), it suffices to show
+that the J'(S) form a topology on \(\mathscr{C}\), that is, satisfy axioms (T 1) to (T 4).
+Now (T 1), (T 3), (T 4) are evidently satisfied. It remains to check (T 2). So let
+R be an element of J'(S) and C a subsieve of R; we suppose that for every \(T \to R\),
+\(C \times_R T\) is in J'(T), and we must prove that \(C \in J'(S)\). By the definition of J', R contains
+a refinement R' defined by a family \(\{S_i \to S\} \in R(S)\). Since (T 3) has been checked,
+it suffices to prove that \(R' \cap C \in J'(S)\), so we may assume that \(R = R'\). By
+hypothesis, for every \(i\), \(C \times_S S_i \in J'(S_i)\); hence for each \(i\) there exists a covering
+family \(\{T_{ij} \to S_i\} \in R(S_i)\) such that \(T_{ij} \to S_i\) factors through \(C \times_S S_i \to S_i\). The
+morphism \(T_{ij} \to S\) therefore factors through \(C \to S\), which shows that C contains the
+sieve defined by the composite family \(\{T_{ij} \to S\}\), and we are done by (P 2).</p>
+<p>Axioms (P 1) to (P 3) are those of [MA]. Given the practical interest of
+pretopologies, we shall interpret each important result by means of a pretopology
+defining the given topology.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.2.7">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.2.7</span></div>
+  <div class="thm-body"><p>One may introduce a slightly more general notion: one gives
+for each S a set of covering families satisfying (P 1), (P 3) and proposition
+<a class="ref" href="#IV.4.2.6">4.2.6</a>. This occurs in particular when the given families satisfy (P 1),
+(P 3) and (C 5). The reader may consult [D].</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.2.8">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.2.8</span></div>
+  <div class="thm-body"><p>Let S be an object of \(\mathscr{C}\). Let \(\mathscr{P}(S')\) be a relation involving
+an argument \(S' \in \mathrm{Ob}\,\mathscr{C}_{/S}\). We suppose that \(\mathrm{Hom}(S'',S') \neq \varnothing\) implies \(\mathscr{P}(S') \Rightarrow \mathscr{P}(S'')\).
+We say that \(\mathscr{P}\) is true <em>locally on</em> S if the following equivalent conditions are
+satisfied:</p>
+<p>(i) The set of \(S' \to S\) such that \(\mathscr{P}(S')\) is true is a refinement of S</p>
+<p>(ii) There exists a refinement of S such that \(\mathscr{P}(S')\) is true for every S' of this
+refinement.</p>
+<p>(iii) (If the given topology is defined by a pretopology). There exists a family
+covering for this pretopology such that \(\mathscr{P}(S')\) is true for every S' of this
+family.</p></div>
+</div>
+<div class="thm thm-remark exemple" id="IV.4.2.9">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">4.2.9</span></div>
+  <div class="thm-body"><p>Let \(f : X \to Y\) be an S-morphism. We say that \(f\) is <em>locally an
+isomorphism</em> if there exists a covering family \(\{S_i \to S\}\) such that for every \(i\), \(f \times_S S_i\)
+is an isomorphism. It comes to the same thing to require that there exist a refinement R of S
+such that for every \(T \to R\), \(X(T) \to Y(T)\) is an isomorphism.</p>
+<p>We shall see many other examples of "local" language in what follows.</p></div>
+</div>
+<h3 id="IV.4.3">4.3. Presheaves, sheaves, sheaf associated with a presheaf</h3>
+<div class="thm thm-remark definition" id="IV.4.3.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. A <em>presheaf</em> of sets on \(\mathscr{C}\) is
+any contravariant functor from \(\mathscr{C}\) to the category of sets. The category
+\(\widehat{\mathscr{C}} = \mathrm{Hom}(\mathscr{C}^{\circ},(\mathrm{Ens}))\) is called the <em>category of presheaves</em> on \(\mathscr{C}\). If \(\mathscr{C}\) is equipped
+with a topology, we say that the presheaf P is <em>separated</em> (resp. is a <em>sheaf</em>) if for every
+\(S \in \mathrm{Ob}\,\mathscr{C}\) and every \(R \in J(S)\), the canonical map
+\[
+(+) \qquad P(S) = \mathrm{Hom}(S,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+is <em>injective</em> (resp. <em>bijective</em>). The <em>category of sheaves</em>, denoted \(\widetilde{\mathscr{C}}\), is the full
+subcategory of \(\widehat{\mathscr{C}}\) whose objects are the sheaves.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.2</span></div>
+  <div class="thm-body"><p>Let P be a separated presheaf (resp. a sheaf). For every functor
+\(H \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) and every \(R \in J(H)\), the canonical map
+\[
+(+) \qquad \mathrm{Hom}(H,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+is injective (resp. bijective).</p>
+<p>Indeed, let P be a separated presheaf, H a presheaf, \(R \in J(H)\), and \(u,v : H \to P\)
+such that \(uj = vj\) (see diagram). For every \(f : S \to H\), \(S \in \mathrm{Ob}\,\mathscr{C}\), \(R \times_H S\) is a
+refinement of S and \(ufj_S = vfj_S\). Since P is separated, we deduce \(uf = vf\). This being
+true for every representable S, we have \(u = v\).
+\[
+\xymatrix{
+R \ar[r]^-{j} \ar[d] &amp; H \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; P \\
+R\underset{H}{\times}S \ar[r]_-{j_S} \ar[ur] &amp; S \ar[u]_-{f} &amp;
+}
+\qquad
+\xymatrix{
+R\underset{H}{\times}S \ar[r]^-{f_R} \ar[d]_-{j_S} &amp; R \ar[r]^-{g} \ar[d]^-{j} &amp; P \\
+S \ar[r]_-{f} \ar@/_1.2pc/[urr]_-{h} &amp; H \ar@{-->}[ur] &amp;
+}
+\]</p>
+<p>Suppose now that P is a sheaf. Let \(g : R \to P\); let us show that it
+factors through H. For every \(f : S \to H\), \(S \in \mathrm{Ob}\,\mathscr{C}\), \(g \circ f_R : R \times_F S \to P\) factors
+in a <em>unique</em> way through S, hence defines a morphism \(h : S \to P\), which is evidently
+functorial with respect to \(f\), by uniqueness.</p>
+<p>We have thus defined for every S a map from F(S) to P(S), functorial in S,
+hence a morphism from F to P which indeed satisfies the required conditions.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.3</span> <span>([AS], 1.3)</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. Let P be a presheaf on \(\mathscr{C}\);
+for every \(S \in \mathrm{Ob}\,\mathscr{C}\), denote by J(S) the set of sieves R of S such that for every
+\(T \to S\), the map
+\[
+(+) \qquad \mathrm{Hom}(T,P) \longrightarrow \mathrm{Hom}(R\underset{S}{\times}T,P)
+\]
+is injective (resp. bijective). Then the J(S) define a topology on \(\mathscr{C}\), i.e. satisfy
+axioms (T 1) to (T 4).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3.4</span></div>
+  <div class="thm-body"><p>Let, for every \(S \in \mathrm{Ob}\,\mathscr{C}\), K(S) be a family of sieves satisfying
+(T 1). Let P be a presheaf on \(\mathscr{C}\). For it to be separated (resp. a sheaf) for the
+topology generated by the K(S), it is necessary and sufficient that for every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every
+\(R \in K(S)\), the canonical map
+\[
+(+) \qquad \mathrm{Hom}(S,P) \longrightarrow \mathrm{Hom}(R,P)
+\]
+be injective (resp. bijective).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3.5</span></div>
+  <div class="thm-body"><p>Let, for each \(S \in \mathrm{Ob}\,\mathscr{C}\), R(S) be a set of families of
+morphisms of \(\mathscr{C}\) with target S, satisfying (P 1) (for example defining a pretopology).
+Let P be a presheaf on \(\mathscr{C}\). For P to be separated (resp. a sheaf) for the
+topology generated by R, it is necessary and sufficient that for every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every family
+\(\{S_i \to S\} \in R(S)\), the map
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \prod_i \mathrm{P}(S_i)
+\]
+be injective (resp. the diagram
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \prod_i \mathrm{P}(S_i) \rightrightarrows \prod_{i,j} \mathrm{P}(S_i\underset{S}{\times}S_j)
+\]
+be exact).</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.3.6</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. The <em>canonical topology</em> on \(\mathscr{C}\) is the
+finest topology for which all representable functors are sheaves.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3.7</span></div>
+  <div class="thm-body"><p>For a sieve R of S to be a refinement for the canonical
+topology, it is necessary and sufficient that for every morphism \(T \to S\) of \(\mathscr{C}\) and every \(X \in \mathrm{Ob}\,\mathscr{C}\),
+the canonical map
+\[
+\mathrm{Hom}(T,X) \longrightarrow \mathrm{Hom}(R\underset{S}{\times}T,X)
+\]
+be bijective.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.8">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.3.8</span></div>
+  <div class="thm-body"><p>A covering sieve for the canonical topology will be called a
+<em>universal effective epimorphic sieve</em>.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3.9</span></div>
+  <div class="thm-body"><p>A universal effective epimorphic family defines a universal
+effective epimorphic sieve. Conversely, every <em>squarable</em> family defining
+a universal effective epimorphic sieve is universal effective epimorphic.</p></div>
+</div>
+<p>Let us now pass to the construction of the <em>associated sheaf</em>. Let P be a presheaf
+and S an object of \(\mathscr{C}\). If \(R \supset R'\) are two refinements of S, we have a diagram
+\[
+\xymatrix{
+\mathrm{Hom}(S,P) \ar[r] &amp; \mathrm{Hom}(R,P) \ar[d] \\
+&amp; \mathrm{Hom}(R',P)
+}
+\]</p>
+<p>The ordered set J(S) is filtered, as we have already remarked. Since S is an
+element of J(S), we have an obvious morphism
+\[
+\mathrm{Hom}(S,P) \longrightarrow \varinjlim_{R\in J(S)} \mathrm{Hom}(R,P).
+\]</p>
+<p>We put \(\overset{\circ}{\mathrm{H}}^0(S,P) = \varinjlim_{R \in J(S)} \mathrm{Hom}(R,P)\). One checks that \(\overset{\circ}{\mathrm{H}}^0(S,P)\) depends functorially
+on S, hence defines a functor LP by
+\[
+(++) \qquad \mathrm{Hom}(S,\mathrm{LP}) = \overset{\circ}{\mathrm{H}}^0(S,P) = \varinjlim_{R\in J(S)} \mathrm{Hom}(R,P).
+\]</p>
+<p>By construction we have morphisms
+\[
+\ell_{\mathrm{P}} : \mathrm{P} \longrightarrow \mathrm{LP}
+\]
+\[
+z_{\mathrm{R}} : \mathrm{Hom}(R,P) \to \mathrm{Hom}(S,\mathrm{LP}).
+\]</p>
+<div class="thm thm-plain lemme" id="IV.4.3.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.3.10</span></div>
+  <div class="thm-body"><p>(i) <em>For every refinement</em> R <em>of</em> S <em>and every</em> \(u : R \to P\), <em>the diagram</em>
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d]_-{u} &amp; \mathrm{LP} \ar[d]^-{z_{\mathrm{R}}(u)} \\
+R \ar[r]_-{i_{\mathrm{R}}} &amp; S
+}
+\]
+<em>is commutative.</em></p>
+<p>(ii) <em>For every morphism</em> \(S \xrightarrow{\ v\ } \mathrm{LP}\), <em>there exist a refinement</em> \(h\) <em>of</em> S <em>and a morphism</em>
+\(u : R \to P\) <em>with</em> \(v = z_{\mathrm{R}}(u)\).</p>
+<p>(iii) <em>Let</em> Q <em>be a functor and</em> \(u,v : Q \to P\) <em>such that</em> \(\ell_{\mathrm{P}}u = \ell_{\mathrm{P}}v\). <em>Then the kernel of the
+pair</em> \((u,v)\) <em>is a refinement of</em> Q.</p>
+<p>(iv) <em>Let</em> \(u : R \to P\) <em>and</em> \(u' : R' \to P\); <em>for</em> \(z_{\mathrm{R}}(u) = z_{\mathrm{R}'}(u')\) <em>to hold, it is necessary and sufficient
+that there exist a refinement</em> \(R'' \subset R \cap R'\) <em>of</em> S <em>such that</em> \(u\) <em>and</em> \(u'\) <em>coincide on</em> \(R''\).</p>
+<p><em>Proof (i)</em>: We must check that \(z_{\mathrm{R}}(u)i_{\mathrm{R}} = \ell_{\mathrm{P}}u\). For this, it suffices to check
+that the composites of these two morphisms with every morphism \(T \xrightarrow{\ g\ } R\), where T is
+representable, are equal. Now consider \(f = i_{\mathrm{R}}g\) and the fiber product \(R' = R \times_S T\).
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d]_-{u} &amp; \mathrm{LP} \\
+R \ar[r]^-{i_{\mathrm{R}}} &amp; S \\
+R' \ar[u]^-{p} \ar[r]_-{i_{\mathrm{R}'}}^-{\sim} &amp; T \ar[u]_-{f} \ar[ul]_-{g}
+}
+\]</p>
+<p>By the definition of \(\ell_{\mathrm{P}}\), \(\ell_{\mathrm{P}}ug = z_{\mathrm{R}}(u)f\) (this is the special case of what we are trying to
+prove in which \(i_{\mathrm{R}}\) is an isomorphism); now \(z_{\mathrm{R}}(u)f = z_{\mathrm{R}}(u)i_{\mathrm{R}}g\).</p>
+<p>(ii) and (iv) merely translate the definition of Hom(S,LP) as an inductive limit.</p>
+<p>(iii): If K denotes the kernel of the pair \((u,v)\), for each morphism \(f : S \to Q\)
+where S is representable, \(K \times_Q S\) dominates the kernel of the pair of arrows \(uf,vf : S \to P\).
+We are thus reduced to proving the assertion in the case where \(Q = S\) is representable.
+But in this case, it follows from (ii) and (iv) that K contains a refinement of S, hence is
+a refinement of S.</p>
+<p>One checks finally that \(P \mapsto \mathrm{LP}\) defines a functor
+\[
+\mathrm{L} : \widehat{\mathscr{C}} \longrightarrow \widehat{\mathscr{C}}
+\]
+and \(P \mapsto \ell_{\mathrm{P}}\) a morphism of functors
+\[
+\ell : \mathrm{Id}_{\widehat{\mathscr{C}}} \longrightarrow \mathrm{L}.
+\]
+Let us now state the essential result:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.3.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.11</span></div>
+  <div class="thm-body"><p>(i) <em>If</em> P <em>is an arbitrary presheaf,</em> LP <em>is separated and</em> \(\ell_{\mathrm{P}} :
+\mathrm{P} \to \mathrm{LP}\) <em>is covering</em> (<a class="ref" href="#IV.4.2.3">4.2.3</a>).</p>
+<p>(ii) <em>If</em> P <em>is a sheaf,</em> \(\mathrm{P} \to \mathrm{LP}\) <em>is an isomorphism.</em></p>
+<p>(iii) <em>For every presheaf</em> P <em>and every separated presheaf</em> (resp. sheaf) F, <em>the map</em>
+\[
+\mathrm{Hom}(\ell_{\mathrm{P}},F) : \mathrm{Hom}(\mathrm{LP},F) \to \mathrm{Hom}(P,F)
+\]
+<em>is injective</em> (resp. bijective).</p>
+<p>(iv) <em>If</em> P <em>is separated,</em> \(\ell_{\mathrm{P}} : \mathrm{P} \to \mathrm{LP}\) <em>is a covering monomorphism</em> (<em>so</em> P <em>is a
+sieve of</em> LP), <em>and</em> LP <em>is a sheaf.</em></p>
+<p><em>Proof</em>: (i) It is clear, first of all, that \(\mathrm{P} \to \mathrm{LP}\) is covering; indeed, for every
+\(S \to \mathrm{LP}\), the morphism obtained by base change \(\mathrm{P} \times_{\mathrm{LP}} S \to S\) is dominated by
+the inclusion morphism of a sieve of S (by <a class="ref" href="#IV.4.3.10">4.3.10</a> (i) and (ii)), hence is covering.
+If, on the other hand, two morphisms \(S \xrightarrow{\ v_1,v_2\ } \mathrm{LP}\) induce the same morphism from a
+refinement R of S, let us show that they are equal. There exist refinements \(R_i\), \(i = 1,2\),
+and morphisms \(u_i : R_i \to P\) such that \(z_{R_i}(u_i) = v_i\). By taking R small enough, we
+may assume that \(R_1 = R_2 = R\). It then follows from the commutative diagram of <a class="ref" href="#IV.4.3.10">4.3.10</a>
+(i) that \(\ell_{\mathrm{P}}u_1 = \ell_{\mathrm{P}}u_2\). By loc. cit. (ii), \(u_1\) and \(u_2\) therefore coincide on a refinement
+of R, hence a refinement of S, which implies that \(z_{\mathrm{R}}(u_1) = z_{\mathrm{R}}(u_2)\), by loc. cit. (iv).</p>
+<p>(ii) is clear, since if P is a sheaf, \(\mathrm{Hom}(S,P) \to \mathrm{Hom}(R,P)\) is already an isomorphism
+for every refinement R of S.</p>
+<p>(iii) Let \(u\) and \(v\) be two morphisms \(\mathrm{LP} \to F\) such that \(u\ell_{\mathrm{P}} = v\ell_{\mathrm{P}}\). To show
+\(u = v\), it suffices to see that \(uf = vf\) for every \(f : S \to \mathrm{LP}\) where S is representable. Now
+there exist a refinement R of S and a morphism \(g : R \to P\) with \(f = z_{\mathrm{R}}(g)\). Then \(uf\)
+and \(vf\) coincide on R with \(u\ell_{\mathrm{P}}g = v\ell_{\mathrm{P}}g\), hence coincide on R. If F is separated, we
+therefore have \(uf = vf\). Suppose now that F is a sheaf; we then have the commutative
+diagram
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} \ar[d] &amp; \mathrm{LP} \\
+F \ar[r]_-{\sim} &amp; \mathrm{LF} \ar[u]
+}
+\]
+which shows that \(\mathrm{Hom}(\ell_{\mathrm{P}},F)\) is surjective.</p>
+<p>(iv) Let us show that if P is separated, \(\mathrm{P} \to \mathrm{LP}\) is a monomorphism. For this, it
+suffices to see that for every pair of morphisms \(u,v : S \to P\) (where S is representable)
+such that \(\ell_{\mathrm{P}}u = \ell_{\mathrm{P}}v\) we have \(u = v\). Now loc. cit. (iii) shows that \(u\) and \(v\) coincide on a
+refinement of S, hence coincide since P is separated. Let us show finally that LP is a
+sheaf. Since we already know by (i) that it is a separated presheaf, it suffices to see
+that for every \(S \in \mathrm{Ob}\,\mathscr{C}\), every refinement R of S and every morphism \(h : R \to \mathrm{LP}\), there
+exists a morphism \(u : S \to \mathrm{LP}\) with \(ui_{\mathrm{R}} = h\). Now \(R' = P \times_{\mathrm{LP}} R\) is a refinement of
+R, since P is a refinement of LP, so R' is a refinement of S. Put \(u = z_{\mathrm{R}'}(h')\).
+\[
+\xymatrix{
+P \ar[r]^-{\ell_{\mathrm{P}}} &amp; \mathrm{LP} \\
+R' \ar[u]^-{h'} \ar[r]_-{j} &amp; R \ar[u]_-{h} \ar[r]_-{i_{\mathrm{R}}} &amp; S \ar[ul]_-{u}
+}
+\]
+We have \(ui_{\mathrm{R}'} = \ell_{\mathrm{P}}h' = hj\), whence \(ui_{\mathrm{R}}j = hj\). Since R' is a refinement of R and since
+LP is separated, <a class="ref" href="#IV.4.3.2">4.3.2</a> shows that \(ui_{\mathrm{R}} = h\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.3.12">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.3.12</span></div>
+  <div class="thm-body"><p>Let F be a sheaf and R a sub-\(\widehat{\mathscr{C}}\)-object of F. Then R is a
+refinement of F if and only if we have a commutative diagram
+\[
+\xymatrix{
+R \ar@{^{(}-&gt;}[r] \ar[d]_-{\ell_{\mathrm{R}}} &amp; F \\
+\mathrm{LR} \ar[ur]_-{\simeq} &amp;
+}
+\]</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.3.13">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.3.13</span></div>
+  <div class="thm-body"><p>If J'(S) is a cofinal subset of J(S), we have
+\[
+\mathrm{Hom}(S,\mathrm{LP}) = \varinjlim_{R\in J'(S)} \mathrm{Hom}(R,P).
+\]
+In particular, let \(S \mapsto R(S)\) be a pretopology generating the given topology. The
+functor L can be described using the covering families belonging to R(S). By spelling
+out the formula above, one recovers the construction of [MA].</p>
+<p>Denote by \(i\) the inclusion functor \(\widetilde{\mathscr{C}} \to \widehat{\mathscr{C}}\). From proposition <a class="ref" href="#IV.4.3.11">4.3.11</a> results the following
+theorem:</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="IV.4.3.14">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.3.14</span></div>
+  <div class="thm-body"><p>There exists a unique functor \(a : \widehat{\mathscr{C}} \to \widetilde{\mathscr{C}}\) such that the following
+diagram is commutative
+\[
+\xymatrix{
+\widehat{\mathscr{C}} \ar[r]^-{\mathrm{L}} \ar[d]_-{a} &amp; \widehat{\mathscr{C}} \ar[d]^-{\mathrm{L}} \\
+\widetilde{\mathscr{C}} \ar[r]_-{i} &amp; \widehat{\mathscr{C}}
+}
+\]
+<em>i.e.</em> for every presheaf P, \(\mathrm{L}(\mathrm{L}(\mathrm{P}))\) is a sheaf. The functors \(i\) and \(a\) are adjoint
+to each other: for every presheaf P and every sheaf F we have an isomorphism,
+functorial in P and F,
+
+\[
+\mathrm{Hom}_{\widehat{\mathscr{C}}}(\mathrm{P},i(\mathrm{F})) \simeq \mathrm{Hom}_{\widetilde{\mathscr{C}}}(a(\mathrm{P}),\mathrm{F}),
+\]
+that is,
+\[
+\mathrm{Hom}(\mathrm{P},\mathrm{F}) \simeq \mathrm{Hom}(a(\mathrm{P}),\mathrm{F}).
+\]</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.3.15">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.3.15</span></div>
+  <div class="thm-body"><p>The sheaf \(a(P)\) is said to be <em>associated</em> with the presheaf P.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.3.16">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.3.16</span></div>
+  <div class="thm-body"><p>Since the functor L is constructed by means of projective limits
+and filtered inductive limits, it <em>commutes</em> with <em>finite projective limits</em>.</p>
+<p>Moreover, if we identify \(\mathrm{L}(\mathrm{P}\times\mathrm{P})\) with \(\mathrm{LP}\times\mathrm{LP}\), the morphism \(\ell_{\mathrm{P}\times\mathrm{P}}\) is identified with
+\(\ell_{\mathrm{P}}\times\ell_{\mathrm{P}}\). It follows, for example, that if P is a presheaf of groups, LP is also
+canonically equipped with a structure of presheaf of groups and the canonical morphism
+\(\mathrm{P} \to \mathrm{LP}\) is a group morphism. The same holds for the functor \(a\), which
+shows that if P is a presheaf of groups and F a sheaf of groups, we have an
+isomorphism
+\[
+\mathrm{Hom}_{\widehat{\mathscr{C}}\text{-gr.}}(\mathrm{P},i(\mathrm{F})) \simeq \mathrm{Hom}_{\widetilde{\mathscr{C}}\text{-gr.}}(a(\mathrm{P}),\mathrm{F}).
+\]</p>
+<p>See [D] for more details.</p></div>
+</div>
+<h4 id="IV.4.3.17">4.3.17.</h4>
+<p>If \(\mathscr{V}\) is an arbitrary category, a <em>presheaf on</em> \(\mathscr{C}\) with
+values in \(\mathscr{V}\) is a contravariant functor from \(\mathscr{C}\) to \(\mathscr{V}\). To define sheaves with
+values in \(\mathscr{V}\), we must first recall the definition of the <em>projective limit</em> of a
+functor. If \(\mathscr{R}\) and \(\mathscr{V}\) are two categories, and
+\[
+F : \mathscr{R}^{\circ} \longrightarrow \mathscr{V}
+\]
+a contravariant functor from \(\mathscr{R}\) to \(\mathscr{V}\), we denote by \(\varprojlim F\) the object of \(\widehat{\mathscr{V}}\) defined as
+follows:
+\[
+\varprojlim F(X) = \mathrm{Hom}_{\widehat{\mathscr{V}}}(X,\varprojlim F) = \varprojlim_{U \in \mathrm{Ob}\,\mathscr{R}} \mathrm{Hom}_{\mathscr{V}}(F(U),X) = \mathrm{Hom}(c_X,F),
+\]
+where X is a variable object of \(\mathscr{R}\), where \(c_X\) denotes the contravariant functor from \(\mathscr{R}\) to
+\(\mathscr{V}\) which sends every object of \(\mathscr{R}\) to X and every arrow of \(\mathscr{R}\) to \(\mathrm{id}_X\), and where the last
+Hom is taken in the category \(\mathbf{Hom}(\mathscr{R}^{\circ},\mathscr{V})\). If \(\mathscr{R}\) has a final object \(\underline{e}_{\mathscr{R}}\), we
+have \(\varprojlim F = F(\underline{e}_{\mathscr{R}})\). If \(\mathscr{V}\) is the category of sets, the functor \(\varprojlim\) is identified with the
+functor \(\Gamma\).</p>
+<p>If S is an object of \(\mathscr{C}\) and R a sieve of S, denote by \(\mathscr{R}\) the full subcategory of
+\(\mathscr{C}_{/S}\) whose set of objects is E(R) and by \(i_{\mathrm{R}} : \mathscr{R} \to \mathscr{C}_{/S}\) the canonical functor. If P
+is a presheaf on \(\mathscr{C}\) with values in \(\mathscr{V}\), it defines a functor \(\mathrm{P}_{\mathrm{S}} : (\mathscr{C}_{/S})^{\circ} \to \mathscr{V}\).
+The functor \(i_{\mathrm{R}}\) induces a morphism of \(\widehat{\mathscr{V}}\)
+\[
+\mathrm{P}(\mathrm{S}) = \mathrm{P}_{\mathrm{S}}(\mathrm{S}) = \varprojlim \mathrm{P}_{\mathrm{S}} \longrightarrow \varprojlim(\mathrm{P}_{\mathrm{S}} \circ i_{\mathrm{R}}).
+\]
+We denote by \(\varprojlim_R P\) this last object of \(\widehat{\mathscr{V}}\). By virtue of <a class="ref" href="#IV.4.1.5">4.1.5</a>, definition <a class="ref" href="#IV.4.3.1">4.3.1</a> generalizes
+to the following</p>
+<div class="thm thm-remark definition" id="IV.4.3.18">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.3.18</span></div>
+  <div class="thm-body"><p>The presheaf P on \(\mathscr{C}\) with values in \(\mathscr{V}\) is said to be <em>separated</em> (resp. a
+<em>sheaf</em>) if for every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every \(R \in J(S)\), the canonical morphism of \(\widehat{\mathscr{V}}\)
+\[
+\mathrm{P}(\mathrm{S}) \longrightarrow \varprojlim_R P
+\]
+is a monomorphism (resp. an isomorphism).</p></div>
+</div>
+<p>In the case where \(\mathscr{V}\) is the category (Gr.) of groups (or any other category of
+sets equipped with algebraic structures defined by finite projective limits), one
+can see (cf. [D]) that there is an equivalence between the following notions: a presheaf
+on \(\mathscr{C}\) with values in (Gr.) whose underlying presheaf of sets is a sheaf,
+and a group in the category of sheaves of sets. Taking these
+identifications into account, we shall always regard sheaves with values in a category
+of sets equipped with algebraic structures defined by finite projective limits
+as sheaves of sets equipped, in the category \(\widehat{\mathscr{C}}\), with the corresponding algebraic
+structure.</p>
+<h3 id="IV.4.4">4.4. Exactness properties of the category of sheaves</h3>
+<div class="thm thm-plain theoreme" id="IV.4.4.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.4.1</span></div>
+  <div class="thm-body"><p>(i) <em>Arbitrary projective limits exist in</em> \(\widehat{\mathscr{C}}\); "<em>they
+are computed in</em> \(\widehat{\mathscr{C}}\)", <em>i.e. the inclusion functor</em> \(i : \widetilde{\mathscr{C}} \to \widehat{\mathscr{C}}\) <em>commutes with projective
+limits: if</em> \((\mathrm{X}_\alpha)\) <em>is a projective system of sheaves, the presheaf</em>
+\[
+\varprojlim i(\mathrm{X}_\alpha) : \mathrm{S} \longmapsto \varprojlim \mathrm{X}_\alpha(\mathrm{S})
+\]
+<em>is a sheaf and we have</em> \(i(\varprojlim \mathrm{X}_\alpha) = \varprojlim i(\mathrm{X}_\alpha)\).</p>
+<p>(ii) <em>Arbitrary inductive limits exist in</em> \(\widetilde{\mathscr{C}}\): <em>if</em> \((\mathrm{X}_\alpha)\) <em>is an inductive system
+of sheaves, we have</em>
+\[
+\varinjlim \mathrm{X}_\alpha = a(\varinjlim i(\mathrm{X}_\alpha))
+\]
+<em>where</em> \(\varinjlim i(\mathrm{X}_\alpha)\) <em>is the presheaf inductive limit of the</em> \(i(\mathrm{X}_\alpha)\):
+\[
+\varinjlim i(\mathrm{X}_\alpha) : \mathrm{S} \longmapsto \varinjlim \mathrm{X}_\alpha(\mathrm{S}).
+\]</p>
+<p>(iii) <em>The functor</em> \(a : \widehat{\mathscr{C}} \to \widetilde{\mathscr{C}}\) <em>commutes with arbitrary inductive limits and with
+finite projective limits.</em></p>
+<p>Assertions (i) and (ii) follow formally from the adjunction formula (<a class="ref" href="#IV.4.3.14">4.3.14</a>),
+and (iii) has already been pointed out in <a class="ref" href="#IV.4.3.16">4.3.16</a>.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.4.2">
+  <div class="thm-head"><span class="thm-name">Scholium</span> <span class="thm-num">4.4.2</span></div>
+  <div class="thm-body"><p>This theorem allows us to use the following method to prove
+in \(\widetilde{\mathscr{C}}\) an assertion involving simultaneously arbitrary inductive limits
+and finite projective limits (for example: "every epimorphism is universal
+effective", cf. below). One begins by proving the corresponding assertion in the
+category of sets, then extends it "argument by argument" to the category of
+presheaves. Next, one uses the preceding theorem to pass from the category of
+presheaves to the category of sheaves. We shall see many examples of
+this method in what follows (<a class="ref" href="#IV.4.4.3">4.4.3</a>, <a class="ref" href="#IV.4.4.6">4.4.6</a>, <a class="ref" href="#IV.4.4.9">4.4.9</a>, etc...).</p>
+<p>Let us note finally that the assertions relating to the category of presheaves are
+formally corollaries of the assertions relating to the category of sheaves. It
+suffices indeed to take as topology the coarsest ("chaotic") topology,
+that is, the topology defined by \(J(S) = \{S\}\) for every \(S \in \mathrm{Ob}\,\mathscr{C}\); every functor is
+indeed a sheaf for this topology.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.3</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{F} = \{F_i \to F\}\) be a family of morphisms of sheaves.
+The following conditions are equivalent:</p>
+<p>(i) \(\mathscr{F}\) <em>is an epimorphic family.</em></p>
+<p>(ii) \(\mathscr{F}\) <em>is a universal effective epimorphic family</em> (<a class="ref" href="#IV.1.13">1.13</a>).</p>
+<p>(iii) \(\mathscr{F}\) <em>is covering</em> (<a class="ref" href="#IV.4.2.3">4.2.3</a>).</p>
+<p>(iv) <em>The image sheaf of</em> \(\mathscr{F}\) (<em>that is, the sheaf associated with the image presheaf
+of</em> \(\mathscr{F}\) (<a class="ref" href="#IV.4.1.2">4.1.2</a>)) <em>is</em> F.</p>
+<p>The equivalence of (iii) and (iv) follows from <a class="ref" href="#IV.4.3.12">4.3.12</a>. The other equivalences will follow
+from the following lemmas.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.4.4</span></div>
+  <div class="thm-body"><p>Let \(f : X \to Y\) be a monomorphism of sheaves which is an
+epimorphism. Then \(f\) is an isomorphism.</p>
+<p>The lemma is clear, first of all, in the category of sets. Let us prove it next
+in the category of presheaves. Consider the presheaf
+\[
+V : S \longmapsto Y(S)\underset{X(S)}{\amalg}Y(S)\ ;
+\]</p>
+<p>it is the amalgamated sum of Y and Y over X in the category of
+presheaves. If \(X \to Y\) is an epimorphism of presheaves, the first coordinate morphism
+\(Y \to V\) is an isomorphism, hence \(Y(S) \to V(S)\) is an isomorphism for
+each S, hence \(X(S) \to Y(S)\) is an epimorphism of sets, which settles the question,
+since it is on the other hand a monomorphism.</p>
+<p>Let us finally place ourselves in the category of sheaves. The amalgamated sum Z of the <em>sheaves</em>
+Y and Y over X is the sheaf associated with V by <a class="ref" href="#IV.4.4.1">4.4.1</a>. Now we have the
+commutative triangle
+\[
+\xymatrix{
+Y \ar[rr] \ar[dr] &amp; &amp; Z \\
+&amp; V \ar[ur] &amp;
+}
+\]</p>
+<p>If we know that the presheaf V is separated, we shall know that \(V \to Z\) is a monomorphism
+(<a class="ref" href="#IV.4.3.11">4.3.11</a> (iv)). Since \(Y \to Z\) is an isomorphism by hypothesis, \(Y \to V\) will be one
+as well. The morphism \(X \to Y\) will therefore also be an epimorphism of presheaves, which
+proves the lemma, once we have checked that V is separated. This follows from:</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.5">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.4.5</span></div>
+  <div class="thm-body"><p>(i) <em>The direct sum presheaf of a family of separated presheaves
+is separated.</em></p>
+<p>(ii) <em>Let</em>
+\[
+\xymatrix{ X \ar@&lt;0.6ex&gt;[r]^-{u} \ar@&lt;-0.6ex&gt;[r]_-{v} &amp; Y }
+\]
+<em>be an equivalence relation in the category of presheaves. Let</em> \(w : Y \to Z\) <em>be the
+quotient. If</em> \(u \times v : X \to Y \times Y\) <em>is a monomorphism, if</em> X <em>is a sheaf and if</em> Y
+<em>is separated, then</em> Z <em>is separated.</em></p>
+<p>(iii) <em>Consider an amalgamated sum in the category of presheaves, where</em> \(u\)
+<em>and</em> \(u'\) <em>are monomorphisms</em>:
+\[
+\xymatrix{
+&amp; Y \ar[dr]^-{u} &amp; \\
+X \ar[ur]^-{u} \ar[dr]_-{u'} &amp; &amp; V \\
+&amp; Y' \ar[ur]_-{u'} &amp;
+}
+\]</p>
+<p><em>If</em> Y <em>and</em> Y' <em>are separated presheaves, and</em> X <em>a sheaf, then</em> V <em>is separated.</em></p>
+<p>(i) is proved at once; (iii) is proved without difficulty by remarking that for every
+\(S \in \mathrm{Ob}(\mathscr{C})\),
+\[
+\xymatrix{
+&amp; Y(S) \ar[dr] &amp; \\
+X(S) \ar[ur] \ar[dr] &amp; &amp; Z(S) \\
+&amp; Y'(S) \ar[ur] &amp;
+}
+\]
+is an amalgamated sum in the category of sets. To prove (ii), we must
+prove that two morphisms from an S to Z coinciding on a refinement R of S are
+equal. Now every morphism from a <em>representable</em> S to Z lifts, by the construction of
+Z, to a morphism from S to Y. One then sees at once that it suffices to prove that for
+every presheaf U and every pair of morphisms \(f,g : U \to Y\) such that \(wf = wg\),
+there exists a <em>unique</em> morphism \(U \to X\) with \(uf = vg\). Now to do this, it suffices to
+prove the corresponding assertion for the composites of these morphisms with every
+\(T \to U\) where T is representable; we may therefore assume \(U = T\) representable. But the
+diagram \(X(T) \rightrightarrows Y(T) \to Z(T)\) is a cokernel in the category of sets,
+X(T) being an equivalence relation in Y(T), which completes the proof.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.4.6</span></div>
+  <div class="thm-body"><p>A covering family is universal effective epimorphic.</p>
+<p>Since the notion of covering family is stable under base extension, it suffices
+to show that every covering family is effective epimorphic. So let \(\{F_i \to F\}\)
+be a covering family. Consider the presheaf G, the image of this family. We have a
+diagram
+\[
+\xymatrix{
+F_i \ar[r] &amp; G \ar[rr] \ar[dr] &amp; &amp; F \\
+&amp; &amp; a(G) \ar[ur]_-{\simeq} &amp;
+}
+\]</p>
+<p>The family of morphisms of presheaves \(\{F_i \to G\}\) is effective epimorphic, for
+this is a verification which is made argument by argument, and in the category
+of sets, effective epimorphic family simply means surjective family.
+Since \(G \to F\) is a monomorphism, the fiber products \(F_i \times_G F_j\) and \(F_i \times_F F_j\) are
+the same. Moreover, for every sheaf H, we have
+\[
+\mathrm{Hom}(G,H) \simeq \mathrm{Hom}(F,H).
+\]
+It follows that the given family is indeed an effective epimorphic family of
+<em>sheaves</em>.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.4.7">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.4.7</span></div>
+  <div class="thm-body"><p>Every family of morphisms of sheaves \(\{F_i \to F\}\) factors into
+a covering family \(\{F_i \to G\}\) and a monomorphism \(G \to F\).</p>
+<p>It suffices indeed to take for G the image sheaf of the given family.</p>
+<p><em>Proof of the theorem</em>: we saw in <a class="ref" href="#IV.4.4.6">4.4.6</a> that (iii) \(\Rightarrow\) (ii), and we evidently have (ii)
+\(\Rightarrow\) (i). Finally, let \(\{F_i \to F\}\) be an epimorphic family; by <a class="ref" href="#IV.4.4.7">4.4.7</a>, it factors
+into a covering family followed by a monomorphism. But the latter, being dominated
+by an epimorphic family, is an epimorphism, hence an isomorphism by <a class="ref" href="#IV.4.4.4">4.4.4</a>.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.4.7.bis">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.4.7</span></div>
+  <div class="thm-body"><p>Since the image presheaf of the family \(\mathscr{F}\) is separated, the
+construction of the associated sheaf shows that the conditions of the theorem are also
+equivalent to the following:</p>
+<p>(v) For every \(S \in \mathrm{Ob}\,\mathscr{C}\), every \(f \in F(S)\) is <em>locally</em> in the image of \(\mathscr{F}\), that
+is:</p>
+<p>(vi) For every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every \(f \in F(S)\), the set of \(S' \to S\) such that the image
+of \(f\) in \(F(S')\) is in the image of one of the \(F_i(S')\) is a refinement of S.</p>
+<p>(vii) (If the topology is defined by a pretopology). For every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every
+\(f \in F(S)\), there exists a family \(\{S_j \to S\} \in R(S)\) such that for every \(j\) the image \(f_j\) of
+\(f\) in \(F(S_j)\) is in the image of one of the \(F_i(S_j)\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.4.8">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.4.8</span></div>
+  <div class="thm-body"><p>If the sheaf F is <em>representable</em>, the preceding conditions are
+also equivalent to</p>
+<p>(viii) The set of \(T \to F\) (\(T \in \mathrm{Ob}\,\mathscr{C}\)) such that there exist an \(i\) and a commutative
+diagram
+\[
+\xymatrix{
+F_i \ar[rr] &amp; &amp; F \\
+&amp; T \ar[ul] \ar[ur] &amp;
+}
+\]
+is a refinement of F.</p>
+<p>Indeed, if (viii) is satisfied, the image presheaf of the \(F_i\) dominates a refinement
+of F, which implies that the family is covering. Conversely, one applies (vi)
+to \(\mathrm{id}_F \in F(F)\).</p>
+<p>This condition can be expressed in picturesque language as follows: locally on
+F, there exists an \(i\) such that \(F_i \to F\) has a section. In particular a morphism
+\(G \to F\), where G is a sheaf and F a <em>representable</em> sheaf, will be <em>covering</em> if and only
+if it has a <em>section locally</em> (on F).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.9</span></div>
+  <div class="thm-body"><p>Every equivalence relation in \(\widetilde{\mathscr{C}}\) is universal effective
+(<a class="ref" href="#IV.3.3.3">3.3.3</a>): let R be a \(\widetilde{\mathscr{C}}\)-equivalence relation in the sheaf X; then the sheaf
+associated with the separated presheaf
+\[
+i(X)/i(R) : S \longmapsto X(S)/R(S)
+\]
+is a universal effective quotient of X by R.</p>
+<p>Let X/R be the quotient sheaf of X by R, which exists by <a class="ref" href="#IV.4.4.1">4.4.1</a> (ii): \(\mathrm{X/R} =
+a(i(\mathrm{X})/i(\mathrm{R}))\). We must show that \(\mathrm{X} \to \mathrm{X/R}\) is a universal effective
+epimorphism, and that the morphism \(f : R \to X \times_{X/R} X\) is an isomorphism. The first
+assertion has already been proved (<a class="ref" href="#IV.4.4.3">4.4.3</a>). As for \(f\), it comes, by applying the
+functor \(a\), from the morphism \(i(R) \to i(X) \times_{i(X/R)} i(X)\) or, since \(i(X)/i(R)\) is separated (<a class="ref" href="#IV.4.4.5">4.4.5</a>
+(ii)) and hence \(i(X)/i(R) \to i(X/R)\) is a monomorphism, from the canonical morphism
+\(i(R) \to i(X) \times_{i(X)/i(R)} i(R)\).</p>
+<p>We are thus reduced to proving the same assertion in the category of
+presheaves. But \(i(X)/i(R)\) is the presheaf \(S \mapsto X(S)/R(S)\) and we are reduced to
+proving the analogous assertion in the category of sets, where it is immediate.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.10</span></div>
+  <div class="thm-body"><p>Under the conditions of <a class="ref" href="#IV.4.4.9">4.4.9</a>, let Y be a subsheaf of X. Denote
+by \(R_Y\) the equivalence relation induced in Y by R. Then the canonical morphism
+(<a class="ref" href="#IV.3.1.6">3.1.6</a>)
+\[
+\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} \longrightarrow \mathrm{X}/\mathrm{R}
+\]
+is a <em>monomorphism</em>: it identifies \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) with a subsheaf of X/R, which is the
+image sheaf of the composite morphism
+\[
+\mathrm{Y} \longrightarrow \mathrm{X} \longrightarrow \mathrm{X}/\mathrm{R}.
+\]</p>
+<p>The morphism of presheaves
+\[
+i(\mathrm{Y})/i(\mathrm{R}_{\mathrm{Y}}) = i(\mathrm{X})/i(\mathrm{R})_{i(\mathrm{Y})} \longrightarrow i(\mathrm{X})/i(\mathrm{R})
+\]
+is a monomorphism. Since the functor \(a\) is left exact (<a class="ref" href="#IV.4.3.16">4.3.16</a>), it takes
+monomorphisms to monomorphisms and
+\[
+\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} \longrightarrow \mathrm{X}/\mathrm{R}
+\]
+is a monomorphism. The last assertion follows from the commutative diagram
+\[
+\xymatrix{
+Y \ar[r] \ar[d] &amp; X \ar[d] \\
+Y/R_Y \ar[r] &amp; X/R
+}
+\]
+and from the fact that \(\mathrm{Y} \to \mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) is <em>covering</em>.</p>
+<p>By virtue of this proposition, we shall always identify \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) with a subsheaf
+of X/R.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.4.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.11</span></div>
+  <div class="thm-body"><p>Let R be a \(\widetilde{\mathscr{C}}\)-equivalence relation in the sheaf X. For
+every subsheaf Y of X <em>stable under</em> R, denote by Y' the quotient \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}}\) regarded as
+a subsheaf of \(\mathrm{X}' = \mathrm{X}/\mathrm{R}\). Then \(\mathrm{Y} = \mathrm{Y}' \times_{X'} X\), and the maps \(Y \mapsto Y/R_Y\)
+and \(Y' \mapsto T' \times_{X'} X\) realize a bijective correspondence between the set of subsheaves
+Y of X stable under R and the set of subsheaves Y' of X'.</p>
+<p>If Y' is a subsheaf of X', then \(\mathrm{Y}' \times_{X'} X\) is a subsheaf of X stable
+under R. If Y' is obtained by passage to the quotient from a subsheaf Y of X,
+then \(\mathrm{Y}' \times_{X'} X\) dominates Y. It therefore suffices to show that if we have two subsheaves
+Y and \(Y_1\) of X, stable under R, with \(Y_1\) dominating Y, and if the quotients \(Y/R_Y\) and \(Y_1/R_{Y_1}\)
+are identical, then \(Y = Y_1\). We are evidently reduced to proving the same
+assertion in the case where \(Y_1 = X\). Denoting then by P (resp. Q) the presheaf \(i(X)/i(R)\)
+(resp. \(i(Y)/i(R_Y)\)), the diagram
+\[
+\xymatrix{
+X \ar[r] \ar[d] &amp; P \ar[d] \\
+Y \ar[r] &amp; Q
+}
+\]
+is cartesian. Since we have a commutative diagram
+\[
+\xymatrix{
+P \ar@{^{(}-&gt;}[r] &amp; a(P) \ar@{=}[d] \\
+Q \ar@{^{(}-&gt;}[u] \ar@{^{(}-&gt;}[r] &amp; a(Q)
+}
+\]
+the monomorphism \(Q \hookrightarrow P\) is covering, so Q is a refinement of P. By
+base change, Y is a refinement of X. Since X and Y are sheaves,
+this implies (<a class="ref" href="#IV.4.3.12">4.3.12</a>) \(\mathrm{Y} = \mathrm{X}\).</p></div>
+</div>
+<h4 id="IV.4.4.12">4.4.12.</h4>
+<p>In particular, if Y is a subsheaf of X, and if \(Y' = Y/R_Y\), then the
+preceding correspondence defines a subsheaf \(\overline{Y}\) of X, stable under R, dominating
+Y and minimal for these properties, which is called the <em>saturation</em> of Y for the equivalence
+relation R.</p>
+<h3 id="IV.4.5">4.5. The case of a topology coarser than the canonical topology</h3>
+<p>By <a class="ref" href="#IV.4.3.6">4.3.6</a>
+and <a class="ref" href="#IV.4.3.8">4.3.8</a>, the following conditions are equivalent for a topology \(\mathscr{T}\) on \(\mathscr{C}\):</p>
+<p>(i) \(\mathscr{T}\) <em>is coarser than the canonical topology of</em> \(\mathscr{C}\).</p>
+<p>(ii) <em>Every representable presheaf is a sheaf for</em> \(\mathscr{T}\).</p>
+<p>(iii) <em>Every covering sieve for</em> \(\mathscr{T}\) <em>is universal effective epimorphic.</em></p>
+<p>If \(\mathscr{T}\) is defined by a <em>pretopology</em> \(S \mapsto R(S)\), these conditions are also
+equivalent to</p>
+<p>(iv) <em>Every family</em> \(\in R(S)\) <em>is universal effective epimorphic.</em></p>
+<p>In the case where these conditions are satisfied, the canonical functor \(\mathscr{C} \to \widehat{\mathscr{C}}\)
+factors through a functor \(j_{\mathscr{C}} = j : \mathscr{C} \to \widetilde{\mathscr{C}}\) (we shall also write \(j(S) = \widetilde{S}\ )\).</p>
+<div class="thm thm-plain proposition" id="IV.4.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p>The functor \(j : \mathscr{C} \to \widetilde{\mathscr{C}}\) is fully faithful and commutes with
+<em>arbitrary</em> projective limits. It is in particular left exact <em>and therefore preserves
+algebraic structures defined by finite projective limits.</em></p>
+<p>This follows immediately from consideration of the commutative diagram
+\[
+\xymatrix{
+\mathscr{C} \ar[rr] \ar[dr]_-{j} &amp; &amp; \widehat{\mathscr{C}} \\
+&amp; \widetilde{\mathscr{C}} \ar[ur]_-{i} &amp;
+}
+\]
+and from <a class="ref" href="#IV.4.4.1">4.4.1</a> (i).</p>
+<p>Before exhibiting other properties of the functor \(j\), we must define the induced
+topology on a category \(\mathscr{C}_{/S}\). No longer necessarily assuming the given topology
+coarser than the canonical topology, this is done as follows: if C is a
+sieve of T in \(\mathscr{C}\) and if we have a morphism \(T \to S\), then C naturally defines a
+sieve of T in \(\mathscr{C}_{/S}\) [for the definition of a sieve of T depends only on the category
+\(\mathscr{C}_{/T} = (\mathscr{C}_{/S})_{/T}\)]. If, for example, C is defined by the family \(\{T_i \to T\}\), then its image
+in \(\mathscr{C}_{/S}\) is defined by the same family regarded as a family of morphisms of
+\(\mathscr{C}_{/S}\). This said, the map \(T \mapsto J(T)\) defines a topology on \(\mathscr{C}_{/S}\) called the <em>topology
+induced</em> by the given topology. With the definitions of [AS], 2.3, it is the coarsest
+of the topologies on \(\mathscr{C}_{/S}\) for which the canonical functor
+\[
+i_S : \mathscr{C}_{/S} \longrightarrow \mathscr{C}
+\]
+is a <em>comorphism</em>. Note that the identifications
+
+\[
+(\mathscr{C}_{/S})_{/T} = \mathscr{C}_{/T}
+\]
+respect the topologies by definition.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.2</span></div>
+  <div class="thm-body"><p>Let S be a representable sheaf on \(\mathscr{C}\) and \(F \to S\) a morphism
+of \(\widehat{\mathscr{C}}\). For \(S' \mapsto \mathrm{Hom}_S(S',F)\) to be a separated presheaf (resp. a sheaf)
+on \(\mathscr{C}_{/S}\), it is necessary and sufficient that F be a separated presheaf (resp. a sheaf)
+on \(\mathscr{C}\).</p>
+<p>For every functor P, we have (I 4.1)
+\[
+\mathrm{Hom}(P,F) = \coprod_{f\in\mathrm{Hom}(P,S)} \mathrm{Hom}_f(P,F).
+\]
+For every \(S' \in \mathrm{Ob}\,\mathscr{C}\) and every covering sieve C' of S', we have an isomorphism
+\[
+\mathrm{Hom}(C',S) \xleftarrow{\ \sim\ } \mathrm{Hom}(S',S),
+\]
+since S is a sheaf. The proposition follows immediately from these two formulas.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.5.3</span></div>
+  <div class="thm-body"><p>The topology induced on \(\mathscr{C}_{/S}\) by a topology on \(\mathscr{C}\) coarser
+than the canonical topology of \(\mathscr{C}\) is coarser than the canonical topology of \(\mathscr{C}_{/S}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.5.4</span></div>
+  <div class="thm-body"><p>Suppose the given topology on \(\mathscr{C}\) is coarser than the canonical
+topology. For every \(S \in \mathrm{Ob}\,\mathscr{C}\), we have an equivalence of categories
+\[
+\widetilde{\mathscr{C}}_{/\widetilde{S}} \to \widetilde{\mathscr{C}_{/S}}.
+\]</p>
+<p>The following diagrams are commutative up to isomorphism (all unlabeled arrows
+are equivalences):
+\[
+\xymatrix{
+\mathscr{C}_{/S} \ar[r]^-{(j_{\mathscr{C}})_{/S}} \ar@{=}[d] &amp; \widetilde{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{(i_{\mathscr{C}})_{/S}} \ar[d]^-{\wr} &amp; \widehat{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{(a_{\mathscr{C}})_{/S}} \ar[d]^-{\wr} &amp; \widetilde{\mathscr{C}}_{/\widetilde{S}} \ar[d]^-{\wr} \\
+\mathscr{C}_{/S} \ar[r]_-{j_{\mathscr{C}_S}} &amp; \widetilde{\mathscr{C}_S} \ar[r]_-{i_{\mathscr{C}_S}} &amp; \widehat{\mathscr{C}_S} \ar[r]_-{a_{\mathscr{C}_S}} &amp; \widetilde{\mathscr{C}_S}
+}
+\]
+\[
+\xymatrix{
+(\widehat{\mathscr{C}}_{/\widetilde{S}})_{/\widetilde{T}} \ar[r] \ar[d]_-{\wr} &amp; (\widetilde{\mathscr{C}_{/S}})_{/T} \ar[dr]^-{\simeq} &amp; \\
+\widehat{\mathscr{C}_{/T}} \ar[r] &amp; \widetilde{\mathscr{C}_{/T}} \ar[r] &amp; (\widetilde{\mathscr{C}_{/S}})_{/T}
+}
+\]</p>
+<p>The commutativity of the first two squares follows from the definition of the equivalence
+\(\widetilde{\mathscr{C}}_{/\widetilde{S}} \to \widetilde{\mathscr{C}_{/S}}\). To prove the commutativity of the last one, it must be seen that the following
+square is commutative:
+\[
+\xymatrix{
+\widehat{\mathscr{C}}_{/\widetilde{S}} \ar[r]^-{L'} \ar[d] &amp; \widehat{\mathscr{C}}_{/\widetilde{S}} \ar[d] \\
+\widehat{\mathscr{C}_S} \ar[r]_-{L''} &amp; \widehat{\mathscr{C}_S}
+}
+\]
+where L' is the restriction of the functor \(\mathrm{L}_{\mathscr{C}}\) to \(\widehat{\mathscr{C}}_{/\widetilde{S}}\) and L'' the functor \(\mathrm{L}_{\mathscr{C}_S}\); this is seen
+easily by going back to the definition of the functors L (after <a class="ref" href="#IV.4.3.9">4.3.9</a>). As for the second
+diagram, it is none other than the restriction to the categories of sheaves of the corresponding
+diagram on the categories of presheaves (Exposé I, no. 1), which is commutative.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.5.5">
+  <div class="thm-head"><span class="thm-name">Scholium</span> <span class="thm-num">4.5.5</span></div>
+  <div class="thm-body"><p>The various assertions of this section show that in the case where
+the given topology is coarser than the canonical topology, one may identify \(\mathscr{C}\)
+with a full subcategory of \(\widetilde{\mathscr{C}}\), itself a full subcategory of \(\widehat{\mathscr{C}}\), and that in
+this identification one may indulge in the abuses of language customary as regards
+\(\mathscr{C} \to \widehat{\mathscr{C}}\), justified by the preceding commutativities. Let us note explicitly that the
+first diagram of <a class="ref" href="#IV.4.5.4">4.5.4</a> shows that one may use the functor \(a\) without special
+precautions.</p>
+<p>We shall see in the next section that the identification of \(\mathscr{C}\) with a full subcategory
+of \(\widetilde{\mathscr{C}}\) (contrary to what happened for \(\widehat{\mathscr{C}}\)) commutes with the formation of
+certain inductive limits, and we shall then say how to use this fact.</p></div>
+</div>
+<p><em>From now on</em>, and unless expressly stated otherwise, we shall assume the
+given topology <em>coarser than the canonical topology</em>, and we shall systematically
+make the identifications set out above.</p>
+<div class="thm thm-plain proposition" id="IV.4.5.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.6</span></div>
+  <div class="thm-body"><p>Let F and G be two sheaves over S and \(f : F \to G\) an
+S-morphism. The following conditions on \(f\) are equivalent:</p>
+<p>(i) \(f\) is a monomorphism (resp. an epimorphism, resp. an isomorphism) in
+\(\widehat{\mathscr{C}}\).</p>
+<p>(ii) \(f\) is a monomorphism (resp. an epimorphism, resp. an isomorphism)
+in \(\widehat{\mathscr{C}}_{/S} = \widetilde{\mathscr{C}}_{/S}\).</p>
+<p>For monomorphism and isomorphism, this is obvious (it is a question of
+presheaves). For epimorphism, it follows from the description of epimorphisms as
+covering morphisms and from the fact that, by the definition of the induced topology, these
+are the same in \(\widehat{\mathscr{C}}\) and \(\widehat{\mathscr{C}}_{/S}\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.7</span></div>
+  <div class="thm-body"><p>Let \(f : F \to G\) be a morphism of sheaves. The following
+conditions are equivalent:</p>
+<p>(i) \(f\) is a monomorphism (resp. an epimorphism, resp. an isomorphism).</p>
+<p>(ii) For each \(S \in \mathrm{Ob}\,\mathscr{C}\), \(f_S : F_S \to G_S\) is <em>locally</em> a monomorphism
+(resp. an epimorphism, resp. an isomorphism), that is:</p>
+<p>(iii) For each \(S \in \mathrm{Ob}\,\mathscr{C}\), the set of \(T \to S\) such that \(F_T \to G_T\) is a
+monomorphism (resp. an epimorphism, resp. an isomorphism) is a refinement
+of S.</p>
+<p>If the given topology is defined by a pretopology, these conditions are also
+equivalent to the following:</p>
+<p>(iv) For each \(S \in \mathrm{Ob}\,\mathscr{C}\), there exists a covering family \(\{S_i \to S\} \in R(S)\) such
+that for every \(i\), \(F_{S_i} \to G_{S_i}\) is a monomorphism (resp. an epimorphism, resp. an
+isomorphism).</p>
+<p>If the category \(\mathscr{C}\) has a final object \(e\), one may content oneself with taking \(S = e\)
+in conditions (ii), (iii) and (iv).</p>
+<p>We evidently have (ii) \(\Leftrightarrow\) (iii) \(\Leftrightarrow\) (iv). To prove the equivalence of (i) and (ii),
+as well as the supplement concerning the final object, we must show that (ii) \(\Rightarrow\) (i) and that
+the notions under consideration are stable under base extension. Let us first prove this
+last point. For monomorphism and isomorphism, it is obvious (it is a question
+of presheaves). For epimorphism, it follows from the fact that every epimorphism
+of sheaves is universal (<a class="ref" href="#IV.4.4.3">4.4.3</a>). Let us show finally that (ii) implies (i). Suppose
+that \(f_S : F_S \to G_S\) is locally a monomorphism (resp. an isomorphism). There
+then exists a covering sieve C of S such that for every \(T \to C\), \(f_T\) is a monomorphism
+(resp. an isomorphism). Since a projective limit of monomorphisms
+(resp. isomorphisms) is one, \(\mathrm{Hom}(C,f)\) will be a monomorphism (resp. an
+isomorphism) (cf. <a class="ref" href="#IV.4.1.3">4.1.3</a>). The commutative diagram
+\[
+\xymatrix{
+\mathrm{Hom}(C,F) \ar[r]^-{\mathrm{Hom}(C,f)} &amp; \mathrm{Hom}(C,G) \\
+F(S) \ar[u]^-{\wr} \ar[r]_-{f(S)} &amp; G(S) \ar[u]_-{\wr}
+}
+\]
+then shows that \(f(S)\) is injective (resp. bijective). Suppose finally that \(F \to G\) is
+locally an epimorphism and let \(H \subset G\) be the image of \(f\). For each \(S \to G\),
+\(H \times_G S\) is the image of \(f \times_G S : F \times_G S \to S\). To show that \(f\) is an epimorphism,
+we must show that H is a refinement of G, that is, that \(H \times_G S\) is
+a refinement of S for each S. But since this is so after every base change
+\(T \to S\) of a refinement of S (if \(f \times_G S\) is locally covering), \(H \times_G S\)
+is indeed a refinement of S (Axiom (T 2)).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.8">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.5.8</span></div>
+  <div class="thm-body"><p>Let F and G be two sheaves over S and \(f : F \to G\) an
+S-morphism. For \(f\) to be a monomorphism, resp. an epimorphism, resp. an
+isomorphism, it is necessary and sufficient that it be one <em>locally</em> on S.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.5.9">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.5.9</span></div>
+  <div class="thm-body"><p>The proof of the proposition shows that it remains valid,
+for the part concerning monomorphisms (resp. isomorphisms), when
+we assume only that F is a separated presheaf (resp. sheaf) and G an
+arbitrary presheaf (resp. separated presheaf).</p>
+<p>Let us return provisionally to the case of an <em>arbitrary</em> topology and state a
+definition.</p></div>
+</div>
+<div class="thm thm-remark definition" id="IV.4.5.10">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.5.10</span></div>
+  <div class="thm-body"><p>Let \(G \to F\) be a morphism of \(\widehat{\mathscr{C}}\). We say that G is a <em>relative sheaf</em>
+over F if for each F-functor H and each refinement R of H,
+the canonical map
+\[
+(+) \qquad \mathrm{Hom}_F(R,G) \xleftarrow{\ \sim\ } \mathrm{Hom}_F(H,G)
+\]
+is bijective.</p>
+<p>Proposition <a class="ref" href="#IV.4.5.2">4.5.2</a> generalizes at once:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.11</span></div>
+  <div class="thm-body"><p>If F is a sheaf, G is a relative sheaf over F if
+and only if it is a sheaf.</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.5.12">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.5.12</span></div>
+  <div class="thm-body"><p>In the situation \(X \to T \to S\) (where X,T,S are three objects of \(\widehat{\mathscr{C}}\)),
+if X is a relative sheaf over T, then \(\mathrm{U} = \prod_{T/S} X\) is a relative sheaf
+over S.</p>
+<p>Indeed, for every S-functor Y we have
+\[
+\mathrm{Hom}_S(Y,U) = \mathrm{Hom}_T(T\underset{S}{\times}Y,X).
+\]
+If C is a sieve of Y, then \(T \times_S C\) is a sieve of \(T \times_S Y\); we conclude at once.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.5.13">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.5.13</span></div>
+  <div class="thm-body"><p>The presheaves \(\underline{\mathrm{Hom}}_{T/S}(X,Y)\), \(\underline{\mathrm{Isom}}_S(X,Y),\ldots\), are sheaves
+when the arguments occurring in them are sheaves as well.</p>
+<p>Indeed, all these presheaves are constructed by means of fiber products and
+presheaves \(\prod\) (I 1.7 and II 1). It suffices to check the result for a presheaf
+\(\prod_{T/S} X\); in this case, the assertion follows from <a class="ref" href="#IV.4.5.11">4.5.11</a> and <a class="ref" href="#IV.4.5.12">4.5.12</a>.</p></div>
+</div>
+<h3 id="IV.4.6">4.6. Description of the quotient of a sheaf by an equivalence relation</h3>
+<p>Recall
+that we assume the given topology \(\mathscr{T}\) coarser than the canonical topology.</p>
+<div class="thm thm-plain proposition" id="IV.4.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.1</span></div>
+  <div class="thm-body"><p>Let \(\xymatrix{ R \ar@&lt;0.6ex&gt;[r]^-{p_1} \ar@&lt;-0.6ex&gt;[r]_-{p_2} &amp; X }\) be a \(\widetilde{\mathscr{C}}\)-equivalence relation in the sheaf
+X. Let \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) be defined as follows: for each S of \(\mathscr{C}\), F(S) is the set of
+sub-S-sheaves Z of \(X_S\), stable under \(R_S\), whose quotient by \(R_Z\) is S (that is,
+such that the diagram \(R_Z \rightrightarrows Z \to S\) is exact). Then for every sheaf Y, Hom(Y,F)
+is identified with the set of sub-Y-sheaves of \(X \times Y\) stable under \(R \times Y\) whose
+quotient is Y. In particular the subsheaf R of \(X \times X\) corresponds to an element \(p\)
+of Hom(X,F) and the diagram
+\[
+\xymatrix{ R \ar@&lt;0.6ex&gt;[r]^-{p_1} \ar@&lt;-0.6ex&gt;[r]_-{p_2} &amp; X \ar[r]^-{p} &amp; F }
+\]
+is exact, hence identifies F with the quotient sheaf X/R.</p>
+<p>Indeed, put \(Q = X/R\). For every sheaf Y and every morphism \(f \in \mathrm{Hom}(Y,Q)\)
+corresponding to a section \(s : Y \hookrightarrow Y \times Q\), consider the diagram
+\[
+(*) \qquad
+\xymatrix{
+R\times Y \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] &amp; X\times Y \ar[r] &amp; Q\times Y \\
+&amp; Z \ar[u] \ar[r] &amp; Y \ar[u]_-{s}
+}
+\]
+where the square is cartesian. It is immediate by <a class="ref" href="#IV.4.4.11">4.4.11</a> that Z is a sub-Y-sheaf of
+\(X \times Y\), stable under \(R \times Y\), whose quotient is Y, and that, conversely, every Z of this
+type comes from a unique section of \(Q \times Y\) over Y. Taking first Y representable,
+we deduce an isomorphism \(Q \simeq F\). Taking next Y arbitrary, we deduce the
+announced form of Hom(Y,F). Considering finally the canonical morphism \(X \to Q\), we
+see at once that it corresponds to the sub-X-sheaf R of \(X \times X\), which completes the
+proof.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.2</span></div>
+  <div class="thm-body"><p>Let G be an <em>arbitrary</em> subfunctor of F such that \(\mathrm{Hom}(X,G) \subset
+\mathrm{Hom}(X,F)\) contains \(p\). Then the canonical morphism \(X \to F\) factors through G.
+Since \(X \to F\) is covering (<a class="ref" href="#IV.4.4.9">4.4.9</a> and <a class="ref" href="#IV.4.4.3">4.4.3</a>), it follows that G is a refinement of
+F. In particular, every subsheaf G of F satisfying the preceding condition is equal
+to F (<a class="ref" href="#IV.4.3.12">4.3.12</a>).</p></div>
+</div>
+<h4 id="IV.4.6.3">4.6.3.</h4>
+<p>We shall now take an interest in the case where X and R are representable.
+Let us first introduce some terminology. Besides the conditions (a) to (d) introduced in
+<a class="ref" href="#IV.3.4.1">3.4.1</a>, we shall use other conditions on a family (M) of morphisms of \(\mathscr{C}\),
+which we state below, recalling the conditions (a) to (c) already given, for the
+sake of completeness.</p>
+<p>(a) (M) is stable under <em>base extension</em>.</p>
+<p>(b) The <em>composite</em> of two elements of (M) is in (M).</p>
+<p>(c) Every <em>isomorphism</em> belongs to (M).</p>
+<p>(\(\mathrm{d}_{\mathscr{T}}\)) Every element of (M) is <em>covering</em>.</p>
+<p>(\(\mathrm{e}_{\mathscr{T}}\)) Let \(f : X \to Y\) be a morphism of \(\mathscr{C}\). If there exists a refinement R of Y such that
+for every \(Y' \to R\), \(X \times_Y Y' \to Y'\) belongs to (M), then \(f\) belongs to (M).</p>
+<p>Recall that (a) and (b) imply</p>
+<p>(a') The cartesian product of two elements of (M) belongs to (M).</p>
+<p>On the other hand (a) and \((\mathrm{d}_{\mathscr{T}})\) imply, by <a class="ref" href="#IV.4.3.9">4.3.9</a>:</p>
+<p>(d') Every element of (M) is a universal effective epimorphism.</p>
+<h4 id="IV.4.6.4">4.6.4.</h4>
+<p>The preceding conditions are satisfied by the family of covering
+morphisms, denoted \((\mathrm{M}_{\mathscr{T}})\), when \(\mathscr{C}\) has fiber products. Indeed (a) follows from
+(C 1) (<a class="ref" href="#IV.4.2.3">4.2.3</a>), (b) from (C 2), (c) from (C 4), \((\mathrm{d}_{\mathscr{T}})\) from the definition, and \((\mathrm{e}_{\mathscr{T}})\) from (C 5). The
+results we shall establish for a family satisfying these conditions will apply in
+particular to the family \((\mathrm{M}_{\mathscr{T}})\). In particular, one may take for \(\mathscr{T}\) the canonical
+topology and for (M) the family of universal effective epimorphisms.</p>
+<div class="thm thm-plain lemme" id="IV.4.6.5">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.6.5</span></div>
+  <div class="thm-body"><p>Let (M) be a family of morphisms satisfying the preceding properties (a) to
+\((\mathrm{e}_{\mathscr{T}})\). Let R be a \(\mathscr{C}\)-equivalence relation in \(X \in \mathrm{Ob}\,\mathscr{C}\), of type (M).
+Let \(\widetilde{X}\) be the sheaf defined by X, \(\widetilde{R}\) the \(\widetilde{\mathscr{C}}\)-equivalence relation in \(\widetilde{X}\) defined by R,
+and \(\widetilde{X}/\widetilde{R}\) the quotient sheaf. For R to be (M)-effective, it is necessary and sufficient that \(\widetilde{X}/\widetilde{R}\)
+be representable. If this is so, \(\widetilde{X}/\widetilde{R}\) is representable by the quotient X/R.</p>
+<p>Suppose first that R is (M)-effective and write \(Y = X/R\). The canonical morphism
+\(p : X \to Y\) belongs to (M), hence is covering by \((\mathrm{d}_{\mathscr{T}})\). The corresponding
+morphism
+\[
+\widetilde{p} : \widetilde{X} \longrightarrow \widetilde{X}/\widetilde{R}
+\]
+is therefore a universal effective epimorphism of \(\widehat{\mathscr{C}}\) (<a class="ref" href="#IV.4.4.3">4.4.3</a>), hence identifies \(\widetilde{X}/\widetilde{R}\) with the
+quotient of \(\widetilde{X}\) by the equivalence relation R' defined in \(\widetilde{X}\) by \(\widetilde{p}\). Since the canonical
+functor \(\mathscr{C} \to \widehat{\mathscr{C}}\) commutes with fiber products, R' is none other than \(\widetilde{R}\), since R is the
+equivalence relation defined by \(p\).</p>
+<p>Conversely, suppose \(\widetilde{X}/\widetilde{R}\) representable by an object Y of \(\mathscr{C}\). Let \(p : X \to
+Y\) be the morphism deduced from the canonical morphism \(\widetilde{X} \to \widetilde{X}/\widetilde{R}\); it is a covering
+morphism by <a class="ref" href="#IV.4.4.3">4.4.3</a>. It is clear, as before, that R is the equivalence relation
+defined by \(p\). It only remains to show that \(p \in (\mathrm{M})\). Now the cartesian square
+\[
+\xymatrix{
+R \ar[r]^-{\sim} \ar[dr]_-{p_2} &amp; X\underset{Y}{\times}X \ar[r] \ar[d]^-{\mathrm{pr}_2} &amp; X \ar[d]^-{p} \\
+&amp; X \ar[r]_-{p} &amp; Y
+}
+\]
+shows that \(p\) becomes \(p_2\), which is an element of (M), after base change by the
+covering morphism \(p\). We conclude by \((\mathrm{e}_{\mathscr{T}})\).</p>
+<p>We are now in a position to state the main result of this section.</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="IV.4.6.6">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.6.6</span></div>
+  <div class="thm-body"><p>Let (M) be a family of morphisms satisfying axioms (a) to
+\((\mathrm{e}_{\mathscr{T}})\) of <a class="ref" href="#IV.4.6.3">4.6.3</a>. Let R be a \(\mathscr{C}\)-equivalence relation of type (M) in the object X of
+\(\mathscr{C}\). Consider the functor \(F \in \mathrm{Ob}\,\widehat{\mathscr{C}}\) defined as follows: F(S) is the set of
+sub-S-sheaves Z of \(X_S\) stable under \(R_S\) and such that the induced equivalence relation
+has quotient S. Let \(F_0\) be the subfunctor of F defined as follows: \(F_0(S)\) consists
+of the \(Z \in F(S)\) which are <em>representable</em>, that is, of the sub-\(\mathscr{C}_{/S}\)-objects of \(X_S\) stable under \(R_S\) and
+such that the induced equivalence relation is (M)-effective and has quotient S
+(that is, \(R_Z \simeq Z \times_S Z\) and \(Z \to S\) belongs to (M)). Then:</p>
+<p>(i) The morphism \(p \in \mathrm{Hom}(X,F) = F(X)\) defined by the subobject R of \(X \times X\)
+identifies F with the quotient sheaf <em>of</em> X <em>by</em> R.</p>
+<p>(ii) The following conditions are equivalent:</p>
+<p>a) F <em>is representable.</em></p>
+<p>b) \(F_0\) <em>is representable.</em></p>
+<p>c) R <em>is</em> (M)-<em>effective.</em></p>
+<p><em>Under these conditions,</em> \(F = F_0 = X/R\).</p>
+<p>(iii) Let (N) be a family of morphisms stable under base change, such
+that for every covering family \(\{S_i \to S\}\) and every family \(\{T_i \to S_i\}\) of morphisms
+of (N), every descent datum on the \(T_i\) relative to \(\{S_i \to S\}\) is effective. Suppose
+X squarable and the morphism \(R \to X \times X\) an element of (N). Then \(F_0 = F\).</p>
+<p><em>Proof.</em> (i) has already been proved (<a class="ref" href="#IV.4.6.1">4.6.1</a>). (ii) We have seen the equivalence of a) and c) as well as \(F = X/R\). It remains to prove that b) or c) implies
+\(F_0 = F\). Note first, as is moreover asserted
+in the statement, that \(F_0\) is indeed a subfunctor of F; indeed for every \(S \in \mathrm{Ob}\,\mathscr{C}\)
+and every \(Z \in F_0(S)\), the morphism \(Z \to S\) is squarable, so \(Z \times_S S'\) is an element of
+\(F_0(S')\) for every \(S' \to S\). Since \(R \in F(X)\) belongs to \(F_0(X)\), <a class="ref" href="#IV.4.6.2">4.6.2</a> shows that b)
+\(\Rightarrow F_0 = F\). Suppose now that c) is satisfied. The morphism \(X \to Q\) belongs to
+(M) and, for every \(S \in \mathrm{Ob}\,\mathscr{C}\) and every \(Z \in F(S)\), the diagram (*) of <a class="ref" href="#IV.4.6.1">4.6.1</a> shows that
+\(Z = S \times_{(X/R \times S)} X \times S\) is representable, hence an element of \(F_0(S)\).</p>
+<p>(iii) Let \(f \in \mathrm{Hom}(S,F)\) correspond to \(Z \in F(S)\). We must show that \(f\)
+factors through \(F_0\), that is, that Z is representable. This is clear, first of all, if \(f\) factors
+through X, by virtue of:</p></div>
+</div>
+<div class="thm thm-plain lemme" id="IV.4.6.7">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.6.7</span></div>
+  <div class="thm-body"><p>Let \(x_0 \in X(S)\). The image of \(x_0\) in F(S) corresponds to the subsheaf
+Z of \(X_S\) defined by the two cartesian squares
+\[
+\xymatrix{
+X_S \ar[r]^-{(\mathrm{id}_{X_S},x_0)} &amp; X_S\underset{S}{\times}X_S \ar[r] &amp; X\times X \\
+Z \ar[u] \ar[r] &amp; R_S \ar[u] \ar[r] &amp; R
+}
+\]</p>
+<p>This lemma follows at once from the description of the morphism \(X \to F\).</p>
+<p><em>Let us return to the proof of the theorem.</em> If \(f\) factors through X, then Z is representable
+and the morphism \(Z \to X_S\) an element of (N). In general, \(f\) does not necessarily
+factor through X; but, since \(X \to F\) is covering (<a class="ref" href="#IV.4.4.3">4.4.3</a>), there exist by <a class="ref" href="#IV.4.4.7">4.4.7</a> a covering family \(\{S_i \to S\}\) and for each \(i\) a morphism \(S_i \to X\) making the
+following diagram commute
+\[
+\xymatrix{
+X \ar[r] &amp; F \\
+S_i \ar[u] \ar[r] &amp; S \ar[u]_-{f}
+}
+\]</p>
+<p>By what precedes, the morphism \(f_i : S_i \to F\) defined by the preceding diagram
+belongs to \(\mathrm{Hom}(S_i,F_0)\) and corresponds to the subsheaf \(Z \times_S S_i\) of \(X_{S_i}\). The morphism
+\(Z \times_S S_i \to X_{S_i}\) is an element of (N) and the family \(X_{S_i} \to X_S\) is covering. It therefore
+only remains to establish:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.6.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6.8</span></div>
+  <div class="thm-body"><p>Let \(\{S_i \to S\}\) be a covering family and F a sheaf over
+S. Suppose that for each \(i\), the \(S_i\)-functor \(F \times_S S_i\) is representable
+by an object \(T_i\). Then the family of the \(T_i\) is equipped with a canonical descent datum
+relative to \(S_i \to S\). For F to be representable, it is necessary and sufficient that this datum
+be <em>effective</em>; if this is so, the "descended" object represents F.</p>
+<p>Note first that by <a class="ref" href="#IV.4.4.3">4.4.3</a>, \(S_i \to S\) is a universal effective epimorphic
+family in \(\widetilde{\mathscr{C}}\), hence a <em>descent</em> family in \(\widetilde{\mathscr{C}}\). If F is representable
+by the object T, then \(T \times_S S_i\) (regarded as a sheaf) is isomorphic to \(F \times_S S_i\), so
+the descent datum on the \(T_i\) is effective and the (unique) descended object is
+isomorphic to F. Conversely, suppose that the canonical descent datum on
+the \(T_i\) is effective and let T be the descended object. Since the family \(\{S_i \to S\}\) is a
+descent family in \(\widetilde{\mathscr{C}}\), there exists an S-morphism \(T \to F\) which by extension of the
+base to each \(S_i\) gives back the canonical morphism \(T_i \to F \times_S S_i\). This morphism is
+locally an isomorphism; since T and F are sheaves, it follows from <a class="ref" href="#IV.4.5.8">4.5.8</a> that
+it is an isomorphism.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.9</span></div>
+  <div class="thm-body"><p>Let R be an (M)-effective equivalence relation in X. For every
+sheaf F, the map
+\[
+\mathrm{Hom}(X/R,F) \longrightarrow \mathrm{Hom}(X,F)
+\]
+identifies the first set with the part of the second consisting of the morphisms compatible
+with R.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.10">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.10</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{T}'\) be a topology coarser than \(\mathscr{T}\), for which the
+morphisms of (M) are covering. Under the conditions of <a class="ref" href="#IV.4.6.6">4.6.6</a> (iii), X/R is also the
+quotient sheaf of X by R in every topology intermediate between \(\mathscr{T}'\) and the canonical
+topology.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.6.11">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.6.11</span></div>
+  <div class="thm-body"><p>If in the statement of <a class="ref" href="#IV.4.6.6">4.6.6</a> (iii) we assume in addition that, under the
+hypotheses of the statement, if T denotes the descended object, the morphism \(T \to S\) belongs
+to (N), then the inclusion morphisms \(Z \hookrightarrow X_S\) also belong to (N), as
+follows at once from the construction of Z by descent.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="IV.4.6.12">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.6.12</span></div>
+  <div class="thm-body"><p>The implications
+\[
+c) \Rightarrow b) \Rightarrow a), \qquad c) \Rightarrow F_0 = F = X/R,
+\]
+were established without recourse to the "sufficiency" part of lemma <a class="ref" href="#IV.4.6.5">4.6.5</a>, which is the only
+place where condition \((\mathrm{e}_{\mathscr{T}})\) is used. They therefore remain valid if (M) satisfies
+only conditions (a) to \((\mathrm{d}_{\mathscr{T}})\). An example of such a family (M) is that of
+<em>covering squarable morphisms</em> (compare with <a class="ref" href="#IV.4.6.4">4.6.4</a>). In the case of the canonical
+topology, these are none other than the universal effective epimorphisms. We thus
+have:</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.6.13">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.13</span></div>
+  <div class="thm-body"><p>Let R be a universal effective equivalence relation <em>in</em> X.
+Then X/R is the quotient sheaf of X by R for the canonical topology. It represents
+the following functor: X/R(S) is the set of sub-\(\mathscr{C}_{/S}\)-objects Z of \(X_S\) stable
+under \(R_S\) and such that the induced equivalence relation is universal effective and has
+quotient S.</p></div>
+</div>
+<p>Likewise, for an arbitrary topology:</p>
+<div class="thm thm-plain corollaire" id="IV.4.6.14">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.6.14</span></div>
+  <div class="thm-body"><p>Let (M) be the family of covering squarable morphisms. If R
+is an (M)-effective equivalence relation in X, then X/R is the quotient sheaf
+of X by R and represents the functor \(F_0\) of <a class="ref" href="#IV.4.6.6">4.6.6</a>.</p></div>
+</div>
+<div class="thm thm-remark scholie" id="IV.4.6.15">
+  <div class="thm-head"><span class="thm-name">Scholium</span> <span class="thm-num">4.6.15</span></div>
+  <div class="thm-body"><p>We can now add the following clarifications to <a class="ref" href="#IV.4.5.5">4.5.5</a>.
+Whereas in questions involving exclusively projective limits
+(fiber products, algebraic structures...), one may, by the results of Exposé
+I and <a class="ref" href="#IV.4.5.5">4.5.5</a>, identify \(\mathscr{C}\) indifferently with a full subcategory of \(\widehat{\mathscr{C}}\) or of \(\widetilde{\mathscr{C}}\),
+the same is not true of those which mix projective and inductive limits. <em>In
+all questions involving both projective limits and inductive
+limits, in particular passages to the quotient</em> (example: group structure on
+the quotient of a group by a normal subgroup), <em>we shall regard the given category
+as embedded in the category of sheaves</em>; thus if R is a \(\mathscr{C}\)-equivalence
+relation in the object X of \(\mathscr{C}\), X/R will denote the <em>quotient sheaf</em> of X by R
+(previously denoted \(j(X)/j(R)\)), and hence, in the case where this sheaf is
+representable, the object it represents. The preceding results show that in the most
+important cases, a quotient in \(\mathscr{C}\) will also be a quotient in the category of
+sheaves; in any case, we <em>forbid ourselves</em> the use of the notation X/R for
+a quotient in \(\mathscr{C}\) which would not coincide with the quotient in \(\widehat{\mathscr{C}}\) (for example one which
+would not be universal), thereby modifying the definitions of no. 3.</p>
+<p>To study a problem of the above type, one thus places oneself first in the
+category of sheaves, where all the usual results are valid (cf. no. 4.4), then
+one specializes the results obtained to the original category, using the results
+of the present section and, when available, criteria for effectivity of descent. We
+shall see examples of this method in the following sections.</p></div>
+</div>
+<h3 id="IV.4.7">4.7. Use of effectivity criteria: isomorphism theorem</h3>
+<p>In this section,
+we give an example of the use of effectivity criteria. The initial data
+are a topology \(\mathscr{T}\) on \(\mathscr{C}\) (still coarser than the canonical topology), a
+family (M) of morphisms of \(\mathscr{C}\) satisfying axioms (a) to \((\mathrm{e}_{\mathscr{T}})\) of <a class="ref" href="#IV.4.6.3">4.6.3</a>, and a
+family (N) of morphisms of \(\mathscr{C}\) liable to satisfy the following axioms:</p>
+<p>(a) (N) is stable under base extension.</p>
+<p>(\(\mathrm{f}_{\mathscr{T}}\)) "the morphisms of (N) descend by the given topology"; that is:
+for every \(S \in \mathrm{Ob}\,\mathscr{C}\), every covering family \(\{S_i \to S\}\) and every family \(\{T_i \to S_i\}\)
+of morphisms of (N), every descent datum on the \(T_i\) relative to \(\{S_i \to S\}\) is
+effective, and if T denotes the descended object, the morphism \(T \to S\) belongs to (N).</p>
+<p>Let us point out at once an example of this situation, which will be treated later: \(\mathscr{C}\)
+is the category of schemes, \(\mathscr{T}\) the faithfully flat quasi-compact topology; (M) the
+family of faithfully flat quasi-compact morphisms, (N) the family of closed
+immersions, or that of quasi-compact immersions.</p>
+<p>Let us recall the main result of <a class="ref" href="#IV.4.6.6">4.6.6</a> (taking <a class="ref" href="#IV.4.6.11">4.6.11</a> into account):</p>
+<div class="thm thm-plain proposition" id="IV.4.7.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.1</span></div>
+  <div class="thm-body"><p>If X is a squarable object of \(\mathscr{C}\), R an equivalence relation
+of type (M) in X such that \(X \to R \times R\) is an element of (N), with (N) satisfying (a) and
+\((\mathrm{f}_{\mathscr{T}})\), then the quotient sheaf X/R is given by
+\[
+\mathrm{X/R}(S) = \left\{\begin{array}{l} \text{set of sub-S-objects Z of } X_S, \text{ stable under } R_S, \text{ such that } Z \to X_S \\ \text{is an element of (N), that } Z \to S \text{ is covering (or an element of (M)) and} \\ \text{that } R_Z \simeq Z \underset{S}{\times} Z. \end{array}\right.
+\]</p>
+<p>Let X be an object of \(\mathscr{C}\), R an (M)-<em>effective</em> equivalence relation in X, and write
+\(X' = X/R\). For every subobject Y' of X' such that the canonical morphism \(Y' \to X'\)
+is an element of (N), the subobject \(Y = Y' \times_{X'} X\) of X is stable under R, the canonical
+morphism \(Y \to X\) is an element of (N) (if (N) satisfies (a)), the equivalence relation
+induced in Y is (M)-effective (<a class="ref" href="#IV.4.4.11">4.4.11</a> and <a class="ref" href="#IV.4.6.6">4.6.6</a>) and its quotient is Y'. Conversely,
+let us show that every subobject Y of X, stable under R, such that the structural morphism
+\(X \to Y\) is an element of (N), is obtained in this way; indeed, if Y is stable under R,
+its two images in \(R = X \times_{X'} X\) are identical and Y is equipped with a descent
+datum relative to \(X \to X'\). To obtain the desired result, it therefore suffices that the family
+(N) satisfy the following axiom (implied by \((\mathrm{f}_{\mathscr{T}})\) and the conditions on (M)):</p>
+<p>\((\mathrm{f}_{\mathrm{M}})\) If \(Y \to X\) is an element of (N) and \(X \to X_1\) an element of (M), every descent
+datum on Y relative to \(X \to X_1\) is effective; if \(Y_1\) denotes the descended
+object, \(Y_1 \to X_1\) is an element of (N).</p>
+<p>We thus have:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.4.7.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.7.2</span></div>
+  <div class="thm-body"><p>Let R be an (M)-effective equivalence relation in X. Let (N)
+be a family of morphisms satisfying (a) and \((\mathrm{f}_{\mathrm{M}})\). For every subobject Y of X, stable
+under R and such that the morphism \(Y \to X\) is an element of (N), the equivalence relation
+induced in Y by R is (M)-effective and the quotient \(\mathrm{Y}/\mathrm{R}_{\mathrm{Y}} = \mathrm{Y}'\) is a subobject
+of \(\mathrm{X}' = \mathrm{X}/\mathrm{R}\) such that \(\mathrm{Y}' \to \mathrm{X}'\) is an element of (N). The map \(\mathrm{Y} \mapsto \mathrm{Y}'\) realizes a
+bijective correspondence between the set of subobjects Y of X, stable under R, such
+that the morphism \(\mathrm{Y} \to \mathrm{X}\) is an element of (N), and the set of subobjects Y' of
+X' such that the morphism \(\mathrm{Y}' \to \mathrm{X}'\) is an element of (N). The inverse map is
+\(\mathrm{Y}' \mapsto \mathrm{Y}' \times_{X'} \mathrm{X}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="IV.4.7.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.7.3</span></div>
+  <div class="thm-body"><p>Suppose in addition that \(\mathrm{R} \to \mathrm{X} \times \mathrm{X}\) is an element of (N). Then,
+for every Y as in the statement, \(\mathrm{R}_{\mathrm{Y}} \to \mathrm{Y} \times \mathrm{Y}\) is also an element of (N). If (N)
+satisfies (a) and \((\mathrm{f}_{\mathscr{T}})\), we therefore have
+\[
+\mathrm{Y}'(\mathrm{S}) = \left\{\begin{array}{l} \text{set of sub-S-objects Z of } Y_S, \text{ stable under } R_S, \text{ such that } Z \to Y_S \text{ is an} \\ \text{element of (N) (then } Z \to X_S \text{ is also an element of (N)), that } Z \to S \text{ is} \\ \text{covering and that } R_Z \xrightarrow{\ \sim\ } Z \underset{S}{\times} Z. \end{array}\right.
+\]</p></div>
+</div>
+<nav class="pager"><span><a href="IV-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#IV-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

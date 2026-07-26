@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 5. Formal Jacobian subschemes — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 5. Formal Jacobian subschemes. Let X_0 be a scheme of finite type over a field k, and let (R,\mathcal X) be a formal versal deformation of X_0. Then \mathcal X is not an ordinary scheme…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/6-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/6-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/6-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/6-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 5. Formal Jacobian subschemes — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 5. Formal Jacobian subschemes. Let X_0 be a scheme of finite type over a field k, and let (R,\mathcal X) be a formal versal deformation of X_0. Then \mathcal X is not an ordinary scheme…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/6-5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 5. Formal Jacobian subschemes — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/6-5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"by D. S. RIM","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/6-5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé VI</nav>
+<main>
+<h2 id="6.5">5. Formal Jacobian subschemes</h2>
+<p>Let \(X_0\) be a scheme of finite type over a field \(k\), and let
+\((R,\mathcal X)\) be a formal versal deformation of \(X_0\). Then \(\mathcal X\) is not
+an ordinary scheme over \(R\) but an \(R\)-adic formal scheme. The purpose of this section
+is to clarify “the non-smooth locus of \(\mathcal X\) over \(R\)”.</p>
+<p>We firstly recall the definition of Fitting ideals associated to a module of finite type:
+Let \(A\) be a commutative ring and \(E\) an \(A\)-module of finite type. Choose a
+presentation</p>
+<p>
+\[K\to F\to E\to0\]
+</p>
+<p>where \(F\) is locally-free of constant rank \(n\). We define</p>
+<p>
+\[I_A^p(E)=\operatorname{Im}(\wedge^{n-p}K\otimes\wedge^{n-p}F^*\to A)
+\qquad\text{for }p=0,1,2,\ldots\]
+</p>
+<p>The ideals \(I_A^p(E)\) thus defined does not depend on the choice of a presentation and
+therefore are invariants of \(A\)-module \(E\), called the Fitting ideals of \(A\)-module
+\(E\). The following properties readily follow from the definition.</p>
+<p><strong>5.1.</strong> \(a\) For any ring homomorphism \(A\to B\), the canonical map</p>
+<p>
+\[B\otimes_A A/I_A^p(E)\to B/I_B^p(B\otimes_AE)\]
+</p>
+<p>is an isomorphism for all \(p\). In particular we have</p>
+<p>
+\[I_{S^{-1}A}^p(S^{-1}E)=S^{-1}I_A^p(E)\]
+</p>
+<p>for any multiplicative subset \(S\) in \(A\).</p>
+<p><strong>5.1.</strong> \(b\) We have
+\[I_A^0(E)\subset I_A^1(E)\subset I_A^2(E)\subset\cdots,\]
+and, for each point \(x\in\operatorname{Spec}(A)\),
+\[I_A^p(E)_x=A_x\quad\text{for all }p\geq\dim_{\kappa(x)}E(x),\]
+where \(E(x)=\kappa(x)\otimes_AE\).</p>
+<p>\(c\) \(x\in\operatorname{Spec}(A)-\operatorname{Supp}A/I_A^p(E)\) if and only if, for
+any (or for some) presentation
+\[K\to F\to E\to0\]
+where \(F\simeq A^n\), \(K_x\) contains \(A_x^{n-p}\) which is isomorphic to a direct
+summand of \(F_x\). In particular, we have that
+\[\operatorname{Supp}A/I_A^0(E)=\operatorname{Supp}E.\]</p>
+<p>\(d\)
+\[I_A^r(E_1\oplus E_2)=\sum_{p+q=r}I_A^p(E_1)\cdot I_A^q(E_2).\]</p>
+<p>\(e\) If \(A\) is a noetherian adic ring, then
+\[A/I_A^p(E)=\varprojlim_\nu A_\nu/I_{A_\nu}^p(E_\nu)\]
+where \(A=\varprojlim_\nu A_\nu\) and \(E_\nu=E\otimes_AA_\nu\).</p>
+<p>In view of the property 5.1\(a\), our definition of Fitting ideals is readily
+globalized. Thus let \(X\) be any scheme, and \(E\) a quasi-coherent \(X\)-module of
+finite presentation. We then obtain a sequence of quasi-coherent ideal sheaves
+\(I_X^p(E)\) for \(p\geq0\) defined by
+\[\Gamma(U,I_X^p(E))\simeq I_{\Gamma(U,\mathcal O_X)}^p(\Gamma(U,E))\]
+for every affine open subset \(U\subset X\).</p>
+<p>Now let \(X\to Y\) be a morphism of schemes. The relative Kähler-differentials
+\(\Omega_{X|Y}(=\Omega^1_{X|Y})\) is a quasi-coherent \(X\)-module. If the morphism
+\(X\to Y\) is of essentially finite presentation, then \(\Omega_{X|Y}\) is a
+quasi-coherent \(X\)-module of finite presentation, and in turn we may consider the ideal
+sheaves \(I_X^p(\Omega_{X|Y})\).</p>
+<div class="thm definition" id="6.5.2">
+<div class="thm-head"><span class="thm-name">Definition 5.2.</span></div>
+<div class="thm-body"><p>Let \(X\to Y\) be a morphism of essentially finite presentation.
+For each integer \(p\geq0\), we define \(J_X^p(X|Y)\) to be the closed subscheme of \(X\)
+defined by the ideal sheaf
+\[I_X^p(X|Y)=I_X^p(\Omega_{X|Y}),\]
+called the Jacobian subschemes of \(X\) over \(Y\). For each point \(x\in X\), we set
+\(X_x=\operatorname{Spec}(\mathcal O_{X,x})\).</p></div>
+</div>
+<div class="thm theorem" id="6.5.3">
+<div class="thm-head"><span class="thm-name">Theorem 5.3.</span></div>
+<div class="thm-body"><p>Let \(X\to Y\) be a morphism of essentially finite presentation. Then</p>
+<ol class="enumerate">
+<li><span class="item-label">(1)</span> For any base change \(Y\leftarrow Y'\), the canonical map
+\[J_{X'}^p(X'|Y')\simeq J_X^p(X|Y)\times_YY'\]
+is an isomorphism for all \(p\), where \(X'=X\times_YY'\).</li>
+<li><span class="item-label">(2)</span> For each point \(x\in X\), we have the canonical isomorphism
+\[J_{X_x}^p(X_x|Y)\simeq J_X^p(X|Y)_x.\]</li>
+<li><span class="item-label">(3)</span> \(J_X^0(X|Y)\supset J_X^1(X|Y)\supset
+J_X^2(X|Y)\supset\cdots\), and \(x\notin J_X^p(X|Y)\) for all
+\[p\geq\dim_{\kappa(x)}\Omega_{X|Y}^1(x).\]</li>
+<li><span class="item-label">(4)</span> \(x\notin J_X^p(X|Y)\) if and only if there exists an open
+neighbourhood \(U\) of \(x\) which admits a closed immersion into a \(Y\)-scheme \(U'\)
+such that \(U'\) is smooth over \(Y\) at \(x'\) and
+\(\dim_xU'_{f(x)}=p\), where \(x'\) is the image of \(x\) under \(U\to U'\).</li>
+<li><span class="item-label">(5)</span>
+\[I_{X_1\times_YX_2}^r(X_1\times_YX_2|Y)=
+\sum_{p+q=r}\pi_1^*I_{X_1}^p(X_1|Y)\cdot\pi_2^*I_{X_2}^q(X_2|Y),\]
+where \(\pi_i:X_1\times_YX_2\to X_i\) is the projection.</li>
+</ol></div>
+</div>
+<p><u>Proof:</u> (3) follows from 5.1\(b\) whereas (1) follows from 5.1\(a\) together with the
+fact that \(p^*\Omega_{X|Y}\simeq\Omega_{X'|Y'}\) is an isomorphism where
+\(p:X\times_YY'\to X\) is the projection. (2) also follows from 5.1\(a\) since
+\(\mathcal O_{X,x}\otimes_{\mathcal O_X}\Omega_{X|Y}\simeq\Omega_{X_x|Y}\) is an
+isomorphism. (5) follows from 5.1\(d\) and the isomorphism
+\[\pi_1^*\Omega_{X_1|Y}\oplus\pi_2^*\Omega_{X_2|Y}
+\simeq\Omega_{X_1\times_YX_2|Y}.\]</p>
+<p>(4) Assume the existence of a diagram
+\[\xymatrix@C=4em@R=3em{U\ar@{^{(}-&gt;}[r]^i\ar[d]_f&amp;U'\ar[dl]^{f'}\\Y}\]
+where \(U'\) is smooth over \(Y\) at \(x'=i(x)\) and \(\dim_xU'_{f(x)}=p\). Then
+\(\dim_{\kappa(x')}\Omega_{U'|Y}(x')=p\) and
+\[i^*\Omega_{U'|Y}\to\Omega_{U|Y}\to0\]
+is exact, so that \(\dim_{\kappa(x)}\Omega_{U|Y}(x)\leq p\), which implies that
+\(x\notin J_U^p(U|Y)\) by 5.3(3). Since
+\(J_U^p(U|Y)=J_X^p(X|Y)|_U\), this means that \(x\notin J_X^p(X|Y)\). Now assume
+conversely that \(x\notin J_X^p(X|Y)\).</p>
+<p>The question being local, we may assume that \(X,Y\) are both affine, say
+\(X=\operatorname{Spec}(B)\), \(Y=\operatorname{Spec}(A)\). Choose a presentation over \(A\)
+\[0\to J\to P\to B\to0\]
+where \(P=A[x_1,\ldots,x_n]\). Then
+\[J/J^2\xrightarrow d B\otimes_P\Omega_{P|A}\to\Omega_{B|A}\to0\]
+is exact and \(B\otimes_P\Omega_{P|A}\) is \(B\)-free of rank \(n\), and therefore
+\[I_B^p(\Omega_{B|A})=\operatorname{Im}
+(\wedge^{n-p}J/J^2\otimes_B(B\otimes_P\wedge^{n-p}\Omega_{P|A})^*\to B).\]
+Therefore, \(x\notin J_X^p(X|Y)\) if and only if there exist
+\(f_1,\ldots,f_{n-p}\) in \(J\) such that
+\[\left[\det\left(\frac{\partial f_i}{\partial x_j}\right)\right](x)\ne0\]
+for some choice of \(n-p\) variables among \(x_1,x_2,\ldots,x_n\); there exist
+\(f_1,f_2,\ldots,f_{n-p}\) in \(J\) such that
+\(\operatorname{Spec}(P/(f_1,\ldots,f_{n-p}))\to\operatorname{Spec}(A)\) is smooth at
+\(x'\), where \(x'\) is the image of \(x\) under
+\(\operatorname{Spec}(B)\to\operatorname{Spec}(P/(f_1,\ldots,f_{n-p}))\). Thus it
+suffices to take \(U'=\operatorname{Spec}(P/(f_1,\ldots,f_{n-p}))\).</p>
+<p>The following is a generalization of the usual Jacobian criteria for relative situation.</p>
+<div class="thm theorem" id="6.5.4">
+<div class="thm-head"><span class="thm-name">Theorem 5.4.</span></div>
+<div class="thm-body"><p>Let \(X\xrightarrow{f}Y\) be a morphism of essentially finite
+presentation. Assume that there exists a fixed integer \(n\geq0\) with either conditions:</p>
+<ol class="enumerate">
+<li><span class="item-label">(1)</span> \(f\) is flat and \(\dim_xX_{f(x)}=n\) for every point \(x\in X\).</li>
+<li><span class="item-label">(2)</span> \(f\) is a relative complete-intersection with virtual dimension \(n\) (SGA6 VIII 1.9).</li>
+</ol>
+<p>Then \(x\notin J_X^n(X|Y)\) if and only if \(f\) is smooth at \(x\).</p></div>
+</div>
+<p><u>Proof:</u> We have, by 5.3(4) that \(x\notin J_X^n(X|Y)\) if and only if there exists a
+diagram
+\[\xymatrix@C=4em@R=3em{U\ar@{^{(}-&gt;}[r]^i\ar[d]_f&amp;U'\ar[dl]^{f'}\\Y}\]
+such that \(f'\) is smooth at \(x'\) and \(\dim_xU'_{f(x)}=n\), where \(i\) is a closed
+immersion and \(x'=i(x)\). Thus it suffices to show that either conditions (1) or (2)
+entails the isomorphism of \(i\) at the point \(x\). Set \(A=\mathcal O_{Y,f(x)}\),
+\(B'=\mathcal O_{U',x'}\), \(B=\mathcal O_{U,x}\) and let
+\[0\to I\to B'\to B\to0\]
+be exact. We must show that \(I=0\). Assume (1). Since \(B\) is \(A\)-flat,
+\[0\to I/\mathfrak mI\to B'/\mathfrak mB'\to B/\mathfrak mB\to0\]
+is exact where \(\mathfrak m\) is the maximal ideal of \(A\). By hypothesis,
+\(\dim_xU_{f(x)}=\dim_{x'}U'_{f(x)}\) so that
+\(\dim B'/\mathfrak mB'=\dim B/\mathfrak mB\). However \(B'/\mathfrak mB'\) is a regular
+local ring and therefore it entails that \(I/\mathfrak mI=0\) so that \(I=0\). Now assume
+(2), and consider the exact sequence
+\[I/I^2\xrightarrow dB\otimes_{B'}\Omega_{B'|A}\to\Omega_{B|A}\to0.\]
+Since \(X\) is a relative complete-intersection over \(Y\) and \(U'\to Y\) is smooth at
+\(x\), it follows that \(d:I/I^2\to B\otimes_{B'}\Omega_{B'|A}\) is injective at \(x\)
+and \(I/I^2\) and \(B\otimes_{B'}\Omega_{B'|A}\) are both free at \(x\). Therefore by the
+definition of virtual dimension of relative complete-intersection we must have that
+\[n=\dim_{\kappa(x)}\Omega_{B'|A}(x')-\dim_{\kappa(x)}I/I^2(x)
+=n-\dim_{\kappa(x)}I/I^2(x),\]
+i.e., \(I/I^2=0\), i.e., \(I=0\).</p>
+<div class="thm definition" id="6.5.5">
+<div class="thm-head"><span class="thm-name">Definition 5.5.</span></div>
+<div class="thm-body"><p>Let \(X\xrightarrow{f}Y\) be a morphism of essentially finite
+presentation. In case when there exists a fixed integer \(n\) with the property (1) or (2)
+in 5.4, we set
+\[I_X(X|Y)=I_X^n(X|Y)\qquad\text{and}\qquad J_X(X|Y)=J_X^n(X|Y).\]</p></div>
+</div>
+<p>We can extend this notation to formal schemes in an obvious manner.</p>
+<p>Thus let \(\mathcal X\) be a noetherian formal scheme and \(E\) a coherent
+\(\mathcal X\)-module. Then we can define the ideal sheaf \(I_{\mathcal X}^p(E)\) by setting
+\[I_{\mathcal X}^p(E)(U)=I_{\mathcal X(U)}^p(E(U))\]
+for every affine open \(U\subset\mathcal X\). If \(\mathcal X=\varprojlim_\nu X_\nu\), then
+\(E=\varprojlim_\nu E_\nu\), where \(E_\nu=E\otimes_{\mathcal O_\mathcal X}\mathcal O_{X_\nu}\),
+and it follows from the fact that \(\mathcal X\) is noetherian that
+\[I_{\mathcal X}^p(E)=\varprojlim_\nu I_{X_\nu}^p(E_\nu).\]</p>
+<p>Now let \(\mathcal S\) be a noetherian formal scheme and \(\mathcal X\) an
+\(\mathcal S\)-adic formal scheme of essentially finite type. Let \(I_\mathcal X\) be the
+ideal sheaf defining the closed immersion
+\(\Delta:\mathcal X\to\mathcal X\times_\mathcal S\mathcal X\) (= the fibre-product in the
+category of formal schemes), i.e.,
+\[0\to I_\mathcal X\to\mathcal O_{\mathcal X\times_\mathcal S\mathcal X}
+\to\mathcal O_\mathcal X\to0\]
+is exact. We define \(\Omega_{\mathcal X|\mathcal S}=I_\mathcal X/I_\mathcal X^2\). Since
+\(\mathcal X\) is an \(\mathcal S\)-adic formal scheme of essentially finite type, it
+follows that \(\mathcal X=\varprojlim_\nu X_\nu\), where
+\(X_\nu=\mathcal X\times_\mathcal S S_\nu\), and hence
+\[\Omega_{\mathcal X|\mathcal S}\simeq\varprojlim_\nu\Omega_{X_\nu|S_\nu}\]
+is a coherent \(\mathcal X\)-module. We note that for any formal \(\mathcal S\)-scheme
+\(\mathcal S'\) of finite type, we have a canonical isomorphism
+\[\Omega_{\mathcal X\times_\mathcal S\mathcal S'|\mathcal S'}
+\simeq\mathcal O_{\mathcal S'}\otimes_{\mathcal O_\mathcal S}
+\Omega_{\mathcal X|\mathcal S}.\]</p>
+<div class="thm definition" id="6.5.6">
+<div class="thm-head"><span class="thm-name">Definition 5.6.</span></div>
+<div class="thm-body"><p>Let \(\mathcal S\) be a noetherian formal scheme and \(\mathcal X\)
+an \(\mathcal S\)-adic formal scheme of essentially finite type. We define the ideal sheaf
+\(I_\mathcal X^p(\mathcal X|\mathcal S)\) by
+\[I_\mathcal X^p(\mathcal X|\mathcal S)=I_\mathcal X^p(\Omega_{\mathcal X|\mathcal S})\]
+and we set \(J_\mathcal X^p(\mathcal X|\mathcal S)\) the formal closed subscheme of
+\(\mathcal X\) defined by \(I_\mathcal X^p(\mathcal X|\mathcal S)\). Since
+\(\Omega_{\mathcal X|\mathcal S}=\varprojlim_n\Omega_{X_n|S_n}\), we have
+\[I_\mathcal X^p(\mathcal X|\mathcal S)=\varprojlim_n I_{X_n}^p(X_n|S_n),\]
+\[J_\mathcal X^p(\mathcal X|\mathcal S)=\varprojlim_n J_{X_n}^p(X_n|S_n).\]</p></div>
+</div>
+<p>\(\mathcal X_{(x)}\) is an \(\mathcal S\)-adic formal scheme of essentially finite type and we have
+a commutative diagram
+\[\xymatrix@C=4em@R=3em{\mathcal X_{(x)}\ar[r]^{i(\mathcal X)}\ar[dr]&amp;\mathcal X\\&amp;\mathcal X_{(x)}\ar[u]_{i(x)}}\]
+We note that if \(x\) is an isolated point of \(\mathcal X\), then \(i_{(x)},i(x)\) are both
+isomorphisms to the connected component of \(\mathcal X\) containing the point \(x\).</p>
+<p>In particular, if \(|\mathcal X|=\{x_1,\ldots,x_m\}\) is a finite discrete space, then
+we have a canonical identification
+\[\mathcal X=\coprod_{1\leq i\leq m}\mathcal X_{(x_i)}\qquad\text{(disjoint union)}.\]</p>
+<div class="thm corollary" id="6.5.7">
+<div class="thm-head"><span class="thm-name">Corollary 5.7.</span></div>
+<div class="thm-body"><p>Let \(\mathcal S\) be a noetherian formal scheme, and \(\mathcal X\) an
+\(\mathcal S\)-adic formal scheme of essentially finite type. We then have</p>
+<ol class="enumerate">
+<li><span class="item-label">(1)</span> \(J_\mathcal X^p(\mathcal X|\mathcal S)\) commutes with base change i.e.,
+\[J_{\mathcal X'}^p(\mathcal X'|\mathcal S')=J_\mathcal X^p(\mathcal X|\mathcal S)\times_\mathcal S\mathcal S'\]
+where \(\mathcal X'=\mathcal X\times_\mathcal S\mathcal S'\).</li>
+<li><span class="item-label">(2)</span> The connected components of \(J_\mathcal X^p(\mathcal X|\mathcal S)\) is in bijective correspondence
+with that of \(J_{X_0}^p(X_0|S_0)\). For each point \(x\in|J_{X_0}^p(X_0|S_0)|\) we have a canonical
+isomorphism
+\[J_\mathcal X^p(\mathcal X|\mathcal S)_{(x)}\simeq J_{\mathcal X_{(x)}}^p(\mathcal X_{(x)}|\mathcal S).\]
+In particular if
+\[|J_{X_0}^p(X_0|S_0)|=\{x_1,\ldots,x_m\}\]
+is discrete, then
+\[J_\mathcal X^p(\mathcal X|\mathcal S)=\coprod_{1\leq i\leq m}J_{\mathcal X_{(x_i)}}^p(\mathcal X_{(x_i)}|\mathcal S)\]
+(disjoint union).</li>
+<li><span class="item-label">(3)</span> Let \(S\) be an ordinary noetherian scheme and \(X\) an \(S\)-scheme of
+essentially finite type. Given a closed subscheme \(S_0\subset S\), let \(\widehat S\) be the formal
+completion of \(S\) along \(S_0\). If we set
+\[\widehat X=X\times_S\widehat S=\text{the formal completion of }X\text{ along }X_0=X\times_SS_0,\]
+then
+\[J_{\widehat X}^p(\widehat X|\widehat S)=J_X^p(X|S)\times_S\widehat S
+=\text{the formal completion of }J_X^p(X|S)\text{ along }J_{X_0}^p(X_0|S_0).\]</li>
+<li><span class="item-label">(4)</span> If there exists a fixed integer \(n\geq0\) with the property 5.4(1) or
+(2) for \(X_\nu\to S_\nu\) for all \(\nu\), then \(x\notin J_\mathcal X^n(\mathcal X|\mathcal S)\) if and only if
+\(\mathcal X\) is formally smooth over \(\mathcal S\) at \(x\).</li>
+</ol></div>
+</div>
+<p><u>Proof:</u> (1) follows from
+\(\Omega_{\mathcal X'|\mathcal S'}\simeq\mathcal O_{\mathcal S'}\widehat\otimes_{\mathcal O_\mathcal S}
+\Omega_{\mathcal X|\mathcal S}\) whereas (2) follows from
+\[\mathcal O_{\mathcal X_{(x)}}\widehat\otimes_{\mathcal O_\mathcal X}
+\Omega_{\mathcal X|\mathcal S}\simeq\Omega_{\mathcal X_{(x)}|\mathcal S}.\]
+(3)
+\[J_{\widehat X}^p(\widehat X|\widehat S)=\varprojlim_\nu J_{X\times_SS_\nu}^p(X\times_SS_\nu|S_\nu)
+=\varprojlim_\nu J_X^p(X|S)\times_SS_\nu=J_X^p(X|S)\times_S\widehat S.\]
+(4) Since \(\mathcal X\) is an \(\mathcal S\)-adic formal scheme,
+\[\mathcal X\to\mathcal S\text{ is formally smooth at }x
+\Longleftrightarrow X_\nu\to S_\nu\text{ is formally smooth at }x\text{ for all }\nu
+\Longleftrightarrow x\notin J_{X_\nu}^n(X_\nu|S_\nu)\text{ for all }\nu
+\Longleftrightarrow x\notin\varprojlim_\nu J_{X_\nu}^n(X_\nu|S_\nu)=J_\mathcal X^n(\mathcal X|\mathcal S).\]</p>
+<div class="thm remark" id="6.5.8">
+<div class="thm-head"><span class="thm-name">Remark 5.8.</span></div>
+<div class="thm-body"><p>Let \(\mathcal X\) be an \(\mathcal S\)-adic formal scheme of essentially finite type. Given
+a point \(x\in\mathcal X\) we also consider the \(\mathcal S\)-adic formal scheme
+\[\mathcal X_{(\widehat x)}=\varprojlim_\nu\operatorname{Spec}(\widehat{\mathcal O}_{X_\nu,x}).\]
+We thus have the natural morphisms \(\mathcal X_{(\widehat x)}\to\mathcal X_{(x)}\to\mathcal X\). Now
+\(\widehat{\mathcal O}_{X_0,x}\) is in general not essentially finite type over \(S_{(y)}\) where \(y\)
+is the image of \(x\) under \(\mathcal X\to\mathcal S\). For simplicity, let us set
+\(A_\nu=\mathcal O_{X_\nu,x}\), \(R_\nu=\mathcal O_{S_\nu,y}\). Now the natural map
+\(\Omega_{A_\nu|R_\nu}\to\widehat\Omega_{A_\nu|R_\nu}\) induces an isomorphism
+\[\widehat\Omega_{A_\nu|R_\nu}\to\widehat\Omega_{\widehat A_\nu|R_\nu},\]
+and therefore
+\[\varprojlim_\nu\widehat\Omega_{A_\nu|R_\nu}\simeq
+\varprojlim_\nu\widehat\Omega_{\widehat A_\nu|R_\nu},\]
+where \(\widehat{\ }\) stands for the separable completion of a module with respect to the topology
+induced from the ring. Therefore if we define
+\[\widehat\Omega_{\mathcal X_{(\widehat x)}|\mathcal S}
+=\varprojlim_\nu\widehat\Omega_{\widehat{\mathcal O}_{X_\nu,x}|\mathcal O_S},\]
+then \(\widehat\Omega_{\mathcal X_{(\widehat x)}|\mathcal S}\) is a coherent
+\(\mathcal X_{(\widehat x)}\)-module. Thus if we set
+\(J_{\mathcal X_{(\widehat x)}}^p(\mathcal X_{(\widehat x)}|\mathcal S)\) to be the formal closed subscheme
+of \(\mathcal X_{(\widehat x)}\) defined by the ideal sheaf
+\[I_{\mathcal X_{(\widehat x)}}^p(\mathcal X_{(\widehat x)}|\mathcal S)
+=I_{\mathcal X_{(\widehat x)}}^p(\widehat\Omega_{\mathcal X_{(\widehat x)}|\mathcal S}),\]
+then we have
+\[J_{\mathcal X_{(x)}}^p(\mathcal X_{(x)}|\mathcal S)_{(\widehat x)}
+\simeq J_{\mathcal X_{(\widehat x)}}^p(\mathcal X_{(\widehat x)}|\mathcal S).\]
+We note that if \(x\) is an isolated point of \(J_\mathcal X^p(\mathcal X|\mathcal S)\), then
+\[J_{\mathcal X_{(\widehat x)}}^p(\mathcal X_{(\widehat x)}|\mathcal S)\to
+J_{\mathcal X_{(x)}}^p(\mathcal X_{(x)}|\mathcal S)\]
+is an isomorphism.</p></div>
+</div>
+<p>To consider the “image” of \(J_\mathcal X^p(\mathcal X|\mathcal S)\) under the morphism
+\(\mathcal X\xrightarrow f\mathcal S\), one may simply take the formal subscheme of \(\mathcal S\)
+defined by the ideal sheaves
+\(\operatorname{Ker}(\mathcal O_\mathcal S\to\mathcal O_\mathcal X/
+I_\mathcal X^p(\mathcal X|\mathcal S))\). However, it is more convenient for our purpose to use the
+Fitting ideal again.</p>
+<div class="thm definition" id="6.5.9">
+<div class="thm-head"><span class="thm-name">Definition 5.9.</span></div>
+<div class="thm-body"><p>Let \(\mathcal S\) be a noetherian formal scheme and
+\(f:\mathcal X\to\mathcal S\) an \(\mathcal S\)-adic formal scheme of essentially finite type. Assume that
+\(J_\mathcal X^p(\mathcal X|\mathcal S)\) is proper over \(\mathcal S\), so that
+\(f_*\mathcal O_{J_\mathcal X^p(\mathcal X|\mathcal S)}\) is a coherent \(\mathcal O_\mathcal S\)-module. We then
+define the ideal sheaf \(I_\mathcal S^p(\mathcal X|\mathcal S)\) of \(\mathcal O_\mathcal S\) by
+\[I_\mathcal S^p(\mathcal X|\mathcal S)=I_\mathcal S^0
+(f_*\mathcal O_{J_\mathcal X^p(\mathcal X|\mathcal S)}),\]
+and set \(J_\mathcal S^p(\mathcal X|\mathcal S)\) to be the closed formal subscheme of \(\mathcal S\) defined
+by the ideal sheaf \(I_\mathcal S^p(\mathcal X|\mathcal S)\). In case when there exists a fixed integer
+\(n\) having the property (1) or (2) in 5.4 for \(X_\nu\to S_\nu\) for all \(\nu\), we set
+\[I_\mathcal X(\mathcal X|\mathcal S)=I_\mathcal X^n(\mathcal X|\mathcal S),\qquad
+J_\mathcal X(\mathcal X|\mathcal S)=J_\mathcal X^n(\mathcal X|\mathcal S),\]
+\[I_\mathcal S(\mathcal X|\mathcal S)=I_\mathcal S^n(\mathcal X|\mathcal S),\qquad
+J_\mathcal S(\mathcal X|\mathcal S)=J_\mathcal S^n(\mathcal X|\mathcal S).\]</p></div>
+</div>
+<div class="thm corollary" id="6.5.10">
+<div class="thm-head"><span class="thm-name">Corollary 5.10.</span></div>
+<div class="thm-body"><p>Let \(\mathcal S\) be a noetherian formal scheme and
+\(\mathcal X\xrightarrow f\mathcal S\) an \(\mathcal S\)-adic formal scheme, essentially of finite type such
+that \(J_\mathcal X^p(\mathcal X|\mathcal S)\) is proper over \(\mathcal S\). Then</p>
+<ol class="enumerate">
+<li><span class="item-label">(1)</span> \(|J_\mathcal S^p(\mathcal X|\mathcal S)|\) = the image of
+\(|J_\mathcal X^p(\mathcal X|\mathcal S)|\) under \(f:\mathcal X\to\mathcal S\).</li>
+<li><span class="item-label">(2)</span> \(J_\mathcal S^p(\mathcal X|\mathcal S)\) commute with base change i.e.,
+\[J_{\mathcal S'}^p(\mathcal X'|\mathcal S')=J_\mathcal S^p(\mathcal X|\mathcal S)\times_\mathcal S\mathcal S'.\]</li>
+<li><span class="item-label">(3)</span> If
+\[J_\mathcal X^p(\mathcal X|\mathcal S)=\coprod_{1\leq i\leq m}\mathcal Y^{(i)}\quad\text{(disjoint union)},\]
+then
+\[I_\mathcal S^p(\mathcal X|\mathcal S)=\prod_{1\leq i\leq m}I_\mathcal S^0(f_*\mathcal O_{\mathcal Y^{(i)}}).\]
+In particular if \(|J_{X_0}^p(X_0|S_0)|=\{x_1,\ldots,x_m\}\) is discrete, then
+\[I_\mathcal S^p(\mathcal X|\mathcal S)=\prod_{1\leq i\leq m}I_\mathcal S^p(\mathcal X_{(x_i)}|\mathcal S)
+=\prod_{1\leq i\leq m}I_\mathcal S^p(\mathcal X_{(\widehat x_i)}|\mathcal S).\]</li>
+<li><span class="item-label">(4)</span> Let \(S\) be an ordinary noetherian scheme and \(X\) an \(S\)-scheme of
+essentially finite type. Given a closed subscheme \(S_0\to S\), let \(\widehat S\) be the formal
+completion of \(S\) along \(S_0\). If we set \(\widehat X=X\times_S\widehat S\) = the formal completion of
+\(X\) along \(X_0=X\times_SS_0\), then
+\[J_{\widehat S}^p(\widehat X|\widehat S)=J_S^p(X|S)\times_S\widehat S
+=\text{the formal completion of }J_S^p(X|S)\text{ along }J_{S_0}^p(X_0|S_0).\]</li>
+</ol></div>
+</div>
+<p><u>Proof:</u> \(\operatorname{Supp}f_*\mathcal O_{J_\mathcal X^p(\mathcal X|\mathcal S)}
+=|J_\mathcal S^p(\mathcal X|\mathcal S)|\) by 5.1\(c\), and hence (1) follows. (2) and (4)
+are clear from 5.1\(a\), and (3) follows from 5.1\(d\), and the isomorphism
+\[J_{\mathcal X_{(\widehat x)}}^p(\mathcal X_{(\widehat x)}|\mathcal S)
+\simeq J_{\mathcal X_{(x)}}^p(\mathcal X_{(x)}|\mathcal S)\]
+for an isolated point \(x\) in \(J_\mathcal X^p(\mathcal X|\mathcal S)\).</p>
+<div class="thm remark" id="6.5.11">
+<div class="thm-head"><span class="thm-name">Remark 5.11.</span></div>
+<div class="thm-body"><p>Our definition of Jacobian ideal, adopted from the classical one over base field,
+commutes with base change and gives a smoothness criteria under a mild condition of 5.4. However one
+can define, probably in many different ways, a canonical subscheme which gives the non-smooth locus in
+a general setting. We shall outline one here: Given an \(A\)-algebra \(B\), define
+\[I_{B|A}=\bigcap_E\operatorname{Ann}D^1(B|A,E)\]
+where \(E\) runs through all \(B\)-modules of finite type. This ideal \(I_{B|A}\) commutes with
+localizations by 3.13\(c\), and therefore, given a morphism \(X\xrightarrow fY\), we obtain the ideal
+sheaf \(I_{X|Y}\). If \(f\) is a morphism of essentially finite type, then \(f\) is smooth at \(x\) if
+and only if \(x\notin\operatorname{Supp}\mathcal O_X/I_{X|Y}\) by 3.13\(a\). This notion is in an obvious
+way carried over to adic formal schemes of essentially finite type and thus it is equally suitable for
+deformation theory.</p></div>
+</div>
+<nav class="pager"><span><a href="6-4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="6-s7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#6-5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

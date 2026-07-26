@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 1. Conditions de finitude pour les objets et flèches d&#x27;un topos — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 1. Conditions de finitude pour les objets et flèches d&#x27;un topos. Définition 1.1 Soit C un site. Un objet X de C est dit quasi-compact si pour toute famille couvrante (X_i \to…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/VI-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 1. Conditions de finitude pour les objets et flèches d&#x27;un topos — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 1. Conditions de finitude pour les objets et flèches d&#x27;un topos. Définition 1.1 Soit C un site. Un objet X de C est dit quasi-compact si pour toute famille couvrante (X_i \to…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/VI-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 1. Conditions de finitude pour les objets et flèches d'un topos — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/VI-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.1">1. Conditions de finitude pour les objets et flèches d'un topos</h2>
+<div class="thm thm-remark definition" id="VI.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>Soit \(C\) un site. Un objet \(X\) de \(C\) est dit <u>quasi-compact</u>
+si pour toute famille couvrante \((X_i \to X)_{i \in I}\), il existe une partie
+finie \(J\) de l'ensemble d'indices \(I\) telle que la sous-famille \((X_i \to X)_{i \in J}\)
+soit encore couvrante.</p></div>
+</div>
+<p>Comme un \(\mathcal{U}\)-topos \(E\) est toujours considéré comme un site
+(IV 1.1.1), la définition précédente s'applique en particulier à un
+objet de \(E\). On se ramène d'ailleurs à ce cas, grâce à la</p>
+<div class="thm thm-plain proposition" id="VI.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p>Soient \(C\) un \(\mathcal{U}\)-site, \(\varepsilon : C \to \widetilde{C}\) le foncteur canonique,
+\(X\) un objet de \(C\). Alors \(X\) est un objet quasi-compact du site \(C\) si et
+seulement si \(\varepsilon(X)\) est un objet quasi-compact du topos \(\widetilde{C}\).</p></div>
+</div>
+<p>Supposons que \(X\) soit quasi-compact, prouvons que \(\varepsilon(X)\) l'est.
+Soit \((F_i \to \varepsilon(X))_{i \in I}\) une famille épimorphique. Prenons pour tout \(i \in I\)
+une famille épimorphique \(\varepsilon(X_{ij}) \to F_i\), \(j \in J_i\). Le composé \(\varepsilon(X_{ij}) \to \varepsilon(X)\)
+s'identifie à un élément \(\alpha_{ij}\) de \(\varepsilon(X)(X_{ij})\) ; on ne peut affirmer en
+général qu'il provient d'un morphisme \(X_{ij} \to X\), mais par construction
+du faisceau associé, on sait que l'on peut trouver (pour \(i,j\) fixés)
+une famille couvrante \(Y_k \to X_{ij}\) telle que les éléments images de \(\alpha_{ij}\)
+dans les \(\varepsilon(X)(Y_k)\) proviennent d'éléments de \(X(Y_k)\), i.e. de morphismes
+\(Y_k \to X\). Donc quitte à raffiner la famille épimorphique \(\varepsilon(X_{ij}) \to F_i\),
+on peut supposer que les composés \(\varepsilon(X_{ij}) \to \varepsilon(X)\) proviennent de morphismes
+\(X_{ij} \to X\). Pour \(i,j\) variables, la famille des \(\varepsilon(X_{ij}) \to \varepsilon(X)\) est
+épimorphique, donc (II 4.4) la famille des \(X_{ij} \to X\) est couvrante.
+Par hypothèse sur \(X\), elle admet une sous-famille couvrante finie, et
+il résulte de nouveau de loc. cit. que les morphismes correspondants
+\(\varepsilon(X_{ij}) \to \varepsilon(X)\) forment une famille épimorphique. Comme ceux-ci se
+factorisent par un nombre fini des morphismes \(F_i \to \varepsilon(X)\), cette famille
+finie est déjà épimorphique. Cela prouve que \(\varepsilon(X)\) est quasi-compact.</p>
+<p>Le fait que \(\varepsilon(X)\) quasi-compact implique \(X\) quasi-compact est
+d'autre part trivial, grâce à loc. cit.</p>
+<p>Le résultat précédent montre donc que la notion de quasi-compacité
+dans les sites se ramène à la notion en question dans les topos.</p>
+<div class="thm thm-plain proposition" id="VI.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body"><p>Soient \(C\) un site, \((X_i \to X)_{i \in I}\) une famille couvrante
+finie, avec les \(X_i\) quasi-compacts. Alors \(X\) est quasi-compact.</p></div>
+</div>
+<p>Pour le voir, on peut supposer grâce à 1.2 que \(C\) est un topos.
+Soit \((X'_j \to X)\) une famille couvrante i.e. épimorphique dans \(C\), alors pour
+tout \(i \in I\) la famille déduite par le changement de base \(X'_i \to X\) est
+épimorphique, donc (puisque \(X_i\) est quasi-compact) admet une sous-famille
+épimorphique finie, correspondant à une partie finie \(J_i \subset J\) de l'ensemble
+d'indices \(J\). Posant \(J' = \bigcup_{i \in I} J_i\), \(J'\) est une partie finie de \(J\) puisque
+\(I\) est fini, et la famille \((X'_j \to X)_{j \in J'}\) est déjà épimorphique puisqu'elle
+l'est localement, cqfd.</p>
+<div class="thm thm-plain corollary" id="VI.1.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p>Soit \((X_i)_{i \in I}\) une famille d'objets d'un topos \(E\), et
+soit \(X\) la somme. Pour que \(X\) soit quasi-compact, il faut et il suffit
+que tous les \(X_i\) soient quasi-compacts, et que tous les \(X_i\) sauf un
+nombre fini soient isomorphes à "l'objet vide" \(\varnothing_E\) de \(E\).</p></div>
+</div>
+<p>La suffisance résulte en effet aussitôt de 1.3 (car la somme
+ne change pas quand on laisse tomber les sommandes vides). Pour la
+nécessité on note qu'une sous-famille finie \((X_i)_{i \in J}\) doit couvrir \(X\),
+ce qui implique que pour \(i \in I-J\) on a \(X_i \simeq X_i \times_X \coprod_{j \in J} X_j = \coprod_{j \in J} X_i \times_X X_j = \varnothing\)
+(II 4.5.1) ; d'autre part, pour montrer que tout \(X_i\) est quasi-compact,
+on note que \(X \simeq X_i \amalg X'_i\), et que toute famille couvrante \(Y_j \to X_i\) de \(X_i\)
+définit une famille couvrante \(Y_j \amalg X'_i \to X_i \amalg X'_i = X\) de \(X\), qui admet
+une sous-famille finie couvrante, ce qui implique évidemment que la
+famille finie correspondante des \(Y_j \to X_i\) est aussi couvrante, ce
+qui montre que \(X_i\) est quasi-compact.</p>
+<h3 id="VI.1.5.1">Remarque 1.5.1</h3>
+<p>Le fait pour un objet \(X\) d'un topos \(E\) d'être quasi-compact
+ne dépend que du topos induit \(E_{/X}\), et signifie que l'objet final de ce
+dernier est quasi-compact. De même, un objet \(X\) d'un site \(C\) est quasi-compact
+si et seulement si l'objet final du site induit \(C_{/X}\) (III 5.1) est
+quasi-compact.</p>
+<h3 id="VI.1.5.2">1.5.2</h3>
+<p>Soit \(X\) un objet d'un topos \(E\). Pour que \(X\) soit quasi-compact, il
+faut et il suffit que toute famille filtrante croissante \((X_i)_{i \in I}\) de sous-objets
+de \(X\) couvrant \(X\) contienne un \(X_i\) égal à \(X\). Cette condition ne dépend
+donc que de l'ensemble ordonné des sous-objets de l'objet \(X\) (i.e.-des
+ouverts du topos induit \(E_{/X}\)).</p>
+<h3 id="VI.1.5.3">1.5.3</h3>
+<p>Considérons une famille génératrice \((X_i)_{i \in I}\) de \(E\). Il résulte
+alors des définitions et de 1.3 que : pour qu'un objet \(X\) de \(E\) soit
+quasi-compact, il faut qu'il admette une famille couvrante par un nombre
+fini des \(X_i\), i.e. que \(X\) soit isomorphe à un objet quotient d'une somme
+finie d'objets de \(E\), et cette condition est suffisante si les \(X_i\) sont
+quasi-compacts. Notons d'autre part qu'avec l'hypothèse faite sur \(E\),
+on peut évidemment, quitte à remplacer la famille génératrice envisagée
+par une sous-famille, supposer que \(I \in \mathcal{U}\). Utilisant le fait que l'ensemble
+des quotients d'un objet de \(E\) est petit (I 7.5), on trouve alors que
+la sous-catégorie pleine \(E_{\mathrm{qc}}\) de \(E\) formée des objets quasi-compacts de \(E\)
+est équivalente à une catégorie \(\in \mathcal{U}\), i.e. que le cardinal de l'ensemble
+des classes d'isomorphie d'objets de \(E_{\mathrm{qc}}\) est \(\in \mathcal{U}\).</p>
+<h3 id="VI.1.6.1">Exemples 1.6.1</h3>
+<p>Soit \(X\) un espace topologique. Un ouvert \(U\) de \(X\) est
+objet quasi-compact du site \(\mathrm{Ouv}(X)\) des ouverts de \(X\) si et seulement si
+\(U\) est un espace quasi-compact pour la topologie induite par \(X\). Plus
+généralement, un faisceau \(F\) sur \(X\) est un objet quasi-compact du topos
+\(\mathrm{Top}(X)\) si et seulement si l'espace étalé \(X'\) sur \(X\) associé à \(F\) est
+quasi-compact. (Cela résulte de l'assertion précédente, de 1.5 et du
+fait que \(\mathrm{Top}(X)_{/F}\) est équivalent à \(\mathrm{Top}(X')\) (IV 5.7)).</p>
+<h3 id="VI.1.6.2">1.6.2</h3>
+<p>Considérons sur la catégorie (Sch) des schémas (éléments de \(\mathcal{U}\))
+une des topologies \(T_i\) de [6] 6.3 (par exemple la topologie de
+Zariski, ou la topologie étale, ou la topologie fppf, ou la topologie fpqc).
+Pour qu'un schéma soit quasi-compact au sens de cette topologie, il faut
+et il suffit que ce soit un schéma quasi-compact au sens habituel.
+(Avec les notations de loc. cit., on utilise seulement le fait que
+toute famille \(\in P'\) est finie.)</p>
+<div class="thm thm-remark definition" id="VI.1.7">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.7</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos, \(f: X \to Y\) une flèche de \(E\). On dit que
+\(f\) est un <u>morphisme quasi-compact</u> si pour toute flèche \(Y' \to Y\), avec \(Y'\)
+quasi-compact, l'objet \(X' = X \times_Y Y'\) est également quasi-compact. On dit que
+\(f\) est <u>quasi-séparé</u> si le morphisme diagonal \(X \to X \times_Y X\) est quasi-compact.
+On dit que \(f\) est <u>cohérent</u> si \(f\) est quasi-compact et quasi-séparé.</p></div>
+</div>
+<h3 id="VI.1.7.1">1.7.1</h3>
+<p>Explicitant la définition d'un morphisme \(f: X \to Y\) quasi-séparé,
+on voit qu'elle signifie aussi que pour toute double flèche
+\(g_1, g_2 : X' \rightrightarrows X\) "au-dessus de \(Y\)" i.e. telle que \(fg_1 = fg_2\), \(X'\)
+quasi-compact implique \(\operatorname{Ker}(g_1, g_2)\) quasi-compact.</p>
+<div class="thm thm-plain proposition" id="VI.1.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.8</span></div>
+  <div class="thm-body">
+  <p>Soit \(E\) un topos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Tout isomorphisme dans \(E\) est un morphisme cohérent, i.e. est
+quasi-compact et quasi-séparé. Le composé de deux morphismes quasi-compacts
+(resp. quasi-séparés, resp. cohérents) est quasi-compact (resp. quasi-séparé,
+resp. cohérent).</p></li>
+  <li><span class="item-label">(ii)</span> <p>Soient \(f: X \to Y\) et \(g: Y' \to Y\) des morphismes dans \(E\), et
+\(f' : X' = X \times_Y Y' \to\) déduit de \(f\) par le changement de base \(g\). Si \(f\)
+est quasi-compact (resp. quasi-séparé, resp. cohérent), il en est de
+même de \(f'\).</p></li>
+  <li><span class="item-label">(iii)</span> <p>Soient \(f: X \to Y\) et \(g: Y \to Z\) des morphismes dans \(E\). Si \(gf\)
+est quasi-séparé, \(f\) est quasi-séparé.</p></li>
+  <li><span class="item-label">(iv)</span> <p>Soient \(f: X \to Y\) et \(g: Y \to Z\) des morphismes dans \(E\), avec
+\(g\) quasi-séparé. Si \(gf\) est quasi-compact (resp. cohérent), alors \(f\) est
+quasi-compact (resp. cohérent).</p></li>
+  </ol>
+  </div>
+</div>
+<p>Les démonstrations sont bien connues (Cf. EGA IV 1 ou EGA I
+2ème édition). Les énoncés (i) et (ii) dans le cas "quasi-compact"
+résultent trivialement des définitions ; dans le cas "quasi-séparé",
+la stabilité par changement de base (ii) résulte aussitôt de la définition
+et du cas précédent, de même que le fait que tout isomorphisme soit
+quasi-séparé. La stabilité par composition \(X \to Y \to Z\) se voit à l'aide
+du diagramme</p>
+<p>
+
+\[
+(*) \qquad
+\xymatrix{
+X \ar[d]^-{\Delta_{X/Y}} \ar@/_5pc/[dd]_-{\Delta_{X/Z}} \\
+X \times_Y X \ar[r] \ar[d]^-{u} &amp; Y \ar[d]^-{\Delta_{Y/Z}} \\
+X \times_Z X \ar[r] &amp; Y \times_Z Y
+}
+\]
+
+</p>
+<p>à carré cartésien. Par hypothèse \(\Delta_{Y/Z}\) est quasi-compact, donc aussi \(u\)
+qui s'en déduit par changement de base, et \(\Delta_{X/Y}\) est quasi-compact,
+donc aussi le composé \(u \, \Delta_{X/Y} = \Delta_{X/Z}\). Cela établit (i) et (ii), le cas
+"cohérent" résultant de la conjonction des deux cas précédents. Pour
+prouver le premier cas envisagé dans (iv), on considère le diagramme
+suivant à carrés cartésiens</p>
+<p>
+
+\[
+(**) \qquad
+\xymatrix{
+&amp; X \ar[r]^-{gf} &amp; Z \\
+X \ar[r]^-{\Gamma_f = (\mathrm{id}_X, f)} \ar[d]_-{v} \ar@/^3pc/[rr]^-{f} &amp; X \times_Z Y \ar[u]_-{\mathrm{pr}_1} \ar[r]^-{\mathrm{pr}_2} \ar[d]^-{f \times_Z \mathrm{id}_Y} &amp; Y \ar[u]_-{g} \\
+Y \ar[r]_-{\Delta_{Y/Z}} &amp; Y \times_Z Y
+}
+\]
+
+</p>
+<p>Par l'hypothèse \(g\) est quasi-séparé, \(\Delta_{Y/Z}\) est quasi-compact, donc \(\Gamma_f\) est
+quasi-compact par changement de base ; de même par hypothèse \(gf\) est
+quasi-compact, donc \(\mathrm{pr}_2\) l'est aussi par changement de base ; par suite
+\(f = \mathrm{pr}_2 \, \Gamma_f\) est quasi-compact comme composé de deux morphismes quasi-compacts.
+Le cas resp. de (iv) résulte aussitôt du cas précédent et de (iii), qu'il
+reste à prouver maintenant. Pour ceci on reprend le diagramme (*), en
+notant que l'hypothèse \(gf\) quasi-séparé signifie que \(\Delta_{X/Z} = u \, \Delta_{X/Y}\) est
+quasi-compact, et que la conclusion \(f\) quasi-séparé signifie que \(\Delta_{X/Y}\)
+est quasi-compact, ce qui résulte de (iv) une fois qu'on a prouvé que \(u\)
+est quasi-séparé. Or \(u\) est manifestement un monomorphisme, et on a
+en effet le résultat trivial :</p>
+<div class="thm thm-plain corollary" id="VI.1.8.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.8.1</span></div>
+  <div class="thm-body"><p>Tout monomorphisme est quasi-séparé.</p></div>
+</div>
+<p>En effet, si \(u: X \to Y\) est un monomorphisme, \(\Delta_{X/Y}\) est un
+isomorphisme donc est quasi-compact, cqfd.</p>
+<div class="thm thm-plain corollary" id="VI.1.8.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.8.2</span></div>
+  <div class="thm-body"><p>Soient \(f: X \to Y\), \(f' : X' \to Y'\) deux \(S\)-morphismes
+dans \(E\). Si \(f, f'\) sont quasi-compacts (resp. quasi-séparés, resp. cohérents),
+il en est de même de \(f \times_S f' : X \times_S X' \to Y \times_S Y'\).</p></div>
+</div>
+<p>Cela résulte de façon bien connue de la conjonction de (i) et (ii).</p>
+<h3 id="VI.1.9.1">Remarques 1.9.1</h3>
+<p>Soient \(E\) une catégorie quelconque, \(Q\) une partie de ob \(E\)
+stable par isomorphisme (la donnée de \(Q\) revient donc à celle d'une
+sous-catégorie strictement pleine de \(E\)), jouant le rôle d'objets "quasi-compacts".
+Supposons que dans \(E\) les produits fibrés soient représentables.
+Alors on peut paraphraser la définition 1.7 pour définir la notion
+de morphismes \(Q\)-quasi-compacts, \(Q\)-quasi-séparés, et \(Q\)-cohérents. Alors
+1.8 et 1.8.1 sont valables, et 1.8.2 également lorsque dans \(E\) les produits
+de deux objets sont représentables.</p>
+<h3 id="VI.1.9.2">1.9.2</h3>
+<p>Soient \(S\) un objet de \(E\), et \(f: X \to Y\) un morphisme de \(E_{/S}\). Il
+résulte aussitôt de la remarque 1.5 que pour que \(f\) soit quasi-compact
+(resp. quasi-séparé, resp. cohérent) il faut et il suffit que le morphisme
+correspondant dans \(E\) (déduit de \(f\) par le foncteur "oubli de \(S\)") le soit.
+En particulier, si \(f: X \to Y\) est un morphisme dans \(E\), prenant ci-dessus
+\(S=Y\), on voit que \(f\) est quasi-compact (resp. quasi-séparé, resp. cohérent)
+si et seulement si le morphisme structural de l'objet \((X,f)\) du topos
+induit \(E_{/Y}\), de but l'objet final dudit topos, est quasi-compact
+(resp. quasi-séparé, resp. cohérent). On dit aussi que (moyennant
+le morphisme structural \(f\)) \(X\) est quasi-compact (resp. quasi-séparé,
+resp. cohérent) au-dessus de \(Y\), locution qu'on peut interpréter
+indifféremment comme se rapportant au topos \(E\), ou au topos induit
+\(E_{/Y}\) (dont \(Y\) est considéré comme un objet final).</p>
+<h3 id="VI.1.9.3">1.9.3</h3>
+<p>Un objet \(X\) d'un topos \(E\) sera dit <u>constructible</u> s'il est cohérent
+au-dessus de l'objet final. Tout morphisme d'un objet constructible
+dans un autre est cohérent (1.8 (iv)). La sous-catégorie pleine \(E_{\mathrm{cons}}\)
+de \(E\) formée des objets constructibles de \(E\) est stable par \(\varprojlim\) finies,
+comme il résulte aussitôt de 1.8.2 et 1.8 (ii).</p>
+<h3 id="VI.1.9.4">1.9.4</h3>
+<p>Les notions 1.7 n'ont guère d'intérêt que dans les topos \(E\) qui
+admettent une famille génératrice formée d'objets quasi-compacts. Dans
+ce cas, ces notions sont "de nature locale en bas" (IV 8.5.4), comme
+on va voir maintenant.</p>
+<div class="thm thm-plain proposition" id="VI.1.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.10</span></div>
+  <div class="thm-body">
+  <p>Supposons que le topos \(E\) admette une sous-catégorie génératrice
+\(C\) formée d'objets quasi-compacts, et soit \(f : X \to Y\) un morphisme dans \(E\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Pour que \(f\) soit quasi-compact, il faut et il suffit que pour
+tout morphisme \(S \to Y\), avec \(S \in\) Ob \(C\), \(X \times_Y S\) soit quasi-compact.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Soit \(Y_i \to Y\), \(i \in I\), une famille couvrante. Pour que \(f\) soit
+quasi-compact (resp. quasi-séparé, resp. cohérent) il faut et il suffit
+que pour tout \(i \in I\), \(f_i : X_i = X \times_Y Y_i \to Y_i\) le soit.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Prouvons (i). La nécessité est triviale par définition.
+Pour la suffisance, il faut prouver que pour tout objet quasi-compact
+\(Y'\) et tout morphisme \(Y' \to Y\), \(X' = X \times_Y Y'\) est quasi-compact. Or il
+existe une famille couvrante \(S_i \to Y'\), les \(S_i\) dans Ob \(C\), et comme \(Y'\)
+est quasi-compact, on peut prendre la famille couvrante en question finie.
+Alors par hypothèse les \(X'_i = X \times_Y S_i \simeq X' \times_{Y'} S_i\) sont quasi-compacts, et
+comme ils couvrent \(X'\) (les \(S_i\) couvrant \(Y'\)), \(X'\) est quasi-compact en
+vertu de 1.3.</p>
+<p>Prouvons (ii). Il suffit de traiter le cas "quasi-compact",
+car le cas "quasi-séparé" s'en déduit par la définition 1.7, et le cas
+"cohérent" également, par conjonction des deux cas précédents. Le "il faut"
+a déjà été vu dans 1.8 (ii), il reste à voir que si les \(f_i\) sont quasi-compacts,
+alors \(f\) l'est, i.e. que pour tout \(Y'\) quasi-compact et tout morphisme
+\(Y' \to Y\), l'objet \(X' = X \times_Y Y'\) est quasi-compact. Or comme \((Y_i \to Y)\) est
+couvrante, il existe des \(S_\alpha\) au-dessus de \(Y\) couvrant \(Y'\), tels que les
+morphismes composés \(S_\alpha \to Y' \to Y\) se factorisent chacun par un \(Y_i\).
+Comme \(C\) est génératrice, on peut prendre les \(S_\alpha\) dans Ob \(C\), et comme
+\(Y'\) est quasi-compact, on peut prendre la famille couvrante finie.
+Alors les \(X' \times_{Y'} S_\alpha\) forment une famille couvrante finie de \(X'\), et on
+est réduit par 1.3 à prouver que chaque \(X' \times_{Y'} S_\alpha = X \times_Y S_\alpha\) est quasi compact.
+Or, choisissant une factorisation de \(S_\alpha \to Y\) par un \(Y_i\), l'objet
+envisagé est aussi isomorphe à \(X_i \times_{Y_i} S_\alpha\), qui est bien quasi-compact
+puisque \(X_i\) est quasi-compact sur \(Y_i\) et \(S_\alpha\) est quasi-compact.</p>
+<div class="thm thm-plain corollary" id="VI.1.11">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.11</span></div>
+  <div class="thm-body">
+  <p>Soient \(g: Y \to Z\) un morphisme dans le topos \(E\),
+\((f_i : X_i \to Y)_{i \in I}\) une famille couvrante de morphismes de but \(Y\). Alors :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Supposons \(I\) finie. Si les \(gf_i\) sont quasi-compacts, il en est
+de même de \(g\).</p></li>
+  <li><span class="item-label">(ii)</span> <p>Supposons les \(f_i\) quasi-compacts. Si les \(gf_i\) sont quasi-séparés,
+il en est de même de \(g\). Si \(I\) est fini, et si les \(gf_i\) sont cohérents, \(g\)
+est cohérent.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Le cas (i) résulte aussitôt des définitions et de 1.3,
+(sans hypothèse sur \(E\)). Pour prouver (ii), il suffit en vertu de (i)
+de traiter le cas non resp. Considérons le diagramme 1.8 (*) avec
+\(X\) remplacé par un \(X_i\). Comme la famille des \(f_i\) est couvrante, il en est
+de même de la famille des \(f_i \times_Z \mathrm{id}_Y\) qui s'en déduit par changement de base,
+donc en vertu de 1.10 (ii), pour prouver que \(\Delta_{Y/Z}\) est quasi-compacte,
+il suffit de prouver que les \(\Gamma_{f_i}\) le sont. Or \(gf_i\) étant quasi-séparé par
+hypothèse, il en est de même de \(\mathrm{pr}_2 : X_i \times_Z Y \to Y\) qui s'en déduit par
+changement de base, d'autre part \(\mathrm{pr}_2 \, \Gamma_{f_i} = f_i\) est quasi-compact par
+hypothèse. Il en est donc de même de \(\Gamma_{f_i}\) en vertu de 1.8 (iv) appliqué
+au morphisme composé de \(\mathrm{pr}_2\) et de \(\Gamma_{f_i}\), cqfd.</p>
+<div class="thm thm-plain corollary" id="VI.1.12">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.12</span></div>
+  <div class="thm-body"><p>Soient \((X_i)_{i \in I}\) une famille finie d'objets de \(E\), \(X\) la
+somme des \(X_i\), \(f_i : X_i \to Y\) des morphismes dans \(E\), et \(f: X \to Y\) le
+morphisme correspondant. Pour que \(f\) soit quasi-compact (resp. quasi-séparé,
+resp. cohérent) il faut et il suffit que les \(f_i\) le soient ; dans le
+cas "quasi-séparé", l'hypothèse "\(I\) finie" peut-être omise.</p></div>
+</div>
+<p>La suffisance de la condition est un cas particulier de 1.11,
+compte tenu que les morphismes canoniques \(X_i \to X\) forment une
+famille couvrante finie, et que ce sont des morphismes quasi-compacts,
+comme il résulte aussitôt de la définition et de 1.4. La nécessité
+résulte de la transitivité 1.8 (i), compte tenu que les \(f_i\) sont même
+cohérents (car ils sont quasi-séparés en vertu de 1.8.1).</p>
+<div class="thm thm-remark definition" id="VI.1.13">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.13</span></div>
+  <div class="thm-body"><p>Soit \(X\) un objet d'un topos \(E\). On dit que \(X\) est un
+<u>objet quasi-séparé</u> du topos \(E\) si pour tout objet \(S\) quasi-compact de \(E\),
+tout morphisme de \(S\) dans \(X\) est quasi-compact, i.e. (1.7) si pour deux
+objets quasicompacts \(S,T\) de \(E\) et des morphismes \(S \to X\), \(T \to X\), le produit
+fibré \(S \times_X T\) est toujours quasi-compact. On dit que \(X\) est un <u>objet cohérent</u>
+du topos \(E\) si \(X\) est quasi-compact et quasi-séparé.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VI.1.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.14</span></div>
+  <div class="thm-body">
+  <p>Soit \(f: X \to Y\) un morphisme dans un topos \(E\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Si \(Y\) est quasi-compact, alors \(f\) quasi-compact implique \(X\)
+quasi-compact. Si \(Y\) est quasi-séparé, alors \(X\) quasi-compact implique
+\(f\) quasi-compact. Si \(Y\) est cohérent, \(f\) quasi-compact équivaut à \(X\)
+quasi-compact.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Si \(Y\) est quasi-compact (resp. quasi-séparé, resp. cohérent)
+et si \(f\) est quasi-compact (resp. quasi-séparé, resp. cohérent) alors \(X\)
+est quasi-compact (resp. quasi-séparé, resp. cohérent).</p></li>
+  </ol>
+  </div>
+</div>
+<p>Les premières deux assertions de (i) sont contenues trivialement
+dans les définitions de morphisme quasi-compact (1.7) resp. d'objet
+quasi-séparé (1.13), la troisième résulte de la conjonction des deux
+premières. Le premier cas de (ii) n'est qu'une redite, le troisième
+résulte encore de la conjonction des deux premiers, reste à traiter
+le cas quasi-séparé. Soit donc \(S\) un objet quasi-compact de \(E\) et
+\(g:S \to X\) un morphisme, prouvons que \(g\) est quasi-compact. Comme \(Y\) est
+quasi-séparé, \(fg\) est quasi-compact, et comme \(f\) est quasi-séparé, il
+en résulte (1.8 (iv)) que \(g\) est quasi-compact, cqfd.</p>
+<div class="thm thm-plain corollary" id="VI.1.15">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.15</span></div>
+  <div class="thm-body"><p>Tout sous-objet d'un objet quasi-séparé de \(E\) est
+quasi-séparé. Soit \((X_i)_{i \in I}\) une famille d'objets de \(E\), avec \(I \in \mathcal{U}\) ;
+alors \(X = \coprod_i X_i\) est quasi-séparé (resp. cohérent) si et seulement si
+les \(X_i\) le sont.</p></div>
+</div>
+<p>La première assertion résulte de 1.14 (ii) et de 1.8.1,
+mais est également triviale sur la définition. Pour la deuxième non
+respée, comme les \(X_i \to X\) sont des monomorphismes, il reste à prouver
+le "il suffit", qui résulte facilement des définitions et de 1.3 ; le
+cas respé résulte du cas traité et de 1.4.</p>
+<div class="thm thm-plain corollary" id="VI.1.16">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.16</span></div>
+  <div class="thm-body"><p>Sous les conditions de 1.10 (ii), si les \(Y_i\) sont
+cohérents, alors \(f\) est quasi-compact si et seulement si les \(X_i = X \times_Y Y_i\)
+sont des objets quasi-compacts de \(E\).</p></div>
+</div>
+<p>En effet, en vertu du critère 1.10 (ii), il faut exprimer
+que les \(f_i : X_i \to Y_i\) sont quasi-compacts, ce qui équivaut à \(X_i\)
+quasi-compacts en vertu de 1.14 (i).</p>
+<div class="thm thm-plain corollary" id="VI.1.17">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.17</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos admettant une famille génératrice
+formée d'objets quasi-compacts, et \((g_i : Y_i \to Y)_{i \in I}\) une famille
+couvrante (resp. couvrante finie) dans \(E\), avec les \(Y_i\) cohérents. Pour
+que \(Y\) soit quasi-séparé (resp. cohérent), il faut et il suffit que
+pour tout \(i \in I\), \(g_i\) soit quasi-compact, ou encore que pour tout couple
+d'indices \(i,j \in I\), \(Y_i \times_Y Y_j\) soit un objet quasi-compact de \(E\).</p></div>
+</div>
+<p>Le cas respé résulte aussitôt du cas non respé et de 1.3.
+La nécessité de la première condition est triviale par définition,
+prouvons qu'elle est suffisante. Soit donc \(f: X \to Y\) un morphisme,
+avec \(X\) quasi-compact, prouvons que \(f\) est quasi-compact. Or comme les
+\(g_i\) sont quasi-compacts, il s'ensuit que les \(X_i = X \times_Y Y_i\) sont quasi-compacts,
+ce qui implique que \(f\) l'est en vertu de 1.16. Exprimant enfin la
+quasi-compacité des \(g_i\) à l'aide du même critère 1.16, on trouve le
+deuxième critère de 1.17. En particulier :</p>
+<div class="thm thm-plain corollary" id="VI.1.17.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.17.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) comme dans 1.17, \(X\) un objet cohérent de \(E\),
+\(\mathcal{R} \rightrightarrows X\) une relation d'équivalence dans \(X\), \(Y = X/\mathcal{R}\). Alors les conditions
+suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(Y\) est cohérent,</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(f: X \to Y\) est quasi-compact,</p></li>
+  <li><span class="item-label">(iii)</span> <p>\(\mathcal{R}\) est quasi-compact.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain corollary" id="VI.1.18">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.18</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos admettant une sous-catégorie génératrice
+\(C\) formée d'objets quasi-compacts, \(Y\) un objet de \(E\). Pour que \(Y\) soit
+quasi-séparé, il faut et il suffit que tout morphisme \(X \to Y\), avec
+\(X \in\) ob \(C\), soit quasi-compact.</p></div>
+</div>
+<p>La nécessité est triviale par définition, les \(X \in\) ob \(C\) étant
+quasi-compacts par hypothèse. Pour prouver la suffisance, soit \(Z\) un
+objet quasi-compact de \(E\), prouvons que tout morphisme \(Z' \to Y\) est
+quasi-compact. Pour ceci, il suffit en vertu de 1.10 (i) de vérifier
+que pour tout \(X \to Y\), avec \(X \in\) ob \(C\), \(Z \times_Y X\) est quasi-compact, ce qui
+résulte en effet du fait que les \(X \to Y\) sont quasi-compacts par hypothèse,
+et que \(Z\) est quasi-compact.</p>
+<div class="thm thm-plain corollary" id="VI.1.19">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.19</span></div>
+  <div class="thm-body"><p>Soient \(E\) un topos admettant une sous-catégorie
+génératrice formée d'objets quasi-compacts, \((g_i : Y_i \to Y)_{i \in I}\) une
+famille couvrante dans \(E\), avec les \(Y_i\) quasi-séparés et les \(g_i\) quasi-compacts.
+Alors \(Y\) est quasi-séparé.</p></div>
+</div>
+<p>En effet, soit \(X\) un objet quasi-compact de \(E\), montrons que
+tout morphisme \(f : X \to Y\) est quasi-compact. En vertu de 1.10 (ii)
+il suffit de prouver que les morphismes induits \(f_i : X_i = X \times_Y Y_i \to Y_i\)
+sont quasi-compacts. Or comme \(g_i\) est quasi-compact, \(X_i\) est quasi-compact
+(\(X\) l'étant), et comme \(Y_i\) est quasi-séparé, il s'ensuit bien que \(f_i\)
+est quasi-compact.</p>
+<h3 id="VI.1.20.1">Remarque 1.20.1</h3>
+<p>Le lecteur habitué à l'usage des termes "quasi-compact"
+et "quasi-séparé" en géométrie algébrique s'attendra à certaines autres
+relations entre les notions "absolues" (concernant les objets du topos \(E\))
+et les notions "relatives" (concernant des flèches de \(E\)) envisagées,
+par exemple : si \(f: X \to Y\) est un morphisme dans \(E\) tel que \(X\) soit
+quasi-séparé, alors \(f\) est quasi-séparé. De telles propriétés
+ne sont valables que moyennant des conditions de finitude restrictive
+sur le topos \(E\), plus fortes que celles envisagées dans 1.10, conditions
+que nous étudierons au numéro suivant.</p>
+<h3 id="VI.1.20.2">1.20.2</h3>
+<p>Il résulte encore de 1.5 que le fait que pour un objet \(X\) du
+topos \(E\) d'être quasi-séparé ne dépend que du topos induit \(E_{/X}\), et
+signifie que l'objet final dudit topos est quasi-séparé, i.e. que dans
+\(E_{/X}\), le produit de deux objets quasi-compacts est quasi-compact.</p>
+<h3 id="VI.1.21">1.21. Cas des sites</h3>
+<p>Soient \(C\) un \(\mathcal{U}\)-site, \(E\) le topos des \(\mathcal{U}\)-faisceaux sur \(C\), \(f\) une
+flèche de \(C\), \(X\) un objet de \(C\). On dit que \(f\) est un <u>morphisme quasi-compact</u>
+(resp. quasi-séparé) <u>du site</u> \(C\) si \(\varepsilon(f)\) est un morphisme quasi-compact
+(resp. quasi-séparé) du topos \(E\) ; et de même que \(X\) est un <u>objet
+quasi-séparé du site</u> \(C\) si \(\varepsilon(X)\) est un objet quasi-séparé du topos \(E\)
+(comparer 1.2). Lorsque \(C\) est un \(\mathcal{U}\)-topos muni de sa topologie canonique,
+alors le foncteur canonique \(\varepsilon : C \to E\) est une équivalence de
+catégories, et par suite la définition précédente est compatible avec
+les définitions antérieures 1.7 et 1.13. Notons également que la
+définition envisagée ne change pas quand on remplace l'univers \(\mathcal{U}\)
+par un autre univers \(\mathcal{V}\) tel que \(C\) soit aussi un \(\mathcal{V}\)-site, du moins
+lorsque \(C\) admet une famille topologiquement génératrice formée d'objets
+quasi-compacts. Pour le voir, on est ramené aussitôt au cas où \(\mathcal{U} \subset \mathcal{V}\),
+donc \(E\) est un \(\mathcal{V}\)-site, et à prouver que pour toute flèche \(f\) du \(\mathcal{U}\)-topos
+\(E\), \(f\) est quasi-compacte (resp. quasi-séparé) si et seulement si elle
+définit une flèche quasi-compacte dans le topos \(E'\) des \(\mathcal{V}\)-faisceaux
+sur \(E\), et de même que pour tout objet \(X\) de \(E\), \(X\) est quasi-séparé si
+et seulement si l'objet correspondant de \(E'\) est quasi-séparé. Notons
+que nous connaissons déjà (sans hypothèse sur \(E\)) l'énoncé analogue
+pour le cas d'un objet quasi-compact (1.2). Le cas "\(f\) quasi-compact"
+s'en déduit, grâce au critère 1.10 (i) appliqué successivement dans \(E\)
+et dans \(E'\), pour la même famille génératrice \((X_i)_{i \in I}\) de \(E\) formée
+d'objets quasi-compacts ; d'où également le cas "\(f\) quasi-séparé",
+qui signifie que le morphisme diagonal correspondant est quasi-compact.
+Enfin pour le cas "\(X\) quasi-séparé", on est encore ramené au cas
+"\(f\) quasi-compact", grâce au critère 1.18.</p>
+<h3 id="VI.1.22">1.22. Exemples</h3>
+<p>Reprenons l'exemple 1.6.2 de la catégorie (Sch) avec
+une topologie \(T_i\), qui est un \(\mathcal{V}\)-site pour \(\mathcal{V}\) convenable, admettant la
+sous-catégorie des schémas affines comme catégorie génératrice topologique
+formée d'objets quasi-compacts. On laisse au lecteur le soin de vérifier
+qu'une flèche \(f: X \to Y\) de ce site est quasi-compacte (resp. quasi-séparé)
+si et seulement si c'est un morphisme quasi-compact (resp. quasi-séparé)
+de schémas au sens habituel ([3] ou [4]) ; de
+même un objet du site est quasi-compact (resp. quasi-séparé) si et
+seulement si c'est un schéma quasi-compact (resp. quasi-séparé) au
+sens habituel de loc. cit. Il y a lieu de dire d'ailleurs, comme ici,
+<u>morphisme cohérent de schémas</u>, <u>schéma cohérent</u>, au lieu de "morphisme
+quasi-compact et quasi-séparé de schémas", "schéma quasi-compact et
+quasi-séparé", comme on le fait d'ailleurs dans EGA I 2ème édition.</p>
+<h3 id="VI.1.22.1">1.22.1</h3>
+<p>Pour un schéma donné \(X \in \mathcal{U}\), on peut aussi regarder le topos
+\(\mathrm{Top}(X)\) associé à l'espace topologique sous-jacent, ou le topos
+\(\mathrm{Top}(X_{\text{ét}})\) (resp. \(\mathrm{Top}(X_{\mathrm{fppf}})\)), associé au site des \(X\)-schémas étales
+(resp. localement de présentation finie) éléments de \(\mathcal{U}\), avec la topologie
+étale (resp. fppf). C'est un \(\mathcal{U}\)-topos qui admet une famille génératrice
+formée d'objets cohérents, correspondants aux objets affines du site de
+définition ;</p>
+<p>Ceci dit, l'objet final de ce topos est quasi-compact (resp. quasi-séparé,
+resp. cohérent) si et seulement si le schéma \(X\) est quasi-compact (resp.
+quasi-séparé, resp. cohérent). De même, un morphisme du site des espaces
+étalés sur \(X\) (resp. du site \(X_{\text{ét}}\) des schémas étales sur \(X\), resp. du
+site \(X_{\mathrm{fppf}}\) des schémas localement de présentation finie sur \(X\)) est
+quasi-compact (resp. quasi-séparé, resp. cohérent) si et seulement si
+c'est un morphisme de schémas qui est (au sens habituel de loc. cit.)
+quasi-compact (resp. quasi-séparé, resp. cohérent).</p>
+<div class="thm thm-plain theorem" id="VI.1.23">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.23</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un \(\mathcal{U}\)-topos, \(X\) un objet de \(E\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Pour que \(X\) soit quasi-compact, il faut et il suffit que pour
+tout système inductif filtrant \((Y_i)_{i \in I}\) de \(E\), avec \(I \in \mathcal{U}\), l'application
+naturelle
+\[
+\text{(1.23.1)} \qquad \varinjlim \mathrm{Hom}(X, Y_i) \to \mathrm{Hom}(X, \varinjlim Y_i)
+\]
+soit injective.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Supposons que \(E\) admette une sous-catégorie génératrice \(C\) formée
+d'objets quasi-compacts. Pour que \(X\) soit cohérent, il faut que pour
+toute donnée comme dans (i), l'application (1.23.1) soit bijective.</p></li>
+  </ol>
+  </div>
+</div>
+<p>(i) <u>Nécessité</u>. Supposons \(X\) quasi-compact, il faut prouver que si
+\(i \in I\) et \(f_i, g_i : X \rightrightarrows Y_i\) sont tels que les composés \(f, g\) de \(f_i\), \(g_i\) avec
+\(Y_i \to Y = \varinjlim Y_j\) sont égaux, alors il existe \(j \geq i\) tel que les composés
+\(f_j\), \(g_j\) avec \(Y_i \to Y_j\) sont déjà égaux. Or comme dans \(E\) les limites
+inductives filtrantes commutent aux limites projectives finies, et
+en particulier aux noyaux, on a
+\[
+\operatorname{Ker}(f,g) = \varinjlim_{j \geq i} \operatorname{Ker}(f_j, g_j) .
+\]
+Par hypothèse \(\operatorname{Ker}(f,g) = X\), donc \(X\) est la limite de la famille filtrante
+croissante de ses sous-objets \(\operatorname{Ker}(f_j, g_j)\), donc comme \(X\) est quasi-compact,
+il est égal à un de ces sous-objets, donc il existe \(j \geq i\) tel que \(f_j = g_j\).</p>
+<p><u>Suffisance</u>. Pour prouver que \(X\) est quasi-compact, il revient au même
+(1.5.2) de prouver que pour toute famille filtrante croissante \((X_i)_{i \in I}\)
+de sous-objets de \(X\) dont la \(\varinjlim\) est \(X\), il existe \(i \in I\) tel que \(X_i = X\).
+Or comme dans \(E\) tout monomorphisme est effectif (II 4.0), il s'ensuit que
+\[
+X_i = \operatorname{Ker}(f_i, g_i : X \rightrightarrows X \amalg_{X_i} X) .
+\]
+Soit \(Y_i = X \amalg_{X_i} X\), et considérons le système inductif formé par les \(Y_i\).
+Si \(Y\) en est la limite inductive, on a \(Y \simeq X \amalg_{\varinjlim X_i} X = X \amalg_X X = X\).
+Par suite, pour un \(i \in I\) fixé, \(f_i\), \(g_i\) donnent le même élément de \(\mathrm{Hom}(X,Y)\),
+donc par hypothèse il existe \(j \geq i\) tel que \(f_j = g_j\) i.e. \(X_j = X\), cqfd.</p>
+<p>(ii) Il reste à prouver que sous les conditions indiquées, tout
+morphisme \(X \to Y\) provient d'un morphisme \(X \to Y_i\) pour un \(i \in I\)
+convenable. Comme \(C\) engendre \(E\) et que les \(Y_i\) couvrent \(Y\), nous pouvons
+couvrir \(X\) par des objets \(X_\alpha\) de \(C\), de telle façon que chacun des composés
+\(X_\alpha \to X \to Y\) se factorise par un des \(Y_i\). Comme \(X\) est quasi-compact,
+on peut supposer la famille des \(X_\alpha\) finie, donc que les morphismes
+\(X_\alpha \to Y\) se factorisent par un \(Y_i\) fixe en des \(g_{\alpha i} : X_\alpha \to Y_i\). Comme
+\(X\) est quasi-séparé, les \(X_\alpha \times_X X_\beta\) sont quasi-compacts. D'ailleurs pour
+tout \((\alpha, \beta)\), les composés de \(\mathrm{pr}_1\) et \(\mathrm{pr}_2\) sur \(X_\alpha \times_X X_\beta\) avec \(X_\alpha\), \(X_\beta \to Y_i\)
+sont tels que leurs composés avec \(Y_i \to Y\) sont égaux :</p>
+<p>
+
+\[
+\xymatrix{
+X_\alpha \times_X X_\beta \ar@&lt;0.6ex&gt;[r] \ar@&lt;-0.6ex&gt;[r] \ar[d] &amp; X_\alpha \ar[r] \ar[dl] &amp; Y_i \ar[d] \\
+X \ar[rr] &amp; &amp; Y
+}
+\]
+
+</p>
+<p>En vertu de (i),
+il existe donc un \(j \geq i\) tel que les composés avec \(Y_i \to Y_j\) soient
+déjà égaux. Comme l'ensemble des couples \((\alpha, \beta)\) est fini, on peut prendre
+\(j\) indépendant de ce couple. Par suite les morphismes \(g_{\alpha j}\) proviennent
+par composition d'un morphisme \(g_j : X \to Y_j\), dont le composé avec \(Y_j \to Y\)
+est d'ailleurs le morphisme \(X \to Y\) donné, puisqu'il en est ainsi après
+composition avec les \(X_\alpha \to X\). Cela achève la démonstration.</p>
+<h3 id="VI.1.23.2">Remarques 1.23.2</h3>
+<p>L'hypothèse sur \(E\) dans (ii) peut être remplacée
+par une hypothèse supplémentaire <u>sur</u> \(X\), savoir que \(X\) admet un système
+fondamental de familles couvrantes par des objets quasi-compacts.</p>
+<div class="thm thm-plain corollary" id="VI.1.24">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.24</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un topos, et soit \(C\) une sous-catégorie
+strictement pleine de \(E\) formée d'objets cohérents. Utilisant le fait
+que dans \(E\) les \(\mathcal{U}\)-limites inductives filtrantes sont représentables,
+on trouve (I 8.6.1) un foncteur canonique
+\[
+\text{(1.24.1)} \qquad \mathrm{Ind}(C) \to E .
+\]
+Ce foncteur est pleinement fidèle. Si \(E\) admet une sous-catégorie
+génératrice formée d'objets cohérents, et si \(C\) est stable par facteurs
+directs, alors les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Le foncteur (1.24.1) est essentiellement surjectif, i.e. c'est
+une équivalence de catégories.</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(C\) est une sous-catégorie génératrice de \(E\), stable par limites
+inductives finies.</p></li>
+  <li><span class="item-label">(iii)</span> <p>La catégorie \(C\) est égale à la sous-catégorie pleine \(E_{\mathrm{coh}}\) de \(E\)
+formée de tous les objets cohérents de \(E\), et la condition nécessaire
+1.23 (ii) de cohérence pour un objet de \(E\) est aussi suffisante.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Soit \(E_{\mathrm{PF}}\) la sous-catégorie pleine de \(E\) définie dans I 8.7.6.
+En vertu de I 8.7.5 a), l'énoncé 1.23 (ii) équivaut à la deuxième
+inclusion de
+\[
+C \subset E_{\mathrm{coh}} \subset E_{\mathrm{PF}} ,
+\]
+et l'inclusion composée \(C \subset E_{\mathrm{PF}}\) signifie que (1.24.1) est pleinement
+fidèle. Comme par hypothèse la sous-catégorie \(E_{\mathrm{coh}}\) de \(E\) est génératrice,
+il en est a fortiori de même de \(E_{\mathrm{PF}}\) ; d'autre part dans \(E\) les limites
+projectives finies sont représentables, de sorte que nous pouvons
+appliquer I 8.7.7. La condition (iii) de 1.24 s'écrit aussi \(C = E_{\mathrm{coh}} = E_{\mathrm{PF}}\),
+et équivaut à la condition \(C = E_{\mathrm{PF}}\), qui n'est autre que la condition
+(ii bis) de loc. cit. (compte tenu que par hypothèse, \(E_{\mathrm{coh}}\) donc \(E_{\mathrm{PF}}\)
+est une sous-catégorie génératrice de \(E\)). De même la condition (ii) de
+1.24 n'est autre que la condition (iii bis) de loc. cit. Donc l'équivalence
+des conditions (i), (ii bis) et (iii bis) dans loc. cit. donne
+l'équivalence des conditions (i), (ii) et (iii) de 1.24, cqfd.</p>
+<p>La démonstration (ou plus précisément, l'invocation de I 8.7.7
+(ii bis)) fournit également la partie a) du</p>
+<div class="thm thm-plain corollary" id="VI.1.24.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.24.2</span></div>
+  <div class="thm-body">
+  <p>Soit \(E\) un topos admettant une sous-famille génératrice
+formée d'objets cohérents, et soit \(E_{\mathrm{PF}}\) la sous-catégorie strictement
+pleine des objets \(X\) de \(E\) tels que le foncteur covariant \(\mathrm{Hom}(X,-)\) qu'il
+représente commute aux limites inductives filtrantes. Alors :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Le foncteur naturel
+\[
+\mathrm{Ind}(E_{\mathrm{PF}}) \to E
+\]
+est une équivalence de catégories.</p></li>
+  <li><span class="item-label">b)</span> <p>Pour qu'un objet \(X\) de \(E\) appartienne à \(E_{\mathrm{PF}}\), il faut et il suffit
+qu'il soit isomorphe à un facteur direct (= image d'un projecteur (I, 10.6))</p></li>
+  </ol>
+  </div>
+</div>
+<p style="margin-top:-1em">du conoyau d'une double flèche \(X_1 \rightrightarrows X_0\), avec \(X_1\) et \(X_0\) cohérents.</p>
+<p><span style="margin-right:1.5em">c)</span>La sous-catégorie \(E_{\mathrm{PF}}\) de \(E\) est stable par limites inductives
+finies, et est équivalente à une petite catégorie</p>
+<p>Il reste à prouver b) et c). La première assertion de c) est
+triviale grâce à I 2.8, et implique le "il suffit" de b) grâce à 1.23 (ii).
+Pour le "il faut", on utilise 1.23 (i) qui montre que \(X\) est quasi-compact,
+d'où l'existence d'un épimorphisme \(X_0 \to X\), avec \(X_0\) cohérent, compte
+tenu du fait que \(E_{\mathrm{coh}}\) engendre \(E\) et est stable par sommes finies. Soit
+\(R = X_0 \times_X X_0\), de sorte que \(X\) s'identifie au conoyau de \(R \rightrightarrows X_0\). En
+vertu de a), on a \(R = \varinjlim R_i\), limite inductive filtrante avec les \(R_i\)
+dans \(E_{\mathrm{PF}}\), donc \(X\) est limite inductive filtrante des \(\operatorname{Coker}(R_i \rightrightarrows X_0) = X'_i\).
+D'après l'hypothèse \(X \in\) Ob \(E_{\mathrm{PF}}\), pour \(i\) assez grand le morphisme
+\(u_i : X'_i \to X\) admet une section \(v: X \to X'_i\). Soit \(w = v u_i : X'_i \to X'_i\),
+de sorte que \(w^2 = w\) et \(X \simeq \operatorname{Coker}(w, \mathrm{id}_{X'_i} : X'_i \rightrightarrows X'_i)\). Comme \(R_i\) est à
+nouveau quasi-compact, on le couvre par \(X_1 \to R_i\) avec \(X_1\) cohérent,
+d'où \(X'_i \simeq \operatorname{Coker}(X_1 \rightrightarrows X_0)\), ce qui prouve b).</p>
+<p>Enfin, comme \(E_{\mathrm{PF}} \subset E_{\mathrm{qu.cpct}}\), la dernière assertion de c)
+résulte de 1.5.3.</p>
+<div class="thm thm-plain corollary" id="VI.1.25">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.25</span></div>
+  <div class="thm-body">
+  <p>Soit \(E\) un topos tel que la sous-catégorie pleine \(C\) de
+\(E\) formée des objets cohérents soit génératrice. Considérons le foncteur
+canonique
+\[
+\varphi : \mathrm{Ind}(C) \to E .
+\]
+Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Le foncteur \(\varphi\) est essentiellement surjectif, i.e. tout objet
+de \(E\) est limite inductive filtrante d'objets cohérents.</p></li>
+  <li><span class="item-label">(i bis)</span> <p>Le foncteur \(\varphi\) est une équivalence de catégories.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Toute limite inductive finie dans \(E\) d'objets cohérents est
+un objet cohérent.</p></li>
+  <li><span class="item-label">(ii bis)</span> <p>Le conoyau dans \(E\) d'une double flèche d'objets cohérents
+est un objet cohérent.</p></li>
+  <li><span class="item-label">(iii)</span> <p>La réciproque de 1.23 (ii) est valable.</p></li>
+  </ol>
+  </div>
+</div>
+<p>C'est un cas particulier de 1.24, compte tenu que \(C\) est stable
+par sommes finies (1.4), ce qui implique l'équivalence de (ii) et de
+(ii bis), et compte tenu du</p>
+<div class="thm thm-plain lemma" id="VI.1.25.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.25.1</span></div>
+  <div class="thm-body"><p>Soit \(E\) un topos. Tout facteur direct \(X'\) d'un objet cohérent
+\(X\) de \(E\) est cohérent.</p></div>
+</div>
+<p>En effet, \(X'\) est quasi-compact comme quotient de \(X\) (1.3), et
+quasi-séparé comme sous-objet de \(X\) (1.15).</p>
+<div class="thm thm-plain corollary" id="VI.1.26">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.26</span></div>
+  <div class="thm-body"><p>Soit \(E\) un topos satisfaisant aux conditions équivalentes
+1.25. Alors, il en est de même de tout topos induit.</p></div>
+</div>
+<p>Cela résulte aussitôt du critère (ii), compte tenu de 1.20.2
+et du fait que l'existence d'une sous-catégorie génératrice de \(E\) formée
+d'objets cohérents implique manifestement la même propriété pour un topos
+induit.</p>
+<h3 id="VI.1.27">Remarque 1.27</h3>
+<p>Parmi les exemples importants de topos satisfaisant
+les conditions de 1.25, signalons les topos noethériens (2.14), et
+le topos zariskien ou étale (VII 1) d'un schéma \(X\) (cf. IX, note p.42).
+Mais même lorsque le topos \(E\) est <u>cohérent</u> (2.3) (i.e. la sous-catégorie
+pleine \(C\) des objets cohérents est génératrice et stable par limites
+projectives finies), il n'est pas toujours vrai que \(C\) soit <u>parfait</u>
+(2.9.1) i.e. satisfasse aux conditions équivalentes de 1.25 ; cf. 1.28
+ci-dessous.</p>
+<div class="thm thm-remark exercise" id="VI.1.28">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">1.28</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un topos, \(p_1, p_2 : X_1 \rightrightarrows X_0\) une double flèche
+dans \(E\). Définir une suite croissante de sous-objets \(R_n\) (\(n \geq 0\)) de \(X_0 \times X_0\)
+par la condition \(R_0 = \operatorname{Sup}(\operatorname{Im}(p_1,p_2), \operatorname{Im}(p_2,p_1))\), et
+\(R_n = \mathrm{pr}_{13}(\mathrm{pr}_{12}^{-1}(R_{n-1}), \mathrm{pr}_{23}^{-1}(R_{n-1}))\) pour tout \(n \geq 1\), où \(\mathrm{pr}_{ij}\)
+(\(1 \leq i &lt; j \leq 3\)) désignent les projections qu'on devine du produit triple
+de \(X_0\) vers le produit double.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Montrer qu'on obtient ainsi une suite croissante de sous-objets
+de \(X_0 \times X_0\), que \(R = \varinjlim R_n\) est un graphe d'équivalence (I 10.4) dans \(X_0\),
+et que le morphisme canonique
+\[
+X = \operatorname{Coker}(p_1,p_2) \to X_0/R
+\]
+est un isomorphisme.</p></li>
+  <li><span class="item-label">b)</span> <p>En conclure que si \(X_0\) est quasi-compact et \(X = \operatorname{Coker}(p_1,p_2)\) est
+quasi-séparé (donc cohérent), alors la suite des \(R_n\) est stationnaire.
+Inversement, si cette suite est stationnaire, et si on suppose \(X_0\) cohérent
+et \(X_1\) quasi-compact alors \(X\) est cohérent. (Pour ce dernier point, écrire
+\(R_n \simeq (R_{n-1}, \mathrm{pr}_2) \times_{X_0} (R_{n-1}, \mathrm{pr}_1)\) et en conclure que \(R_n\) est quasi-compact
+sur \(X_0\) pour tout \(n\), puis utiliser 1.19.)</p></li>
+  <li><span class="item-label">c)</span> <p>Construire un exemple de deux applications d'ensembles \(p_1, p_2 : X_1 \rightrightarrows X_0\),
+telles que la suite des \((R_n)\) ne soit pas stationnaire.</p></li>
+  <li><span class="item-label">d)</span> <p>Soit \(C\) une petite catégorie où les limites inductives finies et
+les limites projectives finies sont représentables, et où tout morphisme
+se factorise en un épimorphisme effectif suivi d'un monomorphisme.
+Répéter pour une double flèche \((p_1, p_2)\) de \(C\) la construction des \(R_n\).
+Munissant \(C\) de la topologie canonique, montrer que le foncteur canonique
+\(\varepsilon : C \to \widetilde{C}\) est exact, et commute par suite à la formation des \(R_n\).</p></li>
+  <li><span class="item-label">e)</span> <p>Prendre pour \(C\) une petite sous-catégorie pleine de (Ens), stable
+à isomorphisme près par limites projectives finies et limites inductives
+finies, et contenant les ensembles \(X_0, X_1\) de c). En conclure que le topos
+\(\widetilde{C}\) (qui est un topos <u>cohérent</u> (2.3), i.e. engendré par la sous-catégorie
+de ses objets cohérents, laquelle est stable par limites projectives
+finies) ne satisfait pas aux conditions équivalentes de 1.25.</p></li>
+  <li><span class="item-label">f)</span> <p>Soient \(k\) un corps, \(C\) le site fppf des schémas localement de
+présentation finie sur \(k\) (SGA 3 IV 6.3). Montrer qu'il existe un schéma
+affine réduit \(X\) sur \(k\) qui admet un automorphisme \(f\) qui n'est pas d'ordre
+fini (prendre par exemple l'espace affine \(E^2\) muni de l'automorphisme
+\(f(x)=x, f(y)=x+y\)). Montrer que si \(p_1, p_2 : X_1 \rightrightarrows X_0\) est une double flèche
+dans \(C\), telle que la double flèche correspondant dans
+(Ens) \(p_1(\overline{k}), p_2(\overline{k}) : X_1(\overline{k}) \rightrightarrows X_0(\overline{k})\) donne une suite \((R_n)\) non stationnaire,
+alors il en est de même de la double flèche de \(\widetilde{C}\) définie par \(p_1, p_2\),
+donc, si \(X_0\) est de type fini sur \(k\), alors le conoyau dans \(\widetilde{C}\) de \((p_1,p_2)\)
+n'est pas cohérent. En conclure que le conoyau dans \(\widetilde{C}\) du couple \((f, \mathrm{id}_X)\)
+n'est pas cohérent, donc que le topos \(\widetilde{C}\) ne satisfait pas aux conditions
+équivalentes de 1.25. En conclure plus généralement que si \(S\) est un schéma
+non vide, \(C\) le site fppf des schémas localement de présentation finie
+sur \(S\), alors le topos \(\widetilde{C}\) ne satisfait pas aux conditions de 1.25. (On
+fera attention que, contrairement à l'apparence, \(\widetilde{C}\) n'est donc noethérien
+(2.11) que si \(S\) est vide, comme il résulte de ce qui précède et de 2.14.)</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark definition" id="VI.1.30">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.30</span></div>
+  <div class="thm-body">
+  <p>Soit \(E\) un topos. Un objet \(X\) de \(E\) est dit un objet
+<u>prénoethérien</u><sup class="footnote-ref"><a id="VI-fn2ref" href="#VI-fn2">(∗)</a></sup> du topos \(E\) s'il satisfait aux deux conditions
+équivalentes suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Tout sous-objet de \(X\) est quasi-compact.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Toute suite croissante de sous-objets de \(X\) est stationnaire.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.1.30.1">1.30.1</h3>
+<p>L'équivalence des conditions (i) et (ii) est claire. On notera
+que ces conditions ne dépendent encore que du topos induit \(E_{/X}\), et même
+seulement de l'ensemble ordonné des ouverts de \(E_{/X}\), isomorphe à l'ensemble
+ordonné des sous-objets de \(X\). Elles sont stables par passage à un sous-objet
+de \(X\).</p>
+<h3 id="VI.1.31">1.31</h3>
+<p>On prouve comme pour 1.3 et 1.4 les faits suivants : si \((X_i \to X)\)
+est une famille couvrante finie, avec les \(X_i\) prénoethériens, alors \(X\) est
+prénoethérien ; en particulier un quotient d'un objet prénoethérien de
+\(E\) est prénoethérien. Si \((X_i)_{i \in I}\) est une famille d'objets de \(E\), alors
+leur somme \(X\) est un objet prénoethérien de \(E\) si et seulement si tous
+les \(X_i\) sauf un nombre fini sont isomorphes à \(\varnothing_E\), et tous les \(X_i\) sont
+prénoethériens.</p>
+<h3 id="VI.1.32">1.32</h3>
+<p>Evidemment un objet prénoethérien d'un topos \(E\) est quasi-compact ;
+lorsque \(E\) admet une famille génératrice formée d'objets prénoethériens,
+la réciproque est vraie (comme il résulte aussitôt de 1.31) : les objets
+prénoethériens de \(E\) sont alors ses objets quasi-compacts.</p>
+<p>Supposons que \(E\) admette une famille génératrice \((X_i)_{i \in I}\) formée
+d'objets quasi-compacts, alors les trois conditions suivantes sont
+équivalentes :</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> <p>Les \(X_i\) sont prénoethériens.</p></li>
+<li><span class="item-label">(ii)</span> <p>Tout objet quasi-compact de \(E\) est prénoethérien.</p></li>
+<li><span class="item-label">(iii)</span> <p>Tout monomorphisme dans \(E\) est quasi-compact.</p></li>
+</ol>
+<p>(On vient de voir l'équivalence de (i) et (ii), (ii) \(\Longrightarrow\) (iii) est
+trivial à partir des définitions, et (iii) \(\Longrightarrow\) (ii) sur la définition
+1.30 (i).)</p>
+<p>On notera que (iii) a comme conséquence que <u>tout morphisme
+de \(E\) est quasi-séparé</u> ; donc (1.14 (ii)) tout objet \(X\) de \(E\) au-dessus
+d'un objet quasi-séparé \(Y\) de \(E\) est lui-même quasi-séparé.</p>
+<div class="thm thm-remark example" id="VI.1.33">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">1.33</span> (Topos classifiant d'un groupe)</div>
+  <div class="thm-body">
+  <p>Soient \(G\) un groupe \(\in \mathcal{U}\),
+\(B_G\) son topos classifiant (IV 2.4) i.e. la catégorie des ensembles \(\in \mathcal{U}\)
+où \(G\) opère à gauche. Les objets connexes-non vides de \(B_G\) (IV 4.3.5) sont
+les ensembles à opérateurs qui sont non vides et sur lesquels \(G\) opère
+transitivement, et tout objet \(E\) de \(B_G\) est somme de ses composantes
+connexes, qui sont les sous-objets non vides minimaux de \(E\) (savoir
+les orbites de \(G\) dans \(E\)). Par suite \(E\) est un objet quasi-compact de \(B_G\)
+si et seulement si l'ensemble \(\pi_0(E)\) des orbites de \(G\) dans \(E\) est fini,
+et alors \(E\) est même un objet prénoethérien de \(B_G\). Ces objets (et même
+le seul objet \(G_s\), qui est connexe non-vide) forment une sous-catégorie
+génératrice de \(B_G\). Pour que l'objet final \(e\) de \(B_G\) soit quasi-séparé, i.e.
+pour que le produit de deux objets quasi-compacts de \(B_G\) soit quasi-compact,
+il faut et il suffit que le produit \(G_s \times G_s\) soit quasi-compact, ce qui
+équivaut manifestement au fait que \(G\) est fini. On en conclut, plus
+généralement, qu'un objet \(E\) de \(B_G\) est quasi-séparé si et seulement si
+les stabilisateurs de ses points sont des sous-groupes <u>finis</u> de \(G\) ; i.e.
+s'il est isomorphe à une somme d'espaces homogènes \(G/H\), avec \(H\) <u>fini</u>.)</p>
+  </div>
+</div>
+<p>En effet, en vertu de 1.15 on peut supposer dans ce critère \(E\) connexe,
+mais si \(x \in E\) a comme groupe de stabilité \(G_x\), on sait</p>
+<p>(IV 5.8) que \(B_G/E\) est équivalent au topos \(B_{G_x}\), donc son
+objet final est quasi-séparé si et seulement si \(G_x\) est fini. On conclut
+de ce critère que tout objet de \(B_G\) qui se trouve au-dessus d'un objet
+quasi-séparé est quasi-séparé, a fortiori, le produit de deux objets
+quasi-séparés de \(B_G\) est quasi-séparé. On conclut aussi que les objets
+cohérents de \(B_G\) sont les objets isomorphes à des sommes finies d'espaces
+homogènes \(G/H\), avec \(H\) fini. Comme \(G_s\) est cohérent, on voit que les objets
+cohérents de \(B_G\) forment déjà une sous-catégorie génératrice de \(B_G\).
+De plus, cette sous-catégorie est stable par produits fibrés (comme il
+résulte du fait que tout objet au-dessus d'un objet quasi-séparé est
+quasi-séparé). (Dans la terminologie 2.11 plus bas \(B_G\) est un topos
+<u>localement noethérien</u>, mais il n'est quasi-séparé que si \(G\) est fini,
+et alors \(B_G\) est même noethérien.)</p>
+<p>On voit tout de suite qu'un morphisme \(f: E' \to E\) est quasi-compact
+si et seulement si l'application induite \(\pi_0(f) : \pi_0(E') \to \pi_0(E)\) pour les
+ensembles d'orbites est propre i.e. à fibres finies ; on retrouve qu'un
+monomorphisme est quasi-compact (1.32), donc tout morphisme est quasi-séparé.
+Par suite les morphismes cohérents dans \(B_G\) sont simplement les morphismes
+quasi-compacts, qu'on vient de caractériser.</p>
+<p>Soit \(E\) un objet du topos \(B_G\). On vérifie facilement que \(E\) est une
+limite inductive filtrante d'objets cohérents de \(B_G\) si et seulement si
+les stabilisateurs des points de \(E\) sont des groupes ind-finis (i.e.
+limites inductives filtrantes de leurs sous-groupes finis). En particulier,
+si \(G\) n'est pas ind-fini (par exemple si \(G = \mathbf{Z}\)), l'objet final du topos \(B_G\)
+n'est pas limite inductive d'objets cohérents ; plus précisément, pour
+que le topos \(B_G\) satisfasse aux conditions équivalentes de 1.25, il
+faut et il suffit que son objet final soit limite inductive filtrante
+d'objets cohérents, ou encore que le groupe \(G\) soit ind-fini.</p>
+<section id="footnotes"><ol><li id="VI-fn2"><p>(∗) Par la notion plus forte d'objet <u>noethérien</u>, cf. 2.11 ci-dessous. </p> <a class="backref" href="#VI-fn2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VI-0.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

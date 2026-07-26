@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIV · 2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XIV, 2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan. Lemme 2.1 Soient A un anneau, \mathfrak{d} une algèbre de Lie sur A, et pour tout s \in \mathrm{Spec}(A), soit…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XIV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XIV-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/XIV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XIV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIV · 2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XIV, 2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan. Lemme 2.1 Soient A un anneau, \mathfrak{d} une algèbre de Lie sur A, et pour tout s \in \mathrm{Spec}(A), soit…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XIV-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIV · 2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XIV-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck avec un Appendice par J.-P. Serre"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XIV</nav>
+<main>
+<h2 id="XIV.2">2. Algèbres de Lie sur un préschéma quelconque : sections régulières et sous-algèbres de Cartan</h2>
+<div class="thm thm-plain lemme" id="XIV.2.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body">
+  <p>Soient \(A\) un anneau, \(\mathfrak{d}\) une algèbre de Lie sur \(A\), et pour tout \(s \in \mathrm{Spec}(A)\), soit \(\mathfrak{d}(s) = \mathfrak{d} \otimes_A k(s)\) l'algèbre de Lie correspondante sur le corps résiduel \(k(s)\). On suppose le \(A\)-module \(\mathfrak{d}\) de présentation finie. Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Pour tout \(s \in \mathrm{Spec}(A)\), \(\mathfrak{d}(s)\) est nilpotente.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Pour tout \(x \in \mathfrak{d}\), \(\mathrm{ad}(x)\) est nilpotent.</p></li>
+  <li><span class="item-label">(iii)</span> <p>Il existe un entier \(\mathrm{N} \geqslant 0\) tel que pour toute suite \(x_1, \ldots, x_{\mathrm{N}}\) d'éléments de \(\mathfrak{d}\), on ait
+  \[
+  \mathrm{ad}(x_1)\,\mathrm{ad}(x_2)\ldots\mathrm{ad}(x_{\mathrm{N}}) = 0.
+  \]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Lorsque \(A\) est un corps, l'équivalence de (i) et (iii) est la définition de « nilpotent », celle de (ii) et (iii) est une conséquence bien connue du théorème d'Engel (Bourbaki, <em>Groupes et algèbres de Lie</em>, Chap. I, §4, N<sup>o</sup>2). Dans le cas général, on a trivialement (iii) \(\Rightarrow\) (ii), et (ii) \(\Rightarrow\) (i) grâce au résultat précédent et au fait que (ii) est stable par passage au quotient et par localisation. Reste à prouver (i) \(\Rightarrow\) (iii). Lorsque \(A\) est artinien local d'idéal maximal \(\mathfrak{m}\), soit \(n &gt; 0\) un entier tel que \(\mathfrak{m}^n = 0\), soit \(\mathrm{N}\) un entier tel que la condition (iii) soit vérifiée pour \(\mathfrak{d}(s) = \mathfrak{d} \otimes_A A/\mathfrak{m}\), prenons \(\mathrm{N}' = n\mathrm{N}\), on voit aussitôt que cet entier satisfait à (iii). Lorsque \(A\) est noethérien, alors il existe un nombre fini d'éléments \(s_i \in \mathrm{Spec}(A)\) et d'idéaux de définition \(\mathfrak{q}_i \subset A_{s_i}\), tel que l'application naturelle
+\[
+\mathfrak{d} \longrightarrow \prod_i \mathfrak{d} \otimes_A A_i, \quad \text{où } A_i = A_{s_i}/\mathfrak{q}_i,
+\]
+soit injective ; alors en vertu de ce qui précède il existe pour tout \(i\) un entier \(\mathrm{N}_i\) satisfaisant à (iii) pour l'algèbre de Lie \(\mathfrak{d} \otimes_A A_i\), et prenant pour \(\mathrm{N}\) le plus grand des \(\mathrm{N}_i\), on satisfait à (iii) pour \(\mathfrak{d}\). Enfin, le cas général se ramène au cas noethérien par le procédé habituel expliqué dans EGA IV 8.</p>
+<div class="thm thm-remark definition" id="XIV.2.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Soient \(S\) un préschéma, \(\mathfrak{d}\) une algèbre de Lie quasi-cohérente sur \(S\), qui soit un module de présentation finie. On dit que \(\mathfrak{d}\) est <em>localement nilpotente</em> si pour tout \(s \in S\), l'algèbre de Lie \(\mathfrak{d}(s)\) sur \(k(s)\) est nilpotente. On dit que \(\mathfrak{d}\) est <em>strictement localement nilpotente</em> si elle est localement libre, et si sur tout ouvert \(U\) de \(S\) sur lequel elle est de rang constant \(r\), son polynôme de Killing se réduit à \(\mathrm{P}_{\mathfrak{d}}(t) = t^r\).</p></div>
+</div>
+<p>Bien entendu, si \(\mathfrak{d}\) est une algèbre de Lie localement libre (en tant que module) sur \(S\), on définit son <em>polynôme de Killing</em> comme un polynôme
+\[
+\mathrm{P}_{\mathfrak{d}} \in A[t], \quad \text{où } A = \Gamma(\mathrm{Sym}_{\mathscr{O}_S}(\mathfrak{d})) \simeq \Gamma(\mathrm{W}(\mathfrak{d}))
+\]
+est l'anneau des sections du faisceau structural du fibré vectoriel \(\mathrm{W}(\mathfrak{d})\) défini par \(\mathfrak{d}\).</p>
+<p>Il est évident que les deux notions qu'on vient d'introduire dans <a class="ref" href="#XIV.2.2">2.2</a> sont stables par changement de base, et de nature locale pour la topologie fpqc. Notons :</p>
+<div class="thm thm-plain proposition" id="XIV.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Si \(\mathfrak{d}\) est strictement localement nilpotente, elle est localement nilpotente. La réciproque est vraie lorsque \(\mathfrak{d}\) est localement libre, et \(S\) réduit.</p></div>
+</div>
+<p>La démonstration est immédiate.</p>
+<div class="thm thm-remark definition" id="XIV.2.4">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body">
+  <p>Soient \(S\) un préschéma, \(\mathfrak{g}\) une algèbre de Lie sur \(S\) qui soit un module localement libre de type fini. Soit \(\mathfrak{d}\) une sous-algèbre de Lie de \(\mathfrak{g}\), on dit que c'est une <em>sous-algèbre de Cartan</em> si elle satisfait aux conditions suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(\mathfrak{d}\) est un sous-module localement facteur direct (donc aussi localement libre de type fini).</p></li>
+  <li><span class="item-label">(ii)</span> <p>Pour tout \(s \in S\), \(\mathfrak{d}(s)\) est une sous-algèbre de Cartan de \(\mathfrak{g}(s)\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark definition" id="XIV.2.5">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Soient \(S\), \(\mathfrak{g}\) comme dans <a class="ref" href="#XIV.2.4">2.4</a>. Une section \(a\) de \(\mathfrak{g}\) est dite <em>quasi-régulière</em> si pour tout \(s \in S\), \(a(s) \in \mathfrak{g}(s)\) est un élément régulier de l'algèbre de Lie \(\mathfrak{g}(s)\) sur \(k(s)\). On dit que \(a\) est une <em>section régulière</em> si elle est quasi-régulière et contenue dans une sous-algèbre de Cartan de \(\mathfrak{g}\).</p></div>
+</div>
+<p>Les notions <a class="ref" href="#XIV.2.4">2.4</a> et <a class="ref" href="#XIV.2.5">2.5</a> sont encore stables par changement de base, et de nature locale pour la topologie fpqc. Seule la dernière assertion, et pour le cas de la notion « section régulière », demande une démonstration, et provient du fait que la sous-algèbre de Cartan contenant une section régulière donnée est uniquement déterminée. De façon plus précise :</p>
+<div class="thm thm-plain proposition" id="XIV.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Soient \(S\), \(\mathfrak{g}\) comme dans <a class="ref" href="#XIV.2.4">2.4</a> et soit \(a\) une section quasi-régulière de \(\mathfrak{g}\). Alors il existe au plus une sous-algèbre de Cartan de \(\mathfrak{g}\) contenant \(a\). Pour qu'il en existe une, i.e. pour que \(a\) soit une section régulière, il faut et il suffit que \(a\) satisfasse la condition suivante : \(\mathfrak{d} = \mathrm{Nil}(a,\mathfrak{g})\) est un sous-module localement facteur direct de \(\mathfrak{g}\), et \(\mathrm{ad}(a)\) induit un automorphisme de \(\mathfrak{g}/\mathfrak{d}\). Dans ce cas, \(\mathfrak{d}\) est l'unique sous-algèbre de Cartan de \(\mathfrak{g}\) contenant \(a\).</p></div>
+</div>
+<p>Supposons en effet que \(a\) soit contenue dans la sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}\). Alors \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) est bijectif en chaque fibre, donc (comme \(\mathfrak{g}/\mathfrak{d}\) est localement libre de type fini) c'est un automorphisme de \(\mathfrak{g}/\mathfrak{d}\), d'autre part en vertu de <a class="ref" href="#XIV.2.1">2.1</a> \(\mathrm{ad}(a)_{\mathfrak{d}}\) est localement nilpotent, donc \(\mathfrak{d} = \mathrm{Nil}(a,\mathfrak{g})\), ce qui prouve l'unicité de \(\mathfrak{d}\), et la nécessité du critère annoncé de régularité. Pour la suffisance, notons que l'hypothèse faite sur \(a\) implique que la formation de \(\mathrm{Nil}(a,\mathfrak{g})\) commute à l'extension de la base et en particulier au passage aux fibres, ce qui montre en particulier que les fibres \(\mathfrak{d}(s)\) de \(\mathfrak{d} = \mathrm{Nil}(a,\mathfrak{g})\) sont des sous-algèbres de Cartan des \(\mathfrak{g}(s)\) ; d'ailleurs \(\mathfrak{d}\) est une sous-algèbre de Lie de \(\mathfrak{g}\) en vertu de <a class="ref" href="#XIII.4.1">XIII 4.1</a>, donc c'est une sous-algèbre de Cartan.</p>
+<div class="thm thm-plain corollaire" id="XIV.2.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XIV.2.4">2.4</a>, soit \(\mathfrak{d}\) une sous-algèbre de Cartan de \(\mathfrak{g}\), \(a\) une section de \(\mathfrak{d}\) qui est régulière dans \(\mathfrak{g}\), \(u\) un automorphisme de \(\mathfrak{g}\). Pour que \(u\) invarie \(\mathfrak{d}\), il faut et il suffit que \(u(a)\) soit une section de \(\mathfrak{d}\).</p></div>
+</div>
+<p>En effet, alors par transport de structure \(u(a)\) est une section régulière de \(\mathfrak{g}\), contenue dans les deux sous-algèbres de Cartan \(\mathfrak{d}\) et \(u(\mathfrak{d})\), qui sont donc identiques.</p>
+<div class="thm thm-plain corollaire" id="XIV.2.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Sous les conditions de <a class="ref" href="#XIV.2.4">2.4</a>, soit \(\mathfrak{d}\) une sous-algèbre de Cartan de \(\mathfrak{g}\). Alors pour tout \(s \in S\) tel que \(k(s)\) soit infini, il existe un voisinage ouvert \(V\) de \(s\) et une section régulière \(a\) de \(\mathfrak{g}\) sur \(V\), telle que \(\mathfrak{d} = \mathrm{Nil}(a, \mathfrak{g}|_V)\) (i.e. telle que \(a\) soit une section de \(\mathfrak{d}|_V\)).</p></div>
+</div>
+<p>En effet, le fait que \(k(s)\) soit infini assure l'existence d'un élément régulier \(a_0\) de \(\mathfrak{g}(s)\) contenu dans \(\mathfrak{d}(s)\), on peut le prolonger en une section \(a\) de \(\mathfrak{d}\) sur un voisinage ouvert \(U\) de \(s\), et comme \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) induit un automorphisme de \(\mathfrak{g}(s)/\mathfrak{d}(s)\), il s'ensuit qu'à condition de restreindre \(V\), \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\) est un automorphisme, ce qui implique que \(a\) est une section quasi-régulière de \(\mathfrak{g}|_V\), qui satisfait à la condition voulue.</p>
+<p>Soit \(\mathfrak{g}\) comme dans <a class="ref" href="#XIV.2.4">2.4</a>, alors l'examen de son polynôme de Killing implique aussitôt que la fonction
+\[
+s \longmapsto \text{rang nilpotent de } \mathfrak{g}(s)
+\]
+sur \(S\) est <em>semi-continue supérieurement</em>. Nous nous intéressons surtout au cas où cette fonction est en fait continue i.e. localement constante. Voici quelques variantes de cette propriété :</p>
+<div class="thm thm-plain proposition" id="XIV.2.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body">
+  <p>Soient \(S\), \(\mathfrak{g}\) comme dans <a class="ref" href="#XIV.2.4">2.4</a>. Considérons les conditions suivantes :</p>
+  <p>\((\mathrm{C}_0)\) Le rang nilpotent des \(\mathfrak{g}(s)\) (\(s \in S\)) est une fonction localement constante de \(s\).</p>
+  <p>\((\mathrm{C}_1)\) Il existe localement pour la topologie fpqc une sous-algèbre de Cartan de \(\mathfrak{g}\).</p>
+  <p>\((\mathrm{C}'_1)\) Comme \((\mathrm{C}_1)\), en remplaçant « topologie fpqc » par « topologie étale ».</p>
+  <p>\((\mathrm{C}_2)\) La condition \((\mathrm{C}_0)\) est satisfaite, et pour tout \(S'\) sur \(S\), toute section quasi-régulière de \(\mathfrak{g}_{S'} = \mathfrak{g} \otimes_S S'\) est régulière.</p>
+  <p>\((\mathrm{C}_3)\) Tout \(s \in S\) a un voisinage ouvert \(V\) sur lequel le polynôme de Killing de \(\mathfrak{g}\) est de la forme
+  \[
+  t^r(t^{n-r} + c_1 t^{n-r-1} + \cdots + c_{n-r})
+  \]
+  où pour tout \(s \in V\), \(c_{n-r}(s) \in \mathrm{Sym}(\mathfrak{g}(s)^{\vee})\) est non nul.</p>
+  <p>Avec ces notations, on a les implications
+  \[
+  (\mathrm{C}_3) \Rightarrow (\mathrm{C}_2) \Rightarrow (\mathrm{C}'_1) \Rightarrow (\mathrm{C}_1) \Rightarrow (\mathrm{C}_0),
+  \]
+  et lorsque \(S\) est réduit, les cinq conditions envisagées sont équivalentes.</p>
+  </div>
+</div>
+<p>Notons aussi que les conditions envisagées sont manifestement stables par changement de base, et de nature locale pour la topologie fpqc.</p>
+<p>Les implications \((\mathrm{C}'_1) \Rightarrow (\mathrm{C}_1) \Rightarrow (\mathrm{C}_0)\) sont triviales, l'implication \((\mathrm{C}_0) \Rightarrow (\mathrm{C}_3)\) lorsque \(S\) est réduit immédiate. Notons d'ailleurs :</p>
+<div class="thm thm-plain corollaire" id="XIV.2.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Supposons la condition \((\mathrm{C}_0)\) satisfaite. Soit \(\mathrm{U}\) l'ensemble des éléments de \(\mathrm{W}(\mathfrak{g})\) qui sont réguliers dans leur fibre. Alors \(\mathrm{U}\) est ouvert ; en particulier, pour toute section \(a\) de \(\mathfrak{g}\) sur \(S\), l'ensemble \(\mathrm{V}\) des \(s \in S\) tels que \(a(s) \in \mathfrak{g}(s)\) soit régulier, est ouvert.</p></div>
+</div>
+<p>En effet, la première assertion résulte de la seconde (appliquée à \(\mathfrak{g}_{S'}\) pour tout changement de base \(S'\) sur \(S\)). Pour celle-ci, comme on peut supposer ici \(S\) réduit, donc \((\mathrm{C}_3)\) vérifié, il suffit d'examiner le polynôme de Killing de \(a\) dans \(\mathfrak{g}\).</p>
+<p>L'implication \((\mathrm{C}_2) \Rightarrow (\mathrm{C}'_1)\) résulte maintenant facilement de b) dans l'énoncé précis suivant :</p>
+<div class="thm thm-plain corollaire" id="XIV.2.11">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body">
+  <p>Supposons la condition \((\mathrm{C}_2)\) satisfaite. Alors :</p>
+  <p>a) Pour tout \(s \in S\) et toute sous-algèbre de Cartan \(\mathfrak{d}_0\) de \(\mathfrak{g}(s)\), telle que \(\mathfrak{d}_0\) contienne un élément régulier de \(\mathfrak{g}(s)\) (condition automatiquement vérifiée si \(k(s)\) est infini), il existe un voisinage ouvert \(V\) de \(s\), et une sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}|_V\) dont la fibre en \(s\) soit \(\mathfrak{d}_0\). Si \(S_1\) est un sous-préschéma de \(S\) contenant \(s\), et si on a déjà prolongé \(\mathfrak{d}_0\) en une sous-algèbre de Cartan \(\mathfrak{d}_1\) de \(\mathfrak{g} \otimes_S S_1\), alors on peut trouver un voisinage ouvert \(V\) de \(s\) dans \(S\) et une sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}|_V\) telle que \(\mathfrak{d} \otimes_V (S_1 \cap V)\) soit égale à \(\mathfrak{d}_1|_{(S_1 \cap V)}\).</p>
+  <p>b) Pour tout \(s \in S\) tel que \(\mathfrak{g}(s)\) contienne un élément régulier (condition automatiquement satisfaite si \(k(s)\) est infini), il existe un voisinage ouvert \(V\) de \(s\) et une sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}|_V\).</p>
+  </div>
+</div>
+<p>L'énoncé b) résulte de a) en prenant \(\mathfrak{d}_0 = \mathrm{Nil}(a_0, \mathfrak{g}(s))\), \(a_0\) étant un élément régulier de \(\mathfrak{g}(s)\). Pour prouver a), disons la deuxième formulation, on considère un élément régulier \(a_0\) de \(\mathfrak{g}(s)\) contenu dans \(\mathfrak{d}_0\), on le prolonge au voisinage de \(s\) dans \(S_1\) en une section de \(\mathfrak{d}_1\), et on prolonge cette dernière en une section de \(\mathfrak{g}\) au voisinage de \(s\). En vertu de <a class="ref" href="#XIV.2.10">2.10</a> cette section est quasi-régulière dans un voisinage ouvert \(V\) de \(s\), donc régulière en vertu de \((\mathrm{C}_2)\), donc en vertu de <a class="ref" href="#XIV.2.6">2.6</a> \(\mathfrak{d} = \mathrm{Nil}(a, \mathfrak{g}|_V)\) satisfait aux conditions voulues.</p>
+<div class="thm thm-remark remarque" id="XIV.2.12">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p>J'ignore si l'énoncé <a class="ref" href="#XIV.2.11">2.11</a> a) et b) est valable sans hypothèse d'existence de points réguliers (lorsque \(k(s)\) est fini).</p></div>
+</div>
+<p>Il reste à prouver l'implication \((\mathrm{C}_3) \Rightarrow (\mathrm{C}_2)\). Notons aussi la forme équivalente suivante de \((\mathrm{C}_3)\) :</p>
+<p>\((\mathrm{C}'_3)\) On a \((\mathrm{C}_0)\) i.e. le rang nilpotent des \(\mathfrak{g}(s)\) (\(s \in S\)) est localement constant, et sur tout ouvert \(V\) de \(S\) où ce rang est de valeur \(r\), le polynôme de Killing de \(\mathfrak{g}|_V\) est divisible par \(t^r\).</p>
+<p>Il faut montrer que cette condition implique que toute section quasi-régulière \(a\) de \(\mathfrak{g}\) est régulière. Compte tenu de <a class="ref" href="#XIV.2.6">2.6</a>, ceci est contenu dans le lemme suivant (appliqué à l'endomorphisme \(\mathrm{ad}(a)\) de \(\mathfrak{g}\)), (iv) \(\Rightarrow\) (iii) :</p>
+<div class="thm thm-plain lemme" id="XIV.2.13">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body">
+  <p>Soient \(A\) un anneau, \(M\) un \(A\)-module projectif de type fini, \(u\) un endomorphisme de \(M\). Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(M\) est somme directe de deux modules stables \(M'\), \(M''\) tels que \(u|_{M'}\) soit nilpotent, et \(u|_{M''}\) soit un automorphisme de \(M''\).</p></li>
+  <li><span class="item-label">(ii)</span> <p>Il existe un entier \(n &gt; 0\) tel que \(\mathrm{Im}\,u^n + \mathrm{Ker}\,u^n = M\).</p></li>
+  <li><span class="item-label">(iii)</span> <p>Le nil-espace \(\mathrm{Nil}(u) = \bigcup_{n&gt;0}\mathrm{Ker}\,u^n\) est facteur direct dans \(M\), et \(M = \mathrm{Nil}(u) + u(M)\).</p></li>
+  </ol>
+  <p>Ces conditions sont impliquées par la suivante, (et lui sont équivalentes lorsque \(A\) est réduit) :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(iv)</span> <p>Localement sur \(\mathrm{Spec}(A)\) (pour la topologie de Zariski) le polynôme caractéristique \(\mathrm{P}_u(t)\) de \(u\) peut se mettre sous la forme
+  \[
+  t^r(t^{n-r} + c_1 t^{n-r-1} + \cdots + c_{n-r}),
+  \]
+  où \(c_{n-r}\) est inversible.</p></li>
+  </ol>
+  </div>
+</div>
+<p>L'équivalence de (i) (ii) (iii) est immédiate et mise pour mémoire. Le fait que (i) implique (iv) lorsque \(A\) est réduit provient du fait que dans ce cas, un endomorphisme nilpotent d'un module projectif de rang \(r\) a comme polynôme caractéristique \(t^r\), tandis que en tous cas, le polynôme caractéristique d'un automorphisme d'un module projectif de type fini a comme terme constant le déterminant de \(u\) au signe près (localement sur \(\mathrm{Spec}(A)\)), donc un élément inversible de \(A\). Enfin, pour prouver (iv) \(\Rightarrow\) (i), on note que \(M\) est un module sur l'anneau de polynômes \(A[t]\), en faisant opérer \(t\) par \(u\), et l'identité bien connue
+\[
+\mathrm{P}(u) = 0
+\]
+montre que \(M\) est annulé par \(\mathrm{P}A[t]\), donc peut être considéré comme un module sur \(A[t]/\mathrm{P}A[t]\). Or écrivant \(\mathrm{P} = t^r\mathrm{Q}\), où le terme constant de \(\mathrm{Q}\) est inversible, on voit aussitôt que
+\[
+\mathrm{P}A[t] = t^r A[t] \cap \mathrm{Q}A[t],
+\]
+donc \(A[t]/\mathrm{P}A[t]\) se décompose en produit des anneaux \(A[t]/t^r A[t]\) et \(A[t]/\mathrm{Q}A[t]\), d'où une décomposition correspondante de \(M\) en somme de deux \(A[t]\)-modules i.e. en somme de deux sous-\(A\)-modules \(M'\) et \(M''\) stables par \(u\), c'est la décomposition envisagée dans (i).</p>
+<p>Cela achève la démonstration de <a class="ref" href="#XIV.2.13">2.13</a>, donc de <a class="ref" href="#XIV.2.9">2.9</a>.</p>
+<div class="thm thm-plain corollaire" id="XIV.2.14">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p>Lorsque la condition \((\mathrm{C}_3)\) de <a class="ref" href="#XIV.2.9">2.9</a> est vérifiée, les sous-algèbres de Cartan de \(\mathfrak{g}\) sont strictement nilpotentes (<a class="ref" href="#XIV.2.2">2.2</a>).</p></div>
+</div>
+<p>La démonstration est immédiate.</p>
+<div class="thm thm-remark remarque" id="XIV.2.15">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body">
+  <p>a) Signalons qu'on peut prouver une réciproque de <a class="ref" href="#XIV.2.14">2.14</a> : \((\mathrm{C}_3)\) équivaut au fait que pour tout \(S'\) sur \(S\), toute section quasi-régulière de \(\mathfrak{g}_{S'}\) soit régulière et toute sous-algèbre de Cartan de \(\mathfrak{g}_{S'}\) strictement nilpotente, ou encore toute section quasi-régulière de \(\mathfrak{g}_{S'}\) contenue dans une sous-algèbre de Cartan strictement nilpotente de \(\mathfrak{g}_{S'}\).</p>
+  <p>b) Contrairement aux autres conditions \((\mathrm{C}_0)\) à \((\mathrm{C}_2)\), la condition \((\mathrm{C}_3)\) est de « nature infinitésimale », de façon précise, lorsque \(S\) est localement noethérien, \(\mathfrak{g}\) satisfait la condition \((\mathrm{C}_3)\) si et seulement si pour tout changement de base \(S' \to S\), avec \(S'\) artinien local (si on veut, \(S'\) le spectre d'un quotient artinien d'un anneau local de \(S\)), \(\mathfrak{g}_{S'}\) satisfait la même condition. De même, <em>lorsque \((\mathrm{C}_0)\) est satisfaite</em>, la condition pour une section de \(\mathfrak{g}\) d'être régulière est de nature infinitésimale.</p>
+  <p>c) Lorsque \(\mathfrak{g}\) est l'algèbre de Lie d'un préschéma en groupes lisse de présentation finie sur \(S\), alors nous verrons que les conditions \((\mathrm{C}_0), (\mathrm{C}_1), (\mathrm{C}'_1), (\mathrm{C}_2)\) sur \(\mathfrak{g}\) sont équivalentes (<a class="ref" href="#XIV.5.2">5.2 a)</a>) ; j'ignore ce qu'il en est en général (sauf que, même pour \(S\) artinien local, \((\mathrm{C}_0)\) n'implique pas \((\mathrm{C}_1)\)). Cependant, même dans le cas où \(\mathfrak{g}\) provient d'un \(G\), et \(S\) étant artinien local, il n'est pas vrai en général que \((\mathrm{C}_2)\) implique \((\mathrm{C}_3)\), car \(\mathfrak{g}\) peut être nilpotente sans être strictement nilpotente. On obtient un exemple de ce fait en partant d'un schéma en groupes \(G\) lisse et affine sur le spectre \(S\) d'un anneau de valuation discrète, tel que l'algèbre de Lie de la fibre générale soit non nilpotente (par exemple la fibre générale soit un groupe semi-simple adjoint), et celle de la fibre spéciale étant nilpotente (par exemple, la fibre spéciale étant un groupe vectoriel) : alors pour \(n\) assez grand, l'algèbre de Lie de \(G_n = G \times_S S_n\) n'est pas strictement nilpotente, cependant elle est nilpotente.</p>
+  </div>
+</div>
+<p>Plaçons-nous toujours sous les conditions de <a class="ref" href="#XIV.2.4">2.4</a>, et soit
+\[
+\mathscr{D} : (\mathbf{Sch})^{\circ}_{/S} \longrightarrow (\mathbf{Ens})
+\]
+le foncteur défini par
+\[
+\mathscr{D}(S') = \text{ensemble des sous-algèbres de Cartan de } \mathfrak{g}_{S'}.
+\]
+Introduisons également le foncteur
+\[
+X(S') = \text{ensemble des couples } (\mathfrak{d}, a), \text{ où } \mathfrak{d} \text{ est une sous-algèbre de Cartan de } \mathfrak{g}_{S'} \text{ et } a \text{ une section de } \mathfrak{d}.
+\]
+On a donc deux projections \((\mathfrak{d}, a) \mapsto \mathfrak{d}\) et \((\mathfrak{d}, a) \mapsto a\) :
+\[
+p : X \longrightarrow \mathscr{D} \quad \text{et} \quad \psi : X \longrightarrow \mathrm{W}(\mathfrak{g}).
+\]
+Lorsque \((\mathrm{C}_0)\) est vérifiée, nous considérons aussi l'ouvert \(\mathrm{U}\) des points réguliers de \(\mathrm{W}(\mathfrak{g})\) (cf. <a class="ref" href="#XIV.2.10">2.10</a>) et la condition \((\mathrm{C}_2)\) s'exprime alors par le fait que le morphisme
+\[
+\psi^{-1}(\mathrm{U}) \longrightarrow \mathrm{U}
+\]
+induit par \(\psi\) est un <em>isomorphisme</em> (a priori, c'est un monomorphisme grâce à <a class="ref" href="#XIV.2.6">2.6</a>). Noter qu'il est trivial que le morphisme \(p : X \to \mathscr{D}\) est représentable par une projection de fibrés vectoriels, (i.e. pour tout \(S\)-morphisme \(S' \to \mathscr{D}\), correspondant à une sous-algèbre de Cartan \(\mathfrak{d}\) de \(\mathfrak{g}_{S'}\), \(X \times_{\mathscr{D}} S'\) est représentable par un fibré vectoriel sur \(S'\), savoir \(\mathrm{W}(\mathfrak{d})\)) ; donc si \(\mathscr{D}\) est représentable, il en est de même de \(X\). Or on a :</p>
+<div class="thm thm-plain theoreme" id="XIV.2.16">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body">
+  <p>Soient \(S\) un préschéma, \(\mathfrak{g}\) une algèbre de Lie sur \(S\) qui est un \(\mathscr{O}_S\)-module localement libre de type fini, supposons la condition \((\mathrm{C}_0)\) de <a class="ref" href="#XIV.2.9">2.9</a> satisfaite.</p>
+  <p>a) Le foncteur \(\mathscr{D}\) des sous-algèbres de Cartan de \(\mathfrak{g}\) défini ci-dessus est représentable par un préschéma quasi-projectif de présentation finie sur \(S\). Il en est de même du foncteur \(X\) défini ci-dessus.</p>
+  <p>b) Lorsque la condition \((\mathrm{C}_2)\) de <a class="ref" href="#XIV.2.9">2.9</a> est vérifiée, \(\mathscr{D}\) et \(X\) sont lisses sur \(S\), et le morphisme \(\psi^{-1}(\mathrm{U}) \to \mathrm{U}\) induit par \(\psi\) est un isomorphisme.</p>
+  <p>c) Supposant toujours la condition \((\mathrm{C}_2)\) vérifiée, soient \(s \in S\), \(\mathfrak{d}_0\) une sous-algèbre de Cartan de \(\mathfrak{g}(s)\), correspondant à un point \(d\) de \(\mathscr{D}\) rationnel sur \(k(s)\). Supposons que \(\mathfrak{d}_0\) contienne un point régulier de \(\mathfrak{g}(s)\) (condition automatiquement vérifiée si \(k(s)\) est infini). Soit \(r\) le rang infinitésimal de \(\mathfrak{g}(s)\), \(n\) son rang sur \(k(s)\), alors il existe un voisinage ouvert \(V\) de \(d\) dans \(\mathscr{D}\) qui est \(S\)-isomorphe à un ouvert \(V'\) de \(S[t_1,\ldots,t_{n-r}]\).</p>
+  </div>
+</div>
+<p><em>Démonstration.</em> On peut supposer que \(\mathfrak{g}\) est de rang constant \(n\), et de rang nilpotent constant \(r\). Les assertions faites sur \(X\) dans a) et b) résultent aussitôt des assertions faites sur \(\mathscr{D}\) et du fait que \(X\) est un fibré vectoriel sur \(\mathscr{D}\) défini par un module localement libre, et sont mises uniquement pour mémoire.</p>
+<p>a) Le foncteur \(\mathscr{D}\) est un sous-foncteur du foncteur \(\mathrm{Grass}_{n-r}(\mathfrak{g})\) dont la valeur en \(S'\) est l'ensemble des modules quotient localement libres de rang \(n-r\) de \(\mathfrak{g}_{S'}\), et il est bien connu que ce dernier foncteur est représentable par un préschéma projectif et lisse sur \(S\) (cf. par exemple Séminaire Cartan 1960/61, Exp. 12, N<sup>os</sup> 2 et 3 (dont les constructions se transposent telles quelles au cas des préschémas))<sup class="footnote-ref"><a id="XIV-fn2ref" href="#XIV-fn2">2</a></sup><sup class="footnote-ref"><a id="XIV-fn3ref" href="#XIV-fn3">3</a></sup>. On est donc ramené à un problème relatif, savoir le suivant : étant donné un module quotient localement libre de rang \(n-r\) de \(\mathfrak{g}\), ou ce qui revient au même, un sous-module \(\mathfrak{d}\) localement facteur direct de rang \(r\), représenter le foncteur suivant : \(F(S') = \varnothing\) si \(\mathfrak{d}_{S'}\) n'est pas une sous-algèbre de Cartan de \(\mathfrak{g}_{S'}\), \(F(S') = \{\varnothing\}\) dans le cas contraire. En fait, nous allons voir que \(F\) est représentable par un <em>sous-préschéma</em> de présentation finie de \(S\) (ce qui montrera que \(\mathscr{D} \to \mathrm{Grass}\) est représentable par une immersion de présentation finie, et achèvera de prouver a)). On commence par exprimer la condition que \(\mathfrak{d}_{S'}\) soit une sous-algèbre de Lie de \(\mathfrak{g}_{S'}\), on voit tout de suite que cela s'exprime par le fait que \(S' \to S\) se factorise par un certain sous-préschéma fermé \(S_1\) de \(S\), de présentation finie sur \(S\) (dont les équations locales sur \(S\) s'écrivent immédiatement à l'aide d'une base de \(\mathfrak{g}\) adaptée au sous-module \(\mathfrak{d}\)). On peut donc supposer qu'on a déjà \(S = S_1\). On doit exprimer ensuite que \(\mathfrak{d}_{S'}\) contient localement pour fpqc une section quasi-régulière de \(\mathfrak{g}_{S'}\), et pour ceci on considère \(V = \mathrm{W}(\mathfrak{d}) \cap \mathrm{U}\), où \(\mathrm{U}\) est l'ouvert des points réguliers de \(\mathrm{W}(\mathfrak{g})\) (<a class="ref" href="#XIV.2.10">2.10</a>) ; alors le morphisme structural \(V \to S\) étant lisse et quasi-compact, son image \(S_1\) est une partie ouverte de \(S\) et le morphisme d'immersion \(S_1 \to S\) est quasi-compact i.e. de présentation finie. La condition envisagée sur \(S'\) s'exprime alors en disant que \(S' \to S\) se factorise par \(S_1\). Donc on est ramené au cas de \(S = S_1\), et utilisant la théorie de la descente, au cas où \(\mathfrak{d}\) admet une section \(a\) qui est une section quasi-régulière de \(\mathfrak{g}\). Il faut enfin exprimer que la section \(a_{S'}\) de \(\mathfrak{g}_{S'}\) déduite de \(a\) satisfait à \(\mathrm{ad}(a_{S'})_{\mathfrak{g}_{S'}/\mathfrak{d}_{S'}}\) bijectif, ce qui revient encore à dire que \(S' \to S\) se factorise à travers un certain sous-préschéma ouvert de présentation finie de \(S\), savoir \(S_{\mathrm{D}}\), où \(\mathrm{D}\) est le déterminant de \(\mathrm{ad}(a)_{\mathfrak{g}/\mathfrak{d}}\). Mais alors on voit tout de suite que \(\mathfrak{d}|_{S_{\mathrm{D}}}\) est une sous-algèbre de Cartan de \(\mathfrak{g}|_{S_{\mathrm{D}}}\), donc \(S_{\mathrm{D}}\) représente le foncteur \(F\), ce qui prouve a).</p>
+<p>b) Est immédiat grâce à <a class="ref" href="#XIV.2.11">2.11</a> a) et <a class="ref" href="#XI.1.5">XI 1.5</a>. Bien entendu b) est également une conséquence de l'énoncé plus précis c).</p>
+<p>c) Soit \(a_0\) un point régulier de \(\mathfrak{g}(s)\), contenu dans \(\mathfrak{d}_0\), prolongeons-le en une section \(a\) de \(\mathfrak{g}\), sur un voisinage ouvert \(V\) de \(s\) ; on peut évidemment supposer \(V = S\). D'autre part soit \(M_0\) un supplémentaire de l'espace vectoriel \(\mathfrak{d}_0\) dans \(\mathfrak{g}(s)\), alors dans un voisinage ouvert \(V\) de \(S\) il existe un sous-module \(M\) de \(\mathfrak{g}\), facteur direct de \(\mathfrak{g}|_V\), tel que \(M(s) = M_0\), et on peut supposer encore \(V = S\). Soit maintenant \(V\) le sous-foncteur de \(\mathscr{D}\) tel que \(V(S')\) soit l'ensemble des sous-algèbres de Cartan \(\mathfrak{d}'\) de \(\mathfrak{g}_{S'}\) qui satisfont aux deux conditions suivantes :</p>
+<p>1°) \(\mathfrak{d}'\) supplémentaire de \(M_{S'}\), et</p>
+<p>2°) l'unique section de \((a_{S'} + M_{S'}) \cap \mathfrak{d}'\) soit une section régulière de \(\mathfrak{g}_{S'}\).</p>
+<p>La condition 1°) correspond à un ouvert \(V_1\) de \(\mathscr{D}\) (induit par l'ouvert de \(\mathrm{Grass}_{n-r}(\mathfrak{g})\) défini par la même condition 1°)) ; la conjonction 1°) et 2°) correspond à un ouvert de \(V_1\) en vertu de <a class="ref" href="#XIV.2.10">2.10</a> et \((\mathrm{C}_2)\). Donc \(V\) est représenté par un sous-préschéma ouvert \(V\) de \(\mathscr{D}\), contenant évidemment \(d\).</p>
+<p>Soit d'autre part \(V'\) le sous-foncteur de \(\mathrm{W}(M)\) défini par
+\[
+V'(S') = \text{ensemble des sections } u' \text{ de } M_{S'} \text{ telles que :}
+\]</p>
+<p>(i) \(a_{S'} + u'\) soit une section régulière de \(\mathfrak{g}_{S'}\), et</p>
+<p>(ii) l'unique sous-algèbre de Cartan \(\mathfrak{d}'\) de \(\mathfrak{g}_{S'}\) qui contient \(a_{S'} + u'\) soit un supplémentaire de \(M_{S'}\).</p>
+<p>Alors la condition (i) correspond à un sous-préschéma ouvert \(V'_1\) de \(\mathrm{W}(M)\), savoir l'image inverse de l'ouvert \(\mathrm{U}\) des points réguliers de \(\mathrm{W}(\mathfrak{g})\) (cf. <a class="ref" href="#XIV.2.10">2.10</a>) par le morphisme de translation \(m \mapsto a + m\). La conjonction de (i) et (ii) correspond à un ouvert \(V'\) de \(V'_1\), savoir l'image inverse de \(V\) par le morphisme évident \(V'_1 \to \mathscr{D}\) (associant à \(u'\) l'unique sous-algèbre de Cartan \(\mathfrak{d}'\) de \(\mathfrak{g}_{S'}\) qui contient \(a_{S'} + u'\)). La restriction de ce dernier morphisme à \(V'\) est un morphisme
+\[
+V' \longrightarrow V,
+\]
+qui est évidemment un isomorphisme. Cela démontre c).</p>
+<div class="thm thm-plain corollaire" id="XIV.2.17">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.17</span></div>
+  <div class="thm-body"><p>Soit \(\mathfrak{g}\) une algèbre de Lie de dimension finie sur un corps \(k\). Alors le schéma \(\mathscr{D}\) des sous-algèbres de Cartan de \(\mathfrak{g}\) (<a class="ref" href="#XIV.2.16">2.16</a> a)) est quasi-projectif, lisse et irréductible. Lorsque \(\mathfrak{g}\) contient un élément régulier (par exemple lorsque \(k\) est infini) \(\mathscr{D}\) est une variété rationnelle i.e. son corps de fonctions est une extension pure de \(k\).</p></div>
+</div>
+<p>Le fait que \(\mathscr{D}\) soit irréductible provient du fait qu'on a un morphisme surjectif \(\psi^{-1}(\mathrm{U}) \to \mathscr{D}\), et \(\psi^{-1}(\mathrm{U})\) est irréductible, étant isomorphe à l'ouvert \(\mathrm{U}\) de \(\mathrm{W}(\mathfrak{g})\). L'assertion sur le corps des fonctions est une conséquence immédiate de c).</p>
+<div class="thm thm-remark remarque" id="XIV.2.18">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">2.18</span></div>
+  <div class="thm-body"><p>J'ignore si cette conclusion reste vraie si \(k\) est fini, sans supposer que \(\mathfrak{g}\) contienne un point régulier, comparer <a class="ref" href="#XIV.2.12">2.12</a>. On peut prouver qu'il en est ainsi lorsque \(\mathfrak{g}\) est l'algèbre de Lie d'un groupe algébrique \(G\) lisse sur \(k\), du moins lorsque \(G/\text{radical}\) est un groupe semi-simple « <em>adjoint</em> », en utilisant un résultat de Chevalley signalé plus bas (cf. Appendice). Il est plausible que ce résultat reste valable sans restriction sur \(G\) ; il suffirait pour ceci que le résultat cité de Chevalley soit prouvé pour tout groupe algébrique semi-simple (non nécessairement adjoint).</p></div>
+</div>
+<section id="footnotes"><ol><li id="XIV-fn2">cf. aussi EGA I, 2<sup>ème</sup> édition (à paraître chez North Holland Publishing Cie). <a class="backref" href="#XIV-fn2ref">↩</a></li><li id="XIV-fn3">N.D.E. : Voir §I.<a class="ref" href="#XIV.1.3">1.3</a> de M. Demazure et P. Gabriel, <em>Groupes algébriques</em>, Masson (1970). <a class="backref" href="#XIV-fn3ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XIV-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XIV-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XIV-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIII · 2. Théorème de densité et théorie des points réguliers de G — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé XIII, 2. Théorème de densité et théorie des points réguliers de G. Nous allons appliquer les constructions et notations du N° précédent dans le cas où G est un groupe algébrique connexe lisse sur k, où \mathrm{V}…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/XIII-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/XIII-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/XIII-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/XIII-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIII · 2. Théorème de densité et théorie des points réguliers de G — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé XIII, 2. Théorème de densité et théorie des points réguliers de G. Nous allons appliquer les constructions et notations du N° précédent dans le cas où G est un groupe algébrique connexe lisse sur k, où \mathrm{V}…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/XIII-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIII · 2. Théorème de densité et théorie des points réguliers de G — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/XIII-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé XIII</nav>
+<main>
+<h2 id="XIII.2">2. Théorème de densité et théorie des points réguliers de G</h2>
+<p>Nous allons appliquer les constructions et notations du N° précédent dans le cas où G est un groupe algébrique connexe lisse sur \(k\), où \(\mathrm{V} = \mathrm{G}\) sur lequel G opère par automorphismes intérieurs, et où W est un sous-groupe algébrique connexe lisse H de G. Nous désignerons par \(\mathfrak{g}\) l'algèbre de Lie de G, par \(\mathfrak{h}\) celle de H, par N le normalisateur de H dans G, par \(\mathfrak{n}\) l'algèbre de Lie de N. Si \(a \in \mathrm{G}(k)\), nous désignerons encore comme au N° 1 par \(\mathrm{M}_a\) le symétrique de son transporteur dans H, de sorte que si \(a \in \mathrm{H}(k)\), on a \(\mathrm{N} \subset \mathrm{M}_a\) ; dans ce cas, on désigne par \(\mathfrak{m}_a\) l'espace tangent de Zariski de \(\mathrm{M}_a\) en l'élément neutre \(e\) de G. Notons que
+\[
+\mathfrak{h} \subset \mathfrak{n} \subset \mathfrak{m}_a \subset \mathfrak{g} \qquad \text{pour } a \in \mathrm{H}(k).
+\]
+Nous aurons à utiliser le</p>
+<div class="thm thm-plain lemme" id="XIII.2.0">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.0</span></div>
+  <div class="thm-body"><p>Pour qu'on ait \(\mathrm{H} = \mathrm{N}^0\), il faut et suffit que l'on ait \((\mathfrak{g}/\mathfrak{h})^{\mathrm{H}} = 0\) (où le premier membre désigne le sous-espace des invariants sous l'opération de H déduite de la représentation adjointe). Lorsque cette condition est satisfaite, N est lisse et on a \(\dim \mathrm{X} = \dim \mathrm{G}\). En tous cas, \(\dim \mathrm{X} \leqslant \dim \mathrm{G}\), et cette inégalité est une égalité si et seulement si H est d'indice fini dans N.</p></div>
+</div>
+<p>En effet, on a vu (<a class="ref" href="#II.5.2.3">II 5.2.3</a> (i)) que \(\mathfrak{n}\) est égal à l'image inverse de \((\mathfrak{g}/\mathfrak{h})^{\mathrm{H}}\) par le morphisme \(\mathfrak{g} \to \mathfrak{g}/\mathfrak{h}\), donc \((\mathfrak{g}/\mathfrak{h})^{\mathrm{H}} = 0\) équivaut à \(\mathfrak{h} = \mathfrak{n}\), ce qui équivaut aussi (H étant un sous-groupe algébrique lisse connexe du groupe algébrique N) à \(\mathrm{H} = \mathrm{N}^0\) (cf. VI.2). Cela implique évidemment que N est lisse. D'autre part, on a
+\[
+\dim \mathrm{X} = (\dim \mathrm{G} - \dim \mathrm{N}) + \dim \mathrm{H} = \dim \mathrm{G} - (\dim \mathrm{N} - \dim \mathrm{H}),
+\]
+donc on a
+\[
+\dim \mathrm{X} \leqslant \dim \mathrm{G},
+\]
+l'égalité étant atteinte si et seulement si \(\dim \mathrm{H} = \dim \mathrm{N}\), i.e. si et seulement si H est d'indice fini dans N. Ceci est le cas en particulier si \(\mathrm{H} = \mathrm{N}^0\), ce qui achève la démonstration de 2.0.</p>
+<div class="thm thm-plain theoreme" id="XIII.2.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.1</span></div>
+  <div class="thm-body"><p>Soient G un groupe algébrique lisse connexe sur le corps algébriquement clos \(k\), H un sous-groupe algébrique connexe et lisse, N son normalisateur, \(\mathfrak{g}, \mathfrak{h}, \mathfrak{n}\) les algèbres de Lie, \(\mathrm{X} = \mathrm{G}\times^{\mathrm{N}}\mathrm{H}\) le schéma (fibré sur \(\mathrm{G}/\mathrm{N}\) de fibre type H) introduit au N° 1, \(\psi : \mathrm{X} \to \mathrm{G}\) le morphisme canonique (dont l'image est aussi l'image de \(\varphi : \mathrm{G}\times\mathrm{H} \to \mathrm{G}\) défini par \(\varphi(g,h) = \mathrm{int}(g)h = ghg^{-1}\)). Les conditions suivantes sont toutes équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>H contient un sous-groupe de Cartan (<a class="ref" href="#XII.1">XII 1</a>) C de G.</p></li>
+  <li><span class="item-label">(i bis)</span> <p>H a même rang réductif et même rang nilpotent (<a class="ref" href="#XII.1">XII 1</a>) que G.</p></li>
+  <li><span class="item-label">(ii)</span> <p>H contient un tore maximal T de G, et \((\mathfrak{g}/\mathfrak{h})^{\mathrm{T}} = 0\).</p></li>
+  <li><span class="item-label">(iii)</span> <p>L'ensemble des conjugués de H contenant un tore maximal donné est fini non vide, et H est d'indice fini dans son normalisateur.</p></li>
+  <li><span class="item-label">(iv)</span> <p>Il existe \(a \in \mathrm{H}(k)\) qui n'est contenu que dans un nombre fini de conjugués de H (ou seulement tel que \(\psi^{-1}(a)\) ait un point isolé), et H est d'indice fini dans son normalisateur.</p></li>
+  <li><span class="item-label">(iv bis)</span> <p>Le morphisme \(\psi : \mathrm{X} \to \mathrm{G}\) est génériquement quasi-fini (i.e. il existe un ouvert dense de X sur lequel \(\psi\) est quasi-fini), et H est d'indice fini dans son normalisateur.</p></li>
+  <li><span class="item-label">(v)</span> <p>Il existe un ouvert dense U dans G tel que pour tout \(x \in \mathrm{U}(k)\), l'ensemble des conjugués de H contenant \(x\) soit fini non vide, i.e. \(\psi : \mathrm{X} \to \mathrm{G}\) est dominant et génériquement quasi-fini.</p></li>
+  <li><span class="item-label">(vi)</span> <p>Il existe un ouvert dense U de G tel que tout \(x \in \mathrm{U}(k)\) soit contenu dans un conjugué de H, i.e. \(\psi : \mathrm{X} \to \mathrm{G}\) est dominant.</p></li>
+  <li><span class="item-label">(vii)</span> <p>Il existe \(a \in \mathrm{H}(k)\) tel que le sous-espace de \(\mathfrak{g}/\mathfrak{h}\) des points fixes de \(\mathrm{ad}_{\mathfrak{g}/\mathfrak{h}}(a)\) soit nul.</p></li>
+  </ol>
+  <p>De plus, ces conditions impliquent que H est son propre normalisateur connexe i.e. N est lisse et \(\dim \mathrm{H} = \dim \mathrm{N}\), et que \(\psi : \mathrm{X} \to \mathrm{G}\) est génériquement étale.</p></div>
+</div>
+<p><em>Démonstration.</em> D'après 2.0, on a \(\dim \mathrm{X} \leqslant \dim \mathrm{G}\), avec égalité si et seulement si \(\dim \mathrm{H} = \dim \mathrm{N}\), i.e. H d'indice fini dans N. De l'inégalité \(\dim \mathrm{X} \leqslant \dim \mathrm{G}\) résulte que \(\psi\) est dominant si et seulement si il est dominant et génériquement quasi-fini, ou encore si et seulement si \(\psi\) est génériquement quasi-fini et \(\dim \mathrm{X} = \dim \mathrm{G}\). Comme cette dernière égalité signifie aussi, d'après 2.0, que H est d'indice fini dans N, on a prouvé l'équivalence de (vi), (v), (iv bis). L'équivalence de (iv) et (iv bis) est immédiate.</p>
+<p>L'équivalence de (i) et (i bis) est immédiate sur les définitions, et laissée au lecteur. D'autre part, si H contient un sous-groupe de Cartan C de G, il contient le tore maximal T de C, qui est un tore maximal de G. Comme C est le centralisateur de T, son algèbre de Lie \(\mathfrak{c}\) est donnée par
+\[
+\mathfrak{c} = \mathfrak{g}^{\mathrm{T}}
+\]
+(<a class="ref" href="#II.5.2.3">II, 5.2.3</a> (ii)). Donc comme \(\mathrm{H} \supset \mathrm{C}\), d'où \(\mathfrak{h} \supset \mathfrak{c}\), il s'ensuit que \(\mathfrak{h} \subset \mathfrak{g}^{\mathrm{T}}\), ce qui équivaut grâce à <a class="ref" href="#I.4.7.3">I, 4.7.3</a> à la relation
+\[
+(x) \qquad (\mathfrak{g}/\mathfrak{h})^{\mathrm{T}} = 0.
+\]
+Inversement, supposons que H contienne le tore maximal T et que la relation précédente soit valable, i.e. que l'on ait \(\mathfrak{h} \supset \mathfrak{n}\), je dis que H contient le centralisateur C de T (ce qui établira (i) \(\Leftrightarrow\) (ii)). Cela résulte du</p>
+<div class="thm thm-plain lemme" id="XIII.2.1.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.1.1</span></div>
+  <div class="thm-body"><p>Soient G un groupe algébrique lisse sur le corps \(k\), T un sous-groupe de type multiplicatif de G, C son centralisateur connexe (égal au centralisateur de T si G est connexe et T un tore, (<a class="ref" href="#XII.6.6">XII 6.6</a> b))), H un sous-groupe lisse de G contenant T. Pour que H contienne C, il faut et il suffit que son algèbre de Lie \(\mathfrak{h}\) contienne celle \(\mathfrak{c}\) de C.</p></div>
+</div>
+<p>En effet, on sait (<a class="ref" href="#XI.2.4">XI 2.4</a>) que \(\mathrm{Centr}_{\mathrm{G}}(\mathrm{T})\) est lisse sur \(k\), donc C est lisse sur \(k\), de même \(\mathrm{Centr}_{\mathrm{H}}(\mathrm{T})\) est lisse sur \(k\), or \(\mathrm{Centr}_{\mathrm{H}}(\mathrm{T}) = \mathrm{Centr}_{\mathrm{G}}(\mathrm{T}) \cap \mathrm{H}\) a \(\mathfrak{h}\cap\mathfrak{c}\) comme algèbre de Lie, donc l'hypothèse implique que le sous-groupe lisse \(\mathrm{Centr}_{\mathrm{H}}(\mathrm{T})\) du groupe lisse \(\mathrm{Centr}_{\mathrm{G}}(\mathrm{T})\) a même algèbre de Lie, donc il contient la composante connexe C de ce dernier, donc H contient C. C.Q.F.D.</p>
+<p>Prouvons l'équivalence de (i) et (iii), ce qui revient à prouver que si H contient le tore maximal T de G, alors la condition \(\mathrm{H} \supset \mathrm{C}\) (qui équivaut aussi à (x) ci-dessus, comme on vient de voir), équivaut au fait que H est d'indice fini dans son normalisateur et que l'ensemble des conjugués de H contenant T est fini. Si H contient C donc si on a (x), alors a fortiori
+\[
+(xx) \qquad (\mathfrak{g}/\mathfrak{h})^{\mathrm{H}} = 0,
+\]
+or on sait que \(\mathfrak{n}\) est l'image inverse du premier membre de la relation précédente par l'homomorphisme canonique \(\mathfrak{g} \to \mathfrak{g}/\mathfrak{h}\) (<a class="ref" href="#II.5.2.3">II 5.2.3</a> (i)), donc la relation précédente signifie aussi en vertu de 2.0 que \(\mathrm{H} = \mathrm{N}^0\), a fortiori H est d'indice fini dans son normalisateur. Considérons maintenant le diagramme de sous-groupes
+\[
+\xymatrix{
+\mathrm{T} \ar[r] &amp; \mathrm{N}(\mathrm{T})\cap \mathrm{H} \ar[r] \ar[d] &amp; \mathrm{H} \ar[d] \\
+&amp; \mathrm{N}(\mathrm{T})\cap \mathrm{N}(\mathrm{H}) \ar[r] \ar[d] &amp; \mathrm{N}(\mathrm{H}) \\
+&amp; \mathrm{N}(\mathrm{T}) &amp;
+}
+\]
+Utilisant le théorème de conjugaison des tores maximaux dans H (<a class="ref" href="#XII.6.6">XII 6.6</a> a)), on voit que tout conjugué de H contenant T est conjugué de H par un élément de \(\mathrm{N}(\mathrm{T})(k)\), donc que l'ensemble des conjugués de H contenant T est en correspondance biunivoque avec l'ensemble des points de \(\mathrm{N}(\mathrm{T})/\mathrm{N}(\mathrm{T})\cap\mathrm{N}(\mathrm{H})\) à coefficients dans \(k\), or comme \(\mathrm{H} \supset \mathrm{C}\) on a \(\mathrm{N}(\mathrm{T}) \cap \mathrm{H} \supset \mathrm{C}\) donc l'ensemble précédent est un quotient de \((\mathrm{N}(\mathrm{T})/\mathrm{C})(k)\) qui est un ensemble fini, donc est fini. Cela prouve que (i) \(\Rightarrow\) (iii). Inversement, supposons (iii) i.e. \(\mathrm{N}(\mathrm{T})/\mathrm{N}(\mathrm{T})\cap\mathrm{N}(\mathrm{H})\) fini et \(\mathrm{N}(\mathrm{H})/\mathrm{H}\) fini. Utilisant encore le théorème de conjugaison dans H, on voit encore que l'homomorphisme
+\[
+\mathrm{N}(\mathrm{T}) \cap \mathrm{N}(\mathrm{H})/\mathrm{N}(\mathrm{T}) \cap \mathrm{H} \longrightarrow \mathrm{N}(\mathrm{H})/\mathrm{H}
+\]
+induit par le diagramme précédent est bijectif sur les points à valeurs dans \(k\), (en fait, c'est un isomorphisme), donc comme le second est fini, il en est de même du premier, donc \(\mathrm{N}(\mathrm{T}) \cap \mathrm{H}\) est d'indice fini dans \(\mathrm{N}(\mathrm{T})\), donc contient \(\mathrm{C} = \mathrm{N}(\mathrm{T})^0\), donc \(\mathrm{H} \supset \mathrm{C}\). Ainsi, (i), (i bis), (ii), (iii) sont des conditions équivalentes.</p>
+<p>Prouvons que (ii)\(\Rightarrow\) (vii). On voit aussitôt que les conditions (ii) et (vii) sont chacune invariante par une extension \(k \to k'\) du corps de base, avec \(k'\) algébriquement clos, ce qui nous permet de supposer que \(k\) est de degré de transcendance infini sur son sous-corps premier. Alors il est bien connu (et on vérifie immédiatement) qu'il existe un élément \(a\) de \(\mathrm{T}(\mathrm{K})\) tel que le sous-groupe de \(\mathrm{T}(\mathrm{K})\) qu'il engendre soit dense dans T pour la topologie de Zariski. On en conclut aisément \((\mathfrak{g}/\mathfrak{h})^{\mathrm{T}} = (\mathfrak{g}/\mathfrak{h})^{\mathrm{ad}(a)}\), et comme par hypothèse le premier membre est nul, on en conclut (vii).</p>
+<p>Prouvons (vii) \(\Rightarrow\) (vi). Cette implication est contenue dans le résultat suivant, qui précise 2.1 :</p>
+<div class="thm thm-plain corollaire" id="XIII.2.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>Soient G un groupe algébrique lisse sur un corps \(k\), H un sous-groupe algébrique lisse, N son normalisateur dans G, \(\varphi : \mathrm{G}\times\mathrm{H} \to \mathrm{G}\) le morphisme défini par \(\varphi(g,h) = \mathrm{ad}(g)h = ghg^{-1}\), \(\psi : \mathrm{X} = \mathrm{G}\times^{\mathrm{N}}\mathrm{H} \to \mathrm{G}\) le morphisme déduit de \(\varphi\) par passage au quotient (cf. N° 1), \(a \in \mathrm{H}(k)\). Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(\varphi\) est lisse en \((e,a)\).</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(\psi\) est étale en \((\overline{e},a)\), et N est lisse sur \(k\).</p></li>
+  <li><span class="item-label">(iii)</span> <p>\((\mathfrak{g}/\mathfrak{h})^{\mathrm{ad}(a)} = 0\) (où \(\mathfrak{g}, \mathfrak{h}\) sont les algèbres de Lie de G, H).</p></li>
+  </ol>
+  <p>Ces conditions impliquent \(\mathrm{H}^0 = \mathrm{N}^0\).</p></div>
+</div>
+<p>On sait que la lissité de \(\varphi\) (qui est un morphisme de \(k\)-préschémas lisses) en un point rationnel sur \(k\) est équivalente à la surjectivité de l'application tangente en ce point. Or un calcul immédiat montre que cette application tangente s'écrit (moyennant les identifications habituelles des espaces tangents aux points de G et de H à l'algèbre de Lie de G et de H)
+\[
+d\varphi(\xi,\eta) = (\mathrm{id} - \mathrm{ad}(a))\cdot\xi + \eta,
+\]
+considérée comme application de \(\mathfrak{g}\times\mathfrak{h}\) dans \(\mathfrak{g}\). La surjectivité équivaut donc à la surjectivité de \((\mathrm{id}-\mathrm{ad}(a))\) dans \(\mathfrak{g}/\mathfrak{h}\), i.e. à (iii). Or (iii) implique a fortiori \((\mathfrak{g}/\mathfrak{h})^{\mathrm{H}} = 0\), i.e. (cf. 2.0, où l'hypothèse de connexité du début du N° est inutile) \(\mathrm{H}^0 = \mathrm{N}^0\). On en tire que N est lisse, et \(\dim \mathrm{H} = \dim \mathrm{N}\), d'où \(\dim \mathrm{X} = \dim \mathrm{G}\). Or comme \(q : \mathrm{G}\times\mathrm{H} \to \mathrm{X}\) est plat et \(\psi = \varphi\circ q\) lisse en \((e,a)\), il s'ensuit que \(\psi\) est lisse en \(q(e,a) = (\overline{e},a)\), donc étale en ce point par raison de dimensions. Donc on a prouvé (i) \(\Leftrightarrow\) (iii) \(\Rightarrow\) (ii), d'autre part (ii) \(\Rightarrow\) (i), car la lissité de N implique celle de \(q\). C.Q.F.D.</p>
+<p>Prouvons enfin (vi) \(\Rightarrow\) (i), ce qui, avec les implications déjà établies, prouvera le théorème. Supposons d'abord G <em>affine</em>. Soit U un ouvert non vide de G tel que \(x \in \mathrm{U}(k)\) implique que \(x\) est contenu dans un conjugué de H. Soit C un sous-groupe de Cartan de G. Utilisant l'implication (i) \(\Rightarrow\) (iv) pour C au lieu de H (c'est le « théorème de densité » de Borel), il s'ensuit que l'on peut trouver un conjugué de C qui rencontre U, donc on peut supposer que \(\mathrm{U} \cap \mathrm{C} \neq \emptyset\), i.e. qu'il existe un ouvert V non vide dans C tel que pour tout \(x \in \mathrm{V}(k)\), \(x\) soit contenu dans un conjugué de H. Écrivons C comme produit
+\[
+\mathrm{C} = \mathrm{T}\cdot\mathrm{C}_u
+\]
+où T est le tore maximal de C (qui est un tore maximal de G) et \(\mathrm{C}_u\) la partie unipotente de C, T étant dans le centre de C (<em>BIBLE</em> 6 th. 2). Nous pouvons encore supposer que \(k\) est de degré de transcendance infini sur son sous-corps premier, ce qui nous permet de trouver un élément \(t\) de \(\mathrm{T}(k)\) qui soit élément de la projection de V sur T (qui est un ouvert non vide de T) i.e. \(t\cdot\mathrm{C}_u \cap \mathrm{V} \neq \emptyset\), et tel que \(t\) « engendre » T. Comme tout sous-groupe algébrique de G qui contient un produit \(t\cdot u\) (\(t \in \mathrm{T}(k), u \in \mathrm{C}_u(k)\)) contient les deux facteurs (<em>BIBLE</em> 4 th. 3), il s'ensuit, avec le choix précédent de \(t\), et prenant \(t\cdot u \in \mathrm{V}(k)\), qu'il existe un conjugué de H qui contient \(t\), donc T. Donc on peut déjà supposer que l'on a
+\[
+\mathrm{T} \subset \mathrm{H}.
+\]
+Si W est l'ouvert de \(\mathrm{C}_u\) image inverse de V par \(u \mapsto t\cdot u\), on voit donc que pour tout élément \(x\) de \((\mathrm{T}\cdot\mathrm{W})(k)\), il existe un conjugué de H qui contient T et \(x\). Comme nous avons déjà remarqué, un tel conjugué est de la forme \(\mathrm{int}(g)\cdot\mathrm{H}\), où \(g \in \mathrm{N}(\mathrm{T})(k)\). Considérons alors le morphisme
+\[
+f : \mathrm{N}(\mathrm{T}) \times \mathrm{H} \longrightarrow \mathrm{G}
+\]
+défini par \(f(g,h) = \mathrm{int}(g)\cdot h = ghg^{-1}\), alors l'image de \(f\) contient \(\mathrm{T}\cdot\mathrm{W}\), donc comme \(\mathrm{N}(\mathrm{T})\) est réunion finie de translatés \(\mathrm{C}\cdot g_i\) (où \(g_i \in \mathrm{N}(\mathrm{T})(k)\)) puisque C est d'indice fini dans \(\mathrm{N}(\mathrm{T})\), il s'ensuit qu'il existe un ouvert dense \(\mathrm{V}'\) de \(\mathrm{C} = \mathrm{T}\cdot\mathrm{C}_u\) qui est contenu dans l'image de \((\mathrm{C}\cdot g_i)\times\mathrm{H}\) par \(f\). Quitte à remplacer H par \(\mathrm{int}(g_i)\cdot\mathrm{H}\) on peut supposer \(g_i = e\), i.e. \(f(\mathrm{C}\times\mathrm{H}) \supset \mathrm{V}'\). Donc pour tout \(u \in \mathrm{V}'(k)\), il existe \(v \in \mathrm{C}(k)\) et \(h \in \mathrm{H}(k)\) tel que
+\[
+v^{-1}hv = u \qquad \text{d'où} \qquad vuv^{-1} \in \mathrm{H}(k),
+\]
+d'où, posant \(\mathrm{C}' = \mathrm{C}\cap\mathrm{H} = \mathrm{Centr}_{\mathrm{H}}(\mathrm{T})\), \(vuv^{-1} \in \mathrm{C}'\) d'où \(\mathrm{int}(v)\cdot\mathrm{C}' \to u\). Cela prouve que la réunion des conjugués de \(\mathrm{C}'\) dans C (par des éléments de \(\mathrm{C}(k)\)) est dense, ce qui implique (comme on l'a vu pour le cas du couple \((\mathrm{G},\mathrm{H})\) au lieu de \((\mathrm{C},\mathrm{C}')\)) que \(\mathrm{C}'\) est d'indice fini dans son normalisateur dans C. En vertu de <em>BIBLE</em> 7 lemme du N° 1, il s'ensuit que \(\mathrm{C}' = \mathrm{C}\), donc \(\mathrm{C} = \mathrm{H}\), ce qui prouve (vi) \(\Rightarrow\) (i) lorsque G est affine.</p>
+<p>Dans le cas général, nous procédons par récurrence sur \(n = \dim \mathrm{G}\), l'assertion étant triviale si \(n = 0\). Soit Z le centre de G, et distinguons deux cas :</p>
+<p>1°) \(\dim \mathrm{Z}\cap\mathrm{H} &gt; 0\), alors posant \(\mathrm{G}' = \mathrm{G}/\mathrm{Z}\cap\mathrm{H}\), on a \(\dim \mathrm{G}' &lt; n\), d'autre part l'hypothèse (vi) sur H implique la même condition pour l'image \(\mathrm{H}'\) de H dans \(\mathrm{G}'\), donc \(\mathrm{H}'\) contient un sous-groupe de Cartan \(\mathrm{C}'\) de \(\mathrm{G}'\), donc H contient l'image inverse C de \(\mathrm{C}'\), qui est un sous-groupe de Cartan en vertu de <a class="ref" href="#XII.6.6">XII 6.6</a> e).</p>
+<p>2°) \(\dim \mathrm{Z}\cap\mathrm{H} = 0\), donc le morphisme canonique \(\mathrm{H} \to \mathrm{G}/\mathrm{Z}\) est un morphisme fini, et comme \(\mathrm{G}/\mathrm{Z}\) est affine en vertu de <a class="ref" href="#XII.6.1">XII 6.1</a>, il s'ensuit que H est <em>affine</em>, donc tout homomorphisme de H dans une variété abélienne est nul (et même tout morphisme de préschémas de H dans une variété abélienne est nul) : cela résulte du fait qu'un groupe algébrique affine lisse connexe sur un corps algébriquement clos est une variété rationnelle, ou simplement qu'il est réunion de ses sous-groupes de Borel (<em>BIBLE</em> 6 th. 5 b)), or il résulte très facilement des théorèmes de structure, <em>BIBLE</em> 6.2 et 6.3 qu'un groupe affine lisse connexe résoluble est une variété rationnelle. Utilisons maintenant le théorème de structure de Chevalley pour G, suivant lequel G est extension d'une variété abélienne A par un groupe affine lisse. Alors l'image de H dans A est nulle, H étant affine, d'autre part elle est identique à A, car la réunion de ses conjugués dans A doit être dense. Donc \(\mathrm{A} = 0\), donc G est affine, et on est ramené au cas déjà traité. Cela achève la démonstration de 2.1.</p>
+<div class="thm thm-plain corollaire" id="XIII.2.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Supposons réalisées les conditions équivalentes de 2.1.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(k(\mathrm{X})\) (resp. \(k(\mathrm{G})\)) le corps des fonctions rationnelles de X (resp. G), alors \(k(\mathrm{X})\) est une extension finie séparable de \(k(\mathrm{G})\). Désignons par \(d\) son degré.</p></li>
+  <li><span class="item-label">b)</span> <p>Soit T un tore maximal de G contenu dans H (qui existe par la forme 2.1 (ii)), soit C le sous-groupe de Cartan de G correspondant. Alors \(\mathrm{C} \subset \mathrm{H}\). D'autre part, \(\mathrm{Norm}_{\mathrm{G}}(\mathrm{T})\) est un sous-groupe lisse de G et \(\mathrm{Norm}_{\mathrm{G}}(\mathrm{T})\cap\mathrm{Norm}_{\mathrm{G}}(\mathrm{H}) = \mathrm{Norm}_{\mathrm{Norm}_{\mathrm{G}}(\mathrm{H})}(\mathrm{T})\) en est un sous-groupe lisse d'indice fini égal à \(d\) (défini dans a)). Le nombre des conjugués de H contenant un tore maximal ou un sous-groupe de Cartan donné est égal à \(d\).</p></li>
+  <li><span class="item-label">c)</span> <p>Soit U le plus grand ouvert de G tel que \(\psi : \mathrm{X} \to \mathrm{G}\) induise un morphisme \(\psi^{-1}(\mathrm{U}) \to \mathrm{U}\) qui soit fini et étale. Alors U est un ouvert dense et pour \(g \in \mathrm{G}(k)\), on a \(g \in \mathrm{U}(k)\) si et seulement si il existe exactement \(d\) conjugués de H contenant \(g\), ou encore si et seulement si il existe au moins \(d\) conjugués distincts \(\mathrm{H}_i\) de H contenant \(g\) tels que pour tout \(i\), \((\mathfrak{g}/\mathfrak{h}_i)^{\mathrm{ad}(g)} = 0\) (où \(\mathfrak{h}_i = \mathrm{Lie}(\mathrm{H}_i)\)).</p></li>
+  </ol></div>
+</div>
+<p>L'assertion a) provient du fait que \(\psi\) est génériquement étale (qui a été énoncé à la fin de 2.1) ; cela implique aussi que l'ouvert U introduit dans c) est non vide i.e. dense, et les deux caractérisations énoncées pour les éléments de \(\mathrm{U}(k)\), (compte tenu que \(\psi\) est séparé, X intègre et G intègre normal, SGA 1, I 10.11, et du fait que \((\mathfrak{g}/\mathfrak{h}_i)^{\mathrm{ad}(g)} = 0\) signifie que \(\psi\) est étale en le point \(x_i\) de \(\psi^{-1}(g)\) correspondant à \(\mathrm{H}_i\)). Si H contient le tore maximal T de G, alors les centralisateurs de T dans H et G ont même dimension, et sont lisses et connexes (<a class="ref" href="#XII.6.6">XII 6.6</a> b)), donc sont égaux, ce qui prouve que \(\mathrm{C} \subset \mathrm{H}\). D'ailleurs on sait que le normalisateur de T dans un groupe lisse qui le contient est lisse (XI, 2.4 bis), donc \(\mathrm{Norm}_{\mathrm{G}}(\mathrm{T})\) et \(\mathrm{Norm}_{\mathrm{Norm}_{\mathrm{G}}(\mathrm{H})}(\mathrm{T})\) sont lisses (N.B. on a signalé que \(\mathrm{N} = \mathrm{Norm}_{\mathrm{G}}(\mathrm{H})\) est lisse, à la fin de l'énoncé 2.1), d'ailleurs \(\mathrm{Norm}_{\mathrm{N}}(\mathrm{T})\) contient C qui est d'indice fini dans \(\mathrm{N}(\mathrm{T})\), donc il est d'indice fini dans \(\mathrm{N}(\mathrm{T})\). Utilisant le théorème de conjugaison pour les tores maximaux de H, on voit que l'indice en question est égal au nombre des conjugués de H qui contiennent T, ou ce qui revient au même, qui contiennent C. Or comme la réunion des conjugués de C dans G est dense (en vertu de 2.1 (i) \(\Rightarrow\) (vi) appliqué à C au lieu de H), et l'ouvert U défini dans c) évidemment stable par automorphismes intérieurs, on voit que \(\mathrm{C}\cap\mathrm{U} \neq \emptyset\). Procédant comme dans la démonstration de l'implication (vi) \(\Rightarrow\) (i) de 2.1, on en conclut que (quitte à faire un changement de corps de base inoffensif) il existe un \(g \in (\mathrm{C}\cap\mathrm{U})(k)\) tel que tout conjugué de H qui contient \(g\) contienne T, et par suite aussi C. Donc les conjugués de H contenant C sont ceux contenant \(g\), et comme \(g \in \mathrm{U}(k)\), leur nombre est égal à \(d\), ce qui achève d'établir b). On notera que nous avons établi en fait que l'ensemble des conjugués de H contenant T est un ensemble homogène sous le groupe des points rationnels de
+\[
+\mathrm{W}_{\mathrm{G}}(\mathrm{T}) = \mathrm{Norm}_{\mathrm{G}}(\mathrm{T})/\mathrm{Centr}_{\mathrm{G}}(\mathrm{T}),
+\]
+ce qui prouve en particulier que
+\[
+d \leqslant \text{ordre du groupe de Weyl de G}.
+\]</p>
+<div class="thm thm-plain corollaire" id="XIII.2.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>Avec les notations de 2.1, les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(\psi : \mathrm{X} \to \mathrm{G}\) est un morphisme birationnel.</p></li>
+  <li><span class="item-label">(ii)</span> <p>Il y a un conjugué et un seul de H contenant un sous-groupe de Cartan donné de G.</p></li>
+  <li><span class="item-label">(iii)</span> <p>H contient un sous-groupe de Cartan C de G, et \(\mathrm{Norm}_{\mathrm{G}}(\mathrm{H}) \supset \mathrm{Norm}_{\mathrm{G}}(\mathrm{C})\).</p></li>
+  <li><span class="item-label">(iv)</span> <p>Il existe un ouvert non vide V de G tel que \(g \in \mathrm{V}(k)\) implique que \(g\) est contenu dans exactement un conjugué de H.</p></li>
+  </ol>
+  <p>C'est clair grâce à 2.1 et 2.3.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XIII.2.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Supposons réalisées les conditions de 2.4 et soit \(g \in \mathrm{G}(k)\). Les conditions suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>\(g \in \mathrm{U}(k)\), où U est défini dans 2.3 c), i.e. \(g\) est contenu dans un conjugué et un seul de H.</p></li>
+  <li><span class="item-label">(ii)</span> <p>L'ensemble des conjugués de H contenant \(g\) est fini non vide.</p></li>
+  <li><span class="item-label">(iii)</span> <p>Le schéma \(\psi^{-1}(g)\) « des conjugués de H contenant \(g\) » contient un point isolé.</p></li>
+  <li><span class="item-label">(iv)</span> <p>Il existe un conjugué \(\mathrm{H}'\) de H contenant \(g\), et on a \((\mathfrak{g}/\mathfrak{h}')^{\mathrm{ad}(g)} = 0\), où \(\mathfrak{h}' = \mathrm{Lie}(\mathrm{H}')\).</p></li>
+  </ol>
+  <p>Enfin, U est aussi le plus grand ouvert de G tel que \(\psi\) induise un isomorphisme \(\psi^{-1}(\mathrm{U}) \xrightarrow{\ \sim\ } \mathrm{U}\).</p></div>
+</div>
+<p>L'équivalence de (i) (ii) (iii) ainsi que la dernière assertion résultent du « Main Theorem »<sup class="footnote-ref"><a id="XIII-fn3ref" href="#XIII-fn3">3</a></sup> appliqué au morphisme birationnel \(\psi : \mathrm{X} \to \mathrm{G}\), compte tenu que G est normal. L'équivalence de ces conditions avec (iv) résulte aussitôt de la dernière assertion de 2.1 caractérisant l'ensemble des éléments de X en lesquels \(\psi\) est étale.</p>
+<div class="thm thm-plain theoreme" id="XIII.2.6">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>Soient G un groupe algébrique lisse connexe sur un corps algébriquement clos \(k\), C un sous-groupe de Cartan, associé à un tore maximal T, \(\mathrm{N} = \mathrm{Norm}_{\mathrm{G}}(\mathrm{C}) = \mathrm{Norm}_{\mathrm{G}}(\mathrm{T})\) (cf. <a class="ref" href="#XII.8.4">XII 8.4</a>), soit \(\mathrm{X} = \mathrm{G}\times^{\mathrm{N}}\mathrm{C}\), où N opère sur le facteur gauche G par translations à droite, et sur le facteur droit C par automorphismes intérieurs, \(\psi : \mathrm{X} \to \mathrm{G}\) le morphisme canonique.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Le morphisme \(\psi\) est birationnel.</p></li>
+  <li><span class="item-label">b)</span> <p>Soit U le plus grand ouvert de G tel que \(\psi\) induise un isomorphisme \(\psi^{-1}(\mathrm{U}) \xrightarrow{\ \sim\ } \mathrm{U}\) (cf. 2.5). Soit
+  \[
+  \rho = \rho_{\nu}(\mathrm{G}) = \dim \mathrm{C}
+  \]
+  le rang nilpotent de G. Alors pour tout \(g \in \mathrm{G}(k)\), la multiplicité de la valeur propre 1 dans \(\mathrm{ad}(g)\) opérant sur \(\mathfrak{g}\) est au moins égale à \(\rho\), et pour qu'elle soit égale à \(\rho\), il faut et il suffit que l'on ait \(g \in \mathrm{U}(k)\).</p></li>
+  </ol></div>
+</div>
+<p><em>Démonstration.</em> Comme la condition 2.1 (i) est vérifiée, ou peut appliquer 2.4 (iii) \(\Rightarrow\) (i), qui établit (a). Dans <em>BIBLE</em> 7 (dans le cas où G est affine) les points de \(\mathrm{U}(k)\) sont appelés les points <em>réguliers</em> de \(\mathrm{G}(k)\), et nous suivrons cette terminologie en appelant U l'ouvert des points réguliers de G. (N.B. La démonstration donnée dans <em>BIBLE</em> du fait que l'ensemble en question est lui-même ouvert est incorrecte, mais nous l'avons obtenu dans le présent exposé sous des conditions plus générales).</p>
+<p>Prouvons b), et pour ceci, introduisons pour tout \(g \in \mathrm{G}(k)\) le polynôme caractéristique
+\[
+\mathrm{P}(\mathrm{ad}(g),t) = t^n + c_1(g)t^{n-1} + \cdots + c_n(g);
+\]
+on voit aussitôt (remplaçant \(k\) par une algèbre quelconque sur \(k\)) que les \(c_i(g)\) proviennent de sections bien déterminées
+\[
+c_i \in \Gamma(\mathrm{G}, \mathscr{O}_{\mathrm{G}}).
+\]
+Lorsque \(g \in \mathrm{G}(k)\) est un élément contenu dans un sous-groupe de Cartan, (par exemple un élément régulier), que nous pouvons supposer être C, alors par 2.5 (iv) on voit que l'on a \((\mathfrak{g}/\mathfrak{c})^{\mathrm{ad}(g)} = 0\) si et seulement si \(g\) est régulier (où \(\mathfrak{c}\) désigne l'algèbre de Lie de C) ; d'autre part comme C est nilpotent on voit tout de suite que \(\mathrm{ad}_{\mathfrak{c}}(g)\) n'a que la seule valeur propre 1, ce qui prouve que la multiplicité de la valeur propre 1 dans \(\mathrm{ad}_{\mathfrak{g}}(g)\) est \(\geqslant \rho\), et égale exactement à \(\dim \mathrm{C} = \rho\) si et seulement si \(g\) est régulier. En particulier, le polynôme ci-dessus est divisible par \((t-1)^{\rho}\). Comme la relation de divisibilité par \((t-1)^{\rho}\) s'exprime par des relations linéaires (à coefficients entiers) entre les coefficients du polynôme, et que ces relations sont satisfaites pour \(g \in \mathrm{U}(k)\), U étant un ouvert dense, il s'ensuit (G étant réduit) qu'elles le sont pour tout \(g\), en fait on a une relation
+\[
+(\dagger) \qquad t^n + c_1t^{n-1} + c_0 = (t-1)^{\rho}(t^{n-\rho} + b_1t^{n-\rho-1} + \cdots + b_{n-\rho})
+\]
+dans l'anneau des polynômes sur \(\Gamma(\mathrm{G}, \mathscr{O}_{\mathrm{G}})\) ; en particulier pour tout \(g \in \mathrm{G}(\mathrm{K})\), \(\mathrm{ad}(g)\) a la valeur propre 1 avec la multiplicité \(\rho\) au moins. De plus, on a vu qu'on a égalité si \(g\) est régulier, prouvons la réciproque. Pour ceci, supposons d'abord G affine, et écrivons \(g\) comme produit
+\[
+g = g_sg_u
+\]
+de sa partie semi-simple par sa partie unipotente (<em>BIBLE</em> 4 N° 4), alors
+\[
+\mathrm{ad}(g) = \mathrm{ad}(g_s)\,\mathrm{ad}(g_u)
+\]
+est la décomposition analogue de \(\mathrm{ad}(g)\) (<em>loc. cit.</em> cor au th. 3), et par suite \(\mathrm{ad}(g)\) et \(\mathrm{ad}(g_s)\) ont mêmes valeurs propres (comptées avec leurs multiplicités), en particulier la valeur propre 1 intervient avec la même multiplicité dans \(\mathrm{ad}(g)\) et dans \(\mathrm{ad}(g_s)\).</p>
+<p>D'autre part, en vertu de <em>BIBLE</em> 7 th. 2 cor. 1, \(g\) est régulier si et seulement si \(g_s\) l'est. Donc pour prouver b), on peut supposer \(g = g_s\) i.e. \(g\) semi-simple, donc contenu dans un tore maximal en vertu de <em>BIBLE</em> 6 th. 5 c), et a fortiori dans un sous-groupe de Cartan, cas qui a déjà été traité. Cela prouve b) dans le cas G affine. Dans le cas général, soit \(\mathrm{Z} = \mathrm{Centr}(\mathrm{G})_{\text{réd}}\), alors en vertu de <a class="ref" href="#XII.6.6">XII 6.6</a> e) les sous-groupes de Cartan de G sont les images inverses de ceux de \(\mathrm{G}' = \mathrm{G}/\mathrm{Z}\), donc \(g\) est régulier dans G si et seulement si son image \(g'\) dans \(\mathrm{G}'\) est régulier dans \(\mathrm{G}'\). D'autre part, comme Z est lisse, l'algèbre de Lie \(\mathfrak{g}'\) de \(\mathrm{G}'\) n'est autre que \(\mathfrak{g}/\mathfrak{z}\), où \(\mathfrak{z} = \mathrm{Lie}(\mathrm{Z})\), et \(\mathrm{ad}(g')\) n'est autre que \(\mathrm{ad}(g)_{\mathfrak{g}/\mathfrak{z}}\), donc la multiplicité de la valeur propre 1 dans \(\mathrm{ad}(g)\) est égale à \(d = \dim \mathrm{Z}\) plus la multiplicité de la valeur propre 1 dans \(\mathrm{ad}(g')\), d'où résulte aussitôt que le premier est égal au rang nilpotent de G si et seulement si le deuxième est égal au rang nilpotent de \(\mathrm{G}'\). Ainsi on est ramené au cas de \(\mathrm{G}'\), or \(\mathrm{G}'\) étant affine en vertu de <a class="ref" href="#XII.6.1">XII 6.1</a>, ce cas a déjà été traité. Cela achève la démonstration de 2.6.</p>
+<div class="thm thm-plain corollaire" id="XIII.2.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Avec les notations de la démonstration qui précède<sup class="footnote-ref"><a id="XIII-fn4ref" href="#XIII-fn4">4</a></sup>, soit
+  \[
+  b = 1 + b_1 + \cdots + b_{n-\rho} \in \Gamma(\mathrm{G}, \mathscr{O}_{\mathrm{G}}).
+  \]
+  Alors l'ouvert des points réguliers de G est donné par
+  \[
+  \mathrm{U} = \mathrm{G}_b
+  \]
+  (ensemble des points de G en lesquels \(b\) est inversible), en particulier U est un ouvert affine si G est affine.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XIII.2.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Soit H un sous-groupe algébrique lisse et connexe de G contenant un sous-groupe de Cartan de G.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit C un sous-groupe algébrique de H. Pour que C soit un sous-groupe de Cartan de H, il faut et suffit que ce soit un sous-groupe de Cartan de G.</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(g \in \mathrm{G}(k)\), et soit \(d\) l'entier introduit dans 2.3. Pour que \(g\) soit un point régulier de G, il faut et il suffit qu'il existe exactement \(d\) conjugués \(\mathrm{H}_i\) de H contenant \(g\), et que pour chaque \(i\), \(g\) soit un élément régulier de \(\mathrm{H}_i\), ou encore qu'il y ait au plus \(d\) conjugués de H contenant \(g\), et que \(g\) soit régulier dans l'un d'eux. S'il en est ainsi, et si C est l'unique sous-groupe de Cartan de G contenant \(g\), alors les conjugués de H contenant \(g\) sont les conjugués de H contenant C.</p></li>
+  <li><span class="item-label">c)</span> <p>Soit \(g \in \mathrm{H}(k)\), pour que \(g\) soit régulier dans G, il faut et suffit qu'il soit régulier dans H, et qu'on ait
+  \[
+  (\mathfrak{g}/\mathfrak{h})^{\mathrm{ad}(g)} = 0.
+  \]</p></li>
+  </ol></div>
+</div>
+<p>Prouvons a). Sous l'une et l'autre hypothèse sur C, l'unique tore maximal T de C est un tore maximal de H et de G, (H ayant même rang réductif que G), donc comme \(\mathrm{Centr}_{\mathrm{H}}(\mathrm{T}) \subset \mathrm{Centr}_{\mathrm{G}}(\mathrm{T})\) sont des groupes lisses connexes de même dimension, ils sont égaux, donc il revient au même de dire que C est égal à l'un ou à l'autre de ces deux groupes, ce qui prouve a).</p>
+<p>Prouvons b). Supposons d'abord \(g\) régulier pour G, soit C l'unique sous-groupe de Cartan de G contenant \(g\), alors en vertu de 2.3. b) il existe exactement \(d\) conjugués \(\mathrm{H}_i\) de H contenant C. Comme \((\mathfrak{g}/\mathfrak{c})^{\mathrm{ad}(g)} = 0\) i.e. \(\mathrm{ad}(g)\) n'a pas de valeur propre \(+1\) dans \(\mathfrak{g}/\mathfrak{c}\), on a a fortiori \((\mathfrak{g}/\mathfrak{h}_i)^{\mathrm{ad}(g)} = 0\), donc en vertu de 2.3 c) il y a exactement \(d\) conjugués de H contenant \(g\), savoir les \(\mathrm{H}_i\). Pour un tel \(\mathrm{H}_i\), un sous-groupe de Cartan de \(\mathrm{H}_i\) contenant \(g\) est un sous-groupe de Cartan de G contenant \(g\) en vertu de a), donc égal à C, ce qui prouve que \(g\) est régulier dans \(\mathrm{H}_i\).</p>
+<p>Inversement, supposons qu'il existe au plus \(d\) conjugués \(\mathrm{H}_i\) de H contenant \(g\), et que \(g\) soit régulier dans l'un d'eux, qu'on peut supposer égal à H. Prouvons que \(g\) est régulier dans G. Comme \(g\) est régulier dans H il est contenu dans un unique sous-groupe de Cartan C de H, par a) c'est un sous-groupe de Cartan de G. Soit \(\mathrm{C}'\) un sous-groupe de Cartan de G contenant \(g\), prouvons \(\mathrm{C}' = \mathrm{C}\) (ce qui prouvera que \(g\) est régulier dans C). En effet en vertu de 2.3 b) il existe exactement \(d\) conjugués de H contenant \(\mathrm{C}'\), et comme ces derniers contiennent \(g\), ce sont nécessairement les \(\mathrm{H}_i\), donc les \(\mathrm{H}_i\) et en particulier H contiennent \(\mathrm{C}'\). Donc C, \(\mathrm{C}'\) sont deux sous-groupes de Cartan de H (en vertu de a)) qui contiennent le même élément régulier \(g\) de H, donc sont égaux. C.Q.F.D.</p>
+<p>Prouvons c) : désignant par \(\nu(u)\) la nullité<sup class="footnote-ref"><a id="XIII-fn5ref" href="#XIII-fn5">5</a></sup> de \(\mathrm{id} - u\), pour un endomorphisme d'un espace vectoriel de dimension finie, on aura
+\[
+\nu(\mathrm{ad}(g)_{\mathfrak{g}}) = \nu(\mathrm{ad}(g)_{\mathfrak{h}}) + \nu(\mathrm{ad}(g)_{\mathfrak{g}/\mathfrak{h}}),
+\]
+or les deux termes du deuxième membre sont respectivement \(\geqslant\) rang nilpotent de H (égal au rang nilpotent \(\rho\) de G en vertu de a)) et \(\geqslant 0\), donc on a \(\nu(\mathrm{ad}(g)_{\mathfrak{g}}) = \rho\) si et seulement si \(\nu(\mathrm{ad}(g)_{\mathfrak{h}}) = \rho\) et \(\nu(\mathrm{ad}(g)_{\mathfrak{g}/\mathfrak{h}}) = 0\), i.e. \(g\) est régulier dans G si et seulement si \(g\) est régulier dans H et \(\mathrm{ad}(g)_{\mathfrak{g}/\mathfrak{h}}\) est sans invariants non nuls. C.Q.F.D.</p>
+<div class="thm thm-remark remarque" id="XIII.2.9">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Dans l'énoncé de 2.1, on ne peut affaiblir la condition (iii) en supposant seulement que H contient un tore maximal et est d'indice fini dans son normalisateur, même si on exige que ce normalisateur soit de plus lisse i.e. qu'on ait \(\mathrm{H} = \mathrm{N}^0\), et même lorsque G est affine résoluble. Un exemple est fourni par le groupe G des matrices de la forme
+  \[
+  g = \begin{pmatrix} t &amp; a &amp; c \\ 0 &amp; 1 &amp; b \\ 0 &amp; 0 &amp; 1 \end{pmatrix},
+  \]
+  et le sous-groupe H des matrices de la forme précédente, avec \(b = c = 0\) (N.B. le sous-groupe de Cartan de G est ici formé des matrices \(g\) avec \(a = c = 0\)).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="XIII.2.10">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Soient G un groupe algébrique lisse sur \(k\), H un sous-groupe algébrique lisse, mais ne supposons plus que H et G soient connexes. Supposons que \(\mathrm{H}^0\) contienne un sous-groupe de Cartan de \(\mathrm{G}^0\). Alors \((\mathfrak{g}/\mathfrak{h})^{\mathrm{H}} \subset (\mathfrak{g}/\mathfrak{h})^{\mathrm{H}^0} = 0\), donc \(\mathrm{H}^0 = \mathrm{N}^0\) (N est le normalisateur de H), en particulier N est lisse. Cependant, on construit facilement des exemples, avec G connexe, où H a une composante connexe \(\mathrm{H}_i\) telle que pour aucun \(h \in \mathrm{H}_i(k)\), on n'ait \((\mathfrak{g}/\mathfrak{h})^{\mathrm{ad}(h)} = 0\) i.e. le morphisme \((g,h) \to \mathrm{ad}(g)\cdot h\) de \(\mathrm{G}\times\mathrm{H}_i\) dans G n'est étale (ni même quasi-fini) en aucun point (prendre par exemple pour H le normalisateur du tore maximal dans \(\mathrm{SL}(2)_k\)). De même, même si l'image \(\mathrm{H}'\) de H dans le groupe fini \(\mathrm{G}' = \mathrm{G}/\mathrm{G}^0\) est égale à \(\mathrm{G}'\), il n'est pas nécessairement vrai que la réunion des conjugués de H dans G soit dense (prendre pour G le produit semi-direct de \(\mathbb{Z}/2\mathbb{Z}\) avec \(\mathrm{G}^0 = \mathrm{SL}(2)_k\) sur lequel il opère par « symétrie », et pour H le produit semi-direct \(\mathbb{Z}/2\mathbb{Z}\cdot\mathrm{T}\), où T est un tore maximal de \(\mathrm{G}^0\)). Par contre, si on ne suppose pas a priori que \(\mathrm{H}^0\) contienne un sous-groupe de Cartan de \(\mathrm{G}^0\), mais que la réunion des conjugués de H dans G est dense, alors \(\mathrm{H}^0\) contient nécessairement un sous-groupe de Cartan de \(\mathrm{G}^0\) : pour le vérifier, on peut évidemment supposer G connexe, et il suffit de reprendre la démonstration de 2.1 (vi) \(\Rightarrow\) (i), qui est valable sans supposer H connexe.</p></div>
+</div>
+<section id="footnotes"><ol><li id="XIII-fn3">N.D.E. : de Zariski ! <a class="backref" href="#XIII-fn3ref">↩</a></li><li id="XIII-fn4">N.D.E. : cf. (†) plus haut. <a class="backref" href="#XIII-fn4ref">↩</a></li><li id="XIII-fn5">N.D.E. : c.-à-d., la dimension de son nil-espace. <a class="backref" href="#XIII-fn5ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XIII-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XIII-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#XIII-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

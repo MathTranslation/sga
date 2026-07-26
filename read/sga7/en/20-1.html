@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XX · 1. The formalism of primitive classes — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé XX, 1. The formalism of primitive classes. In all that follows, we suppose fixed a prime number \ell. All the schemes considered are assumed to have characteristics \ne\ell.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/20-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/20-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/20-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/20-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XX · 1. The formalism of primitive classes — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé XX, 1. The formalism of primitive classes. In all that follows, we suppose fixed a prime number \ell. All the schemes considered are assumed to have characteristics \ne\ell.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/20-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XX · 1. The formalism of primitive classes — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/20-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"N. KATZ","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/20-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé XX</nav>
+<main>
+<h2 id="20.1">1. The formalism of primitive classes</h2>
+<p>In all that follows, we suppose fixed a prime number \(\ell\). All the
+schemes considered are assumed to have characteristics \(\ne\ell\).</p>
+<p>Consider the situation</p>
+<p>
+\[
+\tag{1.0.1}
+\begin{array}{ccc}
+X&amp;\xrightarrow{\ \pi\ }&amp;Y\\
+&amp;\searrow_{f}\quad\swarrow^{g}&amp;\\[-2mm]
+&amp;S&amp;
+\end{array}
+\]
+
+</p>
+<p>in which we assume</p>
+<p id="20.1.0.3"><strong>(1.0.3)</strong> \(f,g\) smooth of relative dimensions \(d_1\) and \(d_2\),</p>
+<p id="20.1.0.4"><strong>(1.0.4)</strong> \(\pi\) proper.</p>
+<p>Taking into account that \(X\) and \(Y\) are smooth over \(S\), the properness
+of \(\pi\) gives us a <u>Gysin morphism</u> (SGA 5 IV)</p>
+<p>
+
+\[
+\tag{1.0.5}
+\pi_*:H^q(X,\mathbb Q_\ell(i))\longrightarrow
+H^{q-2(d_1-d_2)}(Y,\mathbb Q_\ell(i-(d_1-d_2))).
+\]
+
+</p>
+<p>Localizing on \(S\) (in the étale sense), we also obtain a morphism
+of sheaves on \(S\)</p>
+<p>
+
+\[
+\tag{1.0.6}
+\pi_*:R^qf_*\mathbb Q_\ell(i)\longrightarrow
+R^{q-2(d_1-d_2)}g_*\mathbb Q_\ell(i-d_1+d_2),
+\]
+
+</p>
+<p>and, applying the functor \(H^p(S,\quad)\), a morphism</p>
+<p>
+
+\[
+\tag{1.0.7}
+\pi_*:H^p(S,R^qf_*\mathbb Q_\ell(i))\longrightarrow
+H^p(S,R^{q-2(d_1-d_2)}g_*\mathbb Q_\ell(i-d_1+d_2)).
+\]
+
+</p>
+<div class="thm" id="20.1.0.8"><div class="thm-head"><u>Definition 1.0.8.</u></div><div class="thm-body">
+<p><u>Let \((E_r^{p,q},d_r^{p,q})\) and \(({}'E_r^{p,q},{}'d_r^{p,q})\) be two
+spectral sequences (in a given abelian category), and
+\((a,b)\in\mathbb Z\times\mathbb Z\). The shift of \(({}'E_r^{p,q},{}'d_r^{p,q})\) by \((a,b)\) is
+the spectral sequence \(({}''E_r^{p,q},{}''d_r^{p,q})\), with</u></p>
+\[
+\tag{1.0.9}
+\left\{
+\begin{aligned}
+{}''E_r^{p,q}&amp;={}'E_r^{p+a,q+b},\\
+{}''d_r^{p,q}&amp;={}'d_r^{p+a,q+b}.
+\end{aligned}
+\right.
+\]
+</div></div>
+<p id="20.1.0.10"><strong>1.0.10.</strong> <u>A morphism of spectral sequences from 
+\((E_r^{p,q},d_r^{p,q})\) to \(({}''E_r^{p,q},{}''d_r^{p,q})\) is called a morphism of bidegree \((a,b)\) from
+\((E_r^{p,q},d_r^{p,q})\) to \(({}'E_r^{p,q},{}'d_r^{p,q})\).</u></p>
+<p>The following lemma is a trivial consequence of the theory of the
+<u>Gysin morphism</u> (SGA 5, IV).</p>
+<div class="thm lemma" id="20.1.1"><div class="thm-head"><u>Lemma 1.1.</u></div><div class="thm-body">
+<p><u>There exists a canonical morphism \(\pi_*\) of bidegree \((a,-2(d_1-d_2))\)
+between the Leray spectral sequences</u></p>
+\[
+\tag{1.1.0}
+R^p\alpha_*R^qf_*\mathbb Q_\ell(i)\Longrightarrow R^{p+q}(\alpha f)_*\mathbb Q_\ell(i)
+\]
+<p><u>and</u></p>
+\[
+\tag{1.1.1}
+R^p\alpha_*R^qg_*\mathbb Q_\ell(i-d_1+d_2)\Longrightarrow
+R^{p+q}(\alpha g)_*\mathbb Q_\ell(i-d_1+d_2),
+\]
+<p><u>which on the term \(E_2\) is given by (1.0.7), and on the abutment
+by (1.0.5).</u></p>
+</div></div>
+<p id="20.1.2"><strong>1.2.</strong> Let us now consider the situation</p>
+<p>
+\[
+\tag{1.2.1}
+\begin{array}{ccccc}
+&amp;&amp;X\times_S Y&amp;&amp;\\
+&amp;\swarrow^{\mathrm{pr}_1}&amp;&amp;\searrow^{\mathrm{pr}_2}&amp;\\
+X&amp;&amp;&amp;&amp;Y\\
+&amp;\searrow_f&amp;&amp;\swarrow_g&amp;\\
+&amp;&amp;S&amp;&amp;\\
+&amp;&amp;\downarrow\alpha&amp;&amp;\\
+&amp;&amp;T&amp;&amp;
+\end{array}
+\]
+
+</p>
+<p>in which \(S,X,f,Y,g\) are as in (1.0.2)–(1.0.4),
+but now assuming also \(f\) proper.</p>
+<p>Let</p>
+<p>
+\[
+\tag{1.2.2}
+z\in H^a(X\times_S Y,\mathbb Q_\ell(b)).
+\]
+
+</p>
+<p>Then \(z\) induces a map (still denoted \(z\))</p>
+<p>
+\[
+\tag{1.2.3}
+z:H^q(X,\mathbb Q_\ell(i))\longrightarrow
+H^{q+a-2d_1}(Y,\mathbb Q_\ell(i+b-d_1))
+\]
+</p>
+<p>by the formula</p>
+<p>
+\[
+\tag{1.2.4}
+z(x)=\mathrm{pr}_{2*}\bigl(z\mathbin\wedge \mathrm{pr}_1^*(x)\bigr),
+\]
+</p>
+<p>where \(\mathrm{pr}_{2*}\) is the Gysin homomorphism. By étale localization on \(S\),
+\(z\) also defines</p>
+<p>
+\[
+\tag{1.2.5}
+z:R^qf_*\mathbb Q_\ell(i)\longrightarrow
+R^{q+a-2d_1}g_*\mathbb Q_\ell(i+b-d_1),
+\]
+</p>
+<p>and, applying \(H^p(S,\mathord{-})\), maps</p>
+<p>
+\[
+\tag{1.2.6}
+H^p(S,R^qf_*\mathbb Q_\ell(i))\longrightarrow
+H^p(S,R^{q+a-2d_1}g_*\mathbb Q_\ell(i+b-d_1)).
+\]
+
+</p>
+<div class="thm lemma" id="20.1.3"><div class="thm-head"><u>Lemma 1.3.</u></div><div class="thm-body">
+<p><u>The class \(z\) defines a morphism of bidegree \((0,b-2d_1)\)
+between the Leray spectral sequences</u></p>
+\[
+\tag{1.2.7}
+H^p(S,R^qf_*\mathbb Q_\ell(i))\Longrightarrow H^{p+q}(X,\mathbb Q_\ell(i))
+\]
+<p><u>and</u></p>
+\[
+\tag{1.2.8}
+H^p(S,R^qg_*\mathbb Q_\ell(i+b-d_1))\Longrightarrow
+H^{p+q}(Y,\mathbb Q_\ell(i+b-d_1)),
+\]
+
+<!-- Source PDF page 5 (printed page 345) -->
+<p><u>which on the terms \(E_2\) is given by (1.2.5), and by (1.2.3) on the
+abutments.</u></p>
+</div></div>
+<p><u>Proof.</u> Taking into account the formula (1.2.4) and the fact that
+« multiplication by \(z\) » defines a morphism of bidegree \((0,a)\) of
+Leray spectral sequences</p>
+<p>
+\[
+\tag{1.2.9}
+H^p(S,R^q(\mathrm{pr}_1f)_*\mathbb Q_\ell(i))\Longrightarrow
+H^{p+q}(X\times_S Y,\mathbb Q_\ell(i))
+\]
+\[
+\tag{1.2.10}
+\mathrel{\phantom{H^p(S,R^q(\mathrm{pr}_1f)_*\mathbb Q_\ell(i))}}
+\mathop{\downarrow}\limits^{z}
+\qquad
+H^p(S,R^{q+a}(\mathrm{pr}_1f)_*\mathbb Q_\ell(i+b))\Longrightarrow
+H^{p+q+a}(X\times_S Y,\mathbb Q_\ell(i+b)),
+\]
+</p>
+<p>we need only apply 1.1 to the situation</p>
+<p>
+\[
+\tag{1.2.11}
+\begin{array}{ccc}
+X\times_S Y&amp;\xrightarrow{\ \mathrm{pr}_2\ }&amp;Y\\
+&amp;\searrow_{f\mathrm{pr}_1}\quad\swarrow^g&amp;\\[-2mm]
+&amp;S.&amp;
+\end{array}
+\]
+
+</p>
+<div class="thm corollary" id="20.1.4"><div class="thm-head"><u>Corollary 1.4.</u></div><div class="thm-body">
+<p><u>In the situation (1.2.1)–(1.2.2), the morphism (1.2.3)</u></p>
+\[
+\tag{1.4.1}
+z:H^q(X,\mathbb Q_\ell(i))\longrightarrow
+H^{q+a-2d_1}(Y,\mathbb Q_\ell(i+b-d_1))
+\]
+<p><u>transforms primitive classes (XVIII 5.8.1) into primitive classes, and
+the following diagram is commutative.</u></p>
+\[
+\tag{1.4.2}
+\begin{array}{ccc}
+\operatorname{Prim}^q(X/S,\mathbb Q_\ell(i))&amp;\xrightarrow{\ z\ }&amp;
+\operatorname{Prim}^{q+a-2d_1}(Y/S,\mathbb Q_\ell(i+b-d_1))\\
+\big\downarrow u_f&amp;&amp;\big\downarrow u_g\\
+H^1(S,R^{q-1}f_*\mathbb Q_\ell(i))&amp;\xrightarrow{\ z\ }&amp;
+H^1(S,R^{q+a-2d_1-1}g_*\mathbb Q_\ell(i+b-d_1)).
+\end{array}
+\]
+
+<!-- Source PDF page 6 (printed page 346) -->
+<p><u>(where \(u_f,u_g\) are the canonical homomorphisms of XVIII 5.8.1).</u></p>
+</div></div>
+<p id="20.1.5"><strong>1.5.</strong> Let \(\bar\eta\) be a geometric point of \(S\) (above a point
+\(\eta\) of \(S\)), and let</p>
+<p>
+\[
+\tag{1.5.1}
+z_{\bar\eta}\in H^a(X_{\bar\eta}\times_{k(\bar\eta)}Y_{\bar\eta},\mathbb Q_\ell(b))
+\]
+</p>
+<p>be the class induced by \(z\) on the corresponding geometric fiber of</p>
+<p>
+\[
+\tag{1.5.2}
+X\times_S Y\longrightarrow S.
+\]
+
+</p>
+<div class="thm proposition" id="20.1.5.3"><div class="thm-head"><u>Proposition 1.5.3.</u></div><div class="thm-body">
+<p><u>Suppose \(f,g\) proper, \(S\) annexed, and let \(q\in\mathbb Z\). If the class
+\(z_{\bar\eta}\) induces the zero homomorphism</u></p>
+\[
+\tag{1.5.3}
+0=z_{\bar\eta}:H^{q-1}(X_{\bar\eta},\mathbb Q_\ell(i))\longrightarrow
+H^{q+a-2d_1-1}(Y_{\bar\eta},\mathbb Q_\ell(i+b-d_1)),
+\]
+<p><u>then, for every \(x\in\operatorname{Prim}^q(X/S,\mathbb Q_\ell(i))\), we have</u></p>
+\[
+\tag{1.5.4}
+u_g(z(x))=0\quad\text{in}\quad
+H^1(S,R^{q+a-2d_1-1}g_*\mathbb Q_\ell(i+b-d_1)).
+\]
+</div></div>
+<p><u>Proof.</u> By the commutativity of (1.4.2), it suffices to see
+that \(z\) induces the zero homomorphism</p>
+<p>
+\[
+\tag{1.5.5}
+z:R^{q-1}f_*\mathbb Q_\ell(i)\xrightarrow{\ 0\ }
+R^{q+a-2d_1-1}g_*\mathbb Q_\ell(i+b-d_1).
+\]
+
+</p>
+<p>Now \(f\) and \(g\) being proper and smooth, the sheaves \(R^\bullet f_*\mathbb Q_\ell(\bullet)\) and
+\(R^\bullet g_*\mathbb Q_\ell(\bullet)\) are twisted constant (SGA 4 XVI 2.2), hence equivalent to their
+values at \(\bar\eta\), viewed as modules under \(\pi_1(S,\bar\eta)\).</p>
+<h3 id="20.1.6">1.6. A Construction of Manin</h3>
+<p>Suppose given two sections of \(f:X\longrightarrow S\):</p>
+<p>
+\[
+\tag{1.6.0}
+\begin{array}{c}
+\overset{t_1}{\underset{t_2}{\rightrightarrows}}\\[-2mm]
+S\ \underset{f}{\longleftarrow}\ X,
+\end{array}
+\]
+</p>
+<p>to each we associate its cohomology class</p>
+<p>
+\[
+\tag{1.6.1}
+\operatorname{cl}(t_i)=t_{i*}(1)\in H^{2d_1}(X,\mathbb Q_\ell(d_1)).
+\]
+
+</p>
+<p>If the fibers of \(f:X\longrightarrow S\) are geometrically connected (more
+generally if for \(s\in S\), \(t_1(s)\) and \(t_2(s)\) belong to the same
+connected component of \(X_s\)) one sees easily that</p>
+<p>
+\[
+\tag{1.6.2}
+\operatorname{cl}(t_1)-\operatorname{cl}(t_2)\in
+\operatorname{Prim}^{2d_1}(X/S,\mathbb Q_\ell(d_1)).
+\]
+
+</p>
+<p>We denote by</p>
+<p>
+\[
+\tag{1.6.3}
+u_f(t_1-t_2)\in H^1(S,R^{2d_1-1}f_*\mathbb Q_\ell(d_1))
+\]
+</p>
+<p>its image under</p>
+<p>
+\[
+\tag{1.6.4}
+u_f:\operatorname{Prim}^{2d_1}(X/S,\mathbb Q_\ell(d_1))\longrightarrow
+H^1(S,R^{2d_1-1}f_*\mathbb Q_\ell(d_1)).
+\]
+
+</p>
+<p>(It is a \(\mu(t_1-t_2)\)-analogue of this element that Manin studies in
+[5]).</p>
+<p id="20.1.6.5"><strong>1.6.5.</strong> Let now \(z\) be an algebraic cycle on \(X\times_S Y\) of co-<br>
+dimension \(\geq b\) on each fiber of \(X\times_S Y\)<sup><a href="#20-fn-20-1" id="20-fn-20-1ref">(*)</a></sup>, which determines a
+cohomology class (SGA 5 IV    ):</p>
+<p>
+\[
+\tag{1.6.6}
+\operatorname{cl}(z)\in H^{2b}(X\times_S Y,\mathbb Q_\ell(b)).
+\]
+</p>
+<p>This class defines a map (cf (1.2.3))</p>
+<p>
+\[
+\tag{1.6.7}
+\operatorname{cl}(z):H^{2d_1}(X,\mathbb Q_\ell(d_1))\longrightarrow
+H^{2b}(Y,\mathbb Q_\ell(b)),
+\]
+</p>
+<p>and if the cycles \(z(t_1)\) and \(z(t_2)\) are defined, we have (thanks to the
+compatibility SGA 5 IV     of the cup-product with intersections of
+cycles):</p>
+<p>
+\[
+\tag{1.6.8}
+\operatorname{cl}(z)\bigl(\operatorname{cl}(t_1)-\operatorname{cl}(t_2)\bigr)
+=\operatorname{cl}\bigl(z(t_1)-z(t_2)\bigr).
+\]
+
+</p>
+<p>The commutativity of (1.4.2) gives us</p>
+<p>
+\[
+\tag{1.6.9}
+\operatorname{cl}(z)\bigl(u_f(t_1-t_2)\bigr)
+=u_g\bigl(\operatorname{cl}(z(t_1)-z(t_2))\bigr).
+\]
+
+</p>
+<p>As a corollary of 1.5.3, we then have:</p>
+<div class="thm proposition" id="20.1.7"><div class="thm-head"><u>Proposition 1.7.</u></div><div class="thm-body">
+<p><u>Let \(t_1\) and \(t_2\) be two sections of \(f:X\longrightarrow S\),
+where \(f\) is assumed to have connected fibers, and let \(z\) be an algebraic cycle
+on \(X\times_S Y\) of codimension \(b\), such that the algebraic cycle</u></p>
+\[
+\tag{1.7.1}
+z(t_1)-z(t_2)
+\]
+<p><u>is defined. Then its cohomology class is primitive (XVIII 5.8.1).
+If the algebraic cycle \(z_{\bar\eta}\) on \(X_{\bar\eta}\times Y_{\bar\eta}\) induces the zero homomorphism</u></p>
+\[
+\tag{1.7.2}
+z_{\bar\eta}:H^{2d_1-1}(X_{\bar\eta},\mathbb Q_\ell(d_1))
+\xrightarrow{ 0 }H^{2b-1}(Y_{\bar\eta},\mathbb Q_\ell(b))
+\]
+<p><u>then</u></p>
+\[
+\tag{1.7.3}
+u_g\bigl(z(t_1)-z(t_2)\bigr)=0\quad\text{in}\quad
+H^1(S,R^{2b-1}g_*\mathbb Q_\ell(b)),
+\]
+<p><u>(where \(u_g\) is the homomorphism of XVIII 5.8.1 appearing in 1.4).</u></p>
+</div></div>
+<section id="footnotes"><ol><li id="20-fn-20-1"><p> If \(S\) is smooth over a scheme \(T\) (e.g. \(T=\operatorname{Spec}k\), \(k\) a field), it
+would suffice to assume \(z\) of codimension \(\geq b\) on each fiber above \(T\).</p> <a class="backref" href="#20-fn-20-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="20-0.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="20-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#20-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

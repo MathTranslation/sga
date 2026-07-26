@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIB · 9. Quotient sheaves — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé VIB, 9. Quotient sheaves. The present section essentially confines itself to a review, in the special case of homogeneous spaces and groups, of well-known general facts on passage to the quotient by flat equivalence…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/VIB-9.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIB-9.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIB-9.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIB-9.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIB · 9. Quotient sheaves — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé VIB, 9. Quotient sheaves. The present section essentially confines itself to a review, in the special case of homogeneous spaces and groups, of well-known general facts on passage to the quotient by flat equivalence…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/VIB-9.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIB · 9. Quotient sheaves — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/VIB-9.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"J.-E. Bertin","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/VIB-9.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé VIB</nav>
+<main>
+<h2 id="VIB.9">9. Quotient sheaves</h2>
+<p>The present section essentially confines itself to a review, in the special case
+of homogeneous spaces and groups, of well-known general facts on passage to the
+quotient by flat equivalence relations (cf. Exp. <a class="ref" href="#IV">IV</a>).</p>
+<div class="thm thm-remark definition" id="VIB.9.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.1</span></div>
+  <div class="thm-body"><p>Given a <em>monomorphism</em> \(u : G' \to G\) of S-groups, we denote by
+\(G/G'\) (resp. \(G'\backslash G\)), and call the <em>right</em> (resp. <em>left</em>) <em>quotient sheaf</em> of G by
+G', the sheaf (for the (fpqc) topology) quotient of G by the equivalence relation
+defined by the monomorphism \(G\times_S G' \xrightarrow{\ \delta\circ(\mathrm{id}_G\times u)\ } G\times_S G\) (resp. \(G'\times_S G
+\xrightarrow{\ \gamma\circ(u\times\mathrm{id}_G)\ } G\times_S G\)), where \(\delta\) (resp. \(\gamma\)) denotes the automorphism of \(G\times_S G\) defined
+by \((g,h)\mapsto (g,gh)\) (resp. \((h,g)\mapsto (hg,g)\)) for \(g\in G(T)\) and \(h\in G'(T)\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIB.9.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.2</span></div>
+  <div class="thm-body"><p>Let \(u : G' \to G\) be a monomorphism of S-groups. Suppose that
+G/G' is representable by an S-scheme G''. Then:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>The canonical morphism \(p : G \to G''\) is covering for the (fpqc) topology.</p></li>
+  <li><span class="item-label">(ii)</span> <p>If we set \(\varepsilon'' = p\circ\varepsilon\) (this morphism is called the unit section of G''), the following
+diagrams are cartesian:
+\[
+\xymatrix{
+G\times_S G' \ar[r]^-{\mu\circ(\mathrm{id}_G\times u)} \ar[d]_-{\mathrm{pr}_1} &amp; G \ar[d]^-{p} \\
+G \ar[r]_-{p} &amp; G''
+}
+\qquad,\qquad
+\xymatrix{
+G' \ar[r]^-{u} \ar[d]_-{\pi'} &amp; G \ar[d]^-{p} \\
+S \ar[r]_-{\varepsilon''} &amp; G''
+}
+\ .
+\]
+In particular, u is an immersion.</p></li>
+  <li><span class="item-label">(iii)</span> <p>There exists on G'' a unique structure of S-scheme with left operator group
+G, such that p is a morphism of S-schemes with operator group G.</p></li>
+  <li><span class="item-label">(iv)</span> <p>If we suppose moreover that G' is normal in G, there exists on G'' a unique
+structure of S-group such that p is a morphism of S-groups.</p></li>
+  <li><span class="item-label">(v)</span> <p>Let \(S_0\) be an S-scheme; set \(G_0 = G\times_S S_0\) and \(G'_0 = G'\times_S S_0\); then \(G_0/G'_0\)
+is representable by \(G''_0 = G''\times_S S_0\).</p></li>
+  <li><span class="item-label">(vi)</span> <p>Let \(\mathscr{P}\) be a property for an S-morphism. Suppose \(\mathscr{P}\) stable under base
+change; then if p satisfies \(\mathscr{P}\), so does the structural morphism
+\(\pi' : G' \to S\).</p></li>
+  <li><span class="item-label">(vii)</span> <p>Let \(\mathscr{P}\) be a property for an S-morphism. Suppose \(\mathscr{P}\) of a local nature
+for the (fpqc) topology (cf. <a class="ref" href="#VIB.2.0">2.0</a> and <a class="ref" href="#VIB.2.1.2">2.1.2</a>). Then, for the morphism \(p : G \to G''\)
+to satisfy \(\mathscr{P}\), it is necessary and sufficient that the same hold for \(\pi' : G' \to S\).</p></li>
+  <li><span class="item-label">(viii)</span> <p>Let \(\mathscr{P}\) be a property for an S-morphism; suppose \(\mathscr{P}\) of a local nature
+for the (fpqc) topology, and stable under composition; then, if the structural morphisms
+\(G''\to S\) and \(G'\to S\) satisfy \(\mathscr{P}\), so does the structural morphism
+\(G\to S\).</p></li>
+  <li><span class="item-label">(ix)</span> <p>Suppose G reduced; then G'' is reduced.</p></li>
+  <li><span class="item-label">(x)</span> <p>For G'' to be separated over S, it is necessary and sufficient that u be a closed
+immersion, or again that \(\varepsilon''\) be a closed immersion.</p></li>
+  <li><span class="item-label">(xi)</span> <p>For G' to be flat over S, it is necessary and sufficient that p be a flat morphism
+(or, what amounts to the same thing, faithfully flat).</p>
+  <p>In this case, for G'' to be flat over S, it is necessary and sufficient that G be flat over S.</p></li>
+  <li><span class="item-label">(xii)</span> <p>For G' to be flat and locally of finite presentation over S, it is necessary and
+sufficient that \(p : G \to G''\) be faithfully flat and locally of finite presentation.</p>
+  <p>Under these conditions, for G'' to be locally of finite presentation (resp. locally
+of finite type, of finite type, smooth, étale, unramified, locally quasi-finite,
+quasi-finite) over S, it suffices that the same hold for G over S (and the condition is
+also necessary in the first two cases, cf. (viii)).</p></li>
+  </ol>
+  </div>
+</div>
+<ol class="enumerate">
+  <li><span class="item-label">(xiii)</span> <p>Suppose G' flat and of finite presentation over S.</p>
+  <p>a) Then p is of finite presentation and faithfully flat;</p>
+  <p>b) moreover, for G to be of finite presentation over S, it is necessary and sufficient that the
+same hold for G''.</p></li>
+</ol>
+<p>Recall that the equivalence relation under consideration is universally effective (IV 4.9).
+Then assertions (i), (iii), (iv), (v) and the first assertion of (ii) follow from IV
+4.3, 2.2, 2.4, 4.5 and 3.2 (iii). The second assertion of (ii) follows from the first, as
+the following cartesian diagram shows, since \((G\times_S G')\times_G S\) is isomorphic to
+G':
+\[
+\xymatrix{
+G' \ar[r]^-{((\varepsilon\circ\pi'),\,\mathrm{id}_{G'})} \ar[d]_-{\pi'} &amp; G\times_S G' \ar[r]^-{\mu\circ(\mathrm{id}_G\times u)} \ar[d]^-{\mathrm{pr}_1} &amp; G \ar[d]^-{p} \\
+S \ar[r]_-{\varepsilon} &amp; G \ar[r]_-{p} &amp; G''
+}
+\]</p>
+<p>Finally, it is clear that \(\varepsilon''\) is an S-section of G'', hence an immersion (EGA I,
+5.3.13); by the preceding cartesian diagram, the same holds for u, which completes
+the proof of (ii). Moreover, (vi) is an immediate consequence of the second cartesian
+diagram of (ii).</p>
+<p>Let us prove (vii). By (i), p is covering for the (fpqc) topology; hence, by
+(ii), to show that p satisfies \(\mathscr{P}\), it suffices to show that the first projection
+\(\mathrm{pr}_1 : G\times_S G' \to G\) satisfies \(\mathscr{P}\), which follows from the fact that \(\mathscr{P}\) is stable under base
+change, since \(\mathrm{pr}_1\) comes from \(\pi'\) by base change.</p>
+<p>It is clear that (viii) follows from (vii), for \(\pi = \pi''\circ p\), where \(\pi'' : G'' \to S\) denotes the
+structural morphism.</p>
+<p>Let us prove (ix). By (i), p is an epimorphism; since G is reduced, p
+factors through the immersion \(G''_{\mathrm{r\acute{e}d}} \to G\), which is therefore also an epimorphism, hence
+an isomorphism (IV 4.4).</p>
+<p>Let us prove (x). If G'' is separated over S, \(\varepsilon''\) is a closed immersion (EGA I 5.4.6).
+By (ii), if \(\varepsilon''\) is a closed immersion, the same holds for u; finally, if u is
+a closed immersion, the same holds for \(\delta\circ(\mathrm{id}_G\times u) : G\times_S G' \to G\times_S G\); hence,
+by lemma (9.2.1) below, G'' is separated over S.</p>
+<p>Assertion (xi) follows from (vii) and EGA IV<sub>2</sub>, 2.2.13.</p>
+<p>Assertion (xii) follows from (vii), from EGA IV<sub>4</sub>, 17.7.5 and 17.7.7, and from the fact that, p being
+universally open, for every \(s\in S\), if the space underlying \(G_s\) is discrete, the
+same holds for the space underlying \(G''_s\).</p>
+<p>Finally, assertion (xiii) follows from (vii), (viii), and EGA IV<sub>4</sub>, 17.7.5.</p>
+<div class="thm thm-plain lemme" id="VIB.9.2.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.2.1</span></div>
+  <div class="thm-body"><p>Let X be an S-scheme and R an equivalence relation defined on X
+by the monomorphism \(v : R \to X\times_S X\). Suppose R effective. Then:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>v is an immersion.</p></li>
+  <li><span class="item-label">(ii)</span> <p>For \(Y = X/R\) to be separated over S, it is necessary and sufficient that v be a closed
+immersion.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Recall (IV 3.2) that by definition the natural morphism \(R \to X\times_Y X\) is an
+<em>isomorphism</em>. One deduces from it (EGA I, 5.3.5) the following cartesian diagram:
+\[
+\xymatrix{
+R \ar[r]^-{v} \ar[d] &amp; X\times_S X \ar[d] \\
+Y \ar[r]_-{\Delta_{Y/S}} &amp; Y\times_S Y
+}
+\]</p>
+<p>Then, since \(\Delta_{Y/S}\) is an immersion (EGA I, 5.3.9), the same holds for v. Likewise,
+if Y is separated over S, \(\Delta_{Y/S}\) is a closed immersion, hence so is
+v. Conversely, since p is covering for the (fpqc) topology (IV 4.3), since the
+property for a morphism of being a closed immersion is of a local nature for
+the (fpqc) topology (EGA IV<sub>2</sub>, 2.7.1), and since \(p\times_S p\) is also covering for the
+(fpqc) topology (IV 2.3), if v is a closed immersion, the same holds for \(\Delta_{Y/S}\), hence Y
+is separated over S.</p>
+<div class="thm thm-remark remarque" id="VIB.9.2.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.2.2</span></div>
+  <div class="thm-body"><p>Under the general hypotheses of <a class="ref" href="#VIB.9.2">9.2</a>, if we suppose G' flat and
+locally of finite presentation over S, then p is covering for the (fpqc) topology
+(<a class="ref" href="#VIB.9.2">9.2</a> (vii)), hence assertions (vii) and (viii) of <a class="ref" href="#VIB.9.2">9.2</a> can be extended to properties
+\(\mathscr{P}\) of a local nature for the (fppf) topology.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="VIB.9.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.3</span></div>
+  <div class="thm-body"><p>a) The question of whether or not a quotient G/G' is representable
+is often delicate; in this seminar we prove the representability of
+certain particular quotients.</p>
+  <p>In general, in order to be able to assert that the quotient G/G' is representable, it does not suffice
+to assume G and G' of finite presentation over S and G' flat over S, for even when
+G and G' are smooth over S, it may happen that G has connected fibers and that G' is not
+closed in G; consequently G/G' would have to be separated (<a class="ref" href="#VIB.5.3">5.3</a>, which is in contradiction with
+<a class="ref" href="#VIB.9.2">9.2</a> (x)). To obtain such a counterexample, one can take for S the spectrum of a
+discrete valuation ring and set \(G = \mathbb{G}_{m,S}\). Consider on the other hand an integer
+\(n&gt;1\), invertible on S; then \(\boldsymbol{\mu}_n = \mathrm{Ker}(G \xrightarrow{\ n\ } G)\) is a closed subgroup of G, étale
+over S (cf. VII<sub>A</sub>). Let G' be the open subgroup of \(\boldsymbol{\mu}_n\) obtained by removing from \(\boldsymbol{\mu}_n\) the closed
+subset of the closed fiber of \(\boldsymbol{\mu}_n\) complementary to the origin. Then G' is not closed
+in G, hence G/G' is not representable. (One can also construct such examples
+where G' is smooth with connected fibers.)</p>
+  <p>b) On the other hand, it is not ruled out that G/G' is representable when G and G' are
+<em>of finite presentation</em> over S, and G' is flat over S and closed in G.<sup>(*)</sup> Under these
+hypotheses, it is known that G/G' is representable in the following special cases:</p>
+  <p>1° – S is the spectrum of an artinian ring (cf. VI<sub>A</sub> 2).</p>
+  <p>2° – G' is proper over S and G quasi-projective over S (cf. V 1).</p>
+  <p>3° – S is regular of dimension 1 (Raynaud, to appear).</p></div>
+</div>
+<p><small><sup>(*)</sup> This is too optimistic, as shown by M. Raynaud in his thesis (loc. cit. X 14).</small></p>
+<nav class="pager"><span><a href="VIB-8.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIB-10.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIB-9">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

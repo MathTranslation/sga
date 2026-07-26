@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé Vbis · 2. The method of cohomological descent — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé Vbis, 2. The method of cohomological descent. (2.1.1) Let (S, \mathcal{O}_S) be a ringed topos. The category S \times D, equipped with the canonical projection S \times D \to D, is a…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/Vbis-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/Vbis-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/Vbis-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/Vbis-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé Vbis · 2. The method of cohomological descent — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé Vbis, 2. The method of cohomological descent. (2.1.1) Let (S, \mathcal{O}_S) be a ringed topos. The category S \times D, equipped with the canonical projection S \times D \to D, is a…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/Vbis-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé Vbis · 2. The method of cohomological descent — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/Vbis-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"B. Saint-Donat (∗)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/Vbis-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé Vbis</nav>
+<main>
+<h2 id="Vbis.2">2. The method of cohomological descent</h2>
+<p>In this section, \(D\) is a \(\mathcal{U}\)-small category.</p>
+<h3 id="Vbis.2.1">2.1 Generalities. Notations</h3>
+<p>(2.1.1) Let \((S, \mathcal{O}_S)\) be a ringed topos. The category \(S \times D\), equipped with the canonical
+projection \(S \times D \to D\), is a \(D\)-topos; moreover, the section with constant value
+\(\mathcal{O}_S\) defines a ringed \(D\)-topos \((S \times D, \mathcal{O}_S)\), called the \(D\)-topos <u>ringed and constant with value</u>
+\((S, \mathcal{O}_S)\). With these notations, the category \(\underline{\mathrm{Mod}}(\underline{\Gamma}(S \times D), \mathcal{O}_S)\) is identified with the category
+of covariant functors from \(D\) to \(\underline{\mathrm{Mod}}(S, \mathcal{O}_S)\).</p>
+<p>We define an exact functor:
+\[
+\varepsilon^* : \underline{\mathrm{Mod}}(S, \mathcal{O}_S) \longrightarrow \underline{\mathrm{Mod}}(\underline{\Gamma}(S \times D), \mathcal{O}_S)
+\]
+by associating with each module \(F\) over \(S\) the constant functor with value \(F\). The
+functor \(\varepsilon^*\) has a right adjoint \(\varepsilon_*\) which associates with each functor
+\(H : D \to \underline{\mathrm{Mod}}(\mathcal{O}_S)\) its projective limit, the adjunction morphism \(F \to \varepsilon_* \varepsilon^*(F)\)
+being the one that sends \(F\) to the projective limit of the constant functor with value
+\(F\); thus \(\varepsilon^*\) is fully faithful if and only if \(D\) is connected.</p>
+<div class="thm thm-plain definition" id="Vbis.2.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.1.2)</span></div>
+  <div class="thm-body"><p>Let \((E, A)\) be a ringed \(D\)-topos; an augmentation of \((E, A)\) is
+a morphism (of ringed \(D\)-topoi) from \((E, A)\) to a constant ringed \(D\)-topos. A
+ringed \(D\)-topos equipped with an augmentation will be called an augmented ringed \(D\)-topos.</p></div>
+</div>
+<p>(2.1.3) Let \(\mathscr{E} \to B\) be a category bifibred in duals of topoi, and \(\mathfrak{G}\) a ring
+of \(\underline{\Gamma}(\mathscr{E}^{o}) = \underline{\mathrm{Hom}}_{B^{o}}(B^{o}, \mathscr{E}^{o})\). Let \(S\) be an object of \(B\): a functor \(D^{o} \to B/S\),
+that is, a functorial morphism \(X \xrightarrow{\ \theta\ } C_S^D\), where \(X\) is a functor \(D^{o} \to B\)
+(cf. (1.2.6)), induces an augmentation:
+\[
+\theta : (\overline{X}, \mathfrak{G}) \longrightarrow (\mathscr{E}_S^{o} \times D, \mathfrak{G}_S) \qquad \text{(cf. (1.3.4))},
+\]
+which we shall denote by the same letter as the functorial morphism that gives
+rise to it.</p>
+<h3 id="Vbis.2.2">2.2 Cohomological descent</h3>
+<p>(2.2.1) Let \(\theta : (E, A) \longrightarrow (S \times D, \mathcal{O}_S)\) be an augmented ringed \(D\)-topos; we set,
+with the notations of (1.3.6) and (2.1.1),
+\[
+\overline{\theta}^* = \underline{\Gamma}(\theta^*) \circ \varepsilon^* : \underline{\mathrm{Mod}}(S, \mathcal{O}_S) \longrightarrow \underline{\mathrm{Mod}}(\underline{\Gamma}(E), A)
+\]
+and
+\[
+\overline{\theta}_* = \varepsilon_* \circ \underline{\Gamma}(\theta_*) : \underline{\mathrm{Mod}}(\underline{\Gamma}(E), A) \longrightarrow \underline{\mathrm{Mod}}(S, \mathcal{O}_S) .
+\]
+The image of \(\overline{\theta}^*\) lies in the full subcategory of \(\underline{\mathrm{Mod}}(\underline{\Gamma}(E), A)\)
+formed by the cocartesian sections of \(\underline{\Gamma}(D, \underline{\mathrm{Mod}}(E, A))\): we shall denote
+this last category by \(\underline{\Gamma}^{\mathrm{cocart}}(D, \underline{\mathrm{Mod}}(E, A))\).</p>
+<div class="thm thm-plain definition" id="Vbis.2.2.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.2.2)</span></div>
+  <div class="thm-body"><p>We say that \(\theta\) is an augmentation of effective descent if
+\(\underline{\Gamma}(\theta^*) \circ \varepsilon^* : \underline{\mathrm{Mod}}(S, \mathcal{O}_S) \longrightarrow \underline{\Gamma}^{\mathrm{cocart}}(D, \underline{\mathrm{Mod}}(E, A))\) is an equivalence
+of categories.</p></div>
+</div>
+<p>(2.2.3) With the notations of (2.2.1), suppose that \(\theta\) is flat, so that
+\(\overline{\theta}^*\) is exact and passes trivially to the derived categories: let \(\mathrm{L}^+(\overline{\theta}^*)\) be the
+functor thus obtained. With these notations:</p>
+<div class="thm thm-plain lemma" id="Vbis.2.2.3.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.2.3.1)</span></div>
+  <div class="thm-body"><p>There exist two functorial morphisms
+\[
+\alpha : \mathrm{id}_{\mathrm{D}^+(S, \mathcal{O}_S)} \longrightarrow \mathrm{R}^+(\overline{\theta}_*) \circ \mathrm{L}^+(\overline{\theta}^*)
+\quad \text{and} \quad
+\beta : \mathrm{L}^+(\overline{\theta}^*) \circ \mathrm{R}^+(\overline{\theta}_*) \longrightarrow \mathrm{id}_{\mathrm{D}^+(\underline{\Gamma}(E), A)}
+\]
+putting these two functors in adjunction.</p></div>
+</div>
+<p>(cf. [9] (3.3)).</p>
+<div class="thm thm-plain definition" id="Vbis.2.2.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.2.4)</span></div>
+  <div class="thm-body"><p>We say that \(\theta\) is an augmentation of cohomological 1-descent if</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1°)</span> <p>\(\theta\) is flat</p></li>
+  <li><span class="item-label">2°)</span> <p>The functor \(\mathrm{L}^+(\overline{\theta}^*)\) is fully faithful.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="Vbis.2.2.5">Remark (2.2.5)</h3>
+<p>Condition 2°) of the preceding definition can also be expressed
+by saying that the morphism \(\alpha\) in (2.2.3.1) is an isomorphism.</p>
+<div class="thm thm-plain definition" id="Vbis.2.2.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.2.6)</span></div>
+  <div class="thm-body"><p>We say that \(\theta\) is an augmentation of cohomological 2-descent
+(or of effective cohomological descent) if \(\theta\) is at once an augmentation of
+effective descent and an augmentation of cohomological 1-descent.</p></div>
+</div>
+<p>The preceding terminology is justified by the following result:</p>
+<div class="thm thm-plain proposition" id="Vbis.2.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.2.7)</span></div>
+  <div class="thm-body"><p>Let \(\theta\) be an augmentation of effective cohomological descent.
+Then the essential image of \(\mathrm{L}^+(\overline{\theta}^*)\) is the full subcategory of \(\mathrm{D}^+(\underline{\Gamma}(E), A)\)
+formed by the complexes \(F'\) such that for every \(i\), \(H^i(F')\) is a cocartesian section
+of \(\underline{\mathrm{Mod}}(E, A)\).</p></div>
+</div>
+<p>We shall say, for brevity, that a complex \(F'\) satisfying the preceding conditions
+is a <u>cohomological descent datum</u>. It is clear that if
+\(K' \in \mathrm{D}^+(S, \mathcal{O}_S)\), then \(\mathrm{L}^+(\overline{\theta}^*)(K')\) is a cohomological descent datum: it
+therefore suffices to show that for every cohomological descent datum \(F'\), the
+canonical morphism
+\[
+\beta(F') : \mathrm{L}^+(\overline{\theta}^*) \circ \mathrm{R}^+(\overline{\theta}_*)(F') \longrightarrow F'
+\]
+is an isomorphism in \(\mathrm{D}^+(\underline{\Gamma}(E), A)\).</p>
+<p>a) <u>Case where \(F'\) is bounded</u>: we argue by induction on the length \(\ell\) of
+the interval of integers \(i\) where \(H^i(F') \neq 0\):</p>
+<p>- for \(\ell \leq 1\) the assertion is true because \(\theta\) is of effective descent.</p>
+<p>- suppose \(\ell &gt; 1\) and let \(n\) be the largest integer such that \(H^n(F') \neq 0\):
+we have a distinguished triangle<sup class="footnote-ref"><a id="Vbis-fn4ref" href="#Vbis-fn4">(∗)</a></sup>
+\[
+\xymatrix@C=1em@R=2.5em{
+&amp; H^n(F')[-n] \ar[dl] &amp; \\
+F'' \ar[rr] &amp; &amp; F' \ar[ul]
+}
+\]
+such that the induction hypothesis applies to \(F''\); since \(\beta(H^n(F')[-n])\) and \(\beta(F'')\)
+are isomorphisms, the same holds for \(\beta(F')\).</p>
+<p>b) <u>General case</u>: we denote by \(\sigma_{\leq n}(F')\) the complex
+\[
+\cdots \longrightarrow F^{n-2} \longrightarrow F^{n-1} \longrightarrow \operatorname{Ker} d^n \longrightarrow 0 \longrightarrow 0 \longrightarrow \cdots ,
+\]
+(cf. [7] (7.1)), so that for every \(n\) we have a commutative diagram
+\[
+\xymatrix{
+\mathrm{L}^+(\overline{\theta}^*) \circ \mathrm{R}^+(\overline{\theta}_*)(\sigma_{\leq n}(F')) \ar[rr]^-{\sim} \ar[d] &amp; &amp; \sigma_{\leq n}(F') \ar[d] \\
+\mathrm{L}^+(\overline{\theta}^*) \circ \mathrm{R}^+(\overline{\theta}_*)(F') \ar[rr] &amp; &amp; F'
+}
+\]
+and it suffices to check that the morphism
+\[
+\mathrm{R}^+(\overline{\theta}_*)(\sigma_{\leq n}(F')) \longrightarrow \mathrm{R}^+(\overline{\theta}_*)(F')
+\]
+induces an isomorphism on the \(H^i\) for \(i \leq n\). Now, we have a triangle:
+\[
+\xymatrix@C=1em@R=2.5em{
+&amp; F''' \ar[dl] &amp; \\
+\sigma_{\leq n}(F') \ar[rr] &amp; &amp; F' \ar[ul]
+}
+\]
+with \(H^i(F''') = 0\) for \(i \leq n\). We then deduce that \(H^i(\mathrm{R}^+(\overline{\theta}_*)(F''')) = 0\)
+for \(i \leq n\), and then that \(H^i(\mathrm{R}^+(\overline{\theta}_*)(\sigma_{\leq n}(F'))) \longrightarrow H^i(\mathrm{R}^+(\overline{\theta}_*)(F'))\) is an isomorphism
+for \(i \leq n\), which completes the proof.</p>
+<p>We shall now present a method for the explicit computation of \(\mathrm{R}^+\overline{\theta}_*\)
+that is very useful in the proof of certain criteria for cohomological descent,
+as well as in the exploitation of this notion.</p>
+<h3 id="Vbis.2.3">2.3 A computational procedure for \(\mathrm{R}^+\varepsilon_*\)</h3>
+<p>We shall begin with two sorites.</p>
+<p>(2.3.1) Let \(D\) be a \(\mathcal{U}\)-small category and \(\mathrm{Ab}\) the category of abelian
+groups belonging to \(\mathcal{U}\). We denote by \(r_D\) the functor \(D \to (\underline{\mathrm{Hom}}(D, \mathrm{Ab}))^{o}\)
+defined by the relation
+\[
+r_D(i)(j) = \mathbf{Z}^{\mathrm{Hom}(i,j)}
+\]
+for every pair \((i, j)\) of objects of \(D\). We then construct, for every pair \((i, X)\)
+consisting of an object of \(D\) and an object of \(\underline{\mathrm{Hom}}(D, \mathrm{Ab})\), a canonical
+and functorial isomorphism:
+\[
+\mathrm{Hom}(r_D(i), X) \xrightarrow{\ \sim\ } X(i)
+\]</p>
+<p>(2.3.1.1) Let \(A\) be an additive category (cf. Tohoku) and \(F\) a functor
+\(D \to A\): we define a functor \(\overline{F} : (\underline{\mathrm{Hom}}(D, \mathrm{Ab}))^{o} \longrightarrow A^{o}\mathrm{Ens}\) by the relation
+\[
+\overline{F}(X)(a) = \mathrm{Hom}_{\underline{\mathrm{Hom}}(D, \mathrm{Ab})}(X, \mathrm{Hom}_A(a, F(.)))
+\]
+so that the following diagram, in which \(h_A\) denotes the canonical functor:
+\[
+\xymatrix{
+D \ar[rr]^-{r_D} \ar[d]_{F} &amp; &amp; (\underline{\mathrm{Hom}}(D, \mathrm{Ab}))^{o} \ar[d]^{\overline{F}} \\
+A \ar[rr]_-{h_A} &amp; &amp; \underline{\mathrm{Hom}}(A^{o}, \mathrm{Ens})
+}
+\]
+is essentially commutative.</p>
+<p>We leave it to the reader to verify that \(\overline{F}\) transforms the finite direct
+sums of \(\underline{\mathrm{Hom}}(D, \mathrm{Ab})\) into products and that, if we denote by \(\mathbf{Z}\) the
+constant functor \(D \to \mathrm{Ab}\) with value \(\mathbf{Z}\), we have \(\overline{F}(\mathbf{Z}) = \varprojlim F\).</p>
+<p>Finally, the correspondence \(F \rightsquigarrow \overline{F}\) defines a covariant functor
+\[
+\underline{\mathrm{Hom}}(D, A) \longrightarrow \underline{\mathrm{Hom}}((\underline{\mathrm{Hom}}(D, \mathrm{Ab}))^{o}, \underline{\mathrm{Hom}}(A^{o}, \mathrm{Ens})) .
+\]</p>
+<p>(2.3.1.2) We denote by \(\mathrm{Add}(D)\) the full subcategory of \((\underline{\mathrm{Hom}}(D, \mathrm{Ab}))^{o}\)
+defined by the objects of the form \(r_D(i)\), where \(i\) is an object of \(D\), and their
+finite direct sums. The category \(\mathrm{Add}(D)\) is additive and the functor
+\(r_D : D \to \mathrm{Add}(D)\) satisfies the following universal property:</p>
+<p>(2.3.1.3) For every additive category \(A\), the functor \(G \longmapsto G \circ r_D\) induces
+an equivalence from the full subcategory of \(\underline{\mathrm{Hom}}(\mathrm{Add}(D), A)\) formed by the
+additive functors onto the category \(\underline{\mathrm{Hom}}(D, A)\).</p>
+<p>The category \(\mathrm{Add}(D)\), defined up to equivalence by (2.3.1.3), will be called
+the <u>additive category generated by</u> \(D\).</p>
+<p>(2.3.2) Let \(A\) be an abelian category and \(K''\) a double complex which we
+regard as an object of \(C^+(C^+(A))\), the first index corresponding to the
+first symbol \(C^+\): we denote by \((K'')_s\) the <u>associated simple complex</u> (cf. Tohoku
+(2.4), whose notation we shall retain). We thus define a functor
+\[
+(2.3.2.1) \qquad (\ )_s : C^+(C^+(A)) \longrightarrow C^+(A)
+\]
+and we leave it to the reader to verify the following lemma:</p>
+<div class="thm thm-plain lemma" id="Vbis.2.3.2.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.3.2.2)</span></div>
+  <div class="thm-body"><p>The functor \((\ )_s\) defines a triangulated functor:
+\[
+K^+(C^+(A)) \longrightarrow K^+(A)
+\]
+which preserves quasi-isomorphisms; it therefore defines a triangulated functor:
+\[
+\mathrm{D}^+(C^+(A)) \longrightarrow \mathrm{D}^+(A) ,
+\]
+again denoted \((\ )_s\).</p></div>
+</div>
+<p><strong>Remark.</strong> We have the same result for the functor \((\ )_s : C(C^b(A)) \to C(A)\)
+because the spectral sequence under consideration is biregular by (E.G.A. III (11.3.3)).</p>
+<p>(2.3.3) This being so, let \((S, \mathcal{O}_S)\) be a ringed topos and \(D\) a \(\mathcal{U}\)-small category.
+Let \(Z' \in C^+(\mathrm{Add}(D))\) be a cochain complex such that \(Z^n = 0\) for \(n &lt; 0\).</p>
+<p>Every object \(F\) of \(\underline{\mathrm{Mod}}(\underline{\Gamma}(S \times D, \mathcal{O}_S), \mathcal{O}_S)\) (which is identified with a functor
+\(D \to \underline{\mathrm{Mod}}(S, \mathcal{O}_S)\) by (2.1.1)) defines, via the universal property of \(\mathrm{Add}(D)\),
+an object \(\varepsilon_{Z'*}(F)\) of \(C^+(S, \mathcal{O}_S)\) which varies functorially with \(F\) by
+(2.3.1.3).</p>
+<p>We thus define a triangulated functor:
+\[
+(2.3.3.1) \qquad K^+(\varepsilon_{Z'*}) : K^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \longrightarrow K^+(C^+(S, \mathcal{O}_S)) .
+\]
+Moreover, it follows from (2.3.2.2) that the composite functor:
+\[
+(\ )_s \circ K^+(\varepsilon_{Z'*}) : K^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \longrightarrow K^+(S, \mathcal{O}_S)
+\]
+transforms acyclic objects into acyclic objects. It therefore defines a triangulated
+functor:
+\[
+(2.3.3.2) \qquad \mathrm{R}^+\varepsilon_{Z'*} : \mathrm{D}^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \longrightarrow \mathrm{D}^+(S, \mathcal{O}_S)
+\]
+satisfying the relation \(Q \circ (\ )_s \circ K^+(\varepsilon_{Z'*}) = \mathrm{R}^+\varepsilon_{Z'*} \circ Q\)<sup class="footnote-ref"><a id="Vbis-fn5ref" href="#Vbis-fn5">(∗)</a></sup>.</p>
+<p>(2.3.4) The preceding data are retained. We regard \(Z'\) as a chain
+complex in \(\underline{\mathrm{Hom}}(D, \mathrm{Ab})\). Let \(t : Z^{0} \to \mathbf{Z}\) be a morphism from \(Z^{0}\)
+to the constant functor with value \(\mathbf{Z}\) such that the composite morphism
+\[
+(2.3.4.1) \qquad Z^1 \longrightarrow Z^{0} \xrightarrow{\ t\ } \mathbf{Z}
+\]
+is zero.</p>
+<p>By functoriality (cf. (2.3.1.1)), we deduce from this a morphism
+\(\varepsilon_*(F) \to \varepsilon_{Z'*}(F)^{0}\) such that the composite morphism
+\[
+(2.3.4.2) \qquad \varepsilon_*(F) \longrightarrow \varepsilon_{Z'*}(F)^{0} \longrightarrow \varepsilon_{Z'*}(F)^{1}
+\]
+is zero.</p>
+<p>There then exists a canonical morphism of triangulated functors:
+\[
+(2.3.4.3) \qquad Q \circ K^+(\varepsilon_*) \xrightarrow{\ j\ } Q \circ (\ )_s \circ K^+(\varepsilon_{Z'*}) = \mathrm{R}^+\varepsilon_{Z'*} \circ Q
+\]</p>
+<div class="thm thm-plain proposition" id="Vbis.2.3.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.3.5)</span></div>
+  <div class="thm-body"><p>The conditions and notation of (2.3.3) and (2.3.4) are retained;
+we assume moreover that the augmented complex
+\[
+Z^n \longrightarrow Z^{n-1} \longrightarrow \cdots \longrightarrow Z^1 \longrightarrow Z^{0} \xrightarrow{\ t\ } \mathbf{Z}
+\]
+defines a resolution of \(\mathbf{Z}\).</p>
+  <p>Then, for every complex \(F'\) formed of objects of \(I_{(S \times D, \mathcal{O}_S)}\) (cf. 1.3.10),
+\[
+j(F') : Q \circ K^+(\varepsilon_*)(F') \longrightarrow (\mathrm{R}^+\varepsilon_{Z'*} \circ Q)(F')
+\]
+is an isomorphism.</p></div>
+</div>
+<p>+ Let \(i\) be an object of \(D\) and \(Q_i\) a module over \((S, \mathcal{O}_S)\): let us show that
+\(j(e_{i*}(Q_i))\) is an isomorphism. We must check that the sequence:
+\[
+(2.3.5.1) \qquad 0 \longrightarrow Q_i \longrightarrow \varepsilon_{Z'*}(e_{i*}(Q_i))^{0} \longrightarrow \varepsilon_{Z'*}(e_{i*}(Q_i))^{1} \longrightarrow \cdots
+\]
+is exact.</p>
+<p>For this it suffices to show that, for every object \(X\) of \(\underline{\mathrm{Mod}}(S, \mathcal{O}_S)\),
+the sequence:
+\[
+(2.3.5.2) \quad 0 \to \mathrm{Hom}(X, Q_i) \to \mathrm{Hom}(X, \varepsilon_{Z'*}(e_{i*}(Q_i))^{0}) \to \mathrm{Hom}(X, \varepsilon_{Z'*}(e_{i*}(Q_i))^{1}) \to \cdots
+\]
+is exact. Now an immediate computation shows that (2.3.5.2) reduces to:
+\[
+(2.3.5.3) \quad 0 \to \mathrm{Hom}(\mathbf{Z}, \mathrm{Hom}(X, Q_i)) \to \mathrm{Hom}(\mathrm{Hom}_{\mathrm{Add}(D)}(Z^{0}, i), \mathrm{Hom}(X, Q_i)) \to
+\]
+\[
+\to \mathrm{Hom}(\mathrm{Hom}_{\mathrm{Add}(D)}(Z^{1}, i), \mathrm{Hom}(X, Q_i)) \to \cdots .
+\]</p>
+<p>+ If, for every object \(i\) of \(D\), \(Q_i\) is a totally acyclic module, then we
+see, by applying the functor \(\prod_{i \in \mathrm{ob}(D)}\) to the complexes (2.3.5.1), that we
+again obtain an acyclic complex by (1.3.10.1). Thus \(j(\prod_{i \in \mathrm{ob}(D)} e_{i*}(Q_i))\)
+is an isomorphism.</p>
+<p>+ We leave it to the reader to deduce from this that \(j(F')\) is an
+isomorphism when \(F^n \in I_{(S \times D, \mathcal{O}_S)}\) for all \(n\) (by spectral sequences, for
+example).</p>
+<div class="thm thm-plain corollary" id="Vbis.2.3.6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">(2.3.6)</span></div>
+  <div class="thm-body"><p>Under the conditions of (2.3.5), the morphism \(j\) defines
+\(\mathrm{R}^+\varepsilon_{Z'*}\) as the derived functor of \(\varepsilon_*\).</p></div>
+</div>
+<p>The subcategory of \(K^+(\underline{\Gamma}(S \times D), \mathcal{O}_S)\) defined by the complexes formed
+of objects of \(I_{(S \times D, \mathcal{O}_S)}\) satisfies the conditions of theorem (5.1) of \([[7], I]\), for the
+functor \(K^+(\varepsilon_*)\), by virtue of (1.3.10) and (2.3.5): the corollary follows
+immediately from this remark.</p>
+<div class="thm thm-plain corollary" id="Vbis.2.3.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">(2.3.7)</span></div>
+  <div class="thm-body"><p>Under the conditions of (2.3.5), let \((E, A)\) be a ringed \(D\)-topos
+and \(\theta : (E, A) \to (S \times D, \mathcal{O}_S)\) an augmentation; there exists a canonical isomorphism
+\[
+\mathrm{R}^+\overline{\theta}_* \xrightarrow{\ \sim\ } \mathrm{R}^+\underline{\Gamma}(\theta_*) \circ \mathrm{R}^+\varepsilon_{Z'*} .
+\]</p></div>
+</div>
+<p>This follows from \([[7] - I - 5.4]\).</p>
+<h3 id="Vbis.2.3.8">Remark (2.3.8)</h3>
+<p>We knew a priori that \(\mathrm{R}^+\varepsilon_*\) exists and that we have an isomorphism
+\(\mathrm{R}^+\overline{\theta}_* \xrightarrow{\ \sim\ } \mathrm{R}^+\underline{\Gamma}(\theta_*) \circ \mathrm{R}^+\varepsilon_*\), since \(\underline{\Gamma}(\theta_*)\) and \(\varepsilon_*\) are induced by
+morphisms of ringed topoi (cf. (1.3.6) and (2.1.1)). Nevertheless the preceding computation
+will prove very useful and applicable to other contexts, for, in practice, the
+conditions of (2.3.5) will always be satisfied.</p>
+<p>We shall now give the fundamental examples in which (2.3.5) can be
+applied.</p>
+<p>(2.3.9) In \(\mathrm{Add}(\Delta)\), we set \(Z^n = [n]\) and we define \(d^n : Z^n \to Z^{n+1}\) by the
+formula
+\[
+(2.3.9.1) \qquad d^n = \sum_{i=0}^{n+1} (-1)^i \partial^i
+\]
+where \(\partial^i : [n] \to [n+1]\) is the \(i\)-th face [cf. [3] II 2]. For
+\(t : Z^{0} \to \mathbf{Z}\) we take the obvious natural augmentation.</p>
+<p>The condition of (2.3.4) is trivially satisfied. The condition of (2.3.5)
+follows from ([5] I (3.7.4)).</p>
+<p>(2.3.10) In \(\mathrm{Add}(\Delta \times \Delta)\), we consider the simple complex associated with the double
+complex:
+\[
+(2.3.10.1) \qquad
+\xymatrix{
+([n], [m+1]) \ar[rr]^-{s_1^{n,m+1}} &amp; &amp; ([n+1], [m+1]) \\
+([n], [m]) \ar[rr]_-{s_1^{n,m}} \ar[u]^{s_2^{n,m}} &amp; &amp; ([n+1], [m]) \ar[u]_{s_2^{n+1,m}}
+}
+\]
+with
+\[
+(2.3.10.2) \qquad
+\begin{cases}
+s_1^{n,m} = \displaystyle\sum_{i=0}^{n+1} (-1)^i (\partial^i, \mathrm{id}_{[m]}) \\[1.5ex]
+s_2^{n,m} = \displaystyle\sum_{j=0}^{m+1} (-1)^j (\mathrm{id}_{[n]}, \partial^j) .
+\end{cases}
+\]
+We leave it to the reader to verify (using (2.3.9)) that the
+complex thus defined, equipped with the obvious natural augmentation, satisfies the conditions
+of (2.3.5).</p>
+<p>(2.3.11) The multi-simplicial case is treated analogously (with
+\(\underbrace{\Delta \times \Delta \times \dots \times \Delta}_{p\text{-times}}\)).</p>
+<h3 id="Vbis.2.4">2.4 Relative cohomological descent</h3>
+<p>(2.4.0) Let \(\mathscr{E} \to B\) be a category bifibred in duals of topoi and \(\mathfrak{G}\) a ring
+of \(\underline{\Gamma}(\mathscr{E}^{o})\).</p>
+<p>These data canonically define a category fibred and cofibred in
+abelian categories, denoted \(\underline{\mathrm{Mod}}(\mathscr{E}^{o}, \mathfrak{G})\), over \(B^{o}\) (cf. (1.3.3) and (1.3.4)):
+in all that follows, the "direct image" and "inverse image" functors
+will always be taken with respect to the fibring and cofibring functor:
+\[
+\underline{\mathrm{Mod}}(\mathscr{E}^{o}, \mathfrak{G}) \longrightarrow B^{o} .
+\]</p>
+<div class="thm thm-plain definition" id="Vbis.2.4.0.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.0.1)</span></div>
+  <div class="thm-body"><p>We shall say that a morphism \(f : T \to S\) in \(B\) is flat
+(relatively to \((\mathscr{E}, \mathfrak{G})\)) if \(f_* : \underline{\mathrm{Mod}}(\mathscr{E}_S^{o}, \mathfrak{G}_S) \to \underline{\mathrm{Mod}}(\mathscr{E}_T^{o}, \mathfrak{G}_T)\) is an exact
+functor.</p></div>
+</div>
+<p>(2.4.1) Let \(G\) be a subcategory fibred and cofibred of \(\underline{\mathrm{Mod}}(\mathscr{E}^{o}, \mathfrak{G})\) such that,
+for every object \(S\) of \(B\), \(G_S\) is a <u>thick</u> subcategory (cf. Tohoku (1.11))
+of \((\underline{\mathrm{Mod}}(\mathscr{E}^{o}, \mathfrak{G}))_S\) — The reader will find in section 4 examples of such
+situations.</p>
+<p>If \(S\) is an object of \(B\), we shall denote by \(\mathrm{D}^+(S)\) the derived category
+of \(\underline{\mathrm{Mod}}(\mathscr{E}_S^{o}, \mathfrak{G}_S)\): following \([[7]\ (I\ \S\ 4)]\), we introduce the category \(\mathrm{D}_{G_S}^+(S)\),
+which is identified with the full subcategory of \(\mathrm{D}^+(S)\) formed by the objects \(X'\) such
+that \(H^n(X') \in G_S\) for all \(n\).</p>
+<p><u>We shall assume that the following condition is always satisfied.</u></p>
+<p>(2.4.1.1) For every morphism \(h : T \to S\) in \(B\), the functor
+\(\mathrm{R}^+(h^*) : \mathrm{D}^+(T) \to \mathrm{D}^+(S)\) is such that \(\mathrm{R}^+(h^*)(F) \in \mathrm{D}_{G_S}^+(S)\) if \(F \in G_T\).</p>
+<p>By \([[7]\ (I.\ (7.3).(ii))]\), this condition implies that
+\(\mathrm{R}^+(h^*)(\mathrm{D}_{G_T}^+(T)) \subset \mathrm{D}_{G_S}^+(S)\).</p>
+<p>(2.4.2) Let \(D\) be a \(\mathcal{U}\)-small category: <u>we shall assume in all that follows
+that we are given a complex</u> \(Z'\) <u>of</u> \(\mathrm{Add}(D)\) <u>satisfying the conditions of</u> (2.3.5)
+(in the applications, we shall in fact have \(D = \Delta\) or \(D = \Delta \times \Delta\)).</p>
+<p>If \(X : D^{o} \to B\) is a \(D\)-object of \(B\), we denote by \(\underline{\mathrm{Mod}}_G(\underline{\Gamma}(\overline{X}), \mathfrak{G})\)
+the full subcategory of \(\underline{\mathrm{Mod}}(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) formed by the objects \(F\) such that
+\(e_i^*(F) \in G_i\ (= G_{X_i})\) for every object \(i\) of \(D\): \(\underline{\mathrm{Mod}}_G(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) is a thick subcategory
+of \(\underline{\mathrm{Mod}}(\underline{\Gamma}(\overline{X}), \mathfrak{G})\). We shall denote by \(K_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) (resp. \(\mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\))
+the full subcategory of \(K^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) (resp. \(\mathrm{D}^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\)) formed of the objects \(X'\)
+such that \(H^n(X') \in \underline{\mathrm{Mod}}_G(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) for all \(n\).</p>
+<p>(2.4.3) Let \(X\) and \(X'\) be two \(D\)-objects of \(B\) and \(\alpha : X \longrightarrow X'\) a functorial
+morphism. Recall (cf. (1.3.4)) that we again denote by \(\alpha : (\overline{X}, \mathfrak{G}) \longrightarrow (\overline{X}', \mathfrak{G})\)
+the corresponding morphism of ringed \(D\)-topoi.</p>
+<div class="thm thm-plain definition" id="Vbis.2.4.3.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.3.1)</span></div>
+  <div class="thm-body"><p>We shall say that \(\alpha : X \to X'\) is flat if the corresponding morphism of
+\(D\)-ringed topoi is flat in the sense of (1.3.6.1).</p></div>
+</div>
+<p>We then have the obvious lemma:</p>
+<div class="thm thm-plain lemma" id="Vbis.2.4.3.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.4.3.2)</span></div>
+  <div class="thm-body"><p>For \(\alpha : X \to X'\) to be flat, it is necessary and sufficient that, for
+every object \(i\) of \(D\), \(\alpha_i : X_i \to X'_i\) be a flat morphism (cf. (2.4.0.1)).</p></div>
+</div>
+<p>(2.4.4) Let \(\alpha : X \to X'\) be a morphism; it defines a functor
+\[
+(2.4.4.1) \qquad K^+(\underline{\Gamma}(\alpha_*)) : K^+(\underline{\Gamma}(\overline{X}), \mathfrak{G}) \longrightarrow K^+(\underline{\Gamma}(\overline{X}'), \mathfrak{G}) .
+\]</p>
+<div class="thm thm-plain lemma" id="Vbis.2.4.4.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.4.4.2)</span></div>
+  <div class="thm-body"><p>The functor
+\[
+K^+(\underline{\Gamma}(\alpha_*)) \big|\, K_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G}) : K_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G}) \longrightarrow K^+(\underline{\Gamma}(\overline{X}'), \mathfrak{G})
+\]
+possesses a right derived functor, denoted \(\mathrm{R}_G^+\underline{\Gamma}(\alpha_*)\), and the canonical morphism
+\[
+\mathrm{R}_G^+\underline{\Gamma}(\alpha_*) \longrightarrow \mathrm{R}^+\underline{\Gamma}(\alpha_*) \big|\, \mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})
+\]
+is a morphism.</p>
+  <p>Moreover \(\mathrm{R}_G^+(\mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})) \subset \mathrm{D}_G^+(\underline{\Gamma}(\overline{X}'), \mathfrak{G})\).</p></div>
+</div>
+<p>The first part follows from (1.3.10) and from \([[7] - (I.(5.2))]\). To
+verify the last assertion, it suffices to show, by virtue of \([[7] - (I.7.3).(ii)]\),
+that \(\mathrm{R}^+\underline{\Gamma}(\alpha_*)(F) \in \mathrm{D}_G^+(\underline{\Gamma}(\overline{X}'), \mathfrak{G})\) when \(F \in \underline{\mathrm{Mod}}_G(\underline{\Gamma}(\overline{X}), \mathfrak{G})\), which follows from the
+explicit computation of \(\mathrm{R}^+\underline{\Gamma}(\alpha_*)\) given by (1.3.11) and from hypothesis (2.4.1.1).</p>
+<p>(2.4.5) Let \(S\) be an object of \(B\): the ringed \(D\)-topos \((\overline{C_S^D}, \mathfrak{G})\) (cf. (1.2.6))
+is identified with the constant ringed \(D\)-topos \((\mathscr{E}_S^{o} \times D, \mathfrak{G}_S)\) and we have the following lemma
+which follows from \([[7](I.7.3).(ii))]\):</p>
+<div class="thm thm-plain lemma" id="Vbis.2.4.5.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.4.5.1)</span></div>
+  <div class="thm-body"><p>The functor \(\mathrm{R}^+\varepsilon_{Z'*} \big|\, \mathrm{D}_G^+(\underline{\Gamma}(\overline{C_S^D}), \mathfrak{G})\), denoted \(\mathrm{R}_G^+\varepsilon_{Z'*}\), takes
+its values in \(\mathrm{D}_{G_S}^+(S)\) and is identified with a right derived functor of the functor
+\[
+K^+(\varepsilon_*) \big|\, K_G^+(\underline{\Gamma}(\overline{C_S^D}), \mathfrak{G}) : K_G^+(\underline{\Gamma}(\overline{C_S^D}), \mathfrak{G}) \longrightarrow K^+(S) .
+\]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="Vbis.2.4.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.4.6)</span></div>
+  <div class="thm-body"><p>Let \(\theta : X \longrightarrow C_S^D\) be an augmented \(D\)-object of \(B\): the functor
+\(K^+(\overline{\theta}_*) \big|\, K_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) possesses a right derived functor, denoted \(\mathrm{R}_G^+\overline{\theta}_*\), which takes
+its values in \(\mathrm{D}_{G_S}^+(S)\). Moreover, there exists a canonical isomorphism
+\[
+\mathrm{R}_G^+\overline{\theta}_* \xrightarrow{\ \sim\ } \mathrm{R}_G^+\varepsilon_{Z'*} \circ \mathrm{R}_G^+\underline{\Gamma}(\theta_*) .
+\]</p></div>
+</div>
+<p>Proof left to the reader on the basis of what precedes.</p>
+<p>We are now in a position to give the definitions relating
+to cohomological descent.</p>
+<p>(2.4.7) Let \(\theta : X \longrightarrow C_S^D\) be an augmented \(D\)-object of \(B\). Suppose that \(\theta\) is
+flat, so that the restriction to \(\mathrm{D}_{G_S}^+(S)\) of the functor \(\mathrm{L}^+\overline{\theta}^*\) takes its values
+in \(\mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\): we shall denote by \(\mathrm{L}_G^+\overline{\theta}^*\) this restriction. With this notation:</p>
+<div class="thm thm-plain lemma" id="Vbis.2.4.7.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">(2.4.7.1)</span></div>
+  <div class="thm-body"><p>There exist two functorial morphisms
+\(\alpha : \mathrm{id}_{\mathrm{D}_{G_S}^+(S)} \to \mathrm{R}_G^+\overline{\theta}_* \circ \mathrm{L}_G^+\overline{\theta}^*\) and
+\(\beta : \mathrm{L}_G^+\overline{\theta}^* \circ \mathrm{R}_G^+\overline{\theta}_* \longrightarrow \mathrm{id}_{\mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})}\) placing these two functors in adjunction.</p></div>
+</div>
+<p>This follows immediately from (2.2.3.1) and (2.4.6).</p>
+<div class="thm thm-plain definition" id="Vbis.2.4.8">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.8)</span></div>
+  <div class="thm-body"><p>We say that \(\theta\) is an augmentation of cohomological 1-descent
+relatively to \(G\) if</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1°)</span> <p>\(\theta\) is flat.</p></li>
+  <li><span class="item-label">2°)</span> <p>The functor \(\mathrm{L}_G^+\overline{\theta}^*\) is fully faithful.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="Vbis.2.4.9">Remark (2.4.9)</h3>
+<p>Condition 2°) of the preceding definition can also
+be expressed by saying that the morphism \(\alpha\) in (2.4.7.1) is an isomorphism.</p>
+<div class="thm thm-plain definition" id="Vbis.2.4.10">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.10)</span></div>
+  <div class="thm-body"><p>Let \(\theta : X \longrightarrow C_S^D\) be an augmented \(D\)-object of \(B\). We say that
+\(\theta\) is an augmentation of effective descent relatively to \(G\) if the functor
+\[
+\underline{\Gamma}(\theta^*) \circ \varepsilon^* : G_S \longrightarrow \underline{\Gamma}^{\mathrm{Cocart}}(D, G)
+\]
+is an equivalence of categories.</p></div>
+</div>
+<div class="thm thm-plain definition" id="Vbis.2.4.11">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.11)</span></div>
+  <div class="thm-body"><p>We say that \(\theta\) is an augmentation of cohomological 2-descent
+(or of effective cohomological descent) relatively to \(G\) if \(\theta\) is at the same time an
+augmentation of cohomological 1-descent and of effective descent relatively to \(G\).</p></div>
+</div>
+<p>From the proof of (2.2.7) we then deduce the following result:</p>
+<div class="thm thm-plain theorem" id="Vbis.2.4.12">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">(2.4.12)</span></div>
+  <div class="thm-body"><p>Let \(\theta : X \longrightarrow C_S^D\) be an augmentation of cohomological 2-descent
+relatively to \(G\). Then the essential image of \(\mathrm{L}_G^+\overline{\theta}^*\) is the full subcategory
+of \(\mathrm{D}_G^+(\underline{\Gamma}(\overline{X}), \mathfrak{G})\) formed of the complexes \(F'\) such that for every \(n\), \(H^n(F')\)
+is a cocartesian section of \(G\).</p></div>
+</div>
+<p>The following proposition, whose verification is left to the reader,
+allows one to transcribe definition (2.4.10) into the language of (\([4]\). 6):</p>
+<div class="thm thm-plain proposition" id="Vbis.2.4.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.4.13)</span></div>
+  <div class="thm-body"><p>For \(\theta : X \longrightarrow C_S^D\) to be an augmentation of effective descent
+relatively to \(G\), it is necessary and sufficient that the functor \(D^{o} \longrightarrow B/S\)
+over \(B\), defined by \(\theta\), induce an equivalence between the category of
+cartesian sections of \(G^{o}\) over \(B/S\) and the category of cartesian
+sections of \(G^{o}\) over \(D^{o}\).</p></div>
+</div>
+<div class="thm thm-plain corollary" id="Vbis.2.4.14">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">(2.4.14)</span></div>
+  <div class="thm-body"><p>Suppose that the finite fibre products are representable
+in \(B\) and let \(f : R \to S\) be a morphism: for the augmented semi-simplicial
+object \([R\,|_f\,S]\) (cf. (1.2.7)) to be of effective descent relatively to \(G\),
+it is necessary and sufficient that \(f\) be a morphism of effective descent for the
+fibred category \(G^{o}\) over \(B\).</p></div>
+</div>
+<p>This follows from (2.4.13) and from (\([4] - 9\)).</p>
+<div class="thm thm-plain definition" id="Vbis.2.4.15">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.15)</span></div>
+  <div class="thm-body"><p>Suppose that the finite fibre products are representable
+in \(B\) and let \(f : R \to S\) be a morphism. We shall say that \(f\) is a morphism
+of cohomological \(i\)-descent relatively to \(G\) (\(i = 1, 2\)) if the augmented semi-simplicial
+object \([R\,|_f\,S]\) is of cohomological \(i\)-descent relatively to \(G\).</p></div>
+</div>
+<div class="thm thm-plain definition" id="Vbis.2.4.16">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">(2.4.16)</span></div>
+  <div class="thm-body"><p>Suppose that the finite fibre products are representable
+in \(B\) and let \(\theta : X \longrightarrow C_S^D\) be an augmentation: we shall say that \(\theta\) is an
+augmentation of universal cohomological \(i\)-descent (\(i = 1, 2\)) relatively to \(G\)
+if, for every morphism \(T \longrightarrow S\), the augmentation \(X_T \xrightarrow{\ \theta_T\ } C_T^D\) obtained by
+base change is an augmentation of cohomological \(i\)-descent relatively
+to \(G\).</p></div>
+</div>
+<p>The notion of <u>morphism of universal cohomological \(i\)-descent relatively
+to \(G\)</u> is deduced immediately from the two preceding definitions.</p>
+<p>We shall often use the terminology "augmentation of cohomological \(G\)-\(i\)-descent"
+in place of "augmentation of cohomological \(i\)-descent relatively
+to \(G\)".</p>
+<h3 id="Vbis.2.5">2.5 The descent spectral sequence</h3>
+<p>(2.5.1) Let \(A\) be an abelian category. We denote by \(F(A)\) the category whose
+objects are the objects of \(A\), equipped with a discrete and codiscrete filtration,
+and whose morphisms are the filtered morphisms of \(A\): the category \(F(A)\) is
+an additive category (but not abelian).</p>
+<p>The category \(K(F(A))\) of filtered complexes of \(A\), with discrete
+and codiscrete filtration degree by degree, is a triangulated category and the canonical
+functors
+\[
+(2.5.1.1) \qquad \mathrm{Gr}_n : K(F(A)) \longrightarrow K(A)
+\]
+are triangulated. The set \(\Sigma\) of morphisms \(f\) of \(K(F(A))\) such that \(\mathrm{Gr}_n(f)\)
+is a quasi-isomorphism for every \(n\) is therefore a saturated multiplicative system
+[cf. [9]. §2. n°1].</p>
+<p>By inverting the arrows of this system, we obtain a new triangulated
+category denoted \(\mathrm{D}\,F(A)\) and the functors \(\mathrm{Gr}_n\) extend to functors
+\[
+(2.5.1.2) \qquad \mathrm{Gr}_n : \mathrm{D}\,F(A) \longrightarrow \mathrm{D}(A) .
+\]</p>
+<p>In what follows we shall consider only complexes bounded below:
+we naturally introduce the notations \(K^+(F(A))\) and \(\mathrm{D}^+F(A)\).</p>
+<p>(2.5.2) Let \(B\) be a thick subcategory of \(A\) and let us denote by \(K_B^+(F(A))\)
+the full subcategory of \(K^+(F(A))\) whose objects are the complexes \(X'\)
+such that \(H^i(\mathrm{Gr}_j(X')) \in B\) for every pair of integers \((i, j)\): \(K_B^+(F(A))\) is a
+<u>localizing triangulated subcategory</u> of \(K(F(A))\) [cf. [7]. (I. §5)]. We
+shall denote by \(\mathrm{D}_B^+F(A)\) the full subcategory of \(\mathrm{D}\,F(A)\) whose objects
+are the complexes bounded below \(X'\) such that \(H^i(\mathrm{Gr}_j(X')) \in B\) for
+every pair \((i, j)\): by (loc. cit.), \(\mathrm{D}_B^+F(A)\) is identified with the category
+of fractions \(K_B^+(F(A))_\Sigma \cap K_B^+(F(A))\).</p>
+<p>The "forgetting of filtrations" functor:
+\[
+\iota : K^+(F(A)) \longrightarrow K^+(A)
+\]
+is triangulated. Moreover, it follows from \([[5]. I. (4.7)]\) that \(\iota(f)\) is a quasi-isomorphism
+if \(f \in \Sigma\) and that \(\iota(K_B^+(F(A)) \subset K_B^+(A))\). The functor \(\iota\) thus extends
+to a triangulated functor
+\[
+(2.5.2.1) \qquad \iota : \mathrm{D}^+F(A) \longrightarrow \mathrm{D}^+(A)
+\]
+such that \(\iota(\mathrm{D}_B^+F(A)) \subset \mathrm{D}_B^+(A)\).</p>
+<p>Let us note finally that there exists a canonical <u>spectral functor</u> \(\mathrm{D}_B^+F(A) \to B\),
+abutting to \(H^n \circ \iota\), and whose \(E_1\) term is given by \(H^{p+q} \circ \mathrm{Gr}_p\)
+[cf. [5] I. (4.2)].</p>
+<p><u>We now return to the notations of (2.3)</u> assuming \(D = \Delta\):
+\(Z'\) will denote the complex of \(\mathrm{Add}(\Delta)\) defined by (2.3.9.1).</p>
+<div class="thm thm-plain proposition" id="Vbis.2.5.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.5.3)</span></div>
+  <div class="thm-body"><p>Let \((S, \mathcal{O}_S)\) be a ringed topos. The functor
+\(\mathrm{R}^+\varepsilon_{Z'*} : \mathrm{D}^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \to \mathrm{D}^+(S, \mathcal{O}_S)\) possesses a canonical factorization
+\[
+\mathrm{D}^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \xrightarrow{\ {}^{F}\mathrm{R}^+\varepsilon_{Z'*}\ } \mathrm{D}^+F(S, \mathcal{O}_S) \xrightarrow{\ \iota\ } \mathrm{D}^+(S, \mathcal{O}_S)
+\]
+Moreover, for every integer \(i\), the following diagram is commutative:
+\[
+\xymatrix@C=3em{
+\mathrm{D}^+(\underline{\Gamma}(S \times D), \mathcal{O}_S) \ar[rr]^-{\mathrm{R}^+(e_i^*)} \ar[dr]_-{{}^{F}\mathrm{R}^+\varepsilon_{Z'*}} &amp; &amp; \mathrm{D}^+(S, \mathcal{O}_S) \\
+&amp; \mathrm{D}^+F(S, \mathcal{O}_S) \ar[ur]_-{\mathrm{Gr}_i} &amp;
+}
+\]</p></div>
+</div>
+<p>Consider the functor \(C^+(C^+(S, \mathcal{O}_S)) \xrightarrow{\ (\ )_s\ } C^+(S, \mathcal{O}_S)\): if \(X''\) is
+an object of \(C^+(C^+(S, \mathcal{O}_S))\), we equip \((X'')_s\) with its second canonical filtration
+[cf. [5]. I.4.8]; we thus obtain a factorization:
+\[
+(2.5.3.1) \qquad (\ )_s : C^+(C^+(S, \mathcal{O}_S)) \longrightarrow C^+(F(S, \mathcal{O}_S)) \xrightarrow{\ \iota\ } C^+(S, \mathcal{O}_S)
+\]
+which passes to the categories \(K^+\):
+\[
+(2.5.3.2) \qquad (\ )_s : K^+(C^+(S, \mathcal{O}_S)) \longrightarrow K^+(F(S, \mathcal{O}_S)) \xrightarrow{\ \iota\ } K^+(S, \mathcal{O}_S)
+\]
+since a homotopy of \(C^+(C^+(S, \mathcal{O}_S))\) induces a filtered homotopy.</p>
+<p>We then have a diagram:
+\[
+(2.5.3.3) \qquad
+\xymatrix@R=1.6em@C=2.4em{
+\mathrm{D}^+(\underline{\Gamma}(S \times \Delta), \mathcal{O}_S) \ar[rr]^-{\mathrm{R}^+\varepsilon_{Z'*}} \ar@{--&gt;}[dr] &amp; &amp; \mathrm{D}^+(S, \mathcal{O}_S) \\
+&amp; \mathrm{D}^+F(S, \mathcal{O}_S) \ar[ur]_-{\iota} &amp; \\
+&amp; K^+(F(S, \mathcal{O}_S)) \ar[u] \ar[dr]^-{\iota} &amp; \\
+K^+(\underline{\Gamma}(S \times \Delta), \mathcal{O}_S) \ar[uuu] \ar[ur] \ar[rr]_-{(\ )_s \circ K^+(\varepsilon_{Z'*})} &amp; &amp; K^+(S, \mathcal{O}_S) \ar[uuu]
+}
+\]
+and one verifies that there exists a functor
+\[
+{}^{F}\mathrm{R}^+\varepsilon_{Z'*} : \mathrm{D}^+(\underline{\Gamma}(S \times \Delta), \mathcal{O}_S) \longrightarrow \mathrm{D}^+F(S, \mathcal{O}_S)
+\]
+and only one making (2.5.3.3) commutative.</p>
+<p>The rest of the proposition is obvious.</p>
+<div class="thm thm-plain proposition" id="Vbis.2.5.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.5.4)</span></div>
+  <div class="thm-body"><p>Let \((E, A)\) be a ringed semi-simplicial topos and
+\(\theta : (E, A) \longrightarrow (S \times \Delta, \mathcal{O}_S)\) an augmentation: for every integer \(i\), we denote
+by \(\theta_i : (E_i, A_i) \to (S, \mathcal{O}_S)\) the morphism of ringed topos induced by \(\theta\) over
+\(i\).</p>
+  <p>The functor \(\mathrm{R}^+\overline{\theta}_* : \mathrm{D}^+(\underline{\Gamma}(E), A) \longrightarrow \mathrm{D}^+(S, \mathcal{O}_S)\) possesses a canonical
+factorization
+\[
+\mathrm{D}^+(\underline{\Gamma}(E), A) \xrightarrow{\ {}^{F}\mathrm{R}^+\overline{\theta}_*\ } \mathrm{D}^+F(S, \mathcal{O}_S) \xrightarrow{\ \iota\ } \mathrm{D}^+(S, \mathcal{O}_S)
+\]
+such that for every integer \(i\), the canonical diagram
+\[
+\xymatrix@C=3em{
+\mathrm{D}^+(\underline{\Gamma}(E), A) \ar[rr]^-{\mathrm{R}^+ e_i^*} \ar[d]_{{}^{F}\mathrm{R}^+\overline{\theta}_*} &amp; &amp; \mathrm{D}^+(E_i, A_i) \ar[d]^{\mathrm{R}^+\theta_{i*}} \\
+\mathrm{D}^+F(S, \mathcal{O}_S) \ar[rr]_-{\mathrm{Gr}_i} &amp; &amp; \mathrm{D}^+(S, \mathcal{O}_S)
+}
+\]
+is essentially commutative.</p></div>
+</div>
+<p>Follows from what precedes and from (1.3.12).</p>
+<div class="thm thm-plain proposition" id="Vbis.2.5.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.5.5)</span></div>
+  <div class="thm-body"><p>Let \((E, A)\) be a ringed semi-simplicial topos and
+\(\theta : (E, A) \longrightarrow (S \times \Delta, \mathcal{O}_S)\) an augmentation of cohomological 1-descent. Let
+\(H : (S, \mathcal{O}_S) \longrightarrow (R, \mathcal{O}_R)\) be a morphism of ringed topoi. Then there exists a spectral
+functor from \({}'\mathrm{D}^+(S, \mathcal{O}_S)\) to \(\underline{\mathrm{Mod}}(R, \mathcal{O}_R)\):
+\[
+E_1^{pq} = \mathrm{R}^q(H \circ \theta_p)_* \circ \mathrm{L}^+\theta_p^* \Longrightarrow \mathrm{R}^{p+q}H_*
+\]
+called the <u>descent spectral functor</u>.</p></div>
+</div>
+<p>Let \(H \circ \theta : (E, A) \longrightarrow (R \times \Delta, \mathcal{O}_R)\) be the augmentation canonically deduced
+from \(\theta\) by composition with \(H\); we have
+\[
+(2.5.5.1) \qquad \overline{(H \circ \theta)}_* = H_* \circ \overline{\theta}_*
+\]
+so that the diagram
+\[
+(2.5.5.2) \qquad
+\xymatrix@R=2.2em@C=2.4em{
+\mathrm{D}^+(S, \mathcal{O}_S) \ar[rr]^-{\mathrm{L}^+(\overline{\theta}^*)} \ar[dr]_-{\mathrm{R}^+H_*} &amp; &amp; \mathrm{D}^+(\underline{\Gamma}(E), A) \ar[dl]^-{\mathrm{R}^+\overline{(H \circ \theta)}_*} \\
+&amp; \mathrm{D}^+(R, \mathcal{O}_R) &amp;
+}
+\]
+is essentially commutative.</p>
+<p>\((\mathrm{R}^+\overline{(H \circ \theta)}_* \xrightarrow{\ \sim\ } \mathrm{R}^+H_* \circ \mathrm{R}^+\overline{\theta}_*\) and
+\(\mathrm{id}_{\mathrm{D}^+(S, \mathcal{O}_S)} \xrightarrow{\ \sim\ } \mathrm{R}^+\overline{\theta}_* \circ \mathrm{L}^+(\overline{\theta}^*))\).
+Thanks to (2.5.4), for every \(i\) we have an essentially commutative diagram:
+\[
+(2.5.5.3) \qquad
+\xymatrix@R=2.4em@C=2.6em{
+\mathrm{D}^+(S, \mathcal{O}_S) \ar[r]^-{\mathrm{L}^+\overline{\theta}^*} \ar[ddr]_-{\mathrm{R}^+H_*} &amp; \mathrm{D}^+(\underline{\Gamma}(E), A) \ar[r]^-{\mathrm{R}^+(e_i^*)} \ar[d]|-{{}^{F}\mathrm{R}^+\overline{(H \circ \theta)}_*} &amp; \mathrm{D}^+(E_i, A_i) \ar[d]^-{\mathrm{R}^+(H \circ \theta_i)_*} \\
+&amp; \mathrm{D}^+F(R, \mathcal{O}_R) \ar[r]^-{\mathrm{Gr}_i} \ar[d]_-{\iota} &amp; \mathrm{D}^+(R, \mathcal{O}_R) \\
+&amp; \mathrm{D}^+(R, \mathcal{O}_R) &amp;
+}
+\]
+The announced spectral functor is obtained by considering the canonical spectral functor
+on \(\mathrm{D}^+F(R, \mathcal{O}_R)\), which we compose with
+\({}^{F}\mathrm{R}^+\overline{(H \circ \theta)}_* \circ \mathrm{L}^+(\overline{\theta}^*)\).</p>
+<p>We leave it to the reader to verify the following proposition:</p>
+<div class="thm thm-plain proposition" id="Vbis.2.5.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.5.6)</span></div>
+  <div class="thm-body"><p>With the preceding notation, the term \(E_2^{pq}\) of the preceding
+spectral functor is written:
+\[
+\check{H}^p \circ \mathrm{R}^q((H \circ \theta)_*) \circ \mathrm{L}^+\overline{\theta}^*
+\]
+where \(\check{H}^p : \underline{\mathrm{Mod}}(\underline{\Gamma}(R \times \Delta), \mathcal{O}_R) \longrightarrow \underline{\mathrm{Mod}}(R, \mathcal{O}_R)\) is the functor which associates to every functor
+\(\Delta \xrightarrow{\ F\ } \underline{\mathrm{Mod}}(R, \mathcal{O}_R)\) the homology object in degree \(p\) of the associated complex
+(denoted \(\varepsilon_{Z'*}(F)'\) in (2.3.3)).</p></div>
+</div>
+<p>We now return to the terminology introduced in (2.4):
+thanks to the sorites (2.5.2), all the preceding considerations will transcribe
+word for word by placing the letter \(G\) as a subscript wherever this makes sense.
+The details are left to the reader; we obtain in particular:</p>
+<div class="thm thm-plain proposition" id="Vbis.2.5.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">(2.5.7)</span></div>
+  <div class="thm-body"><p>Let \(\theta : X \longrightarrow C_S^D\) be an augmentation of cohomological 1-descent
+relatively to \(G\) and let \(h : S \longrightarrow R\) be a morphism of \(B\); there exists a
+spectral functor from \(\mathrm{D}_{G_S}^+(S)\) to \(G_R\):
+\[
+E_1^{pq} = \mathrm{R}_G^q(h \circ \theta)_* \circ \mathrm{L}_G^+\theta_p^* \Longrightarrow \mathrm{R}_G^{p+q}h_*
+\]
+with \(E_2^{pq} = \check{H}^p \circ \mathrm{R}_G^q\underline{\Gamma}((h \circ \theta)_*) \circ \mathrm{L}_G^+\overline{\theta}^*\).</p></div>
+</div>
+<section id="footnotes"><ol><li id="Vbis-fn4"><p>(∗) for every complex \(K'\), \(K'[-n]\) denotes the complex \(T^{-n}(K')\), where \(T\) is the translation functor. </p> <a class="backref" href="#Vbis-fn4ref">↩</a></li><li id="Vbis-fn5"><p>(∗) For every abelian category \(A\), the letter \(Q\) denotes the canonical functor \(K^+(A) \longrightarrow \mathrm{D}^+(A)\). </p> <a class="backref" href="#Vbis-fn5ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="Vbis-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="Vbis-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#Vbis-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

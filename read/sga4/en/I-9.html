@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories. — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories.. The present section, of a more technical nature than the other sections of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/I-9.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-9.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-9.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-9.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories. — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories.. The present section, of a more technical nature than the other sections of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/I-9.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories. — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/I-9.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/I-9.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.9">9. Accessible functors, cardinal filtrations, and the construction of small generating subcategories.</h2>
+<p>The present section, of a more technical nature than the other sections of this
+exposé, will be used in this seminar only in IV 9 and in VI 4, which are not used
+elsewhere in the Seminar. It is therefore advisable to skip the reading of the present section, at
+least on a first reading!</p>
+<h3 id="I.9.0">9.0.</h3>
+<p>All the categories considered in the present number are assumed to be
+\(\mathcal{U}\)-categories. Except for the small index categories \(I, J \ldots\) that we shall have to use,
+the developments that follow will mainly apply to "large" categories \(E, F \ldots\)
+that are stable under small filtered inductive limits. It will however most often suffice
+that a slightly weaker condition be satisfied (condition L in 9.1 below). All the
+cardinals considered in the present number are assumed to be \(\in \mathcal{U}\).</p>
+<p>Following a suggestion of P. DELIGNE, we shall study, for a functor \(f : E \to F\)
+between large categories, a condition of commutation of \(f\) with certain types of inductive
+limits that are filtered, a condition that is remarkably stable, and which will be satisfied for the functors
+that are most important among those one encounters in nature. The applications we have in view,
+for our seminar, are 9.13.3, 9.13.4 (used in VI 4) and above all 9.25, which gives, in
+a nontrivial case, the existence of a small generating family in a category of sections
+of a fibred category; this result will be used in IV 9.16.</p>
+<div class="thm thm-remark definition" id="I.9.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.1</span></div>
+  <div class="thm-body">
+  <p>a) Let \(I\) be a preordered set and \(\pi\) a cardinal. We say that \(I\) is <em>large
+relative to \(\pi\)</em> if \(I\) is filtered, and if every subset of \(I\) of cardinal \(\leq \pi\) admits an upper bound
+in \(I\).</p>
+  <p>b) Let \(E\) be a category. If \(\pi\) is a cardinal, we say that \(E\) satisfies condition \(L_\pi\)
+if for every small ordered set \(I\) large relative to \(\pi\), \(E\) is stable under the inductive
+limits of type \(I\). We say that \(E\) satisfies condition \(L\) if there exists a cardinal \(\pi \in \mathcal{U}\)
+such that \(E\) satisfies condition \(L_\pi\).</p>
+  </div>
+</div>
+<h3 id="I.9.1.1">9.1.1.</h3>
+<p>When in 9.1 a) one has \(\pi \geq 2\), the second stated condition already implies that
+\(I\) is filtered, and if \(\pi\) is finite, "\(I\) large relative to \(\pi\)" simply means that \(I\) is filtered.
+In what follows we shall hardly be interested in anything other than the case where \(\pi\) is infinite. Note that if
+\(\pi, \pi'\) are two cardinals such that \(\pi' \geq \pi\), then \(I\) large relative to \(\pi'\) evidently implies
+\(I\) large relative to \(\pi\).</p>
+<h3 id="I.9.1.2">9.1.2.</h3>
+<p>As announced in 9.0, the conditions \(L_\pi\), \(L\) should be regarded as
+technical variants of the stronger condition of stability under small filtered inductive
+limits. It is clear that if \(\pi, \pi'\) are cardinals such that \(\pi' \geq \pi\), then condition
+\(L_\pi\) implies condition \(L_{\pi'}\).</p>
+<div class="thm thm-remark definition" id="I.9.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.2</span></div>
+  <div class="thm-body"><p>Let \(f : E \to F\) be a functor. If \(\pi\) is a cardinal, we say that \(f\) is
+<em>\(\pi\)-preaccessible</em> (resp. <em>\(\pi\)-accessible</em>) if \(E\) satisfies \(L_\pi\) (9.1) and if for every ordered
+set \(I \in \mathcal{U}\) large relative to \(\pi\), and every inductive system \((X_i)_{i\in I}\) in \(E\) of type \(I\), the
+canonical morphism
+\[
+\varinjlim_i f(X_i) \to f(\varinjlim_i X_i)
+\]
+is a monomorphism (resp. an isomorphism). We say that \(f\) is <em>preaccessible</em> (resp.
+<em>accessible</em>) (relative to the universe \(\mathcal{U}\)) if there exists a cardinal \(\pi \in \mathcal{U}\) such that \(f\) is
+\(\pi\)-preaccessible (resp. \(\pi\)-accessible).</p></div>
+</div>
+<p>The category of \(\pi\)-accessible (resp. accessible) functors from \(E\) to \(F\) will be denoted
+\(\underline{\mathrm{Hom}}(E,F)_\pi\) resp. \(\underline{\mathrm{Hom}}(E,F)_{\mathrm{acc}}\).</p>
+<h3 id="I.9.2.1">9.2.1.</h3>
+<p>Evidently, a functor commuting with small filtered \(\varinjlim\) (e.g. a functor
+admitting a right adjoint) is \(\pi\)-accessible for every cardinal \(\pi \geq 2\).</p>
+<div class="thm thm-remark definition" id="I.9.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.3</span></div>
+  <div class="thm-body"><p>Let \(E\) be a category, \(X\) an object of \(E\),
+\[
+h_X^\circ : E \to (\mathcal{U}\text{-Ens})
+\]
+the covariant functor it represents, \(\pi \in \mathcal{U}\) a cardinal. We say that \(X\) is a
+<em>\(\pi\)-preaccessible</em> (resp. <em>\(\pi\)-accessible</em>) object of \(E\) if the functor \(h_X^\circ\) is <em>\(\pi\)-preaccessible</em>
+(resp. <em>\(\pi\)-accessible</em>); we say that \(X\) is <em>preaccessible</em> (resp. <em>accessible</em>) if there exists a
+cardinal \(\pi \in \mathcal{U}\) such that \(X\) is a \(\pi\)-preaccessible (resp. \(\pi\)-accessible) object of \(E\).</p></div>
+</div>
+<h3 id="I.9.3.1">9.3.1.</h3>
+<p>We denote by \(E_\pi\) the full subcategory of \(E\) consisting of the \(\pi\)-accessible objects
+of \(E\).</p>
+<p>When one applies definition 9.3 to a category of the form \(\underline{\mathrm{Hom}}(C,F)\), the
+terminology introduced presents a priori an ambiguity with the analogous terminology
+introduced in 9.2, when one interprets the objects of \(\underline{\mathrm{Hom}}(C,F)\) as functors; it does not
+seem, however, that there is any serious risk of confusion.</p>
+<div class="thm thm-remark definition" id="I.9.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.4</span></div>
+  <div class="thm-body"><p>Let \(E\) be a category, \(\pi \in \mathcal{U}\) a cardinal. We say that \(E\) is a
+<em>\(\pi\)-preaccessible</em> (resp. <em>\(\pi\)-accessible</em>) category if there exists in \(E\) a small
+full subcategory \(C\) which is generating (7.1) and whose objects are <em>\(\pi\)-preaccessible</em>
+(resp. <em>\(\pi\)-accessible</em>) (9.3). We say that \(E\) is a <em>preaccessible</em> (resp.
+<em>accessible</em>) category if there exists a cardinal \(\pi \in \mathcal{U}\) such that \(E\) is \(\pi\)-preaccessible (resp.
+\(\pi\)-accessible).</p></div>
+</div>
+<p>For important examples, cf. 9.11.3 below.</p>
+<div class="thm thm-plain proposition" id="I.9.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.5</span></div>
+  <div class="thm-body"><p>Let \(f : E \to F\) be a functor between categories such that \(F\) is
+accessible and every object of \(E\) is accessible. Then, if \(f\) admits a left adjoint, \(f\)
+is accessible.</p></div>
+</div>
+<p>Indeed, by hypothesis, \(F\) admits a small conservative family of representable functors
+\(F \to (\mathcal{U}\text{-Ens})\) that are accessible, so we are reduced at once to showing
+that the composite of \(f\) with each of the preceding functors is accessible. Now since \(f\) admits
+a left adjoint, these composites are representable functors \(E \to (\mathcal{U}\text{-Ens})\), hence
+accessible by the hypothesis on \(E\).</p>
+<div class="thm thm-plain proposition" id="I.9.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.6</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) and \(F\) be two categories, \(\pi \in \mathcal{U}\) a cardinal, and consider the
+full subcategory \(\underline{\mathrm{Hom}}(E,F)_\pi\) of \(\underline{\mathrm{Hom}}(E,F)\) consisting of the \(\pi\)-accessible functors
+(9.2) from \(E\) to \(F\).</p>
+  <p>(i) This subcategory is stable under every type of \(\varinjlim\) that is representable in \(F\).</p>
+  <p>(ii) Suppose \(F\) is \(\pi\)-accessible (9.4), and let \(J\) be a category such that
+\(\mathrm{card}\, \mathrm{Fl}\, J \leq \pi\) and such that the \(\varprojlim\) of type \(J\) are representable in \(F\), so that the
+\(\varprojlim\) of type \(J\) are representable in \(\underline{\mathrm{Hom}}(E,F)\). Then the subcategory
+\(\underline{\mathrm{Hom}}(E,F)_\pi\) is stable under the \(\varprojlim\) of type \(J\).</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="I.9.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.7</span></div>
+  <div class="thm-body"><p>Let \(E\) and \(F\) be two categories, with \(F\) accessible (9.4). Then the
+full subcategory \(\underline{\mathrm{Hom}}(E,F)_{\mathrm{acc}}\) of \(\underline{\mathrm{Hom}}(E,F)\) consisting of the accessible functors
+is stable under every type of inductive or projective limit, relative to a small index
+category \(J\), that is representable in \(F\) (hence in \(\underline{\mathrm{Hom}}(E,F)\)).</p></div>
+</div>
+<p>Proof of 9.6. Assertion (i) follows trivially from the commutation of the functor \(\varinjlim\)
+with arbitrary inductive limits. For (ii), let \((f_j)_{j\in J}\) be a projective system of
+\(\pi\)-accessible functors \(E \to F\), \(f = \varprojlim f_j\) its projective limit, which is computed
+"argument by argument"; let us prove that \(f\) is \(\pi\)-accessible, i.e. that for every ordered
+set \(I \in \mathcal{U}\) large relative to \(\pi\), and every inductive system \((X_i)_{i\in I}\) in \(E\), the
+canonical morphism
+\[
+\varinjlim_i ((\varprojlim_j f_j)(X_i)) \to (\varprojlim_j f_j)(\varinjlim_i X_i)
+\]
+is an isomorphism. Now the "argument by argument" computation of the functor \(\varprojlim_j f_j\)
+allows us to identify the preceding canonical morphism with the canonical morphism
+\[
+\varinjlim_i \varprojlim_j f_j(X_i) \to \varprojlim_j \varinjlim_i f_j(X_i)
+\]
+associated to the bifunctor
+\[
+(i,j) \mapsto f_j(X_i) : I\times J \to F .
+\]
+Thus 9.6 is a consequence of the more general assertion:</p>
+<div class="thm thm-plain corollaire" id="I.9.8">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.8</span></div>
+  <div class="thm-body"><p>Let \(F\) be a \(\pi\)-accessible category, \(I\) an ordered set large
+relative to \(\pi\), \(J\) a small category such that \(\mathrm{card}\, \mathrm{Fl}\, J \leq \pi\), and such that the \(\varprojlim\) of type
+\(J\) are representable in \(F\), \(h : I\times J \to F\) a functor; then the canonical morphism
+\[
+\varinjlim_i \varprojlim_j h(i,j) \to \varprojlim_j \varinjlim_i h(i,j) \tag{9.8.1}
+\]
+is an isomorphism. In other words, the functor
+\[
+\varinjlim_i : \underline{\mathrm{Hom}}(I,F) \to F \tag{9.8.2}
+\]
+commutes with projective limits of type \(J\) (for every small category \(J\) such that
+\(\mathrm{card}\, \mathrm{Fl}(J) \leq \pi\) and such that the projective limits of type \(J\) are representable in
+\(F\)). Or again, for every \(J\) as above, the functor
+\[
+\varprojlim_j : \underline{\mathrm{Hom}}(J, F) \to F \tag{9.8.3}
+\]
+is \(\pi\)-accessible.</p></div>
+</div>
+<p>Since by hypothesis \(F\) admits a conservative family of representable \(\pi\)-accessible
+covariant functors \(g : F \to (\mathcal{U}\text{-Ens})\), one sees at once that we are reduced to
+proving 9.8 in the case where \(F = \mathcal{U}\text{-Ens}\). We shall then prove the assertion in the form of
+the commutation of (9.8.2) with the \(\varprojlim\) of type \(J\), with \(\mathrm{card}\, \mathrm{Fl}\, J \leq \pi\). Since \(I\) is
+filtered, we know that (9.8.2) commutes with finite projective limits (2.8). We are thus
+reduced, by a standard argument (cf. 2.3), to proving that it commutes with products indexed by
+a set \(J\) such that \(\mathrm{card}\, J \leq \pi\). This reduces us to proving the bijectivity of (9.8.1)
+when \(J\) is discrete. Let us prove injectivity: consider two elements \(a, b\) of the left-hand side; they thus come from \(\prod_j h(i_0,j)\) for a suitable \(i_0 \in I\), say
+\(\prod_j a(i_0,j)\) and \(\prod_j b(i_0,j)\); suppose that the elements \(\prod_j h(\infty,j)\) of the right-hand
+side that they define are equal, i.e. that for every \(j\), there exists \(i(j) \geq i_0\) such that
+\(a(i_0,j)\) and \(b(i_0,j)\) have the same image in \(h(i,j)\). Since \(I\) is large relative to \(\mathrm{card}\, J\), it
+follows that there exists a common upper bound \(i_1 \in I\) of all the \(i(j)\), which implies that the
+two elements of \(\prod_j h(i_0,j)\) under consideration have the same image in \(\prod_j h(i_1,j)\), hence
+define the same element of the left-hand side of (9.8.1), which establishes injectivity. For the
+surjectivity, let \(\prod_j a(\infty,j)\) be an element of the right-hand side; thus for every \(j \in J\),
+\(a(\infty,j)\) comes from an element of \(h(i(j),j)\), for a suitable \(i(j) \in I\). As
+before, one can find a common upper bound \(i \in I\) of the \(i(j)\), so \(\prod_j a(\infty,j)\)
+comes from an element \(\prod_j a(i,j)\) of \(\prod_j h(i,j)\), hence is in the image of (9.8.1). This
+completes the proof.</p>
+<div class="thm thm-plain corollaire" id="I.9.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.9</span></div>
+  <div class="thm-body"><p>Let \(F\) be a \(\pi\)-accessible (resp. accessible) category; then for
+every category \(J\) such that \(\mathrm{card}\, \mathrm{Fl}\, J \leq \pi\) (resp. every small category \(J\)) and for every
+functor \((X_j)_{j\in J} : J \to F\) whose inductive limit in \(F\) is representable, if the \(X_j\)
+are \(\pi\)-accessible (resp. accessible) then so is \(\varinjlim X_j\).</p></div>
+</div>
+<p>Indeed, the functor \(F \to (\mathcal{U}\text{-Ens})\) represented by \(\varinjlim X_j\) is the projective limit
+of the functors represented by the \(X_j\), and one applies 9.6 (ii) to the projective system formed by
+these functors.</p>
+<div class="thm thm-remark remarque" id="I.9.10">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.10</span></div>
+  <div class="thm-body"><p>In the statements 9.6, 9.7, 9.8 and 9.9 one can everywhere replace the
+words "\(\pi\)-accessible", "accessible" by "\(\pi\)-preaccessible", "preaccessible". The
+proof given indeed also proves this variant of the preceding statements.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.9.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.11</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a category satisfying condition L (9.1), \(C\) a small
+generating full subcategory (7.1). We assume the following condition satisfied:</p>
+  <p>a) \(E\) is stable under kernels of double arrows, and the functor \(\mathrm{Ker}\) on the category of
+double arrows of \(E\) is accessible (for example, it commutes with small filtered inductive
+limits).</p>
+  <p>Then every object of \(E\) is preaccessible (9.3), a fortiori \(E\) is preaccessible. Suppose
+that \(C\) is even generating by strict epimorphisms (7.1), and suppose that \(E\) satisfies
+the conditions:</p>
+  <p>b) \(E\) is stable under fibre products.</p>
+  <p>c) Every small strict epimorphic family in \(E\) is universally strict epimorphic
+(10.3), or the small direct sums are representable in \(E\), and every strict epimorphism
+of \(E\) is a universal strict epimorphism.</p>
+  <p>Then every object of \(E\) is accessible, a fortiori \(E\) is accessible.</p>
+  </div>
+</div>
+<p>The fact that, given a), every object of \(E\) is accessible, follows from the fact that for every
+object \(X\) of \(E\), the set of strict subobjects of \(X\) is small (7.4), and from the</p>
+<div class="thm thm-plain lemme" id="I.9.11.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.11.1</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.11 a), let \(X \in \mathrm{ob}\, E\) and \(\pi\) a cardinal
+such that \(E\) satisfies \(L_\pi\) (9.1), that the functor \(\mathrm{Ker}\) in 9.11 a) is \(\pi\)-accessible, and that
+the set of strict subobjects of \(X\) has cardinal bounded above by \(\pi\). Then \(X\) is
+\(\pi\)-preaccessible.</p></div>
+</div>
+<p>Indeed, if \(I\) is a set large relative to \(\pi\), \((Y_i)_{i\in I}\) an inductive system in \(E\)
+with inductive limit \(Y\), and \((u_i, v_i : X \rightrightarrows Y_i)\) a double arrow such that the composite double arrow
+\(X \underset{v}{\overset{u}{\rightrightarrows}} Y\) satisfies \(u = v\), let us prove that there exists \(j \geq i\) in \(I\) such that
+\(u_j = v_j\). For this, consider the inductive system of double arrows
+\((u_j, v_j : X \rightrightarrows Y_j)_{j\geq i}\), whose inductive limit is \((u,v)\). By hypothesis we have
+\(X = \mathrm{Ker}(u,v) = \varinjlim_j \mathrm{Ker}(u_j,v_j) = \varinjlim_j X_j\), where \(X_j = \mathrm{Ker}(u_j,v_j)\). Now the \(X_j\) are
+strict subobjects of \(X\), so there exists a subset \(I'\) of \(I\) consisting of indices \(j \geq i\), such
+that \(\mathrm{card}\, J \leq \pi\) and such that every \(X_j\) is equal to one of the \(X_{i'}\), (\(i' \in I'\)). Since \(I\) is large
+relative to \(\pi\), there exists an upper bound \(j\) of \(I'\) in \(I\). Then \(X_j\) contains all the \(X_{j'}\), for
+\(j' \geq i\), so \(X_j \to X\) is an epimorphism (since the family of \(X_{j'} \to X\) is
+epimorphic), hence an isomorphism since it is a strict monomorphism. So we have
+\(u_j = v_j\), which proves 9.11.1.</p>
+<p>The second assertion of 9.11 follows from the first, and from the</p>
+<div class="thm thm-plain lemme" id="I.9.11.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.11.2</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.11 a), b), c), let \(X\) be an object of \(E\), and \(\pi\)
+an infinite cardinal such that \(E\) satisfies \(L_\pi\) (9.1), that \(\mathrm{card}\, \mathrm{ob}\, C_{/X} \leq \pi\), that
+for two objects \(X' \to X\) and \(X'' \to X\) of \(C_{/X}\), \(X'\times_X X''\) is \(\pi\)-preaccessible, and finally that
+\(X\) is \(\pi\)-preaccessible. Then \(X\) is \(\pi\)-accessible.</p></div>
+</div>
+<p>With the notation of the proof of 9.11.1, it suffices to prove that every morphism
+\(u : X \to Y\) comes from a morphism \(u_i : X \to Y_i\). Now consider the family of morphisms
+\(Y_i \to Y\), which is strict epimorphic; thanks to b) and c), the family of \(Y_i\times_Y X \to X\) is
+also strict epimorphic; on the other hand, for every \(i\), since \(C\) is generating by
+strict epimorphisms, the family of arrows
+\[
+T \to Y_i\times_Y X
+\]
+with source in \(C\) is strict epimorphic. In the second alternative considered in c),
+one can find such a strict epimorphic arrow, with source a (small) sum of objects
+of \(C\). By virtue of the transitivity of the notion of universal strict epimorphic family
+(II 2.5) it then follows that the family of arrows \(T_\alpha \xrightarrow{\ f_\alpha\ } X\) with source in \(C\) that
+factor through one of the \(Y_i\times_Y X\) is strict epimorphic. Let \(J\) be the index set of
+this family, which has cardinal bounded above by \(\mathrm{card}\, \mathrm{ob}\, C_{/X} \leq \pi\). Choose for every
+\(\alpha \in J\) an \(i = i(\alpha) \in I\) and an \(X\)-morphism \(T_\alpha \to Y_i\times_Y X\), or what amounts to
+the same, a \(v_\alpha : T_\alpha \to Y_i\) such that \(p_i v_\alpha = u f_\alpha\), where \(p_i : Y_i \to Y\) is the morphism
+that is canonical. Since \(I\) is large relative to \(\pi\), one can choose \(i(\alpha)\) independent of \(\alpha\), say \(i\).
+For every pair of indices \(\alpha, \beta \in J\), consider the composites
+\[
+\mathrm{pr}_1 v_\alpha, \mathrm{pr}_2 v_\beta : T_\alpha\times_X T_\beta \rightrightarrows Y_i .
+\]
+Their composites with \(Y_i \to Y\) are equal, so, since \(T_\alpha\times_X T_\beta\) is \(\pi\)-preaccessible
+by hypothesis, there exists an index \(i' = i(\alpha,\beta) \geq i\) such that the composites of the arrows
+under consideration with \(Y_i \to Y_{i'}\) are equal. Since the set of pairs \(\alpha, \beta\) has
+cardinal \(\leq \pi^2 = \pi\) (\(\pi\) being infinite), it again follows that one can choose \(i'\)
+independent of \(\alpha, \beta\). One may evidently assume \(i' = i\). But then, since the family
+\((f_\alpha : T_\alpha \to X)\) is strict epimorphic, one can find a morphism \(u_i : X \to Y_i\) such
+that \(u_i f_\alpha = v_\alpha\). We then have \(p_i u_i = p\), since for every \(\alpha\) we have
+\((p_i u_i)f_\alpha = p_i(u_i f_\alpha) = p_i v_\alpha = u f_\alpha\), and the family of the \(f_\alpha\) is epimorphic. This completes
+the proof of 9.11.2.</p>
+<div class="thm thm-remark remarque" id="I.9.11.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.11.3</span></div>
+  <div class="thm-body"><p>One sees, as a special case of 9.11, that in the category \(E\) every
+object is accessible, in each of the following two cases: 1) \(E\) is an abelian \(\mathcal{U}\)-category
+with exact filtered inductive limits and admitting a small generating
+subcategory (here, it is the second alternative of c) that applies). 2) \(E\) is the category
+of sheaves of sets on a topological space \(X \in \mathcal{U}\). More generally, it suffices that
+\(E\) be the category of sheaves of sets on a \(\mathcal{U}\)-site (II 2.1), or again, that \(E\) be
+a \(\mathcal{U}\)-topos (IV 1.1).</p></div>
+</div>
+<div class="thm thm-remark definition" id="I.9.12">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.12</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a category. By a <em>cardinal filtration</em> of \(E\) we mean an increasing filtration
+\((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\) of \(E\) by strictly full subcategories
+\(\mathrm{Filt}^\pi(E)\), indexed by the cardinals \(\pi \in \mathcal{U}\) such that \(\pi \geq \pi_0\) (where \(\pi_0\) is
+a fixed infinite cardinal, depending on the cardinal filtration under consideration), and
+satisfying the following conditions:</p>
+  <p>a) For every \(\pi \geq \pi_0\), \(\mathrm{Filt}^\pi(E)\) is equivalent to a small category.</p>
+  <p>b) \(E\) satisfies \(L_{\pi_0}\) (9.3), and for every \(\pi \geq \pi_0\), \(\mathrm{Filt}^\pi(E)\) is stable in \(E\)
+under the filtered inductive limits indexed by ordered sets \(I\) large relative to
+\(\pi_0\) such that \(\mathrm{card}\, I \leq \pi\).</p>
+  <p>c) For every \(\pi \geq \pi_0\), and every \(X \in \mathrm{ob}\, E\), one can find an isomorphism
+  \[
+  X \xrightarrow{\ \sim\ } \varinjlim_I X_i ,
+  \]
+  where \((X_i)_{i\in I}\) is an inductive system in \(E\) indexed by an ordered set \(I\) large
+relative to \(\pi\) (9.1), and where the \(X_i\) are in \(\mathrm{Filt}^\pi(E)\). Moreover, if \(X \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\),
+\(\pi' \geq \pi\), one can take \(I\) such that \(\mathrm{card}\, I \leq \pi'^\pi\).</p>
+  </div>
+</div>
+<h3 id="I.9.12.1">9.12.1.</h3>
+<p>Note that it follows from b) and c) that every \(X \in \mathrm{ob}\, E\) belongs to some
+\(\mathrm{Filt}^\pi(E)\), for \(\pi\) large enough.</p>
+<div class="thm thm-remark exemple" id="I.9.12.2">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">9.12.2</span></div>
+  <div class="thm-body"><p>Take \(E = (\mathcal{U}\text{-Ens})\), \(\pi_0 = \aleph_0\), \(\mathrm{Filt}^\pi(E) = \)
+the full subcategory of \(E\) consisting of the sets such that \(\mathrm{card}\, X \leq \pi\). More
+generally:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.9.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.13</span></div>
+  <div class="thm-body"><p>Let \(E\) be a \(\mathcal{U}\)-category. Suppose that \(E\) is stable under small
+filtered \(\varinjlim\), under the sum of two objects, and under cokernels of double arrows, that \(E\) is
+stable under fibre products, and that the epimorphic morphisms in \(E\) are universal strict
+epimorphisms. Let \(C\) be a small full subcategory of \(E\) which is generating by
+strict epimorphisms. Let \(\pi_0\) be an infinite cardinal \(\geq \mathrm{card}\, \mathrm{Fl}\, C\). For every cardinal
+\(\pi \geq \pi_0\), let \(\mathrm{Filt}^\pi(E)\) be the strictly full subcategory of \(E\) consisting of the objects \(X\)
+of \(E\) such that there exists a strict epimorphic family \((X_i \to X)_{i\in I}\) with target \(X\), such that
+\(\mathrm{card}\, I \leq \pi\) and \(X_i \in \mathrm{ob}\, C\) for every \(i \in I\). Then \((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\) is a
+cardinal filtration of \(E\). Moreover, for every \(X \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\), the cardinal of the set
+of arrows of \(C_{/X}\) (and a fortiori, of the set of objects of \(C_{/X}\)) is bounded above by
+\(\pi^{\pi_0}\).</p></div>
+</div>
+<p>This last assertion is none other than 7.6.</p>
+<p>To show that we have a cardinal filtration, we must prove conditions a), b) and c) of
+9.12. Condition a) follows at once from 7.5.2. For b), suppose that we have \(X = \varinjlim_I X_i\),
+with \(\mathrm{card}\, I \leq \pi\) and the \(X_i \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\). Then the family of canonical morphisms
+\(X_i \to X\) is strict epimorphic, and by the hypothesis on the \(X_i\), there exists for every \(i \in I\)
+a strict epimorphic family \((X_{ij} \to X_i)_{j\in J_i}\), with \(\mathrm{card}\, J_i \leq \pi\). Passing to the
+sums \(\coprod_i X_i\) and \(\coprod_{i,j} X_{ij}\), one sees by the transitivity of universal strict
+epimorphisms (II 2.5 ) that the family of composites \(X_{ij} \to X_i \to X\) (indexed by the sum set
+of the \(J_i\), for \(i\in I\)) is strict epimorphic. Now we have card \(J \leq \pi^2 = \pi\), whence the
+conclusion. (NB. we have only used the fact that \(\varinjlim_I X_i\) exists, and not the fact that \(I\) is
+large relative to \(\pi_0\) nor even filtered.) Let us finally prove c). Note that for every \(X \in \mathrm{ob}\, E\), the
+family of arrows \(X_i \to X\) with source in \(\mathrm{ob}\, C\) is strictly epimorphic, since \(C\)
+is generating by strict epimorphisms, and evidently small, so there exists a cardinal
+\(\pi \geq \pi_0\) such that \(X \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\). It remains to prove that if we have cardinals
+\(\pi' \geq \pi \geq \pi_0\), and if \(X \in \mathrm{ob}\, \mathrm{Filt}^{\pi'}(E)\), then we have an isomorphism
+\[
+X \xrightarrow{\ \sim\ } \varinjlim_I X_i ,
+\]
+with \(I\) large relative to \(\pi\), \(\mathrm{card}\, I \leq \pi'^\pi\), the \(X_i\) in \(\mathrm{ob}\, \mathrm{Filt}^\pi(E)\). Now we have, \(C\) being
+generating by strict epimorphisms,
+\[
+X \xrightarrow{\ \sim\ } \varinjlim_{C_{/X}} T . \tag{\(*\)}
+\]
+Note also that by successively adjoining to \(C\) the sums and cokernels of double
+arrows of \(C\), and likewise for the category thus obtained, etc., one reduces to the case where \(C\) is
+stable under the sum of two objects in \(E\) and under cokernels of double arrows in \(E\), and this
+without destroying the hypothesis \(\pi_0 \geq \mathrm{card}\, \mathrm{Fl}\, C\). One may moreover assume that, if \(E\) contains
+a fixed initial object \(\varnothing_E\), then \(\varnothing_E \in \mathrm{ob}\, C\). This implies that the category \(C_{/X}\) is
+stable under the sum of two objects and cokernels of double arrows. It is then filtered, for it is
+nonempty, since if it were empty, relation (*) would show that \(X\) is an initial object, so
+\(C_{/X}\) contains the arrow \(\varnothing_E \to X\), a contradiction. Let then \(I\) be the set,
+ordered by inclusion, of the full subcategories \(i\) of \(C_{/X}\) that are filtered and such that
+\(\mathrm{card}\, \mathrm{ob}\, i \leq \pi\). For every \(i \in I\), let \(X_i \in \mathrm{ob}\, E\) be the inductive limit of the composite
+functor \(i \to C_{/X} \to E\), which exists by hypothesis. Then we evidently have
+\[
+\varinjlim_I X_i \xrightarrow{\ \sim\ } \varinjlim_{C_{/X}} T \xrightarrow{\ \sim\ } X .
+\]
+On the other hand, we have already noted that card ob \(C_{/X} \leq \pi'^{\pi_0}\). It follows that \(I\) is large
+relative to \(\pi\), and that \(\mathrm{card}\, I \leq (\pi'^{\pi_0})^\pi = \pi'^{\pi_0\pi} = \pi'^\pi\) by virtue of the following lemma,
+whose proof is left to the reader (where one takes \(I = C_{/X}\), \(c = \pi'^{\pi_0}\)):</p>
+<div class="thm thm-plain lemme" id="I.9.13.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.13.1</span></div>
+  <div class="thm-body"><p>Let \(J\) be a filtered category, \(c\) and \(\pi\) two cardinals such that
+\(c \geq \mathrm{Sup}(\mathrm{card}\, \mathrm{Fl}\, J, \pi)\), and such that \(\mathrm{card}\, \mathrm{Hom}(j,j') \leq \pi_0\) for every pair of objects
+\(j, j'\) of \(J\). Let \(I\) be the set of filtered full subcategories \(i\) of \(J\) such that
+\(\mathrm{card}\, \mathrm{ob}\, i \leq \pi\). Then, ordered by inclusion, \(I\) is large relative to \(\pi\), and we have
+\(\mathrm{card}\, I \leq c^\pi\).</p></div>
+</div>
+<p>This completes the proof of 9.13.</p>
+<div class="thm thm-remark remarque" id="I.9.13.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.13.2</span></div>
+  <div class="thm-body"><p>A slight additional effort should allow one to replace in 9.13
+the hypothesis that \(E\) is stable under small filtered inductive limits by the hypothesis that \(E\)
+satisfies L (9.1), if one assumes \(E\) stable under small sums, or that in \(E\) every family
+that is epimorphic is universally epimorphic. One must then, in the proof of c), choose
+\(\pi_0\) such that \(E\) satisfies \(L_{\pi_0}\), and restrict to the full subcategories \(i\) of \(C_{/X}\) that
+are not only filtered, but such that the preordered set ob \(i\) is large relative to
+\(\pi_0\). Using 8. and the hypothesis that \(E\) satisfies \(L_{\pi_0}\), one then finds that the \(X_i\)
+exist, and one should conclude by a suitable variant of 9.13.1, which the editor has
+not checked.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.9.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.14</span></div>
+  <div class="thm-body"><p>Let \(f : E \to F\) be an accessible functor (9.2) between two categories
+equipped with cardinal filtrations \((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\) and \((\mathrm{Filt}'^\pi(F))_{\pi\geq\pi'_0}\). Then there
+exists a cardinal \(\pi_1 \geq \mathrm{Sup}(\pi_0,\pi'_0)\) such that for every cardinal \(\pi \geq \pi_1\), one has
+\[
+f(\mathrm{Filt}^\pi(E)) \subset \mathrm{Filt}'^{\pi^{\pi_1}}(F) . \tag{9.14.1}
+\]
+In particular, if one has \(\pi = 2^c\) with \(c \geq \pi_1\), whence \(\pi^{\pi_1} = 2^{c\pi_1} = 2^c = \pi\), one has
+\[
+f(\mathrm{Filt}^\pi(E)) \subset \mathrm{Filt}'^\pi(F) . \tag{9.14.2}
+\]</p></div>
+</div>
+<p>Let us point out at once the</p>
+<div class="thm thm-plain corollaire" id="I.9.15">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.15</span></div>
+  <div class="thm-body"><p>Let \(E\) be a category, equipped with two cardinal filtrations
+\((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\) and \((\mathrm{Filt}'^\pi(E))_{\pi\geq\pi'_0}\). Then there exists a cardinal
+\(\pi_1 \geq \mathrm{Sup}(\pi_0,\pi'_0)\) such that, for every cardinal \(c \geq \pi_1\), setting \(\pi = 2^c\), one has
+\(\mathrm{Filt}^\pi(E) = \mathrm{Filt}'^\pi(E)\).</p></div>
+</div>
+<p>Proof of 9.14. Let \(c\) be a cardinal such that \(c \geq \mathrm{Sup}(\pi_0,\pi'_0)\), and such that \(f\) is
+\(c\)-admissible. Let on the other hand \(\pi_1 \geq c\) be such that one has
+\[
+f(\mathrm{Filt}^c(E)) \subset \mathrm{Filt}'^{\pi_1}(F) . \tag{\(*\)}
+\]
+Such a \(\pi_1\) exists, thanks to the fact that \(\mathrm{Filt}^c(E)\) is equivalent to a small category
+(9.12 a)), hence so is \(f(\mathrm{Filt}^c(E))\), so that one can apply 9.12.1 to the objects of
+the latter to find a \(\mathrm{Filt}'^\pi(F)\) that contains them all (taking into account that the
+\(\mathrm{Filt}'^\pi(F)\) are full subcategories). Let then \(\pi \geq \pi_1\), and \(X \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\);
+let us prove that \(f(X) \in \mathrm{Filt}'^{\pi^{\pi_1}}(F)\). Let us indeed write
+\[
+X = \varinjlim_I X_i ,
+\]
+with the \(X_i \in \mathrm{ob}\, \mathrm{Filt}^c(E)\), \(I\) large relative to \(c\), \(\mathrm{card}\, I \leq \pi^c \leq \pi^{\pi_1}\) (9.12 c)). Since
+\(f\) is \(c\)-admissible, \(I\) large relative to \(c\), one has
+\[
+f(X) \xrightarrow{\ \sim\ } \varinjlim_I f(X_i) ,
+\]
+and since \(\mathrm{card}\, I \leq \pi^{\pi_1}\) and \(f(X_i) \in \mathrm{ob}\, \mathrm{Filt}'^{\pi_1}(F) \subset \mathrm{ob}\, \mathrm{Filt}'^{\pi^{\pi_1}}(F)\) by (*),
+one has \(f(X) \in \mathrm{Filt}'^{\pi^{\pi_1}}(F)\) by 9.12 b), q.e.d.</p>
+<h3 id="I.9.15.1">9.15.1.</h3>
+<p>The notion of cardinal filtration 9.12 is of hardly any interest except when the objects of
+\(E\) are accessible. Let us point out that it follows from 9.11 that this condition is satisfied when,
+in addition to the hypotheses of 9.13, one assumes that the functor \(\mathrm{Ker}\) on the category of double
+arrows of \(E\) is accessible. Let us point out on the other hand:</p>
+<div class="thm thm-plain proposition" id="I.9.16">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.16</span></div>
+  <div class="thm-body"><p>Let \(E\) be a category equipped with a cardinal filtration
+\((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\). Suppose that the elements of \(\mathrm{Filt}^{\pi_0}(E)\) are accessible objects of
+\(E\); then there exists a cardinal \(\pi_1 \geq \pi_0\) in \(\mathcal{U}\) such that the objects of
+\(\mathrm{Filt}^{\pi_0}(E)\) are \(\pi_1\)-accessible; if \(\pi_1\) is chosen thus, then for every cardinal
+\(\pi \geq \pi_1\), one has (with the notation of 9.3.1):
+\[
+E_\pi \subset \mathrm{Filt}^\pi(E) \subset E_{(\pi^{\pi_0})} . \tag{9.16.1}
+\]</p></div>
+</div>
+<p>The existence of \(\pi_1\) follows immediately from the fact that \(\mathrm{Filt}^{\pi_0}(E)\) is equivalent to a
+small category (9.12 a)). Let then \(\pi \geq \pi_1\). If \(X\) is in \(\mathrm{Filt}^\pi(E)\), writing
+\(X \xrightarrow{\ \sim\ } \varinjlim_I X_i\) with \(\mathrm{card}\, I \leq \pi^{\pi_0}\), \(X_i \in \mathrm{ob}\, \mathrm{Filt}^{\pi_0}(E)\) for every \(i\)
+(9.12 c)), then it follows from 9.9 that \(X\) is \(\pi^{\pi_0}\)-accessible, whence the second inclusion
+(9.16.1). Suppose that \(X\) is \(\pi\)-accessible, and write \(X \xrightarrow{\ \sim\ } \varinjlim_I X_i\), with \(I\)
+large relative to \(\pi\) and the \(X_i \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\) (9.12 c)). By the hypothesis on \(X\), the isomorphism
+that is given \(X \xrightarrow{\ \sim\ } \varinjlim_I X_i\) factors through one of the \(X_i\), so \(X\) is isomorphic to a
+direct factor of this \(X_i\). We conclude that \(X \in \mathrm{ob}\, \mathrm{Filt}^\pi(E)\), hence the first inclusion
+(9.16.1), thanks to the</p>
+<div class="thm thm-plain lemme" id="I.9.16.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.16.2</span></div>
+  <div class="thm-body"><p>Every object of \(E\) that is a direct factor of an object of \(\mathrm{Filt}^\pi(E)\) is
+in \(\mathrm{Filt}^\pi(E)\).</p></div>
+</div>
+<p>Indeed, if \(X\) is the image of a projector \(p\) in the object \(Y\) of \(E\) (i.e. of an
+endomorphism \(p\) such that \(p^2 = p\)), and if \(I\) is a filtered ordered set, then \(X\) is the limit
+that is inductive of the filtered inductive system \((Y_i)_{i\in I}\) defined by \(Y_i = Y\) for every \(i \in I\),
+\(p : Y_i \to Y_j\) if \(i &lt; j\). Taking \(I\) large relative to \(\pi_0\) and card \(I \leq \pi\), one thus sees that if
+\(Y \in \mathrm{Filt}^\pi(E)\), then so is \(X\) by virtue of 9.12 b).</p>
+<div class="thm thm-plain corollaire" id="I.9.17">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.17</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.16, for every cardinal \(c \geq \pi_1\), setting
+\(\pi = 2^c\), \(\mathrm{Filt}^\pi(E)\) is identical to the strictly full subcategory \(E_\pi\) of \(E\)
+consisting of the \(\pi\)-accessible objects.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="I.9.18">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.18</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a category satisfying condition \(L_\pi\) (9.1), where \(\pi\) is a
+cardinal, and \(C\) a full subcategory of \(E\). We denote by \(\mathrm{Ind}(C)_\pi\) the full subcategory
+of the category \(\mathrm{Ind}(C)\) of ind-objects of \(C\) (8.2) consisting of the ind-objects of the form
+\((X_i)_{i\in I}\), where \(I\) is an ordered set large relative to \(\pi\). Consider the canonical
+functor
+  \[
+  (X_i)_{i\in I} \mapsto \varinjlim_I X_i : \mathrm{Ind}(C)_\pi \to E . \tag{9.18.1}
+  \]</p>
+  <p>a) For this functor to be fully faithful it is necessary and sufficient that every object \(X\) of \(C\)
+be a \(\pi\)-accessible object (9.3) of \(E\).</p>
+  <p>b) Let us place ourselves under the conditions of 9.17, in particular \(\pi = 2^c\), and take
+\(C = \mathrm{Filt}^\pi(E)\). Then the functor (9.18.1) is an equivalence of categories.</p>
+  </div>
+</div>
+<p>Assertion a) is an immediate generalization of 8.7.5 a), and is proved in the same
+way. Then b) follows from 9.17 and from condition 9.12 c) of cardinal filtrations, which
+implies that the functor under consideration is essentially surjective.</p>
+<div class="thm thm-plain corollaire" id="I.9.19">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.19</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.17, let \(C = \mathrm{Filt}^\pi(E)\), let \(F\) be a
+\(\mathcal{U}\)-category, and consider the functor
+\[
+\underline{\mathrm{Hom}}(E,F)_\pi \to \underline{\mathrm{Hom}}(C,F) \tag{9.19.1}
+\]
+induced by the "restriction to \(C\)" functor \(f \mapsto f|C\), where the source of (9.19.1) is the
+category of \(\pi\)-accessible functors from \(E\) to \(F\) (9.2). The preceding functor is
+fully faithful. If \(F\) satisfies condition \(L_\pi\) (9.1), then the functor (9.19.1) is an
+equivalence of categories.</p></div>
+</div>
+<p>The first assertion is proved as in 7.8, using 9.18 b). The second is obtained by
+constructing a quasi-inverse functor to (9.19.1), by associating to every functor \(f : C \to F\) the
+functor \((X_i)_{i\in I} \mapsto \varinjlim_i f(X_i)\) from \(\mathrm{Ind}(E_\pi)\) to \(F\), and using 9.18 b) to
+deduce from it a functor \(\overline{f} : E \to F\). Everything reduces to showing that the latter is
+\(\pi\)-accessible. But this is proved as the analogous assertion 8.7.3.</p>
+<div class="thm thm-plain corollaire" id="I.9.20">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.20</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a category admitting a cardinal filtration and such that
+every object of \(E\) is accessible (cf. 9.16), and let \(F\) be a category. Then:</p>
+  <p>a) The category \(\underline{\mathrm{Hom}}(E,F)_{\mathrm{acc}}\) of accessible functors from \(E\) to \(F\) (9.2) is
+a \(\mathcal{U}\)-category. (NB we recall (9.0) that the given categories \(E, F\) are assumed to be
+\(\mathcal{U}\)-categories).</p>
+  <p>b) Suppose that \(F\) is stable under small filtered inductive limits. For every
+full subcategory \(C\) of \(E\) equivalent to a small category, with inclusion functor
+\(i : C \to E\), consider the corresponding functor
+  \[
+  i_! : \underline{\mathrm{Hom}}(C,F) \to \underline{\mathrm{Hom}}(E,F)
+  \]
+  (5.1). For a functor \(f : E \to F\) to be accessible, it is necessary and sufficient that there exist a small
+subcategory \(C\) of \(E\), such that \(f\) lies in the essential image of the preceding functor \(i_!\).</p>
+  </div>
+</div>
+<p>Proof. a) It suffices to prove that for every cardinal \(\pi\) such that \(E\) satisfies
+\(L_\pi\), the full subcategory \(\underline{\mathrm{Hom}}(E,F)_\pi\) of \(\underline{\mathrm{Hom}}(E,F)_{\mathrm{acc}}\) is a \(\mathcal{U}\)-category.
+It obviously suffices to verify this for cardinals of the form \(2^c\), with \(c\) large enough.
+But then this follows from 9.19, since (\(C = \mathrm{Filt}^\pi(E)\) being essentially small)
+\(\underline{\mathrm{Hom}}(C,F)\) is obviously a \(\mathcal{U}\)-category.</p>
+<p>b) By the transitivity of the formation of the functors \(i_!\), one may in the statement restrict to
+subcategories \(C\) of the form \(\mathrm{Filt}^\pi(E)\), where \(\pi\) is as in 9.17. One then sees
+easily that the composite functor \(\underline{\mathrm{Hom}}(\mathrm{Filt}^\pi(E),F) \to \underline{\mathrm{Hom}}(E,F)_\pi \to \underline{\mathrm{Hom}}(E,F)\), where
+the first arrow is quasi-inverse to (9.19.1), and the second is the inclusion, is none other than
+the functor \(i_!\), up to isomorphism. Hence assertion b) follows from 9.19.</p>
+<div class="thm thm-remark exercice" id="I.9.20.1">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.20.1</span></div>
+  <div class="thm-body">
+  <p>(The present exercise uses the notions of site and topos, developed in
+Exposés II and IV.) Let \(E\) be a \(\mathcal{U}\)-topos, \(\mathcal{V}\) a universe such that \(\mathcal{U}\in\mathcal{V}\), \(C\) a small
+full generating subcategory of the \(\mathcal{U}\)-topos \(E\), \(\pi_0 \in \mathcal{U}\) an infinite cardinal such that
+\(\pi_0 \geq \mathrm{card}\, \mathrm{Fl}\, C\). For every cardinal \(\pi \geq \pi_0\), \(\pi \in \mathcal{U}\), let \(\mathrm{Filt}^\pi(E)\) be the
+strictly full subcategory of \(E\) consisting of the objects \(X\) such that there exists a strict
+epimorphic family \((X_i \to X)_{i\in I}\) with target \(X\), such that \(\mathrm{card}\, I \leq \pi\) and \(X_i \in \mathrm{Ob}\, C\)
+for all \(i \in I\).</p>
+  <p>a) Show that \((\mathrm{Filt}^\pi(E))_{\pi\geq\pi_0}\) is a cardinal filtration of the \(\mathcal{U}\)-category \(E\),
+and that one may choose \(\pi_0\) such that for every \(\pi \geq \pi_0\) one has the inclusions
+  \[
+  E_\pi \subset \mathrm{Filt}^\pi(E) \subset E_{\pi^{\pi_0}} ,
+  \]
+  where, for every cardinal \(c\), \(E_c\) denotes the strictly full subcategory of \(E\) consisting of the
+\(c\)-accessible objects.</p>
+  <p>b) Choosing a cardinal \(\pi \geq \pi_0\) such that \(\pi = \pi^{\pi_0}\) (for example \(\pi\) of the form
+\(2^c\), with \(c &gt; \pi_0\)), and setting \(C = \mathrm{Filt}^\pi(E)\), show that one has an equivalence of categories
+  \[
+  \mathrm{Ind}(C)_\pi \xrightarrow{\ \approx\ } E ,
+  \]
+  (notation \(\mathrm{Ind}(C)_\pi\) of 9.18).</p>
+  <p>c) Keeping the notations of b), let \(\mathcal{V}\) be a universe such that \(\mathcal{U} \subset \mathcal{V}\), and \(\widetilde{E}_{\mathcal{V}}\) the
+\(\mathcal{V}\)-topos of \(\mathcal{V}\)-sheaves on the site \(E\) (endowed with its canonical topology). Denote by
+\(\mathrm{Ind}(C,\mathcal{V})_\pi\) the category of \(\mathcal{V}\)-Ind-objects of \(C\) indexed by preordered index sets
+large with respect to \(\pi\). Show that one has an equivalence of categories
+  \[
+  \mathrm{Ind}(C,\mathcal{V})_\pi \xrightarrow{\ \approx\ } \widetilde{E}_{\mathcal{V}} .
+  \]</p>
+  <p>d) Let \(c \in \mathcal{V}\) be a cardinal, and \(\mathrm{Ind}(E,\mathcal{V})'_c\) the full subcategory of \(\mathrm{Ind}(E,\mathcal{V})\)
+consisting of the \(\mathcal{V}\)-ind-objects of \(E\) indexed by a preordered set that is large with respect to every
+cardinal \(&lt; c\). Taking \(c = \mathrm{card}\, \mathcal{U}\), show that one has an equivalence of categories
+  \[
+  \mathrm{Ind}(E,\mathcal{V})'_c \xrightarrow{\ \approx\ } \widetilde{E}_{\mathcal{V}} .
+  \]</p>
+  </div>
+</div>
+<h3 id="I.9.21">9.21.</h3>
+<p>The present section 9.21 develops technical preliminaries for the proof
+of Theorem 9.22 below, which constitutes the main result of the present paragraph 9. Let
+\[
+p : E \to B \tag{9.21.1}
+\]
+be a fibred functor, where \(B\) is a small category, and where the inverse image functors
+\[
+f^* : E_\beta \to E_\alpha
+\]
+associated to the arrows \(f : \alpha \to \beta\) of \(B\) are accessible (9.2). In particular, the fibre
+categories \(E_\alpha\) (\(\alpha \in \mathrm{ob}\, B\)) satisfy condition L (9.1), so that, \(B\) being small, there exists a
+cardinal \(\pi'_0 \in \mathcal{U}\) such that all the categories \(E_\alpha\) satisfy condition \(L_{\pi'_0}\). Let
+\(\pi_0 \in \mathcal{U}\) be an infinite cardinal \(&gt; \pi'_0\), so that one has
+\[
+\pi_0 &gt; \pi'_0 , \quad E_\alpha \text{ satisfies } L_{\pi'_0} \quad \text{for all } \alpha \in \mathrm{ob}\, B . \tag{9.21.2}
+\]
+Moreover, the hypotheses made immediately imply the existence of a cardinal \(c \in \mathcal{U}\)
+satisfying the following conditions:
+\[
+\begin{cases}
+\text{a)} &amp; c \text{ is infinite}, \\
+\text{b)} &amp; c \geq \mathrm{card}\, \mathrm{Fl}\, B, \\
+\text{c)} &amp; \text{for every arrow } f : \alpha \to \beta \text{ in } B, \text{ the functor } f^* : E_\beta \to E_\alpha \text{ is } c\text{-accessible}.
+\end{cases} \tag{9.21.3}
+\]</p>
+<p>Suppose moreover that one can find, for each \(\alpha \in \mathrm{ob}\, B\), a full subcategory
+\(C_\alpha\) of \(E_\alpha\), satisfying the following conditions:
+\[
+\begin{cases}
+\text{a)} &amp; \text{For all } X \in \mathrm{ob}\, C_\alpha,\ X \text{ is } c\text{-accessible in } E_\alpha\ (9.3). \\
+\text{b)} &amp; \text{For all } X \in \mathrm{ob}\, E_\alpha,\ \text{one can find an isomorphism } X \xrightarrow{\sim} \varinjlim_I X_i \text{ in } E_\alpha, \\
+&amp; \text{where the } X_i \text{ are in } C_\alpha \text{ and where } I \text{ is an ordered set large with respect to } c.
+\end{cases} \tag{9.21.4}
+\]
+Let \(\pi\) be a cardinal such that one has
+\[
+\pi \geq \pi_0 , \quad \text{hence } \pi &gt; \pi'_0 , \tag{9.21.5}
+\]
+and for every \(\alpha \in \mathrm{ob}\, B\), let
+\[
+C_\alpha^\pi \subset E_\alpha \tag{9.21.6}
+\]
+be the subcategory consisting of the objects that can be represented in the form \(\varinjlim_I X_i\), where \(I\) is an ordered set
+large with respect to \(\pi'_0\), with \(\mathrm{card}\, I \leq \pi\), and where the \(X_i\) are in \(C_\alpha\). It is then clear,
+thanks to 7.5.2, that \(C_\alpha^\pi\) is essentially small, i.e. is equivalent to a small
+category.</p>
+<p>Let
+\[
+F = \underline{\mathrm{Hom}}_B(B,E) \tag{9.21.7}
+\]
+be the category of sections of \(E\) over \(B\), and let
+\[
+F^\pi \subset F \tag{9.21.8}
+\]
+be the strictly full subcategory of \(F\) consisting of the sections \(X : \alpha \mapsto X(\alpha)\) such that for
+every \(\alpha \in \mathrm{ob}\, B\) one has
+\[
+X(\alpha) \in C_\alpha^\pi .
+\]
+It is clear, the \(C_\alpha^\pi\) being essentially small, that the same holds for the category \(F^\pi\).
+We shall show that this category is generating, and more precisely:</p>
+<div class="thm thm-plain lemme" id="I.9.21.9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.9</span></div>
+  <div class="thm-body">
+  <p>Under the preceding conditions and with the preceding notations, the following holds:</p>
+  <p>(i) Every object of \(F\) is accessible (9.3). If \(d\) is a cardinal \(\geq \pi'_0\), and if
+\(\alpha \mapsto X(\alpha)\) is an element of \(F\) such that for every \(\alpha\), \(X(\alpha)\) is \(d\)-accessible in \(E_\alpha\),
+then \(X\) is \(d\)-accessible in \(F\).</p>
+  <p>(ii) Suppose \(\pi \leq c\), or that \(\pi'_0\) is finite (i.e. the \(E_\alpha\) stable under small filtered \(\varinjlim\)).
+Then every object \(X\) of \(F\) is isomorphic to an object of the form \(\varinjlim_I X_i\), where the
+\(X_i\) are in \(F^\pi\) and where \(I\) is large with respect to \(\pi\).</p>
+  </div>
+</div>
+<p>To prove (i), note that by virtue of (9.21.4) and of 9.9, every object of \(E_\alpha\) is
+accessible. On the other hand, \(F\) satisfies condition \(L_{\pi'_0}\), by virtue of the</p>
+<div class="thm thm-plain lemme" id="I.9.21.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.10</span></div>
+  <div class="thm-body"><p>Let \(p : E \to B\) be a fibred functor, \(F = \underline{\mathrm{Hom}}_B(B,E)\), \(I\) a
+category, \(i \mapsto X_i\) a functor from \(I\) to \(F\). For \(\varinjlim_I X_i\) to be representable in
+\(F\), it suffices that for every \(\alpha \in \mathrm{ob}\, B\), \(\varinjlim_I X_i(\alpha)\) be representable in the fibre
+category \(E_\alpha\); when this is so, then \(\varinjlim_I X_i\) "is computed argument by argument". In
+particular, if the fibre categories satisfy condition \(L_{\pi'_0}\) (\(\pi'_0\) being a given cardinal),
+the same holds for \(F\).</p></div>
+</div>
+<p>We leave the details of the (easy) proof of 9.21.10 to the reader, contenting ourselves
+with remarking that it is convenient to use the following result, whose proof
+is immediate:</p>
+<div class="thm thm-plain corollaire" id="I.9.21.10.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.21.10.1</span></div>
+  <div class="thm-body"><p>With the hypotheses and notations of 9.21.10 for \(p : E \to B\), and for
+\(I\), for every \(\alpha \in \mathrm{ob}\, B\), the inclusion functor \(E_\alpha \to E\) commutes with inductive limits
+of type \(I\).</p></div>
+</div>
+<p>Returning then to the general conditions of 9.21.9, let \(X\) be an object of \(F\). Since for
+every \(\alpha \in \mathrm{ob}\, B\), \(X(\alpha)\) is accessible in \(E_\alpha\), there exists a cardinal \(d \in \mathcal{U}\) such that for
+every \(\alpha\), \(X(\alpha)\) is \(d\)-accessible in \(E_\alpha\). One may choose \(d \geq \pi'_0\), so that \(F\)
+satisfies \(L_d\) by virtue of 9.21.10. Using 9.21.10 again for the computation of the inductive
+limits \(\varinjlim_I Y_i\) in \(F\), with \(I\) large with respect to \(d\), one sees at once that \(X\) is
+\(d\)-accessible. This proves (i).</p>
+<p>We shall now prove 9.21.9 (ii) in several steps ((9.21.11) to 9.21.16)).</p>
+<p>Let then
+\[
+X : \alpha \mapsto X(\alpha)
+\]
+be an object of \(F\). By virtue of (9.21.4 b)), one can, for every \(\alpha \in \mathrm{ob}\, B\), find an ordered
+set \(I_\alpha\) large with respect to \(c\), and an isomorphism \(X(\alpha) = \varinjlim_{i\in I_\alpha} X(\alpha)_i\), where
+\(i \mapsto X(\alpha)_i\) is an inductive system of type \(I_\alpha\) in \(E_\alpha\), the \(X(\alpha)_i\) in \(C_\alpha\).
+Consider the product ordered set \(I = \prod_\alpha I_\alpha\); it is clear that it is large with respect to
+\(c\), and that the preceding inductive systems give rise to inductive systems in
+the \(E_\alpha\),
+\[
+i \mapsto X(\alpha)_i \in \mathrm{ob}\, C_\alpha , \quad i \in \mathrm{ob}\, I , \tag{9.21.11}
+\]
+indexed by the same ordered set \(I\), and to isomorphisms
+\[
+X(\alpha) \xrightarrow{\ \sim\ } \varinjlim_I X(\alpha)_i \quad \text{in } E_\alpha , \tag{9.21.12}
+\]
+for every \(\alpha \in \mathrm{ob}\, B\). We assume the data (9.21.11) and (9.21.12) fixed in what follows.</p>
+<div class="thm thm-plain lemme" id="I.9.21.13">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.13</span></div>
+  <div class="thm-body">
+  <p>Under the preceding conditions, one can find a map \(\varphi : I \to I\)
+such that \(\varphi(i) \geq i\) for all \(i \in I\), and a map \((i,f) \mapsto \lambda(i,f)\) from \(I\times\mathrm{Fl}\, B\)
+to \(\mathrm{Fl}\, E\), satisfying the following conditions:</p>
+  <p>a) For \(i \in I\), \((f : \alpha \to \beta) \in \mathrm{Fl}\, B\), \(\lambda(i,f)\) is an \(f\)-morphism from \(X(\alpha)_i\) to
+\(X(\beta)_{\varphi(i)}\), making the diagram
+  \[
+  \xymatrix@R=1em@C=2em{
+  X(\alpha) \ar[rr]^-{X(f)} &amp; &amp; X(\beta) \\
+  &amp; &amp; X(\beta)_{\varphi(i)} \ar[u] \\
+  X(\alpha)_i \ar[uu] \ar[urr]_(0.35){\lambda(i,f)} &amp; &amp; \\
+  \alpha \ar[rr]_-{f} &amp; &amp; \beta
+  }
+  \]
+  commute, where the vertical arrows are the canonical morphisms deduced from (9.21.12).</p>
+  <p>b) For every \(i \in I\), and \((f : \alpha \to \beta) \in \mathrm{Fl}\, B\), one has commutativity in the diagram
+  \[
+  \xymatrix@R=1em@C=2em{
+  &amp; &amp; X(\beta)_{\varphi^2(i)} \\
+  X(\alpha)_{\varphi(i)} \ar[urr]^-{\lambda(\varphi(i),f)} &amp; &amp; X(\beta)_{\varphi(i)} \ar[u] \\
+  X(\alpha)_i \ar[u] \ar[urr]_(0.35){\lambda(i,f)} &amp; &amp; \\
+  \alpha \ar[rr]_-{f} &amp; &amp; \beta
+  }
+  \]</p>
+  <p>c) For every pair of consecutive arrows \(\alpha \xrightarrow{f} \beta \xrightarrow{g} \gamma\) of \(B\), one has
+commutativity in the following diagram
+  \[
+  \xymatrix@R=1em@C=1.6em{
+  X(\alpha) \ar[r]^-{X(f)} &amp; X(\beta) \ar[r]^-{X(g)} &amp; X(\gamma) \\
+  &amp; &amp; X(\gamma)_{\varphi^2(i)} \ar[u] \\
+  &amp; X(\beta)_{\varphi(i)} \ar[ur]^-{\lambda(\varphi(i),g)} &amp; X(\gamma)_{\varphi(i)} \ar[u] \\
+  X(\alpha)_i \ar[ur]^-{\lambda(i,f)} \ar[urr]_(0.3){\lambda(i,gf)} &amp; &amp; \\
+  \alpha \ar[r]_-{f} &amp; \beta \ar[r]_-{g} &amp; \gamma
+  }
+  \]
+  where the vertical arrows are those deduced from (9.21.12).</p>
+  </div>
+</div>
+<p>Note moreover that the commutativity of the two upper trapezoids in b) is already
+contained in a), so that b) in fact asserts the commutativity of the lower triangle of the
+diagram under consideration.</p>
+<p>Let us prove 9.21.13. Let \(i \in I\), and \(f : \alpha \to \beta\) an arrow in \(B\). Consider the
+composite \(X(\alpha)_i \to X(\alpha) \xrightarrow{\ X(f)\ } X(\beta) \xrightarrow{\ \sim\ } \varinjlim_j X(\beta)_j\); it defines a
+morphism in \(E\):
+\[
+X(\alpha)_i \to f^*(X(\beta)) \xrightarrow{\ \sim\ } f^*(\varinjlim_j X(\beta)_j) \xrightarrow{\ \sim\ } \varinjlim_j f^*(X(\beta)_j) ,
+\]
+where the last equality comes from the fact that \(f^*\) is \(c\)-accessible (9.21.3 c)) and that \(I\) is large
+with respect to \(c\). By virtue of (9.21.4 a)), since \(X(\alpha)_i \in \mathrm{ob}\, C_\alpha\), the morphism under consideration
+factors through some \(f^*(X(\beta)_j)\), where \(j\) a priori depends on \(i\) and on \(f \in \mathrm{Fl}(B)\). But by virtue of
+(9.21.3 b)), and since \(I\) is large with respect to \(c\)), one may choose \(j\) independent of \(f\), say
+\(j = \varphi(i)\). Since \(I\) is filtered, one may assume \(\varphi(i) \geq i\). One thus finds, for \(i \in I\) and
+\(f \in \mathrm{Fl}\, F\), a morphism
+\[
+X(\alpha)_i \to f^*(X(\beta)_{\varphi(i)}) ,
+\]
+or what amounts to the same, an \(f\)-morphism
+\[
+\lambda(i,f) : X(\alpha)_i \to X(\beta)_{\varphi(i)} ,
+\]
+which by construction makes the diagram
+\[
+\xymatrix@R=1em@C=2em{
+X(\alpha) \ar[rr]^-{X(f)} &amp; &amp; X(\beta) \\
+&amp; &amp; X(\beta)_{\varphi(i)} \ar[u] \\
+X(\alpha)_i \ar[uu] \ar[urr]_(0.35){\lambda(i,f)} &amp; &amp; \\
+\alpha \ar[rr]_-{f} &amp; &amp; \beta
+} \tag{D(f)}
+\]
+commute. Consider then, for given \(i, f, g\), the lower triangle of the diagram under consideration in
+9.21.13 c); it is not clear that it commutes, but the two composites
+\(X(\alpha)_i \rightrightarrows X(\beta)_{\varphi^2(i)}\) become equal after composition with
+\(X(\beta)_{\varphi^2(i)} \to X(\beta)\), as follows from the commutativity of the two upper trapezoids,
+and of the overall boundary trapezoid, which are the diagrams \(D(f), D(g)\) and \(D(gf)\)
+respectively. Hence, since \(X(\alpha)_{\varphi^2(i)}\) is \(c\)-accessible (9.21.4 a)) and
+\(X(\alpha) \xrightarrow{\ \sim\ } \varinjlim_{j\in I} X(\alpha)_j\), with \(I\) large with respect to \(c\), it follows that one can find an
+element \(j \geq \varphi^2(i)\) of \(I\), such that the two arrows under consideration become equal after
+composition with \(X(\beta)_{\varphi^2(i)} \to X(\beta)_j\). A priori, \(j\) depends on \(i, f\) and \(g\). But for \(i\)
+fixed, the set of possible pairs \(f, g\) has cardinal \(\geq c^2 = c\), by virtue of (9.21.3 a)
+and b)), hence, \(I\) being large with respect to \(c\), one may choose \(j\) independent of \(f\) and of \(g\), say
+\(j = \varphi'(i) \geq \varphi^2(i) \geq \varphi(i)\). Let then, for every \(i \in I\) and \(f : \alpha \to \beta\),
+\[
+\lambda'(i,f) : X(\alpha)_i \to X(\beta)_{\varphi'(i)}
+\]
+be the composite \(f\)-morphism \(X(\alpha)_i \to X(\beta)_{\varphi(i)} \to X(\beta)_{\varphi'(i)}\), where the second arrow
+is the transition morphism. It is then immediate, by construction, that \((\varphi', \lambda')\)
+satisfies conditions 9.21.13 a) and c), for \((\varphi,\lambda)\). Proceeding similarly for condition
+b), one sees that one can choose \(\varphi'\) in such a way that this condition is also satisfied
+for \((\varphi',\lambda')\). This completes the proof of 9.21.13).</p>
+<h3 id="I.9.21.14">9.21.14.</h3>
+<p>Let now
+\[
+J \subset I
+\]
+be a subset of \(I\) satisfying the following conditions:</p>
+<p>a) \(J\) is filtered,</p>
+<p>b) for every \(j \in J\), one has \(\varphi(j) \in J\),</p>
+<p>c) for every \(\alpha \in \mathrm{ob}\, B\), \(X_J(\alpha) = \varinjlim_{i\in J} X(\alpha)_i\) is representable in \(E_\alpha\).</p>
+<p>Conditions a) and c) are satisfied in particular if \(J\) is large with respect to \(\pi'_0\) (9.21.2).
+It then follows from 9.21.10.1 that for every \(\alpha \in \mathrm{ob}\, B\), \(X_J(\alpha)\) is the inductive limit
+\(\varinjlim_{i\in J} X(\alpha)_i\) in \(E\). Now for an arrow \(f : \alpha \to \beta\) of \(B\), the arrows \(\lambda(i,f)\), for
+\(i\) varying in \(J\), define thanks to 9.21.13 b) a morphism of ind-objects from
+\((X(\alpha)_i)_{i\in J}\) to \((X(\beta)_i)_{i\in J}\), whence a homomorphism
+\[
+X_J(f) : X_J(\alpha) \to X_J(\beta)
+\]
+on the inductive limits, which is manifestly an \(f\)-homomorphism. Using 9.21.13 c), one
+finds that one has transitivity relations
+\[
+X_J(gf) = X_J(g) X_J(f) ,
+\]
+so that one has defined a section \(X_J \in \mathrm{ob}\, F\) of \(E\) over \(B\). Finally 9.21.13 a) shows us
+that the canonical homomorphisms
+\[
+X_J(\alpha) \to X(\alpha) , \quad \alpha \in \mathrm{ob}\, B ,
+\]
+are functorial in \(\alpha\), so that one has a canonical homomorphism
+\[
+u_J : X_J \to X .
+\]</p>
+<p>On the other hand, if
+\[
+J' \supset J
+\]
+is another subset of \(I\) satisfying conditions a),b),c) above, one finds a
+canonical homomorphism
+\[
+u_{J',J} : X_J \to X_{J'} ,
+\]
+so that the \(X_J\) form an inductive system in \(F\), parametrized by the set (ordered
+by inclusion) of subsets \(J\) of \(I\) satisfying the conditions under consideration. Finally, the
+homomorphisms \(u_J\) above define a homomorphism of this inductive system into (the
+constant inductive system defined by) \(X\).</p>
+<h3 id="I.9.21.15">9.21.15.</h3>
+<p>Let now \(K\) be a set of subsets \(J\) of \(I\), satisfying conditions
+a),b),c) considered in 9.21.14, and suppose that \(K\) is filtered, with union \(I\). Then it
+is clear that one has
+\[
+\varinjlim_{J\in K} X_J \xrightarrow{\ \sim\ } X ,
+\]
+using 9.21.10.1, which reduces us to verifying that one has an isomorphism argument by
+argument.</p>
+<p>Take for example for \(K\) the set of all subsets \(J\) of \(I\) that are large
+with respect to \(\pi'_0\), stable under \(\varphi\), and such that \(\mathrm{card}\, J \leq \pi\). Then by the definition (9.21.6) of
+\(C_\alpha^\pi\), one has, for every \(\alpha \in \mathrm{ob}\, B\), \(X_J(\alpha) \in \mathrm{ob}\, C_\alpha^\pi\), hence \(X_J \in \mathrm{ob}\, F^\pi\). Consequently,
+9.21.9 (ii) will be proved if we establish that \(K\) is large with respect to \(\pi\) (hence filtered) and has
+union \(I\). It will obviously suffice, for this, to prove that every subset \(S\) of \(I\) such that
+\(\mathrm{card}\, S \leq \pi\) is contained in some \(J \in K\). This will indeed follow from the hypothesis
+stated as a preliminary in 9.21.9 (ii), and from the</p>
+<div class="thm thm-plain lemme" id="I.9.21.16">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.16</span></div>
+  <div class="thm-body">
+  <p>Let \(I\) be an ordered set, \(\pi\) an infinite cardinal, \(\varphi : I \to I\) a
+map from \(I\) to itself.</p>
+  <p>a) Suppose \(I\) filtered. Then for every subset \(S\) of \(I\) such that \(\mathrm{card}\, S \leq \pi\), there exists
+a filtered subset \(J \supset S\) of \(I\), such that \(\varphi(J) \subset J\) and \(\mathrm{card}(J) \leq \pi\).</p>
+  <p>b) Let \(\pi'_0\) be a cardinal \(&lt; \pi\), and suppose \(I\) large with respect to \(\pi\). Then for every subset
+\(S\) of \(I\) such that \(\mathrm{card}\, S \leq \pi\), there exists a subset \(J \supset S\) of \(I\) large with respect to \(\pi'_0\),
+such that \(\varphi(J) \subset J\) and \(\mathrm{card}\, J \leq \pi\).</p>
+  </div>
+</div>
+<p>Let us prove, for example, b) (the proof of a) being analogous and simpler). Let \(P\)
+be the set of subsets of \(I\) of cardinal \(\leq \pi\), and let \(T \mapsto i_T : P \to I\) be a map
+such that for \(T \in P\), \(i_T\) is an upper bound of \(T\) in \(I\); the existence of this map
+simply expresses the hypothesis that \(I\) is large with respect to \(\pi\). Let \(A\) be a well-ordered set such that
+\(\mathrm{card}\, A = \pi\), and such that for every \(a \in A\), the set of \(a' \leq a\) has cardinal \(&lt; \pi\). It
+follows in particular, since \(\pi'_0 &lt; \pi\), that \(A\) is large with respect to \(\pi'_0\). Let us define by
+transfinite recursion maps
+\[
+S \mapsto S_a : P \to P \quad (a \in A) ,
+\]
+by the following formulas:
+\[
+S_0 = S , \quad S_{a+1} = S_a \cup \varphi(S_a) \cup \{i_{S_a}\} , \quad S_a = \bigcup_{a'&lt;a} S_{a'} \text{ if } a \text{ is a limit ordinal}.
+\]
+Let us then set, for \(S \in P\),
+\[
+J(S) = \bigcup_{a\in A} S_a .
+\]
+It is then clear that \(J(S) \supset S\), that \(J(S)\) is stable under \(\varphi\), that \(\mathrm{card}\, J(S) \leq \pi\)
+(since \(\mathrm{card}\, A = \pi\)), and finally that \(J(S)\) is large with respect to \(\pi'_0\) (using the fact that \(A\) is
+large with respect to \(\pi'_0\)).</p>
+<p>This proves 9.21.16 and completes the proof of 9.21.9.</p>
+<p>Let us also point out a variant of 9.21.9:</p>
+<div class="thm thm-plain lemme" id="I.9.21.17">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.17</span></div>
+  <div class="thm-body">
+  <p>The notations are those of 9.21.9. We denote by \(F'\) the full subcategory
+\(\underline{\mathrm{Homcart}}_B(B,E)\) of \(F = \underline{\mathrm{Hom}}_B(B,E)\) consisting of the cartesian sections of \(E\) over
+\(F\). Then:</p>
+  <p>(i) Every object of \(F'\) is accessible. More precisely, let \(\alpha \mapsto X(\alpha)\) be an element of
+\(F'\), and let \(d\) be a cardinal such that \(d \geq \pi'_0\), \(d \geq c\), and such that for every \(\alpha \in \mathrm{ob}\, B\),
+\(X(\alpha)\) is a \(d\)-accessible object of \(E\). Then \(X\) is a \(d\)-accessible object of \(F'\).</p>
+  <p>(ii) Suppose \(\pi \leq c\) and that the functors \(f^* : E_\beta \to E_\alpha\) are
+\(\pi'_0\)-accessible, or that the categories \(E_\alpha\) are stable under small filtered inductive
+limits, and that the functors \(f^* : E_\beta \to E_\alpha\) commute with the said inductive limits.
+Then every object \(X\) of \(F'\) is isomorphic to an object of the form \(\varinjlim_I X_i\), where for every
+\(i \in I\), \(X_i\) is an object of the full subcategory \(F'^\pi = F'\cap F^\pi\) of \(F'\), and where \(I\) is
+large with respect to \(\pi\).</p>
+  </div>
+</div>
+<p>Since the proof is entirely analogous to that of 9.21.9, we content ourselves with indicating
+the points where a modification of the latter is necessary. We first note:</p>
+<div class="thm thm-plain lemme" id="I.9.21.18">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.18</span></div>
+  <div class="thm-body"><p>The statement 9.21.10 remains valid when one replaces
+\(F = \underline{\mathrm{Hom}}_B(B,E)\) by \(F' = \underline{\mathrm{Homcart}}_B(B,E)\), provided one assumes that the inverse
+image functors \(f^* : E_\beta \to E_\alpha\) commute with inductive limits of type \(I\).</p></div>
+</div>
+<p>If therefore under the conditions of 9.21.17, \(d\) is a cardinal such that \(d \geq c\) and \(d \geq \pi'_0\), it
+follows from the foregoing and from the hypothesis (9.21.3 c)) that for every ordered set \(I\)
+large with respect to \(d\), the inductive limits of type \(I\) are representable in \(F'\) and are computed
+argument by argument, whence the conclusion 9.21.17 (i) by an immediate argument.</p>
+<p>To prove (ii), one must give a complement to 9.21.13:</p>
+<div class="thm thm-plain lemme" id="I.9.21.19">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.21.19</span></div>
+  <div class="thm-body">
+  <p>Under the conditions of 9.21.13, suppose that \(X \in \mathrm{ob}\, F'\), i.e. that \(X\) is
+a cartesian section of \(E\) over \(B\). Then one can strengthen the conclusion by the assertion
+that there exists a function \(\mu\) which, to every \(i \in I\) and every arrow \(f : \alpha \to \beta\) of \(B\), associates a
+morphism \(\mu(i,f) : f^* X(\beta)_i \to X(\alpha)_{\varphi(i)}\) in \(E_\alpha\), in such a way that one has:</p>
+  <p>d) For every \(i \in I\) and every arrow \(f : \alpha \to \beta\) of \(B\), the two following diagrams
+are commutative:
+  \[
+  \vcenter{\xymatrix@R=1.6em@C=1.4em{
+  X(\alpha)_{\varphi(i)} \ar[r]^-{\lambda(\varphi(i),f)} &amp; f^*X(\beta)_{\varphi^2(i)} \\
+  f^*X(\beta)_i \ar[u]^-{\mu(i,f)} \ar[ur] &amp;
+  }}
+  \qquad
+  \vcenter{\xymatrix@R=1.6em@C=1.4em{
+  f^*X(\alpha)_{\varphi(i)} \ar[r]^-{\mu(\varphi(i),f)} &amp; X(\alpha)_{\varphi^2(i)} \\
+  X(\alpha)_i \ar[u]^-{\lambda(i,f)} \ar[ur] &amp;
+  }} .
+  \]</p>
+  </div>
+</div>
+<p>To prove it, one proceeds as in 9.21.3, considering the composite morphism
+\(f^*(X(\beta))_i \to f^*(X(\beta)) \xrightarrow{\ X(f)^{-1}\ } X(\alpha)\), where (as already in the writing of
+condition d)) one identifies in the notation an \(f\)-morphism \(R \to S\) of \(E\) with the morphism
+corresponding to it, \(R \to f^*(S)\) of \(E_\alpha\). Since \(X(\alpha) = \varinjlim_j X(\alpha)_j\), and \(I\) large with respect to \(c\), one
+can factor the preceding morphism through one of the \(X(\alpha)_j\), where \(j\) a priori depends on \(i\) and on
+\(f\), but can be chosen independent of \(f\), say \(\psi(i)\). Enlarging if necessary the function \(\varphi\) of
+9.21.13, one may assume that \(\psi = \varphi\). Proceeding as for conditions b) and c) of
+9.21.13, one sees that, enlarging further if necessary the map \(\varphi\), one may assume that the two
+diagrams of 9.21.19 d) are commutative.</p>
+<h3 id="I.9.21.20">9.21.20.</h3>
+<p>The map \(\varphi\) being chosen as in 9.21.19, let us resume the argument of
+9.21.14, where one must however assume that \(J\) satisfies, in addition to the stated conditions a) b)
+c), the condition:</p>
+<p>d) For every arrow \(f : \alpha \to \beta\) in \(B\), the functor \(f^* : E_\beta \to E_\alpha\) commutes with
+inductive limits of type \(J\).</p>
+<p>I claim that, by means of this additional condition, the section \(X_J\) of \(E\) over \(B\) is
+cartesian, i.e. for every arrow \(f : \alpha \to \beta\) of \(B\), the morphism
+\[
+X_J(\alpha) \to f^*X_J(\beta) \tag{\(*\)}
+\]
+is an isomorphism. Indeed, by virtue of condition d) above, the target of the morphism
+under consideration is identified with \(\varinjlim_{i\in J} f^*(X(\beta)_i)\), and the morphism is obtained by passing to the
+\(\varinjlim_J\) from the morphism of ind-objects in \(E_\alpha\)
+\[
+(X(\alpha)_i)_{i\in J} \to (f^*)(X(\beta)_i)_{i\in J} ,
+\]
+deduced from the morphisms \(\lambda(i,f) : X(\alpha)_i \to f^*(X(\beta)_{\varphi(i)})\) for \(i \in J\). Now the conditions
+made explicit in 9.21.19 assure us that the preceding homomorphism of ind-objects is in
+fact an isomorphism, an inverse being obtained by the homomorphism deduced from the system of the
+\(\mu(i,f)\), for \(i \in J\). This proves our assertion that (*) is an isomorphism, hence that
+\(X \in \mathrm{ob}\, F'\).</p>
+<h3 id="I.9.21.21">9.21.21.</h3>
+<p>We shall now suppose that the functors \(f^* : E_\beta \to E_\alpha\) are
+\(\pi'_0\)-accessible. Then the conditions on \(J\) considered in 9.21.20 are satisfied if \(J\) is
+large with respect to \(\pi'_0\), stable under \(\varphi\) and such that \(\mathrm{card}\, J \leq \pi\), and one completes the proof of
+9.21.17 as in 9.21.15.</p>
+<div class="thm thm-plain theoreme" id="I.9.22">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">9.22</span></div>
+  <div class="thm-body"><p>Let \(p : E \to B\) be a fibred functor, where \(B\) is a category
+essentially equivalent to a small category, and where for every arrow \(f : \alpha \to \beta\) in
+\(B\) the inverse image functor \(f^* : E_\beta \to E_\alpha\) is accessible (9.2). Suppose moreover that
+for every \(\alpha \in \mathrm{ob}\, B\), the fibre category \(E_\alpha\) admits a cardinal filtration (9.12) and that
+every object of \(E_\alpha\) is accessible (9.3). Then each of the categories \(F = \underline{\mathrm{Hom}}_B(B,E)\) and
+\(F' = \underline{\mathrm{Homcart}}_B(B,E)\) admits a small full subcategory generating by strict
+epimorphisms (7.1), and each of its objects is accessible.</p></div>
+</div>
+<p>It is immediate that the statement does not change essentially when one replaces \(B\) by a
+full subcategory \(B_0\) such that the inclusion functor \(B_0 \to B\) is an equivalence, and
+\(E\) by \(E_0 = E\times_B B_0\). This allows us to assume that \(B\) is a small category.</p>
+<p>Let, for every \(\alpha \in \mathrm{ob}\, B\), \((\mathrm{Filt}^\pi(E_\alpha))_{\pi\geq\pi_\alpha}\) be a cardinal filtration of \(E_\alpha\).
+Let \(c_0 \in \mathcal{U}\) be a cardinal satisfying the following conditions:
+\[
+\begin{cases}
+c_0 \geq \underset{\alpha\in\mathrm{ob}\, B}{\mathrm{Sup}}\, \pi_\alpha , \quad c_0 \geq \mathrm{card}\, \mathrm{Fl}\, B ; \\
+\text{for every arrow } f : \alpha \to \beta \text{ of } B,\ f^* : E_\beta \to E_\alpha \text{ is } c_0\text{-accessible}; \\
+\text{for every } \alpha \in \mathrm{ob}\, B,\ \text{the objects of } \mathrm{Filt}^{\pi_\alpha}(E_\alpha) \text{ are } c_0\text{-accessible}.
+\end{cases} \tag{9.22.1}
+\]
+Set
+\[
+c = 2^{c_0} ,
+\]
+so that \(c &gt; c_0\), and for every \(\alpha \in \mathrm{ob}\, B\), let
+\[
+C_\alpha = \mathrm{Filt}^c(E_\alpha) .
+\]
+I claim that the preliminary conditions for 9.21.9 and 9.21.17 are verified, taking
+\(\pi = \pi_0 = c\). This is clear for (9.21.2) and (9.21.3). For (9.21.4 a)), this follows from 9.17, and
+(9.21.4 b)) follows from condition 9.12 c) for a cardinal filtration. Note moreover that
+condition 9.12 b) of cardinal filtrations implies that for every \(\alpha \in \mathrm{ob}\, B\), one has
+\(C_\alpha^\pi = C_\alpha = \mathrm{Filt}^c(E_\alpha)\), where \(C_\alpha^\pi\) is defined in (9.21.6). Consequently, 9.22 follows from
+9.21.9 and from 9.21.17, and more precisely, one has proved the</p>
+<div class="thm thm-plain corollaire" id="I.9.23">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.23</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.22, if \(c_0 \in \mathcal{U}\) is a cardinal satisfying
+conditions (9.22.1), and if \(c = 2^{c_0}\), then the subcategory \(F^c\) of \(F\) (resp. \(F'^c\) of \(F'\))
+consisting of the \(X\) such that \(X(\alpha) \in \mathrm{ob}\, \mathrm{Filt}^c(E_\alpha)\) for every \(\alpha \in \mathrm{ob}\, B\) is essentially
+small and generating by strict epimorphisms; more precisely, every object \(X\) of \(F\) (resp.
+\(F'\)) is isomorphic to an object of the form \(\varinjlim_I X_i\), where the \(X_i\) are in \(F^c\) (resp. in
+\(F'^c\)), and where \(I\) is an ordered set large with respect to \(c\).</p></div>
+</div>
+<p>By means of slightly stronger hypotheses in 9.22, one can moreover considerably sharpen
+9.22 and 9.23:</p>
+<div class="thm thm-plain corollaire" id="I.9.24">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.24</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.22, suppose that each of the categories \(E_\alpha\)
+(\(\alpha \in \mathrm{ob}\, E\)) is stable under small filtered inductive limits, and that for every
+\(\pi \geq \pi_\alpha\), \(\mathrm{Filt}^\pi(E_\alpha)\) is stable under filtered inductive limits indexed by
+filtered ordered sets \(I\) such that \(\mathrm{card}\, I \leq \pi\) (which slightly strengthens the
+condition 9.12 b) of cardinal filtrations). In the case where it is \(F'\) that one considers,
+suppose moreover that for every arrow \(f : \alpha \to \beta\) of \(B\), the functor \(f^* : E_\beta \to E_\alpha\)
+commutes with small filtered inductive limits. Finally let \(c_0 \in \mathcal{U}\) be a cardinal satisfying
+conditions (9.22.1), and consider, for every cardinal \(\pi \geq c = 2^{c_0}\), the strictly full subcategory
+\(F^\pi\) (resp. \(F'^\pi\)) of \(F\) (resp. of \(F'\)) consisting of the \(X\) such that one has
+\(X(\alpha) \in \mathrm{Filt}^\pi(E_\alpha)\) for every \(\alpha \in \mathrm{ob}\, B\). Then the subcategories under consideration
+define a cardinal filtration (9.12) of \(F\) (resp. of \(F'\)).</p></div>
+</div>
+<p>One must verify conditions a), b), c) of 9.12. Conditions a) and b) follow from the
+analogous conditions for the given cardinal filtrations of the \(E_\alpha\), and from 9.21.10 (resp.
+9.21.18, taking into account the second of the conditions (9.22.1)). It remains to prove c), whose
+first part follows at once from 9.21.9 (resp. 9.21.17), taking \(\pi'_0 = 0\), \(\pi_0 = c\). It
+remains to prove that if one has two cardinals \(\pi' \geq \pi \geq c\), then for every \(X\) in \(F^{\pi'}\)
+(resp. \(F'^{\pi'}\)) one has \(X \xrightarrow{\ \sim\ } \varinjlim_{i\in K} X_i\), with the \(X_i\) in \(F^\pi\) (resp. \(F'^\pi\)),
+\(K\) large with respect to \(\pi\), and card \(K \leq \pi'^\pi\). For this, let us resume the proofs of 9.21.9
+(ii) and of 9.21.17 (ii). One may assume that each \(I_\alpha\) has cardinal \(\leq \pi'\) by virtue of the
+condition 9.12 c) on the cardinal filtration of \(E_\alpha\), so that one will have
+\[
+\mathrm{card}\, I \leq (\pi'^\pi)^{\mathrm{card}\,\mathrm{ob}\, B} \leq (\pi'^\pi)^c = \pi'^{\pi c} = \pi'^\pi .
+\]
+The index set \(K\) used in 9.21.15 resp. 9.21.21 is the set of subsets \(J\) of \(I\)
+that are filtered (i.e. large with respect to \(\pi'_0 = 0\)), stable under \(\varphi\) and such that card \(J \leq \pi\).
+It is then immediate that one has
+\[
+\mathrm{card}\, K \leq (\mathrm{card}\, I)^\pi \leq (\pi'^\pi)^\pi = \pi'^{\pi^2} = \pi'^\pi ,
+\]
+which completes the proof of 9.24.</p>
+<p>To conclude, it is appropriate to give a statement freed from the somewhat
+technical hypotheses of 9.22, replacing them by the conjunction, for the \(E_\alpha\), of the hypotheses
+that intervene in 9.11 (which ensure the accessibility of the objects of the \(E\)) and in 9.13 (which
+ensure the existence of a cardinal filtration in \(E\)):</p>
+<div class="thm thm-plain corollaire" id="I.9.25">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.25</span></div>
+  <div class="thm-body">
+  <p>Let \(p : E \to B\) be a fibred functor, where \(B\) is a category equivalent to
+a small category, and where for every arrow \(f : \alpha \to \beta\) of \(B\), the functor \(f^* : E_\beta \to E_\alpha\)
+is accessible (9.2). Suppose moreover that, for every \(\alpha \in \mathrm{ob}\, B\), the fibre category \(E_\alpha\)
+satisfies the following conditions:</p>
+  <p>a) \(E_\alpha\) admits a small full subcategory, generating by strict epimorphisms (7.1).</p>
+  <p>b) \(E_\alpha\) is stable under fibre products, under kernels of double arrows, under sums of two
+objects and under cokernels of double arrows, and finally under small filtered inductive
+limits<sup class="footnote-ref"><a id="I-fn7ref" href="#I-fn7">∗</a></sup>.</p>
+  <p>c) The functor \(\mathrm{Ker}(u,v)\) on the category of double arrows of \(E_\alpha\) is accessible (for
+example, commutes with small filtered inductive limits).</p>
+  <p>d) Every strict epimorphism of \(E_\alpha\) (10.2) is a universal strict epimorphism.</p>
+  <p>Under these conditions, each of the categories \(F = \underline{\mathrm{Hom}}_B(B,E)\) and
+\(F' = \underline{\mathrm{Homcart}}_B(B,E)\) admits a small subcategory generating by strict epimorphisms,
+and all its objects are accessible (9.3).</p>
+  </div>
+</div>
+<p>Moreover, 9.24 gives us:</p>
+<div class="thm thm-plain corollaire" id="I.9.26">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.26</span></div>
+  <div class="thm-body"><p>Under the conditions of 9.25, and in the case where one considers
+\(F' = \underline{\mathrm{Homcart}}_B(B,E)\), suppose that the functors \(f^* : E_\beta \to E_\alpha\) commute with
+small filtered inductive limits. Then \(F\) (resp. \(F'\)) admits a cardinal filtration, which one
+can make explicit by the procedure of 9.24.</p></div>
+</div>
+<section id="footnotes"><ol><li id="I-fn7"><p>(∗) This last condition being probably unnecessary, cf. 9.13.2. </p> <a class="backref" href="#I-fn7ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-8.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-10.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-9">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XXII · 4. Le calcul de la fonction zêta d’une hypersurface à la Dwork — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XXII, 4. Le calcul de la fonction zêta d’une hypersurface à la Dwork. \tag{4.0.1}f(X)=f(X_1,\ldots,X_{n+2})\in\mathbb F_q[X] \quad\text{homogène de degré }d,">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/22-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/22-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/22-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/22-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XXII · 4. Le calcul de la fonction zêta d’une hypersurface à la Dwork — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XXII, 4. Le calcul de la fonction zêta d’une hypersurface à la Dwork. \tag{4.0.1}f(X)=f(X_1,\ldots,X_{n+2})\in\mathbb F_q[X] \quad\text{homogène de degré }d,">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/22-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XXII · 4. Le calcul de la fonction zêta d’une hypersurface à la Dwork — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/22-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"N. KATZ"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XXII</nav>
+<main>
+<h2 id="22.4">4. Le calcul de la fonction zêta d’une hypersurface à la Dwork</h2>
+<p id="22.4.0"><strong>4.0.</strong> Soit</p>
+<p>
+\[
+\tag{4.0.1}f(X)=f(X_1,\ldots,X_{n+2})\in\mathbb F_q[X]
+\quad\text{homogène de degré }d,
+\]
+</p>
+<p>dont l’annulation définit l’hypersurface \(V\subset\mathbb P^{n+1}\), et
+désignons par \(V^*\) l’ouvert de \(V\) où \(\prod_{i=1}^{n+2}X_i\) est
+inversible, \(V^*_{\mathrm{aff}}\) le cône affine de \(V^*\).</p>
+<p>Choisissons un caractère additif non-trivial</p>
+<p>
+\[
+\tag{4.0.2}\chi:\mathbb F_q\longrightarrow\mu_p(\mathbb C),
+\]
+</p>
+<p>\(\mathbb C\) étant un corps alg. clos fixé de car. nulle (p.ex.
+\(\mathbb C=\mathbb C\)), de sorte qu’on a</p>
+<p>
+\[
+\tag{4.0.3}\text{pour }x\in\mathbb F_{q^\nu}\quad
+\sum_{y\in\mathbb F_{q^\nu}}\chi(xy)=
+\begin{cases}q^\nu&amp;\text{si }x=0,\\0&amp;\text{si }x\neq0.\end{cases}
+\]
+</p>
+<p>Pour \(x=(x_1,\ldots,x_{n+2})\in(\mathbb F_{q^\nu}^*)^{n+2}\), on a donc</p>
+<p>
+\[
+\tag{4.0.4}1+\sum_{x_0\in\mathbb F_{q^\nu}^*}\chi(x_0f(x))
+=\sum_{x_0\in\mathbb F_{q^\nu}}\chi(x_0f(x))
+=\begin{cases}q^\nu&amp;\text{si }f(x)=0,\\0&amp;\text{sinon.}\end{cases}
+\]
+</p>
+<p>En sommant (4.0.4) sur \(x\in(\mathbb F_{q^\nu}^*)^{n+2}\), on obtient</p>
+<p>
+\[
+\tag{4.0.5}\operatorname{card}V^*_{\mathrm{aff}}(\mathbb F_{q^\nu})
+=\frac1{q^\nu}\sum_{x\in(\mathbb F_{q^\nu}^*)^{n+2}}
+\left\{1+\sum_{x_0\in\mathbb F_{q^\nu}^*}\chi(x_0f(x))\right\}
+\]
+</p>
+<p>et, compte tenu de ce que</p>
+<p>
+\[
+\tag{4.0.6}\operatorname{card}V^*_{\mathrm{aff}}(\mathbb F_{q^\nu})
+=(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+\]
+</p>
+<p>(4.0.5) se récrit</p>
+<p>
+\[
+\tag{4.0.7}(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+=\frac{(q^\nu-1)^{n+2}}{q^\nu}+\frac1{q^\nu}
+\sum_{(x_0,x)\in(\mathbb F_{q^\nu}^*)^{n+3}}\chi(x_0f(x)).
+\]
+</p>
+<p>Écrivons explicitement la forme \(f(X)\) comme somme de monômes</p>
+<p>
+\[
+\tag{4.0.8}f(X)=\sum_w a_wX^w,
+\]
+</p>
+<p>où \(w=(w_1,\ldots,w_{n+2})\) avec \(\sum w_i=d\),
+\(X^w\mathrel{\mathop=\limits^{\mathrm{dfn}}}X_1^{w_1}\cdots X_{n+2}^{w_{n+2}}\),
+de sorte que (4.0.7) se récrit</p>
+<p>
+\[
+\tag{4.0.9}(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+=\frac{(q^\nu-1)^{n+2}}{q^\nu}+\frac1{q^\nu}
+\sum_{(x_0,x)\in(\mathbb F_{q^\nu}^*)^{n+3}}
+\prod_w\chi(a_wx_0x^w).
+\]
+
+</p>
+<p id="22.4.1"><strong>4.1.</strong> Il faut maintenant expliciter notre
+« caractère additif à valeurs en caractéristique zéro ». On a envie de prendre
+simplement</p>
+<p>
+\[
+\tag{4.1.0}\chi:x\longmapsto
+\exp(2\pi i\,\operatorname{tr}_{\mathbb F_{q^\nu}/\mathbb F_p}(x))
+=\zeta_p^{\operatorname{tr}_{\mathbb F_{q^\nu}/\mathbb F_p}(x)}.
+\]
+
+</p>
+<p>Désignons par</p>
+<p>
+\[
+\tag{4.1.1}\Omega\quad\text{la clôture algébrique de }\mathbb Q_p
+\]
+\[
+\tag{4.1.2}\operatorname{ord}:\Omega^*\longrightarrow\mathbb Q
+\quad\text{l’ordinal, normalisé par }\operatorname{ord}(p)=1
+\]
+\[
+\tag{4.1.3}\zeta_p\in\Omega\quad\text{une racine \(p\)-ième primitive de l’unité.}
+\]
+</p>
+<p>On constate (cf. [2]) qu’il existe</p>
+<p>
+\[
+\tag{4.1.4}\pi\in\mathbb Q_p(\zeta_p),\qquad
+\operatorname{ord}(\pi)=\frac1{p-1}
+\]
+\[
+\tag{4.1.5}\text{tel que}\qquad
+\sum_{n\geq0}\frac{\pi^{p^n}}{p^n}=0,
+\]
+</p>
+<p>(NB. On constate aussitôt que le premier membre converge dans
+\(\mathbb Q_p(\zeta_p)\).)</p>
+<p>On définit <u>l’exponentielle d’Artin-Hasse</u></p>
+<p>
+\[
+\tag{4.1.6}E(X)=\exp\left(\sum_{n\geq0}\frac{X^{p^n}}{p^n}\right)
+\in\mathbb Q_p[[X]]
+\]
+</p>
+<p>qui, ô miracle, se trouve dans \(\mathbb Z_p[[X]]\). On définit</p>
+<p>
+\[
+\tag{4.1.7}\Theta(X)=E(\pi X),
+\]
+</p>
+<p>dont les propriétés fondamentales sont résumées dans le lemme suivant :</p>
+<div class="thm lemma" id="22.4.2"><div class="thm-head"><u>Lemme 4.2.</u></div><div class="thm-body">
+\[
+\tag{4.2.1}\Theta(X)=\sum B_nX^n,\qquad B_0=1,\quad A_1=\pi,
+\quad\operatorname{ord}(B_n)\geq\frac n{p-1}.
+\]
+\[
+\tag{4.2.2}\Theta(1)=\zeta_p,\quad\text{une racine \(p\)-ième primitive de l’unité.}
+\]
+<p><u>(4.2.3) Soit \(t\in\Omega\), et supposons que, pour un entier \(a&gt;0\)
+donné, \(t=t^{p^a}\) (i.e. \(t\) est un « représentant de Teichmüller » dans
+\(W(\mathbb F_{q^a})\subset\Omega\)). Alors \(\sum_{j=0}^{a-1}t^{p^j}
+\in\mathbb Z_p\), de sorte qu’on peut définir la série formelle</u></p>
+
+<!-- Source PDF page 17 (printed page 417) -->
+\[
+(\Theta(X))^{\sum_{j=0}^{a-1}t^{p^j}},
+\]
+<p><u>et on a une identité de séries formelles</u></p>
+\[
+\tag{4.2.3.1}\prod_{j=0}^{a-1}\Theta(t^{p^j}X)
+=(\Theta(X))^{\sum_{j=0}^{a-1}t^{p^j}}.
+\]
+</div></div>
+<p><u>Démonstration.</u> Compte tenu de ce que \(E(X)\in\mathbb Z_p[[X]]\),
+(4.2.1) se déduit de la définition. Quant à (4.2.2), on a</p>
+<p>
+\[
+\tag{4.2.4}\log(\Theta(1))=0\qquad\text{par le choix de \(\pi\) (4.1.5)}
+\]
+</p>
+<p>et</p>
+<p>
+\[
+\tag{4.2.5}\operatorname{ord}(\Theta(1)-1)=\frac1{p-1}
+\qquad\text{par (4.2.1).}
+\]
+</p>
+<p>Par (4.2.4), il existe un entier \(n\geq0\) tel que
+\(\Theta(1)^{p^n}=1\), (c’est la caractérisation du noyau du logarithme) et
+(4.2.5) entraîne que \(n=1\).</p>
+<p>Quant à (4.2.3.1), en prenant les logarithmes, il résulte d’un calcul
+évident, une fois prouvé que l’on a bien
+\(\sum_{j=0}^{a-1}t^{p^j}\in\mathbb Z_p\). Or on voit aussitôt que les
+\(t^{p^j}\) \((0\leq j\leq a-1)\) sont les conjugués de
+\(t\in W(\mathbb F_{q^a})\) sur \(\mathbb Z_p\), donc</p>
+<p>
+\[
+\sum_{j=0}^{a-1}t^{p^j}=\operatorname{Tr}_{W(\mathbb F_{q^a})/\mathbb Z_p}(t)
+\in\mathbb Z_p.
+\]
+
+</p>
+<p>En prenant la valeur en \(X=1\) des deux membres de (4.2.3.1) nous
+trouvons le</p>
+<div class="thm corollary" id="22.4.3"><div class="thm-head"><u>Corollaire 4.3.</u></div><div class="thm-body">
+<p><u>Soit \(t\in\Omega\) vérifiant \(t^{p^a}=t\). Désignons par
+\(\bar t\in\mathbb F_{p^a}\) sa classe résiduelle. Alors on a</u></p>
+\[
+\tag{4.3.1}\prod_{j=0}^{a-1}\Theta(t^{p^j})
+=\zeta_p^{\operatorname{tr}_{\mathbb F_{p^a}/\mathbb F_p}(\bar t)}.
+\]
+</div></div>
+<p id="22.4.4"><strong>4.4.</strong> Rappelons que le corps résiduel de l’anneau des entiers de
+\(\mathbb Q_p(\zeta_p)\) est \(\mathbb F_p\). Soient</p>
+<p>
+\[
+\tag{4.4.0}K=\text{l’extension non-ramifiée de }\mathbb Q_p(\zeta_p)\text{ à corps résiduel }\mathbb F_q,
+\]
+\[
+\tag{4.4.1}\tau\in\operatorname{Gal}(K/\mathbb Q_p(\zeta_p))\text{ le « Frobenius », i.e. l’automorphisme}
+\]
+</p>
+<p>se réduisant suivant l’automorphisme de Frobenius de
+\(\mathbb F_q/\mathbb F_p\), \(x\longmapsto x^p\),</p>
+<p>
+\[
+\tag{4.4.2}\text{Soit }F(X)=\sum_w A_wX^w\text{ le relèvement en }K[X_1,\ldots,X_{n+2}]
+\text{ de}
+\]
+</p>
+<p>\(f(X)\) dont les coefficients vérifient \(A_w^q=A_w\). Mettant ensemble
+(4.3.1) et (4.0.9), on trouve (compte tenu de la définition (4.1.0) de
+\(\chi\)) :</p>
+<p>
+\[
+\tag{4.4.3}
+\begin{aligned}
+&amp;(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+-\frac{(q^\nu-1)^{n+2}}{q^\nu}\\
+&amp;\qquad=\frac1{q^\nu}
+\sum_{(X_0,X)\in(\mu_{q^\nu-1}(\Omega))^{n+3}}
+\prod_w\prod_{j=0}^{\operatorname{ord}(q^\nu)-1}
+\Theta(A_w^{p^j}X_0^{p^j}X^{p^jw}).
+\end{aligned}
+\]
+</p>
+<p>Définissons</p>
+<p>
+\[
+H(X)=H(X_0,\ldots,X_{n+2})\in K[[X_0,\ldots,X_{n+2}]]
+\]
+</p>
+<p>par</p>
+<p>
+\[
+\tag{4.4.4}H(X)=\prod_w\Theta(A_wX_0X_1^{w_1}\cdots X_{n+2}^{w_{n+2}}).
+\]
+</p>
+<p>Nous faisons agir \(\operatorname{Gal}(K/\mathbb Q_p(\zeta_p))\) sur
+\(K[[X_0,\ldots,X_{n+2}]]\) à travers son action sur les coefficients ;
+l’action composante de \(\sigma\in\operatorname{Gal}(K/\mathbb Q_p(\zeta_p))\)
+sera notée</p>
+<p>
+\[
+\tag{4.4.5}G(X)\longmapsto G^\sigma(X).
+\]
+
+</p>
+<p>On a en particulier</p>
+<p>
+\[
+H^{\tau^j}(X)=\prod_w\Theta(A_w^{\tau^j}X_0X_1^{w_1}\cdots X_{n+2}^{w_{n+2}}).
+\]
+</p>
+<p>Compte tenu de ce que \(A_w^{\tau^j}=A_w^{p^j}\), (4.4.3) se récrit
+alors</p>
+<p>
+\[
+\tag{4.4.6}(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+=\frac{(q^\nu-1)^{n+2}}{q^\nu}+\frac1{q^\nu}
+\sum_{(X_0,X)\in(\mu_{q^\nu-1}(\Omega))^{n+3}}
+\prod_{j=0}^{\operatorname{ord}(q^\nu)-1}H^{\tau^j}(X^{p^j}).
+\]
+
+</p>
+<p id="22.4.5"><strong>4.5.</strong> Nous allons maintenant exprimer la
+somme dans (4.4.6) comme une trace.</p>
+<p>Pour chaque \(b\in\mathbb Q\), on définit une \(K\)-algèbre de Banach
+\(p\)-adique</p>
+<p>
+\[
+\tag{4.5.1}L(b)=\text{le sous-anneau de }K[[X_0,\ldots,X_{n+2}]]
+\text{ formé des séries}
+\]
+</p>
+<p>qui s’écrivent</p>
+<p>
+\[
+\tag{4.5.2}\sum_{dU_0=\sum_{i\geq1}U_i}
+B_UX_0^{U_0}X_1^{U_1}\cdots X_{n+2}^{U_{n+2}}
+\qquad(U=(U_0,\ldots,U_{n+2}))
+\]
+</p>
+<p>et qui vérifient</p>
+<p>
+\[
+\tag{4.5.3}\inf_U(\operatorname{ord}(B_U)-bU_0)&gt;-\infty.
+\]
+</p>
+<p>C’est une <strong>algèbre</strong> de Banach \(p\)-adique pour la fonction
+d’ordinal (l’opposé du logarithme de la norme)</p>
+<p>
+\[
+\tag{4.5.4}\inf_U(\operatorname{ord}(B_U)-bU_0)
+=\operatorname{ord}\left(\sum B_UX^U\right).
+\]
+</p>
+<p>On vérifie sur (4.4.4) et (4.2.1) que l’on a</p>
+<p>
+\[
+H(X)\in L\left(\frac1{p-1}\right).
+\]
+
+</p>
+<p>Introduisons des opérateurs.</p>
+<p>Pour chaque entier \(k&gt;0\), on introduit un opérateur continu d’espaces de
+Banach sur \(K\)</p>
+<p>
+\[
+\tag{4.5.5}
+\begin{gathered}
+\psi_k:L(b)\longrightarrow L(kb),\\
+\psi_k\left(\sum B_UX^U\right)=\sum B_{kU}X^U.
+\end{gathered}
+\]
+</p>
+<p>Pour chaque couple \((b,b')\), \(b'&lt;b\), il y a un <u>opérateur de
+« restriction »</u> qui est complètement continu (i.e. une limite uniforme
+des opérateurs de rang fini)</p>
+<p>
+\[
+\tag{4.5.6}
+\begin{gathered}
+L(b)\xrightarrow{\text{« restriction »}}L(b'),\\
+\sum B_UX^U\longmapsto\sum B_UX^U.
+\end{gathered}
+\]
+</p>
+<p>Chaque élément \(G\) de l’algèbre \(L(b)\) donne l’endomorphisme continu
+de la multiplication par \(G\)</p>
+<p>
+\[
+\tag{4.5.7}
+\begin{gathered}
+G:L(b)\longrightarrow L(b),\\
+\eta\longmapsto\eta G.
+\end{gathered}
+\]
+</p>
+<p>Ces opérateurs sont liés par le lemme suivant, dont la démonstration se
+trouve dans [2] (cf. aussi [4]).</p>
+<div class="thm lemma" id="22.4.5.8"><div class="thm-head"><u>Lemme 4.5.8
+(ou lemme de la trace (DWORK)).</u></div><div class="thm-body">
+<p><u>Soient \(b\in\mathbb Q\), \(b&gt;0\), \(k\in\mathbb Z\), \(k\geq2\),
+et \(G\in L(b/k)\). Alors le composé</u></p>
+\[
+L(b)\xrightarrow{\text{« restriction »}}L(b/k)
+\xrightarrow{\times G}L(b/k)\xrightarrow{\psi_k}L(b),
+\]
+<p><u>noté \(\psi_k\circ G\), est complètement continu, et sa trace
+[cf. [4]] est donnée par la formule</u></p>
+\[
+\tag{4.5.9}\operatorname{tr}(\psi_k\circ G)
+=\frac1{(k-1)^{n+2}}\sum_{X\in(\mu_{k-1}(\Omega))^{n+3}}G(X).
+\]
+</div></div>
+<p>Appliquant ce lemme au cas</p>
+<p>
+\[
+\left\{\begin{aligned}
+k&amp;=q^\nu,\\
+G(X)&amp;=\prod_{j=0}^{\operatorname{ord}(q^\nu)-1}H^{\tau^j}(X^{p^j})
+\in L\left(\frac p{(p-1)q^\nu}\right),\\
+b&amp;=\frac1{p-1},
+\end{aligned}\right.
+\]
+</p>
+<p>(4.4.6) se récrit</p>
+<p>
+\[
+\tag{4.5.10}(q^\nu-1)\operatorname{card}V^*(\mathbb F_{q^\nu})
+=\frac{(q^\nu-1)^{n+2}}{q^\nu}
++\frac{(q^\nu-1)^{n+3}}{q^\nu}
+\operatorname{tr}\left(\psi_{q^\nu}\circ
+\prod_{j=0}^{\operatorname{ord}(q^\nu)-1}H^{\tau^j}(X^{p^j})
+\mathrel{\big|}L\left(\frac1{p-1}\right)\right).
+\]
+</p>
+<p>Soit \(L^0(b)\) l’idéal des éléments de \(L(b)\) qui « s’annulent en
+0 », i.e. « sans terme constant ». Il est stable sous \(\psi_k\circ G\), et
+on a évidemment</p>
+<p>
+\[
+\tag{4.5.11}\operatorname{tr}(\psi_k\circ G)
+=G(0)+\operatorname{tr}(\psi_k\circ G\mid L^0).
+\]
+</p>
+<p>Compte tenu de ce que \(H(0)=1\), (4.5.10) se récrit</p>
+<p>
+\[
+\tag{4.5.12}\operatorname{card}V^*(\mathbb F_{q^\nu})
+=(q^\nu-1)^{n+1}+\frac{(q^\nu-1)^{n+2}}q
+\operatorname{tr}\left(\psi_{q^\nu}\circ
+\prod_{j=0}^{\operatorname{ord}(q^\nu)-1}H^{\tau^j}(X^{p^j})
+\mathrel{\big|}L^0\left(\frac1{p-1}\right)\right).
+\]
+
+</p>
+<p>Considérons maintenant l’opérateur \(\tau^{-1}\)-linéaire</p>
+<p>
+\[
+\tag{4.5.13}\tau^{-1}\circ\psi_p\circ H(X):L(b)\longrightarrow L(b).
+\]
+</p>
+<p>On constate que ses itérés sont donnés par</p>
+<p>
+\[
+\tag{5.4.14}(\tau^{-1}\circ\psi_p\circ H(X))^a
+=\tau^{-a}\circ\psi_{p^a}\circ H(X)H^\tau(X^p)\cdots
+H^{\tau^{a-1}}(X^{p^{a-1}}),
+\]
+</p>
+<p>et on note que, si \(\operatorname{ord}(q)\mid a\), on a
+\(\tau^{-a}=\operatorname{id}\). Ceci posé, on définit une opération
+\(\tau^{-1}\)-linéaire</p>
+<p>
+\[
+\tag{4.5.15}
+\begin{gathered}
+\alpha:L^0\left(\frac1{p-1}\right)\longrightarrow
+L^0\left(\frac1{p-1}\right),\\
+\alpha=\frac1p\,\tau^{-1}\circ\psi_p\circ H(X),
+\end{gathered}
+\]
+</p>
+<p>de sorte que (4.5.12) se récrit</p>
+<p>
+\[
+\tag{4.5.16}\operatorname{card}V^*(\mathbb F_{q^\nu})
+=(q^\nu-1)^{n+1}+(q^\nu-1)^{n+2}
+\operatorname{tr}\left((\alpha)^{\operatorname{ord}(q^\nu)}
+\mathrel{\big|}L^0\left(\frac1{p-1}\right)\right).
+\]
+</p>
+<p>Désignons par</p>
+<p>
+\[
+\tag{4.5.17}S=\text{l’ensemble }\{1,\ldots,n+2\}.
+\]
+</p>
+<p>Pour tout sous-ensemble \(A\subset S\), \(A\neq\varnothing\), on
+définit un sous-espace de \(L(b)\) :</p>
+<p>
+\[
+\tag{4.5.18}L^A(b)=\text{ensemble des séries }\sum B_UX^U\in L(b)
+\text{ telles que, pour chaque}
+\]
+</p>
+<p>monôme \(X^U\) avec \(B_U\neq0\), les \(U_i&gt;0\) sont exactement
+\(U_0\) et les \(U_j\), \(j\in A\).</p>
+<p>On a</p>
+<p>
+\[
+\tag{4.5.19}L^0(b)=\bigoplus_{\substack{A\subset S\\A\neq\varnothing}}L^A(b).
+\]
+
+</p>
+<p>et, pour chaque sous-ensemble</p>
+<p>
+\[
+B\subset S,\qquad B\neq\varnothing,
+\]
+</p>
+<p>on a</p>
+<p>
+\[
+\tag{4.5.20}
+\bigoplus_{A\supset B}L^A(b)=L(b)\cap
+\text{ l’idéal }\left(\prod_{i\in B}X_i\right)K[[X]].
+\]
+</p>
+<p>Évidemment chaque sous-espace \(\displaystyle\bigoplus_{A\supset B}L^A(b)\)
+est stable par \(\alpha\) ; il en résulte qu’il en est de même pour
+\(\displaystyle\bigoplus_{A\not\supset B}L^A(b)\), qui est somme de sous-espaces du type précédent.</p>
+<p>On définit</p>
+<p>
+\[
+\tag{4.5.21}\alpha_B=\text{l’endomorphisme }\tau^{-1}\text{-linéaire induit par }\alpha\text{ sur}
+\]
+\[
+\bigoplus_{A\supset B}L^A\left(\frac1{p-1}\right)
+\Big/\bigoplus_{\substack{A\supsetneqq B}}L^A\left(\frac1{p-1}\right)
+\simeq L^B\left(\frac1{p-1}\right).
+\]
+</p>
+<p>Explicitement, on obtient \(\alpha_B\) par la formule</p>
+<p>
+\[
+\tag{4.5.22}\alpha_B=\frac{\tau^{-1}}p\,\psi_p\,H_B(X),
+\quad\text{opération sous laquelle }L^B\text{ est stable},
+\]
+</p>
+<p>où \(H_B(X)\) se déduit de \(H(X)\) en y faisant la substitution
+\(X_i=0\) pour \(i\notin\{0\}\cup B\).</p>
+<p>Récrivons encore (4.5.16)</p>
+<p>
+\[
+\tag{4.5.23}\operatorname{card}V^*(\mathbb F_{q^\nu})
+=(q^\nu-1)^{n+1}+(q^\nu-1)^{n+2}
+\sum_{\substack{A\subset S\\A\neq\varnothing}}
+\operatorname{tr}\bigl((\alpha_A)^{\operatorname{ord}(q^\nu)}\bigr).
+\]
+</p>
+<p>Définissons, pour \(A\subset S\), \(A\neq\varnothing\), l’hypersurface</p>
+<p>
+\[
+\tag{4.5.24}V_A\subset\mathbb P^{\operatorname{card}(A)-1}
+\simeq\mathbb P^{n+1}\cap\{X_i=0\ \ \forall i\notin A\}
+\]
+</p>
+<p>définie par \(f_A(X)\), le polynôme déduit de \(f(X)\) y faisant la substitution
+en \(X_i=0\) pour \(i\notin A\).</p>
+<p>Compte tenu de la compatibilité de la formation de la série \(H\) à partir
+de \(f(X)\) à l’opération de substitution de 0 pour certaines des variables,
+(4.5.23) donne, pour chaque \(A\subset S\), \(A\neq\varnothing\)</p>
+<p>
+\[
+\tag{4.5.25}\operatorname{card}(V_A^*(\mathbb F_{q^\nu}))
+=(q^\nu-1)^{\operatorname{card}(A)-1}
++(q^\nu-1)^{\operatorname{card}(A)}
+\sum_{B\subset A}\operatorname{tr}\bigl((\alpha_B)^{\operatorname{ord}(q^\nu)}\bigr).
+\]
+</p>
+<p>D’autre part, on a</p>
+<p>
+\[
+\tag{4.5.26}\operatorname{card}V(\mathbb F_{q^\nu})
+=\sum_{\substack{A\subset S\\A\neq\varnothing}}
+\operatorname{card}V_A^*(\mathbb F_{q^\nu}).
+\]
+</p>
+<p>Après une sommation facile, (4.5.25) donne alors</p>
+<p>
+\[
+\tag{4.5.27}\begin{aligned}
+\operatorname{card}V(\mathbb F_{q^\nu})={}&amp;1+q^\nu+q^{2\nu}+\cdots
++q^{\nu(\operatorname{card}(S)-1)}\\
+&amp;+\sum_{\substack{B\subset S\\B\neq\varnothing}}
+(q^\nu-1)^{\operatorname{card}(B)}q^{\nu\operatorname{card}(S-B)}
+\operatorname{tr}\bigl((\alpha_B)^{\operatorname{ord}(q^\nu)}\bigr).
+\end{aligned}
+\]
+</p>
+<p>Notons que \(\alpha\) donc les \(\alpha_B\) étant \(\tau^{-1}\) linéaire,
+les \(\alpha_B^{\operatorname{ord}(q)}\) sont \(K\)-linéaires.</p>
+<p>Définissons alors les séries caractéristiques</p>
+<p>
+\[
+\Delta_B(t)\in1+tK[[t]]
+\]
+\[
+\tag{4.5.28}\Delta_B(t)=\det\left(1-t\alpha_B^{\operatorname{ord}(q)}
+\mathrel{\big|}L^B\left(\frac1{p-1}\right)\right).
+\]
+</p>
+<p>Introduisons des endomorphismes de \(1+tK[[t]]\)</p>
+<p>
+\[
+\tag{4.5.29}\varphi:g(t)\longmapsto g^\varphi(t)=g(qt)
+\]
+</p>
+<p>et</p>
+<p>
+\[
+\tag{4.5.30}\delta=1-\varphi:g(t)\longmapsto g^\delta(t)=g(t)/g(qt).
+\]
+
+</p>
+<p>Compte tenu de ce que</p>
+<p>
+\[
+\tag{4.5.31}Z(t,V/\mathbb F_q)=
+\exp\left(\sum_{\nu\geq1}\operatorname{card}V(\mathbb F_{q^\nu})\frac{t^\nu}{\nu}\right)
+\]
+</p>
+<p>et</p>
+<p>
+\[
+\tag{4.5.32}\det(1-t\alpha_B^{\operatorname{ord}(q)})
+=\exp\left(-\sum_{\nu\geq1}\operatorname{tr}((\alpha_B)^{\nu\operatorname{ord}(q)})
+\frac{t^\nu}{\nu}\right),
+\]
+</p>
+<p>(4.5.27) se récrit</p>
+<p>
+\[
+\tag{4.5.33}Z(t,V/\mathbb F_q)\prod_{i=0}^{n+1}(1-q^it)
+=\prod_{j=1}^{n+2}\left(
+\prod_{\substack{B\subset S\\\operatorname{card}(B)=j}}\Delta_B(t)
+\right)^{-(-\delta)^j\varphi^{n+2-j}}.
+\]
+</p>
+<p><strong>4.6.</strong> Nous allons étudier maintenant l’intégralité des séries
+\(\Delta_B\). Posons</p>
+<p>
+\[
+\tag{4.6.1}\mathcal O=\text{l’anneau des entiers de }K
+\]
+</p>
+<p>et définissons une <u>filtration</u> sur \(1+t\mathcal O[[t]]\) par</p>
+<p>
+\[
+\tag{4.6.2}\begin{aligned}
+F^i(1+t\mathcal O[[t]])&amp;=1+q^it\mathcal O[[q^it]]\\
+&amp;=\varphi^i(1+t\mathcal O[[t]]).
+\end{aligned}
+\]
+</p>
+<p>On a</p>
+<p>
+\[
+\tag{4.6.3}\varphi(F^i)\subset F^{i+1},
+\]
+\[
+\tag{4.6.4}\delta(F^i)\subset F^i,
+\]
+\[
+\tag{4.6.5}\delta\text{ induit l’identité sur }F^i/F^{i+1}.
+\]
+</p>
+<div class="thm lemma"><div class="thm-head"><u>Lemme 4.6.6.</u></div><div class="thm-body">
+<p><u>\(\Delta_B(t)\in1+t\mathcal O[[t]]\), et si un entier \(j\) vérifie</u></p>
+\[
+\tag{4.6.7}jd&lt;\operatorname{card}(B)
+\]
+<p><u>alors on a</u></p>
+\[
+\tag{4.6.8}\Delta_B(t)\in F^j(1+t\mathcal O[[t]]).
+\]
+</div></div>
+<p><u>Démonstration.</u> Les espaces de Banach
+\(L^B\left(\frac1{p-1}\right)\) sont tous « du type \(B(I)\) » au sens
+de Serre [7], i.e. ils admettent des « bases orthonormales », à savoir, les monômes</p>
+<p>
+\[
+\tag{4.6.9}\pi^{U_0}X_0^{U_0}\cdots X_{n+2}^{U_{n+2}}
+\]
+</p>
+<p>qui y appartiennent. Que c’est une base « orthonormale » veut dire par
+définition qu’on a</p>
+<p>
+\[
+\tag{4.6.10}\operatorname{ord}\left(\sum_U C_U
+\pi^{U_0}X_0^{U_0}\cdots X_{n+2}^{U_{n+2}}\right)
+=\min_U\operatorname{ord}(C_U).
+\]
+</p>
+<p>Soit</p>
+<p>
+\[
+\tag{4.6.11}R_B=\text{le }\mathcal O\text{-sous-module de }
+L^B\left(\frac1{p-1}\right)\text{ formé des éléments d’ordinal }\geq0.
+\]
+</p>
+<p>Pour démontrer le lemme, il suffit de démontrer</p>
+<p>
+\[
+\tag{4.6.12}\text{si }jd&lt;\operatorname{card}(B),\text{ alors }
+(\alpha_B)^{\operatorname{ord}(q)}R_B\subset q^jR_B
+\]
+</p>
+<p>ou, a fortiori, de démontrer</p>
+<p>
+\[
+\tag{4.6.13}\text{si }jd&lt;\operatorname{card}(B),\text{ alors }
+\alpha_B(R_B)\subset p^jR_B.
+\]
+</p>
+<p>Or, on a (4.5.22)</p>
+<p>
+\[
+\tag{4.6.14}\alpha_B=\frac{\tau^{-1}}p\,\psi_p\circ H_B(X).
+\]
+</p>
+<p>Compte tenu de ce que</p>
+<p>
+\[
+\tag{4.6.15}H(X)\in L\left(\frac1{p-1}\right),\qquad
+\operatorname{ord}(H(X))\geq0
+\]
+</p>
+<p>on a</p>
+<p>
+\[
+\tag{4.6.16}H_B(X)\cdot R_B\subset R_B
+\]
+</p>
+<p>et évidemment</p>
+<p>
+\[
+\tag{4.6.17}\tau^{-1}(R_B)=R_B,
+\]
+
+</p>
+<p>de sorte que (4.6.13) sera conséquence de</p>
+<p>
+\[
+\tag{4.6.18}\text{si }jd&lt;\operatorname{card}(B),\text{ alors }
+\psi_p(R_B)\subset p^{j+1}R_B.
+\]
+</p>
+<p>Vérifions (4.6.18) monôme par monôme. On a</p>
+<p>
+\[
+\tag{4.6.19}\left\{\begin{aligned}
+\psi_p(\pi^{U_0}X_0^{U_0}\cdots X_{n+2}^{U_{n+2}})&amp;=0,
+&amp;&amp;\text{sauf si }\forall i\quad p\mid U_i,\\
+\psi_p(\pi^{pU_0}X_0^{pU_0}\cdots X_{n+2}^{pU_{n+2}})
+&amp;=\pi^{(p-1)U_0}\cdot
+\underbrace{\pi^{U_0}X_0^{U_0}\cdots X_{n+2}^{U_{n+2}}}_{\in R_B}.
+\end{aligned}\right.
+\]
+</p>
+<p>Or, les conditions pour que l’on ait
+\(X_0^{U_0}\cdots X_{n+2}^{U_{n+2}}\in L^B\left(\frac1{p-1}\right)\)
+sont</p>
+<p>
+\[
+\tag{4.6.20}\left\{\begin{aligned}
+dU_0&amp;=\sum_{i\geq1}U_i,\\
+\text{pour }i\geq1,\text{ on a }U_i&gt;0&amp;\Longleftrightarrow i\in B,
+\end{aligned}\right.
+\]
+</p>
+<p>d’où, en particulier,</p>
+<p>
+\[
+\tag{4.6.21}dU_0\geq\operatorname{card}(B).
+\]
+</p>
+<p>On a donc</p>
+<p>
+\[
+\tag{4.6.22}\operatorname{ord}(\pi^{(p-1)U_0})
+=U_0\geq\frac{\operatorname{card}(B)}d&gt;j
+\]
+</p>
+<p>et, comme \(U_0\in\mathbb Z\),</p>
+<p>
+\[
+\tag{4.6.23}\operatorname{ord}(\pi^{(p-1)U_0})=U_0\geq j+1.
+\]
+</p>
+<p>Mettant ceci ensemble avec (4.6.19), on trouve (4.6.18).</p>
+<nav class="pager"><span><a href="22-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="22-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#22-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

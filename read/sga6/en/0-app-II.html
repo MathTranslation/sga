@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé 0 · Chapter II. Classes of coherent algebraic sheaves and Chern classes — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé 0, Chapter II. Classes of coherent algebraic sheaves and Chern classes. Throughout this chapter, we suppose fixed a base field k which we shall suppose algebraically closed, for…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/0-app-II.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/0-app-II.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/0-app-II.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé 0 · Chapter II. Classes of coherent algebraic sheaves and Chern classes — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé 0, Chapter II. Classes of coherent algebraic sheaves and Chern classes. Throughout this chapter, we suppose fixed a base field k which we shall suppose algebraically closed, for…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/0-app-II.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé 0 · Chapter II. Classes of coherent algebraic sheaves and Chern classes — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/0-app-II.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/0-app-II.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé 0</nav>
+<main>
+<h2 id="0.app.II">Chapter II. Classes of coherent algebraic sheaves and Chern classes</h2>
+<h3 id="0.app.II.1">§ 1. Chow theory</h3>
+<p>Throughout this chapter, we suppose fixed a <u>base field \(k\)</u> which we
+shall suppose algebraically closed, for simplicity. A large part of what
+follows, and perhaps all of it, is however valid without this restriction.
+The algebraic spaces and the regular maps considered
+will be defined over \(k\).</p>
+<p>An algebraic space is said to be <u>quasi-projective</u> if it is isomorphic to
+a locally closed subset of a projective space.</p>
+<p>Let \(X\) be a connected quasi-projective non-singular variety of dimension
+\(n\). One denotes by \(A(X)\) and calls the <u>Chow ring</u> of \(X\) the graded
+ring of classes of cycles on \(X\) up to rational equivalence. (\(A^i(X)\)
+being formed by the classes of cycles of dimension \(n - i\)). The fact that \(A(X)\)
+is indeed a graded ring follows from the following theorem of Chow:</p>
+<div class="thm thm-plain theorem" id="0.app.2.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.1</span><sup class="footnote-ref"><a id="0-fn10ref" href="#0-fn10">(∗)</a></sup></div>
+  <div class="thm-body"><p>Every cycle on \(X\) is rationally equivalent to a non-singular
+  cycle. Given elements of \(A^i(X)\) and \(A^j(X)\), one can
+  find non-singular representatives of these elements, say
+  \(Y^{n-i}\) and \(Z^{n-j}\), which intersect everywhere transversally.</p></div>
+</div>
+<p>(A cycle is said to be non-singular if its components are non-singular
+subvarieties. One says that two cycles intersect everywhere transversally
+if every component of one intersects every component of the other everywhere
+transversally, i.e. if the two intersecting varieties are non-singular
+at the points of intersection and if their tangent varieties there are in
+general position ...)</p>
+<p>Let \(f\) be a morphism (i.e. a regular map) from \(X\) into \(Y\)
+(\(X\) and \(Y\) being quasi-projective and non-singular); then \(f\) defines
+(using the preceding theorem) a homomorphism of graded rings:
+\[f^* \colon A(Y) \to A(X) \tag{2.1}\]
+(<u>inverse image of cycle classes</u>). Thus \(A(X)\) becomes a contravariant
+functor in \(X\).</p>
+<p>Let \(f\) be a <u>proper</u> morphism from \(X^n\) into \(Y^m\) (i.e., in the terminology
+of Weil, the graph of \(f\) is complete over \(Y\), cf \([3]\)). Then \(f\)
+also defines an additive homomorphism
+\[f_* \colon A(X^n) \to A(Y^m) \tag{2.2}\]
+preserving the dimension of cycles, hence raising the degree by \(m - n\).</p>
+<p>Thus, with respect to proper morphisms, and disregarding the
+multiplicative structures and the gradings, \(A(X)\) is a covariant functor
+in \(X\). Let us note the classical formula
+\[f_*(x.f^*(y)) = f_*(x).y . \tag{2.3}\]</p>
+<p>We shall also use the Chow theory of Chern classes. It
+consists in attaching, to every vector bundle \(E\) on \(X\) (always supposed
+quasi-projective non-singular), <u>Chern classes</u> \(C^i(E) \in A^i(X)\),
+(\(i \geq 1\)), so as to satisfy the following conditions; we set \(C^0(E) = 1\)
+and
+\[\tilde{C}(E) = \left[\operatorname{rang} E, \sum_{i \geq 0} C^i(E)\right] \in \tilde{A}(X) \tag{2.4}\]
+(see Chapter I, § 3 for the definition of \(\tilde{A}(X)\)). The conditions to be verified
+by a theory of Chern classes are then expressed as follows:
+\[\tilde{C}(E) = \tilde{C}(E') + \tilde{C}(E'') \tag{2.5}\]
+if the vector bundle \(E\) is an extension of \(E'\) by \(E''\) (if we set
+\(C(E) = \sum_{i \geq 0} C^i(E)\), this condition is expressed \(C(E) = C(E').C(E'')\)). Formula
+(2.5) makes it possible to extend \(\tilde{C}\) to an additive homomorphism from \(K(\xi(X))\)
+(cf. Chap. I, § 2, example 2) into \(\tilde{A}(X)\):
+\[\tilde{C} \colon K(\xi(X)) \to \tilde{A}(X) , \tag{2.6}\]
+and one requires that \(\tilde{C}\) be a <u>\(\lambda\)-homomorphism of \(\lambda\)-rings</u>; this last
+condition can also be written
+\[\tilde{C}(E \otimes F) = \tilde{C}(E) \tilde{C}(F) \qquad \tilde{C}(\wedge^i E) = \lambda^i \tilde{C}(E) , \tag{2.7}\]
+for two vector bundles \(E\) and \(F\) (of course, \(\tilde{C}\) is automatically
+compatible with the augmentations). Let \(D\) be a divisor on \(X\) and \(L(D)\)
+the vector bundle it defines; one requires
+\[C^1(L(D)) = \ell(D) \qquad C^i(L(D)) = 0 \quad (i \geq 1) \tag{2.8}\]
+(where for an arbitrary cycle \(Z\), we denote by \(\ell(Z)\) its class in \(A(X)\)). Finally,
+one imposes that the \(C^i\) be <u>functorial</u>, i.e. that if \(f\) is a morphism
+from \(X\) into \(Y\) and \(E\) a vector bundle on \(Y\), we have
+\[C^i(f^!(E)) = f^*(C^i(E)) , \tag{2.9}\]
+where \(f^!(E)\) is the inverse image of \(E\) on \(X\). One can also write (2.9) in
+the following form: the notion of inverse image of a bundle defines a \(\lambda\)-homomorphism
+of augmented \(\lambda\)-rings<sup class="footnote-ref"><a id="0-fn11ref" href="#0-fn11">(∗)</a></sup>
+\[f^! \colon K(Y) \to K(X) \tag{2.10}\]
+(one writes here \(K(X)\) instead of \(K(\xi(X))\)), and (2.9) means that we have commutativity
+in the diagram:
+\[\xymatrix@C=3em@R=2.5em{
+K(Y) \ar[r]^{f^!} \ar[d]_{\tilde{C}_Y} &amp; K(X) \ar[d]^{\tilde{C}_X} \\
+A(Y) \ar[r]_{f^*} &amp; A(X)
+}\]
+(the symbol \(\tilde{C}\) has been given as a subscript the space on which it is considered.)</p>
+<div class="thm thm-plain theorem" id="0.app.2.2">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.2</span></div>
+  <div class="thm-body"><p>There exists a theory of Chern classes satisfying
+  conditions (2.5), (2.7), (2.8) and (2.9).</p></div>
+</div>
+<p>We shall also assume the following proposition:</p>
+<div class="thm thm-plain proposition" id="0.app.2.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Let \(Y\) be a closed subset of \(X\) and let \(U\) be its complement;
+  if \(x\) is an element of \(A(X)\) which induces \(0\) on \(U\), there exists a
+  representative of \(x\) which is a cycle carried by \(Y\).</p></div>
+</div>
+<div class="thm thm-plain corollary" id="0.app.2.3.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>Let \(p = \dim X - \dim Y\). Then, if \(i &lt; p\), the homomorphism
+  \(A^i(X) \to A^i(U)\) is bijective. Every element of the kernel of \(A^p(X) \to A^p(U)\)
+  is a linear combination of components of dimension \(n - p\) of \(Y\) (hence
+  is proportional to \(\ell(Y)\) if \(Y\) is irreducible)</p></div>
+</div>
+<h3 id="0.app.II.2">§ 2. Definition of the Chern classes of coherent algebraic sheaves</h3>
+<p>Let \(\mathcal{C}\) be an abelian category, and let \(\mathcal{C}_o\) be a subclass of \(\mathcal{C}\).
+One denotes by \(K(\mathcal{C}_o)\) the quotient group of the free group generated by the
+classes (up to isomorphism) of elements of \(\mathcal{C}_o\), by the subgroup generated
+by the elements of the form \((E) - (E') - (E'')\), where \(E\) is an <u>extension</u>
+of \(E'\) by \(E''\) (\(E,E',E'' \in \mathcal{C}_o\)). One must suppose that the classes of elements of
+\(\mathcal{C}_o\) for the isomorphism relation form a set. One denotes by
+\(\gamma_{\mathcal{C}_o}(E)\) the class of a \(E \in \mathcal{C}_o\) in \(K(\mathcal{C}_o)\), and one omits the index \(\mathcal{C}_o\) when
+there is no risk of confusion. The group \(K(\mathcal{C}_o)\) is the solution of a
+<u>universal problem</u> relative to the functions \(E \to f(E)\) defined on \(\mathcal{C}_o\), with
+values in an arbitrary abelian group \(A\), and which are <u>additive</u> in the
+sense that \(f(E) = f(E') + f(E'')\) whenever \(E\) is an extension of \(E'\) by \(E''\).</p>
+<p>Let \(F\) be an additive functor from \(\mathcal{C}\) into \(\mathcal{C}'\) and \(\mathcal{C}_o'\) a subclass of
+\(\mathcal{C}'\) satisfying the same condition as \(\mathcal{C}_o\), such that for every \(A \in \mathcal{C}_o\),
+the \(R^q F(A)\) are in \(\mathcal{C}_o'\) and zero for \(q\) sufficiently large (one supposes that in \(\mathcal{C}\)
+injective resolutions exist, so that the derived functors
+\(R^q F\) of \(F\) exist); then \(F\) defines a homomorphism from \(K(\mathcal{C}_o)\) into \(K(\mathcal{C}_o')\),
+again denoted \(F\), by the formula
+\[F(\gamma_{\mathcal{C}_o}(E)) = \sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o'}(R^i F(E)) \tag{2.11}\]
+More generally, if one has a cohomological functor \((F^i)\) from \(\mathcal{C}\) into \(\mathcal{C}'\)
+such that for every \(E \in \mathcal{C}_o\) the \(F^i(E)\) are in \(\mathcal{C}_o'\) and zero except for a finite
+number, one deduces from it a homomorphism from \(K(\mathcal{C}_o)\) into \(K(\mathcal{C}_o')\). These remarks
+extend to multifunctors; moreover, the "classical" spectral sequences
+give transitivity properties which we shall not make explicit.</p>
+<p>In particular, if \(F\) is an exact functor, formula (2.11)
+simplifies:
+\[F(\gamma_{\mathcal{C}_o}(E)) = \gamma_{\mathcal{C}_o'}(F(E)) . \tag{2.11 bis}\]
+This applies in particular if \(\mathcal{C} = \mathcal{C}'\), if \(F\) is the identity functor
+and if \(\mathcal{C}_o \subset \mathcal{C}_o'\): we have a canonical homomorphism from \(K(\mathcal{C}_o)\) into \(K(\mathcal{C}_o')\).</p>
+<div class="thm thm-plain theorem" id="0.app.2.3bis">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.3</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{C}\) be an abelian category and \(\mathcal{C}_o \subset \mathcal{C}_1\) two subclasses
+  such that the classes (up to isomorphism) of objects of \(\mathcal{C}_1\) form a
+  set. We suppose the following conditions satisfied</p>
+  <p>(i) For every exact sequence \(0 \to A' \to A \to A'' \to 0\) in \(\mathcal{C}\) such
+  that \(A\) and \(A''\) are in \(\mathcal{C}_o\) (resp. \(\mathcal{C}_1\)), we have \(A' \in \mathcal{C}_o\) (resp. \(A' \in \mathcal{C}_1\)).</p>
+  <p>(ii) Let \(u \colon A \to B\) and \(v \colon C \to B\) with \(A, B, C \in \mathcal{C}_1\) and \(u\) surjective;
+  then there exist \(L \in \mathcal{C}_o\) and homomorphisms \(u' \colon L \to C\) and \(v' \colon L \to A\)
+  such that \(u'\) is surjective and \(vu' = uv'\) .</p>
+  <p>(iii) For every \(A \in \mathcal{C}_1\), there exists an integer \(d = d(A)\) such that for
+  every left resolution \(L\) of \(A\) by objects of \(\mathcal{C}_o\), we have \(Z_d(L) \in \mathcal{C}_o\)
+  (\(Z_d\) denotes the cycles of dimension \(d\)).</p>
+  <p>Under these conditions, the canonical homomorphism from \(K(\mathcal{C}_o)\) into \(K(\mathcal{C}_1)\)
+  is an isomorphism.</p></div>
+</div>
+<p><u>Principle of the proof</u>: let \(A \in \mathcal{C}_1\); by virtue of
+(ii) and (iii) there exists a finite resolution \(L\) of \(A\) by objects of \(\mathcal{C}_o\); let us
+then set \(f(A) = \sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o}(L^i)\). One shows that the element of \(K(\mathcal{C}_o)\) thus constructed
+does not depend on the chosen resolution \(L\): if we have a second resolution
+\(L'\), we "cap" \(L\) and \(L'\) by a third resolution \(L''\), with
+<u>surjective</u> homomorphisms from \(L''\) into \(L\) and \(L'\) (which is possible thanks
+to (i) and (ii); we are then reduced to proving \(\mathrm{E}_{\mathcal{C}_o}(L) = \mathrm{E}_{\mathcal{C}_o}(L'')\). Now the
+difference of the two is \(\mathrm{E}_{\mathcal{C}_o}(N)\) where \(N\) is the kernel of the surjective
+homomorphism from \(L''\) onto \(L\), a kernel which is in \(\mathcal{C}_o\) by (i). Now \(N\) is a complex
+which is acyclic in all dimensions, whence \(\mathrm{E}_{\mathcal{C}_o}(N) = 0\), whence the conclusion (N.B.
+\(\mathrm{E}_{\mathcal{C}_o}(L)\), for a finite complex with values in \(\mathcal{C}_o\), denotes the Euler-Poincaré
+characteristic \(\sum_{i \geq 0} (-1)^i \gamma_{\mathcal{C}_o}(L^i)\) of \(L\)).</p>
+<p>One proves in an analogous way that the function \(f \colon \mathcal{C}_1 \to K(\mathcal{C}_o)\) thus
+constructed is <u>additive</u>, hence defines a homomorphism from \(K(\mathcal{C}_1)\) into \(K(\mathcal{C}_o)\),
+and it is immediate that this homomorphism is inverse to the canonical
+homomorphism from \(K(\mathcal{C}_o)\) into \(K(\mathcal{C}_1)\). qed.</p>
+<p><u>Remark</u>: To verify (ii), it suffices to verify that \(\mathcal{C}_1\) is contained
+in a subclass \(\mathcal{C}_2\) of \(\mathcal{C}\) satisfying the two conditions</p>
+<p>(ii a) Every \(A \in \mathcal{C}_2\) is isomorphic to a quotient of a \(L \in \mathcal{C}_o\) .</p>
+<p>(ii b) If \(u \colon A \to B\), with \(A,B \in \mathcal{C}_2\), then \(\operatorname{Ker} u \in \mathcal{C}_2\) .</p>
+<div class="thm thm-plain corollary" id="0.app.2.3bis.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>Let \(X\) be a quasi-projective algebraic space. Let \(\mathscr{F}(X)\)
+  be the category of coherent algebraic sheaves on \(X\), \(\xi(X)\) the category
+  of locally free coherent algebraic sheaves (equivalent to the
+  category of vector bundles on \(X\)), \(\mathscr{F}_o(X)\) the category of coherent
+  algebraic sheaves \(F\) such that for every \(x \in X\), \(F_x\) is a \(\mathcal{O}_x\)-module
+  of finite cohomological dimension (we thus have \(\xi(X) \subset \mathscr{F}_o(X) \subset \mathscr{F}(X)\)). Then
+  the canonical homomorphism
+  \[K(\xi(X)) \to K(\mathscr{F}_o(X)) \tag{2.12}\]
+  is an isomorphism.</p></div>
+</div>
+<p>We shall verify the conditions of Theorem 2.3. Conditions (i) and
+(iii) follow from the definition of cohomological dimension and from the fact
+that a projective module of finite type over the noetherian local ring \(\mathcal{O}_x\) is
+free. To verify (ii), we shall prove that \(\mathcal{C} = \mathscr{F}(X)\) satisfies
+conditions (ii a) and (ii b) of the remark. The second is trivial;
+it thus remains to prove the following result:</p>
+<div class="thm thm-plain proposition" id="0.app.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.4</span> (Serre)</div>
+  <div class="thm-body"><p>Let \(X\) be a quasi-projective algebraic space. Then
+  every coherent algebraic sheaf on \(X\) is isomorphic to the quotient of a
+  locally free algebraic sheaf.</p></div>
+</div>
+<p>This proposition is true if \(X\) is a closed subset of projective
+space by virtue of \([2]\), since, for \(n\) sufficiently large, \(F(n)\) is generated
+by its sections, which means that \(F\) is a quotient of a \(\mathcal{O}(-n)^k\). In the
+general case, \(X\) is an open subset of a closed subset of a projective
+space, and it suffices to use the following result (due to Cartier and
+Serre in particular cases):</p>
+<div class="thm thm-plain proposition" id="0.app.2.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5</span></div>
+  <div class="thm-body"><p>Let \(F\) be a coherent algebraic sheaf on an open
+  subset \(U\) of an algebraic space \(X\). Then \(F\) is isomorphic to the restriction
+  of a coherent algebraic sheaf on \(X\).</p></div>
+</div>
+<p>By Zornifying over the open sets containing \(U\) to which one can extend
+\(F\), we are reduced to the case where \(X\) is affine. Let \(\bar{F}\) be the algebraic
+sheaf on \(X\) whose sections over an open set \(V\) are the sections of \(F\) over
+\(U \cap V\). One easily finds that \(\bar{F}\) is <u>quasi-coherent</u> (i.e. defined on
+every affine open \(V\) — hence here on all of \(X\) — by a module, of finite type
+or not, over the coordinate ring of the open set in question). This is
+immediate if \(U\) is itself affine, for \(\bar{F}\) is then defined on the open set \(V\)
+by \(\Gamma(U \cap V,F)\) considered as a module over \(\Gamma(V,\mathcal{O}_X)\). In the general case,
+\(U\) is a finite union of affine open sets \(U_i\), hence \(\bar{F}\) is the kernel of an evident
+homomorphism of quasi-coherent sheaves:
+\[\sum_i \bar{F}\,|\,U_i \to \sum_{i,j} \bar{F}\,|\,U_i \cap U_j\]
+hence is itself quasi-coherent. As \(X\) is supposed affine, \(\bar{F}\) is therefore
+generated by its sections. As \(\bar{F}\,|\,U = F\) is coherent, there exists a
+finite number of sections of \(\bar{F}\) which generate \(\bar{F}\,|\,U\). These sections generate
+a coherent subsheaf of \(\bar{F}\), whose restriction to \(U\) is isomorphic to \(F\).
+qed.</p>
+<p>Suppose now \(X\) quasi-projective <u>non-singular</u>. Then, by
+virtue of the syzygy theorem, we have, with the notations of the corollary to
+Theorem 2.3, \(\mathscr{F}_o(X) = \mathscr{F}(X)\). In this case, we therefore have:
+\[K(\xi(X)) = K(\mathscr{F}(X)) . \tag{2.13}\]
+This isomorphism can be expressed as follows:</p>
+<div class="thm thm-plain corollary" id="0.app.2.3bis.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2 to Theorem 2.3</span></div>
+  <div class="thm-body"><p>Let \(X\) be a non-singular quasi-projective variety.
+  For every abelian group \(A\), there is a one-to-one correspondence between
+  the additive functions \(f\) of vector bundles on \(X\), with values in \(A\), and
+  the additive functions \(g\) of coherent algebraic sheaves on \(X\), with
+  values in \(A\). To every \(f\) corresponds the unique \(g\) such that we have:
+  \[f(E) = g(\mathcal{O}_X(E)) \tag{2.14}\]
+  for every vector bundle \(E\) on \(X\), denoting by \(\mathcal{O}_X(E)\) the sheaf of germs
+  of regular sections of \(E\) over \(X\).</p></div>
+</div>
+<p>To compute \(g(F)\) for an arbitrary coherent algebraic sheaf,
+one considers a finite resolution of \(F\) by sheaves of the form \(\mathcal{O}_X(E_i)\),
+and one then has:
+\[g(F) = \sum_{i \geq 0} (-1)^i f(E_i) . \tag{2.14 bis}\]
+In particular, if \(X\) is connected, we envisaged in § 1 an additive
+function \(\tilde{C}(E)\) of the vector bundle \(E\), with values in the group \(\tilde{A} = \tilde{A}(X)\). From it one
+deduces an additive function of coherent sheaves, say \(\tilde{C}(F)\), and by
+passing to the components, functions \(F \to C^i(F) \in A^i(X)\). The \(C^i(F)\) are
+called the <u>Chern classes of the coherent sheaf</u> \(F\); they can theoretically
+be computed from the Chern classes of vector bundles by
+(2.14 bis) (but where one must pass, in the second member, to the multiplicative
+notation). As for the component of \(\tilde{C}(F)\) along \(\mathbb{Z}\), it is the <u>rank</u> of the
+sheaf \(F\), which corresponds to the rank of a module over an integral domain:
+if \(X\) is affine (a case to which one can always reduce), \(F\) is defined by
+a module of finite type over the coordinate ring of \(X\), and one takes
+the rank of this module ....</p>
+<h3 id="0.app.II.3">§ 3. Functorial generalities on \(K(X)\)</h3>
+<p>If \(X\) is an algebraic space, we set for brevity \(K(X) = K(\mathscr{F}(X))\),
+and when \(X\) is quasi-projective non-singular, we identify this group
+with \(K(\xi(X))\) by virtue of Corollary 2 to Theorem 2.3. As \(K(\xi(X))\) is
+not only an abelian group, but a \(\lambda\)-ring, it follows by transport
+of structure that \(K(X)\) is also a \(\lambda\)-ring, hence is equipped with a
+multiplicative structure and with maps \(\lambda^i\). It is important to define these
+structures directly, without passing to vector bundles, which will be
+done below.</p>
+<p>If \(E\) is a vector bundle on \(X\), we denote by \(\gamma(E)\) its class
+in \(K(X)\); if \(F\) is a coherent algebraic sheaf on \(X\), \(\gamma(F)\) likewise denotes
+its class in \(K(X)\). If \(Y\) is an irreducible subvariety of
+\(X\), we set \(\gamma(Y) = \gamma(\mathcal{O}_Y)\), where \(\mathcal{O}_Y\) denotes the sheaf of local rings of
+\(Y\), considered as a coherent algebraic sheaf on \(X\). One defines by
+linearity the symbol \(\gamma(Y)\) when \(Y\) is an arbitrary cycle on \(X\). When
+there are risks of confusion, one writes \(\gamma_X\) for \(\gamma\).</p>
+<p>Let \(X\) be an arbitrary algebraic space. One introduces on \(K(X)\) a
+<u>filtration</u>, by denoting by \(K(X)^i\) the subgroup of \(K(X)\) generated by
+the \(\gamma(F)\) with \(\dim.\operatorname{supp} F \leq n - i\) (where \(n\) is the dimension of \(X\)). From
+Serre's "dévissage lemma", in the form given in \([3]\), follows the following
+result:</p>
+<div class="thm thm-plain proposition" id="0.app.2.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6</span></div>
+  <div class="thm-body"><p>The group \(K(X)^i\) is generated by the \(\gamma(Y)\), where \(Y\) runs over
+  the set of subvarieties of dimension \(\leq n - i\) of \(X\). If \(X\) is irreducible,
+  we have \(G^o(K(X)) = \mathbb{Z}\) .</p></div>
+</div>
+<p>This last isomorphism is given by the homomorphism from \(K(X)\) into
+\(\mathbb{Z}\) defined with the help of the notion of <u>rank</u> of a coherent algebraic sheaf.</p>
+<p>Suppose now \(X\) <u>non-singular</u>. Taking inspiration from the developments
+at the beginning of § 2, one defines a multiplication on \(K(X)\) by setting
+\[\gamma(F) \gamma(G) = \sum_{i \geq 0} (-1)^i \gamma(\operatorname{Tor}_i(F,G)) \tag{2.15}\]
+(the \(\operatorname{Tor}_i\) being taken, of course, with respect to the local rings of \(X\)).
+The exact sequence of the \(\operatorname{Tor}_i\) shows that formula (2.15) indeed defines a
+biadditive map from \(K(X) \times K(X)\) into \(K(X)\); associativity follows
+from the spectral sequence of the multiple Tor. One also verifies in this way
+that one can compute the product of several factors by the formula:
+\[\gamma(F_1)\dots\gamma(F_p) = \sum_{i \geq 0} (-1)^i \gamma(\operatorname{Tor}_i(F_1,\dots,F_p)) \tag{2.16}\]
+where, in the second member, the \(\operatorname{Tor}_i\) are "simultaneous Tor", computed
+by simultaneous projective resolution of the arguments \(F_i\).</p>
+<p>If one supposes in (2.15) that \(G\) is <u>locally free</u>, one finds:
+\[\gamma(F) \gamma(G) = \gamma(F \otimes G) , \tag{2.15 bis}\]
+which shows in particular that \(\gamma(\mathcal{O}_X)\) is the unit element of \(K(X)\), and that
+the canonical homomorphism from \(K(\xi(X))\) into \(K(X)\) is a ring homomorphism.</p>
+<p>Formula (2.15) is evidently suggested by Serre's "Tor formula"
+in intersection theory. This formula proves the second
+part of the following proposition, the first resulting immediately from
+formula (2.15) and a computation of local \(\operatorname{Tor}_i\):</p>
+<div class="thm thm-plain proposition" id="0.app.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.7</span></div>
+  <div class="thm-body"><p>Let \(X\) be a non-singular variety, \(Y\) and \(Z\) two cycles
+  in \(X\). If \(Y\) and \(Z\) intersect everywhere transversally, we have:
+  \[\gamma(Y) \gamma(Z) = \gamma(Y.Z) \tag{2.17}\]
+  If \(Y\) and \(Z\) are homogeneous and of respective dimensions \(n - i\) and \(n - j\), and
+  if they intersect without excess component, we then have:
+  \[\gamma(Y) \gamma(Z) = \gamma(Y.Z) \mod K(X)^{i+j+1} . \tag{2.18}\]</p></div>
+</div>
+<p>One should beware that one does not in general have equality in (2.18).
+We shall see in § 4 that, if \(X\) is <u>quasi-projective non-singular</u>, the ring
+structure of \(K(X)\) is compatible with its filtration and that the associated graded
+ring \(G(K(X))\) is identified with a quotient of \(A(X)\) by a torsion
+subgroup (perhaps always reduced to \(0\)<sup class="footnote-ref"><a id="0-fn12ref" href="#0-fn12">(∗)</a></sup>).</p>
+<p>I know how to define the \(\lambda^i(F)\) directly in terms of sheaves only
+if the field \(k\) is of characteristic \(0\) (this is the reason which has prevented
+us from proving the Riemann-Roch theorem when \(k\) is not of characteristic
+\(\neq 0\)). Let \(F\) be a coherent algebraic sheaf on \(X\) on which
+the group \(\mathfrak{S}_p\) of permutations of \(p\) letters acts; one then denotes by \((F)^{\mathrm{alt}}\)
+the set of the \(x \in F\) such that \(s.x = \varepsilon(s)x\) for every \(s \in \mathfrak{S}_p\) (\(\varepsilon(s)\) is the
+<u>signature</u> of \(s\)). It is evidently a coherent algebraic subsheaf
+of \(F\). This said, we have:</p>
+<div class="thm thm-plain theorem" id="0.app.2.8">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Let \(X\) be a quasi-projective non-singular variety over the
+  field \(k\) of characteristic \(0\). Let \(F\) be a coherent algebraic sheaf on
+  \(X\); we then have
+  \[\lambda^p(\gamma(F)) = \sum_{i \geq 0} (-1)^i \gamma((\operatorname{Tor}_i(F,F,\dots,F))^{\mathrm{alt}}) \tag{2.19}\]</p></div>
+</div>
+<p>N.B. It is clear that the group \(\mathfrak{S}_p\) acts on the sheaf \(\operatorname{Tor}_i(F,F,\dots,F)\).</p>
+<p><u>Principle of the proof</u>: one considers a finite resolution \(L\) of \(F\)
+by locally free sheaves \(L_i\), and one uses the following general
+lemma:</p>
+<div class="thm thm-plain lemma" id="0.app.2.9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>Let \(L = (L_i)\) be a graded locally free coherent algebraic sheaf,
+  having a finite number of non-zero components. We have in \(K(X)\)
+  the formula:
+  \[\mathrm{E}\left(\left(\textstyle\bigotimes^p L\right)^{\mathrm{alt}}\right) = \lambda^p(\mathrm{E}(L)) \tag{2.20}\]</p></div>
+</div>
+<p>In this formula, we consider \(\bigotimes^p L\) as a sheaf on which the group
+\(\mathfrak{S}_p\) acts taking the gradings into account (which therefore introduce signs
+in the well-known way, cf Cartan-Eilenberg); moreover, if \(M\) is a graded
+coherent algebraic sheaf on \(X\), we set \(\mathrm{E}(M) = \sum_{i \geq 0} (-1)^i \gamma(M_i)\).</p>
+<p>To prove formula (2.20), we are reduced to proving the analogous
+formula in \(K(G)\), where \(G\) is an algebraic group (a product of groups
+\(\mathrm{Gl}(n,k)\) if one insists) and \(L\) a \(G\)-module of finite dimension over \(k\) (cf.
+Chap. I, § 2, example 2, for the definition of \(K(G)\)). In this case, this
+formula has already been used in Theorem 1.4, to show that the
+right-hand side of (1.33) satisfies the same functional equation as
+the left-hand side; the verification of this is elementary. qed.</p>
+<p>Let \(f\) be a morphism from \(X\) to \(Y\), where \(Y\) is an algebraic space. The
+notion of inverse image of a vector bundle defines a homomorphism
+\[f^! \colon K(\xi(Y)) \to K(\xi(X))\]
+of \(\lambda\)-rings. Identifying vector bundles with locally free algebraic
+sheaves, the notion of inverse image of a vector bundle corresponds
+to the notion of inverse image of an algebraic sheaf (already used
+in [3, n° 8]). In the case where \(Y\) is nonsingular, one defines more generally
+a homomorphism of groups:
+\[f^! \colon K(Y) \to K(X) \tag{2.21}\]
+by a formula involving an alternating sum of Tor, inspired by
+the developments at the beginning of § 2, and which the reader will make explicit. We
+then have commutativity in the following diagram:
+\[\xymatrix@C=3em@R=2.5em{
+K(\xi(Y)) \ar[r]^{f^!} \ar[d] &amp; K(\xi(X)) \ar[d] \\
+K(Y) \ar[r]_{f^!} &amp; K(X)
+}\]
+which shows in particular, when \(X\) and \(Y\) are both nonsingular
+and quasi-projective, that the two definitions of \(f^!\) coincide
+under the identification of \(K(X)\) with \(K(\xi(X))\) and of \(K(Y)\) with \(K(\xi(Y))\).</p>
+<p>Another case in which one can define a homomorphism (2.21), without
+\(Y\) necessarily being nonsingular, is the one in which the functor \(F \to f^!(F)\)
+from \(\mathscr{F}(Y)\) to \(\mathscr{F}(X)\) is exact, i.e. when the local rings of \(X\) are
+<u>flat</u> modules over the local rings of \(Y\). It then suffices to set
+\(f^!(\gamma_Y(F)) = \gamma_X(f^!(F))\). This case occurs in particular when \(X\) is
+a locally trivial fiber space over \(Y\) (to see this, one is reduced
+to the case of a product \(X = T \times Y\)). Let us note that one also verifies that in this
+case, we have \(f^!(\mathcal{O}_Z) = \mathcal{O}_{f^{-1}(Z)}\) if \(Z\) is an irreducible subvariety of \(Y\),
+whence:
+\[f^!(\gamma_Y(Z)) = \gamma_X(f^{-1}(Z)) \tag{2.22}\]
+if \(X\) is "flat" over \(Y\). Without this last condition, formula (2.22)
+becomes incorrect in general, but we have the following analogue of Proposition
+2.7:</p>
+<div class="thm thm-plain proposition" id="0.app.2.8p">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.8</span></div>
+  <div class="thm-body"><p>Let \(f \colon X \to Y\) be a morphism of nonsingular varieties,
+  and let \(Z\) be a cycle on \(Y\). If \(Z\) is everywhere transversal to \(f\), formula
+  (2.22) is valid; if \(Z\) is homogeneous of codimension \(i\) and if \(f^{-1}(Z)\) has
+  no excess component, we have:
+  \[f^!(\gamma_Y(Z)) \equiv \gamma_X(f^{-1}(Z)) \mod K(X)^{i+1} . \tag{2.23}\]</p></div>
+</div>
+<p>Proof analogous to that of Proposition 2.7.</p>
+<p>Let us finally point out that we shall see in § 4 that, when \(X\) and \(Y\) are quasi-projective
+and nonsingular, then \(f^!\) is compatible with the filtrations
+of \(K(X)\) and of \(K(Y)\).</p>
+<p>Let again \(X\) and \(Y\) be two arbitrary algebraic spaces, and \(f\)
+a <u>proper</u> morphism from \(X\) to \(Y\). For every coherent algebraic sheaf
+\(F\) on \(X\), the direct image sheaf \(f_!(F)\) is coherent algebraic, and the
+same holds more generally for the sheaves \(R^q f_!(F)\) (cf. [3]). Recall
+that, by definition, \(R^q f_!(F)\) is the sheaf on \(Y\) associated to the presheaf
+which to the open set \(U\) assigns the group \(H^q(f^{-1}(U),F)\); we have in
+particular:
+\[R^0 f_!(F) = f_!(F) , \quad R^q f_!(F) = 0 \quad (q &gt; \dim X) , \tag{2.24}\]
+moreover:
+\[\Gamma(U,R^q f_!(F)) = H^q(f^{-1}(U),F) \tag{2.25}\]
+if the open set \(U\) is affine. Following § 2, one defines a homomorphism from
+\(K(X)\) to \(K(Y)\), again denoted \(f_!\), by the formula
+\[f_!(\gamma_X(F)) = \sum_{q \geq 0} (-1)^q \gamma_Y(R^q f_!(F)) . \tag{2.26}\]
+Thus \(K(X)\) becomes a <u>covariant functor in \(X\)</u>, with respect to
+<u>proper</u> morphisms. The relation \((fg)_! = f_! g_!\) (just like the relation
+\((fg)^! = g^! f^!\) which we forgot to point out in its proper place) is a particular case
+of the transitivity relations to which we alluded
+in § 2, and which follow from the spectral sequences of composite functors.</p>
+<p>Let us note the following formula, valid for \(Y\) nonsingular (and particularly
+easy to verify when \(Y\) is moreover quasi-projective, by
+taking for \(y\) the class of a vector bundle on \(Y\)):
+\[f_!(x.f^!(y)) = f_!(x).y \qquad (x \in K(X) , y \in K(Y)) . \tag{2.27}\]
+In the particular case where the inverse images of the points of \(Y\) under \(f\)
+are finite, and contained in an affine open set<sup class="footnote-ref"><a id="0-fn13ref" href="#0-fn13">(∗)</a></sup>, one observes that the
+functor \(F \to f_!(F)\) is exact and that \(R^q f_!(F) = 0\) for \(q &gt; 0\); in
+this case, we therefore have \(f_!(\gamma_X(F)) = \gamma_Y(f_!(F))\). In particular, if \(X\) is an
+algebraic subspace of \(Y\) and if \(i\) is the canonical injection of \(X\) into
+\(Y\), we have:
+\[i_!(\gamma_X(F)) = \gamma_Y(F) , \tag{2.28}\]
+where, in the right-hand side, \(F\) is considered as a sheaf on \(Y\) which is zero
+outside \(X\).</p>
+<h3 id="0.app.II.4">§ 4. Some technical results</h3>
+<p>Let \(X\) be an algebraic space; we saw in § 3 that the projection \(p\) of
+\(X \times k\) onto \(X\) defines a homomorphism
+\[p^! \colon K(X) \to K(X \times k) . \tag{2.29}\]</p>
+<div class="thm thm-plain proposition" id="0.app.2.9p">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p>The homomorphism (2.29) is surjective.</p></div>
+</div>
+<p>We argue by induction on \(n = \dim X\); the assertion is trivial
+if \(n &lt; 0\); suppose \(n \geq 0\); by virtue of Proposition 2.6, it suffices to
+verify that for every irreducible closed subset \(Y\) of \(X \times k\), \(\gamma(Y)\) is
+in the image of \(p^!\). It suffices to continue the argument assuming
+\(X\) irreducible; if \(p(Y)\) is not dense in \(X\), our assertion follows
+from the induction hypothesis; otherwise, either we have \(Y = X \times k\) and the assertion is
+trivial, or else \(Y\) is a hypersurface in \(X \times k\). Let then \(U\) be an affine open
+subset of \(X\) consisting of nonsingular points; if \(D\) is the divisor on
+\(U \times k\) induced by \(Y\), we know (commutative algebra) that it is linearly
+equivalent to a divisor of the form \(D' \times k\), where \(D'\) is a divisor on \(U\).
+Then \(\gamma_{U \times k}(D) - \gamma_{U \times k}(D' \times k)\) belongs to \(K(U \times k)^2\) (corollary of
+Proposition 2.10), and by what we have already proved, this element is
+of the form \(p^!(x')\) with \(x' \in K(U)\). Hence \(\gamma_{U \times k}(D) = p^!(y')\) with
+\(y' = x' + \gamma_U(D')\); but \(y'\) is the restriction of an element \(y\) of \(K(X)\) (Prop.
+2.10), and consequently the restriction of \(\gamma_{X \times k}(D) - p^!(y)\) to \(U \times k\) is zero;
+by Proposition 2.10, \(\gamma_{X \times k}(D) - p^!(y)\) comes from an element of
+\(K(X \times k - U \times k) = K(X' \times k)\) with \(X' = X - U\). The proof is completed
+by applying the induction hypothesis once more. qed.</p>
+<div class="thm thm-plain corollary" id="0.app.2.9p.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>Let \(X\) be an algebraic space and \(p\) the projection of \(X \times k^n\) onto
+  \(X\); then the homomorphism \(p^! \colon K(X) \to K(X \times k^n)\) is surjective; it is
+  even bijective if \(X\) is nonsingular.</p></div>
+</div>
+<p>Induction on \(n\) for the first assertion. For the second, we
+set \(f(x) = (x,0)\), whence \(pf = 1\) and \(f^! p^! = 1\), which proves that \(p^!\) is injective.</p>
+<div class="thm thm-plain proposition" id="0.app.2.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p>Let \(X\) be an algebraic space, \(U\) an open subset of
+  \(X\) and \(Y\) its complement in \(X\). Then the sequence of natural homomorphisms:
+  \[K(Y) \to K(X) \to K(U) \to 0 \tag{2.30}\]
+  is exact.</p></div>
+</div>
+<p>N.B. Compare with Proposition 2.3.</p>
+<p>The fact that \(K(X) \to K(U)\) is surjective follows at once from
+Proposition 2.5 (or also from Proposition 2.6). It remains to prove that if
+\(x \in K(X)\) has zero restriction to \(K(U)\), it is in the image of \(K(Y)\). For
+this, we return to the explicit definition of \(K(X)\) and of \(K(U)\): we have two
+coherent algebraic sheaves \(F\) and \(G\) on \(X\) with \(x = \gamma_X(F) - \gamma_X(G)\) and
+\(\gamma_U(F) - \gamma_U(G) = 0\); this last relation means that we can find
+coherent sheaves \(P'\) and \(Q'\) on \(U\), equipped with filtrations whose
+factors are pairwise isomorphic on \(U\), and such that we have an
+isomorphism on \(U\):
+\[P = F + Q' \to Q = G + P' .\]
+By virtue of Proposition 2.5, the sheaves \(P'\) and \(Q'\) are restrictions
+to \(U\) of coherent sheaves on \(X\) (denoted by the same letters); likewise,
+their filtrations come from filtrations on the corresponding
+sheaves on \(X\), by virtue of Lemma 2.11 below. We then have:
+\[\gamma_X(F) - \gamma_X(G) = (\gamma_X(P) - \gamma_X(Q)) + (\gamma_X(P') - \gamma_X(Q')) .\]
+Introducing the factors \(P'_i\) and \(Q'_j\) of the filtrations of \(P'\) and \(Q'\) on \(X\),
+the last term is the sum of terms \(\gamma_X(P'_i) - \gamma_X(Q'_j)\), where \(P'_i|U \simeq Q'_j|U\).
+We are thus reduced to proving the following particular case: if \(R\) and \(S\)
+are coherent sheaves on \(X\) such that \(R|U \simeq S|U\), then \(\gamma_X(R) - \gamma_X(S)\)
+is in the image of \(K(Y)\). Now let \(T\) be the graph of the given isomorphism
+from \(R|U\) to \(S|U\); it is a coherent subsheaf of \((R \times S)|U\), hence by
+virtue of Lemma 2.11, it is the restriction to \(U\) of a coherent subsheaf,
+again denoted \(T\), of \(R \times S\). We then have \(\gamma_X(R) - \gamma_X(S) = (\gamma_X(R) - \gamma_X(T)) - (\gamma_X(S) - \gamma_X(T))\)
+and it suffices to prove for example that the first term of the right-hand side is
+in the image of \(K(Y)\). Now the projection \(u \colon T \to R\) is an isomorphism on \(U\),
+hence \(\gamma_X(R) - \gamma_X(T) = \gamma_X(\operatorname{Coker} u) - \gamma_X(\operatorname{Ker} u)\) and \(\operatorname{Ker} u\) and \(\operatorname{Coker} u\) have their
+support in \(Y\).</p>
+<p>It thus remains to prove the following lemma:</p>
+<div class="thm thm-plain lemma" id="0.app.2.11">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.11</span></div>
+  <div class="thm-body"><p>Let \(X\) be an algebraic space, \(F\) a coherent algebraic sheaf
+  on \(X\), \(U\) an open subset of \(X\) and \(G\) a coherent subsheaf of \(F|U\).
+  Then \(G\) is the restriction to \(U\) of a coherent subsheaf of \(F\).</p></div>
+</div>
+<p>Let \(\bar{G}\) be the subsheaf of \(F\) whose sections over the open subset \(V\) of \(X\)
+are the sections of \(F\) over \(V\) whose restriction to \(U \cap V\) is a section
+of \(G\). Everything comes down to proving that this sheaf \(\bar{G}\) is coherent. For this,
+we may assume \(X\) and \(U\) affine (for \(U\) is a union of affine open sets \(U_i\),
+and \(\bar{G}\) is then the intersection of the analogous sheaves \(\overline{G|U_i}\)). Then the coordinate
+ring of \(U\) is a ring of fractions \(A_S\) of the coordinate ring
+\(A\) of \(X\), and one verifies at once that if \(F\) is defined by the \(A\)-module
+\(M\), then \(F|U\) is defined by the \(A_S\)-module \(M_S = A_S \otimes_A M\). The subsheaf
+\(G\) of \(F|U\) is then defined by a submodule \(N'\) of \(M_S\), and one sees that
+\(\bar{G}\) is precisely defined by the submodule \(N\) of \(M\), the inverse image of \(N'\)
+under the canonical homomorphism from \(M\) to \(M_S\). qed.</p>
+<div class="thm thm-plain corollary" id="0.app.2.10.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1 to Proposition 2.10</span></div>
+  <div class="thm-body"><p>Let \(x \in K(X)\). For \(x\) to be of
+  filtration \(\leq i\), it is necessary and sufficient that there exist a closed subset \(Y\) of
+  \(X\), of dimension \(\leq n - i\), such that the restriction of \(x\) to \(X - Y\) is zero.</p></div>
+</div>
+<div class="thm thm-plain corollary" id="0.app.2.10.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>Suppose \(X\) is connected of dimension \(n\), without singularities in
+  dimension \(n - 1\). If \(D\) and \(D'\) are two linearly equivalent divisors
+  on \(X\), we have \(\gamma(D) \equiv \gamma(D') \mod K(X)^2\).</p></div>
+</div>
+<p>By virtue of Corollary 1, we may assume \(X\) nonsingular; the corollary
+then follows from the general formula:
+\[\gamma(D) = 1 - \gamma(L(-D)) \mod K(X)^2 , \tag{2.31}\]
+where \(L(-D)\) denotes the vector bundle of rank 1 defined by the divisor \(-D\).
+To verify (2.31), we write it in the form:
+\[\gamma(L(-D)) = 1 - \gamma(D) \mod K(X)^2 , \tag{2.31 bis}\]
+and we note that the two sides are homomorphisms from the group of
+divisors into the multiplicative group of invertible elements of the ring
+\(K(X)/K(X)^2\) (note that \(K(X)^1/K(X)^2\) has square zero, which is verified very
+easily from the explicit formula (2.15), using Corollary 1).
+We are thus reduced to the case where \(D\) is an irreducible hypersurface. More
+generally, if \(D\) is a hypersurface whose components are disjoint,
+we have the equality:
+\[\gamma(D) = 1 - \gamma(L(-D)) \tag{2.32}\]
+as follows from the exact sequence of sheaves
+\[0 \to \mathcal{O}_X(L(-D)) \to \mathcal{O}_X \to \mathcal{O}_D \to 0 .\]</p>
+<div class="thm thm-plain theorem" id="0.app.2.12">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p>Let \(X\) be a nonsingular quasi-projective variety, and \(Z\) and
+  \(Z'\) two homogeneous cycles of codimension \(p\) on \(X\) which are linearly
+  equivalent. We then have:
+  \[\gamma_X(Z) \equiv \gamma_X(Z') \mod K(X)^{p+1} . \tag{2.33}\]</p></div>
+</div>
+<p>By hypothesis, we can find a cycle \(Y\) of dimension \(n - p + 1\) on
+\(X \times k\) (\(n\) being the dimension of \(X\)), and two points \(a,a' \in k\) such that we have:
+\[Z = f_a^{-1}(Y) , \qquad Z' = f_{a'}^{-1}(Y) ,\]
+where we set \(f_u(x) = (x,u)\). By virtue of formula (2.23), we then have:
+\[\gamma_X(Z) \equiv f_a^!(\gamma_{X \times k}(Y)) \mod K(X)^{p+1}\]
+and an analogous formula for \(\gamma_X(Z')\). It then suffices to prove that
+\(f_a^! = f_{a'}^!\), which follows at once from Proposition 2.9. qed.</p>
+<div class="thm thm-plain corollary" id="0.app.2.12.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>The filtration of \(K(X)\) is compatible with its ring
+  structure, i.e. we have \(K(X)^i K(X)^j \subset K(X)^{i+j}\) whatever the integers
+  \(i,j \geq 0\). We have moreover a natural surjective homomorphism of graded rings:
+  \[\varphi \colon A(X) \to G(K(X)) \tag{2.34}\]
+  (where the right-hand side denotes the graded ring associated to \(K(X)\) equipped with the
+  filtration \((K(X)^i)_{i \geq 0}\)) defined by the condition:
+  \[\varphi(Z^{n-p}) = \gamma(Z^{n-p}) \mod K(X)^{p+1} .\]</p></div>
+</div>
+<p>This corollary follows immediately from Theorem 2.12, Propositions
+2.6 and 2.7 and the Chow Theorem 2.1, by induction on the integer
+\(i + j\).</p>
+<div class="thm thm-plain corollary" id="0.app.2.12.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>Let \(X\) and \(Y\) be two nonsingular quasi-projective varieties
+  and \(f\) a morphism from \(X\) to \(Y\). Then the homomorphism \(f^!\) from \(K(Y)\) to \(K(X)\)
+  is compatible with the filtrations, and we have a commutative diagram:
+  \[\xymatrix@C=3em@R=2.5em{
+  G(K(Y)) \ar[r]^{G(f^!)} &amp; G(K(X)) \\
+  A(Y) \ar[r]_{f^*} \ar[u]^{\varphi_Y} &amp; A(X) \ar[u]_{\varphi_X}
+  }\]</p></div>
+</div>
+<p>Using the graph of \(f\), we decompose \(f\) into the product of an <u>immersion</u>
+of \(X\) into \(X \times Y\) and a <u>projection</u> of \(X \times Y\) onto \(Y\). For the latter the
+corollary is trivial, and for an immersion, we proceed as for
+Corollary 1, using Proposition 2.8 in place of Proposition
+2.7.</p>
+<div class="thm thm-plain proposition" id="0.app.2.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.13</span> ("cellular decomposition")</div>
+  <div class="thm-body"><p>Let \(P\) be an algebraic space
+  (irreducible or not), equipped with an increasing family \(P^0 \subset P^1 \subset \dots \subset P^n = P\)
+  of closed subsets, such that for every \(i\) with \(0 \leq i \leq n\), the connected components
+  of \(P^i - P^{i-1}\) are algebraic spaces \(V_{i,\alpha}\) isomorphic to \(k^i\)
+  (we set \(P^{-1} = \emptyset\)). Then:</p>
+  <p>a) For every algebraic space \(X\), the natural map from
+  \(K(X) \otimes K(P)\) to \(K(X \times P)\) deduced from the tensor product of sheaves on
+  \(X\) and \(P\), is surjective.</p>
+  <p>b) The \(\gamma_P(V_{i,\alpha})\) form a system of generators of the group \(K(P)\).</p></div>
+</div>
+<p>The proof proceeds by induction on \(n\), using the corollary
+of Proposition 2.9 and Proposition 2.10. (N.B. Unfortunately,
+I do not know whether the \(\gamma_P(V_{i,\alpha})\) form a basis of \(K(P)\) and whether the homomorphism
+envisaged in a) is bijective. We shall not need to know this in
+what follows.)</p>
+<div class="thm thm-plain theorem" id="0.app.2.14">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p>Let \(x_i\) (\(1 \leq i \leq q\)) and \(E_j\) (\(1 \leq j \leq r\)) be letters, and \(n_j\)
+  (\(1 \leq j \leq r\)) integers \(&gt; 0\); let us regard the symbols \(\lambda^k(x_i)\) with \(k \geq 1\)
+  and \(\lambda^k(E_j)\) with \(1 \leq k \leq n_j\) as indeterminates and let \(R\) be a polynomial with
+  integer coefficients in these indeterminates. We suppose that, for every graded
+  ring \(A\), when one substitutes in \(R\) for the \(x_i\) elements \(\xi_i\) and for the
+  \(E_j\) elements \(\eta_j\) of \(\tilde{A}\) subject to the restrictions \(\varepsilon(\xi_i) = 0\) and
+  \(\eta_j = [n_j, 1 + \eta_j^{(1)} + \dots + \eta_j^{(n_j)}]\) (hence \(\eta_j^{(k)} = 0\) for \(k &gt; n_j\)), we have
+  \[R((\lambda^k(\xi_i)),(\lambda^k(\eta_j))) \in \tilde{A}^p\]
+  Let then \(X\) be an irreducible nonsingular quasi-projective variety.
+  Whatever the elements \(x_i'\) of \(K(X)\) and the vector bundles \(E_j'\) of
+  dimension \(n_j\) on \(X\) (\(1 \leq i \leq q\), \(1 \leq j \leq r\)), we have
+  \[R((\lambda^k(x_i')),(\lambda^k(\gamma(E_j')))) \in K(X)^p\]<sup class="footnote-ref"><a id="0-fn14ref" href="#0-fn14">(∗)</a></sup>.</p></div>
+</div>
+<p><u>Proof</u>: By virtue of § 2, the \(x_i'\) are themselves differences
+of elements of the form \(\gamma(E)\), where \(E\) is a vector bundle. On the other hand,
+assuming \(X\) locally closed in a projective space \(P\), it follows from § 2
+and from Proposition 2.5 that, for every \(F \in \mathscr{F}(X)\), the sheaf \(F(n)\) is
+generated by its sections for \(n\) sufficiently large. If \(F\) is defined by a vector
+bundle \(E\), this proves that \(E(n)\) is the inverse image of the canonical vector
+bundle on a Grassmannian variety \(G\) under a morphism from \(X\) to \(G\).
+Considering the corresponding morphism from \(X\) to \(P \times G\), we see that \(E\) is
+the inverse image of a vector bundle on \(P \times G\). We therefore see, applying
+this to all the vector bundles involved, and using Corollary
+2 of Theorem 2.12, that <u>we are reduced to the case where \(X\) is a product of
+Grassmannians</u>. In this case, the conclusion will follow from the following lemma:</p>
+<div class="thm thm-plain lemma" id="0.app.2.15">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p>Suppose that \(X\) is a product of Grassmannians. Then one can
+  find a \(\lambda\)-homomorphism from \(K(X)\) into a torsion-free \(\lambda\)-ring of the form
+  \(\tilde{A}\) (where \(A\) is a graded ring), compatible with the filtrations, and such that
+  the corresponding homomorphism \(G(K(X)) \to G(A)\) is injective.</p></div>
+</div>
+<p>To prove the lemma, we shall use the Chow theory of
+Chern classes; if one could prove the lemma, or Theorem 2.14,
+directly, one would deduce from it a purely "sheaf-theoretic" theory of
+Chern classes (cf. § 5).</p>
+<p>We shall consider the homomorphism \(\tilde{C}\) from \(K(X)\) to \(\tilde{A}(X)\) and we shall set
+\(A = A(X)\); we must prove that the homomorphism \(\psi = G(\tilde{C})\) from \(G(K(X))\)
+to \(G(A(X)) \simeq A(X)\) is injective. The fact that \(\tilde{C}\) is compatible with the
+filtrations is true for every nonsingular quasi-projective variety and
+follows easily from the corollary to Proposition 2.3. On the other hand, since
+\(X\) is a product of Grassmannians \(C_j\), we have on \(X\) vector bundles \(E_j\),
+inverse images of the canonical bundles on the factors. We shall use
+the following (known) facts:</p>
+<p>a) On \(X\), linear equivalence of cycles is equivalent to numerical
+equivalence, and \(A(X)\) is a group of finite rank;</p>
+<p>b) The \(C^i(E_j)\) generate the ring \(A(X)\).</p>
+<p>From a) it follows that \(\varphi \colon A(X) \to G(K(X))\) is injective (hence bijective)
+by virtue of the following lemma:</p>
+<div class="thm thm-plain lemma" id="0.app.2.15b">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p>Let \(X^n\) be a nonsingular projective variety and \(Z^{n-p}\) a cycle
+  on \(X\) such that \(\varphi(Z) \in G^p(K(X))\) is zero; then \(Z^{n-p}\) is numerically equivalent
+  to zero.</p></div>
+</div>
+<p>To prove this lemma, it suffices to use the additive function
+\(\chi(F) = \sum_{i \geq 0} (-1)^i \dim H^i(X,F)\) and the fact that this function is equal to
+\(1\) for \(F = \mathcal{O}_{(x)}\) for every \(x \in X\).</p>
+<p>Thus, \(A(X)\) and \(G(K(X))\) have, in the case under consideration, the same finite rank in
+every degree, and \(G(K(X))\) is torsion-free, since \(A(X)\) is. From
+assertion b) above it follows, in a "formal" way, that the map
+\(\tilde{C}\) from \(K(X)\) to \(\tilde{A}(X)\) is surjective, modulo finite groups. It follows
+easily, since \(G(K(X))\) and \(A(X)\) have the same finite rank in every
+degree, that the homomorphism \(G(\tilde{C})\) from \(G(K(X))\) to \(G(\tilde{A}(X))\) is bijective modulo
+finite groups in every degree (one uses an induction on the degree).
+Since \(G(K(X))\) is torsion-free, this homomorphism \(G(\tilde{C})\) is therefore injective.
+qed.</p>
+<p>N.B. The homomorphism \(\tilde{C}\) is not surjective in general, even if \(X\) is
+a projective space of dimension 2.</p>
+<h3 id="0.app.II.5">§ 5. Sheaf-theoretic definition of Chern classes. Application to the study of injection morphisms</h3>
+<div class="thm thm-plain theorem" id="0.app.2.16">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body"><p>Let \(X\) be a nonsingular quasi-projective variety. Then,
+  for every \(x \in K(X)\), and for every integer \(i \geq 0\), the element \(\gamma^i(x - \varepsilon(x))\) is
+  of filtration \(\geq i\). Let \(c^i(x) \in G^i(K(X))\) be the class of this element modulo
+  \(K(X)^{i+1}\); if we set:
+  \[\tilde{c}(x) = \left[\varepsilon(x), 1 + \sum_{i \geq 1} c^i(x)\right] \in G(K(X)) ,\]
+  then \(\tilde{c}\) satisfies the conditions analogous to those of Theorem 2.2.</p></div>
+</div>
+<p>The first assertion follows from Theorem 2.14, as does the fact
+that \(x \to \tilde{c}(x)\) is a homomorphism of \(\lambda\)-rings (formula (1.25) implies
+\(\gamma_t(x + y) = \gamma_t(x) \gamma_t(y)\), which already shows that \(\tilde{c}\) is an additive
+homomorphism). The "functoriality" of \(\tilde{c}\) is verified immediately, and
+(2.8) follows from (2.31). qed</p>
+<div class="thm thm-plain corollary" id="0.app.2.16.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>We have \(c^i(x) = \varphi(C^i(x))\).</p></div>
+</div>
+<p>This follows from a uniqueness theorem for Chern classes, which is
+proved as in Hirzebruch by passing to flag varieties. One
+only has to show that if \(Y\) is a flag variety associated to
+a vector bundle on \(X\), then \(G(K(X)) \to G(K(Y))\) is injective, which is
+verified by the explicit determination of \(K(Y)\) with all its structures
+starting from \(K(X)\) (I shall not give the details here).</p>
+<div class="thm thm-plain corollary" id="0.app.2.16.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>Suppose that for every element \(Z \in A(X)\), there exists a morphism
+  \(f\) from \(X\) into a product \(X'\) of Grassmannians such that \(Z\) is in the image
+  of \(f^*\). Then the canonical homomorphisms
+  \[\varphi \colon A(X) \to G(K(X)) , \qquad \psi \colon G(K(X)) \to A(X) ,\]
+  satisfy in dimension \(i\) the following relations:
+  \[\psi \varphi = (-1)^{i-1}(i-1)! \, 1 , \qquad \varphi \psi = (-1)^{i-1}(i-1)! \, 1 . \tag{2.35}\]</p></div>
+</div>
+<p>Since \(\varphi\) is surjective, it obviously suffices to prove the first
+formula, and for this one, we may assume that \(X\) is a product of Grassmannians.
+Since then \(\varphi\) is injective, it suffices to prove the second
+formula (2.35), which by virtue of Corollary 1 can be written
+\[\gamma^i(x - \varepsilon(x)) \equiv (-1)^{i-1}(i-1)! \, x \mod K(X)^{i+1}\]
+for every \(x \in K(X)^i\). Since \(\psi\) is injective, it suffices to prove the analogous
+relation for \(\tilde{C}(x) \in A(X)^i\), and it is then a consequence of (1.22 bis).</p>
+<p><u>Remark</u>: Corollary 2 makes the validity of (2.35) plausible in all
+cases; a direct proof of it ought to exist. In any case one easily
+proves the second formula (2.35) modulo the torsion subgroup of
+\(G(K(X))\), and in characteristic \(0\), this same formula is a
+consequence of the Riemann-Roch theorem. The interest of (2.35) (when it
+is true) lies in the fact that it shows that \(\varphi\) is injective modulo torsion
+groups (perhaps always zero!<sup class="footnote-ref"><a id="0-fn15ref" href="#0-fn15">(∗)</a></sup>), so that one "does not lose
+much" in defining the Chern classes as elements of \(G(K(X))\); if
+one takes the tensor product with \(\mathbb{Q}\), as will be done further on for the
+Riemann-Roch theorem, the two definitions of Chern classes would
+then be identical.</p>
+<p>Let \(X\) still be quasi-projective nonsingular; let moreover \(Y\) be a
+nonsingular subvariety of \(X\) and let \(i\) be the injection of \(Y\) into \(X\). We
+then have, for \(i^!\) and \(i_!\), the following formulas:</p>
+<p>(i) \(i^!\) is a homomorphism of \(\lambda\)-rings</p>
+<p>(ii) \(i_!(x.i^!(y)) = i_!(x).y\), whence in particular
+\(i_!i^!(y) = \xi y\) with \(\xi = i_!i^!(1) = \gamma_X(Y)\),</p>
+<p>(iii) \(i^!(i_!(x)) = x.\lambda_{-1}(N)\), whence in particular
+\(i^!(\xi) = i^!i_!(1) = \lambda_{-1}(N)\),</p>
+<p>(iv) \(i_!(x) i_!(x') = i_!(xx' \lambda_{-1}(N))\),</p>
+<p>where, by definition, \(N\) is the class in \(K(Y)\) of the conormal bundle to \(Y\) in
+\(X\). Formulas (i) and (ii) are true for arbitrary morphisms,
+not necessarily injections, and (iii) and (iv) are verified from the
+definition (2.15) and the analogous formula for inverse images (by
+taking for \(x\) and \(x'\) classes of vector bundles, and using
+the fact that
+\[\operatorname{Tor}_i^{\mathcal{O}_X}(\mathcal{O}_Y, \mathcal{O}_Y) = \mathcal{O}_Y(\wedge^i N) . ) \tag{2.36}\]</p>
+<p>Formula (iv) expresses that \(i_!\) is a ring homomorphism if one introduces
+on \(K(Y)\) a new multiplicative structure, by the definition
+\(x_N x' = xx' \lambda_{-1}(N)\) (cf. Chapter I, § 4). It is completed by the formula:</p>
+<p>\(v\) \(i_!(\lambda^p(N,x)) = \lambda^p(i_!(x))\) for \(p \geq 1\),</p>
+<p>which means that \(i_!\) defines a \(\lambda\)-homomorphism from \(K(Y)_N\) to \(K(X)\). This
+formula \(v\), certainly true in all cases, has for the moment been proved
+only in characteristic \(0\), for it follows from the conjunction of
+Theorems 1.4 and 2.8.</p>
+<p>We have analogous formulas for \(i_*\) and \(i^*\):</p>
+<p>(i bis) \(i^*\) is a homomorphism of graded rings.</p>
+<p>(ii bis) \(i_*(x.i^*(y)) = i_*(x).y\), whence in particular
+\(i_*(i^*(y)) = \xi' y\) with \(\xi' = i_*(1)\),</p>
+<p>(iii bis) \(i^*(i_*(x)) = x.(-1)^q N^q\), whence in particular
+\(i^*(\xi') = (-1)^q N^q\),</p>
+<p>(iv bis) \(i_*(x) i_*(x') = i_*(xx' (-1)^q N^q)\),</p>
+<p>(v bis) \(i_*\) raises degrees by \(q\) units.</p>
+<p>In these formulas, \(q\) is the codimension of \(Y\) in \(X\), and we set
+\(N^i = C^i(N)\). Only formulas (iii bis) and (iv bis) require a proof;
+I do not know whether they are well known (nor even whether they are
+true!!!) and I confine myself to noting that they follow by reduction from formulas
+(ii) and (iv), <u>provided one places oneself in \(G(K(Y))\) and \(G(K(X))\) and not
+in \(A(Y)\) and \(A(X)\)</u>. One then uses the fact that \(i_*\) and \(i^*\) come by
+passage to the quotient from \(i_!\) and \(i^!\), noting that \(i_!\) shifts the filtration by
+\(q\) units.</p>
+<p>N.B. All the "universal" formulas linking \(i_!\) and \(i^!\) (resp. \(i_*\) and \(i^*\))
+are formal consequences of the preceding ones, as one may convince oneself
+without great difficulty.</p>
+<p>From the formula \(v\) follows the formula
+\[i_!(\gamma^p(N,x)) = \gamma^p(i_!(x)) .\]
+The conjunction of Theorem 2.14 and Proposition 1.5 shows that \(\gamma^p(N,x)\)
+is, for \(p = q + j\), of filtration \(\geq j\); if we denote by \(G_p(N,x)\) its class
+in \(G^j(K(Y))\), Theorem 2.16 shows that we have
+\[i_*(G_p(N,x)) = c^p(i_!(x)) .\]
+Finally, Proposition 1.5 together with Theorem 2.14 makes it possible to express \(G_p(N,x)\)
+as a polynomial with integer coefficients in the \(c^i(N)\), the \(c^i(x)\) and \(\varepsilon(x)\);
+from this we deduce the theorem:</p>
+<div class="thm thm-plain theorem" id="0.app.2.17">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.17</span></div>
+  <div class="thm-body"><p>Suppose the field \(k\) is of characteristic \(0\) and let \(i \colon Y \to X\)
+  be an injection morphism of nonsingular quasi-projective varieties. We
+  then have formulas (i) to \(v\), and moreover, for every integer \(j \geq 0\), the
+  formula:
+  \[c^{q+j}(i_!(x)) = i_*\!\left(\frac{\tilde{C}(x) \ast \lambda_{-1}(\tilde{C}(N))}{(-1)^q N^q}\right)^{(j)} . \tag{2.37}\]</p></div>
+</div>
+<p>The right-hand side of formula (2.37) is an abbreviated way of denoting
+the polynomial in the components of \(\tilde{c}(x)\) and \(\tilde{C}(N)\) described in
+Proposition 1.5.</p>
+<div class="thm thm-plain corollary" id="0.app.2.17.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>Under the preceding conditions, we have:
+  \[\operatorname{ch}(\tilde{c}(i_!(x))) = i_*(\operatorname{ch}(\tilde{c}(x)) \, \mathscr{T}(\check{N})^{-1}) \tag{2.38}\]
+  where \(\operatorname{ch}\) is the Chern homomorphism defined by formula (1.26).</p></div>
+</div>
+<p>It suffices to use (2.37) written in the form:
+\[\tilde{c}(i_!(x)) = 1 + i_*\!\left(\frac{\tilde{C}(x) \ast \lambda_{-1}(c(N)) - 1}{(-1)^q N^q}\right) , \tag{2.37 bis}\]
+the explicit formula (1.29), formula (iv bis) and finally (1.30).</p>
+<p>One can write (2.38) in the form
+\[\operatorname{ch}_X(F) = i_*(\operatorname{ch}_Y(F) \, \mathscr{T}(T_{X/Y})^{-1}) , \tag{2.38 bis}\]
+where \(F\) is a coherent algebraic sheaf on \(Y\) (considered in the left-hand side
+as a sheaf on \(X\) which is zero outside \(Y\)), \(\operatorname{ch}_X\) and \(\operatorname{ch}_Y\) are the Chern
+homomorphisms taken respectively on \(X\) and \(Y\), and \(T_{X/Y}\) is the normal
+bundle to \(Y\) in \(X\).</p>
+<p><u>Remarks</u>: Contrary to (2.38), formula (2.37) is a "formula without
+denominators". It has been proved (even in characteristic \(0\)) only by
+placing oneself in \(G(K(X))\) and not in \(A(X)\), which is perhaps not the
+same thing. It is certainly true in every characteristic and in
+\(A(X)\). Let us note that one verifies at once that the images of the two sides
+under \(i^*\) are the same, whence it follows, applying \(i_*\), that the product of their
+difference by \(N^q\) is zero. This suggests a completely different method
+of proof, by trying to obtain \(Y\) as the transversal inverse image
+of a subvariety \(Y'\) in a variety \(X'\), such that in
+dimension \(\leq n = \dim X\), the class of \(Y'\) in \(A(X')\) is not a divisor of
+\(0\).... Unfortunately one cannot hope that \(X'\) is a Grassmannian or
+anything close to it.</p>
+<p>Note that, if one neglects torsion elements, formula
+(2.38) is equivalent to (2.37).</p>
+<h3 id="0.app.II.6">§ 6. The Riemann-Roch theorem</h3>
+<p>Its statement is the following: let \(f\) be a proper morphism of a nonsingular
+quasi-projective variety \(Y\) into a variety \(X\) of the same kind. Then,
+we have:
+\[f_*(\operatorname{ch}_Y(x) \, \mathscr{T}(Y)) = \operatorname{ch}_X(f_!(x)) \, \mathscr{T}(X) . \tag{2.39}\]
+(The two members are in \(A(X) \otimes \mathbb{Q}\) and \(\mathscr{T}(X) = \mathscr{T}(C(T_X))\).)</p>
+<p>It allows one to compute, up to torsion elements, the Chern classes
+of \(f_!(x)\) knowing the Chern classes of \(x\), those of \(T_X\) and \(T_Y\)
+and the homomorphism \(f_*\). Or again, it allows one to determine the homomorphism
+\(f_!\) from \(K(Y) \otimes \mathbb{Q}\) into \(K(X) \otimes \mathbb{Q}\), when one identifies these groups, by means of the homomorphisms
+\(\operatorname{ch}_Y\) and \(\operatorname{ch}_X\), respectively with \(A(Y) \otimes \mathbb{Q}\) and \(A(X) \otimes \mathbb{Q}\) (if
+formula (2.35) is true!), with the aid of \(f_*\) and of the Chern classes of
+\(T_X\) and of \(T_Y\).</p>
+<p>I can prove formula (2.39) only in characteristic \(0\)<sup class="footnote-ref"><a id="0-fn16ref" href="#0-fn16">(∗)</a></sup>,
+and as an equality in \(G(K(X)) \otimes \mathbb{Q}\). For this, \(Y\) being locally closed in
+a projective space \(P\), one decomposes \(f\) into the product of an injection morphism
+of \(Y\) into \(P \times X\), and a projection morphism of \(P \times X\) onto \(X\),
+and one proves (2.39) for each of these two morphisms.</p>
+<p>For an injection morphism, one sees immediately that formulas
+(2.38) and (2.39) are equivalent (the characteristic \(0\) hypothesis
+intervened only through the intermediary of Theorem 2.8, which allows one to express
+the \(\lambda^i(\gamma(F))\), for a coherent algebraic sheaf \(F\), by <u>local</u> cohomological
+invariants of \(F\)).</p>
+<p>For a projection morphism \(f \colon P \times X \to X\), one may, thanks to
+Proposition 2.13, assume that \(x\) is of the form \(y \otimes z\), with \(y \in K(P)\) and
+\(z \in K(X)\). Then the Künneth formula gives \(f_!(x) = \chi(y)z\), where for a
+coherent algebraic sheaf \(F\) on \(P\), one sets:
+\[\chi(F) = \sum_{i \geq 0} (-1)^i \dim H^i(P,F) .\]
+One is then at once reduced to proving the formula
+\[\chi(F) = \varkappa_r(\operatorname{ch}_P(F) \, \mathscr{T}(P)) \tag{2.40}\]
+where \(\varkappa_r\) denotes the component of degree \(r = \dim P\). By virtue of Proposition
+2.13, one may assume that \(F = \mathcal{O}_Q\), where \(Q\) is a linear subvariety of \(P\).
+Then \(\chi(F) = 1\), since this is the arithmetic genus of \(Q\); it remains to see that
+the second member of formula (2.40) equals \(1\).</p>
+<p>If indeed \(V\) is a hyperplane of \(P\) and if one sets \(\xi = \gamma_P(\mathcal{O}_V)\) and
+\(L = \ell(V)\), we shall have:
+\[1 - \xi = \gamma_P(E(-L))\]
+(where \(E(-L)\) is the vector bundle defined by \(-L\)), whence:
+\[C_P(1 - \xi) = [1, 1 - L] ,\]
+and consequently
+\[\operatorname{ch}_P(1 - \xi) = e^{-L} , \quad \text{d'où} \quad \operatorname{ch}_P(\xi) = 1 - e^{-L} ,\]
+and therefore
+\[\operatorname{ch}_P(\xi^p) = (1 - e^{-L})^p .\]
+Now if \(p\) is the dimension of \(Q\) in \(P\), we have \(\xi^p = \gamma_P(Q)\); one deduces from this
+\[\operatorname{ch}_P(F) \, \mathscr{T}(P) = (L/(1 - e^{-L}))^{r+1}(1 - e^{-L})^p\]
+and it must be verified that the coefficient of \(L^r\) in this formal series
+in \(L\) equals \(1\), which follows from the characteristic property of the formal
+series \(L/(1 - e^{-L})\), namely that the coefficient of \(L^q\) in \((L/(1 - e^{-L}))^{q+1}\)
+equals \(1\) (set \(q = r + 1 - p\)).</p>
+<h3 id="0.app.refs">Bibliographical references</h3>
+<p>[1] HIRZEBRUCH: <em>Neue topologischen Methoden in der algebraischen
+Geometrie</em>.</p>
+<p>[2] SERRE: <em>Faisceaux algébriques cohérents</em>, Ann. of Maths.</p>
+<p>[3] GROTHENDIECK: <em>Sur les faisceaux algébriques cohérents</em>, in Séminaire
+Cartan 1956/57.</p>
+<section id="footnotes"><ol><li id="0-fn10"><p>(∗) Owing to a misunderstanding on the author's part, the theorem asserts more than is currently known. In fact, one uses only Chow's "moving lemma", which says that one can move two cycles within their classes so that their intersection is non-excessive; cf. Séminaire Chevalley 1958, Anneau de Chow et applications. </p> <a class="backref" href="#0-fn10ref">↩</a></li><li id="0-fn11"><p>(∗) The notation \(f^!\) used here conflicts with the one used in duality theory (cf. for example R. Hartshorne, <em>Residues and Duality</em>, Lecture Notes in Math. n° 20, Springer, 1966). This is why in this Seminar we replace it by the notation \(f^*\). </p> <a class="backref" href="#0-fn11ref">↩</a></li><li id="0-fn12"><p>(∗) No; for a counterexample cf. this Seminar XIV 4.7. </p> <a class="backref" href="#0-fn12ref">↩</a></li><li id="0-fn13"><p>(∗) This last condition is evidently a consequence of the first (a fact of which the author was still unaware in 1957!). </p> <a class="backref" href="#0-fn13ref">↩</a></li><li id="0-fn14"><p>(∗) One easily proves that the hypothesis made implies, if \(R\) is expressed in terms of the \(\gamma^k(\xi_i)\), \(\gamma^k(E_i - \varepsilon(E_i))\), that all the terms of \(R\) are of weight \(\geq p\) (where \(\gamma^k\) is of weight \(k\)). Then 2.14 is a particular case of X 1.3.2. </p> <a class="backref" href="#0-fn14ref">↩</a></li><li id="0-fn15"><p>(∗) No, cf. the note on page 30. </p> <a class="backref" href="#0-fn15ref">↩</a></li><li id="0-fn16"><p>(∗) See below for a proof valid in all characteristics, based on a different principle (p.51). </p> <a class="backref" href="#0-fn16ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="0-app-I.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="0-app-demo.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#0-app-II">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

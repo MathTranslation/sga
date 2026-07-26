@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIII · 3. Biextensions of group schemes (P,Q) by G_m: generalities — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VIII, 3. Biextensions of group schemes (P,Q) by G_m: generalities. In the present section, we fix a base scheme S, and, as announced in n° 0, we work in the topos fppf of S.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/8-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/8-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/8-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/8-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIII · 3. Biextensions of group schemes (P,Q) by G_m: generalities — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VIII, 3. Biextensions of group schemes (P,Q) by G_m: generalities. In the present section, we fix a base scheme S, and, as announced in n° 0, we work in the topos fppf of S.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/8-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIII · 3. Biextensions of group schemes (P,Q) by G_m: generalities — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/8-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/8-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé VIII</nav>
+<main>
+<h2 id="8.3">3. <u>Biextensions of group schemes \((P,Q)\) by \(G_m\): generalities</u></h2>
+<p>In the present section, we fix a base scheme \(S\), and,
+as announced in n° 0, we work in the topos \(fppf\) of \(S\).</p>
+<p id="8.3.1"><u>3.1.</u> For the record, let us first recall the most important example of a
+group \(\operatorname{Biext}^1(P,Q;G_m)\): the one where \(P\) and \(Q\) are two abelian schemes over
+\(S\), and where the group \(\operatorname{Biext}^1\) is interpreted as the group of divisorial
+correspondences on \((P,Q)\) (VII 2.9.4). The \(\ell\)-adic pairings
+of the preceding section are then the well-known pairings [1] in
+the theory of abelian schemes.</p>
+<p id="8.3.2"><u>3.2.</u> More generally, let us suppose only that \(Q\) is an abelian scheme; then
+it is well known (VII 1.3.8) that we have</p>
+<p>
+
+\[(3.2.1)\qquad \underline{\operatorname{Hom}}(Q,G_m)=0,\]
+
+</p>
+<p>hence (1.4) we have a canonical isomorphism</p>
+<p>
+
+\[(3.2.2)\qquad \operatorname{Biext}^1(P,Q;G_m)\mathrel{\mathop\simeq}
+\operatorname{Hom}(P,Q^*),\]
+
+</p>
+<p>where</p>
+<p>
+
+\[(3.2.3)\qquad Q^*=\underline{\operatorname{Ext}}^1(Q,G_m)\]
+
+</p>
+<p>is the dual abelian scheme of \(Q\). (For the representability of \(Q^*\), due
+to M. RAYNAUD in the general case, cf. [1].)</p>
+<p>When \(P\) is likewise an abelian scheme, we have, symmetrically
+to (3.2.2), a canonical isomorphism</p>
+<p>
+
+\[(3.2.4)\qquad \operatorname{Biext}^1(P,Q;G_m)\mathrel{\mathop\simeq}
+\operatorname{Hom}(Q,P^*).\]
+
+</p>
+<p>Thus the datum of a biextension \(\xi\) of \((P,Q)\) by \(G_m\) can be interpreted,
+indifferently, by the datum of a homomorphism</p>
+<p>
+
+\[u:P\longrightarrow Q^*\]
+
+</p>
+<p>or of a homomorphism</p>
+<p>
+
+\[v:Q\longrightarrow P^*.\]
+
+</p>
+<p>Moreover, one knows that a homomorphism of abelian schemes \(w:A\longrightarrow B\)
+is an isomorphism if and only if for every integer \(n&gt;0\), the induced homo-
+morphism \({}_nw:{}_nA\longrightarrow{}_nB\) is an isomorphism. Now in the case
+of \(u\) and of \(v\) above, \({}_nu:{}_nP\longrightarrow{}_nQ^*\) is identified with the homomorphism
+\({}_nP\longrightarrow D({}_nQ)\) defined by the pairing \(\varphi^n_\xi:{}_nP\times{}_nQ\longrightarrow G_m\) (cf. 2.3.11),
+while \({}_nv:{}_nQ\longrightarrow{}_nP^*\) is identified with the homomorphism \({}_nQ\longrightarrow D({}_nP)\)
+defined by the pairing \(\psi^n_\xi:{}_nP\times{}_nQ\longrightarrow G_m\). Now we have \(\varphi^n_\xi=-\psi^n_\xi\) (2.1.10),
+hence up to sign, \({}_nu\) and \({}_nv\) are transposes of one another. Taking into account
+the well-known fact that the \({}_nP\) and the \({}_nQ\) are finite and locally free
+over \(S\), hence satisfy Cartier duality, one thus finds that \({}_nu\)
+is an isomorphism if and only if \({}_nv\) is an isomorphism, hence
+that \(u\) is an isomorphism if and only if \(v\) is an isomorphism.</p>
+<p>An equivalent (slightly less symmetric) way of stating this result
+is the following: consider the canonical biextension (Weil
+biextension) of \((P,P^*)\) by \(G_m\) (corresponding to \(v:P^*\longrightarrow P^*\) the identity);
+then the corresponding canonical homomorphism \(u:P\longrightarrow P^{**}\) is an
+<u>isomorphism</u>. This is the <u>biduality theorem of BARSOTTI and CARTIER</u>.</p>
+<p id="8.3.3"><u>3.3.</u> We pass to the case where \(Q\) is finite locally free over \(S\), or
+is a scheme of multiplicative type over \(S\). The key lemma in this case
+is the following (well-known) result:</p>
+<div class="thm" id="8.3.3.1"><span class="thm-head"><u>Proposition 3.3.1.</u></span>
+<div class="thm-body"><p><u>Let \(Q\) be a commutative group scheme over \(S\), and
+suppose that \(Q\) is finite locally free over \(S\), or that \(Q\) is of
+finite type and of multiplicative type over \(S\) (SGA 3 IX). Then we have</u></p>
+
+\[\underline{\operatorname{Ext}}^1(Q,G_m)=0.\]
+</div></div>
+<p><u>Proof.</u> Let us distinguish the two cases under consideration.</p>
+<p>a) \(Q\) is finite locally free over \(S\). One must prove that
+every extension \(E\) of \(Q\) by \(G_m\) splits locally for the topology \(fppf\).
+One may evidently suppose \(S\) affine; there then exists an integer \(n&gt;0\)
+such that we have \(nQ=0\) (SGA 3 IX 6.1). On the other hand, one knows that \(n\operatorname{id}\) is
+an epimorphism in \(G_m\) for \(fppf\), hence the « Kummer » exact sequence</p>
+<p>
+
+\[0\longrightarrow\mu_n\longrightarrow G_m\mathrel{\mathop\longrightarrow^n}G_m\longrightarrow0\]
+
+</p>
+<p>gives rise to an exact sequence of the \(\underline{\operatorname{Ext}}^i(Q,-)\), which gives us an
+<u>epimorphism</u></p>
+<p>
+
+\[\underline{\operatorname{Ext}}^1(Q,\mu_n)\longrightarrow
+{}_n\underline{\operatorname{Ext}}^1(Q,G_m)=\underline{\operatorname{Ext}}^1(Q,G_m),\]
+
+</p>
+<p>the last equality coming from the fact that multiplication by \(n\), being
+null in \(Q\), is likewise null in \(\underline{\operatorname{Ext}}^1(Q,G_m)\). This shows that
+the extension \(E\) comes from an extension \(F\) of \(Q\) by \(\mu_n\); \(F\) is represen-
+table by a finite locally free scheme over \(S\) (fpqc descent
+theory, SGA 1 VIII). Because of the known properties of Cartier
+duality of finite locally free groups (SGA 3 VII 3), the dual
+\(D(F)=\underline{\operatorname{Hom}}(F,G_m)\) is an extension of \(D(\mu_n)\) by \(D(Q)\). (One must see
+that if \(A\longrightarrow B\) is a monomorphism of finite locally free commutative
+groups over \(S\), then \(D(B)\longrightarrow D(A)\) is a faithfully flat
+morphism. As \(D(B)\) and \(D(A)\) are likewise finite locally free over
+\(S\), the fiberwise criterion of faithful flatness applies and reduces us
+to the case where \(S\) is the spectrum of a field \(k\). In this case, our assertion
+means simply that the homomorphism on the affine rings
+\(k(D(A))\longrightarrow k(D(B))\) is injective (SGA 3 VI<sub>B</sub> 11.14); now this homomorphism
+is the transpose of the homomorphism \(k(B)\longrightarrow k(A)\), which is surjective since
+\(A\longrightarrow B\) is a closed immersion (SGA 3 VI<sub>B</sub> 1.4.2). Hence
+\(k(D(A))\longrightarrow k(D(B))\) is indeed injective, qed.) Now the inclusion \(\mu_n\longrightarrow G_m\)
+is identified with a section of \(D(\mu_n)=\underline{\operatorname{Hom}}(\mu_n,G_m)\), and everything comes down to
+proving that this inclusion extends, locally \(fppf\) on \(S\), to a
+homomorphism \(F\longrightarrow G_m\), i.e. that the section under consideration of \(D(\mu_n)\)
+lifts locally \(fppf\) to a section of \(D(F)\). Now this is clear,
+since \(D(F)\longrightarrow D(\mu_n)\) is faithfully flat and of finite presentation.</p>
+<p>b) By virtue of (SGA 3 X 4.5), after localizing on \(S\)
+for the étale topology, we may assume that \(Q\) is diagonalizable, i.e.
+of the form \(D(M)\), where \(M\) is a \(\mathbb Z\)-module of finite type. Let \(T\) be the torsion
+submodule of \(M\), and \(L=M/T\) the quotient, which is isomorphic to \(\mathbb Z^r\).</p>
+<p>Then the exact sequence \(0\longrightarrow T\longrightarrow M\longrightarrow L\longrightarrow0\) gives an exact sequence</p>
+<p>
+
+\[0\longrightarrow D(L)\longrightarrow D(M)\longrightarrow D(T)\longrightarrow0\quad\text{(SGA 3 IX 3.1)},\]
+
+</p>
+<p>hence we are reduced to proving separately that the
+\(\underline{\operatorname{Ext}}^1\) of \(D(L)\) and of \(D(T)\) with \(G_m\) is null.
+The case of \(D(T)\) falls under a), the case of \(D(L)\) reduces to the one
+where \(L=\mathbb Z\), so that we are reduced to verifying that we have</p>
+<p>
+
+\[\underline{\operatorname{Ext}}^1(G_m,G_m)=0,\]
+
+</p>
+<p>i.e. that every extension \(E\) of \(G_m\) by \(G_m\) is locally trivial fppf.
+Now such an extension is representable by a group scheme
+affine and flat over \(S\) (fpqc descent theory SGA 1 VIII), whose
+fibers are tori, hence it is a torus (SGA 3 X 4.9 and     ).
+By virtue of SGA 3 X 4.5, we may assume that \(E\) is a trivial torus
+\(D(R)\simeq G_m^2\). Moreover, after localizing in the Zariski sense, we
+may assume that the monomorphism \(G_m\longrightarrow E=D(R)\) comes from a constant
+morphism \(R\longrightarrow\mathbb Z_S\) (SGA 3 VIII 1.4), and the latter is necessarily
+an epimorphism (SGA 3 VIII 3.2 b)). Choosing an \(r\in R\) above
+the element 1 of \(\mathbb Z\), one thus finds a homomorphism \(E\longrightarrow G_m\) which
+splits the extension \(E\), which proves the desired assertion.</p>
+<div class="thm" id="8.3.3.2"><span class="thm-head"><u>Corollary 3.3.2.</u></span>
+<div class="thm-body"><p><u>Let \(Q\) be as in 3.3.1. Then we have, for every \(P\),
+a canonical isomorphism</u></p>
+
+\[(3.3.2.1)\qquad \operatorname{Biext}^1(P,Q;G_m)\xleftarrow{\sim}
+\operatorname{Ext}^1(P,D(Q)),\]
+
+<p><u>where \(D(Q)\) denotes the Cartier dual \(\underline{\operatorname{Hom}}(Q,G_m)\) of \(Q\). More precisely,
+the canonical functor (1.1.6) is an equivalence of the category of
+extensions of \(P\) by \(D(Q)\) with the category of biextensions of \((P,Q)\)
+by \(G_m\).</u></p></div></div>
+<p>This is in fact a particular case of 1.5, taking 3.3.1 into account.</p>
+<p id="8.3.3.3"><u>Remarks 3.3.3.</u> Under the conditions of 3.3.1, \(D(Q)\) is representable
+by a group scheme separated, locally of finite presentation and
+locally quasi-finite over \(S\). More precisely, if \(Q\) is finite locally
+free over \(S\), the same is true of \(D(Q)\) as is well known
+(SGA 3 VII 3), and if \(Q\) is of multiplicative type, then \(D(Q)\) is a
+« <u>finitely generated twisted constant group</u> » (SGA 3 X 5.1), as
+was seen in (SGA 3 IX 4.5 and X 5.7). If \(P\) is a group scheme,
+every extension of \(P\) by \(D(Q)\) is thus representable, by a known lemma
+of fpqc descent theory (SGA 3 X 5.4).</p>
+<p id="8.3.3.4">3.3.4     It is false that for every group scheme \(Q\) affine, flat
+and of finite presentation over \(S\), we have \(\underline{\operatorname{Ext}}^1(Q,G_m)=0\), already for \(Q=G_{aS}\),
+\(S=\operatorname{Spec} k[t]/(t^2)\), \(k\) being a field of char. \(p&gt;0\).</p>
+<div class="thm" id="8.3.4"><span class="thm-head"><u>Proposition 3.4.</u></span>
+<div class="thm-body"><p><u>Let \(P\) be a smooth group scheme of finite presentation
+over \(S\) with connected fibers, \(Q\) a torus over \(S\). Then the category
+of biextensions of \((P,Q)\) by \(G_m\) is equivalent to the punctual category, i.e. we have</u></p>
+
+\[(3.4.1)\qquad \operatorname{Biext}^0(P,Q;G_m)=\operatorname{Biext}^1(P,Q;G_m)=0.\]
+</div></div>
+<p>Indeed, let \(M=D(Q)\), which is a twisted constant group over
+\(S\) with fibers isomorphic to copies of \(\mathbb Z^r\) (3.3.3). By virtue of 3.3.2, the category
+under consideration is equivalent to that of the extensions of \(P\) by \(M\). This
+category is <u>rigid</u>, i.e. the group of automorphisms of an object
+is reduced to the unit group, which expresses the first relation (3.4.1),
+which can also be written \(\operatorname{Hom}(P,M)=0\). Now this relation follows at once
+from the fact that \(M\) is étale over \(S\) and \(P\) has connected fibers. It thus remains to
+prove the relation</p>
+<p>
+
+\[\operatorname{Ext}^1(P,M)=0,\]
+
+</p>
+<p>i.e. that every extension \(E\) of \(P\) by \(M\) is trivial. Using the uniqueness
+of a splitting of this extension (if one exists), we are reduced to proving
+that \(E\) is locally trivial, which reduces us to the case where \(M=\mathbb Z_S^r\),
+and even to the case where \(M=\mathbb Z_S\). When \(S\) is the spectrum of a field, the
+conclusion follows from 5.5 (i) below. (NB we shall not use
+3.4 before IX 6, and in particular there will be no vicious circle!).
+Let us now show how to reduce the general case to this particular case.
+Let us note that it suffices to find a section \(f\) of \(E\) over \(P\) such that \(f(0)=0\),
+for such a section will necessarily be multiplicative, i.e. will satisfy
+\(f(x+y)-f(x)-f(y)=0\): indeed, the first member of this relation
+denotes a morphism \(P\times_S P\longrightarrow\mathbb Z_S\) which is null on the null section of
+\(P\times_S P\), hence is null since \(P\times_S P\) has connected fibers (\(P\) having
+<u>geometrically</u> connected fibers). The desired conclusion then follows from the</p>
+<div class="thm lemma" id="8.3.4.2"><span class="thm-head"><u>Lemma 3.4.2.</u></span>
+<div class="thm-body"><p><u>Let \(S\) be a scheme, \(P\) a smooth \(S\)-scheme of finite
+presentation, with geometrically connected fibers, \(Z\) a group, \(E\) a \(Z_P\)-torsor
+(for the fppf topology, the étale topology or the fpqc topology, it
+comes to the same, cf. SGA 3 X 5.4 ...), \(e\) a section of \(P\) over \(S\), \(e'\)
+a section of \(E\) over \(S\) above \(e\) (i.e. a section of \(e^{-1}(E)\) over \(S\)).
+For \(E\) to be trivial, it is (necessary and) sufficient that for every \(s\in S\), the
+induced torsor \(E_s\) of \(P_s\) be so, and then there exists a unique section
+\(f\) of \(E\) over \(P\) such that \(f\circ e=e'\).</u></p></div></div>
+<p>The uniqueness of such a section is clear, for two such
+sections \(f,g\) « differ » by a morphism \(h:P\longrightarrow Z_S\) such that \(h\circ e=1\),
+and such a morphism is constant with value 1 since \(P\) has connected
+fibers. Moreover, if there exists a section \(f\) of \(E\) over \(P\), one can
+always correct it by a morphism \(P\longrightarrow Z_S\) (coming from a morphism
+\(z:S\longrightarrow Z_S\)) so as to obtain a section \(f'\) such that \(f'\circ e=e'\): it
+suffices to choose \(z\) such that \(f(e(t))=e'(t)z(t)\). Applying this
+last observation to the fibers above the \(s\in S\), one finds for
+every point \(s\in S\) a well-determined section \(f_s\) of \(E_s\) over \(P_s\), transforming \(e_s\) into \(e'_s\). Everything comes down to proving that these \(f_s\) come from a
+section \(f\) of \(E\) over \(P\), or what amounts to the same (EGA IV 17.9.3), that
+the set \(U\subset E\) union of the \(f_s(P_s)\) is an open subset of \(E\).
+Suppose first \(S\) noetherian; then one verifies easily that \(U\)
+is constructible, using the fact that for every \(s\in S\), there exists
+an open neighborhood \(T'\) of \(s\) in \(T=\) the closure of \(s\) equipped with the
+induced reduced structure, and a section of \(E_{T'}\) over \(P_{T'}\) extending \(f_s\) and compatible with the marked sections \(e\) and \(e'\) (as follows trivially
+from EGA IV 8.8.2). By virtue of the criterion EGA IV 1.10.1, it then remains to
+prove that \(U\) is stable under generization. For this, we are reduced,
+by the usual method using EGA II 7.1.9, to the case where \(S\) is the
+spectrum of a discrete valuation ring. As \(P\) is smooth over \(S\),
+\(P\) is thus regular hence normal, and as it has connected fibers, it
+is connected. But then the given section of \(E\) above the generic fiber of \(P\) over \(S\) extends in a unique way to a section \(f\) of \(E\) over
+\(P\) (EGA IV 18.10.19 and 18.10.20), evidently compatible with \(e\) and \(e'\).
+Hence in this case \(U=f(P)\) is open. This proves 3.4 in the case where
+\(S\) is noetherian. The general case reduces easily to this case, by the
+usual limit-passage procedures, using EGA IV 8,9, whose
+details we leave to the reader.</p>
+<p id="8.3.4.3"><u>Remark 3.4.3.</u> One can « crush » the lemma 3.4.2 by learned
+references, namely (SGA 4 XV 1.15, case n=1, and 4.1).</p>
+<div class="thm" id="8.3.5"><span class="thm-head"><u>Corollary 3.5.</u></span>
+<div class="thm-body"><p><u>Let \(P\) be a smooth group scheme of finite presentation
+over \(S\), with connected fibers, \(0\longrightarrow Q'\longrightarrow Q\longrightarrow Q''\longrightarrow0\) an exact sequence
+of commutative Groups over \(S\), with \(Q'\) a torus. Then the functor « inverse
+image of biextensions »</u></p>
+
+\[(3.5.1)\qquad \operatorname{BIEXT}(P,Q'';G_m)\xrightarrow{\sim}
+\operatorname{BIEXT}(P,Q;G_m)\]
+
+<p><u>is an equivalence of categories, in particular the following natural
+homomorphisms are isomorphisms</u></p>
+
+\[(3.5.2)\qquad \operatorname{Biext}^i(P,Q'';G_m)\xrightarrow{\sim}
+\operatorname{Biext}^i(P,Q;G_m),\qquad i=0,1.\]
+</div></div>
+<p>Indeed, \(\operatorname{BIEXT}(P,Q'';G_m)\) will be identified, up to equivalence, with
+the category of biextensions \(E\) of \((P,Q)\) by \(G_m\) equipped with a trivialization of the induced biextension \(E'\) of \((P,Q')\) by \(G_m\) (VII 3.7.6). Now
+for a given biextension, there is by virtue of 3.4 exactly one
+trivialization of \(E'\). Of course, one can equally prove the fact</p>
+<p>that \(\operatorname{Biext}^i(P,Q'';G_m)\longrightarrow\operatorname{Biext}^i(P,Q;G_m)\) is an isomorphism for \(i=0,1\)
+(which is equivalent to the conclusion of 3.5) by using the exact sequence
+(VII 3.7.5) of the \(\operatorname{Biext}^i\) associated with the exact sequence \(0\longrightarrow Q'\longrightarrow Q\longrightarrow Q''\longrightarrow0\).</p>
+<p id="8.3.6"><u>Remark 3.6.</u> Of course, the symmetric statement deduced from 3.5, obtained
+by exchanging left and right, is equally valid, and is moreover
+deduced formally from 3.5 by the operation of passage to
+symmetric biextensions (VII 2.7). When one assumes, <u>in addition</u> to the
+data and hypotheses of 3.5, that one has the symmetric data and hypotheses,
+i.e. \(Q\) has connected fibers (or again \(Q''\) with connected fibers,
+which comes to the same since \(Q'\) has connected fibers), and that we have
+an exact sequence \(0\longrightarrow P'\longrightarrow P\longrightarrow P''\longrightarrow0\) with \(P'\) a torus, then
+the successive application of 3.5, and of the symmetric statement applied
+to the preceding exact sequence and to \(Q''\), show that the functor</p>
+<p>
+
+\[(3.6.1)\qquad \operatorname{BIEXT}(P'',Q'';G_m)\xrightarrow{\sim}
+\operatorname{BIEXT}(P,Q;G_m)\]
+
+</p>
+<p>is an equivalence of categories, and in particular the following
+homomorphism is an isomorphism</p>
+<p>
+
+\[(3.6.2)\qquad \operatorname{Biext}^i(P'',Q'';G_m)\xrightarrow{\sim}
+\operatorname{Biext}^i(P,Q;G_m),\qquad i=0,1.\]
+
+</p>
+<div class="thm" id="8.3.7"><span class="thm-head"><u>Proposition 3.7.</u></span>
+<div class="thm-body"><p><u>Let \(A\) be an abelian scheme over \(S\), \(T\) a group scheme
+of multiplicative type (SGA 3 IX) and of finite type over \(S\), \(M=\underline{\operatorname{Hom}}(T,G_m)\)
+the Cartier dual of \(T\) (which is a finitely generated twisted constant
+group over \(S\) (3.3.3)). Then the categories \(\operatorname{EXT}(A,T)\) and \(\operatorname{BIEXT}(A,M;G_m)\),
+formed respectively of the commutative extensions of \(A\) by \(T\) and of the
+biextensions of \((A,M)\) by \(G_m\), are rigid, and canonically equivalent,
+and the groups of classes of objects of these categories are canonically
+isomorphic to \(\operatorname{Hom}(M,A^*)\), where \(A^*=\underline{\operatorname{Ext}}^1(A,G_m)\) is the dual abelian scheme
+of \(A\) (3.2). In particular, we have a canonical isomorphism</u></p>
+
+\[(3.7.1)\qquad \operatorname{Ext}^1(A,T)\xrightarrow{\sim}\operatorname{Hom}(M,A^*).\]
+</div></div>
+<p>This is in fact the particular case of 1.6 obtained by taking
+\(P=A\), \(Q=M\); by virtue of the biduality theorem (SGA 3 X 5.7), we
+indeed have \(T\xrightarrow{\sim}\underline{\operatorname{Hom}}(M,G_m)\), and it suffices to verify the conditions (1.6.1),
+which here read</p>
+<p>
+
+\[\underline{\operatorname{Hom}}(A,G_m)=0,\qquad
+\underline{\operatorname{Hom}}(A,\underline{\operatorname{Ext}}^1(M,G_m))=0.\]
+
+</p>
+<p>The first relation has already been recalled in (3.2.1); the second
+can be sharpened to</p>
+<p>
+
+\[\underline{\operatorname{Ext}}^1(M,G_m)=0.\]
+
+</p>
+<p>To verify the latter, the question being local on \(S\), we may
+assume \(M\) constant \(=M_S\), and by decomposing \(M\) into a sum of cyclic \(\mathbb Z\)-modules,
+we are reduced to the case where \(M=\mathbb Z\), which is trivial, and to the case
+\(M=\mathbb Z/n\mathbb Z\), which comes from the fact that \(G_m\) is \(n\)-divisible (or, more
+learnedly, from 3.3.1).</p>
+<p>One will note that when \(T=G_m\) hence \(M=\mathbb Z_S\), (3.7.1) reduces
+to the identity isomorphism (3.2.3). Of course, the direct
+proof of (3.7.1) would be essentially trivial (without bringing in
+the group \(\operatorname{Ext}^1(A\mathbin{\overset{\mathbf L}{\otimes}}M,G_m)=\operatorname{Biext}^1(A,M;G_m)\)).</p>
+<nav class="pager"><span><a href="8-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="8-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#8-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

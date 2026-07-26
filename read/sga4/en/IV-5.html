@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 5. Induced topos — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 5. Induced topos. Let E be a topos, X an object of E. Then the category E_{/X} of objects of E over X is a topos, as follows for example immediately from Giraud&#x27;s criterion 1.2 ii)…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IV-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 5. Induced topos — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 5. Induced topos. Let E be a topos, X an object of E. Then the category E_{/X} of objects of E over X is a topos, as follows for example immediately from Giraud&#x27;s criterion 1.2 ii)…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IV-5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 5. Induced topos — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IV-5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IV-5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.5">5. Induced topos</h2>
+<h3 id="IV.5.1">5.1.</h3>
+<p>Let \(E\) be a topos, \(X\) an object of \(E\). Then the category \(E_{/X}\) of objects of \(E\) over
+\(X\) is a topos, as follows for example immediately from Giraud's criterion 1.2 ii) : One can also,
+thanks to 1.2.1, realize \(E\) as a category of sheaves \(\widetilde{C}\), where \(C\) is a generating subcategory
+of \(E\) that one can choose such that \(X \in \operatorname{ob} C\) ; then one knows that \(E_{/X} = \widetilde{C}_{/X}\) is equivalent to
+\((C_{/X})^{\sim}\) (III 5.4 ), hence it is a topos.</p>
+<p>One calls the topos \(E_{/X}\) the <u>topos induced</u> on the object \(X\) of \(E\).</p>
+<h3 id="IV.5.2">5.2.</h3>
+<p>We are going to define a canonical morphism of topoi
+\[
+(5.2.1) \qquad j_X : E_{/X} \to E ,
+\]
+which is called the <u>inclusion morphism</u> of the induced topos \(E_{/X}\) into the ambient topos \(E\), or better (cf. 5.7),
+<u>localization morphism of \(E\) at \(X\)</u>. This morphism corresponds to a sequence of three adjoint functors
+(cf. 3.1.3)
+\[
+(5.2.2) \qquad j_{X!} , \qquad j_X^* , \qquad j_{X*} ,
+\]
+which can be made explicit as follows :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <p>The functor
+\[
+j_{X!} : E_{/X} \to E
+\]
+is the "<u>forgetting the structural arrow</u>" functor from \(E_{/X}\) to \(E\).</p></li>
+<li><span class="item-label">b)</span> <p>The functor
+\[
+j_X^* : E \to E_{/X}
+\]
+is defined by
+\[
+j_X^*(Z) = (X \times Z, \mathrm{pr}_1) ,
+\]
+where \(\mathrm{pr}_1 : X \times Z \to X\) is the first projection. One can also interpret it as the <u>base change
+functor</u> relative to the morphism
+\[
+X \to e_E ,
+\]
+where \(e_E\) is the final object of \(E\). It is trivial, by the definition of the base change functor, that \(j_X^*\) is
+indeed the right adjoint of \(j_{X!}\). It commutes in particular with projective limits. It also commutes with
+inductive limits, by virtue of the special exactness properties of topoi (II 4).</p></li>
+<li><span class="item-label">c)</span> <p>From this last fact it follows (1.6) that \(j_X^*\) admits a left adjoint
+\[
+j_{X*} : E_{/X} \to E .
+\]
+For an object \(X'\) over \(X\), the object \(j_{X*}(X')\) is also sometimes denoted by one of the symbols
+\(\prod_{X/e_E}(X'/X)\), or \(\underline{\mathrm{Hom}}_{X/e_E}(X,X')\), or \(\mathrm{Res}_{X/e_E}(X'/X)\) ("Weil restriction"), one or
+the other of which is no doubt already familiar to the learned reader of our modest work.</p></li>
+</ol>
+<h3 id="IV.5.3">5.3.</h3>
+<p>One should note that the functor \(j_{X!}\) commutes with fibre products, and transforms
+monomorphisms into monomorphisms, but it is not in general left exact for all that. It is so
+only if \(X\) is a final object of \(E\) (since \(X = j_{X!}(X, \mathrm{id}_X)\), and \((X, \mathrm{id}_X)\) is a final object of \(E_{/X}\)),
+that is to say if and only if \(j_X\) is in fact an equivalence of topoi (hence if all the functors (5.2.2)
+are equivalences).<sup class="footnote-ref"><a id="IV-fn13ref" href="#IV-fn13">(∗)</a></sup></p>
+<p>Likewise, the functor \(j_{X*}\) is not in general right exact, and does not necessarily transform
+epimorphisms into epimorphisms.</p>
+<p>One concludes from these observations that the direction of the morphism of topoi relating \(E_{/X}\) to \(E\), for
+an object \(X\) of the topos \(E\), is determined without any possible ambiguity.</p>
+<h3 id="IV.5.4">5.4.</h3>
+<p>The functor \(j_X^*\) is often called <u>localization functor</u> or <u>restriction functor</u>. This
+last terminology is justified by identifying the objects of \(E\) resp. over \(E_{/X}\) with the sheaves on \(E\) resp.
+on \(E_{/X}\) (1.2 iii)), and by noting that with this identification, the adjunction formula between \(j_{X!}\) (forgetful
+functor) and \(j_X^*\) is interpreted by saying that \(j_X^*(F)\) is the sheaf <u>restriction to \(E_{/X}\)</u> of the sheaf \(F\) on \(E\)
+(taking "restriction" in the generalized sense : composed with the "inclusion" functor \(j_{X!} : E_{/X} \to E\).
+In accordance with notation familiar in other contexts, one will also often write, indifferently :
+\[
+(5.4.1) \qquad j_X^*(F) = F|X = F_X = \text{restriction of } F \text{ to } X .
+\]</p>
+<p>Likewise, when \(E\) is of the form \(\widetilde{C}\), where \(C\) is a (small) site, and \(X\) is of the form
+\(\varepsilon(S)\) with \(S \in \operatorname{ob} C\), so that one has an equivalence of categories recalled in 5.1
+\[
+E_{/X} \approx \widetilde{C}_{/\varepsilon(S)} \xrightarrow{\ \sim\ } (C_{/S})^{\sim}
+\]
+(\(C_{/S}\) being equipped with the topology induced by that of \(C\)), the functor \(j_X^*\) is identified simply with the
+"restriction" functor of a variable sheaf \(F\) on \(C\) to the category \(C_{/S}\).</p>
+<p>These reflections moreover allow one to foresee the important role that the induced topoi and
+the localization morphisms (5.2.1) will play in all questions where one is led to reason by
+"localization on \(E\)" (cf. 8), that is to say practically in all questions involving sites
+or topoi.</p>
+<h3 id="IV.5.5">5.5.</h3>
+<p>Let
+\[
+f : X \to Y
+\]
+be an arrow of \(E\), which therefore allows one to interpret \(X\) (or more correctly, \((X,f)\)) as an object of
+\(E_{/Y}\). It is evident that one has a canonical isomorphism
+\[
+(5.5.1) \qquad (E_{/Y})_{/X} \xrightarrow{\ \sim\ } E_{/X}
+\]
+(<u>transitivity of induced topoi</u>). Applying the construction of 5.1 to \(E_{/Y}\) instead of \(E\), one thus finds
+a canonical morphism of topoi
+\[
+(5.5.2) \qquad \mathrm{loc}(f) \ \text{or} \ f : E_{/X} \to E_{/Y} ,
+\]
+also called <u>localization morphism</u> (associated with \(f\)). When \(Y\) is the final object of \(E\), one essentially recovers
+(5.2.1). The localization morphism for \(f\) is associated with a sequence of three adjoint functors
+\[
+(5.5.3) \qquad f_! , \qquad f^* , \qquad f_* ,
+\]
+which can be interpreted respectively as forgetful functor, as restriction functor, and as a
+functor denoted at will (\(X'\) being the argument) \(\prod_{X/Y}(X'/X)\), \(\underline{\mathrm{Hom}}_{X/Y}(X,X')\) or \(\mathrm{Res}_{X/Y}(X'/X)\).</p>
+<h3 id="IV.5.6">5.6.</h3>
+<p>The transitivity of the forgetful functors implies that for two composable morphisms
+\[
+X \xrightarrow{\ f\ } Y \xrightarrow{\ g\ } Z
+\]
+of \(E\), one has a canonical isomorphism of morphisms of topoi
+\[
+\mathrm{loc}(gf) \xrightarrow{\ \sim\ } \mathrm{loc}(g)\mathrm{loc}(f) : E_{/X} \to E_{/Y} \to E_{/Z} .
+\]
+Moreover, for three composable morphisms, one has the usual compatibility relation for the
+preceding transitivity isomorphisms. This therefore allows one to consider, granting the usual
+abuse of language, that
+\[
+X \mapsto E_{/X}
+\]
+is a covariant functor from \(E\) to the category \((\mathcal{V}\text{-}\mathcal{U}\text{-top})\) (3.3.1). More precisely, one finds a
+2-functor (not strict in general) from \(E\) to the 2-category \((\mathcal{V}\text{-}\mathcal{U}\text{-top})\).</p>
+<p>Before continuing the generalities on induced topoi (5.10), let us give some instructive
+examples.</p>
+<h3 id="IV.5.7">5.7.</h3>
+<p>Let \(X\) be a topological space, whence a topos \(\mathrm{Top}(X)\) (2.1). Let \(X'\) be an object of \(\mathrm{Top}(X)\),
+which it will be convenient to interpret as an étale space over \(X\), \(p : X' \to X\). The category \(\mathrm{Top}(X)_{/X'}\)
+is then identified with the category of étale spaces \(X''\) over \(X\), equipped with an \(X\)-morphism \(X'' \to X'\). One knows
+that such a morphism makes \(X''\) an étale space over \(X'\), and one finds in this way a canonical equivalence of
+topoi
+\[
+\mathrm{Top}(X)_{/X'} \xrightarrow{\ \sim\ } \mathrm{Top}(X') .
+\]
+The localization morphism is therefore identified with a morphism of topoi \(\mathrm{Top}(X') \to \mathrm{Top}(X)\), and one notes
+at once that the latter is none other than the morphism
+\[
+\mathrm{Top}(p) : \mathrm{Top}(X') \to \mathrm{Top}(X)
+\]
+associated with the structural continuous map \(p : X' \to X\). Intuitively, the localization morphism is
+therefore none other than the translation, into the language of topoi, of the étale-map morphism \(p : X' \to X\). This explains
+both the soundness of the terminology "localization morphism", and prompts caution in the use
+of the term "inclusion morphism", the latter seeming especially appropriate in the case where \(p\) is an
+open immersion. It will consequently be prudent to reserve in 5.1 the term "inclusion
+morphism" for the case where the morphism \(X \to e_E\) is a monomorphism, i.e. where \(X\) is identified with a
+subobject of the final object of \(E\).</p>
+<h3 id="IV.5.8">5.8.</h3>
+<p>Let \(E\) be a topos, \(G\) a Group of \(E\), \(H\) a subgroup of \(G\),
+\[
+X = G/H
+\]
+the homogeneous quotient space, regarded as an object of \(E\) with left operator group \(G\), i.e.
+as an object of the classifying topos \(B_G\) (2.4).
+
+We are going to determine the induced topos
+\[
+(B_G)_{/X} \qquad (X = G/H) ,
+\]
+by defining an equivalence of topoi
+\[
+(5.8.1) \qquad c : B_H \xrightarrow{\ \sim\ } (B_G)_{/X} ,
+\]
+such that one has commutativity up to canonical isomorphism in the diagram
+\[
+(5.8.2) \qquad
+\xymatrix@C=3em{
+B_H \ar[r]^-{c} \ar[dr]_-{B_i} &amp; (B_G)_{/X} \ar[d]^-{j_X} \\
+&amp; B_G
+}
+\]
+where \(j_X\) is the localization morphism in \(B_G\), and where
+\[
+B_i : B_H \to B_G
+\]
+is the morphism deduced from the inclusion \(i : H \to G\) (4.5).</p>
+<p>To define (5.8.1), we shall simply indicate the description of the inverse image functor
+\(c^*\) and direct image functor \(c_*\), leaving to the reader the task of verifying that these are indeed equivalences
+quasi-inverse to one another, giving rise to the commutative diagram (5.8.2) of morphisms of topoi. Let
+\(e\) be the subobject of \(E\) underlying \(X\), image of the section of \(X\) (over a chosen final object \(e_E\) of \(E\)) deduced
+from the unit section of \(G\). If \(X'\) is an object of \(B_G\) over \(G\), then one denotes by \(c^*(X')\) the inverse
+image of \(e\) in \(X'\),
+\[
+c^*(X') = X' \times_X e ,
+\]
+which is stable under the left action of \(H\) on \(X'\), restriction of the given action of \(G\) on \(X'\). This
+indeed defines a functor
+\[
+c^* : (B_G)_{/X} \to B_H .
+\]
+On the other hand, if \(X'\) is an object of \(B_H\), then the morphism of \(X'\) into the final object \(e_H\) of \(B_H\) (i.e.
+the final object \(e_E\) of \(E\) with trivial action of \(H\)) gives, by application of the functor \(i_!\) (4.5), a
+morphism of \(B_G\)
+\[
+i_!(X') \to i_!(e_H) \xrightarrow{\ \sim\ } X ,
+\]
+which allows one to interpret \(i_!(X')\) as an object of \((B_G)_{/X}\), whence the sought functor
+\[
+c_* : X' \mapsto (i_!(X') \to X) : B_H \to B_G .
+\]</p>
+<h4 id="IV.5.8.3">5.8.3.</h4>
+<p>One sees therefore, thanks to (5.8.2), that if \(G\) is a Group of a topos, \(H\) a sub-Group, <u>the
+functor "restriction of the operators from \(G\) to \(H\)"</u> can be interpreted as a localization functor. In
+particular, taking for \(H\) the unit subgroup, one sees that the functor "<u>forgetting the actions of \(G\)</u>"
+is interpreted as a localization functor. One concludes, more generally, that if \((X,G)\) is an object
+of \(E\) with action of \(G\) (i.e. an object of the classifying topos \(B_G\)), then the functor "forgetting the actions
+of \(G\)",
+\[
+E' = (B_G)_{/(X,G)} \to E_{/X}
+\]
+can be interpreted as a localization functor, relative to a suitable object \(E_{G,(X,G)}\) of \(E'\)
+covering the final object. It suffices to take \(E_{G,(X,G)} = E_G \times (X,G)\), whence the cartesian diagram (where
+\(E_G = G_s = G\) with action of \(G\) by left translation)
+\[
+(5.8.3.1) \qquad
+\xymatrix{
+E_G \ar[d] &amp; E_{G,(X,G)} = Z \ar[l] \ar[d] \\
+e_G &amp; (X,G) \ar[l]
+}
+\]
+and to note that by transitivity of induced topoi, the induced topos \(E' = ((B_G)_{X/G})/Z\) is equivalent to the
+topos \(((B_G)_{/E_G})_{/Z}\) ; as \((B_G)_{/E_G}\) is equivalent to \(E\) by the functor \(c^*\) of (5.8.1) (with
+\(H = e\)), it suffices to verify that this equivalence transforms \(Z\) into the object \(X\) of \(E\) (which is trivial) in order to
+deduce the sought equivalence of categories
+\[
+E'_{/Z} \xrightarrow{\ \sim\ } E_{/X} .
+\]
+We leave to the reader the task of verifying that the composite of the latter with the localization functor
+\[
+E' = (B_G)_{/(X,G)} \to E'_{/Z}
+\]
+is the functor "forgetting the actions of \(G\)". One thus sees that the cartesian diagram above gives, by
+passage to the induced topoi, a diagram, commutative up to canonical isomorphism (5.6), of morphisms
+of topoi :
+\[
+(5.8.3.2) \qquad
+\xymatrix{
+(B_G)_{/E_G} \approx E \ar[d]_-{j} &amp; (B_G)_{/Z} \approx E'_{/Z} \approx E_{/X} \ar[l]_-{i} \ar[d]^-{j'} \\
+B_G &amp; (B_G)_{/(X,G)} = E' \ar[l]^-{f}
+}
+\]
+where the inverse image functors associated with the vertical arrows \(j\), \(j'\) are the functors "forgetting the
+actions of \(G\)", and where the inverse image functor \(i^*\) is identified with the localization functor \(E \to E_{/X}\). This
+diagram is moreover "2-cartesian" in the sense of 5.11 below.</p>
+<h4 id="IV.5.8.4">5.8.4.</h4>
+<p>We leave to the reader the task of extending the preceding reflections to the case of a pro-group
+\(\underline{G} = (G_i)\), in the particular case where \(H\) is defined as the "kernel" of \(\underline{G} \to G_{i_o}\). (In the case of
+profinite groups, this means that one restricts to the subgroups \(H\) of \(G\) that are <u>open</u>, i.e. closed and
+of <u>finite index</u>.)</p>
+<div class="thm thm-remark exercise" id="IV.5.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(G\) a Group of \(E\), \(B_G\) the classifying topos of \(G\) (2.4),
+\[
+\pi : B_G \to E
+\]
+the morphism of topoi deduced from the homomorphism of \(G\) into the unit Group \(e\) of \(E\) (taking into account that
+\(B_e \approx E\)).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let
+\[
+E_G = G_s
+\]
+be the object of \(B_G\) whose underlying \(E\)-object is \(G\), the actions of \(G\) being defined by left
+translation. Consider \(\pi^*(G)\) as a Group of \(B_G\) (it is the Group \(G\) of \(E\) with the trivial
+actions of \(G\) on it). Show that the morphism of \(E\)
+\[
+G_s \times G \to G_s
+\]
+defined by the right translations of \(G\) on \(G_s\) is compatible with the actions of \(G\) on \(G_s\) and on
+\(G = \pi^*(G)\), and defines a morphism of \(B_G\)
+\[
+E_G \times \pi^*(G) \to E_G .
+\]
+Show that this morphism makes \(E_G\) an object of \(B_G\) with a right action of the \(B_G\)-Group
+\(\pi^*(G)\), and that the latter makes \(E_G\) a <u>torsor</u> under \(\pi^*(G)\) (i.e. the final object of \(B_G\) can be
+covered by objects \(X_i\) such that for every \(i\), the restriction of \(E_G\) to \(X_i\) is isomorphic to the trivial
+operator bundle \((\pi^*(G)_{X_i})_d\)).</p></li>
+  <li><span class="item-label">b)</span> <p>Let
+\[
+q : E' \to E
+\]
+be a topos over \(E\). For every topos \(B\) over \(E\), define the category \(\underline{\mathrm{Homtop}}_E(E',B)\) of morphisms of
+topoi from \(E'\) to \(B\) compatible with the structural morphisms \(E' \to E\) and \(B \to E\) up to a given isomorphism.
+Taking \(B = B_G\), define by the formula \(f \mapsto f^*(E_G)\) an equivalence of categories
+\[
+\underline{\mathrm{Homtop}}_E(E',B_G) \to \underline{\mathrm{Tors}}(E,q^*(G)) ,
+\]
+where the second member denotes the category of (right) \(q^*(G)\)-torsors on \(E\).</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(H\) be a sub-Group of \(G\), so that \(\pi^*(H)\) is a sub-Group of
+\(p^*(G)\), and hence acts on \(E_G\) by restriction of the operator Group, whence a quotient object
+\[
+X = E_G/\pi^*(H) ,
+\]
+which is none other than the object \(G/H\) equipped with the usual left action of \(G\). Let \(e_G\) be the final object of \(B_G\)
+(i.e. the final object \(e_E\) of \(E\) with trivial action - there is no choice - of \(G\)), and consider in \(B_G\)
+the diagram of morphisms
+\[
+\xymatrix{
+&amp; E_G \ar[dl] \ar[dr] &amp; \\
+e_G &amp; &amp; X = E_G/\pi^*(H)
+}
+\]
+whence, by passing to the topoi induced by \(B_G\) on these objects, a diagram of morphisms of topoi,
+commutative up to canonical isomorphism (5.6). Show that this diagram is equivalent to the diagram
+\[
+\xymatrix{
+E = B_e \ar[r] \ar[d] &amp; B_H \ar[dl] \\
+B_G &amp;
+}
+\]
+whose three arrows are the arrows associated by 4.5 with the morphisms of Groups \(e \to H \to G\) of \(E\).
+(Thus, <u>the classifying topos \(B_H\) is interpreted intuitively as a homogeneous space over \(B_G\),
+with group \(\pi^*(G)\), associated with the universal torsor</u> (= principal homogeneous bundle) <u>\(E_G\) on \(B_G\)</u>).</p></li>
+  <li><span class="item-label">d)</span> <p>Take up again example 5.7 in the case where \(X'\) is an étale <u>covering</u>
+(locally trivial, cf. 2.7.4) of \(X\), interpreting it in terms of the considerations of the present exercise.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="IV.5.10">5.10. Inverse images of induced topoi</h3>
+<p>Let
+\[
+f : E' \to E
+\]
+be a morphism of \(\mathcal{U}\)-topoi, \(X\) an object of \(E\), and \(X' = f^*(X)\) its inverse image in \(E\). One will then
+define a diagram of morphisms of topoi
+\[
+(5.10.1) \qquad
+\xymatrix{
+E_{/X} \ar[d]_-{j_X} &amp; E'_{/X'} \ar[l]_-{f_{/X}} \ar[d]^-{j_{X'}} \\
+E &amp; E' \ar[l]^-{f}
+}
+\]
+where \(j_X\) and \(j_{X'}\) are the localization morphisms (5.1), and where \(f_{/X}\) is defined below, a diagram
+that will be commutative up to canonical isomorphism. We shall define here \(f_{/X}\) by means of the inverse
+image functor
+\[
+(5.10.2) \qquad (f_{/X})^* : E_{/X} \to E'_{/X'} ,
+\]
+for which we shall simply take the functor "induced" by \(f^*\), in an obvious sense. Since the
+inclusion functors \(j_{X'!} : E'_{/X'} \to E'\) and \(j_{X!} : E_{/X} \to E\) commute with \(\mathcal{U}\)-inductive limits and
+with fibre products, and since they are conservative, it follows at once that the functor \((f_{/X})^*\) commutes with
+\(\mathcal{U}\)-inductive limits and with fibre products just like the functor \(f^*\) that induces it ; since moreover
+\((f_{/X})^*\) evidently transforms the final object \(X\) into the final object \(X'\), it is left exact, hence is associated with
+a morphism of topoi
+\[
+(5.10.3) \qquad f_{/X} : E'_{/X'} \to E_{/X} ,
+\]
+defined up to unique isomorphism (3.1.1). On the other hand, the diagram deduced from (5.10.1) by passage to the
+inverse image functors is commutative (up to canonical isomorphism) by construction and thanks to the fact
+that \(f^*\) commutes with the products \(X \times Y\), hence (5.10.1) itself is commutative, up to a unique isomorphism
+inducing the canonical isomorphism on the inverse image functors of the two composites
+\(f \circ j_{X'}\), and \(j_X \circ f_{/X}\) (3.2.1).</p>
+<h4 id="IV.5.10.4">5.10.4.</h4>
+<p>When \(f : E' \to E\) is associated with a continuous map \(Y' \to Y\) of topological spaces
+(4.1), so that \(X\) is identified with an étale space over \(Y\), and \(X'\) with the fibre product \(X \times_Y Y'\),
+then, identifying the induced topoi \(\mathrm{Top}(Y)_{/X}\) and \(\mathrm{Top}(Y')_{/X'}\) with \(\mathrm{Top}(X)\) and \(\mathrm{Top}(X')\) respectively
+(5.7), one notes that the morphism \(f_{/X}\) one has just constructed is (up to unique isomorphism) the
+morphism \(\mathrm{Top}(X') \to \mathrm{Top}(X)\) deduced from the canonical continuous map \(X' \to X\). One can therefore say, in the
+light of this example, that the topos \(E'_{/X'}\) plays the role of a fibre product of \(E_{/X}\) and of \(E'\) over \(E\). This
+intuition is made precise by means of the following result :</p>
+<div class="thm thm-plain proposition" id="IV.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body"><p>The notation being that of 5.10, the diagram (5.10.1), equipped with
+the compatibility isomorphism \(\alpha : f \circ j_{X'} \xrightarrow{\ \sim\ } j_X \circ f_{/X}\), is "2-cartesian" ; in a
+precise way, for every \(\mathcal{U}\)-topos \(F\), if one associates to every morphism of topoi \(g : F \to E'_{/X'}\) the triple
+\((f_{/X} \circ g, j_{X'} \circ g, \alpha * g) = (g_1, g_2, \beta)\), where \(g_1 : F \to E_{/X}\) and \(g_2 : F \to E'\) are
+morphisms of topoi, and \(\beta : j_X \circ g_1 \xrightarrow{\ \sim\ } f \circ g_2\) is an isomorphism of morphisms of topoi
+of \(F\) into \(E\), one finds an equivalence of categories of \(\underline{\mathrm{Homtop}}(F,E'_{/X'})\) with the category
+\(\underline{\mathrm{Homtop}}(F,E_{/X}) \times^{2}_{\underline{\mathrm{Homtop}}(F,E)} \underline{\mathrm{Homtop}}(F,E')\) of all the triples \((g_1, g_2, \beta)\) as
+above.</p></div>
+</div>
+<p>(NB. One has put a 2 above the sign of the cartesian product to recall that it is not an
+ordinary fibre product of categories, but a "2-fibre product", in the sense made explicit in the statement.)</p>
+<p>To prove 5.11, one makes the morphisms of topoi explicit by means of the associated inverse image
+functors. We shall need for this some auxiliary results, given in 5.11.1 to 5.12 below.</p>
+<h4 id="IV.5.11.1">5.11.1.</h4>
+<p>Consider in a general way the situation where one is given two categories \(E\), \(E'\), an object \(X\)
+of \(E\) that one supposes squarable, i.e. such that the functor
+\[
+j : A \mapsto A \times X : E \to E_{/X}
+\]
+
+is defined, finally a left exact functor
+\[
+(*) \qquad \varphi : E_{/X} \to E' .
+\]
+Since \(E_{/X}\) has a final object, namely \((X,\mathrm{id}_X) = X\), so also does \(E'\), which admits the final object
+\[
+e' \xrightarrow{\ \sim\ } \varphi(X) .
+\]
+Supposing the final object \(e'\) of \(E'\) chosen, one is going to associate to every \(\varphi\) as above a pair
+\[
+(**) \qquad (\psi , u) , \quad \text{with } \psi = \varphi \circ j : E \to E', \text{ and } u \in \mathrm{Hom}(e',\psi(X)) .
+\]
+To define \(u\), one notes that
+\[
+\psi(X) = X \times X
+\]
+has a canonical section \(\delta_X\) over the final object \(X\) of \(E_{/X}\), namely the diagonal section, and one defines
+\[
+u = \varphi(\delta_X) : \varphi(X) = e' \to \varphi(X \times X) = \psi(X) .
+\]
+I claim that knowledge of the pair (**) allows one to reconstitute the functor \(\varphi\) of (*) up to unique
+isomorphism. For this, for every object
+\[
+p : X' \to X
+\]
+of \(E_{/X}\), consider the following cartesian diagram of \(E_{/X}\) :
+\[
+\xymatrix{
+X' \ar[r] \ar[d] &amp; j(X') = X' \times X \ar[d]^-{j(p)} \\
+X \ar[r]_-{\delta_X} &amp; j(X) = X \times X
+}
+\]
+where the first horizontal arrow is the graph morphism \(\Gamma_p = (\mathrm{id}_X, p)\). Applying the left exact
+functor \(\varphi\) to this diagram, and using the definition of \(\psi\) as \(\varphi \circ j\), one finds a cartesian
+diagram
+\[
+\xymatrix{
+\varphi(X',p) \ar[r] \ar[d] &amp; \psi(X') \ar[d]^-{\psi(p)} \\
+e' \ar[r] &amp; \psi(X)
+}
+\]
+in other words one finds a canonical isomorphism
+\[
+(5.11.1.1) \qquad \varphi(X',p) \xrightarrow{\ \sim\ } \psi(X') \times_{\psi(X)} e' .
+\]
+One notes at once that it is functorial in the object \((X',p)\) of \(E_{/X}\), which explains how one reconstitutes
+up to isomorphism the functor \(\varphi : E_{/X} \to E'\) by means of the pair \((\psi,u)\) of (**). Let us note moreover that the
+functor \(\psi\) is left exact ; more generally, \(\psi\) commutes with every type of projective limit with which
+\(\varphi\) commutes, since \(j\) commutes with projective limits.</p>
+<p>Conversely, supposing now that in \(E\) and \(E'\) finite projective limits are
+representable, and starting from a pair
+\[
+(\psi,u) , \quad \psi : E \to E' , \quad u \in \mathrm{Hom}(e',\psi(X)) ,
+\]
+where the functor \(\psi\) is left exact, one defines by the formula (5.11.1.1) a functor \(\varphi : E_{/X} \to E'\). One
+verifies at once that this functor is left exact, more generally, that it commutes with every type of projective
+limit representable in \(E\) with which \(\psi\) commutes. This follows at once from the cartesian diagram
+\[
+\xymatrix{
+\varprojlim_I^E X'_i \ar[d] &amp; \varprojlim_I^{E/X} X'_i \ar[l] \ar[d] \\
+\varprojlim_I^E X &amp; X \ar[l]^-{\delta}
+}
+\]
+relating the projective limits computed in \(E\) or in \(E_{/X}\) (where \(\delta\) denotes the diagonal morphism in the
+projective limit of the constant functor of value \(X\)), by applying the functor \(\psi\) to it, whence a cartesian
+diagram in \(E'\), and by composing the latter with the cartesian square deduced from \(\psi(X) \leftarrow e'\), making
+appear a composite cartesian square that expresses the compatibility of \(\varphi\) with the projective limit envisaged.</p>
+<p>One reconstitutes up to isomorphism the pair \((\psi,u)\) by means of \(\varphi\), by noting that one has a
+canonical isomorphism
+\[
+(5.11.1.2) \qquad \psi(X') = \varphi(j(X')) ,
+\]
+deduced from (5.11.1.1) by replacing \((X',p)\) there by \(j(X') = (X' \times X, \mathrm{pr}_2)\), and noting that
+\(\psi(X' \times X) \xrightarrow{\ \sim\ } \psi(X') \times \psi(X)\). The preceding isomorphism is manifestly functorial in \(X'\),
+i.e. it gives an isomorphism
+\[
+\psi \xrightarrow{\ \sim\ } \varphi \circ j ,
+\]
+and one verifies likewise that by means of this isomorphism, \(u : e' \to \psi(X)\) is identified with \(\varphi(\delta_X)\). One has thus
+obtained the essence of the</p>
+<div class="thm thm-plain lemma" id="IV.5.11.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">5.11.2</span></div>
+  <div class="thm-body"><p>Let \(E\) and \(E'\) be two categories where finite projective limits are
+representable, \(X\) an object of \(E\), \(\underline{\mathrm{Sex}}(E,E')\) the category of left exact functors \(\psi\) from \(E\) to
+\(E'\), and \(\underline{\mathrm{Sex}}(E_{/X},E')\) the analogous category of left exact functors \(\varphi\) from \(E_{/X}\) to \(E'\). One
+then has an equivalence between the category \(\underline{\mathrm{Sex}}(E_{/X},E')\) and the category \(\underline{\mathrm{Sex}}(E,E')_{/\Gamma}\) of pairs
+\((\psi,u)\), with \(\psi \in \operatorname{ob} \underline{\mathrm{Sex}}(E,E')\) and \(u : e' \to \psi(X)\) (where \(e'\) is the final object of \(E'\)), whose definition is
+made explicit in 5.11.1, together with that of a quasi-inverse functor. If \(\varphi\) and \((\psi,u)\) correspond to each other, then
+\(\varphi\) commutes with a determined type of projective limits if and only if this is the case for \(\psi\). If in \(E\) and
+\(E'\) the base change functors commute with a determined type of inductive limits, then in order for \(\varphi\)
+to commute with inductive limits of the said type, it is necessary and sufficient that this be the case for \(\psi\).</p></div>
+</div>
+<p>We leave it to the reader to spell out the category structure on \(\underline{\mathrm{Sex}}(E,E')_{/\Gamma}\)
+corresponding to the pairs \((\psi,u)\). Defining the functor \(\Gamma : \underline{\mathrm{Sex}}(E,E') \to (\mathrm{Ens})\) by
+\(\Gamma(\psi) = \mathrm{Hom}(e',\psi(X))\), we can interpret \(u\) in the pair \((\psi,u)\) as an element of \(\Gamma(\psi)\)
+i.e. a homomorphism \(\psi \to \Gamma\) in the category of presheaves on \(\underline{\mathrm{Sex}}(E,E')^\circ\), which justifies the
+notation \({}_{/\Gamma}\) used in the statement of 5.11.1. To prove 5.11.2 it remains, in 5.11.1, to spell out the
+functorial character of the constructions considered for \(\varphi\) resp. for variable \((\psi,u)\), which is essentially
+trivial and left to the reader, and finally to verify the assertion concerning the commutation properties with
+inductive limits, which is likewise trivial using the explicit formulas (5.11.1.1) and (5.11.1.2) relating
+these functors.</p>
+<p>In particular, when \(E\) and \(E'\) are \(\mathcal{U}\)-topoi, and interpreting morphisms
+of topoi by means of the associated inverse image functors, we find:</p>
+<div class="thm thm-plain proposition" id="IV.5.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.12</span></div>
+  <div class="thm-body"><p>Let \(E\) and \(E'\) be two \(\mathcal{U}\)-topoi, \(X\) an object of \(E\), and consider on
+\(\underline{\mathrm{Homtop}}(E',E)\) the contravariant functor
+\[
+\gamma : f \mapsto \Gamma(E',f^*(X)) = \mathrm{Hom}(e',f^*(X)) : \underline{\mathrm{Homtop}}(E',E)^\circ \to (\mathrm{Ens}) .
+\]
+We then have an equivalence of categories
+\[
+(5.12.1) \qquad \underline{\mathrm{Homtop}}(E',E_{/X}) \xrightarrow{\ \sim\ } \underline{\mathrm{Homtop}}(E',E)_{/\gamma} ,
+\]
+where the right-hand side is the full subcategory of \(\widehat{\underline{\mathrm{Homtop}}}(E',E)_{/\gamma}\) formed by the pairs
+\((f, u)\), with \(f \in \underline{\mathrm{Homtop}}(E',E)\) and \(u \in \gamma(f)\) i.e. \(u \in \Gamma(E',f^*(X))\). This functor is obtained by associating
+to every morphism of topoi \(h : E' \to E_{/X}\) the pair \((f,u)\) formed of the composite
+\[
+f = j_X \circ h : E' \to E_{/X} \to E ,
+\]
+and of the morphism
+\[
+u : e' = h^*(X,\mathrm{id}_X) \to f^*(X) = h^*(j_X^*(X)) = h^*(X \times X)
+\]
+deduced from the diagonal morphism \(\delta_X : X \to X \times X\) by applying \(h^*\) to it.</p></div>
+</div>
+<h4 id="IV.5.12.2">5.12.2.</h4>
+<p>Using 5.12, the proof of 5.11 becomes more or less evident, and reduces
+essentially to the following (which will stand in for a "formal" proof that would not be more instructive):
+giving a morphism of topoi \(g : F \to E'_{/X'}\) "amounts to the same thing" as giving a morphism of
+topoi \(g_2 : F \to E'\) together with a section \(u\) of \(g_2^*(X')\); now \(g_2^*(X') = g_2^*(f^*(X)) = (fg_2)^*(X)\), so
+giving \(u\) is also equivalent to giving a lifting of the morphism of topoi \(fg_2 : F \to E\) to a
+morphism of topoi \(g_1 : F \to E_{/X}\). This indeed expresses that giving a morphism of topoi
+\(g : F \to E'_{/X'}\) amounts essentially to giving a triple \((g_1,g_2,\alpha)\) as in 5.11.</p>
+<div class="thm thm-remark remark" id="IV.5.13">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">5.13</span></div>
+  <div class="thm-body"><p>We shall see (§ 15) that for every diagram
+\[
+\xymatrix{
+E_1 \ar[d] &amp; \\
+E &amp; E_2 \ar[l]
+}
+\]
+of topoi, there exists a 2-fibre product in the sense of the 2-category \((\mathcal{V}\text{-}\mathcal{U}\text{-Top})\) of \(\mathcal{U}\)-topoi \(\in \mathcal{V}\) (not
+depending, up to equivalence, on the choice of a universe \(\mathcal{V}\) such that \(\mathcal{U} \in \mathcal{V}\)). For other natural
+examples, besides 5.11, of "fibre products of topoi", see the last chapter of GIRAUD's book [3].</p></div>
+</div>
+<div class="thm thm-remark exercise" id="IV.5.14">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">5.14</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(F\), \(G\) be two topoi over a topos \(E\). Define the category
+\(\underline{\mathrm{Homtop}}_E(F,G)\) of pairs \((f,\alpha)\), where \(f : F \to G\) is a morphism of topoi and
+\(\alpha : p \xrightarrow{\ \sim\ } q \circ f\) is an isomorphism of morphisms of topoi from \(E\) to \(G\) (\(p : F \to E\) and
+\(q : G \to E\) being the structural morphisms of topoi). Define pairing functors
+\[
+\underline{\mathrm{Homtop}}_E(F,G) \times \underline{\mathrm{Homtop}}_E(G,H) \to \underline{\mathrm{Homtop}}_E(F,H) ,
+\]
+and associativity isomorphisms.</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(X\) and \(Y\) be two objects of a topos \(E\). Define a natural functor from the
+discrete category defined by the set \(\mathrm{Hom}(X,Y)\), into the category \(\underline{\mathrm{Homtop}}_E(E_{/X},E_{/Y})\).
+Compatibility with compositions of morphisms in \(E\) and with the pairings considered in a).</p></li>
+  <li><span class="item-label">c)</span> <p>Prove that the functor considered in b) is an equivalence of categories. In
+particular, an object \(X\) of a topos \(E\) is recovered up to unique isomorphism once one knows, "up to
+\(E\)-equivalence", the induced topos \(E_{/X}\) as a topos <u>over \(E\)</u>.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn13"><p>(∗) For a commutation property of \(j_{X!}\) with change of topos, cf. XVII 5.1.2. </p> <a class="backref" href="#IV-fn13ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-6.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

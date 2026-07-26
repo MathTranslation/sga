@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>1 · Dualité de Poincaré — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 1, Dualité de Poincaré. Soit X un variété topologique orientée, purement de dimension N, et supposons que X admette un recouvrement ouvert fini \mathscr{U}=(U_i)_{1\leqslant i\leqslant K}, tel que les intersections non…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/I-s7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/I-s7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/I-s7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/I-s7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1 · Dualité de Poincaré — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 1, Dualité de Poincaré. Soit X un variété topologique orientée, purement de dimension N, et supposons que X admette un recouvrement ouvert fini \mathscr{U}=(U_i)_{1\leqslant i\leqslant K}, tel que les intersections non…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/I-s7.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"1 · Dualité de Poincaré — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/I-s7.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 1</nav>
+<main>
+<h2 id="I-s7">Dualité de Poincaré</h2>
+<h3 id="I:6-1">6.1 Introduction</h3>
+<p>Soit \(X\) un variété topologique orientée, purement de dimension \(N\), et 
+supposons que \(X\) admette un recouvrement ouvert fini 
+\(\mathscr{U}=(U_i)_{1\leqslant i\leqslant K}\), tel que les intersections non vides 
+d'ouverts \(U_i\) soient homéomorphes à des boules. Pour une telle variété, 
+le théorème de dualité de Poincaré peut se présenter ainsi:</p>
+<ol class="enumerate">
+<li><p>La cohomologie de \(X\) est la cohomologie de Čech correspondant au 
+    revêtement \(\mathscr{U}\). C'est la cohomologie du complexe</p>
+<div class="equation" id="I:eq:6-1">
+\[
+\tag{1}
+      0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}^{A_0} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}^{A_1} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \cdots
+\]
+</div>
+<p>où \(A_k=\{(i_0,\dotsc,i_k) : i_0&lt;\cdots&lt;i_k\text{ et } U_{i_0}\cap \cdots \cap U_{i_k} \ne \varnothing\}\).</p></li>
+<li><p>Pour \(a\in A_k\), \(a=(i_0,\dotsc,i_k)\), soit 
+      \(U_a=U_{i_1}\cap \cdots \cap U_{i_k}\) et soit \(j_a\) l'inclusion de \(U_a\) 
+      dans \(X\). Le faisceau constant \(\mathbb{Z}\) sur \(X\) admet la résolution (à 
+      gauche)</p>
+<div class="equation" id="I:eq:6-2">
+\[
+\tag{2}
+      \xymatrix{
+        \cdots \ar[r]
+          &amp; \displaystyle\bigoplus_{a\in A_1} j_{a!}\mathbb{Z} \ar[r] 
+          &amp; \displaystyle\bigoplus_{a\in A_0} j_{a!} \mathbb{Z} \ar[r] \ar[d] 
+          &amp; 0 \\
+        &amp; &amp; \mathbb{Z} .
+      }
+\]
+</div>
+<p>La cohomologie à support compact \(\underline{\operatorname{H}}_c^\bullet(X,j_{a!}\mathbb{Z})\) n'est autre 
+      que la cohomologie à support propre de la boule (orientée) \(U_a\):</p>
+<div class="displaymath" id="disp-I-s7-1">
+\[
+\underline{\operatorname{H}}_c^i(X,j_{a!}\mathbb{Z}) = \begin{cases}
+                                  0   &amp; \text{si } i\ne N \\
+                                  \mathbb{Z} &amp; \text{si } i = N
+                                \end{cases}
+\]
+</div></li>
+</ol>
+<p>La suite spectrale d'hypercohomologie, pour le complexe (<a class="ref" href="#I:eq:6-2">2</a>), et la 
+cohomologie à support propre, affirme donc que \(\underline{\operatorname{H}}_c^i(X)\) est le 
+\((i-N)\)-ième groupe de cohomologie d'un complexe</p>
+<div class="equation" id="I:eq:6-3">
+\[
+\tag{3}
+  \cdots \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}^{A_1} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}^{A_0} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0 \text{.}
+\]
+</div>
+<p>Ce complexe est le dual du complexe (<a class="ref" href="#I:eq:6-1">1</a>), d'où la dualité de 
+Poincare.</p>
+<p>Les points essentiels de cette construction sont</p>
+<ol class="enumerate">
+<li><p>l'existence d'une théorie de cohomologie à support propre:</p></li>
+<li><p>le fait que tout point \(x\) d'une varété \(X\) purement de dimension 
+    \(N\) a un système fondamental de voisinages ouverts \(U\) pour laquels</p>
+<div class="equation" id="I:eq:6-4">
+\[
+\tag{4}
+      \underline{\operatorname{H}}_c^i(U) = \begin{cases}
+                    0   &amp; \text{pour } i\ne N \text{,} \\
+                    \mathbb{Z} &amp; \text{pour } i=N \text{.}
+                  \end{cases}
+\]
+</div></li>
+</ol>
+<p>La dualité de Poincaré en cohomologie étale peut se construire sur ce 
+modèle. Pour \(X\) lisse purement de dimension \(N\) sur \(k\) algébriquement clos, 
+\(n\) inversible sur \(X\) et \(x\) un point fermé de \(X\), le point clef est de 
+calculer la limite projective, étendue aux voisinages étales \(U\) de \(x\)</p>
+<div class="equation" id="I:eq:6-5">
+\[
+\tag{5}
+  \varprojlim \underline{\operatorname{H}}_c^i(U,\mathbb{Z}/n) 
+    = \begin{cases}
+        0     &amp; \text{si } i\ne 2N \\
+        \mathbb{Z}/n &amp; \text{si } i=2N \text{.}
+      \end{cases}
+\]
+</div>
+<p>De même que pour les variétés topologiques il faut d'abord traiter 
+directement le cas d'une boule ouverte (voire simplement celui de l'intervalle 
+\((0,1)\)), ici il faut d'abord traiter directement le cas des courbes 
+(<a class="ref" href="#I:6-2">6.2</a>). Le théorème d'acyclicité locale des morphismes lisses 
+permet ensuite de ramener (<a class="ref" href="#I:eq:6-5">5</a>) à ce cas particulier (<a class="ref" href="#I:6-3">6.3</a>).</p>
+<p>Les isomorphismes (<a class="ref" href="#I:eq:6-4">4</a>) et (<a class="ref" href="#I:eq:6-5">5</a>) ne sont pas canoniques: 
+ils dépendent du choix d'une <em>orientation</em> de \(X\). Pour \(n\) inversible 
+sur un schéma \(X\), \(\boldsymbol{\mu}_n\) est un faisceau de \(\mathbb{Z}/n\)-modules libres de rang 
+un. On note \(\mathbb{Z}/n(N)\) sa puissance tensorielle \(N\)-ième (\(N\in\mathbb{Z}\)). La 
+forme intrinsèque de la duixième ligne de (<a class="ref" href="#I:eq:6-5">5</a>) est</p>
+<div class="equation" id="I:eq:6-5&#x27;">
+\[
+\tag{6}
+  \varprojlim \underline{\operatorname{H}}_c^{2N} \left(U,\mathbb{Z}/n(N)\right) = \mathbb{Z}/n \text{,}
+\]
+</div>
+<p>et \(\mathbb{Z}/n(N)\) s'appelle le <em>faisceau d'orientation</em> de \(X\); le faisceau 
+\(\mathbb{Z}/n(N)\) étant constant, isomorphe à \(\mathbb{Z}/n\), on peut le faire sortir 
+du signe \(N\) et écrire plutôt</p>
+<div class="equation" id="I:eq:6-5&#x27;&#x27;">
+\[
+\tag{7}
+  \varprojlim \underline{\operatorname{H}}_c^{2N} (U,\mathbb{Z}/n) = \mathbb{Z}/n(-N) \text{,}
+\]
+</div>
+<p>et la dualité de Poincaré prendra la forme d'une dualité parfaite, à 
+valeurs dans \(\mathbb{Z}/n(-N)\), entre \(\underline{\operatorname{H}}^i(X,\mathbb{Z}/n)\) et \(\underline{\operatorname{H}}_c^{2N-i}(X,\mathbb{Z}/n)\).</p>
+<h3 id="I:6-2">6.2 Le cas des courbes</h3>
+<h3 id="I:6-2-1">6.2.1 </h3>
+<p>Soient \(\overline{X}\) une courbe projective et lisse sur \(k\) algébriquement clos, et 
+\(n\) inversible sur \(\overline{X}\). La preuve de (<a class="ref" href="#I:3-3-5">3.3.5</a>) fournit, pour 
+\(\overline{X}\) connexe, un isomorphisme canonique</p>
+<div class="displaymath" id="disp-I-s7-2">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^2(\overline{X},\boldsymbol{\mu}_n) = \operatorname{Pic}(\overline{X})/n\operatorname{Pic}(\overline{X}) \ar[r]^-{\deg}_-{\sim}
+    &amp; \mathbb{Z}/n
+}
+\]
+</div>
+<p>Soient \(D\) un diviseur réduit de \(\overline{X}\) et \(X=\overline{X}\setminus D\)</p>
+<div class="displaymath" id="disp-I-s7-3">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r]^-j 
+    &amp; \overline{X} 
+    &amp; D . \ar@{_{(}-&gt;}[l]_-i}
+\]
+</div>
+<p>La suite exacte \(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_! \boldsymbol{\mu}_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \boldsymbol{\mu}_n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_* \boldsymbol{\mu}_n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) et le fait que 
+\(\underline{\operatorname{H}}^i(\overline{X},i_*\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^i(D,\boldsymbol{\mu}_n)=0\) pour \(i&gt;0\) fournissent un 
+isomorphisme</p>
+<div class="displaymath" id="disp-I-s7-4">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^2(\overline{X},j_! \boldsymbol{\mu}_n) \ar[r]^-\sim 
+    &amp; \underline{\operatorname{H}}^2(\overline{X},\boldsymbol{\mu}_n) \ar[r]^-\sim 
+    &amp; \mathbb{Z}/n .
+}
+\]
+</div>
+<p>Pour \(\overline{X}\) disconnexe, on a de même</p>
+<div class="displaymath" id="disp-I-s7-5">
+\[
+\underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) = (\mathbb{Z}/n)^{\pi_0(X)}
+\]
+</div>
+<p>et on définit le <em>morphisme trace</em> comme la somme</p>
+<div class="displaymath" id="disp-I-s7-6">
+\[
+\xymatrix{
+  \operatorname{tr} : \underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) \simeq (\mathbb{Z}/n)^{\pi_0(X)} \ar[r]^-\Sigma
+    &amp; \mathbb{Z}/n.
+}
+\]
+</div>
+<div class="thm thm-plain theorem" id="I:6-2-2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">6.2.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:6-2-2"></span>
+La forme \(\operatorname{tr}(a\smallsmile b)\) identifie chacun des deux groupes \(\underline{\operatorname{H}}^i(X,\mathbb{Z}/n)\) 
+et \(\underline{\operatorname{H}}_c^{2-i}(X,\boldsymbol{\mu}_n)\) au dual (à valeurs dans \(\mathbb{Z}/n\)) de l'autre.</p></div>
+</div>
+<p><em>Preuve transcendante.</em> Si \(\overline{X}\) est une courbe projective et lisse sur 
+un trait \(S\), et que \(j:X\hookrightarrow \overline{X}\) est l'inclusion du 
+complémentaire d'un diviseur \(D\) étale sur \(S\)&lt; les cohomologies (resp. 
+les cohomologies à support propre) des fibres géométriques spéciales et 
+génériques de \(X/S\) sont “les mêmes,” i.e. les fibres de faisceaux 
+localement constants sur \(S\). Ceci se déduit des faits analogues pour 
+\(\overline{X}\) et \(D\), via la suite exacte \(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_! \mathbb{Z}/n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathbb{Z}/n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} {\mathbb{Z}/n}_D\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) 
+(pour la cohomologie à supports propres) et les formules \(j_*\mathbb{Z}/n = \mathbb{Z}/n\), 
+\(\mathsf{R}^1 j_* \mathbb{Z}/n \simeq {\mathbb{Z}/n}_D(-1)\), \(\mathsf{R}^i j_*\mathbb{Z}/n = 0\) (\(i\geqslant 2\)) 
+(pour la cohomologie ordinaire) (<a class="ref" href="#I:5-3-4">5.3.4</a>).</p>
+<p>Ce principe de spécialisation ramène (<a class="ref" href="#I:6-2-2">6.2.2</a>) au cas où \(k\) est de 
+charactéristique \(0\). Par (<a class="ref" href="#I:5-3-3">5.3.3</a>), ce cas se ramène à celui où 
+\(k=\mathbb{C}\). Enfin, pour \(k=\mathbb{C}\), les groupes \(\underline{\operatorname{H}}^\bullet(X,\mathbb{Z}/n)\) et 
+\(\underline{\operatorname{H}}_c^\bullet(X,\boldsymbol{\mu}_n)\) coïncident avec les groupes de même nom, calculés 
+pour l'espace topologique classique \(X_{\textnormal{cl}}\) et, via 
+l'isomorphisme \(\mathbb{Z}/n\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \boldsymbol{\mu}_n: x\mapsto \exp\left(\frac{2\pi i x}{n}\right)\), 
+le morphisme trace s'identifie à “intégration sur la classe fondamentale,” 
+de sorte que (<a class="ref" href="#I:6-2-2">6.2.2</a>) résulte de la dualité de Poincaré pour 
+\(X_{\textnormal{cl}}\).</p>
+<h3 id="I:6-2-3">6.2.3 Preuve algébrique</h3>
+<p>Pour une preuve très économique, voir (V, §<a class="ref" href="#V:2">2</a>).</p>
+<p>En voici une autre, liée à l'autodualité de la jacobienne.</p>
+<p>Reprenons les notations de (<a class="ref" href="#I:6-2-1">6.2.1</a>). On peut supposer – et on suppose – 
+que \(X\) est connexe. Les cas \(i=0\) et \(i=2\) étant triviaux, on suppose aussi 
+que \(i=1\). Définissons \(_D\mathbb{G}_m\) par la suite exacte 
+\(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} _D\mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_*\mathbb{G}_m\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) (sections de \(\mathbb{G}_m\) congrues à 
+\(1\mod D\)). Le groupe \(\underline{\operatorname{H}}^1(\overline{X}, _D\mathbb{G}_m)\) classifie les faisceaux 
+inversibles sur \(\overline{X}\) trivialisés sur \(D\). C'est le groupe des points de 
+\(\operatorname{Pic}_D(\overline{X})\), une extension de \(\mathbb{Z}\) (le degré) par le groupe des points 
+d'une jacobienne généralisée de Rosenlicht (correspondant su conducteur 
+\(1\) en chaque point de \(D\)) \(\operatorname{Pic}_D^0(\overline{X})\), elle-même extension de la 
+variété abélienne \(\operatorname{Pic}^0(\overline{X})\) par le tore 
+\(\mathbb{G}_m^D/(\mathbb{G}_m \text{ diagonal})\).</p>
+<ol class="enumerate">
+<li><p>La suite exacte 
+    \(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_!\boldsymbol{\mu}_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} _D\mathbb{G}_m \xrightarrow{n} _D\mathbb{G}_m\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) fournit un 
+    isomorphisme</p>
+<div class="equation" id="I:eq:6-2-3-1">
+\[
+\tag{6.2.3.1}
+      \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) = \operatorname{Pic}_D^0(\overline{X})_n \text{.}
+\]
+</div></li>
+<li><p>L'application qui à \(x\in X(k)\) associe la classe du faisceau 
+    inversible \(\mathscr{O}(x)\) sur \(\overline{X}\), trivialisé par \(1\) sur \(D\), provient 
+    d'un morphisme</p>
+<div class="displaymath" id="disp-I-s7-7">
+\[
+f:X \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}_D(\overline{X}) \text{.}
+\]
+</div></li>
+</ol>
+<p>Pour la suite, on fixe un point base \(0\) et on pose \(f_0(x)=f(x)-f(0)\). Pour 
+tout homomorphisme \(v:\operatorname{Pic}_D^0(\overline{X})_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n\), soit 
+\(\overline{v}\in \underline{\operatorname{H}}^1\left(\operatorname{Pic}_D^0(\overline{X}),\mathbb{Z}/n\right)\) l'image par \(v\) de la classe 
+dans \(\underline{\operatorname{H}}^1\left(\operatorname{Pic}_D^0(\overline{X}),\operatorname{Pic}_D^0(\overline{X})_n\right)\) du torseur défini 
+par l'extension</p>
+<div class="displaymath" id="disp-I-s7-8">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X})_n \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r]^-n 
+    &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<p>La théorie du corps de classes géométrique (telle qu'exposée dans 
+Serre <span class="cite">[<a class="cite-src" id="se59-cite-1" href="#se59">33</a>]</span>) montre que l'application \(v\mapsto f_0^*(\overline{v})\):</p>
+<div class="equation" id="I:eq:6-2-3-2">
+\[
+\tag{6.2.3.2}
+  \hom\left(\operatorname{Pic}_D^0(\overline{X})_n,\mathbb{Z}/n\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)
+\]
+</div>
+<p>est un isomorphisme. Pour déduire (<a class="ref" href="#I:6-2-2">6.2.2</a>) de (<a class="ref" href="#I:eq:6-2-3-1">6.2.3.1</a>) et 
+(<a class="ref" href="#I:eq:6-2-3-2">6.2.3.2</a>), il reste à savoir que</p>
+<div class="equation" id="I:eq:6-2-3-3">
+\[
+\tag{6.2.2.3}
+  \operatorname{tr}\left(u \smallsmile f_0^*(\overline{v})\right) = -v(u) \text{.}
+\]
+</div>
+<h3 id="I:6-3">6.3 Le cas général</h3>
+<p>Soient \(X\) un variété algébrique lisse et purement de dimension \(N\), sur 
+\(k\) algébriquement clos. Pour énoncer le théorème de dualité de 
+Poincaré, il faut tout d'abord définir le morphisme trace</p>
+<div class="displaymath" id="disp-I-s7-9">
+\[
+\operatorname{tr} : \underline{\operatorname{H}}_c^{2N}\left(X,\mathbb{Z}/n(N)\right) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n\text{.}
+\]
+</div>
+<p>La définition est un dévissage pénible à partir dur cas des courbes 
+<span class="cite">[<a class="cite-src" id="sga4-cite-8" href="#sga4">2</a>]</span>. On a alors</p>
+<div class="thm thm-plain theorem" id="I:6-3-1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">6.3.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:6-3-1"></span>
+La forme \(\operatorname{tr}(a\smallsmile b)\) identifie chacun des groupes 
+\(\underline{\operatorname{H}}_c^i\left(X,\mathbb{Z}/n(N)\right)\) et \(\underline{\operatorname{H}}^{2 N-i}(X,\mathbb{Z}/n)\) au dual de l'autre.</p></div>
+</div>
+<p>Soient \(x\in X\) un point fermé et \(X_x\) le localisé strict de \(X\) en \(x\). 
+Nous posons, pour \(U\) parcourant les voisinages étales de \(x\)</p>
+<div class="equation" id="I:eq:6-3-1-1">
+\[
+\tag{6.3.1.1}
+  \underline{\operatorname{H}}_c^\bullet(X_x,\mathbb{Z}/n) = \varprojlim \underline{\operatorname{H}}_c^\bullet(U,\mathbb{Z}/n) \text{.}
+\]
+</div>
+<p>Il serait préférable de considérer plutôt le pro-objet 
+\(\text{``}\varprojlim\text{''} \underline{\operatorname{H}}_c^\bullet(U,\mathbb{Z}/n)\) mais, les groupes en jeu 
+étant finis, la différence est inessentielle. Comme on a tenté de 
+l'expliquer dans l'introduction, (<a class="ref" href="#I:6-3-1">6.3.1</a>) résulte de ce que</p>
+<div class="equation" id="I:eq:6-3-1-2">
+\[
+\tag{6.3.1.2}
+\begin{aligned}
+  \underline{\operatorname{H}}_c^i(X_x,\mathbb{Z}/n) &amp;= 0 \text{ pour } i\ne 2N \text{ et que } \\
+  \operatorname{tr} : \underline{\operatorname{H}}_c^{2 N}\left(X_x,  \mathbb{Z}/n(N)\right) &amp;\xrightarrow{\sim} \mathbb{Z}/n \text{ est un isomorphisme.} 
+\end{aligned}
+\]
+</div>
+<p>Le cas où \(N=0\) est trivial. Si \(N&gt;0\), soit \(Y_y\) le localisé strict en un 
+point fermé d'un schéma \(Y\) lisse purement de dimension \(N-1\), et soit 
+\(f:X_x\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y_y\) un morphisme essentiellement lisse (de dimension relative un). 
+La démonstration utilise la suite spectrale de Leray en cohomologie à 
+support propre pour \(f\), pour se ramener au cas des courbes. Les “cohomologie 
+à support propre” considérées étant définies comme des limites 
+(<a class="ref" href="#I:eq:6-3-1-1">6.3.1.1</a>), l'existence d'une telle suite spectrale pose divers 
+problèmes de passage à la limite, traités avec trop de détailes dans 
+<span class="cite">[<a class="cite-src" id="sga4-cite-9" href="#sga4">2</a>]</span>. Pour tout point géométrique \(z\) de \(Y_y\), on a</p>
+<div class="displaymath" id="disp-I-s7-10">
+\[
+(\mathsf{R}^if_! \mathbb{Z}/n)_z = \underline{\operatorname{H}}_c^i(f^{-1}(z),\mathbb{Z}/n) \text{.}
+\]
+</div>
+<p>La fibre géométrique \(f^{-1}(z)\) est une limite projective de courbes lisses 
+sur un corps algébriquement clos. Elle vérifie la dualité de Poincaré. 
+Sa cohomologie ordinaire est donnée par le théorème d'acyclicité locale 
+pour les morphismes lisses:</p>
+<div class="displaymath" id="disp-I-s7-11">
+\[
+\underline{\operatorname{H}}^i(f^{-1}(z),\mathbb{Z}/n) 
+    = \begin{cases}
+        \mathbb{Z}/n &amp; \text{pour } i=0 \\
+        0     &amp; \text{pour } i&gt;0 \text{.}
+      \end{cases}
+\]
+</div>
+<p>Par dualité, on a</p>
+<div class="displaymath" id="disp-I-s7-12">
+\[
+\underline{\operatorname{H}}_c^i(f^{-1}(z),\mathbb{Z}/n) 
+    = \begin{cases}
+        \mathbb{Z}/n(-1) &amp; \text{pour } i=2 \\
+        0         &amp; \text{pour } i\ne 2 \text{.}
+      \end{cases}
+\]
+</div>
+<p>et la suite spectrale de Leray s'écrit</p>
+<div class="displaymath" id="disp-I-s7-13">
+\[
+\underline{\operatorname{H}}_c^i\left(X_x,\mathbb{Z}/n(N)\right) = \underline{\operatorname{H}}_c^{i-2}\left(Y_y,\mathbb{Z}/n(N-1)\right) \text{.}
+\]
+</div>
+<p>On conclut par récurrence sur \(N\).</p>
+<h3 id="I:6-4">6.4 Variantes et applications</h3>
+<p>On peut construire, en cohomologie étale, un “formalisme de dualité” 
+(\(=\) des foncteurs \(\mathsf{R} f_!\), \(\mathsf{R} f_!\), \(\mathsf{R} f^!\) satisfaisant diverses 
+compatibilités et formules d'adjonction) parallèle à celui qui existe en 
+cohomologie cohérente. Dans ce language, les résultats du paragraphe 
+précédents se transcrivent comme suit: si \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) est lisse et purement 
+de dimension relative \(N\), et que \(S=\operatorname{Spec}(k)\), avec \(k\) algébriquement clos, 
+alors</p>
+<div class="displaymath" id="disp-I-s7-14">
+\[
+\mathsf{R} f^! \mathbb{Z}/n = \mathbb{Z}/n [2N](N) \text{.}
+\]
+</div>
+<p>Ce résultat vaut sans hypothèse sur \(S\). Il admet le</p>
+<div class="thm thm-plain corollary" id="I:6-4-1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.4.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:6-4-1"></span>
+Si \(f\) est lisse et purement de dimension relative \(N\), et que les faisceaux 
+\(\mathsf{R}^i f_! \mathbb{Z}/n\) sont localement constants, alors les faisceaux 
+\(\mathsf{R}^i f_* \mathbb{Z}/n\) sont aussi localement constants, et</p>
+<div class="displaymath" id="disp-I-s7-15">
+\[
+\mathsf{R}^i f_* \mathbb{Z}/n = \underline{\hom}\left(\mathsf{R}^{2 N-i} f_! \mathbb{Z}/n(N),\mathbb{Z}/n\right)\text{.}
+\]
+</div></div>
+</div>
+<p>En particulier, sous les hypothèses du corollaire, les faisceaux 
+\(\mathsf{R}^i f_* \mathbb{Z}/n\) sont constructibles. Partant de là, on peut montrer que, si 
+\(S\) est de type fini sur le spectre d'un corps ou d'un anneau de Dedekind, 
+alors, pour tout morphisme de type fini \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) et tout faisceau 
+constructible \(\mathscr{F}\) sur \(X\), les faisceaux \(\mathsf{R}^i f_* \mathscr{F}\) sont constructibles 
+(VII, <a class="ref" href="#VII:1-1">1.1</a>).</p>
+<nav class="pager"><span><a href="I_5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="II.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#I-s7">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

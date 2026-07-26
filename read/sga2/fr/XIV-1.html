@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIV · Profondeur cohomologique et homotopique — SGA 2</title>
+<meta name="description" content="SGA 2 — Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et globaux, Exposé XIV, Profondeur cohomologique et homotopique. Fixons les notations suivantes. Soient X un schéma 1 , Y une partie fermée de X, U l&#x27;ouvert…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga2/fr/XIV-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga2/fr/XIV-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga2/en/XIV-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga2/fr/XIV-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIV · Profondeur cohomologique et homotopique — SGA 2">
+<meta property="og:description" content="SGA 2 — Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et globaux, Exposé XIV, Profondeur cohomologique et homotopique. Fixons les notations suivantes. Soient X un schéma 1 , Y une partie fermée de X, U l&#x27;ouvert…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga2/fr/XIV-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIV · Profondeur cohomologique et homotopique — SGA 2","url":"https://grothendiecksga.com/read/sga2/fr/XIV-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 2 — Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et globaux","url":"https://grothendiecksga.com/read/sga2/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 2</a> › Exposé XIV</nav>
+<main>
+<h2 id="XIV.1">1 Profondeur cohomologique et homotopique</h2>
+<h3 id="XIV.1.0">1.0 </h3>
+<p>Fixons les notations suivantes. Soient \(X\) un schéma<a class="footnote-ref" id="fn-XIV-1-1ref" href="#fn-XIV-1-1"><sup>1</sup></a>, \(Y\) une partie fermée de \(X\), \(U\) l'ouvert complémentaire et \(i:Y=X-U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) l'immersion canonique. Soient \(\underline{\Gamma}_Y\) le foncteur qui, à un faisceau abélien sur \(X\), fait correspondre le « faisceau des sections à support dans \(Y\) », c'est-à-dire \(\underline{\Gamma}_Y=i_*i^!\) (cf. SGA 4 IV 3.8 et VIII 6.6) et \(\Gamma_Y\) le foncteur \(\Gamma\cdot \underline{\Gamma}_Y\) (où \(\Gamma\) est le foncteur « sections globales »). Considérons la catégorie dérivée \(D^+(X)\) et le foncteur dérivé \(\operatorname{R}\underline{\Gamma}_Y\) (resp. \(\operatorname{R}\Gamma_Y\)) de \(\underline{\Gamma}_Y\) (resp. de \(\Gamma_Y\)) (cf. <span class="cite">[<a class="cite-src" id="XIV.3-cite-1" href="#XIV.3">3</a>]</span>). Étant donné un complexe de faisceaux abéliens \(F\) sur \(X\), à degrés bornés inférieurement, on peut le considérer comme un élément de \(D^+(X)\); nous noterons alors \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)\) le \(p\)-ième faisceau de cohomologie de \(\operatorname{R}\underline{\Gamma}_Y(F)\) et \(\operatorname{H}_Y^p(X, F)\) le \(p\)-ième groupe de cohomologie de \(\operatorname{R}\Gamma_Y(F)\). Les résultats de (SGA 4 V 4.3 et 4.4) s'étendent trivialement à \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)\) et \(\operatorname{H}_Y^p(X, F)\).</p>
+<div class="thm thm-plain proposition" id="XIV.1.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.1"></span>
+Soient \(X\) un schéma, \(Y\) une partie fermée de \(X\), \(U\) l'ouvert complémentaire et \(i:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) l'immersion canonique. Désignons par \(F\), soit un faisceau d'ensembles sur \(X\), soit un faisceau en groupes sur \(X\), soit un complexe de faisceaux abéliens sur \(X\), à degrés bornés inférieurement. Fixons les notations suivantes: si \(X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est un morphisme, \(U'\) et \(F'\) désignent les images inverses de \(U\) et \(F\) sur \(X'\); par ailleurs, si \(\overline{y}\) est un point géométrique de \(X\), \(\overline{X}\) désigne le localisé strict de \(X\) en \(\overline{y}\) et \(\overline{U}\) et \(\overline{F}\) les images inverses de \(U\) et \(F\) dans \(\overline{X}\).</p>
+<p>\(1^\circ)\) Soient \(F\) un faisceau d'ensembles sur \(X\) et \(n\) un entier \(\leqslant 2\); alors les conditions suivantes sont équivalentes:</p>
+<p><span class="upshape">(i)</span> Le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-1">
+\[
+F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_*i^*F
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), bijectif si \(n\geqslant 2\).</p>
+<p><span class="upshape">(ii)</span> Pour tout schéma \(X'\) étale au-dessus de \(X\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-2">
+\[
+\operatorname{H}^0(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(U', F')
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), bijectif si \(n\geqslant 2\).</p>
+<p>Supposons de plus l'ouvert \(U\) rétrocompact dans \(X\); alors les conditions précédentes sont équivalentes à la suivante:</p>
+<p><span class="upshape">(iii)</span> Pour tout point géométrique \(\overline{y}\) de \(Y\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-3">
+\[
+\operatorname{H}^0(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(\overline{U}, \overline{F})
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), et bijectif si \(n\geqslant 2\).</p>
+<p>\(2^\circ)\) Soient \(F\) un faisceau en groupes sur \(X\) et \(n\) un entier \(\leqslant 3\); alors les conditions suivantes sont équivalentes:</p>
+<p><span class="upshape">(i)</span> Le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-4">
+\[
+F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_*i^*F
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), bijectif si \(n\geqslant 2\), et si \(n\geqslant 3\), en plus des conditions précédentes, le faisceau d'ensemble pointés \(\operatorname{R}^1i_*(i^*F)\) est nul.</p>
+<p><span class="upshape">(ii)</span> Pour tout schéma \(X'\) étale au-dessus de \(X\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-5">
+\[
+\operatorname{H}^0(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(U', F')
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), bijectif si \(n\geqslant 2\), et de plus le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-6">
+\[
+\operatorname{H}^1(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(U', F')
+\]
+</div>
+<p>est injectif si \(n\geqslant 2\), bijectif si \(n\geqslant 3\).</p>
+<p><span class="upshape">(ii bis)</span> Identique à <span class="upshape">(ii)</span>, sauf dans le cas \(n=2\) où l'on suppose seulement \(\operatorname{H}^0(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(U', F')\) bijectif.</p>
+<p>Supposons de plus \(U\) rétrocompact dans \(X\); alors les conditions précédentes sont aussi équivalentes à la suivante:</p>
+<p><span class="upshape">(iii)</span> Pour tout point géométrique \(\overline{y}\) de \(Y\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-7">
+\[
+\operatorname{H}^0(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(\overline{U}, \overline{F})
+\]
+</div>
+<p>est injectif si \(n\geqslant 1\), bijectif si \(n\geqslant 2\); enfin si \(n\geqslant 3\), en plus des conditions précédentes, \(\operatorname{H}^1(\overline{U}, \overline{F})\) est nul.</p>
+<p>\(3^\circ)\) Soit \(F\) un complexe de faisceaux abéliens, à degrés bornés inférieurement et \(n\) un entier; alors les conditions suivantes sont équivalentes:</p>
+<p><span class="upshape">(i)</span> On a \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)=0\) pour \(p&lt;n\) (cf. 1.0).</p>
+<p><span class="upshape">(ii)</span> Pour tout schéma \(X'\) étale au-dessus de \(X\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-8">
+\[
+\operatorname{H}^p(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^p(U', F')
+\]
+</div>
+<p>est bijectif pour \(p&lt;n-1\), injectif pour \(p=n-1\).</p>
+<p>Supposons \(U\) rétrocompact dans \(X\), alors les conditions qui précédent sont aussi équivalentes à la suivante:</p>
+<p><span class="upshape">(iii)</span> Pour tout point géométrique \(\overline{y}\) de \(Y\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-9">
+\[
+\operatorname{H}^p(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^p(\overline{U}, \overline{F})
+\]
+</div>
+<p>est bijectif pour \(p&lt;n-1\), injectif pour \(p=n-1\).</p>
+<p>Dans le cas où \(F\) est un faisceau abélien et \(n\geqslant 2\), les conditions <span class="upshape">(i)</span> et <span class="upshape">(ii)</span> sont aussi équivalentes à la suivante:</p>
+<p><span class="upshape">(ii bis)</span> Pour tout schéma \(X'\) étale au-dessus de \(X\), le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-10">
+\[
+\operatorname{H}^p(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^p(U', F')
+\]
+</div>
+<p>est bijectif pour \(p&lt;n-1\).</p></div>
+</div>
+<div class="proof" id="proof-XIV-1-11">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>\(1^\circ)\) Il est clair que <span class="upshape">(i)</span> \(\mathchoice{\Longleftrightarrow}{\Leftrightarrow}{\Leftrightarrow}{\Leftrightarrow}\)  <span class="upshape">(ii)</span>.
+Montrons que, si \(U\) est rétrocompact dans \(X\), <span class="upshape">(i)</span> \(\mathchoice{\Longleftrightarrow}{\Leftrightarrow}{\Leftrightarrow}{\Leftrightarrow}\) 
+<span class="upshape">(iii)</span>. En effet, <span class="upshape">(i)</span> équivaut à dire que, pour
+tout point géométrique \(\overline{y}\) de \(X\), le morphisme
+\(F_{\overline{y}}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (i_*i^*F)_{\overline{y}}\) est injectif si \(n\leqslant 1\) et
+bijectif si \(n\leqslant 2\) (SGA 4 VIII 3.6). Comme ce morphisme est de
+toutes façons bijectif lorsque \(\overline{y}\) est un point
+géométrique de \(U\), on peut se borner aux points géométriques
+\(\overline{y}\) de \(Y\). Or il résulte du fait que \(i\) est quasi-compact
+et de (SGA 4 VIII 5.3) que le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-12">
+\[
+F_{\overline{y}}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (i_*i^*F)_{\overline{y}}
+\]
+</div>
+<p>s'identifie canoniquement au morphisme</p>
+<div class="displaymath" id="disp-XIV-1-13">
+\[
+\operatorname{H}^0(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(\overline{U}, \overline{F}),
+\]
+</div>
+<p>d'où l'équivalence de <span class="upshape">(i)</span> et <span class="upshape">(iii)</span>.</p>
+<p>\(2^\circ)\) <span class="upshape">(i)</span> \(\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\)  <span class="upshape">(ii)</span>. Les assertions sur le \(\operatorname{H}^0\) résultent de \(1^\circ)\). Soit alors \(i'\) l'immersion canonique de \(U'\) dans \(X'\); les assertions sur le \(\operatorname{H}^1\) résultent de la suite exacte (SGA 4 XII 3.2)</p>
+<div class="displaymath" id="disp-XIV-1-14">
+\[
+0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(X', i'_*i'^*F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(U', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(X', \operatorname{R}^1i'_*(i'^*F')).
+\]
+</div>
+<p>(ii bis) \(\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\)  <span class="upshape">(i)</span>. D'après \(1^\circ)\), il suffit de montrer que, pour \(n\geqslant 3\), on a \(\operatorname{R}^1i_*(i^*F)=0\). Or \(\operatorname{R}^1i_*(i^*F)\) est le faisceau associé au préfaisceau \(X'\mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} \operatorname{H}^1(U', F')\), c'est-à-dire, par hypothèse, le faisceau associé au préfaisceau \(X'\mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} \operatorname{H}^1(X', F')\), lequel est nul.</p>
+<p><span class="upshape">(i)</span> \(\mathchoice{\Longleftrightarrow}{\Leftrightarrow}{\Leftrightarrow}{\Leftrightarrow}\)  <span class="upshape">(iii)</span>. Tenant compte de \(1^\circ)\), la seule chose qui reste à voir est que la relation \(\operatorname{R}^1i_*(i^*F)=0\) équivaut au fait que \(\operatorname{H}^1(\overline{U}, \overline{F})=0\) pour tout point géométrique \(\overline{y}\) de \(Y\). Comme \(\operatorname{R}^1i_*(i^*F))\) est nul hors de \(Y\), il revient au même de dire que \(\operatorname{R}^1i_*(i^*F)=0\) ou que \((\operatorname{R}^1i_*(i^*F))_{\overline{y}}=0\) pour tout point géométrique \(\overline{y}\) de \(Y\). Il suffit alors de noter que, \(i\) étant quasi-compact, on a \((\operatorname{R}^1i_*(i^*F))_{\overline{y}}=\operatorname{H}^1(\overline{U}, \overline{F})\) (SGA 4 VIII 5.3).</p>
+<p>\(3^\circ)\) <span class="upshape">(i)</span> \(\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\)  <span class="upshape">(ii)</span>. Soit \(X'\) un schéma étale au-dessus de \(X\); on a la suite exacte (SGA 4 V 4.5)</p>
+<div class="equation" id="eq:XIV.1.1.*">
+\[
+\tag{*} {\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^p_{Y'}(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} H^p(X', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} H^p(U', F')\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}};
+\]
+</div>
+<p>donc <span class="upshape">(ii)</span> équivaut à \(H^p_{Y'}(X', F')=0\) pour \(p&lt;n\) et pour tout schéma \(X'\) étale au-dessus de \(X\). Considérons alors la suite spectrale</p>
+<div class="displaymath" id="disp-XIV-1-15">
+\[
+\operatorname{E}_2^{pq}=\operatorname{H}^p(X', {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^q(F))\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow} \operatorname{H}_{Y'}^*(X', F');
+\]
+</div>
+<p>par hypothèse, \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^q(F)=0\) pour \(q&lt;n\), d'où \(\operatorname{E}_2^{pq}=0\) pour \(p+q&lt;n\) et par suite \(\operatorname{H}_{Y'}^p(X', F')=0\) pour \(p&lt;n\).</p>
+<p><span class="upshape">(ii)</span> \(\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\)  <span class="upshape">(i)</span>. Le faisceau \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)\) est associé au préfaisceau \(X'\mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} \operatorname{H}_{Y'}^p(X', F')\); comme on a déjà remarqué que <span class="upshape">(ii)</span> équivaut à la relation \(\operatorname{H}_{Y'}^p(X', F')=0\) pour \(p&lt;n\) et pour tout schéma \(X'\) étale au-dessus de \(X\), on a bien \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)=0\) pour \(p&lt;n\).</p>
+<p><span class="upshape">(i)</span> \(\mathchoice{\Longleftrightarrow}{\Leftrightarrow}{\Leftrightarrow}{\Leftrightarrow}\)  <span class="upshape">(iii)</span>. Les faisceaux \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)\) sont concentrés sur \(Y\); par suite il revient au même de dire que \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)=0\) ou de dire que, pour tout point géométrique \(\overline{y}\) de \(Y\), la fibre \(({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F))_{\overline{y}}\) est nulle. Or, \(i\) étant quasi-compact, on déduit de (SGA 4 VIII 5.2) que l'on a \(({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F))_{\overline{y}}={\mathop{\underline{\mathrm{H}}}\nolimits}_{\overline{Y}}^p(\overline{X}, \overline{F})\). L'équivalence de <span class="upshape">(i)</span> et <span class="upshape">(iii)</span> en résulte, compte tenu de l'analogue sur \(\overline{X}\) de la suite exacte (<a class="eqref" href="#eq:XIV.1.1.*">*</a>).</p>
+<p>(ii bis) \(\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\)  <span class="upshape">(ii)</span> dans le cas où \(F\) est un faisceau abélien. La seule chose qui reste à montrer est que \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F)=0\). Or, pour \(n&gt;2\), le faisceau \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F)\) est associé au préfaisceau \(X'\mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} \operatorname{H}^{n-2}(U', F')=\operatorname{H}^{n-2}(X', F')\) donc est bien nul. Le cas \(n=2\) résulte du fait que \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^1(F)\) est le conoyau du morphisme \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_*i^*F\).</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<div class="thm thm-remark definition" id="XIV.1.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.2"></span>
+Les notations sont celles de <a class="ref" href="#XIV.1.1">1.1</a>. On dit que \(F\) est de \(Y\)-profondeur étale \(\geqslant n\) et on écrit</p>
+<div class="displaymath" id="disp-XIV-1-16">
+\[
+\operatorname{prof}_Y(F)\geqslant n
+\]
+</div>
+<p>si \(F\) satisfait aux conditions équivalentes <span class="upshape">(i)</span> et <span class="upshape">(ii)</span> de <a class="ref" href="#XIV.1.1">1.1</a>. Si \(F\) est un complexe de faisceaux abéliens, on appelle \(Y\)-profondeur étale de \(F\) la borne supérieure des \(n\) pour lesquels \(\operatorname{prof}_Y(F)\geqslant n\); on utilisera la même notation si \(F\) est un faisceau d'ensembles resp. de groupes non nécessairement commutatifs (de sorte qu'on a alors \(0\leqslant \operatorname{prof}_Y(F)\leqslant 2\) resp. \(0\leqslant \operatorname{prof}_Y(F)\leqslant 3\), lorsque le contexte ne permet pas de confusion sur celle des trois variantes envisagées ici qu'on utilise).</p>
+<p>Si \(\mathbf{L}\) est un ensemble de nombres premiers, on dit que \(X\) est de \(Y\)-profondeur étale pour \(\mathbf{L} \geqslant n\) et on écrit</p>
+<div class="displaymath" id="disp-XIV-1-17">
+\[
+\operatorname{prof}_Y^{\mathbf{L}}(X)\geqslant n
+\]
+</div>
+<p>si, pour tout faisceau constant de la forme \(\mathbf{Z}/\ell\mathbf{Z}\) avec \(\ell\in \mathbf{L}\), on a \(\operatorname{prof}_Y(\mathbf{Z}/\ell\mathbf{Z})\geqslant n\). On définit de façon évidente la \(Y\)-profondeur étale pour \(\mathbf{L}\) de \(X\). Si \(\mathbf{L}=\mathbf{P}\), ensemble de tous les nombres premiers, et s'il n'y a pas de risque de confusion avec la notation de <span class="upshape">(EGA IV 5.7.1)</span> (relative au cas où \(F=\mathscr{O}_X\)), on omet \(\mathbf{L}\) dans la notation; sinon on écrit \(\operatorname{prof} {\textup{ét}}(X)\).</p>
+<p>Enfin on dit que \(X\) est de \(Y\)-profondeur homotopique pour \(\mathbf{L} \geqslant 3\) et on écrit</p>
+<div class="displaymath" id="disp-XIV-1-18">
+\[
+\operatorname{prof} \operatorname{hop}_Y^{\mathbf{L}}(X)\geqslant 3
+\]
+</div>
+<p>si, pour tout faisceau de \(\mathbf{L}\)-groupes constant fini \(F\) sur \(X\), on a \(\operatorname{prof}_Y(F)\geqslant 3\). Si \(\mathbf{L}=\mathbf{P}\), on omet \(\mathbf{L}\) dans la notation.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XIV.1.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.3"></span>
+Sous les conditions de <a class="ref" href="#XIV.1.1">1.1</a>, si \(\operatorname{prof}_Y(F)\geqslant n\), alors, pour tout fermé \(Z\) de \(Y\), on a</p>
+<div class="displaymath" id="disp-XIV-1-19">
+\[
+\operatorname{prof}_Z(F)\geqslant n.
+\]
+</div></div>
+</div>
+<p>Faisons par exemple le raisonnement dans le cas où \(F\) est un complexe de faisceaux abéliens à degrés bornés inférieurement. On utilise <a class="ref" href="#XIV.1.1">1.1</a> \(3^\circ)\) <span class="upshape">(ii)</span>. Soit \(V=X-Z\) et considérons, pour tout entier \(p\), la suite de morphismes</p>
+<div class="displaymath" id="disp-XIV-1-20">
+\[
+\operatorname{H}^p(X, F)\xrightarrow{f} \operatorname{H}^p(V, F)\xrightarrow{g} \operatorname{H}^p(U, F).
+\]
+</div>
+<p>Par hypothèse \(g\) et \(f\circ g\) sont bijectifs pour \(p&lt;n-1\) et injectifs pour \(p=n-1\); il en est donc de même de \(f\). Comme le raisonnement est valable quand on remplace \(X\) par un schéma \(X'\) étale au-dessus de \(X\), ceci démontre <a class="ref" href="#XIV.1.3">1.3</a>.</p>
+<div class="thm thm-plain corollaire" id="XIV.1.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.4"></span> Les notations sont celles de <a class="ref" href="#XIV.1.1">1.1</a> \(2^\circ)\). Si \(X'\) est un schéma sur \(X\), notons \(\Phi'\) le foncteur qui fait correspondre à un revêtement étale de \(X'\) sa restriction à \(U'\), et \(\Phi'_{F'}\), le foncteur qui fait correspondre à un torseur<a class="footnote-ref" id="fn-XIV-1-2ref" href="#fn-XIV-1-2"><sup>2</sup></a> sous \(F'\) sa restriction à \(U'\). Alors les conditions suivantes sont équivalentes:</p>
+<p><span class="upshape">(i)</span> On a \(\operatorname{prof}_Y(F)\geqslant 1\) (resp. \(\operatorname{prof}_Y(F)\geqslant 2\), resp. \(\operatorname{prof}_Y(F)\geqslant 3\)).</p>
+<p><span class="upshape">(ii)</span> Pour tout schéma \(X'\) étale au-dessus de \(X\), le foncteur \(\Phi'_{F'}\) est fidèle (resp. pleinement fidèle, resp. une équivalence de catégories).</p>
+<p>En particulier, pour que l'on ait \(\operatorname{prof}_Y({X})\geqslant 1\) (resp. \(\operatorname{prof}_Y({X})\geqslant 2\), resp. \(\operatorname{prof} \operatorname{hop}_Y(X)\geqslant 3\)), il faut et il suffit que le foncteur \(\Phi'\) soit fidèle (resp. pleinement fidèle, resp. une équivalence de catégories).</p></div>
+</div>
+<p>Cela résulte en effet de <a class="ref" href="#XIV.1.1">1.1</a> \(2^\circ)\) <span class="upshape">(ii)</span>, compte tenu de l'interprétation de \(\operatorname{H}^1(X', F')\) comme l'ensemble des classes (mod. isomorphismes) de torseurs sous \(F'\) (SGA 4 VII 2), et des revêtements étales \(Z\) de degré \(n\) d'un schéma comme associés à des revêtements principaux galoisiens de groupe le groupe symétrique \(\mathfrak{S}_n\), à \(Z\) étant associé le revêtement \(\underline{\mathrm{Isom}}_X(Z_0, Z)\), où \(Z_0\) est le revêtement trivial de \(X\) de degré \(n\).</p>
+<div class="thm thm-plain corollaire" id="XIV.1.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.5"></span> Sous les conditions de <a class="ref" href="#XIV.1.1">1.1</a> \(3^\circ)\), supposons que l'on ait \(\operatorname{prof}_Y(F)\geqslant n\); alors on a</p>
+<div class="displaymath" id="disp-XIV-1-21">
+\[
+\operatorname{H}_Y^n(X, F)\simeq \operatorname{H}^0(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^n(F)).
+\]
+</div></div>
+</div>
+<p>Le corollaire résulte de la suite spectrale</p>
+<div class="displaymath" id="disp-XIV-1-22">
+\[
+\operatorname{E}_2^{pq}=H^p(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^q(F))\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow} H_Y^*(X, F).
+\]
+</div>
+<p>En effet on a par hypothèse \(\operatorname{E}_2^{pq}=0\) pour \(q&lt;n\), d'où il résulte que</p>
+<div class="displaymath" id="disp-XIV-1-23">
+\[
+\operatorname{H}_Y^n(X, F)=\operatorname{E}_2^{0n}=\operatorname{H}^0(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^n(F)).
+\]
+</div>
+<div class="thm thm-remark remarques" id="XIV.1.6">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">1.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.6"></span>
+a) La notion de \(Y\)-profondeur, sous la forme des conditions équivalentes <span class="upshape">(i)</span> et <span class="upshape">(ii)</span> de <a class="ref" href="#XIV.1.1">1.1</a>, a un sens pour n'importe quel site. Dans le cas particulier où \(X\) est un schéma localement noethérien, muni de la topologie de Zariski, et \(F\) un faisceau de \(\mathscr{O}_X\)-modules cohérents, on trouve la notion usuelle de \(Y\)-profondeur comme borne inférieure des profondeurs aux points de \(Y\) (<a class="ref" href="#III">III</a>).</p>
+<p>b) Pour \(n\leqslant 2\), la notion de \(Y\)-profondeur étale de \(X\) est indépendante de \(\mathbf{L}\). Pour \(n=1\), elle signifie simplement que \(U\) est dense dans \(X\). En effet cette condition est nécessaire pour que l'on ait \(\operatorname{prof}_Y(F)\geqslant 1\), et elle est aussi suffisante car on peut supposer \(X\) réduit, cas dans lequel la condition \(U\) dense dans \(X\) se conserve par changement de base étale <span class="upshape">(EGA IV 11.10.5) <span class="upshape">(ii)</span> b))</span>. Si \(U\) est rétrocompact dans \(X\), la relation \(\operatorname{prof}_Y(X)\geqslant 1\) équivaut aussi à dire \(Y\) ne contient aucun point maximal de \(X\) (EGA I 6.6.5). Pour \(n=2\) et \(U\) rétrocompact dans \(X\), la condition \(\operatorname{prof}_Y(X)\geqslant 2\) équivaut au fait que, pour tout point géométrique \(\overline{y}\) de \(Y\), \(\overline{U}\) est connexe non vide, c'est-à-dire que « \(Y\) ne disconnecte pas \(X\), localement pour la topologie étale ».</p>
+<p>c) Si \(X\) est de \(Y\)-profondeur \(\geqslant n\) pour \(\mathbf{L}\) et \(U\) rétrocompact dans \(X\), alors pour tout faisceau abélien localement constant de \(\mathbf{L}\)-torsion \(F\) sur \(X\), on a \(\operatorname{prof}_Y(X)\geqslant n\). En effet, la propriété \(\operatorname{prof}_Y(F)\geqslant n\) étant locale pour la topologie étale, on peut supposer \(F\) constant; alors \(F\) est limite inductive filtrante de faisceaux sommes finies de faisceaux de la forme \(\mathbf{Z}/p^m\mathbf{Z}\), où \(m\) est un entier \(&gt;0\) et \(p\in \mathbf{L}\). En utilisant <a class="ref" href="#XIV.1.1">1.1</a> <span class="upshape">(iii)</span> et <span class="upshape">(SGA 4 VII 3.3)</span>, on voit que l'on peut se ramener au cas où \(F=\mathbf{Z}/p^m\mathbf{Z}\), puis, par récurrence sur \(m\), au cas où \(F=\mathbf{Z}/p\mathbf{Z}\) pour lequel l'assertion résulte de la définition.</p>
+<p>d) D'après <a class="ref" href="#XIV.1.4">1.4</a>, si l'on a \(\operatorname{prof}_Y(X)\geqslant 3\), le couple \((X, Y)\) est <i>pur</i> au sens de <a class="ref" href="#X">X</a> <a class="ref" href="#X.3.1">3.1</a>. En fait les couples purs que l'on rencontre dans la pratique (cf. <a class="ref" href="#X">X</a> <a class="ref" href="#X.3.4">3.4</a>) satisfont à la condition plus forte de profondeur homotopique \(\geqslant 3\), et cette notion peut donc se substituer avantageusement à celle de couple pur.</p>
+<p>e) Soient \(F\) un complexe de faisceaux abéliens et \(T(F)\) le complexe obtenu en appliquant à \(F\) le foncteur translation (<span class="cite">[<a class="cite-src" id="XIV.3-cite-2" href="#XIV.3">3</a>]</span>); alors on a évidemment:</p>
+<div class="displaymath" id="disp-XIV-1-24">
+\[
+\operatorname{prof}_Y(T(F))=\operatorname{prof}_Y(F)-1.
+\]
+</div>
+<p>f) Signalons que les travaux récents d'Artin-Mazur (<span class="cite">[<a class="cite-src" id="XIV.1-cite-1" href="#XIV.1">1</a>]</span>) permettent de définir la notion de profondeur homotopique \(\geqslant n\), quel que soit l'entier \(n\) (pas seulement si \(n\geqslant 3\)).</p>
+<p>g) Sous les conditions de <a class="ref" href="#XIV.1.1">1.1</a> 3), pour que l'on ait \(\operatorname{prof}_Y(F)=\infty\), il faut et il suffit que l'on ait \(F\overset{\sim}{\longrightarrow} Ri_*(i^*F)\) dans \(D^+(X)\). En effet, les \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^p(F)\) sont les faisceaux de cohomologie du cône (= mapping cylinder) du morphisme canonique \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Ri_*i^*(F)\).</p></div>
+</div>
+<div class="thm thm-remark definition" id="XIV.1.7">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.7"></span>
+Soient \(X\) un schéma, \(x\) un point de \(X\), \(\overline{x}\) un point géométrique au-dessus de \(x\) et \(\overline{X}\) le localisé strict de \(X\) en \(\overline{x}\). Comme précédemment \(F\) désigne, soit un faisceau d'ensembles sur \(X\), soit un faisceau en groupes sur \(X\), soit un complexe de faisceaux abéliens sur \(X\) à degrés bornés inférieurement, \(\overline{F}\) son image inverse sur \(\overline{X}\) et \(\mathbf{L}\) un ensemble de nombres premiers. On dit que \(F\) est de <em>profondeur étale \(\geqslant n\) au point \(x\)</em> (resp. que la <em>profondeur étale pour \(\mathbf{L}\) de \(X\) en \(x\) est \(\geqslant n\)</em>, resp. que la <em>profondeur homotopique pour \(\mathbf{L}\) de \(X\) en \(x\) est \(\geqslant 3\)</em>) et l'on écrit \(\operatorname{prof}_x(F)\geqslant n\) (resp. \(\operatorname{prof}_x^{\mathbf{L}}(X)\geqslant n\), resp. \(\operatorname{prof} \operatorname{hop}_x^{\mathbf{L}}(X)\geqslant 3\)) si l'on a \(\operatorname{prof}_{\overline{x}}(\overline{F})&gt;n\) (resp. \(\operatorname{prof}_{\overline{x}}^{\mathbf{L}}(\overline{X})&gt; n\), resp. \(\operatorname{prof} \operatorname{hop}_{\overline{x}}^{\mathbf{L}}(\overline{X})\geqslant 3\)). On définit de façon évidente l'entier \(\operatorname{prof}_x^{\mathbf{L}}(X)\) et, si \(F\) est un complexe de faisceaux abéliens, l'entier \(\operatorname{prof}_x(F)\). Si \(\mathbf{L}\) est l'ensemble de tous les nombres premiers, on omet \(\mathbf{L}\) dans la notation \(\operatorname{prof}_x^{\mathbf{L}}(X)\), sauf s'il y a un risque de confusion avec la notation de <span class="upshape">(EGA IV 5.7.1)</span>, auquel cas on écrit \(\operatorname{prof} {\textup{ét}}_x(X)\).</p></div>
+</div>
+<p>On a alors la <i>caractérisation ponctuelle</i> suivante de la profondeur:</p>
+<div class="thm thm-plain theoreme" id="XIV.1.8">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.8"></span> Soient \(X\) un schéma, \(Y\) une partie fermée de \(X\) telle que l'ouvert \(U=X-Y\) soit rétrocompact dans \(X\). Si \(F\) est, soit un faisceau d'ensembles sur \(X\), soit un faisceau en groupes sur \(X\), soit un complexe de faisceaux abéliens sur \(X\) à degrés bornés inférieurement, alors on a</p>
+<div class="displaymath" id="disp-XIV-1-25">
+\[
+\operatorname{prof}_Y(F)=\inf_{y\in Y} \operatorname{prof}_y(F).
+\]
+</div></div>
+</div>
+<h3 id="XIV.1.8.1">1.8.1 </h3>
+<p>Montrons d'abord que, pour tout point \(y\) de \(Y\), on a l'inégalité \(\operatorname{prof}_y(F)\geqslant \operatorname{prof}_Y(F)\). Soient en effet \(\overline{y}\) un point géométrique au-dessus de \(y\), \(\overline{X}\) le localisé strict de \(X\) en \(\overline{y}\), \(\overline{F}\) et \(\overline{Y}\) les images inverses de \(F\) et \(Y\) sur \(\overline{X}\). On a d'après <a class="ref" href="#XIV.1.7">1.7</a> et <a class="ref" href="#XIV.1.3">1.3</a></p>
+<div class="displaymath" id="disp-XIV-1-26">
+\[
+\operatorname{prof}_y(F)=\operatorname{prof}_{\overline{y}}(\overline{F})\geqslant \operatorname{prof}_{\overline{Y}}(\overline{F})\geqslant \operatorname{prof}_Y(F),
+\]
+</div>
+<p>la dernière inégalité utilisant l'hypothèse « \(U\) rétrocompact », via les conditions <span class="upshape">(iii)</span> dans <a class="ref" href="#XIV.1.1">1.1</a> et la transitivité dans la formation des localisés stricts.</p>
+<h3 id="XIV.1.8.2">1.8.2 </h3>
+<p>Inversement supposons que, pour tout point \(y\) de \(Y\), on ait \(\operatorname{prof}_y(Y)\geqslant n\) (\(n\) entier) et montrons que l'on a alors \(\operatorname{prof}_Y(F)\geqslant n\).</p>
+<p>Rappelons d'abord les résultats bien connus suivant <span class="upshape">(SGA 4 VIII)</span>:</p>
+<div class="thm thm-plain subsublemme" id="XIV.1.8.2.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.8.2.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.8.2.1"></span>
+Soient \(X\) un schéma, \(F\) un faisceau d'ensembles sur \(X\) (resp. \(G\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F\) un monomorphisme de faisceaux d'ensembles sur \(X\)). Alors, pour que deux sections \(s\) et \(s'\) de \(F\) coïncident (resp. pour qu'une section \(s\) de \(F\) provienne d'une section de \(G\)), il faut et il suffit qu'il en soit ainsi localement. En particulier, si \(s\) et \(s'\) sont deux sections de \(F\), il existe un plus grand ouvert \(V\) de \(X\) sur lequel elles coïncident (resp. si \(s\) est une section de \(F\) sur \(X\), il existe un plus grand ouvert \(V\) de \(X\) tel que \(s|V\) provienne d'une section de \(G\) sur \(V\)). Cet ouvert est aussi l'ensemble des points \(x\) de \(X\) tels que, désignant par \(\overline{x}\) un point géométrique au-dessus de \(x\), les sections \(s\) et \(s'\) aient même image dans la fibre \(F_{\overline{x}}\) (resp. que l'image de \(s\) dans \(F_{\overline{x}}\) provienne d'un élément de \(G_{\overline{x}}\)).</p></div>
+</div>
+<p>Revenons à la démonstration de <a class="ref" href="#XIV.1.8">1.8</a>.</p>
+<p>\(1^\circ)\) Cas où \(F\) est un faisceau d'ensembles. Si \(n=1\), il suffit de montrer que le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-27">
+\[
+\operatorname{H}^0(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(U, F)
+\]
+</div>
+<p>est injectif, le résultat s'appliquant encore quand on remplace \(X\) par un schéma étale au-dessus de \(X\). Soient \(s\) et \(s'\) deux sections de \(F\) au-dessus de \(X\) qui ont même image dans \(\operatorname{H}^0(U, F)\) et soit \(V\) le plus grand ouvert au-dessus duquel elles sont égales; on a évidemment \(V\supset U\). Supposons \(V\neq X\) et soit \(y\) un point maximal de \(X-V\), \(\overline{y}\) un point géométrique au-dessus de \(y\), \(\overline{X}\) le localisé strict de \(X\) en \(\overline{y}\) et \(\overline{V}\) et \(\overline{F}\) les images inverses de \(V\) et \(F\) sur \(\overline{X}\). D'après le choix de \(y\), on a \(\overline{X}-\overline{y}=\overline{V}\) et par hypothèse, le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-28">
+\[
+\operatorname{H}^0(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(\overline{X}-\overline{y}, \overline{F})=\operatorname{H}^0(\overline{V}, \overline{F})
+\]
+</div>
+<p>est injectif. Il en résulte que \(s\) et \(s'\) coïncident au point \(y\), ce qui est absurde. Si \(n=2\), il suffit de montrer, compte tenu de ce qui précède, que le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-29">
+\[
+\operatorname{H}^0(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(U, F)=\operatorname{H}^0(X, i_*i^*F)
+\]
+</div>
+<p>est surjectif (où \(i\) est l'immersion canonique de \(U\) dans \(X\)). Soient \(s\) une section de \(i_*i^*F\) au-dessus de \(X\) et \(V\) le plus grand ouvert au-dessus duquel elle provient d'une section de \(F\). Supposons \(V\neq X\) et soit \(y\) un point maximal de \(X-V\); avec les notations précédentes, il résulte de l'hypothèse que le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-30">
+\[
+\operatorname{H}^0(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(\overline{X}-\overline{y}, \overline{F})=\operatorname{H}^0(\overline{V}, \overline{F})
+\]
+</div>
+<p>est bijectif; par suite \(s|\overline{V}\) se prolonge au point \(\overline{y}\), ce qui est absurde et achève la démonstration dans le cas \(1^\circ)\).</p>
+<p>\(2^\circ)\) Cas où \(F\) est un faisceau en groupes. Compte tenu de \(1^\circ)\), la seule chose qui reste à montrer est que, dans le cas \(n=3\), le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-31">
+\[
+\operatorname{H}^1(X, F)=\operatorname{H}^1(X, i_*i^*F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(U, F)
+\]
+</div>
+<p>est bijectif. On sait déjà qu'il est injectif grâce à \(1^\circ)\) et à <a class="ref" href="#XIV.1.1">1.1</a> \(2^\circ)\) (ii bis). Pour la surjectivité, on utilise la suite exacte (SGA 4 XII 3.2)</p>
+<div class="displaymath" id="disp-XIV-1-32">
+\[
+0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(X, i_*i^*F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(U, F)\xrightarrow{d}\operatorname{H}^0(X, \operatorname{R}^1i_*(i^*F)).
+\]
+</div>
+<p>Soient \(s\in \operatorname{H}^1(U, F)\) et \(V\supset U\) le plus grand ouvert au-dessus duquel \(d(s)=0\); c'est aussi le plus grand ouvert tel que \(s\) provienne d'un élément de \(\operatorname{H}^1(V, F)\). Supposons \(V\neq X\) et soit \(y\) un point maximal \(X-V\); si \(\overline{X}\) est le localisé strict de \(X\) en un point géométrique \(\overline{y}\) au-dessus de \(y\), on a, avec des notations évidentes, la suite exacte</p>
+<div class="displaymath" id="disp-XIV-1-33">
+\[
+0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(\overline{X}, \overline{i}_*(\overline{i}^*\overline{F}))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(\overline{U}, \overline{F})\xrightarrow{\overline{d}}\operatorname{H}^0(\overline{X}, \operatorname{R}^1\overline{i}_*(\overline{i}^*\overline{F})).
+\]
+</div>
+<p>Comme \(i:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est un quasi-compact, \(\operatorname{R}^1\overline{i}_*(\overline{i}^*\overline{F})\) est l'image inverse de \(\operatorname{R}^1i_*(i^*F)\) par le morphisme \(\overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), d'où \(\operatorname{H}^0(\overline{X}, \operatorname{R}^1\overline{i}_*(\overline{i}^*\overline{F}))=(\operatorname{R}^1i_*(i^*F))_{\overline{y}}\). Par hypothèse et vu que \(y\in Y\), le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-34">
+\[
+\operatorname{H}^1(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^1(\overline{V}, \overline{F})
+\]
+</div>
+<p>est bijectif. L'image \(\overline{s}\) de \(s\) dans \(\operatorname{H}^1(\overline{U}, \overline{F})\), qui se prolonge à \(\overline{V}\) par définition de \(V\), se prolonge donc aussi à \(\overline{X}\); il en résulte que \(\overline{d}(\overline{s})=0\) donc l'image de \(d(s)\) dans la fibre géométrique \((\operatorname{R}^1i_*(i^*F))_{\overline{y}}\) est nulle; mais ceci contredit la définition de \(V\), d'où le cas \(2^\circ)\).</p>
+<p>\(3^\circ)\) Cas où \(F\) est un complexe de faisceaux abéliens, à degrés bornés inférieurement. On raisonne par récurrence sur \(n\). La conclusion est satisfaite pour \(n\) assez petit, puisque \(F\) est à degrés bornés inférieurement. Supposons donc que \(\operatorname{prof}_Y(F)\geqslant n-1\) et montrons que \(\operatorname{prof}_Y(F)\geqslant n\), sachant que, pour tout point \(y\) de \(Y\), on a \(\operatorname{prof}_y(F)\geqslant n\). Il suffit de voir que le morphisme canonique</p>
+<div class="equation" id="eq:XIV.1.8.*">
+\[
+\tag{*} {\operatorname{H}^{n-2}(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-2}(U, F)}
+\]
+</div>
+<p>est surjectif et que</p>
+<div class="equation" id="eq:XIV.1.8.**">
+\[
+\tag{**} {\operatorname{H}^{n-1}(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-1}(U, F)}
+\]
+</div>
+<p>est injectif (le résultat s'appliquant quand on remplace \(X\) par un schéma étale au-dessus de \(X\)).</p>
+<p>a) Surjectivité de (<a class="eqref" href="#eq:XIV.1.8.*">*</a>). La démonstration est analogue à celle de \(2^\circ)\). Compte tenu de <a class="ref" href="#XIV.1.5">1.5</a> et de (SGA 4 V 4.5), on a la suite exacte</p>
+<div class="displaymath" id="disp-XIV-1-35">
+\[
+\operatorname{H}^{n-2}(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-2}(U, F)\xrightarrow{d}\operatorname{H}^{n-1}_Y(X, F)=\operatorname{H}^0(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F)).
+\]
+</div>
+<p>Soit \(s\in \operatorname{H}^{n-2}(U, F)\) et \(V\supset U\) le plus grand ouvert au-dessus duquel \(d(s)=0\), lequel est aussi le plus grand ouvert tel que \(s\) se prolonge à \(\operatorname{H}^{n-2}(V, F)\). Supposons \(V\neq X\) et soient \(y\) un point maximal de \(X-V\) et \(\overline{X}\) le localisé strict de \(X\) en un point géométrique \(\overline{y}\) au-dessus de \(y\). Comme \(i:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est quasi-compact, la formation de \({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F)\) commute au changement de base \(\overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) et l'on a donc (avec des notations évidentes) la suite exacte</p>
+<div class="displaymath" id="disp-XIV-1-36">
+\[
+\operatorname{H}^{n-2}(\overline{X}, \overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-2}(\overline{U}, \overline{F})\xrightarrow{\overline{d}}\operatorname{H}^{n-1}_{\overline{Y}}(\overline{X}, \overline{F})=({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F))_{\overline{y}},
+\]
+</div>
+<p>la dernière égalité résultant de l'hypothèse de rétrocompacité sur \(U\).</p>
+<p>Or on a par hypothèse l'isomorphisme</p>
+<div class="displaymath" id="disp-XIV-1-37">
+\[
+\operatorname{H}^{n-2}(\overline{X}, \overline{F})\overset{\sim}{\longrightarrow} \operatorname{H}^{n-2}(\overline{X}-\overline{y}, \overline{F})=\operatorname{H}^{n-2}(\overline{V}, \overline{F});
+\]
+</div>
+<p>par suite l'image \(\overline{s}\) de \(s\) dans \(\operatorname{H}^{n-2}(\overline{U}, \overline{F})\), qui se prolonge (par définition de \(V\)) à \(\operatorname{H}^{n-2}(\overline{V}, \overline{F})\), se prolonge aussi à \(\operatorname{H}^{n-2}(\overline{X}, \overline{F})\); mais ceci montre que \(\overline{d}(\overline{s})=0\), c'est-à-dire que \(d(s)\) est nulle en \(\overline{y}\), ce qui est absurde.</p>
+<p>b) Injectivité de (<a class="eqref" href="#eq:XIV.1.8.**">**</a>). En utilisant la surjectivité de (<a class="eqref" href="#eq:XIV.1.8.*">*</a>), on obtient la suite exacte</p>
+<div class="displaymath" id="disp-XIV-1-38">
+\[
+0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^0(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-1}(X, F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{H}^{n-1}(U, F)
+\]
+</div>
+<p>et il faut montrer que tout élément \(s\in \operatorname{H}^0(X, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F))\) est nul. Soit \(V\) le plus grand ouvert au-dessus duquel \(s=0\). Supposons que l'on ait \(V\neq X\) et soient \(y\) un point maximal de \(X-V\), \(\overline{X}\) un localisé strict de \(X\) en un point géométrique \(\overline{y}\) au-dessus de \(y\). On a, par hypothèse de récurrence et par <a class="ref" href="#XIV.1.8.1">1.8.1</a>, la relation \(\operatorname{prof}_{\overline{Y}}(\overline{F})\geqslant \operatorname{prof}_Y(F)\geqslant n-1\), d'où le fait que l'application \(e\) du diagramme qui suit est injective:</p>
+<div class="displaymath" id="disp-XIV-1-39">
+\[
+\operatorname{H}^0(\overline{X}, {\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(\overline{F}))= ({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F))_{\overline{y}}\xrightarrow{e} \operatorname{H}^{n-1}(\overline{X}, \overline{F}) \xrightarrow{f} \operatorname{H}^{n-1}(\overline{V}, \overline{F}).
+\]
+</div>
+<p>Il en est de même de \(f\) en vertu de l'hypothèse; l'égalité de gauche résulte de l'hypothèse de rétrocompacité sur \(U\). Soit \(\overline{s}\) l'image de \(s\) dans \(({\mathop{\underline{\mathrm{H}}}\nolimits}_Y^{n-1}(F))_{\overline{y}}\); comme \(s\) s'annule au-dessus de \(V\), on a \(f\cdot e(\overline{s})=0\), d'où \(\overline{s}=0\), ce qui contredit le choix de \(y\) et achève la démonstration.</p>
+<div class="thm thm-remark remarque" id="XIV.1.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.9"></span>
+Un résultat analogue à <a class="ref" href="#XIV.1.8">1.8</a> est sans doute valable dans le cas où l'on remplace le topos étale d'un schéma \(X\) par un « topos localement de type fini  », c'est-à-dire définissable par un site localement de type fini (SGA 4 VI 1.1). Pour le voir, il faut utiliser un résultat de P. Deligne (SGA 4 XVII), affirmant qu'il y a « suffisamment de foncteurs fibres » dans un tel topos.</p></div>
+</div>
+<p>Nous allons déduire de <a class="ref" href="#XIV.1.8">1.8</a> des cas importants où l'on peut déterminer la profondeur étale.</p>
+<p><span class="label-anchor" id="XIV.1.10"></span></p>
+<div class="thm thm-plain enonce" id="XIV.1.10">
+  <div class="thm-head"><span class="thm-name">Théorème 1.10</span></div>
+  <div class="thm-body"><p>[Théorème de semi-pureté cohomologique]
+Désignons par \(X\), soit un schéma lisse sur un corps \(k\), soit un schéma régulier excellent <span class="upshape">(EGA IV 7.8.2)</span> de caractéristique nulle (N.B. si l'on admet la résolution des singularités au sens de <span class="upshape">(SGA 4 XIX)</span>, il suffit de supposer, plus généralement, que \(X\) est un schéma régulier excellent d'égale caractéristique). Soient \(Y\) une partie fermée de \(X\) et \(\mathbf{L}\) l'ensemble des nombres premiers distincts de la caractéristique de \(X\). Alors on a</p>
+<div class="displaymath" id="disp-XIV-1-40">
+\[
+\operatorname{prof}_Y^{\mathbf{L}}(X)=2\operatorname{codim}(Y, X).
+\]
+</div></div>
+</div>
+<div class="proof" id="proof-XIV-1-41">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>Il résulte de <a class="ref" href="#XIV.1.8">1.8</a> que l'on a</p>
+<div class="displaymath" id="disp-XIV-1-42">
+\[
+\operatorname{prof}_Y^{\mathbf{L}}(X)=\inf_{y\in Y} \operatorname{prof}_y(X).
+\]
+</div>
+<p>Comme d'autre part \(\operatorname{codim}(Y, X)=\inf_{y\in Y} \dim \mathscr{O}_{X, y}\), on est ramené à montrer que</p>
+<div class="displaymath" id="disp-XIV-1-43">
+\[
+\operatorname{prof}_y^{\mathbf{L}}(X)=2 \dim \mathscr{O}_{X, y},
+\]
+</div>
+<p>ce qui résulte de (SGA 4 XVI 3.7 et XIX 3.2).</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<div class="thm thm-plain theoreme" id="XIV.1.11">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.11</span> <span class="thm-title">(Théorème de pureté homotopique)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.11"></span>
+Si \(X\) est un schéma localement noethérien qui est régulier (resp. dont les anneaux locaux sont des intersections complètes), \(Y\) une partie fermée de \(X\) telle que \(\operatorname{codim}(Y, X)\geqslant 2\) (resp. \(\operatorname{codim}(Y, X)\geqslant3\)), alors on a</p>
+<div class="displaymath" id="disp-XIV-1-44">
+\[
+\operatorname{prof} \operatorname{hop}_Y(X)\geqslant 3.
+\]
+</div></div>
+</div>
+<p>Il résulte en effet de <a class="ref" href="#XIV.1.8">1.8</a> que l'on a \(\operatorname{prof} \operatorname{hop}_Y(X)=\inf_{y\in Y} \operatorname{prof} \operatorname{hop}_y(X)\). Or les anneaux strictement locaux de \(X\) aux différents points de \(Y\) sont des anneaux réguliers de dimension \(\geqslant 2\) (resp. d'intersection complète et de dimension \(\geqslant 3\)). Il résulte alors du théorème de pureté <a class="ref" href="#X">X</a> <a class="ref" href="#X.3.4">3.4</a> que \(\operatorname{prof} \operatorname{hop}_y(X)\geqslant 3\), ce qui démontre le théorème.</p>
+<div class="thm thm-remark exemple" id="XIV.1.12">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">1.12</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.12"></span>
+Soient \(X\) un schéma localement noethérien, \(Y\) une partie fermée de \(X\) et \(n=1\) ou \(2\). Alors, si l'on a \(\operatorname{prof}_Y(\mathscr{O}_X)\geqslant n\) (\(\operatorname{prof}_Y(\mathscr{O}_X)\) désignant la \(Y\)-profondeur au sens des faisceaux cohérents (cf. 1.6 a)), on a aussi \(\operatorname{prof}_Y(X)\geqslant n\); c'est évident pour \(n=1\) et, pour \(n=2\), cela n'est autre que le théorème de Hartshorne (<a class="ref" href="#III">III</a> <a class="ref" href="#III.1">1</a>). Par contre l'assertion analogue est fausse pour \(n\geqslant 3\). Prenons par exemple un espace affine de dimension \(\geqslant 3\) sur un corps de caractéristique \(\neq 2\) et faisons opérer le groupe \(\mathbf{Z}/2\mathbf{Z}\) par symétrie par rapport à l'origine. Soient \(X\) le quotient et \(Y=\{x\}\) l'image de l'origine dans \(X\). Alors \(\mathscr{O}_{X, x}\) est un anneau de Cohen-Macaulay, donc on a \(\operatorname{prof}_x(\mathscr{O}_X)\geqslant 3\); mais l'espace affine privé de l'origine est un revêtement étale de \(X-\{x\}\) qui ne se prolonge pas en un revêtement étale de \(X\); donc on a d'après <a class="ref" href="#XIV.1.4">1.4</a> \(\operatorname{prof}_Y(X)=2\).</p></div>
+</div>
+<p>Le théorème suivant est l'analogue de (EGA IV 6.3.1):</p>
+<div class="thm thm-plain theoreme" id="XIV.1.13">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.13</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.13"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de schémas, \(Y\) une partie fermée de \(X\), \(Z\) une partie fermée de \(S\), telles que \(f(Y)\subset Z\). On suppose que les anneaux locaux de \(X\) au différents points de \(Y\) sont noethériens et que les ouverts \(X-Y\) et \(S-Z\) sont rétrocompacts dans \(X\) et \(S\) respectivement. Soient \(p\), \(q\), \(r\) des entiers tels que \(p\geqslant -r\), \(q\geqslant 0\), \(\mathbf{L}\) un ensemble de nombres premiers et \(F\) un complexe de faisceaux abéliens de \(\mathbf{L}\)-torsion sur \(S\), tel que les faisceaux de cohomologie \(\operatorname{H}^i(F)\) soient nuls pour \(i&lt;-r\). On suppose que</p>
+<ol class="enumerate-a" type="a">
+<li><p>Le morphisme \(f\) est localement (\(p+q+r-2\))-acyclique pour \(\mathbf{L}\) <span class="upshape">(SGA 4 XV 1.11)</span>.</p></li>
+<li><p>On a</p>
+<div class="displaymath" id="disp-XIV-1-45">
+\[
+\operatorname{prof}_Z(F)\geqslant p.
+\]
+</div></li>
+<li><p>Pour tout point \(s\) de \(Z\), on a</p>
+<div class="displaymath" id="disp-XIV-1-46">
+\[
+\operatorname{prof}_{Y_s}^{\mathbf{L}}(X_s)\geqslant q.
+\]
+</div></li>
+</ol>
+<p>Alors on a</p>
+<div class="displaymath" id="disp-XIV-1-47">
+\[
+\operatorname{prof}_Y(f^*F)\geqslant p+q.
+\]
+</div></div>
+</div>
+<p>Nous aurons besoin du lemme suivant:</p>
+<div class="thm thm-plain sublemme" id="XIV.1.13.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.13.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.13.1"></span>
+Soient \(\mathbf{L}\) un ensemble de nombres premiers, \(n\) et \(r\) des entiers, \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme localement \(n\)-acyclique pour \(\mathbf{L}\). Soient \(F\) un complexe de faisceaux abéliens, à faisceaux de cohomologie de \(\mathbf{L}\)-torsion, tel que \(\operatorname{H}^i(F)=0\) pour \(i&lt;-r\), \(Z\) une partie fermée de \(S\) telle que \(S-Z\) soit rétrocompact dans \(S\) et \(T=f^{-1}(Z)\). Alors le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-48">
+\[
+f^*({\mathop{\underline{\mathrm{H}}}\nolimits}_Z^i(F))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} {\mathop{\underline{\mathrm{H}}}\nolimits}_T^i(f^*F)
+\]
+</div>
+<p>est bijectif pour \(i&lt;n-r+2\) et injectif pour \(i=n-r+2\).</p></div>
+</div>
+<p>Posons \(U=S-Z\) et \(V=X-T\), de sorte que l'on a le carré cartésien</p>
+<div class="displaymath" id="disp-XIV-1-49">
+\[
+\xymatrix{
+V \ar[r]^-g\ar[d]_k&amp; U\ar[d]^j\\
+X \ar[r]^-f&amp;S
+}
+\]
+</div>
+<p>Considérons le diagramme commutatif suivant dont les lignes sont exactes</p>
+<div class="displaymath" id="disp-XIV-1-50">
+\[
+\xymatrix{ {}\ar[r]&amp;{f^*(\underline{\mathrm{H}}_Z^i(F))}\ar[r]\ar[d]&amp; {f^*(\underline{\mathrm{H}}^i(F))}\ar[r]\ar[d]^{\wr} &amp;{f^*(\underline{\mathrm{H}}^i(\mathrm{R} j_*(j^*F)))}\ar[r]\ar[d]&amp; \\
+{}\ar[r] &amp;{\underline{\mathrm{H}}_T^i(f^*F)}\ar[r]&amp; {\underline{\mathrm{H}}^i(f^*F)} \ar[r]&amp;{\underline{\mathrm{H}}^i(\mathrm{R} k_*(k^*f^*F))} \ar[r]&amp;\text{;}}
+\]
+</div>
+<p>il en résulte que l'on est ramené à montrer que le morphisme</p>
+<div class="displaymath" id="disp-XIV-1-51">
+\[
+f^*({\mathop{\underline{\mathrm{H}}}\nolimits}^i(\operatorname{R} j_*(j^*F)))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} {\mathop{\underline{\mathrm{H}}}\nolimits}^i(\operatorname{R} k_*(k^*f^*F))
+\]
+</div>
+<p>est bijectif pour \(i&lt;n-r+1\) et injectif pour \(i=n-r+1\). Or un tel morphisme provient du morphisme suivant entre suites spectrales d'hypercohomologie</p>
+<div class="displaymath" id="disp-XIV-1-52">
+\[
+\xymatrix{{f^*E_2^{p, q}=f^*(\mathrm{R}^pj_*(\underline{\mathrm{H}}^q(j^*F)))}\ar@{=&gt;} [r]\ar[d]&amp;{f^*(\underline{\mathrm{H}}^*(\mathrm{R} j_*(j^*F)))}\ar[d]\\
+{E^{\prime p, q}_2=\mathrm{R}^pk_*(\underline{\mathrm{H}}^q(k^*f^*F))}\ar@{=&gt;}[r]&amp;{\underline{\mathrm{H}}^*(\mathrm{R} k_*(k^*f^*F)).}}
+\]
+</div>
+<p>Comme \(j\) est quasi-compact, il résulte de (SGA 4 XV 1.10) que le morphisme \(f^*(E^{p, q}_2)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E'^{p, q}_2\) est bijectif pour \(p\leqslant n\) et injectif pour \(p=n+1\); en particulier il est bijectif pour \(p+q\leqslant n-r\) et injectif pour \(p+q=n-r+1\). La conclusion en résulte aussitôt.</p>
+<p>Revenons à la démonstration de <a class="ref" href="#XIV.1.13">1.13</a>. Soit \(T=f^{-1}(Z)\). D'après <a class="ref" href="#XIV.1.13.1">1.13.1</a> et la condition a), le morphisme canonique \(f^*(\mathop{\underline{\mathrm{H}}}\nolimits_Z^i(F))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathop{\underline{\mathrm{H}}}\nolimits_T^i(f^*F)\) est un isomorphisme pour \(i\leqslant p+q\). Il résulte donc de b) que \(\mathop{\underline{\mathrm{H}}}\nolimits^i_T(f^*F)=0\) pour \(i&lt;p\) et, pour \(i&lt;p+q, \ \mathop{\underline{\mathrm{H}}}\nolimits^i_T(f^*F)\) restreint à \(T\) est l'image inverse d'un faisceau \(G^i\) sur \(Z\). Soit</p>
+<div class="displaymath" id="disp-XIV-1-53">
+\[
+f_T:T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z
+\]
+</div>
+<p>la restriction de \(f\) à \(T\). Il résulte alors de c) et du corollaire qui suit que \(\mathop{\underline{\mathrm{H}}}\nolimits^j_Y(f^*_T(G^i))=0\) pour \(j&lt;q\). On en conclut que</p>
+<div class="displaymath" id="disp-XIV-1-54">
+\[
+\mathop{\underline{\mathrm{H}}}\nolimits^j_Y(\mathop{\underline{\mathrm{H}}}\nolimits^i_T(f^*F))=0\text{ pour } i+j&lt;p+q,
+\]
+</div>
+<p>car l'inégalité \(i+j&lt;p+q\) entraîne ou bien \(i&lt;p\) et alors \(\mathop{\underline{\mathrm{H}}}\nolimits^i_T(f^*F)=0\), ou bien \(j&lt;q\) et alors \(\mathop{\underline{\mathrm{H}}}\nolimits_Y^j(\mathop{\underline{\mathrm{H}}}\nolimits_T^i(f^*F))=0\). Étant donné que l'on a, avec les notations de <a class="ref" href="#XIV.1.0">1.0</a>, \(\underline{\Gamma}_Y=\underline{\Gamma}_Y.\underline{\Gamma}_T\), on a la suite spectrale</p>
+<div class="equation" id="eq:XIV.1.13.2">
+\[
+\tag{1.13.2}
+E_2^{i, j}=\mathop{\underline{\mathrm{H}}}\nolimits_Y^j(\mathop{\underline{\mathrm{H}}}\nolimits_T^i(f^*F))\mathchoice{\Longrightarrow}{\Rightarrow}{\Rightarrow}{\Rightarrow}\mathop{\underline{\mathrm{H}}}\nolimits^*_Y(f^*F);
+\]
+</div>
+<p>comme \(E_2^{i, j}=0\) pour \(i+j&lt;p+q\), on voit que \(\mathop{\underline{\mathrm{H}}}\nolimits_Y^k(f^*F)=0\) pour \(k&lt;p+q\). Le théorème sera donc démontré si l'on prouve le corollaire suivant (qui est le cas particulier de 1.13 obtenu en y faisant \(Z=S, \ r=p=0\) et \(F\) réduit au degré \(0\)).</p>
+<div class="thm thm-plain corollaire" id="XIV.1.14">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.14</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.14"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme, \(Y\) une partie fermée telle que l'ouvert complémentaire \(X- Y\) soit rétrocompact dans \(X\) et que les anneaux locaux de \(X\) aux différents points de \(Y\) soient noethériens. Soient \(\mathbf{L}\) un ensemble de nombres premiers, \(q\) un entier et \(F\) un faisceau abélien de \(\mathbf{L}\)-torsion sur \(S\). Supposons que \(f\) soit localement \((q-2)\)-acyclique pour \(\mathbf{L}\) et que, pour tout point \(s\) de \(S\), on ait \(\operatorname{prof}_{Y_s}^\mathbf{L}(X_s)\!\geqslant\! q\). Alors, on a \(\operatorname{prof}_Y(f^*F)\geqslant q\).</p></div>
+</div>
+<p>\(1^\circ)\) Réduction au cas où \(X\) et \(S\) sont des schémas strictement locaux, \(f\) un morphisme local et \(Y\) réduit à un point fermé de \(X\).</p>
+<p>D'après <a class="ref" href="#XIV.1.8">1.8</a>, pour établir <a class="ref" href="#XIV.1.14">1.14</a>, il faut montrer que l'on a pour tout point \(y\) de \(Y\):</p>
+<div class="displaymath" id="disp-XIV-1-55">
+\[
+\operatorname{prof}_y(f^*F)\geqslant q.
+\]
+</div>
+<p>Soient \(s=f(y)\), \(\overline{s}\) un point géométrique au-dessus de \(s\), \(\overline{y}\) un point géométrique au-dessus de \(y\) et de \(\overline{s}\), \(\overline{X}\) et \(\overline{S}\) les localisés stricts de \(X\) et \(S\) en \(\overline{y}\) et \(\overline{s}\) respectivement, \(\overline{f}:\overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S}\) le morphisme canonique et \(\overline{F}\) l'image inverse de \(F\) sur \(\overline{S}\). Comme on a la relation \(\operatorname{prof}_y(f^*F)=\operatorname{prof}_{\overline{y}}(\overline{f}^*\overline{F})\), il suffit de montrer que les hypothèses de <a class="ref" href="#XIV.1.14">1.14</a> se conservent quand on remplace \(f\) (resp. \(Y\), resp. \(F\)) par \(\overline{f}\) (resp. \(\{\overline{y}\}\), resp. \(\overline{F}\)). La condition de rétrocompacité résulte de l'hypothèse noethérienne sur \(\mathscr{O}_{X, x}\), impliquant que \(\overline{X}\) est noethérien. D'après (SGA 4 XV 1.10 <span class="upshape">(i)</span>), \(\overline{f}\) est encore localement \((q-2)\)-acyclique pour \(\mathbf{L}\). D'autre part la fibre \((\overline{X})_{\overline{s}}\) de \(\overline{X}\) au-dessus de \(\overline{s}\) s'identifie au localisé strict de \(X_s\) en \(\overline{y}\), donc satisfait à la relation \(\operatorname{prof}_{\overline{y}}((\overline{X})_{\overline{s}})\geqslant q\). Comme une relation analogue est trivialement vérifiée pour les fibres du \(\overline{S}\)-schéma \(\overline{X}\), autres que la fibre fermée, ceci achève la réduction.</p>
+<p>\(2^\circ)\) Cas où \(X\) et \(S\) sont strictement locaux, \(f\) un homomorphisme local et \(Y\) réduit au point fermé de \(X\). Soient</p>
+<div class="displaymath" id="disp-XIV-1-56">
+\[
+g:Y=X-\{y\}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S
+\]
+</div>
+<p>le morphisme structural de \(U\). On doit montrer que le morphisme canonique</p>
+<div class="displaymath" id="disp-XIV-1-57">
+\[
+u_i:H^i(X, f^*F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} H^i(U, f^*F)
+\]
+</div>
+<p>est bijectif pour \(i\leqslant q-2\) et injectif pour \(i=q-1\). Considérons le diagramme commutatif</p>
+<div class="displaymath" id="disp-XIV-1-58">
+\[
+\xymatrix{H^i(X, f^*F)\ar[rr]^{u_i}&amp;&amp; H^i(U, f^*F)\\&amp;H^i(S, F)\ar[lu]^{v_i}\ar[ru]_{w_i}}
+\]
+</div>
+<p>Le morphisme \(v_i\) est évidemment bijectif pour tout \(i\). D'autre part \(g\) est localement \((q-2)\)-acyclique pour \(\mathbf{L}\); de plus ses fibres sont \((q-2)\)-acycliques pour \(\mathbf{L}\), comme il résulte du fait que \(\operatorname{prof}_y(X_s)\geqslant q\) et que les fibres de \(f\) sont \((q-2)\)-acycliques pour \(\mathbf{L}\); comme \(g\) est quasi-compact puisque \(X\) est noethérien, il résulte de (SGA 4 XV 1.16) que \(g\) est \((q-2)\)-acyclique pour \(\mathbf{L}\). Par suite \(w_i\), donc aussi \(u_i\), est bijectif pour \(i\leqslant q-2\) et injectif pour \(i=q-1\), ce qui achève la démonstration de <a class="ref" href="#XIV.1.14">1.14</a>.</p>
+<div class="thm thm-plain corollaire" id="XIV.1.15">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.15</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.15"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de schémas, \(\mathbf{L}\) un ensemble de nombres premiers, \(m\) et \(r\) des entiers et \(F\) un complexe de faisceaux abéliens de \(\mathbf{L}\)-torsion sur \(S\) tel que \(\mathop{\underline{\mathrm{H}}}\nolimits^i(F)=0\) pour \(i&lt;-r\). Soit \(x\) un point de \(X,\ s=f(x)\) et supposons que l'anneau local \(\mathscr{O}_{X, x}\) soit noethérien. Alors, si \(f\) est localement \(m\)-acyclique pour \(\mathbf{L}\), on a la relation</p>
+<div class="equation" id="eq:XIV.115..*">
+\[
+\tag{*} {\operatorname{prof}_x(f^*F)\geqslant\inf(\operatorname{prof}_s(F)+\operatorname{prof}^\mathbf{L}_xX_s), n)\text{ où }n=m-r+2.}
+\]
+</div>
+<p>En particulier, si \(n\geqslant\operatorname{prof}_s(F)+\operatorname{prof}_x^\mathbf{L}(X_s)\), par exemple si \(f\) est localement acyclique pour \(\mathbf{L}\), on a</p>
+<div class="equation" id="eq:XIV.15.**">
+\[
+\tag{**} {\operatorname{prof}_x(f^*F)\geqslant\operatorname{prof}_s(F)+\operatorname{prof}_x^\mathbf{L}(X_s).}
+\]
+</div>
+<p>Si \(\mathbf{L}\) est réduit à un élément \(\ell\) et si l'on a \(n\geqslant \operatorname{prof}_s(F)+\operatorname{prof}_x^\mathbf{L}(X_s)\), l'inégalité précédente est une égalité.</p></div>
+</div>
+<p>On se ramène au cas où \(s\) et \(x\) sont des points fermés, en prenant les localisés stricts de \(S\) et \(x\) en des points géométriques \(\overline{s}\) au-dessus de \(s\) et \(\overline{x}\) au-dessus de \(x\) et de \(\overline{s}\). Si on a l'inégalité \(n\geqslant\operatorname{prof}_s(F)+\operatorname{prof}_x^\mathbf{L}(X_s)\), alors (\(*\)) s'obtient à partir de <a class="ref" href="#XIV.1.13">1.13</a> en y faisant \(p=\operatorname{prof}_s(F)\) et \(q=\operatorname{prof}_x^\mathbf{L}(X_s)\) (l'hypothèse que \(S-\{s\}\) est rétrocompact dans \(S\) résulte du fait que \(X-X_s\) est rétrocompact dans \(X\) et que \(f\) est surjectif puisqu'il est \((-1)\)-acyclique (sauf peut-être si la conclusion de 1.15 est vide)). Si l'on a \(n&lt;\operatorname{prof}_s(F)+\operatorname{prof}_x^\mathbf{L}(X_s)\), l'inégalité (<a class="eqref" href="#eq:XIV.115..*">*</a>) s'obtient encore à partir de <a class="ref" href="#XIV.1.13">1.13</a> en y faisant par exemple \(p=\operatorname{prof}_s(F)\) et \(q=n-p\). Il reste à démontrer la dernière assertion. Soient \(p=\operatorname{prof}_s(F)\) et \(q=\operatorname{prof}_x(X_s)\); il résulte de (<a class="eqref" href="#eq:XIV.1.13.2">1.13.2</a>) que l'on a</p>
+<div class="displaymath" id="disp-XIV-1-59">
+\[
+\mathop{\underline{\mathrm{H}}}\nolimits_x^{p+q}(f^*(F))\simeq \mathop{\underline{\mathrm{H}}}\nolimits_x^q(f^*(\mathop{\underline{\mathrm{H}}}\nolimits^p_s(F))).
+\]
+</div>
+<p>Comme \(\operatorname{prof}_s(F)=p\), le faisceau \(\mathop{\underline{\mathrm{H}}}\nolimits^p_s(F)\) est un faisceau de \(\ell\)-torsion, constant sur \(s\), différent de zéro. Par suite le faisceau \(G=f^*(\mathop{\underline{\mathrm{H}}}\nolimits_s^p(F))\) est un faisceau de \(\ell\)-torsion, constant sur \(X_s\), non nul, donc contient un sous-faisceau isomorphe à \(\mathbf{Z}/\ell\mathbf{Z}\); comme \(\mathop{\underline{\mathrm{H}}}\nolimits_x^q(\mathbf{Z}/\ell\mathbf{Z})\) est différent de zéro, on a bien \(\mathop{\underline{\mathrm{H}}}\nolimits_x^q(G)\neq 0\).</p>
+<div class="thm thm-plain corollaire" id="XIV.1.16">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.16</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.16"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme régulier de schémas excellents (<span class="upshape">EGA IV 7.8.2</span>) de caractéristique nulle, \(\ell\) un nombre premier et \(F\) un complexe de faisceaux de \(\ell\)-torsion sur \(S\). Soient \(x\in X\), \(s=f(x)\); alors on a</p>
+<div class="displaymath" id="disp-XIV-1-60">
+\[
+\operatorname{prof}_x(f^*F)=\operatorname{prof}_s(F)+2\dim(\mathscr{O}_{X, x}).
+\]
+</div></div>
+</div>
+<p>En effet \(f\) est régulier par définition de « excellent » donc localement acyclique (SGA 4 XIX 4.1). Il résulte alors de <a class="ref" href="#XIV.1.15">1.15</a> que l'on a</p>
+<div class="displaymath" id="disp-XIV-1-61">
+\[
+\operatorname{prof}_x(f^*F)=\operatorname{prof}_s(F)+\operatorname{prof}_x(X_s).
+\]
+</div>
+<p>Or on a d'après <a class="ref" href="#XIV.1.10">1.10</a></p>
+<div class="displaymath" id="disp-XIV-1-62">
+\[
+\operatorname{prof}_x(X_s)=2\dim\mathscr{O}_{X_s, x},
+\]
+</div>
+<p>d'où le résultat.</p>
+<div class="thm thm-remark remarque" id="XIV.1.17">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.17</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.17"></span>
+Il résulte de <a class="ref" href="#XIV.1.15">1.15</a> que <a class="ref" href="#XIV.1.13">1.13</a> reste vrai quand on remplace b) et c) par les conditions:</p>
+<p>b\('\)) Pour tout point \(s\in f(Y)\), on a \(\operatorname{prof}_s(F)\geqslant p\).</p>
+<p>c\('\)) Pour tout point \(x\in Y\), si \(s=f(x)\), on a \(\operatorname{prof}^\mathbf{L}_x(X_s)\geqslant q\).</p></div>
+</div>
+<p>Dans le cas d'un faisceau d'ensembles ou de groupes, on a le théorème suivant analogue à <a class="ref" href="#XIV.1.13">1.13</a>.</p>
+<div class="thm thm-plain theoreme" id="XIV.1.18">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">1.18</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.18"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de schémas, \(Y\) une partie fermée de \(X\) telle que \(X-Y\) soit rétrocompact dans \(X\) et que, pour tout point \(x\) de \(Y\), l'anneau local \(\mathscr{O}_{X, x}\) soit noethérien.</p>
+<p>\(1^\circ)\) Soient \(F\) un faisceau d'ensembles sur \(S\) et \(n\) un entier égal à \(1\) ou \(2\). Supposons que \(f\) soit localement \((n-2)\)-acyclique et que, pour tout point \(s\) de \(f(Y)\), on ait:</p>
+<div class="displaymath" id="disp-XIV-1-63">
+\[
+\operatorname{prof}_{Y_s}(X_s)+\operatorname{prof}_s(F)\geqslant n.
+\]
+</div>
+<p>Alors on a:</p>
+<div class="displaymath" id="disp-XIV-1-64">
+\[
+\operatorname{prof}_Y(f^*F)\geqslant n.
+\]
+</div>
+<p>\(2^\circ)\) Soient \(\mathbf{L}\) un ensemble de nombres premiers et \(F\) un faisceau de ind-\(\mathbf{L}\)-groupes. Supposons que \(f\) soit localement \(1\)-asphérique pour \(\mathbf{L}\) (<span class="upshape">SGA 4 XV 1.11</span>) et que, pour tout point \(s\) de \(f(Y)\), on ait:</p>
+<div class="displaymath" id="disp-XIV-1-65">
+\[
+\operatorname{prof}\operatorname{hop}^\mathbf{L}_{Y_s}(X_s)+\operatorname{prof}_s(F)\geqslant 3.
+\]
+</div>
+<p>Alors, on a:</p>
+<div class="displaymath" id="disp-XIV-1-66">
+\[
+\operatorname{prof}_Y(f^*F)\geqslant 3.
+\]
+</div></div>
+</div>
+<div class="proof" id="proof-XIV-1-67">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>On se ramène, comme dans <a class="ref" href="#XIV.1.14">1.14</a> et <a class="ref" href="#XIV.1.15">1.15</a>, au cas où \(X\) et \(S\) sont des schémas strictement locaux, \(f\) un homomorphisme local et \(Y\) le point fermé \(x\) de \(X\). Soit \(s=f(x)\) le point fermé de \(S\); on a le diagramme commutatif:</p>
+<div class="displaymath" id="disp-XIV-1-68">
+\[
+\xymatrix{ X-X_s\ar[r]^i\ar[d]_h&amp;X-\{x\}\ar[rd]_g\ar[rr]^j&amp;&amp;X\ar[ld]^f\\
+S-\{s\}\ar[rr]_k&amp;&amp;S. }
+\]
+</div>
+<p>\(1^\circ)\) a) <i>Cas</i> \(n=1\).</p>
+<p>Si l'on a \(\operatorname{prof}_s(F)\geqslant 1\), alors le morphisme \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k_*k^*F\) est injectif, donc le morphisme \(f^*F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} f^*(k_*k^*F)\) est aussi injectif. D'autre part il résulte du fait que \(f\) est localement \((-1)\)-acyclique, que le morphisme \(f^*(k_*k^*F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (j.i)*(f^*F{|X-X_s}))\) est injectif. Finalement, le morphisme composé \(f^*F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (j.i)*(f^*F{|X-X_s}))\) est injectif, ce qui montre que l'on a \(\operatorname{prof}_{X_s}(f^*F)\geqslant 1\), donc aussi \(\operatorname{prof}_x(f^*F)\geqslant 1\).</p>
+<p>Si l'on a \(\operatorname{prof}_x(X_s)\geqslant 1\), on considère le diagramme commutatif</p>
+<div class="equation" id="eq:XIV.18.*">
+\[
+\tag{*}
+\begin{array}{c}
+\xymatrix{
+H^0(X, f^*F)\ar[r]^-{v}\ar[d]_\wr&amp;H^0(X-\{x\}, f^*F)\ar[d]\\
+H^0(X_s, f^*F)\ar[r]^-{v'}&amp;H^0(X-\{x\}, f^*F);
+}
+\end{array}
+\]
+</div>
+<p>Par hypothèse, \(v'\) est injectif donc il en est de même de \(v\).</p>
+<p>b) <i>Cas</i> \(n=2\). On considère le diagramme commutatif</p>
+<div class="equation" id="eq:XIV.1.18.**">
+\[
+\tag{**}
+\begin{array}{c}
+\xymatrix{ H^0(S, F)\ar[d]_{m}^{\wr}\ar[rr]^u&amp;&amp;H^0(S-\{s\}, F)\ar[d]^{\wr}_{ n}\\
+H^0(X, f^*F)\ar[r]^-v&amp;H^0(X-\{x\}, f^*F)\ar[r]^w&amp;H^0(X-X_s, f^*F);
+}
+\end{array}
+\]
+</div>
+<p>on doit montrer que \(v\) est bijectif. Le morphisme \(m\) est évidement bijectif, et, comme \(f\) est \(0\)-acyclique, \(n\) est aussi bijectif.</p>
+<p>Si l'on a \(\operatorname{prof}_s(F)\geqslant 2\), \(u\) est bijectif. Comme on l'a vu dans a), la seule hypothèse \(\operatorname{prof}_s(F)\geqslant 1\) entraîne la relation \(\operatorname{prof}_{X_s}(f^*F)\geqslant 1\); par suite \(v\) et \(w\) sont injectifs; il résulte alors de (<a class="eqref" href="#eq:XIV.1.18.**">**</a>) que \(v\) est bijectif.</p>
+<p>Si l'on a \(\operatorname{prof}_x(X_s)\geqslant 2\), alors \(g\) est \(0\)-acyclique (car il est localement \(0\)-acyclique et ses fibres sont \(0\)-acycliques). Il en résulte que \(v\cdot m\) est bijectif, donc \(v\) est bijectif.</p>
+<p>Si l'on a \(\operatorname{prof}_s(F)\geqslant 1\) et \(\operatorname{prof}_x(X_s)\geqslant 1\), alors on sait déjà que \(v\) et \(w\) sont injectifs. Soient \(z\) un point maximal de \(X_s-\{x\}\) (un tel point existe d'après l'hypothèse \(\operatorname{prof}_x(X_s)\geqslant 1)\), \(\overline{Z}\) le localisé strict de \(X\) en un point géométrique au-dessus de \(z\) et \(\overline{f^*F}\) l'image inverse de \(f^*F\) sur \(\overline{Z}\). Considérons le diagramme commutatif</p>
+<div class="displaymath" id="disp-XIV-1-69">
+\[
+\xymatrix@C=0mm{
+&amp;H^0(S, F)\ar[rr]\ar[ld]_{m}^{\sim}&amp;&amp;H^0(S-\{s\}, F)\ar[rd]_{\sim}^{n}\\
+H^0(X, f^*F)\ar[rr]^-{v}\ar[rd]_{m'}^{\sim}&amp;&amp;H^0(X-\{x\}, f^*F)\ar[rr]^-{w}\ar[ld]^r&amp;&amp; H^0(X-X_s, f^*F)\ar[ld]^{n'}_{\sim}\\
+&amp;H^0(\overline{Z}, f^*F)\ar[rr]&amp;&amp;H^0(\overline{Z}-\{\overline{z}\}, \overline{f^*F})}
+\]
+</div>
+<p>le morphisme \(m'\cdot m\) est évidemment bijectif et il résulte du fait que \(f\) est localement \(0\)-acyclique que \(n'\cdot n\) est bijectif; par suite \(m'\) et \(n'\) sont aussi bijectifs. Comme \(w\) est injectif, \(r\) est aussi injectif et par suite \(v\) est bijectif.</p>
+<p>\(2^\circ)\) Compte tenu de b), on sait déjà que \(\operatorname{prof}_x(f^*F)\geqslant 2\).</p>
+<p>Si l'on a \(\operatorname{prof}_s(F)\geqslant 3\), alors \(\operatorname{R}^1k_*(k^*F)=1\). Comme \(f\) est localement \(1\)-asphérique, on a \(\operatorname{R}^1(j\cdot i)_*(f^*F{|X-X_s})\!=\!f^*(\operatorname{R}^1k_*(k^*F))\!=\!1\). On a donc \(\operatorname{prof}_{X_s}(f^*F)\!\geqslant\! 3\) et par suite on a \(\operatorname{prof}_x(f^*F)\geqslant 3\).</p>
+<p>Si l'on a \(\operatorname{prof}_x(X_s)\geqslant 3\), alors \(g\) est \(1\)-asphérique (car \(g\) est localement \(1\)-asphérique et ses fibres sont \(1\)-asphériques). On a donc \(H^1(X-\{x\}, f^*F)=H^1(S, F)=1\) et par suite \(\operatorname{prof}_x(f^*F)\geqslant 3\).</p>
+<p>Si l'on a \(\operatorname{prof}_s(F)\geqslant 2\) et \(\operatorname{prof}_x(X_s)\geqslant 1\), on utilise la suite exacte (SGA 4 XII 3.2):</p>
+<div class="displaymath" id="disp-XIV-1-70">
+\[
+1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{R}^1j_*(i_*(f^*F{|X-X_s}))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{R}^1(j.i)_*(f^*F{|X-X_s}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_*(\operatorname{R}^1i_*(f*F{|X-X_s})).
+\]
+</div>
+<p>Comme \(f\) et \(g\) sont localement \(1\)-asphériques, on a</p>
+<div class="displaymath" id="disp-XIV-1-71">
+\begin{align*}
+\operatorname{R}^1(j\cdot i)_*(f^*F{|X-X_s})&amp;\simeq f^*(\operatorname{R}^1k_*(k^*F)) \\
+\operatorname{R}^1i_*(f^*F{|X-X_s})&amp;\simeq g^*(\operatorname{R}^1k_*(k^*F));
+\end{align*}
+</div>
+<p>la suite exacte précédente s'écrit alors sous la forme</p>
+<div class="equation" id="eq:XIV.18.***">
+\[
+\tag{{*}{*}{*}}
+1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{R}^1j_*(i_*(f^*F{|X-X_s}))\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} f^*(\operatorname{R}^1k_*(k^*F))\xrightarrow{a} j_*(j^*(f^*(\operatorname{R}^1k_*(k^*F))).
+\]
+</div>
+<p>L'hypothèse \(\operatorname{prof}_s(F)\geqslant 2\) montre que le morphisme \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k_*k^*F\) est bijectif; en appliquant \(g^*\), on trouve compte tenu du fait que \(g\) est localement \(0\)-acyclique, \(f^*F{|X-\{x\}}=i_*(f^*F{|X-X_s})\). L'hypothèse \(\operatorname{prof}_x(X_s)\geqslant 1\) montre que le morphisme \(a\) est injectif (noter que \(f^*(\operatorname{R}^1k_*(k^*F))\) est un faisceau égal à \(1\) en dehors de \(X_s\) et constant sur \(X_s\)). Il résulte alors de (<a class="eqref" href="#eq:XIV.18.***">{*}{*}{*}</a>) que l'on a \(\operatorname{R}^1j_*(f^*F{|X-\{x\}})=1\), donc \(\operatorname{prof}_x(f^*F)\geqslant 3\).</p>
+<p>.8
+Si l'on a \(\operatorname{prof}_s(F)\geqslant 1\) et \(\operatorname{prof}_x(f^*F)\geqslant 2\), on considère le faisceau en espaces homogènes \(G\) défini par la suite exacte</p>
+<div class="displaymath" id="disp-XIV-1-72">
+\[
+1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k_*k*F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1.
+\]
+</div>
+<p>En appliquant à cette suite exacte le foncteur exact \(g^*\) et en utilisant (SGA 4 XII 3.1), on obtient le diagramme commutatif suivant dont les lignes sont exactes:</p>
+<div class="displaymath" id="disp-XIV-1-73">
+\[
+\xymatrix@R=5mm{{f^*(k_*k^*F)}\ar[r]\ar[d]&amp;{f^*G}\ar[r]\ar[d]^b&amp;1\\
+{j_*(g^*(k_*k^*F))}\ar[r]&amp;{j_*(g^*G)}\ar[r]&amp;{\mathrm{R}^1j_*(g^*F)} \ar[r]&amp;{\mathrm{R}^1j_*(g^*(k_*k^*F)).}}
+\]
+</div>
+<p>Comme \(\operatorname{prof}_x(X_s)\geqslant 2\), le morphisme \(b\) est bijectif donc \(u\) est surjectif et l'on a ainsi une application à noyau réduit à l'élément neutre:</p>
+<div class="displaymath" id="disp-XIV-1-74">
+\[
+1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{R}^1j_*(g^*F)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{R}^1j_*(g^*(k_*k^*F))=R.
+\]
+</div>
+<p>Comme \(g^*(k_*k^*F)\simeq i_*(f^*F{|X-X_s})\) (car \(g\) est localement \(0\)-acyclique), \(R\) s'identifie au premier terme de la suite exacte (<a class="eqref" href="#eq:XIV.18.***">{*}{*}{*}</a>); or on a vu dans le cas précédent que \(R=1\) dès que l'on a \(\operatorname{prof}_x(X_s)\geqslant 1\), ce qui démontre que \(\operatorname{prof}_x(f^*F)\geqslant 3\) et achève la démonstration de <a class="ref" href="#XIV.1.18">1.18</a>.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<p>Les corollaires qui suivent sont des généralisations de (SGA 4 XVI 3.2 et 3.3).</p>
+<div class="thm thm-plain corollaire" id="XIV.1.19">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.19</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.19"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme plat, à fibres séparables, de schémas localement noethériens et \(Y\) une partie fermée de \(X\). Supposons que pour tout point \(s\in f(Y)\), la fibre \(Y_s\) soit rare dans \(X_s\) et que l'une des deux conditions suivantes soit vérifiée:</p>
+<ol class="enumerate-a" type="a">
+<li><p>l'adhérence de \(f(Y)\) est rare dans \(S\).</p></li>
+<li><p>\(X_s\) est géométriquement unibranche aux points de \(Y_s\).</p>
+<p>Alors on a</p>
+<div class="displaymath" id="disp-XIV-1-75">
+\[
+\operatorname{prof}_Y(X)\geqslant 2.
+\]
+</div></li>
+</ol></div>
+</div>
+<p>Il résulte en effet de l'hypothèse faite sur \(f\) que \(f\) est localement \(0\)-acyclique (SGA 4 XV 4.1). On applique alors <a class="ref" href="#XIV.1.13">1.13</a>. L'hypothèse \(Y_s\) rare dans \(X_s\) (resp. \(\overline{f(Y)}\) rare dans \(S\)) équivaut d'après <a class="ref" href="#XIV.1.6">1.6</a> b) à la relation \(\operatorname{prof}_{Y_s}(X_s)\geqslant 1\) (resp. \(\operatorname{prof}_{\overline{f(Y)}}(S)\geqslant 1\)). L'hypothèse \(X_s\) géométriquement unibranche en chaque point de \(Y_s\) équivaut à dire que le localisé strict de \(X_s\) en un point géométrique de \(Y_s\) est irréductible; sachant que \(Y_s\) est rare dans \(X_s\), cela entraîne évidemment \(\operatorname{prof}_{Y_s}(X_s)\geqslant 2\), grâce à <a class="ref" href="#XIV.1.8">1.8</a>. Dans l'un et l'autre cas <a class="ref" href="#XIV.1.13">1.13</a> donne bien \(\operatorname{prof}_Y(X)\geqslant 2\).</p>
+<div class="thm thm-plain corollaire" id="XIV.1.20">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.20</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIV.1.20"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme régulier (<span class="upshape">EGA IV 6.8.1</span>) de schémas localement noethériens, \(Y\) une partie fermée de \(X\). Supposons que, pour tout point \(s\in f(Y)\), l'une des conditions suivantes soit réalisée:</p>
+<ol class="enumerate-a" type="a">
+<li><p>On a \(\operatorname{codim}(Y_s, X_s)\geqslant 2\).</p></li>
+<li><p>On a \(\operatorname{codim}(Y_s, X_s)\geqslant 1\) et \(\operatorname{prof}_s(S)\geqslant 1\).</p></li>
+<li><p>On a \(\operatorname{prof}\operatorname{hop}_s(S)\geqslant 3\).</p></li>
+</ol>
+<p>Alors on a</p>
+<div class="displaymath" id="disp-XIV-1-76">
+\[
+\operatorname{prof}\operatorname{hop}_Y(X)\geqslant 3.
+\]
+</div></div>
+</div>
+<p>Cela résulte en effet de <a class="ref" href="#XIV.1.18">1.18</a>, étant donné que l'hypothèse a) implique \(\operatorname{prof}\operatorname{hop}_{Y_s}(X_s)\geqslant 3\) (cf. <a class="ref" href="#XIV.1.11">1.11</a>), et que la condition \(\operatorname{codim}(Y_s, X_s)\geqslant 1\) implique évidemment \(\operatorname{prof}_Y(X)\geqslant 2\).</p>
+<section id="footnotes"><ol><li id="fn-XIV-1-1">Conformément à la nouvelle terminologie (cf. réédition de EGA I), nous appellerons ici « schéma » ce qui était appelé précédemment « préschéma » et « schéma séparé » ce qui était appelé « schéma ». <a class="backref" href="#fn-XIV-1-1ref">↩</a></li><li id="fn-XIV-1-2">i.e. un « fibré principal homogène » dans une ancienne terminologie. <a class="backref" href="#fn-XIV-1-2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XIV.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XIV-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga2.html#XIV-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga2.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 3. The tangent bundle, the condition (E) — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé II, 3. The tangent bundle, the condition (E). In this section, unless otherwise stated, the letters M, M&#x27;, N … will always denote \mathscr{O}_S-modules free of finite type (that is, isomorphic to a finite direct sum of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/II-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/II-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/II-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/II-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 3. The tangent bundle, the condition (E) — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé II, 3. The tangent bundle, the condition (E). In this section, unless otherwise stated, the letters M, M&#x27;, N … will always denote \mathscr{O}_S-modules free of finite type (that is, isomorphic to a finite direct sum of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/II-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 3. The tangent bundle, the condition (E) — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/II-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/II-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé II</nav>
+<main>
+<h2 id="II.3">3. The tangent bundle, the condition (E)</h2>
+<p>In this section, unless otherwise stated, the letters M, \(M'\), N … will always denote \(\mathscr{O}_S\)-modules free of finite type (that is, isomorphic to a finite direct sum of copies of \(\mathscr{O}_S\)). We shall systematically use the identifications justified in Exposé I; thus we shall say "functor over S" to denote indifferently a functor equipped with a morphism to S (\(= h_S\)) or a functor on the category of objects over S. We shall likewise say "group functor over S" …</p>
+<div class="thm thm-remark definition" id="II.3.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.1</span></div>
+  <div class="thm-body"><p>Let S be a scheme and M an \(\mathscr{O}_S\)-module free of finite type. Let X be a functor over S. We call the <em>tangent bundle</em> of X over S relative to the \(\mathscr{O}_S\)-module M, and denote by \(\mathrm{T}_{X/S}(M)\), the S-functor
+  \[
+  \mathrm{T}_{X/S}(M) = \underline{\mathrm{Hom}}_S(\mathrm{I}_S(M), X).
+  \]
+  In particular, we call the <em>tangent bundle</em> of X over S, and denote by \(\mathrm{T}_{X/S}\), the functor \(\mathrm{T}_{X/S} = \mathrm{T}_{X/S}(\mathscr{O}_S) = \underline{\mathrm{Hom}}_S(\mathrm{I}_S, X)\).</p></div>
+</div>
+<p>Then \(M \mapsto \mathrm{T}_{X/S}(M)\) is a covariant functor from the category of \(\mathscr{O}_S\)-modules free of finite type to the category of S-functors. In particular the morphisms \(0 \to M\) and \(M \to 0\) define respectively an S-morphism 
+\[
+\mathrm{T}_{X/S}(M) \longrightarrow \mathrm{T}_{X/S}(0) \simeq X
+\]
+and a section of the latter, called the <em>zero section</em>.</p>
+<p>It follows from this that \(M \mapsto \mathrm{T}_{X/S}(M)\) is a covariant functor from the category of \(\mathscr{O}_S\)-modules free of finite type to that of functors over X. In particular \(\mathbf{O}(S)\) is a set of operators of the X-functor \(\mathrm{T}_{X/S}(M)\) which respects "the functoriality in M".</p>
+<div class="thm thm-remark definition" id="II.3.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.2</span></div>
+  <div class="thm-body"><p>Let \(u \in X(S) = \mathrm{Hom}_S(S,X) = \Gamma(X/S)\). We call the <em>tangent space</em> of X over S at the point u relative to M, and denote by \(\mathrm{L}^u_{X/S}(M)\), the S-functor obtained from the X-functor \(\mathrm{T}_{X/S}(M)\) by pullback along the morphism \(u : S \to X\):
+  \[
+  \xymatrix{
+  \mathrm{L}^u_{X/S}(M) \ar[r] \ar[d] &amp; \mathrm{T}_{X/S}(M) \ar[d] \\
+  S \ar[r]_-{u} &amp; X
+  }
+  \]
+  In particular \(\mathrm{L}^u_{X/S}(\mathscr{O}_S)\) is denoted \(\mathrm{L}^u_{X/S}\). It is the <em>tangent space</em> of X over S at the point u.</p></div>
+</div>
+<p>Let us note at once the</p>
+<div class="thm thm-plain proposition" id="II.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.3</span></div>
+  <div class="thm-body"><p>If X is representable by an S-scheme denoted \(\widetilde{X}\), then \(\mathrm{T}_{X/S}(M)\) and \(\mathrm{L}^u_{X/S}(M)\) are representable. In particular \(\mathrm{T}_{X/S}\) and \(\mathrm{L}^u_{X/S}\) are representable by vector bundles over \(\widetilde{X}\) and over S, which are respectively \(\mathbf{V}(\Omega^1_{\widetilde{X}/S})\) and \(\mathbf{V}(u^*(\Omega^1_{\widetilde{X}/S}))\).</p></div>
+</div>
+<p>It obviously suffices to prove the proposition for \(\mathrm{T}_{X/S}(M)\), the analogous results for \(\mathrm{L}^u_{X/S}(M)\) being deduced from it by pullback. By <a class="ref" href="#II.2.2">2.2, corollary</a>, it even suffices to do it for \(\mathrm{T}_{X/S}\), and in that case it is none other than the remark pointed out in the note after 2.2. From this proposition results a particularly simple description of the vector bundle representing \(\mathrm{L}^u_{X/S}\): the image of the section u of X over S is locally closed, hence defined by a quasi-coherent ideal \(\mathfrak{m}\) of a scheme induced on an open subset of X. The quotient \(\mathfrak{m}/\mathfrak{m}^2\) may be considered as a quasi-coherent module on S. It is this module which defines the desired vector bundle.</p>
+<p>Let for example X be an algebraic scheme over a field k and u a point of X rational over k. Then \(\mathrm{L}^u_{X/k} = \mathbf{V}(\mathfrak{t})\) where \(\mathfrak{t}\) is the Zariski tangent k-vector space of the local ring \(\mathscr{O}_{X,u}\).</p>
+<p>This parenthesis closed, let us return to the general situation. Let us first remark that \(\mathrm{L}^u_{X/S}(M)\) is a covariant functor from the category of \(\mathscr{O}_S\)-modules free of finite</p>
+<p>type to that of functors over S. In particular \(\mathbf{O}(S)\) is a set of operators of the S-functor \(\mathrm{L}^u_{X/S}(M)\) which respects the functoriality in M.</p>
+<div class="thm thm-plain proposition" id="II.3.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.4</span></div>
+  <div class="thm-body"><p>The formation of \(\mathrm{T}_{X/S}(M)\) and \(\mathrm{L}_{X/S}(M)\) commutes with base extension: let \(S'\) be a scheme over S; one has isomorphisms functorial in M
+  \[
+  \mathrm{T}_{X_{S'}/S'}(M\otimes\mathscr{O}_{S'}) \xrightarrow{\ \sim\ } (\mathrm{T}_{X/S}(M))_{S'}, \qquad \mathrm{L}^{u'}_{X_{S'}/S'}(M\otimes\mathscr{O}_{S'}) \xrightarrow{\ \sim\ } (\mathrm{L}^u_{X/S}(M))_{S'}, \qquad u' = (u)_{S'}.
+  \]</p></div>
+</div>
+<p>This follows immediately from the fact that the \(\underline{\mathrm{Hom}}\)'s commute with base extension.</p>
+<div class="thm thm-plain corollaire" id="II.3.4.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>The X-functor \(\mathrm{T}_{X/S}(M)\) (resp. the S-functor \(\mathrm{L}^u_{X/S}(M)\)) is naturally equipped with a structure of object with operators \(\mathscr{O}_X\) (resp. \(\mathscr{O}_S\)), this structure being functorial in M.</p></div>
+</div>
+<p>Let us show it first for \(\mathrm{L}^u_{X/S}(M)\). For each \(S'\) over S, \(\mathbf{O}(S')\) operates on \(M\otimes\mathscr{O}_{S'}\), hence on \(\mathrm{L}^{u'}_{X_{S'}/S'}(M\otimes\mathscr{O}_{S'}) = \mathrm{L}^u_{X/S}(M)_{S'}\); now one checks that this operation is functorial in \(S'\); it therefore equips \(\mathrm{L}^u_{X/S}(M)\), as announced, with a structure of functor with operators \(\mathscr{O}_S\). </p>
+<p>For \(\mathrm{T}_{X/S}(M)\) it is a little more complicated. One must equip each \((\mathrm{T}_{X/S}(M))_{X'}(X')\) (\(X'\) over X) with a structure of set with set of operators \(\mathbf{O}(X')\) in a manner functorial in \(X'\). For this one constructs the diagram
+\[
+\xymatrix{
+&amp; \mathrm{T}_{X_{X'}/X'}(M) \ar[dl] \ar[dr] &amp; \\
+\mathrm{T}_{X/S}(M) &amp; &amp; (\mathrm{T}_{X/S}(M))_{X'} \ar[ll] \ar[dl] \\
+&amp; X_{X'} \ar[dl] &amp; \\
+X \ar[dr] &amp; &amp; X' \ar[ul]_-{f'} \ar[ll]^-{f} \ar[dl] \\
+&amp; S &amp;
+}
+\]
+where \(X_{X'}\) denotes \(X\times_S X'\) and \(f'\) the section of \(X_{X'}\) over \(X'\) defined by \(f : X' \to X\).</p>
+<p>This diagram shows that \((\mathrm{T}_{X/S}(M))_{X'}(X')\) is identified with \(\mathrm{L}^{f'}_{X_{X'}/X'}(X')\), on which \(\mathbf{O}(X')\) operates. It only remains to check that this construction is functorial in \(X'\), which presents no difficulty. The isomorphisms of the preceding proposition are then by construction isomorphisms for the structures of \(\mathscr{O}_{X_{S'}}\)-objects, resp. \(\mathscr{O}_{S'}\)-objects.</p>
+<div class="thm thm-remark definition" id="II.3.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">3.5</span></div>
+  <div class="thm-body"><p>Let S be a scheme and X an S-functor. We say that X satisfies the <em>condition (E)</em> relative to S if, for every \(S'\) over S and all \(\mathscr{O}_{S'}\)-Modules free of finite type M and N, the diagram of sets
+  \[
+  \xymatrix{
+  &amp; X(\mathrm{I}_{S'}(M\oplus N)) \ar[dl] \ar[dr] &amp; \\
+  X(\mathrm{I}_{S'}(M)) &amp; &amp; X(\mathrm{I}_{S'}(N)) \\
+  &amp; X(S') \ar[ul] \ar[ur] &amp;
+  }
+  \]
+  obtained by applying X to the diagram (\(*\)) defined in <a class="ref" href="#II.2.1">2.1</a>, is cartesian. </p></div>
+</div>
+<h3 id="II.3.5.1">3.5.1.</h3>
+<p>It amounts to the same to say that <em>the functor \(M \mapsto \mathrm{T}_{X/S}(M)\) transforms direct sums of \(\mathscr{O}_S\)-modules free of finite type into products of X-functors</em>. Proposition <a class="ref" href="#II.2.2">2.2</a> shows that every representable functor satisfies the condition (E). If X satisfies the condition (E) with respect to S, the functor \(M \mapsto \mathrm{T}_{X/S}(M)\), commuting with products, transforms groups into groups. In particular \(\mathrm{T}_{X/S}(M)\) is a commutative X-group. For the same reason, \(\mathrm{L}^u_{X/S}(M)\) is a commutative S-group.</p>
+<div class="thm thm-plain proposition" id="II.3.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.6</span></div>
+  <div class="thm-body"><p>If X/S satisfies (E), the abelian group structure on \(\mathrm{T}_{X/S}(M)\) (resp. \(\mathrm{L}^u_{X/S}(M)\)) and the operation of \(\mathscr{O}_X\) (resp. \(\mathscr{O}_S\)) equip \(\mathrm{T}_{X/S}(M)\) (resp. \(\mathrm{L}^u_{X/S}(M)\)) with a structure of \(\mathscr{O}_X\)-module (resp. \(\mathscr{O}_S\)-module).</p></div>
+</div>
+<p>The operation of \(\mathscr{O}_X\) (resp. \(\mathscr{O}_S\)) is functorial in M; it therefore respects the abelian group structure, which is deduced by functoriality from that of M.</p>
+<div class="thm thm-remark remarque" id="II.3.6.rem">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>If X is representable, in which case, on the one hand it satisfies (E), and on the other hand \(\mathrm{T}_{X/S}\) and \(\mathrm{L}^u_{X/S}\) are representable by vector bundles, the preceding laws are the same as those deduced from the vector bundle structures (cf. <a class="ref" href="#I.4.6">I, 4.6</a>).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="II.3.4bis">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.4 bis</span></div>
+  <div class="thm-body"><p>If X satisfies the condition (E) with respect to S, then \(X_{S'}\) satisfies the condition (E) with respect to \(S'\) and the isomorphisms of 3.4 respect the structures of \(\mathscr{O}_{X_{S'}}\)-modules, resp. of \(\mathscr{O}_{S'}\)-modules.</p></div>
+</div>
+<p>No comments needed.</p>
+<p><em>Abbreviation</em>: instead of saying "X <em>satisfies the condition (E) with respect to S</em>", we shall sometimes say "X/S <em>satisfies the condition (E)</em>". </p>
+<div class="thm thm-plain proposition" id="II.3.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.7</span></div>
+  <div class="thm-body"><p>The functors \(\mathrm{T}_{X/S}(M)\) and \(\mathrm{L}^u_{X/S}(M)\) are functorial in X: if \(f : X \to X'\) is an S-morphism, one has commutative diagrams:
+  \[
+  \xymatrix{
+  \mathrm{T}_{X/S}(M) \ar[r]^-{\mathrm{T}(f)} \ar[d] &amp; \mathrm{T}_{X'/S}(M) \ar[d] \\
+  X \ar[r]_-{f} &amp; X'
+  }
+  \qquad
+  \xymatrix{
+  \mathrm{L}^u_{X/S}(M) \ar[rr]^-{\mathrm{L}(f)} &amp; &amp; \mathrm{L}^{f\circ u}_{X'/S}(M) \\
+  &amp; S \ar[ul] \ar[ur] &amp;
+  }
+  \]</p></div>
+</div>
+<p>The morphisms \(\mathrm{T}(f)\) and \(\mathrm{L}(f)\) are immediately deduced from the definitions. The commutativity of the diagrams then follows from the functoriality of these morphisms with respect to M and from the fact that \(\mathrm{T}_{X/S}(0) = X\).</p>
+<div class="thm thm-remark remarque" id="II.3.7.rem">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>The square above is cartesian when \(f\) is an open immersion, more generally when \(f\) is <em>étale</em>. It defines in general a morphism of X-functors:
+  \[
+  \xymatrix{
+  \mathrm{T}_{X/S}(M) \ar[rr] \ar[dr] &amp; &amp; (\mathrm{T}_{X'/S}(M))_X \ar[dl] \\
+  &amp; X &amp;
+  }
+  \]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="II.3.7bis">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.7 bis</span></div>
+  <div class="thm-body"><p>If X and \(X'\) satisfy (E) with respect to S, then \(\mathrm{T}_{X/S}(M) \to (\mathrm{T}_{X'/S}(M))_X\) (resp. \(\mathrm{L}^u_{X/S}(M) \to \mathrm{L}^{f\circ u}_{X'/S}(M)\)) is a morphism of \(\mathscr{O}_X\)-modules (resp. of \(\mathscr{O}_S\)-modules).</p></div>
+</div>
+<p>Follows from Proposition 3.7 by functoriality in M.</p>
+<div class="thm thm-plain proposition" id="II.3.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.8</span></div>
+  <div class="thm-body"><p>Let X and Y be two functors over S. One has isomorphisms functorial in M:
+  \[
+  \mathrm{T}_{X\times_S Y/S}(M) \xrightarrow{\ \sim\ } \mathrm{T}_{X/S}(M) \times_S \mathrm{T}_{Y/S}(M),
+  \]
+  \[
+  \mathrm{L}^{(u,v)}_{X\times_S Y/S}(M) \xrightarrow{\ \sim\ } \mathrm{L}^u_{X/S}(M) \times_S \mathrm{L}^v_{Y/S}(M).
+  \]</p></div>
+</div>
+<p>Evident from the definitions.</p>
+<p>Let us remark that the first isomorphism may also be interpreted as an isomorphism of X × Y-functors
+\[
+\mathrm{T}_{X\times Y/S}(M) \xrightarrow{\ \sim\ } \bigl(\mathrm{T}_{X/S}(M)\underset{X}{\times}(X\times Y)\bigr) \underset{X\times Y}{\times} \bigl(\mathrm{T}_{Y/S}(M)\underset{Y}{\times}(X\times Y)\bigr).
+\]</p>
+<div class="thm thm-plain corollaire" id="II.3.8.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>If X/S is equipped with an algebraic structure defined by finite cartesian products, then \(\mathrm{T}_{X/S}(M)\) is equipped with a structure of the same species and the projection \(\mathrm{T}_{X/S}(M) \to X\) is a morphism of this species of structure.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="II.3.8bis">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.8 bis</span></div>
+  <div class="thm-body"><p>If X and Y satisfy the condition (E) with respect to S, then \(X\times_S Y\) satisfies it as well and the isomorphisms of 3.8 respect the module structures.</p></div>
+</div>
+<p>To state the following properties conveniently, let us introduce the following terminology: an H-<em>set</em> is a set equipped with a composition law with two-sided unit; an H-<em>object</em> in a category \(\mathscr{C}\) is defined in the usual way: it is thus an object X of \(\mathscr{C}\), equipped with a morphism \(X\times X \to X\) such that there exists a section of X (over the final object) possessing the properties of a two-sided unit. Every \(\mathscr{C}\)-monoid, in particular every \(\mathscr{C}\)-group, is therefore a \(\mathscr{C}\)-H-object. In particular, an H-object of the category of functors over the scheme S will be called an S-H-<em>functor</em>. If X is an S-H-functor, then \(\mathrm{T}_{X/S}(M)\) is an S-H-functor, and if we write
+\[
+\underline{\mathrm{Lie}}(X/S,M) = \mathrm{L}^e_{X/S}(M), \qquad \underline{\mathrm{Lie}}(X/S) = \underline{\mathrm{Lie}}(X/S,\mathscr{O}_S),
+\]
+where e denotes the unit section of X, then \(\underline{\mathrm{Lie}}(X/S,M)\) is likewise an S-H-functor. </p>
+<div class="thm thm-plain proposition" id="II.3.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.9</span></div>
+  <div class="thm-body"><p>Let X be an S-H-functor satisfying (E) with respect to S. The S-H-functor structure of \(\underline{\mathrm{Lie}}(X/S,M)\) coming from that of X coincides with the S-group structure defined in <a class="ref" href="#II.3.5.1">3.5.1</a>.</p></div>
+</div>
+<p>It follows from what was said above that \(\underline{\mathrm{Lie}}(X/S,M)\) is an H-object in the category of \(\mathscr{O}_S\)-modules. The proposition will then follow from the following lemma:</p>
+<div class="thm thm-plain lemme" id="II.3.10">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">3.10</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{C}\) be a category. Let G be an H-object in the category of \(\mathscr{C}\)-H-objects; G is thus a \(\mathscr{C}\)-H-object (whose composition law we shall denote by \(f : G\times G \to G\)) equipped with a morphism of \(\mathscr{C}\)-H-objects \(h : G\times G \to G\). Then \(f=h\) and f is commutative.</p></div>
+</div>
+<p>By taking the values of the functors on a variable argument, one reduces in the usual way to checking the lemma when \(\mathscr{C}\) is the category of sets. We thus have a set G and two maps \(f, h : G\times G \to G\) such that \(h(f(x,y),f(z,t)) = f(h(x,z),h(y,t))\). We have on the other hand two elements of G, say e and u, with \(f(e,x) = f(x,e) = x\), \(h(u,x) = h(x,u) = x\). One sees first that \(h(f(u,y),f(x,u)) = h(f(x,u),f(u,y)) = f(x,y)\). In particular, for \(y=e\), we obtain
+\[
+x = f(x,e) = h(f(u,e),f(x,u)) = h(u,f(x,u)) = f(x,u),
+\]
+whence, substituting into the original equality,
+\[
+f(x,y) = h(x,y) = h(y,x).
+\]</p>
+<div class="thm thm-plain corollaire" id="II.3.10.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>If X is an S-H-functor satisfying (E) with respect to S, every element of \(X(\mathrm{I}_S(M))\) which projects onto the unit element of X(S) is invertible.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.10.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>If X is an S-monoid satisfying (E) with respect to S, an element of \(X(\mathrm{I}_S(M))\) is invertible if and only if its image in X(S) is.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.10.cor3">
+  <div class="thm-head"><span class="thm-name">Corollary 3</span></div>
+  <div class="thm-body"><p>If X is an S-group satisfying (E) with respect to S, the two S-group laws on \(\underline{\mathrm{Lie}}(X/S,M)\) coincide.</p></div>
+</div>
+<p>Before drawing other consequences from the preceding proposition, let us prove another functoriality result:</p>
+<div class="thm thm-plain proposition" id="II.3.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.11</span></div>
+  <div class="thm-body"><p>In the situation of Section <a class="ref" href="#II.1">1</a>, one has an isomorphism functorial in M
+  \[
+  \mathrm{T}_{\underline{\mathrm{Hom}}_{Z/S}(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{Z/S}(X, \mathrm{T}_{Y/Z}(M)).
+  \]</p></div>
+</div>
+<p>This follows immediately from the definitions, taking into account the isomorphism
+\[
+\mathrm{Hom}_S(T, \underline{\mathrm{Hom}}_{Z/S}(X,Y)) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{Z/S}(X, \underline{\mathrm{Hom}}_Z(Z\times_S T, Y)).
+\]</p>
+<div class="thm thm-plain corollaire" id="II.3.11.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>If Y/Z satisfies (E), then \(\underline{\mathrm{Hom}}_{Z/S}(X,Y)/S\) satisfies (E) and the isomorphism of 3.11 respects the module structures.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.11.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>One has an isomorphism functorial in M
+  \[
+  \mathrm{T}_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_S(X, \mathrm{T}_{Y/S}(M))\text{;}
+  \]
+  if Y/S satisfies (E), then \(\underline{\mathrm{Hom}}_S(X,Y)/S\) satisfies (E) and the preceding isomorphism respects the structures of \(\mathbf{O}\)-modules over \(\underline{\mathrm{Hom}}_S(X,Y)\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.11.cor3">
+  <div class="thm-head"><span class="thm-name">Corollary 3</span></div>
+  <div class="thm-body"><p>One has an isomorphism functorial in M
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{Y/S}(X, \mathrm{T}_{Y/S}(M)),
+  \]
+  where X is considered as a functor over Y by means of \(u : X \to Y\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.11.cor4">
+  <div class="thm-head"><span class="thm-name">Corollary 4</span></div>
+  <div class="thm-body"><p>One has an isomorphism functorial in M
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{End}}_S(X)/S, M) \xrightarrow{\ \sim\ } \prod_{X/S} \mathrm{T}_{X/S}(M).
+  \]</p></div>
+</div>
+<p>We shall now interpret geometrically the definition of the tangent bundle. Let T be a scheme over S; one has isomorphisms functorial in M
+\[
+\mathrm{T}_{X/S}(M)(T) \xrightarrow{\ \sim\ } \mathrm{Hom}_S(T, \mathrm{T}_{X/S}(M)) = \mathrm{Hom}_S(T, \underline{\mathrm{Hom}}_S(\mathrm{I}_S(M), X))
+\]
+\[
+\xrightarrow{\ \sim\ } \mathrm{Hom}_S(\mathrm{I}_S(M), \underline{\mathrm{Hom}}(T,X)) = \mathrm{T}_{\underline{\mathrm{Hom}}_S(T,X)/S}(M)(S)
+\]
+\[
+\xrightarrow{\ \sim\ } \mathrm{Hom}_{\mathrm{I}_S(M)}(T_{\mathrm{I}_S(M)}, X_{\mathrm{I}_S(M)}).
+\]
+In particular the morphism \(M \to 0\) gives a commutative diagram
+\[
+\xymatrix{
+\mathrm{Hom}_S(T, \mathrm{T}_{X/S}(M)) \ar[d] \ar[r]^-{\sim} &amp; \mathrm{Hom}_{\mathrm{I}_S(M)}(T_{\mathrm{I}_S(M)}, X_{\mathrm{I}_S(M)}) \ar[d] \\
+\mathrm{Hom}_S(T,X) \ar[r]_-{\text{identity}} &amp; \mathrm{Hom}_S(T,X)
+}
+\]
+where the first vertical arrow is obtained by the projection \(\mathrm{T}_{X/S}(M) \to X\), the second by the base change \(S \to \mathrm{I}_S(M)\). Consequently:</p>
+<div class="thm thm-plain proposition" id="II.3.12">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.12</span></div>
+  <div class="thm-body"><p>Let T be over X by \(h_0 : T \to X\). The set \(\mathrm{Hom}_X(T, \mathrm{T}_{X/S}(M))\) is identified with the set of \(\mathrm{I}_S(M)\)-morphisms from \(T_{\mathrm{I}_S(M)}\) to \(X_{\mathrm{I}_S(M)}\) which restrict to \(h_0\) on \(S \subset \mathrm{I}_S(M)\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.12.cor">
+  <div class="thm-head"><span class="thm-name">Corollary</span></div>
+  <div class="thm-body"><p>The set \(\Gamma(\mathrm{T}_{X/S}(M)/X)\) is identified with the set of \(\mathrm{I}_S(M)\)-endomorphisms of \(X_{\mathrm{I}_S(M)}\) which induce the identity on X.</p></div>
+</div>
+<p>Let us now remark that this last set is also identified, by the preceding isomorphisms, with \(\underline{\mathrm{Lie}}(\underline{\mathrm{End}}_S(X)/S, M)(S)\). If X/S satisfies (E), then \(\underline{\mathrm{End}}_S(X)/S\) satisfies (E) (prop. 3.11, cor. 2). Applying 3.10, cor. 2 and 3.9, we deduce the</p>
+<div class="thm thm-plain proposition" id="II.3.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.13</span></div>
+  <div class="thm-body"><p>If X/S satisfies (E), every \(\mathrm{I}_S(M)\)-endomorphism of \(X_{\mathrm{I}_S(M)}\) which induces the identity on X is an automorphism. The group \(\Gamma(\mathrm{T}_{X/S}(M)/X)\) is identified with the group of these automorphisms.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.13.cor1">
+  <div class="thm-head"><span class="thm-name">Corollary 1</span></div>
+  <div class="thm-body"><p>Let \(u : X\to Y\) be an S-isomorphism, Y/S satisfying (E). Every \(\mathrm{I}_S(M)\)-morphism from \(X_{\mathrm{I}_S(M)}\) to \(Y_{\mathrm{I}_S(M)}\) which extends u is an isomorphism.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.13.cor2">
+  <div class="thm-head"><span class="thm-name">Corollary 2</span></div>
+  <div class="thm-body"><p>If Y/S satisfies (E), the monomorphism \(\underline{\mathrm{Isom}}_S(X,Y) \to \underline{\mathrm{Hom}}_S(X,Y)\) induces, for every \(u\in \mathrm{Isom}_S(X,Y)\), an isomorphism
+  \[
+  \mathrm{L}^u_{\underline{\mathrm{Isom}}_S(X,Y)/S}(M) \xrightarrow{\ \sim\ } \mathrm{L}^u_{\underline{\mathrm{Hom}}_S(X,Y)/S}(M).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="II.3.13.cor3">
+  <div class="thm-head"><span class="thm-name">Corollary 3</span></div>
+  <div class="thm-body"><p>If X/S satisfies (E), the monomorphism \(\underline{\mathrm{Aut}}_S(X) \to \underline{\mathrm{End}}_S(X)\) induces, for every \(u \in \mathrm{Aut}_S(X)\), an isomorphism \(\mathrm{L}^u_{\underline{\mathrm{Aut}}_S(X)/S}(M) \xrightarrow{\ \sim\ } \mathrm{L}^u_{\underline{\mathrm{End}}_S(X)/S}(M)\). In particular, one has
+  \[
+  \underline{\mathrm{Lie}}(\underline{\mathrm{Aut}}_S(X)/S, M)(S) \xrightarrow{\ \sim\ } \underline{\mathrm{Lie}}(\underline{\mathrm{End}}_S(X)/S, M)(S) \xrightarrow{\ \sim\ } \prod_{X/S} \mathrm{T}_{X/S}(M).
+  \]</p></div>
+</div>
+<h3 id="II.3.14">3.14.</h3>
+<p>To finish, suppose X representable. We have seen that a section of \(\mathrm{T}_{X/S}\) over X is identified with an \(\mathrm{I}_S\)-automorphism of \(X_{\mathrm{I}_S}\) inducing the identity on X. Now \(X_{\mathrm{I}_S}\) and X have the same underlying topological space, the corresponding sheaves of rings being \(\mathrm{D}_{\mathscr{O}_X}\) and \(\mathscr{O}_X\). It follows at once that an infinitesimal automorphism of X is identified with a derivation of the sheaf of rings \(\mathscr{O}_X\) over the sheaf \(\mathscr{O}_S\). We have thus manufactured an isomorphism
+\[
+\Gamma(\mathrm{T}_{X/S}/X) \xrightarrow{\ \sim\ } \mathrm{D\acute{e}r}_{\mathscr{O}_S}(\mathscr{O}_X)
+\]
+which, by virtue of 3.13, respects the group structures (and even the \(\mathbf{O}(S)\)-module structures), which recovers the classical interpretation of tangent vector fields in terms of derivations of the structure sheaf. Let us remark moreover that \(\Gamma(\mathrm{T}_{X/S}/X)\) is equal to \(\mathrm{H}^0(X, \mathfrak{g}_{X/S})\) where \(\mathfrak{g}_{X/S}\) is the dual of \(\Omega^1_{X/S}\).</p>
+<nav class="pager"><span><a href="II-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#II-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 6. Ext locaux et cohomologie à supports — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 6. Ext locaux et cohomologie à supports. Soient (E, A) un topos annelé, M un A-Module, à gauche pour fixer les idées. Le foncteur N \longmapsto \mathscr{H}om_A(M, N), sur la…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 6. Ext locaux et cohomologie à supports — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 6. Ext locaux et cohomologie à supports. Soient (E, A) un topos annelé, M un A-Module, à gauche pour fixer les idées. Le foncteur N \longmapsto \mathscr{H}om_A(M, N), sur la…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/V-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 6. Ext locaux et cohomologie à supports — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/V-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J. L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.6">6. Ext locaux et cohomologie à supports</h2>
+<h3 id="V.6.0">6.0.</h3>
+<p>Soient \((E, A)\) un topos annelé, \(M\) un \(A\)-Module, à gauche pour fixer les idées. Le foncteur
+\(N \longmapsto \mathscr{H}om_A(M, N)\), sur la catégorie des \(A\)-Modules à gauches et à valeurs dans la catégorie
+des Groupes abéliens est exact à gauche (IV 12). Ses foncteurs dérivés droits sont notés :</p>
+<p>(6.0.1)
+\[
+\mathscr{E}xt^q_A(M, N) .
+\]</p>
+<p>En particulier, on a</p>
+<p>(6.0.2)
+\[
+\mathscr{E}xt^0_A(M, N) = \mathscr{H}om_A(M, N) .
+\]</p>
+<p>Par définition, on a des isomorphismes canoniques (2.1 et IV 12).</p>
+<p>(6.0.3)
+\[
+H^0(E, \mathscr{E}xt^0_A(M, N)) = \operatorname{Ext}^0_A(E; M, N) = \operatorname{Hom}_A(M, N) .
+\]</p>
+<p>Plus généralement, pour tout objet \(X\) de \(E\), on a (2.2)</p>
+<p>(6.0.4)
+\[
+H^0(X, \mathscr{E}xt^0_A(M, N)) = \operatorname{Ext}^0_A(X; M, N) = \operatorname{Hom}_{A|X}(M|X, N|X) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>La formation des foncteurs \(\mathscr{E}xt^q_A\) commute aux
+localisations. De manière précise, pour tout objet \(X\) de \(E\), on a des isomorphismes fonctoriels :</p>
+  <p>(6.1.1)
+\[
+\mathscr{E}xt^q_A(M, N)|X \simeq \mathscr{E}xt^q_{A|X}(M|X, N|X) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>Le faisceau \(\mathscr{E}xt^q_A(M, N)\) est isomorphe au faisceau
+associé au préfaisceau \(X \longmapsto \operatorname{Ext}^q_A(X; M, N)\).</p></li>
+  <li><span class="item-label">3)</span> <p>Il existe une suite spectrale</p>
+  <p>(6.1.2)
+\[
+\operatorname{Ext}^{p+q}_A(E; M, N) \Longleftarrow E_2^{p,q} = H^p(E, \mathscr{E}xt^q_A(M, N)) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Plus généralement, pour tout objet \(X\) de \(E\), on a une suite spectrale fonctorielle en \(X\) et en les
+arguments \(M\) et \(N\)</p>
+<p>(6.1.3)
+\[
+\operatorname{Ext}^{p+q}_A(X; M, N) \Longleftarrow E_2^{p,q} = H^p(X, \mathscr{E}xt^q_A(M, N)) .
+\]</p>
+<p>Par définition, on a un isomorphisme (6.1.1) lorsque \(q = 0\) (IV 12). Le cas général s'en déduit compte tenu
+du fait que les foncteurs de localisation sont exacts et transforment les Modules injectifs en Modules injectifs
+(2.2). Le foncteur \(N \longmapsto \mathscr{H}om_A(M, N) = \mathscr{E}xt^0_A(M, N)\) transforme les Modules injectifs
+en faisceaux flasques donc en faisceaux acycliques pour \(H^0(X, \cdot)\) (4.10). Les suites spectrales (6.1.2) et
+(6.1.3) sont des suites spectrales de foncteurs composés compte tenu de (6.0.3) et (6.0.4). Lorsque \(X\) varie
+dans \(E\), la suite spectrale (6.1.3) fournit une suite spectrale de préfaisceaux, d'où en passant aux faisceaux
+associés, une suite spectrale de faisceaux. Comme les faisceaux associés aux préfaisceaux
+\(X \longmapsto H^p(X, \cdot)\) sont nuls lorsque \(p \neq 0\) (3.1), cette suite spectrale dégénère et fournit
+l'isomorphisme annoncé dans 2).</p>
+<div class="thm thm-plain proposition" id="V.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>Les foncteurs \((M, N) \longmapsto \mathscr{E}xt^q_A(M, N)\), \(q \geq 0\), forment un
+\(\delta\)-foncteur en la variable \(M\) et la variable \(N\). De manière explicite, pour toute suite exacte
+\(0 \longrightarrow N' \longrightarrow N \longrightarrow N'' \longrightarrow 0\) (resp.
+\(0 \longrightarrow M' \longrightarrow M \longrightarrow M'' \longrightarrow 0\)) on a des longues suites
+exactes :</p></div>
+</div>
+<p>(6.2.1)
+\[
+\dots \longrightarrow \mathscr{E}xt^q_A(M, N') \longrightarrow \mathscr{E}xt^q_A(M, N) \longrightarrow
+\mathscr{E}xt^q_A(M, N'') \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_A(M, N') \longrightarrow \dots
+\]</p>
+<p>(resp.</p>
+<p>(6.2.2)
+\[
+\dots \longrightarrow \mathscr{E}xt^q_A(M'', N) \longrightarrow \mathscr{E}xt^q_A(M, N) \longrightarrow
+\mathscr{E}xt^q_A(M', N) \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_A(M'', N) \longrightarrow \dots ) .
+\]</p>
+<p>Il résulte des propriétés générales des foncteurs \(\operatorname{Ext}^q\) que pour tout objet \(X\) de \(E\),
+les foncteurs \((M, N) \longmapsto \operatorname{Ext}^q_A(X; M, N)\), \(q \geq 0\), forment un \(\delta\)-foncteur en
+chacun des arguments, d'où l'assertion, en faisant varier \(X\) et en prenant le faisceau associé (6.1).</p>
+<h3 id="V.6.3">6.3.</h3>
+<p>Soient \((E, A)\) un topos annelé, \(M\) un \(A\)-Module, \(Z\) un fermé de \(E\) (IV 9), \(U\) l'ouvert
+complémentaire. On note \(H^0_Z(E, M)\) le groupe des sections de \(M\) dont le support est contenu dans \(Z\)
+(IV 14) et \(\underline{H}^0_Z(M)\) le sous-faisceau de \(M\) défini par les sections de \(M\) "à supports dans
+\(Z\)" (IV 14). Les foncteurs \(H^0_Z(E, \cdot)\) et \(\underline{H}^0_Z(\cdot)\) sont exacts à gauche (IV 14). Les
+foncteurs dérivés sont notés \(H^q_Z(E, \cdot)\) et \(\underline{H}^q_Z(\cdot)\) respectivement et appelés les
+<u>groupes</u> (resp. <u>faisceaux</u>) <u>de cohomologie de</u> \(M\) <u>à support dans</u>
+\(Z\)<sup class="footnote-ref"><a id="V-fn1ref" href="#V-fn1">(∗)</a></sup>.</p>
+<p>On a des isomorphismes canoniques (IV 14)</p>
+<p>(6.3.1)
+\[
+H^0_Z(E, M) \simeq \operatorname{Hom}_A(A_Z, M) \simeq \operatorname{Ext}^0_A(E; A_Z, M) ,
+\]</p>
+<p>(6.3.2)
+\[
+\underline{H}^0_Z(M) \simeq \mathscr{H}om_A(A_Z, M) \simeq \mathscr{E}xt^0_A(A_Z, M) ,
+\]</p>
+<p>d'où des isomorphismes pour tout \(q \geq 0\)</p>
+<p>(6.3.3)
+\[
+H^q_Z(E, M) \simeq \operatorname{Ext}^q_A(E; A_Z, M) ,
+\]</p>
+<p>(6.3.4)
+\[
+\underline{H}^q_Z(M) \simeq \mathscr{E}xt^q_A(A_Z, M) .
+\]</p>
+<p>On remarquera que \(A_Z\) étant un biModule, les faisceaux
+\(\mathscr{E}xt^q_A(A_Z, M) \simeq \underline{H}^q_Z(M)\) sont munis canoniquement de structures de \(A\)-Module.</p>
+<p>Pour tout objet \(X\) de \(E\), notons \(Z_{/X}\) le sous-topos fermé de \(E_{/X}\) déduit de \(Z\) par
+localisation (c'est le complémentaire de \(U \times X\)). Par définition, on a des isomorphismes canoniques</p>
+<p>(6.3.5)
+\[
+H^0(X, \underline{H}^0_Z(M)) \simeq H^0_{Z_{/X}}(E_{/X}, M|X) .
+\]</p>
+<p>On pose</p>
+<p>(6.3.6)
+\[
+H^q_Z(X, M) \simeq H^q_{Z_{/X}}(E_{/X}, M|X) .
+\]</p>
+<p>Compte-tenu de (6.3.2), on a des isomorphismes canoniques</p>
+<p>(6.3.7)
+\[
+H^q_Z(X, M) \simeq \operatorname{Ext}^q_A(X; A_Z, M) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>La formation des foncteurs \(\underline{H}^q_Z\) commute à la
+localisation. De manière précise, pour tout objet \(X\) de \(E\), et tout \(A\)-Module \(M\), on a des isomorphismes
+canoniques</p>
+  <p>(6.4.1)
+\[
+\underline{H}^q_Z(M)|X \simeq \underline{H}^q_{Z_{/X}}(M|X) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>Le faisceau \(\underline{H}^q_Z(M)\) est le faisceau associé au
+préfaisceau \(X \longmapsto H^q_Z(X, M)\).</p></li>
+  <li><span class="item-label">3)</span> <p>Il existe une suite spectrale :</p>
+  <p>(6.4.2)
+\[
+H^{p+q}_Z(E, M) \Longleftarrow H^p(E, \underline{H}^q_Z(M)) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p>Plus généralement, pour tout objet \(X\) de \(E\), il existe une suite spectrale</p>
+<p>(6.4.3)
+\[
+H^{p+q}_Z(X, M) \Longleftarrow H^p(X, \underline{H}^q_Z(M)) .
+\]</p>
+<p>On ne fait que traduire la proposition 6.1 à l'aide du dictionnaire 6.3.</p>
+<div class="thm thm-plain proposition" id="V.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body"><p>Avec les notations de 6.3, notons \(j : U \to E\) le morphisme canonique. Pour tout
+\(A\)-Module \(M\), il existe une suite exacte de faisceaux :</p></div>
+</div>
+<p>(6.5.1)
+\[
+0 \longrightarrow \underline{H}^0_Z(M) \longrightarrow M \longrightarrow j_*(M|U) \longrightarrow
+\underline{H}^1_Z(M) \longrightarrow 0 ,
+\]</p>
+<p>et des isomorphismes pour \(q \geq 2\) :</p>
+<p>(6.5.2)
+\[
+\underline{H}^q_Z(M) \simeq \mathscr{E}xt^{q-1}_A(A_U, M) \simeq R^{q-1} j_*(M|U) .
+\]</p>
+<p>On a de plus, une longue suite exacte</p>
+<p>(6.5.3)
+\[
+\dots \longrightarrow H^q_Z(E, M) \longrightarrow H^q(E, M) \longrightarrow H^q(U, M) \longrightarrow
+H^{q+1}_Z(E, M) \longrightarrow \dots
+\]<sup class="footnote-ref"><a id="V-fn2ref" href="#V-fn2">(∗)</a></sup>,</p>
+<p>et plus généralement, pour tout objet \(X\) de \(E\), on a une longue suite exacte</p>
+<p>(6.5.4)
+\[
+\dots \longrightarrow H^q_Z(X, M) \longrightarrow H^q(X, M) \longrightarrow H^q(X \times U, M) \longrightarrow
+H^{q+1}_Z(X, M) \longrightarrow \dots
+\]</p>
+<p>Par définition de \(A_Z\), on a une suite exacte (IV 14)</p>
+<p>(6.5.5)
+\[
+0 \longrightarrow A_U \longrightarrow A \longrightarrow A_Z \longrightarrow 0 .
+\]</p>
+<p>Les foncteurs \(\mathscr{E}xt^q_A(A, \cdot)\) sont nuls pour \(q &gt; 0\). On a
+\(\mathscr{H}om_A(A_U, M) \simeq j_*(M|U)\) (IV 14) et par suite (2.2)
+\(\mathscr{E}xt^q_A(A_U, M) \simeq R^q j_*(M|U)\). Enfin \(\mathscr{E}xt^q_A(A_Z, M) \simeq \underline{H}^q_Z(M)\)
+(6.3.4). La longue suite exacte (6.2.2) fournit dans ce cas (6.5.1) et (6.5.2). Les suites exactes (6.5.3) et
+(6.5.4) résultent du dictionnaire 6.3 et de la longue suite exacte du \(\delta\)-foncteur
+\(\operatorname{Ext}^q_A(X; \cdot, M)\), \(q \geq 0\), associée à (6.5.5).</p>
+<div class="thm thm-plain proposition" id="V.6.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Les faisceaux flasques sont acycliques pour les foncteurs
+\(\underline{H}^0_Z\) et \(H^0_Z(X, \cdot)\).</p></li>
+  <li><span class="item-label">2)</span> <p>Les foncteurs \(\underline{H}^q_Z\) et \(H^q_Z(X, \cdot)\) commutent
+aux restrictions des scalaires.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Soit \(M\) un faisceau flasque. La suite exacte (6.5.4) fournit des égalités \(H^q_Z(X, M) = 0\) pour tout
+\(X\) et tout \(q \geq 2\) et une suite exacte
+\[
+0 \longrightarrow H^0_Z(X, M) \longrightarrow H^0(X, M) \longrightarrow H^0(X \times U, M) \longrightarrow
+H^1_Z(X, M) \longrightarrow 0 .
+\]
+Mais le faisceau \(M\) étant flasque, le morphisme \(H^0(X, M) \longrightarrow H^0(X \times U, M)\) est surjectif
+(4.). Par suite \(H^1_Z(X, M) = 0\) et \(M\) est acyclique pour \(H^0_Z(X; M)\). En passant aux faisceaux associés,
+on en déduit que \(M\) est acyclique pour le foncteur \(\underline{H}^0_Z\) (6.4). Il est clair que les foncteurs
+\(\underline{H}^0_Z\) et \(H^0_Z(X, \cdot)\) commutent aux restrictions des scalaires et comme les faisceaux
+flasques sont acycliques pour ces deux foncteurs, la propriété 2) en résulte.</p>
+<div class="thm thm-plain proposition" id="V.6.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p>Soient \((E, A)\) un topos annelé, \(Z\) un fermé de \(E\), \(U\) l'ouvert
+complémentaire, \(M\) et \(N\) deux \(A\)-Modules. Il existe des isomorphismes fonctoriels en \(M\) et \(N\)
+compatibles avec les changements de fermés :</p></div>
+</div>
+<p>
+\[
+\underline{H}^0_Z(\mathscr{H}om_A(M, N)) \overset{\sim}{\longrightarrow} \mathscr{H}om_A(M, \underline{H}^0_Z(N))
+\overset{\sim}{\longrightarrow} \mathscr{H}om_A(M \otimes_A A_Z, N) .
+\]</p>
+<p>Résulte de (IV 14) compte-tenu de (6.3.2).</p>
+<h3 id="V.6.8">6.8</h3>
+<p>On pose</p>
+<p>(6.8.1)
+\[
+\mathscr{H}om_{A, Z}(M, N) = \underline{H}^0_Z(\mathscr{H}om_A(M, N)) .
+\]</p>
+<p>Le foncteur \(N \longmapsto \mathscr{H}om_{A, Z}(M, N)\) est exact à gauche. Ses foncteurs dérivés sont notés
+\(\mathscr{E}xt^q_{A, Z}(M, N)\) : ce sont les <u>faisceaux \(\mathscr{E}xt\) à supports dans</u> \(Z\). On a
+donc</p>
+<p>(6.8.2)
+\[
+\mathscr{E}xt^0_{A, Z}(M, N) = \mathscr{H}om_{A, Z}(M, N) .
+\]</p>
+<p>Posons \(M_Z = M \otimes_A A_Z\). Il résulte de IV 14 que \(M_Z\) est l'image directe sur \(E\) de l'image
+réciproque sur \(Z\) de \(M\). On a donc, compte tenu de 6.7 des isomorphismes</p>
+<p>(6.8.3)
+\[
+\mathscr{E}xt^q_{A, Z}(M, N) \simeq \mathscr{E}xt^q_A(M_Z, N) .
+\]</p>
+<p>Passons maintenant aux invariants globaux. On pose</p>
+<p>(6.8.4)
+\[
+\operatorname{Hom}_{A, Z}(M, N) = \operatorname{Ext}^0_{A, Z}(E; M, N) = H^0_Z(E, \mathscr{H}om_A(M, N)) .
+\]</p>
+<p>Le groupe \(\operatorname{Hom}_{A, Z}(M, N)\) est le sous-groupe du groupe des morphismes de \(M\) dans \(N\) dont
+le support est dans \(Z\) (IV 14) i.e. qui sont nuls sur \(U\). Plus généralement, pour tout objet \(X\) de \(E\),
+on pose</p>
+<p>(6.8.5)
+\[
+\operatorname{Ext}^0_{A, Z}(X; M, N) = H^0_Z(X, \mathscr{H}om_A(M, N)) .
+\]</p>
+<p>Les foncteurs \(N \longmapsto \operatorname{Ext}^0_{A, Z}(X; M, N)\) sont exacts à gauche. Les foncteurs dérivés
+sont notés \(\operatorname{Ext}^q_{A, Z}(X; M, N)\). Ce sont les <u>groupes \(\operatorname{Ext}\) à supports dans</u>
+\(Z\). Les définitions 6.3.6, 6.8.1 et 6.8.5 et les isomorphismes 6.7 fournissent des isomorphismes</p>
+<p>(6.8.6)
+\[
+\operatorname{Ext}^0_{A, Z}(X; M, N) \simeq
+\begin{cases}
+H^0(X, \mathscr{H}om_{A, Z}(M, N)) , \\
+\operatorname{Ext}^0_A(X; M, \underline{H}^0_Z(N)) , \\
+\operatorname{Ext}^0_A(X; M_Z, N) .
+\end{cases}
+\]</p>
+<p>Le dernier isomorphisme de (6.8.6) fournit des isomorphismes</p>
+<p>(6.8.7)
+\[
+\operatorname{Ext}^q_{A, Z}(X; M, N) \simeq \operatorname{Ext}^q_A(X; M_Z, N) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Il existe deux suites spectrales fonctorielles en \(M\) et \(N\)
+compatibles avec les changements de fermés</p>
+  <p>(6.9.1)
+\[
+\mathscr{E}xt^{p+q}_{A, Z}(M, N) \Longleftarrow
+\begin{cases}
+E_2^{p,q} = \underline{H}^p_Z(\mathscr{E}xt^q_A(M, N)) , \\
+{}'E_2^{p,q} = \mathscr{E}xt^p_A(M, \underline{H}^q_Z(N)) .
+\end{cases}
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>Il existe trois suites spectrales fonctorielles en \(X\), \(M\) et
+\(N\) compatibles avec les changements de fermés</p>
+  <p>(6.9.2)
+\[
+\operatorname{Ext}^{p+q}_{A, Z}(X; M, N) \Longleftarrow
+\begin{cases}
+E_2^{p,q} = H^p_Z(X, \mathscr{E}xt^q_A(M, N)) , \\
+{}'E_2^{p,q} = H^p(X, \mathscr{E}xt^q_{A, Z}(M, N)) , \\
+{}''E_2^{p,q} = \operatorname{Ext}^p_A(X; M, \underline{H}^q_Z(N)) .
+\end{cases}
+\]</p></li>
+  <li><span class="item-label">3)</span> <p>Les faisceaux \(\mathscr{E}xt^q_{A, Z}(M, N)\) sont canoniquement
+isomorphes aux faisceaux associés aux préfaisceaux \(X \longmapsto \operatorname{Ext}^q_{A, Z}(X; M, N)\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>Lorsque \(N\) est injectif, le faisceau \(\mathscr{H}om_A(M, N)\) est flasque 4.10 donc acyclique pour
+\(\underline{H}^0_Z\) (6.6). La première suite spectrale de 6.9.1 est une suite spectrale de foncteurs composés
+(6.8.1). De même, lorsque \(N\) est injectif, \(\underline{H}^0_Z(N)\) est injectif (4.11) et la deuxième suite
+spectrale de 6.9.1 est une suite spectrale de foncteurs composés déduite de 6.7. Les suites spectrales de 6.9.2
+sont des suites spectrales de foncteurs composés déduites de la définition 6.8.5 et les deux premiers
+isomorphismes de 6.8.6. Enfin, en faisant varier \(X\) dans la deuxième suite spectrale de 6.9.2 et en prenant
+les faisceaux associés, on obtient une suite spectrale de faisceaux qui dégénère grâce à 3.1 et qui fournit les
+isomorphismes de 3).</p>
+<div class="thm thm-plain proposition" id="V.6.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.10</span></div>
+  <div class="thm-body"><p>Les foncteurs \((M, N) \longmapsto \mathscr{E}xt^q_{A, Z}(M, N)\), \(q \geq 0\), et
+\((M, N) \longmapsto \operatorname{Ext}^q_{A, Z}(X; M, N)\), \(q \geq 0\), sont des \(\delta\)-foncteurs en chacune des
+variables \(M\) et \(N\). En notant \(M_U\) le faisceau \(M \otimes_A A_U\) (cf. IV 11), on a une longue suite
+exacte</p></div>
+</div>
+<p>(6.10.1)
+\[
+\dots \overset{\delta}{\longrightarrow} \mathscr{E}xt^q_{A, Z}(M, N) \longrightarrow \mathscr{E}xt^q_A(M, N)
+\longrightarrow \mathscr{E}xt^q_A(M_U, N) \overset{\delta}{\longrightarrow} \mathscr{E}xt^{q+1}_{A, Z}(M, N)
+\longrightarrow \dots
+\]</p>
+<p>et une suite exacte analogue par les groupes \(\operatorname{Ext}\).</p>
+<p>Les foncteurs \(\mathscr{E}xt^q_A(\cdot, \cdot)\) et \(\operatorname{Ext}^q_A(X; \cdot, \cdot)\) forment des
+\(\delta\)-foncteurs par rapport à chacune des variables (6.2) et le foncteur \(M \longmapsto M_Z\) est exact car
+\(A_Z\) est plat (1.3.3). La première assertion résulte donc des isomorphismes 6.8.3 et 6.8.7. La suite exacte
+6.10.1 et la suite exacte analogue pour les groupes \(\operatorname{Ext}\) est la longue suite exacte du
+\(\delta\)-foncteur
+\[
+\mathscr{E}xt^q_A(\cdot, N) , \quad q \geq 0 \quad (\text{resp. } \operatorname{Ext}^q_A(X; \cdot, N) , \quad q \geq 0)
+\]
+relative à la suite exacte \(0 \longrightarrow M_U \longrightarrow M \longrightarrow M_Z \longrightarrow 0\), compte tenu
+de 6.8.3 et 6.8.7.</p>
+<h3 id="V.6.11">6.11.</h3>
+<p>Indiquons brièvement comment on peut étendre ces résultats au cas des familles de supports. Soit \(E\) un
+topos. Pour tout objet \(X\) de \(E\) désignons par \(\operatorname{Fer}(X)\) l'ensemble des fermés du topos
+\(E_{/X}\). Cet ensemble est en correspondance biunivoque, par passage au complémentaire, avec l'ensemble des
+ouverts du topos \(E_{/X}\), i.e. avec l'ensemble des sous-objets de \(X\) (IV 8). Le préfaisceau
+\(\operatorname{Fer} : X \longmapsto \operatorname{Fer}(X)\) est en fait un \(\mathcal{U}\)-faisceau ainsi qu'on le
+vérifie immédiatement, il est donc représentable. En d'autres termes, il existe un objet de \(E\) noté encore
+\(\operatorname{Fer}\) et un fermé \(Z_{\operatorname{Fer}}\) de \(E_{/\operatorname{Fer}}\) tel que pour tout \(X\),
+tout élément de \(\operatorname{Fer}(X)\) se déduise de \(Z_{\operatorname{Fer}}\) par un changement de base par un
+morphisme \(u_Z : X \longrightarrow \operatorname{Fer}\) uniquement déterminé par \(Z\).</p>
+<div class="thm thm-remark definition" id="V.6.12">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.12</span></div>
+  <div class="thm-body">
+  <p>On appelle <u>famille de supports de</u> \(E\) un sous-ensemble \(\Phi\) de l'ensemble des fermés de \(E\)
+qui possède les propriétés suivantes :</p>
+  <p>(S1) La réunion d'une famille finie d'éléments de \(\Phi\) appartient à \(\Phi\).</p>
+  <p>(S2) Tout fermé de \(E\) contenu dans un élément de \(\Phi\) est un élément de \(\Phi\).</p>
+  </div>
+</div>
+<h3 id="V.6.12.1">6.12.1</h3>
+<p>Soient \(E\) un topos, \(\Phi\) une famille de supports de \(E\), \(X\) un objet de \(E\). On désigne par
+\(\Phi(X)\) la plus petite famille de supports de \(E_{/X}\) qui contient les fermés de \(E_{/X}\) déduits de
+fermés de \(\Phi\) par le changement de base \(X \longrightarrow e\) (\(e\) objet final de \(E\)). Le foncteur
+\(X \longmapsto \Phi(X)\) est un sous-préfaisceau du faisceau \(\operatorname{Fer}\). Il est donc séparé.</p>
+<h3 id="V.6.12.2">6.12.2</h3>
+<p>On dit qu'une famille \(\Phi\) de supports de \(E\) est <u>de caractère local</u> si elle possède la propriété
+suivante :</p>
+<p>(CL) Pour toute famille épimorphique \((X_i \longrightarrow e)\), \(i \in I\) (où \(e\) est l'objet final de
+\(E\)) la suite d'ensembles
+\[
+\Phi \longrightarrow \prod_i \Phi(X_i) \rightrightarrows \prod_{i,j} \Phi(X_i \times X_j)
+\]
+est exacte.</p>
+<p>Soit \(a\Phi\) le faisceau associé au préfaisceau \(X \longmapsto \Phi(X)\) (6.12.1). La condition (CL) est
+équivalente à la condition que le morphisme canonique \(\Phi \longrightarrow a\Phi(e)\) soit une bijection. (cf.
+la construction du faisceau associé dans II dans le cas d'un préfaisceau séparé). Pour vérifier (CL) on peut donc
+se limiter à une famille finale de familles épimorphiques \((X_i \longrightarrow e)\), \(i \in I\).</p>
+<div class="thm thm-remark example" id="V.6.12.3">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">6.12.3</span></div>
+  <div class="thm-body">
+  <p>1) Soit \(Z\) un fermé de \(E\). L'ensemble des fermés de \(E\) contenus dans \(Z\) est une famille de
+supports de \(E\). Elle est de caractère local.</p>
+  <p>2) Soit \(T\) un espace topologique et \(\Phi\) une famille de supports paracompactifiants de \(T\) [7]. La
+famille \(\Phi\) n'est pas, en général, de caractère local.</p>
+  <p>3) Soient \(T\) un espace topologique et \(p\) un entier. La famille de \(\Phi_p\) des fermés de \(T\) de
+codimension de Krull \(\geq p\), est une famille de supports de \(T\). Elle est de caractère local.</p>
+  <p>4) Soit \(E\) un topos possédant la propriété suivante : toute famille épimorphique
+\((X_i \longrightarrow e)\), \(i \in I\), est majorée par une famille épimorphique finie. Alors toute famille de
+supports de \(E\) est de caractère local. En effet, en utilisant l'exemple 1), il suffit de montrer qu'une limite
+inductive filtrante \(\Phi_\lambda\) de familles de caractère local est une famille de caractère local, ce qui
+résulte immédiatement du passage à la limite inductive sur la suite d'ensembles
+\[
+\Phi_\lambda \longrightarrow \prod_i \Phi_\lambda(X_i) \rightrightarrows \prod_{i,j} \Phi_\lambda(X_i \times X_j) ,
+\]
+où \((X_i \longrightarrow e)\), \(i \in I\), est une famille épimorphique finie. En effet d'après 6.12.2 et
+l'hypothèse sur \(E\), on peut se limiter à des familles épimorphiques finies pour vérifier les conditions (CL)
+et comme les limites inductives filtrantes commutent aux limites projectives finies (I 2), l'exactitude de ces
+suites d'ensembles est conservée par passage à la limite inductive.</p>
+  <p>5) Soit \(E\) un topos cohérent (VI 2.3). Alors d'après ce qui précède toute famille de support de \(E\) est
+de caractère local.</p>
+  </div>
+</div>
+<h3 id="V.6.13">6.13</h3>
+<p>Soient \((E, A)\) un topos annelé, \(\Phi\) une famille de supports de \(E\), \(N\) un \(A\)-Module (à gauche
+pour fixer les idées), \(X\) un objet de \(E\). On pose</p>
+<p>(6.13.1)
+\[
+\underline{H}^0_\Phi(N) = \varinjlim_{Z \in \Phi} \underline{H}^0_Z(N) ,
+\]</p>
+<p>(6.13.2)
+\[
+H^0_\Phi(E, N) = \varinjlim_{Z \in \Phi} H^0_Z(E, N) .
+\]</p>
+<p>Soit \(M\) un \(A\)-Module à gauche, on pose :</p>
+<p>(6.13.3)
+\[
+\mathscr{E}xt^0_{A, \Phi}(M, N) = \mathscr{H}om_{A, \Phi}(M, N) = \varinjlim_{Z \in \Phi} \mathscr{E}xt^0_{A, Z}(M, N) ,
+\]</p>
+<p>(6.13.4)
+\[
+\operatorname{Ext}^0_{A, \Phi}(X; M, N) = \operatorname{Hom}_{A|X, \Phi(X)}(M|X, N|X) =
+\varinjlim_{Z \in \Phi} \operatorname{Ext}^0_{A, Z}(X; M, N) .
+\]</p>
+<p>On a des isomorphismes canoniques :</p>
+<p>(6.13.5)
+\[
+\mathscr{E}xt^0_{A, \Phi}(M, N) \simeq \underline{H}^0_\Phi(\mathscr{E}xt^0_A(M, N)) ,
+\]</p>
+<p>(6.13.6)
+\[
+\operatorname{Ext}^0_{A, \Phi}(X; M, N) \simeq H^0_\Phi(X, \mathscr{E}xt^0_A(M, N)) .
+\]</p>
+<p>Lorsque \(\Phi\) est la famille des fermés contenus dans un fermé \(Z\), on a des isomorphismes :</p>
+<p>(6.13.7)
+\[
+\begin{cases}
+\underline{H}^0_\Phi \simeq \underline{H}^0_Z , \\
+H^0_\Phi \simeq H^0_Z , \\
+\mathscr{E}xt^0_{A, \Phi}(\cdot, \cdot) \simeq \mathscr{E}xt^0_{A, Z}(\cdot, \cdot) , \\
+\operatorname{Ext}^0_{A, \Phi}(X; \cdot, \cdot) \simeq \operatorname{Ext}^0_{A, Z}(X; \cdot, \cdot) .
+\end{cases}
+\]</p>
+<p>Les limites inductives qui définissent les foncteurs précédents sont filtrantes. Par suite ces foncteurs sont
+exacts à gauche. Leurs foncteurs dérivés droits sont notés :</p>
+<p>(6.13.8)
+\[
+\underline{H}^q_\Phi , \quad H^q_\Phi , \quad \mathscr{E}xt^q_{A, \Phi}(\cdot, \cdot) , \quad
+\operatorname{Ext}^q_{A, \Phi}(X; \cdot, \cdot) .
+\]</p>
+<p>Ils se calculent eux aussi par limites inductives des foncteurs \(\underline{H}^q_Z\), \(H^q_Z\), etc.., pour
+\(Z\) parcourant \(\Phi\).</p>
+<p>Des isomorphismes 6.13.5 et 6.13.6, on tire deux suites spectrales par passage à la limite inductive sur la
+première suite spectrale de 6.9.1 et la première suite spectrale de 6.9.2 :</p>
+<p>(6.13.9)
+\[
+\mathscr{E}xt^{p+q}_{A, \Phi}(M, N) \Longleftarrow E_2^{p,q} = \underline{H}^p_\Phi(\mathscr{E}xt^q_A(M, N)) ,
+\]</p>
+<p>(6.13.10)
+\[
+\operatorname{Ext}^{p+q}_{A, \Phi}(X; M, N) \Longleftarrow E_2^{p,q} = H^p_\Phi(X, \mathscr{E}xt^q_A(M, N)) .
+\]</p>
+<h3 id="V.6.14">6.14</h3>
+<p>Avec les notations de 6.13, on a, sans hypothèse sur \(\Phi\), un morphisme fonctoriel</p>
+<p>(6.14.1)
+\[
+\theta : H^0_\Phi(N) \longrightarrow H^0(E, \underline{H}^0_\Phi(N)) .
+\]</p>
+<p>Ce morphisme est toujours injectif mais n'est pas en général un isomorphisme. Cependant, si \(\Phi\) est de
+<u>caractère local</u>, le morphisme \(\theta\) est un isomorphisme ainsi qu'on le vérifie immédiatement. De même
+si \(\Phi\) est de caractère local, on a un isomorphisme</p>
+<p>(6.14.2)
+\[
+\theta' : \operatorname{Ext}^0_{A, \Phi}(E; M, N) \simeq H^0(E, \mathscr{E}xt^0_{A, \Phi}(M, N)) .
+\]</p>
+<div class="thm thm-plain proposition" id="V.6.15">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.15</span></div>
+  <div class="thm-body"><p>Soient \((E, A)\) un topos annelé, tel que \(E\) soit cohérent (VI 2.3), \(\Phi\) une
+famille de supports de \(E\), \(M\) et \(N\) deux \(A\)-Modules. Il existe deux suites spectrales :</p></div>
+</div>
+<p>(6.15.1)
+\[
+H^{p+q}_\Phi(E, N) \Longleftarrow E_2^{p,q} = H^p_\Phi(E, \underline{H}^q_\Phi(N)) ,
+\]</p>
+<p>(6.15.2)
+\[
+\operatorname{Ext}^{p+q}_{A, \Phi}(E; M, N) \Longleftarrow E_2^{p,q} = H^p(E, \mathscr{E}xt^q_{A, \Phi}(M, N)) .
+\]</p>
+<p>Ces suites spectrales se déduisent de la suite spectrale 6.4.2 et de la deuxième suite spectrale 6.9.2 par
+passage à la limite inductive sur les fermés \(Z\) de \(\Phi\), compte tenu de ce que la cohomologie d'un topos
+cohérent commute aux limites inductives de faisceaux (IV 5).</p>
+<h3 id="V.6.16">6.16</h3>
+<p>Signalons, sans démonstration, qu'on peut étendre au cas des famille de supports la deuxième suite spectrale
+de 6.9.1 et la troisième suite spectrale de 6.9.2 (avec \(X\) = objet final de \(E\)) en supposant que le topos
+\(E\) est cohérent et que le Module \(M\) est parfait [13].</p>
+<p>Enfin on peut aussi généraliser la notion de familles de supports en introduisant les préfaisceaux de
+familles de supports, les faisceaux de familles de supports et les groupes et faisceaux de cohomologie
+correspondants<sup class="footnote-ref"><a id="V-fn3ref" href="#V-fn3">(∗)</a></sup>.</p>
+<section id="footnotes"><ol><li id="V-fn1"><p>(∗) Comparer avec SGA 2 I pour le cas des espaces topologiques ordinaires, ainsi que l'exposé de HARTSHORNE cité p.80 plus bas. </p> <a class="backref" href="#V-fn1ref">↩</a></li><li id="V-fn2"><p>(∗) cette suite exacte précise le rôle des invariants cohomologiques globaux \(H^q_Z(E, N)\) comme des "groupes de cohomologie de \(E\) modulo l'ouvert \(U\), à coefficient dans \(M\)". </p> <a class="backref" href="#V-fn2ref">↩</a></li><li id="V-fn3"><p>(∗) cf. [12] chap. IV, § 1 (Lecture Notes 20, Springer) pour le développement de ces notions sous forme de fugue avec variations. </p> <a class="backref" href="#V-fn3ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="V-5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-7.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

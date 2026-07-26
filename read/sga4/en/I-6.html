@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 6. Faithful functors and conservative functors — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 6. Faithful functors and conservative functors. Definition 6.1 Let E be a category, (\varphi_i : E \to F_i)_{i\in I} a family of functors \varphi_i : E \to F_i . The family of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/I-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 6. Faithful functors and conservative functors — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 6. Faithful functors and conservative functors. Definition 6.1 Let E be a category, (\varphi_i : E \to F_i)_{i\in I} a family of functors \varphi_i : E \to F_i . The family of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/I-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 6. Faithful functors and conservative functors — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/I-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/I-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.6">6. Faithful functors and conservative functors</h2>
+<div class="thm thm-remark definition" id="I.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>Let \(E\) be a category, \((\varphi_i : E \to F_i)_{i\in I}\) a family of
+functors
+\[
+\varphi_i : E \to F_i .
+\]
+The family of functors \((\varphi_i)\) is said to be <em>faithful</em> if for every pair of objects \(X, Y\) of
+\(E\), and every pair of arrows \(u, v : X \rightrightarrows Y\), the relation \(\varphi_i(u) = \varphi_i(v)\) for every \(i \in I\)
+implies \(u = v\) (in other words, if the map \(\mathrm{Hom}(X,Y) \to \prod_i \mathrm{Hom}(\varphi_i(X), \varphi_i(Y))\)
+defined by \((\varphi_i)\) is injective). The family of functors \((\varphi_i)\) is said to be <em>conservative</em>
+if every arrow \(u\) of \(E\), such that \(\varphi_i(u)\) is an isomorphism for every \(i \in I\), is an
+isomorphism. One says that \((\varphi_i)\) is <em>conservative for monomorphisms</em> (resp. <em>for
+epimorphisms</em>, resp. ....) if the preceding condition is satisfied whenever \(u\) is a
+monomorphism (resp. an epimorphism, resp. ....).</p></div>
+</div>
+<h3 id="I.6.1.1">6.1.1.</h3>
+<p>If one introduces the unique functor
+\[
+\varphi : E \to F = \prod_{i\in I} F_i
+\]
+defined by the family of functors \((\varphi_i)\), it is clear that the latter is faithful (resp.
+conservative, resp. conservative for monomorphisms, resp. ...) if and only if the
+functor \(\varphi\) is faithful (resp. conservative, resp. ...) (by which one means that the family
+reduced to the single object \(\varphi\) is faithful, resp. conservative, resp. ...). One could therefore, without
+major inconvenience, restrict ourselves in what follows to the case of a family reduced to a single
+functor. For the convenience of future references, we shall nevertheless give the following
+statements for families.</p>
+<p>The notions of 6.1 are especially useful when the \(\varphi_i\) satisfy suitable exactness
+properties, and in this case they tend to coincide:</p>
+<div class="thm thm-plain proposition" id="I.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body">
+  <p>The notations are those of 6.1.</p>
+  <p>(i) If the kernels of double arrows, or the cokernels of double arrows, are
+representable in \(E\), and if the \(\varphi_i\) commute with them, then one has the implication
+  \[
+  (\varphi_i) \text{ conservative} \implies (\varphi_i) \text{ faithful} .
+  \]</p>
+  <p>(ii) Suppose that the fibre products (resp. the amalgamated sums) are
+representable in \(E\), and that the \(\varphi_i\) commute with them. Suppose \((\varphi_i)\) faithful or
+conservative; then for every arrow \(u\) of \(E\), \(u\) is a monomorphism (resp. an
+epimorphism) if and only if for every \(i \in I\), the same holds for \(\varphi_i(u)\).</p>
+  <p>(iii) Suppose that in \(E\) the fibre products and the amalgamated sums are
+representable and that the \(\varphi_i\) commute with them, and that every arrow in \(E\) that is a
+bimorphism (i.e. a monomorphism and an epimorphism) is an isomorphism. Then one has
+the implication
+  \[
+  (\varphi_i) \text{ faithful} \implies (\varphi_i) \text{ conservative} .
+  \]</p>
+  <p>(iv) Suppose that in \(E\) the fibre products (resp. the amalgamated sums) are
+representable, and that the \(\varphi_i\) commute with them. Then, if \((\varphi_i)\) is conservative for
+monomorphisms (resp. for epimorphisms) then \((\varphi_i)\) is even conservative.</p>
+  <p>(v) Let \(D\) be a type of diagram, \(F : d \mapsto F(d)\) a diagram of type \(D\) in
+\(E\), \(X\) an object of \(E\) and \(u = (u_d)_{d\in D}\) a family of arrows
+  \[
+  X \to F(d) \qquad (\text{resp. } F(d) \to X) .
+  \]
+  Suppose that \((\varphi_i)\) is conservative, that the projective (resp. inductive) limits of
+type \(D\) are representable in \(E\), and that the \(\varphi_i\) commute with them. Then, for \(u\)
+to make \(X\) a projective (resp. inductive) limit of \(F\) in \(E\), it is necessary and sufficient that
+for every \(i \in I\), \(\varphi_i(u)\) make \(\varphi_i(X)\) a projective (resp. inductive) limit of
+\(\varphi_i(F)\) in \(F_i\).</p>
+  </div>
+</div>
+<p>Proof. (i) For the non-resp. statement, it suffices, for a given double arrow
+\(u, v : X \rightrightarrows Y\), to express the equality \(u = v\) by the condition that the inclusion \(\mathrm{Ker}(u,v) \to X\)
+is an isomorphism. Here and in what follows, we dispense with repeating the dual argument for
+the dual statement.</p>
+<p>(ii) If \((\varphi_i)\) is faithful, one expresses the condition that \(u : X \to Y\) be a
+monomorphism by the equality \(\mathrm{pr}_1 = \mathrm{pr}_2\) for the fibre product \(X \times_Y X\). If \((\varphi_i)\) is
+conservative, one expresses it by the condition that the diagonal morphism \(\delta : X \to X \times_Y X\)
+be an isomorphism.</p>
+<p>(iv) As in this last argument, one sees that it in fact sufficed to suppose \((\varphi_i)\)
+conservative for monomorphisms. But this then implies that \((\varphi_i)\) is conservative
+outright. Indeed, if \(u \in \mathrm{fl}\, E\) is such that \(\varphi_i(u)\) are isomorphisms, one
+concludes that they are monomorphisms by what precedes, hence isomorphisms
+by the hypothesis on \((\varphi_i)\).</p>
+<p>(iii) Is a trivial consequence of (ii).</p>
+<p>(v) Is a trivial consequence of the definitions.</p>
+<p>Let us note the following consequence of (i) (ii) (iv):</p>
+<div class="thm thm-plain corollaire" id="I.6.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body">
+  <p>Suppose that in \(E\) the fibre products and the amalgamated sums are
+representable and that the \(\varphi_i\) commute with them, and that the kernels of double arrows or the
+cokernels of double arrows are representable and that the \(\varphi_i\) commute with them. (It suffices,
+for example, that the finite projective limits and the finite inductive limits be
+representable in \(E\), and that the \(\varphi_i\) be exact functors.) Then the following conditions
+are equivalent:</p>
+  <p>a) \((\varphi_i)\) is faithful.</p>
+  <p>b) \((\varphi_i)\) is conservative.</p>
+  <p>c) \((\varphi_i)\) is conservative for monomorphisms.</p>
+  <p>c') \((\varphi_i)\) is conservative for epimorphisms.</p>
+  </div>
+</div>
+<p>Let us also mention, for the record:</p>
+<div class="thm thm-plain proposition" id="I.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body"><p>Let \(\varphi : E \to F\) be a functor admitting a right adjoint \(\psi\)
+(hence \(\mathrm{Hom}(\varphi(X),Y) \xrightarrow{\ \sim\ } \mathrm{Hom}(X,\psi(Y))\)). For \(\varphi\) (resp. \(\psi\)) to be faithful, it
+is necessary and sufficient that for every element \(X\) of \(E\) (resp. every element \(Y\) of \(F\)), the
+adjunction morphism \(X \to \psi\varphi(X)\) be a monomorphism. For \(\varphi\) (resp. \(\psi\))
+to be fully faithful, it is necessary and sufficient that the preceding adjunction morphism be an
+isomorphism.</p></div>
+</div>
+<p>Indeed, if \(X', X\) are two objects of \(E\), the map
+\[
+\mathrm{Hom}(X',X) \to \mathrm{Hom}(\varphi(X'),\varphi(X)) \tag{\(*\)}
+\]
+is identified with the map deduced from
+\[
+X \to \psi\varphi(X) \tag{\(**\)}
+\]
+by application of the functor \(\mathrm{Hom}(X',-)\). Hence for \((*)\) to be a monomorphism (resp. an
+isomorphism) for every \(X'\), \(X\) being fixed, it is necessary and sufficient that the
+adjunction morphism \((**)\) be a monomorphism (resp. an isomorphism).</p>
+<div class="thm thm-plain proposition" id="I.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body">
+  <p>Let \(p : E' \to E\) be a functor. The following conditions are equivalent:</p>
+  <p>(i) \(p\) is faithful, conservative and fibrant (SGA 1 VI 6.1).</p>
+  <p>(ii) \(p\) is a fibrant functor whose fibres are discrete categories.</p>
+  <p>(iii) For every \(X' \in \mathrm{ob}\, E'\), the functor \(E'_{/X'} \to E_{/p(X')}\) induced by \(p\) is
+an equivalence of categories, surjective on objects.</p>
+  <p>(iv) (When \(E\) is a \(\mathcal{U}\)-category). There exists an element \(F \in \mathrm{ob}\, \widehat{E}\) and an
+equivalence of categories over \(E\) (SGA 1 VI 4.3)
+  \[
+  E' \xrightarrow{\ \approx\ } E_{/F}
+  \]
+  (where \(E_{/F}\) is the full subcategory of \(\widehat{E}_{/F}\) formed of the arrows \(X \to F\) whose
+source is in \(E\)).</p>
+  </div>
+</div>
+<h3 id="I.6.5.1">6.5.1.</h3>
+<p>Recall that a category \(C\) is said to be <em>discrete</em> if it is a groupoid (i.e.
+every arrow in it is invertible) and if it is <em>rigid</em> (i.e. the group of automorphisms of
+every object is reduced to the unit group); it amounts to the same to say that the category is
+equivalent to the category \(C'\) defined by a set \(I\) (with \(\mathrm{ob}\, C' = I\), and as sole
+arrows the identity arrows). When one already supposes that \(C\) is a groupoid, then to say
+that \(C\) is discrete amounts to saying that for two objects \(X, Y\) of \(C\), there exists at most one
+arrow from \(X\) to \(Y\), i.e. that \(C\) is isomorphic to the category defined by a preordered
+set.</p>
+<p>The equivalence of conditions (i) and (ii) of 6.5 is an immediate consequence of the preceding
+reminders and of the following.</p>
+<div class="thm thm-plain lemme" id="I.6.5.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.5.2</span></div>
+  <div class="thm-body">
+  <p>Let \(p : E' \to E\) be a fibrant functor. Then:</p>
+  <p>(i) For \(p\) to be conservative, it is necessary and sufficient that its fibre categories be
+groupoids.</p>
+  <p>(ii) For \(p\) to be faithful, it is necessary and sufficient that its fibre categories be
+ordered categories.</p>
+  </div>
+</div>
+<p>Proof of 6.5.2. (i) Suppose \(p\) conservative. For every arrow \(u\) of a fibre
+\(E'_X\), \(p(u) = \mathrm{id}_X\) is an isomorphism, hence \(u\) is an isomorphism in \(E'\), hence also
+in \(E'_X\) (since an inverse of \(u\) in \(E'\) will obviously be an inverse in \(E'_X\)). Hence \(E'_X\)
+is a groupoid. Conversely, suppose the \(E'_X\) are groupoids, and let \(u'\) be an arrow of
+\(E'\) such that \(p(u')\) is an isomorphism; let us prove that \(u\) is an isomorphism. For this one
+notes that, \(p\) being fibrant, one can factor \(u' : X' \to Y'\) into a composite
+\(X' \to u^*(Y') \to Y'\), where the first arrow is an \(X\)-morphism (NB \(X = p(X')\), \(u = p(u')\))
+and the second is a cartesian morphism over \(u\). The first arrow is an
+isomorphism since \(E'_X\) is a groupoid, and the second is one, since a
+<em>cartesian</em> morphism of a fibred category is obviously an isomorphism as soon as its projection is.</p>
+<p>(ii) Suppose \(p\) faithful, and let \(X', Y'\) be two objects of a fibre category \(E'_X\). Then
+two arrows from \(X'\) to \(Y'\) are over the same arrow \(\mathrm{id}_X\) of \(E\), hence are
+identical, hence \(E'_X\) is ordered.</p>
+<p>Conversely, suppose the fibre categories ordered, and let us prove that \(p\) is faithful.
+Let then \(u', v' : X' \rightrightarrows Y'\) be arrows of \(E'\) over one and the same arrow \(u : X \to Y\)
+of \(E\). They then factor into \(X' \rightrightarrows u^*(Y') \to Y'\), where the two arrows
+\(X' \rightrightarrows u^*(Y')\) are arrows of \(E'_X\) with the same source and the same target; these are therefore
+equal, hence \(u' = v'\), q.e.d.</p>
+<p>Let us return to the proof of 6.5. We have proved (i) ⟺ (ii). On the other hand (ii) ⟺ (iv)
+is quite clear: indeed, on the one hand the category \(E_{/F}\) is fibred over \(E\) with fibre
+categories the discrete categories defined by the sets \(F(X)\), as follows at once from the definitions;
+on the other hand, if \(p\) is as in (ii), then by virtue of the <strong>sorites</strong>
+SGA 1 VI 8 the category \(E'\) fibred over \(E\) is \(E\)-equivalent to the split category over \(E\)
+defined by the functor \(E \to (\mathrm{Cat})\) defined by the functor \(F : E \to (\mathrm{Ens})\), associating to every
+\(X \in \mathrm{ob}\, E\) the set of isomorphism classes of objects of \(E'_X\). But this split category
+is \(E\)-isomorphic to the category \(E_{/F}\). Since (iv) ⟹ (iii) is clear, it remains to
+prove (iii) ⟹ (i). Now it is clear that for \(p\) to be faithful (resp. conservative) it is necessary and
+sufficient that the induced functors \(E'_{/X'} \to E_{/p(X')}\) be so, a fortiori it suffices that
+these be fully faithful; hence it remains only to prove that (iii) implies that
+\(p\) is fibrant. But one sees again that a functor \(p\) is fibrant if and only if the
+induced functors \(E'_{/X'} \to E_{/p(X')}\) are so. This is in particular the case if these are
+equivalences of categories surjective on objects.</p>
+<nav class="pager"><span><a href="I-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

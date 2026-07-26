@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>8 · The quotient categories — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 8, The quotient categories. Definition 2.1.1 A subcategory \mathscr{B} of a triangulated category \mathscr{A} is said to be thick if \mathscr{B} is a full triangulated subcategory of \mathscr{A} and if moreover…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VIII_2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VIII_2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8 · The quotient categories — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 8, The quotient categories. Definition 2.1.1 A subcategory \mathscr{B} of a triangulated category \mathscr{A} is said to be thick if \mathscr{B} is a full triangulated subcategory of \mathscr{A} and if moreover…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VIII_2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"8 · The quotient categories — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VIII_2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VIII_2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 8</nav>
+<main>
+<h2 id="VIII:2">2 The quotient categories</h2>
+<h3 id="VIII:2-1">2.1 Thick subcategories. Multiplicative systems of morphisms</h3>
+<p>We shall begin by giving two definitions.</p>
+<div class="thm thm-remark definition" id="VIII:2-1-1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-1-1"></span>
+A subcategory \(\mathscr{B}\) of a triangulated category \(\mathscr{A}\) is said to be
+<em>thick</em> if \(\mathscr{B}\) is a full triangulated subcategory of \(\mathscr{A}\)
+and if moreover \(\mathscr{B}\) has the following property:</p>
+<p>For every morphism \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) that factors through an object of \(\mathscr{B}\) and is contained
+in a distinguished triangle \((X,Y,Z,f,g,h)\), where \(Z\) is an object of \(\mathscr{B}\),
+the source of \(f\) and the target of \(f\) are objects of \(\mathscr{B}\).</p></div>
+</div>
+<p>The set of thick subcategories of \(\mathscr{A}\) will be denoted \(\mathscr{N}\).</p>
+<p>The intersection of any family of thick subcategories is
+a thick subcategory.</p>
+<div class="thm thm-remark definition" id="thm-VIII:2-1">
+  <div class="thm-head"><span class="thm-name">Definition</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{A}\) be a triangulated category. A set \(S\) of morphisms of \(\mathscr{A}\)
+is called a <em>multiplicative system of morphisms</em> if it has the
+following five properties:</p>
+<h4>FR1</h4>
+<p>VIII:FR1
+If \(f,g\in S\) and if \(f\) and \(g\) are composable, \(f\circ g\in S\). For every
+object \(X\) of \(\mathscr{A}\), the identity morphism of \(X\) is an element of \(S\).</p>
+<h4>FR2</h4>
+<p>VIII:FR2
+In the category \(\mathscr{A}\), every diagram</p>
+<div class="displaymath" id="disp-VIII:2-2">
+\[
+\xymatrix{
+  &amp; Y \ar[d]^-{s\in S} \\
+  Z \ar[r]^-f 
+    &amp; X 
+}
+\]
+</div>
+<p>can be completed into a commutative diagram</p>
+<div class="displaymath" id="disp-VIII:2-3">
+\[
+\xymatrix{
+  P \ar[r]^-g \ar[d]^-{t\in S} 
+    &amp; Y \ar[d]^-{s\in S} \\
+  Z \ar[r]^-f 
+    &amp; X 
+}
+\]
+</div>
+<p>Moreover the symmetric property holds.</p>
+<h4>FR3</h4>
+<p>VIII:FR3
+If \(f\) and \(g\) are morphisms, the following properties are
+equivalent:</p>
+<ol class="enumerate">
+<li><p>there exists an \(s\in S\) such that \(s\circ f=s\circ g\)</p></li>
+<li><p>there exists a \(t\in S\) such that \(f\circ t=g\circ t\)</p></li>
+</ol>
+<h4>FR4</h4>
+<p>VIII:FR4
+Let \(T\) be the translation functor of \(\mathscr{A}\). For every element \(s\) of \(S\),
+\(T(s)\in S\).</p>
+<h4>FR5</h4>
+<p>VIII:FR5
+\((X,Y,Z,u,v,w)\), \((X',Y',Z',u',v',w')\) being two distinguished triangles,
+\(f\) and \(g\) two elements of \(S\) such that the pair \((f,g)\) is a
+morphism from \(u\) to \(u'\), there exists a morphism \(h\in S\) such that
+\((f,g,h)\) is a morphism of triangles.</p></div>
+</div>
+<p>A multiplicative system of morphisms is said to be <em>saturated</em> if it has
+the following property:</p>
+<p>A morphism \(f\) belongs to \(S\) if and only if there exist two
+morphisms \(g\) and \(g'\) such that \(g\circ f\in S\) and \(f\circ g'\in S\).</p>
+<p>The intersection of any family of saturated multiplicative systems
+is a saturated multiplicative system.</p>
+<p>The set of saturated multiplicative systems will be denoted \(\mathscr{S}\).</p>
+<p>Let \(\mathscr{B}\) be a thick subcategory; one denotes by \(\varphi(\mathscr{B})\)
+the set of morphisms \(f\) that are contained in a distinguished triangle
+\((X,Y,Z,f,g,h)\) where \(Z\) is an object of \(\mathscr{B}\). \(\varphi(\mathscr{B})\) is a
+saturated multiplicative system.</p>
+<p>Let \(S\) be a saturated multiplicative system; one denotes by \(\psi(S)\) the
+full subcategory generated by the objects \(Z\) contained in a
+distinguished triangle \((X,Y,Z,f,g,h)\) where \(f\) is an element of \(S\). The
+subcategory \(\psi(S)\) is a thick subcategory.</p>
+<p>The main result of this section is then the following: \(\varphi\) is an
+isomorphism (preserving the order relation defined by inclusion) from
+\(\mathscr{N}\) onto \(\mathscr{S}\). The inverse isomorphism is none other than \(\psi\).</p>
+<h3 id="VIII:2-2">2.2 Universal problems</h3>
+<p>Let \(\mathscr{A}\) and \(\mathscr{A}'\) be two triangulated categories and \(F\) an exact
+functor from \(\mathscr{A}\) to \(\mathscr{A}'\). Let \(S(F)\) be the set of morphisms of \(\mathscr{A}\)
+that are carried by \(F\) to isomorphisms and \(\mathscr{B}(F)\) the full subcategory
+generated by the objects of \(\mathscr{A}\) that are carried by \(F\) to
+zero objects of \(\mathscr{A}'\). \(S(F)\) is a saturated multiplicative system and
+\(\mathscr{B}(F)\) is a thick subcategory. Moreover \(S(F) = \varphi(\mathscr{B}(F))\).
+Let then \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) a thick subcategory
+and \(S=\varphi(\mathscr{B})\) the corresponding saturated multiplicative system.
+The two universal problems below are equivalent.</p>
+<h3 id="sub-VIII:2-4">Problem 1</h3>
+<p>VIII:prob1
+To find a triangulated category \(\mathscr{A}/\mathscr{B}\) and an exact functor
+\(Q:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}/\mathscr{B}\) such that every exact functor from \(\mathscr{A}\) to a triangulated
+category \(\mathscr{A}'\) that carries the objects of \(\mathscr{B}\) to zero objects of
+\(\mathscr{A}'\) admits, in a unique way, a factorization of the form \(G\circ Q\)
+where \(G\) is an exact functor.</p>
+<h3 id="sub-VIII:2-5">Problem 2</h3>
+<p>VIII:prob2
+To find a triangulated category \(\mathscr{A}_S\) and an exact functor
+\(Q:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}_S\) such that every exact functor from \(\mathscr{A}\) to a triangulated
+category \(\mathscr{A}'\) that carries the morphisms of \(S\) to isomorphisms of
+\(\mathscr{A}'\) admits, in a unique way, a factorization of the form
+\(G\circ Q\) where \(G\) is an exact functor.</p>
+<p>(The writer begs the reader's indulgence for the use of this
+outdated and old-fashioned language.) We shall show, in the following
+section, that VIII:prob2problem 2 admits a solution. Hence
+the corresponding VIII:prob1problem 1 admits the same solution.</p>
+<h3 id="VIII:2-3">2.3 Calculus of fractions</h3>
+<h3 id="VIII:2-3-1">2.3.1 </h3>
+<p>Let \(\mathscr{A}\) be a triangulated category, \(S\) a saturated multiplicative
+system. Let us denote by \(\mathscr{A}[S^{-1}]\) the category of fractions of \(\mathscr{A}\)
+for the set of morphisms \(S\), and by \(Q\) the canonical functor from \(\mathscr{A}\) to
+\(\mathscr{A}[S^{-1}]\). The pair \((\mathscr{A}[S^{-1}],Q)\) solves the following problem: Every
+functor from \(\mathscr{A}\) to an arbitrary category (not necessarily
+additive) that carries the morphisms of \(S\) to isomorphisms factors, in a
+unique way, through \((\mathscr{A}[S^{-1}],Q)\). Such a pair always exists, with no
+hypothesis on the set of morphisms \(S\) <span class="cite">[<a class="cite-src" id="gz67-cite-1" href="#gz67">18</a>]</span><a class="footnote-ref" id="fn-VIII:2-1ref" href="#fn-VIII:2-1"><sup>1</sup></a>. However the set
+of morphisms \(S\), being a saturated multiplicative system, has the
+properties VIII:FR1FR1, VIII:FR2FR2,
+VIII:FR3FR3. Consequently, by <span class="cite">[<a class="cite-src" id="gz67-cite-2" href="#gz67">18</a>]</span>, the category
+\(\mathscr{A}[S^{-1}]\) can be obtained by a calculus of fractions, on the right or on the
+left. We shall recall how one obtains \(\mathscr{A}[S^{-1}]\) by a calculus of
+fractions on the right. (The calculus of fractions on the left is obtained by the
+procedure of reversing the arrows.)</p>
+<h3 id="VIII:2-3-2">2.3.2 </h3>
+<p>The objects of \(\mathscr{A}[S^{-1}]\) are the objects of \(\mathscr{A}\).</p>
+<ul class="itemize">
+<li><p>For every object \(X\) of \(\mathscr{A}\), let \(S_X\) denote the category of
+    arrows belonging to \(S\), having target \(X\). To every object \(Y\) of
+    \(\mathscr{A}\) one associates, functorially in \(Y\), the following functor on
+    \(S_X^\circ\) with values in the category of sets:
+    (\(S_X^\circ\) denotes the opposite category)</p>
+<div class="displaymath" id="disp-VIII:2-6">
+\[
+H_Y:s\mapsto \hom(\operatorname{source}(s),Y) \text{.}
+\]
+</div>
+<p>One then sets:</p>
+<div class="displaymath" id="disp-VIII:2-7">
+\[
+\hom_{\mathscr{A}[S^{-1}]}(X,Y) = \varinjlim_{S_X^\circ} H_Y \text{.}
+\]
+</div>
+<p>For everything concerning inductive limits, we refer to
+    <span class="cite">[<a class="cite-src" id="ar62-cite-2" href="#ar62">1</a>]</span>.</p>
+<p>One then observes, with pleasure, using VIII:FR1FR1,
+    VIII:FR2FR2, VIII:FR3FR3, that the category
+    \(S_X^\circ\) possesses the properties L1, L2, L3. The inductive limits
+    therefore possess all the good properties of inductive limits
+    over filtered ordered sets.</p></li>
+<li><p>Let \(X\), \(Y\), \(Z\) be three objects of \(\mathscr{A}\), \(a\) an element of
+    \(\hom_{\mathscr{A}[S^{-1}]}(X,Y)\) and \(b\) an element of
+    \(\hom_{\mathscr{A}[S^{-1}]}(Y,Z)\). Let \(s\) be an object of \(S_X\), \(\underline a\) an
+    element of \(\hom(\operatorname{source}(s),Y)\) whose image is \(a\), and
+    an object of \(S_y\), \(\underline b\) an element of
+    \(\hom(\operatorname{source}(t),Z)\) whose image is \(b\). One then has a
+    diagram:</p>
+<div class="equation" id="VIII:eq:2-3-2-1">
+\[
+\tag{1}
+    \xymatrix{
+      &amp; \bullet \ar[dl]_-s \ar[dr]^-{\underline a} 
+        &amp; 
+        &amp; \bullet \ar[dl]_-t \ar[dr]^-{\underline b} \\
+      X 
+        &amp; 
+        &amp; Y 
+        &amp; 
+        &amp; Z 
+    }
+\]
+</div>
+<p>which, by VIII:FR2FR2, can be completed into a
+    diagram:</p>
+<div class="displaymath" id="disp-VIII:2-8">
+\[
+\xymatrix{
+      &amp; &amp; \bullet \ar[dl]_-{t'} \ar[dr]^-{\underline c} \\
+      &amp; \bullet \ar[dl]_-s \ar[dr]^-{\underline a} 
+        &amp; &amp; \bullet \ar[dl]_-t \ar[dr]^-{\underline b} \\
+      X 
+        &amp; &amp; Y 
+        &amp; &amp; Z 
+    }
+\]
+</div>
+<p>Let us denote by \(b\circ a\) the image in \(\hom_{\mathscr{A}[S^{-1}]}(X,Z)\) of the morphism
+    \(\underline{b\circ c}\). One checks that, thanks to the properties
+    VIII:FR1FR1, VIII:FR2FR2,
+    VIII:FR3FR3, \(b\circ a\) does not depend on the chosen representatives
+    \(\underline a\) and \(\underline b\), and that it also does not depend
+    on the manner of completing the diagram (<a class="ref" href="#VIII:eq:2-3-2-1">1</a>). One
+    checks moreover that one has thereby defined a category \(\mathscr{A}[S^{-1}]\).</p></li>
+</ul>
+<p>We shall denote by \(Q\) the obvious functor: \(\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}[S^{-1}]\).</p>
+<p>Since \(\mathscr{A}\) is an additive category, \(\mathscr{A}[S^{-1}]\) is an additive
+category. Moreover, using VIII:FR4FR4 one shows that there
+exists one and only one translation functor on \(\mathscr{A}[S^{-1}]\), which we shall
+denote by \(T\), satisfying the relation:</p>
+<div class="displaymath" id="disp-VIII:2-9">
+\[
+Q\circ T = T\circ Q \text{.}
+\]
+</div>
+<p>Finally, with the help of VIII:FR5FR5, one shows that there exists one
+and only one triangulated structure on \(\mathscr{A}[S^{-1}]\) such that the functor \(Q\)
+is exact. The distinguished triangles of \(\mathscr{A}[S^{-1}]\) are none other than the
+triangles isomorphic to the images, under \(Q\), of the distinguished triangles of \(\mathscr{A}\).
+Denoting by \(\mathscr{A}_S\) the category \(\mathscr{A}[S^{-1}]\) equipped with this
+triangulated structure, one shows without difficulty that the pair
+\((\mathscr{A}_S,Q)\) is a solution to VIII:prob2problem 2.</p>
+<div class="thm thm-remark definition" id="VIII:2-3-3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-3-3"></span>
+Let \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) a thick subcategory
+of \(\mathscr{A}\), \((Q,\mathscr{A}/\mathscr{B})\) the solution of VIII:prob1problem 1
+(§<a class="ref" href="#VIII:2-2">2.2</a>). \(\mathscr{A}/\mathscr{B}\) will be called the <em>quotient category</em> of
+\(\mathscr{A}\) by \(\mathscr{B}\). \(Q\) will be called the canonical passage-to-the-quotient
+functor. More generally, let \(\mathscr{N}\) be a triangulated subcategory of
+\(\mathscr{A}\) and let \(\underline{\mathscr{N}}\) be the smallest thick subcategory
+containing \(\mathscr{N}\). The quotient category of \(\mathscr{A}\) by \(\mathscr{N}\): \(\mathscr{A}/\mathscr{N}\) will by
+definition be \(\mathscr{A}/\underline{\mathscr{N}}\).</p></div>
+</div>
+<h3 id="VIII:2-4">2.4 Properties of quotient categories</h3>
+<h3 id="VIII:2-4-1">2.4.1 </h3>
+<p>Let \(\mathscr{A}\) be a triangulated category and \(H\) a cohomological functor with
+values in an abelian category \(\mathscr{G}\). Let \(\mathscr{B}_H\) be the
+full subcategory generated by the objects all of whose translates
+are transformed by \(H\) into zero objects of \(\mathscr{G}\), and \(S_H\) the set of
+morphisms all of whose translates are transformed by \(H\) into
+isomorphisms of \(\mathscr{G}\). \(\mathscr{B}_H\) is a thick subcategory of \(\mathscr{A}\);
+\(S_H\) is a saturated multiplicative system. Moreover \(S_H=\varphi(\mathscr{B}_H)\)
+(§<a class="ref" href="#VIII:2-1">2.1</a>). The functor \(H\) factors in a unique manner through
+\((Q,\mathscr{A}/\mathscr{B}_H)\).</p>
+<div class="thm thm-plain theorem" id="VIII:2-4-2">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.4.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-4-2"></span>
+Let \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) a triangulated
+subcategory, \(\mathscr{N}\) a thick subcategory of \(\mathscr{A}\), \(S=\varphi(\mathscr{N})\)
+the corresponding saturated multiplicative system.</p>
+<ol class="enumerate">
+<li><p>The category \(\mathscr{N}\cap\mathscr{B}\) is a thick subcategory of
+    \(\mathscr{B}\). The corresponding multiplicative system is \(S\cap \mathscr{B}\).</p></li>
+<li><p>The two following properties are equivalent:</p>
+<ol class="enumerate">
+<li><p>For every object \(X\) of \(\mathscr{B}\) and every morphism \(s:R\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) where \(s\)
+        is an element of \(S\), there exists a morphism \(s':R'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} R\) where
+        \(s\circ'\) is an element of \(S\cap \mathscr{B}\); and
+        \(R'\in\operatorname{Ob}\mathscr{B}\).</p></li>
+<li><p>Every morphism from an object \(X\) of \(\mathscr{B}\) into an object \(Y\) of \(\mathscr{N}\)
+        factors through an object of \(\mathscr{N}\cap \mathscr{B}\).</p></li>
+</ol></li>
+<li><p>The properties (i)' and (ii)' obtained from (i) and (ii) by
+    reversing the arrows are equivalent.</p></li>
+<li><p>If properties (i) and (ii) hold, or else if
+    properties (i)' and (ii)' hold, the canonical functor</p>
+<div class="displaymath" id="disp-VIII:2-10">
+\[
+\xymatrix{
+      \mathscr{B}/\mathscr{N}\cap \mathscr{B} \ar[r] &amp; \mathscr{A}/\mathscr{N}
+    }
+\]
+</div>
+<p>is faithful.</p>
+<p>Since this functor is injective on objects, it realizes
+    \(\mathscr{B}/\mathscr{N}\cap\mathscr{B}\) as a subcategory of \(\mathscr{A}/\mathscr{N}\).</p></li>
+<li><p>If moreover \(\mathscr{B}\) is a full subcategory of \(\mathscr{A}\),
+    \(\mathscr{B}/\mathscr{N}\cap \mathscr{B}\) is a full subcategory of \(\mathscr{A}/\mathscr{N}\).</p></li>
+</ol></div>
+</div>
+<div class="thm thm-plain corollary" id="VIII:2-4-3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.4.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-4-3"></span>
+Let \(\mathscr{A}\subset \mathscr{B}\subset \mathscr{C}\) be three triangulated categories, \(\mathscr{A}\) a thick
+subcategory of \(\mathscr{B}\), \(\mathscr{B}\) a thick subcategory of \(\mathscr{C}\).
+Then \(\mathscr{A}\) is a thick subcategory of \(\mathscr{C}\), \(\mathscr{B}/\mathscr{A}\) is a
+thick subcategory of \(\mathscr{C}/\mathscr{A}\). The canonical functor
+\(\mathscr{C}/\mathscr{B} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (\mathscr{C}/\mathscr{A})/(\mathscr{B}/\mathscr{A})\) is an isomorphism.</p></div>
+</div>
+<h3 id="VIII:2-5">2.5 Properties of the passage-to-the-quotient functor</h3>
+<p>Let \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) a thick subcategory,
+\(S\) the corresponding multiplicative system, \(Q:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}/\mathscr{B}\) the canonical
+passage-to-the-quotient functor.</p>
+<div class="thm thm-plain proposition" id="VIII:2-5-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-5-1"></span>
+\(X\) and \(Y\) being objects of \(\mathscr{A}\), the following assertions are
+equivalent:</p>
+<ol class="enumerate">
+<li><p>Every morphism \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) such that there exists a morphism \(s:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), in
+    \(S\), satisfying \(f\circ s=0\), is a zero morphism.</p></li>
+<li><p>Every morphism \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) such that there exists a morphism \(s:Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\),
+    \(s\in S\), satisfying \(s\circ f=0\), is a zero morphism.</p></li>
+<li><p>Every morphism \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) that factors through an object of \(\mathscr{B}\) is
+    zero.</p></li>
+<li><p>The canonical map:</p>
+<div class="displaymath" id="disp-VIII:2-11">
+\[
+\hom_\mathscr{A}(X,Y) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \hom_{\mathscr{A}/\mathscr{B}}(Q(X),Q(Y))
+\]
+</div>
+<p>is injective.</p></li>
+</ol></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII:2-5-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-5-2"></span>
+Let \(X\) and \(Y\) be two objects of \(\mathscr{A}\). The following assertions are
+equivalent:</p>
+<ol class="enumerate">
+<li><p>Every diagram (\(s\in S\)):</p>
+<div class="displaymath" id="disp-VIII:2-12">
+\[
+\xymatrix{
+      &amp; Z \ar[dl]_-s \ar[dr]^-f \\
+      X 
+        &amp; &amp; Y 
+    }
+\]
+</div>
+<p>is completed into a diagram: \((s,t\in S\)):</p>
+<div class="displaymath" id="disp-VIII:2-13">
+\[
+\xymatrix{
+      &amp; Z' \ar[d]_-t \\
+      &amp; Z \ar[dl]_-s \ar[dr]^-f \\
+      X 
+        &amp; &amp; Y 
+    }
+\]
+</div>
+<p>where \(f\circ t\) factors through \((X,s\circ t)\).</p></li>
+<li><p>Assertion obtained by reversing the direction of the arrows in (a) and
+    interchanging \(X\) and \(Y\).</p></li>
+<li><p>Every diagram:</p>
+<div class="displaymath" id="disp-VIII:2-14">
+\[
+\xymatrix{
+      X \ar[r]^-f 
+        &amp; N \ar[r]^-g 
+        &amp; Y 
+    }
+\]
+</div>
+<p>where \(g\circ f=0\) and where \(N\) is an object of \(\mathscr{B}\), is completed into a
+    diagram:</p>
+<div class="displaymath" id="disp-VIII:2-15">
+\[
+\xymatrix{
+      &amp; N' \ar[d]^-i \\
+      X \ar[ur]^-h \ar[r]^-f 
+        &amp; N \ar[r]^-g 
+        &amp; Y 
+    }
+\]
+</div>
+<p>where \(f=i\circ h\) and where \(g\circ i=0\).</p></li>
+<li><p>Assertion obtained by changing the direction of the arrows in (c) and
+    interchanging \(X\) and \(Y\).</p></li>
+<li><p>The canonical map:</p>
+<div class="displaymath" id="disp-VIII:2-16">
+\[
+\xymatrix{
+      \hom_{\mathscr{A}}(X,Y) \ar[r]^-Q 
+        &amp; \hom_{\mathscr{A}/\mathscr{B}}(Q(X),Q(Y)) 
+    }
+\]
+</div>
+<p>is surjective.</p></li>
+</ol></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII:2-5-3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.5.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-5-3"></span>
+Let \(X\) be an object of \(\mathscr{A}\). The following assertions are equivalent:</p>
+<ol class="enumerate">
+<li><p>For every object \(Y\) of \(\mathscr{A}\), the canonical map</p>
+<div class="displaymath" id="disp-VIII:2-17">
+\[
+\xymatrix{
+      \hom_{\mathscr{A}}(X,Y) \ar[r]^-Q 
+        &amp; \hom_{\mathscr{A}/\mathscr{B}}(Q(X),Q(Y)) 
+    }
+\]
+</div>
+<p>is an isomorphism.</p></li>
+<li><p>Every morphism from \(X\) into an object of \(\mathscr{B}\) is zero.</p></li>
+</ol>
+<p>Similarly, the two following assertions are equivalent:</p>
+<ol class="enumerate">
+<li><p>For every object \(Y\) of \(\mathscr{A}\), the canonical map:</p>
+<div class="displaymath" id="disp-VIII:2-18">
+\[
+\xymatrix{
+      \hom_{\mathscr{A}}(X,Y) \ar[r]^-Q 
+        &amp; \hom_{\mathscr{A}/\mathscr{B}}(Q(X),Q(Y)) 
+    }
+\]
+</div>
+<p>is an isomorphism.</p></li>
+<li><p>Every morphism from an object of \(\mathscr{B}\) into \(X\) is zero.</p></li>
+</ol></div>
+</div>
+<div class="thm thm-remark definition" id="VIII:2-5-4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.5.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-5-4"></span>
+Every object possessing the equivalent properties (a) and (b) of the
+preceding proposition will be called an <em>object free on the left over
+\(\mathscr{A}/\mathscr{B}\)</em>, or else again an object <em>\(Q\)-free on the left</em>. Similarly, every
+object possessing the equivalent properties (a)' and (b)' will be called an
+<em>object free on the right over \(\mathscr{A}/\mathscr{B}\)</em>, or again an object
+<em>\(Q\)-free on the right</em>. It is defined up to isomorphism by the
+knowledge of \(Q(X)\in\operatorname{Ob}{\mathscr{A}/\mathscr{B}}\).</p></div>
+</div>
+<h3 id="VIII:2-6">2.6 Functors adjoint to the passage-to-the-quotient functor</h3>
+<div class="thm thm-remark definition" id="VIII:2-6-1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.6.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-1"></span>
+Two triangulated subcategories \(\mathscr{N}\) and \(\mathscr{N}'\) of a triangulated
+category \(\mathscr{A}\) are said to be <em>orthogonal</em> if for every object \(X\) of
+\(\mathscr{N}\) and every object \(Y\) of \(\mathscr{N}'\), one has:</p>
+<div class="displaymath" id="disp-VIII:2-19">
+\[
+\hom_\mathscr{A}(X,Y) = 0
+\]
+</div>
+<p>\(\mathscr{N}'\) will then be said to be orthogonal on the right to \(\mathscr{N}\), and \(\mathscr{N}\) orthogonal
+on the left to \(\mathscr{N}'\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII:2-6-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-2"></span>
+Let \(\mathscr{N}\) be a triangulated subcategory of a triangulated category
+\(\mathscr{A}\). The full category \(\mathscr{N}^\bot\) (resp. \(^\bot\mathscr{N}\)) generated by the
+objects \(X\) of \(\mathscr{A}\) such that for every object \(Y\) of \(\mathscr{N}\) one has
+\(\hom_\mathscr{A}(Y,X)=0\) (resp. \(\hom_\mathscr{A}(X,Y)=0\)), is a thick subcategory
+of \(\mathscr{A}\). The category \(\mathscr{N}^\bot\) is called, by abuse of language,
+the orthogonal on the right of \(\mathscr{N}\).</p></div>
+</div>
+<p>This proposition allows us to reformulate proposition <a class="ref" href="#VIII:2-5-3">2.5.3</a>.</p>
+<div class="thm thm-plain proposition" id="VIII:2-6-3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-3"></span>
+Let \(\mathscr{B}\subset\mathscr{A}\) be a thick subcategory of a triangulated category
+\(\mathscr{A}\). The full category generated by the objects free on the
+right over \(\mathscr{A}/\mathscr{B}\) (resp. on the left) is none other than the orthogonal on the
+right (resp. on the left) of \(\mathscr{B}\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII:2-6-4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-4"></span>
+Let \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) a thick subcategory
+of \(\mathscr{A}\), \(\mathscr{B}^\bot\) the orthogonal on the right of \(\mathscr{B}\), \(S(\mathscr{B})\),
+\(s(\mathscr{B}^\bot)\) the corresponding multiplicative systems, \(Q\) and \(Q^\bot\) the
+canonical passage-to-the-quotient functors. For an object \(x\) of
+\(\mathscr{A}\), let us consider the following properties:</p>
+<ol class="enumerate">
+<li><p>\(X\) maps by a morphism of \(S(\mathscr{B})\) into an object of \(\mathscr{B}^\bot\).</p></li>
+<li><p>\(X\) receives, by a morphism of \(S(\mathscr{B}^\bot)\), an object of \(\mathscr{B}\).</p></li>
+<li><p>The category \(S_X(\mathscr{B})\) of the arrows of \(S(\mathscr{B})\) with source \(X\)
+    admits a final object.</p></li>
+<li><p>The category \(S^X(\mathscr{B}^\bot)\) of the arrows of \(S(\mathscr{B}^\bot)\) with target
+    \(X\) admits an initial object.</p></li>
+<li><p>The category \(\mathscr{B}/X\) of the objects of \(\mathscr{B}\) over \(X\) admits a
+    final object.</p></li>
+<li><p>The category \(\mathscr{B}^\bot/X\) of the objects of \(\mathscr{B}^\bot\) under \(X\)
+    admits an initial object.</p></li>
+</ol>
+<p>One then has</p>
+<div class="displaymath" id="disp-VIII:2-20">
+\[
+\xymatrix@=0.5cm{
+  &amp; &amp; &amp; &amp; (iv) \\
+  (i) \ar@{&lt;=&gt;}[r] 
+    &amp; (ii) \ar@{&lt;=&gt;}[r] 
+    &amp; (iii) \ar@{&lt;=&gt;}[r] 
+    &amp; (v) \ar@{=&gt;}[ur] \ar@{=&gt;}[dr] \\
+  &amp; &amp; &amp; &amp; (vi) 
+}
+\]
+</div>
+<p>If moreover \(^\bot(\mathscr{B}^\bot)=\mathscr{B}\), then all the properties are
+equivalent.</p></div>
+</div>
+<p>Let \(\mathscr{B}\) be a thick subcategory of a triangulated category
+\(\mathscr{A}\), \(i\) the injection functor of \(\mathscr{B}\) into \(\mathscr{A}\) and \(Q\) the
+passage-to-the-quotient functor of \(\mathscr{A}\) into \(\mathscr{A}/\mathscr{B}\), \(\mathscr{B}^\bot\) the orthogonal on the
+right of \(\mathscr{B}\), \(i^\bot\) and \(Q^\bot\) the corresponding functors. One deduces
+immediately from proposition <a class="ref" href="#VIII:2-6-4">2.6.4</a> the following propositions:</p>
+<div class="thm thm-plain proposition" id="VIII:2-6-5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-5"></span>
+The two following properties are equivalent:</p>
+<ol class="enumerate">
+<li><p>The functor \(i\) admits a right adjoint.</p></li>
+<li><p>The functor \(Q\) admits a right adjoint.</p></li>
+</ol></div>
+</div>
+<p>The proposition is still true when one replaces the word right by the word
+left.</p>
+<div class="thm thm-plain proposition" id="VIII:2-6-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-6"></span>
+The two following properties are equivalent:</p>
+<ol class="enumerate">
+<li><p>The functor \(i\) admits a right adjoint.</p></li>
+<li><p>The functor \(i^\bot\) admits a left adjoint. The orthogonal on the
+    left of the category \(\mathscr{B}^\bot\) is equal to \(\mathscr{B}\).</p></li>
+</ol></div>
+</div>
+<div class="thm thm-plain proposition" id="VIII:2-6-7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.6.7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:2-6-7"></span>
+Suppose the properties of propositions <a class="ref" href="#VIII:2-6-5">2.6.5</a> and
+<a class="ref" href="#VIII:2-6-6">2.6.6</a> are satisfied. Let \(i^\ast\) and \(Q^\ast\) be the right adjoints of \(i\) and
+\(Q\). Similarly, let \(^\ast i^\bot\) and \(^\ast Q^\bot\) be the left adjoints
+of \(i^\bot\) and of \(Q^\bot\). All these functors are exact. Moreover:</p>
+<p>There exists a functorial isomorphism
+\(Q^\ast\circ Q\xrightarrow{\sim} i^\bot\circ ^\ast i^\bot\) such that the diagram below
+is commutative:</p>
+<div class="displaymath" id="disp-VIII:2-21">
+\[
+\xymatrix{
+  &amp; \operatorname{id} \ar[dl] \ar[dr] \\
+  Q^\ast \circ Q \ar[rr]^\sim 
+    &amp; &amp; i^\bot\circ ^\ast i^\bot 
+}
+\]
+</div>
+<p>(the oblique arrows are defined by the adjunction properties).</p>
+<p>There exists, similarly, an isomorphism
+\(^\ast Q^\bot \circ Q^\bot \xrightarrow{\sim} i\circ i^\ast\) such that the following diagram is
+commutative:</p>
+<div class="displaymath" id="disp-VIII:2-22">
+\[
+\xymatrix{
+  ^\ast Q^\bot\circ Q^\bot \ar[rr]^-\sim \ar[dr] 
+    &amp; &amp; i\circ i^\ast \ar[dl] \\
+  &amp; \operatorname{id}{}
+}
+\]
+</div>
+<p>Finally, there exists a functorial morphism of degree \(1\):
+\(\partial:i^\bot\circ ^\ast i^\bot \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i\circ i^\ast\) such that the following triangle
+is distinguished \((\deg\partial=1\)):</p>
+<div class="displaymath" id="disp-VIII:2-23">
+\[
+\xymatrix{
+  i^\bot \circ ^\ast i^\bot \ar[rr]^-\partial 
+    &amp; &amp; i\circ i^\ast \ar[dl] \\
+  &amp; \operatorname{id}{} \ar[ul] 
+}
+\]
+</div>
+<p>Such a morphism \(\delta\) is unique and satisfies
+\(\delta(T X_0) = - T \delta(X)\) (\(X\) object \(q\circ q\), \(T\) translation).</p></div>
+</div>
+<section id="footnotes"><ol><li id="fn-VIII:2-1">The
+original text references [C.G.G] here. Most likely, this is the lost work
+<em>Catégories et foncteurs</em> by Chevalley, Gabriel and Grothendieck,
+referenced in<span class="cite">[<a class="cite-src" id="sc72-cite-1" href="#sc72">31</a>]</span>. <a class="backref" href="#fn-VIII:2-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VIII_1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII_3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VIII:2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

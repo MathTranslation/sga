@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>1 · Théorème de changement de base pour un morphisme propre — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 1, Théorème de changement de base pour un morphisme propre. Ce chapitre est consacré à la démonstration et aux applications du">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/I_4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/I_4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/I_4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/I_4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1 · Théorème de changement de base pour un morphisme propre — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 1, Théorème de changement de base pour un morphisme propre. Ce chapitre est consacré à la démonstration et aux applications du">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/I_4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"1 · Théorème de changement de base pour un morphisme propre — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/I_4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 1</nav>
+<main>
+<h2 id="I:4">4 Théorème de changement de base pour un morphisme propre</h2>
+<h3 id="I:4-1">4.1 Introduction</h3>
+<p>Ce chapitre est consacré à la démonstration et aux applications du</p>
+<div class="thm thm-plain theorem" id="I:4-1-1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-1-1"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme propre de schémas et \(\mathscr{F}\) un faisceau abélien 
+de torsion sur \(X\). Alors, quel que soit \(q\geqslant 0\), la fibre de 
+\(\mathsf{R}^q f_* \mathscr{F}\) en un point géométrique \(s\) de \(S\) est isomorphe à la 
+cohomologie \(\underline{\operatorname{H}}^q(X_s,\mathscr{F})\) de la fibre \(X_s=X\otimes_S \operatorname{Spec} k(s)\) de \(f\) en 
+\(s\).</p></div>
+</div>
+<p>Pour \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) une application continue propre et séparé (séparée 
+signifie que la diagonale de \(X\times_S X\) est fermée) entre espaces 
+topologiques, et \(\mathscr{F}\) un faisceau abélien sur \(X\), le résultat analogue est 
+bien connu, et élémentaire: comme \(f\) est fermée, les \(f^{-1}(V)\) pour 
+\(V\) voisinage de \(s\) forment un système fondamental de voisinages de \(X_s\), et 
+on vérifie que \(\underline{\operatorname{H}}^\bullet(X_s,\mathscr{F}) = \varinjlim_U \underline{\operatorname{H}}^\bullet(U,\mathscr{F})\), pour \(U\) parcourant les 
+voisinages de \(X_s\). En pratique, \(X_s\) a même un système fondamental 
+\(\mathscr{U}\) de voisinages \(U\) dont il est rétracte par déformation et, pour \(\mathscr{F}\) 
+constant, on a donc \(\underline{\operatorname{H}}^\bullet(X_s,\mathscr{F})=\underline{\operatorname{H}}^\bullet(U,\mathscr{F})\). En termes imagés: la fibre 
+spéciale avale la fibre générale.</p>
+<p>Dans le cas des schémas la démonstration est plus délicate et il est 
+indispensable de supposer que \(\mathscr{F}\) est de torsion (<span class="cite">[<a class="cite-src" id="sga4-cite-4" href="#sga4">2</a>]</span>). Compte 
+tenu de la description des fibres de \(\mathsf{R}^q f_* \mathscr{F}\) (<a class="ref" href="#I:2-3-3">2.3.3</a>), le théorème 
+(<a class="ref" href="#I:4-1-1">4.1.1</a>) est essentiellement équivalent au</p>
+<div class="thm thm-plain theorem" id="I:4-1-2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-1-2"></span>
+Soient \(A\) un anneau local strictement hensélien et \(S=\operatorname{Spec}(A)\). Soient 
+\(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme propre et \(X_0\) la fibre fermée de \(f\). Alors, pour 
+tout faisceau abélien de torsion \(\mathscr{F}\) sur \(X\) et pour tout \(q\geqslant 0\), on 
+a \(\underline{\operatorname{H}}^q(X,\mathscr{F}) \xrightarrow{\sim} \underline{\operatorname{H}}^q(X_0,\mathscr{F})\).</p></div>
+</div>
+<p>Par passage à la limite on voit qu'il suffit de démontrer le théorème 
+lorsque \(A\) est l'hensélisé strict d'une \(\mathbb{Z}\)-algèbre  de type fini en 
+un idéal premier. On traite d'abord le cas \(q=0\) ou \(1\) et \(\mathscr{F}=\mathbb{Z}/n\) 
+(<a class="ref" href="#I:4-2">4.2</a>). Un argument basé sur la notion de faisceau constructible 
+(<a class="ref" href="#I:4-3">4.3</a>) montre d'ailleurs qu'il suffit de considérer le cas où \(\mathscr{F}\) est 
+constant. D'autre part le dévissage (<a class="ref" href="#I:3-4-3">3.4.3</a>) permet de supposer que 
+\(X_0\) est une courbe; dans ce cas il ne reste plus qu'à démontrer le 
+théorème pour \(q=2\) (<a class="ref" href="#I:4-4">4.4</a>).</p>
+<p>Entre autres applications (<a class="ref" href="#I:4-6">4.6</a>), le théorème permet de définir la notion 
+de cohomologie à support propre (<a class="ref" href="#I:4-5">4.5</a>).</p>
+<h3 id="I:4-2">4.2 Démonstration pour \(q=0\) ou \(1\) et \(\mathscr{F}=\mathbb{Z}/n\)</h3>
+<p>Le résultat pour \(q=0\) et \(\mathscr{F}\) constant est équivalent à la proposition 
+suivante (théorème de connexion de Zariski):</p>
+<div class="thm thm-plain proposition" id="I:4-2-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-2-1"></span>
+Soient \(A\) un anneau local hensélien noethérien et \(S=\operatorname{Spec}(A)\). 
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme propre et \(X_0\) la fibre fermée de \(f\). Alors 
+les ensembles de composantes connexes \(\pi_0(X)\) et \(\pi_0(X_0)\) sont en 
+bijection.</p></div>
+</div>
+<p>Il revient au même de montrer que les ensembles de parties à la fois 
+ouvertes et fermées \(\operatorname{Of}(X)\) et \(\operatorname{Of}(X_0)\) sont 
+en bijection. On sait que l'ensemble \(\operatorname{Of}(X)\) correspond 
+bijectivement à l'ensemble des idempotents de \(\Gamma(X,\mathscr{O}_X)\), de même 
+\(\operatorname{Of}(X_0)\) correspond bijectivement à l'ensemble des 
+idempotents de \(\Gamma(X_0,\mathscr{O}_{X_0})\). Il s'agit donc de montrer que 
+l'application canonique</p>
+<div class="displaymath" id="disp-I:4-1">
+\[
+\operatorname{Idem} \Gamma(X,\mathscr{O}_X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Idem}\Gamma(X_0,\mathscr{O}_{X_0})
+\]
+</div>
+<p>est bijective.</p>
+<p>On notera \(\mathfrak{m}\) l'idéal maximal de \(A\), \(\Gamma(X,\mathscr{O}_X)^\wedge\) le complété 
+de \(\Gamma(X,\mathscr{O}_X)\) pour la topologie \(\mathfrak{m}\)-adique et, pour tout entier 
+\(n\geqslant 0\), \(X_n=X\otimes_A A/\mathfrak{m}^{n+1}\). D'après le théorème de finitude 
+pour les morphismes propres <span class="cite">[<a class="cite-src" id="ega-cite-1" href="#ega">20</a>]</span>, \(\Gamma(X,\mathscr{O}_X)\) est une 
+\(A\)-algèbre finie; comme \(A\) est hensélien, il en résulte que 
+l'application canonique</p>
+<div class="displaymath" id="disp-I:4-2">
+\[
+\operatorname{Idem} \Gamma(X,\mathscr{O}_X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Idem}\Gamma(X,\mathscr{O}_X)^\wedge
+\]
+</div>
+<p>est bijective. En particulier l'application canonique</p>
+<div class="displaymath" id="disp-I:4-3">
+\[
+\operatorname{Idem} \Gamma(X,\mathscr{O}_X)^\wedge \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \varprojlim \operatorname{Idem}\Gamma(X_n,\mathscr{O}_{X_n})
+\]
+</div>
+<p>est bijective. Mais, puisque \(X_n\) et \(X_0\) on même espace topologique 
+sous-jacent, l'application canonique</p>
+<div class="displaymath" id="disp-I:4-4">
+\[
+\operatorname{Idem}\Gamma(X_n,\mathscr{O}_{X_n}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Idem} \Gamma(X_0,\mathscr{O}_{X_0})
+\]
+</div>
+<p>est bijective pour tout \(n\), ce qui achève la démonstration.</p>
+<p>Puisque \(\underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\) est en bijection avec l'ensemble des classes 
+d'isomorphisme de revêtements étales galoisiens de \(X\) de groupe \(\mathbb{Z}/n\), 
+le théorème  pour \(q=1\) et \(\mathscr{F}=\mathbb{Z}/n\) résulte de la proposition suivante.</p>
+<div class="thm thm-plain proposition" id="I:4-2-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-2-2"></span>
+Soient \(A\) un anneau local hensélien noethérien et \(S=\operatorname{Spec}(A)\). Soient 
+\(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme propre et \(X_0\) la fibre fermée de \(f\). Alors le 
+foncteur de restriction</p>
+<div class="displaymath" id="disp-I:4-5">
+\[
+\operatorname{Rev.et}(X) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Rev.et}(X_0)
+\]
+</div>
+<p>est une équivalence de catégories.</p></div>
+</div>
+<p>(Si \(X_0\) est connexe et si l'on a choisi un point géométrique de \(X_0\) 
+comme point base, cela revient à dire que l'application canonique 
+\(\pi_1(X_0)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \pi_1(X)\) sur les groupes fondamentaux (profinis) est 
+bijective).</p>
+<p>La proposition (<a class="ref" href="#I:4-2-1">4.2.1</a>) montre que ce foncteur est pleinement fidèle. En 
+effet, si \(X'\) et \(X''\) sont deux revêtements étales de \(X\), un 
+\(X\)-morphisme de \(X'\) dans \(X''\) est déterminé par son graphe qui est une 
+partie ouverte et fermée de \(X'\times_X X''\).</p>
+<p>Il s'agit donc de montrer que tout revêtement étale \(X_0'\) de \(X_0\) s'étend 
+en un revêtement étale de \(X\). On sait que les revêtements étales ne 
+dépendent pas des éléments nilpotents <span class="cite">[<a class="cite-src" id="sga1-cite-2" href="#sga1">23</a>]</span>, par conséquent 
+\(X_0'\) se relève de manière unique en un revêtement étale \(X_n'\) de 
+\(X_n\) pour tout \(n\geqslant 0\), autrement dit en un revêtement étale 
+\(\mathfrak{X}'\) du schéma formel \(\mathfrak{X}\) complété de \(X\) de long de \(X_0\). D'après 
+le théorème d'algébrisation des faisceaux cohérents formels de 
+Grothendieck (théorème d'existence, <span class="cite">[<a class="cite-src" id="ega-cite-2" href="#ega">20</a>]</span>), \(\mathfrak{X}'\) est le 
+complété formel d'un revêtement étale \(\overline{X}'\), de 
+\(\overline{X}=X\otimes_A \widehat{A}\).</p>
+<p>Par passage à la limite, il suffit de démontrer la proposition dans le cas 
+où \(A\) est l'hensélisé d'une \(\mathbb{Z}\)-algèbre de type fini. On peut alors 
+appliquer le théorème d'approximation d'Artin au foncteur 
+\(\mathscr{F}:(A \textnormal{-algèbres}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} (\textnormal{ensembles})\) qui, à une 
+\(A\)-algèbre \(B\), fait correspondre l'ensemble des classes d'isomorphisme de 
+revêtements étales de \(X\otimes_A B\). En effet ce foncteur est localement de 
+présentation finie: si \(B_i\) est une système inductif filtrant de 
+\(A\)-algèbres et si \(B=\varinjlim B_i\), on a \(\mathscr{F}(B) = \varinjlim \mathscr{F}(B_i)\). 
+D'après le théorème d'Artin, étant donné un élément 
+\(\xi\in \mathscr{F}(\widehat{A})\), en l'occurrence la classe d'isomorphisme de \(\overline{X}'\), il 
+existe \(\xi\in \mathscr{F}(A)\) ayant même image que \(\overline{\xi}\) dans \(\mathscr{F}(A/\mathfrak{m})\). 
+Autrement dit il existe un revêtement étale \(X'\) de \(X\) dont la restriction 
+à \(X_0\) est isomorphe à \(X_0'\).</p>
+<h3 id="I:4-3">4.3 Faisceaux constructibles</h3>
+<p>Dans ce paragraphe, on considère un schéma <em>noethérien</em> \(X\) et on 
+appelle faisceau sur \(X\) un faisceau <em>abélien</em> sur \({X}_{\mathrm{\acute{e}t}}\).</p>
+<div class="thm thm-remark definition" id="I:4-3-1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-1"></span>
+On dit qu'un faisceau \(\mathscr{F}\) sur \(X\) est <em>localement constant constructible</em> 
+(en abrégé l.c.c.) s'il est représenté par un revêtement étale de 
+\(X\).</p></div>
+</div>
+<div class="thm thm-remark definition" id="I:4-3-2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-2"></span>
+On dit qu'un faisceau \(\mathscr{F}\) sur \(X\) est <em>constructible</em> s'il vérifie les 
+conditions équivalentes suivantes:</p>
+<ol class="enumerate">
+<li><p>Il existe une famille finie surjective de sous-schémas \(X_i\) de \(X\) 
+     tels que la restriction de \(\mathscr{F}\) à \(X_i\) soit l.c.c..</p></li>
+<li><p>Il existe une famille finie de morphismes finis \(p_i:X_i'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), pour 
+    chaque \(i\) un faisceau constant constructible ( = défini par un groupe 
+    abélien fini) \(C_i\) sur \(X_i'\), et un monomorphisme 
+    \(\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \prod p_{i*} C_i\).</p></li>
+</ol></div>
+</div>
+<p>On vérifie facilement que la catégorie des faisceaux constructibles sur \(X\) 
+est une catégorie abélienne. De plus, si \(u:\mathscr{F}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{G}\) est un homomorphisme de 
+faisceaux et si \(\mathscr{F}\) est constructible, le faisceau \(\operatorname{im}(u)\) est constructible.</p>
+<div class="thm thm-plain lemma" id="I:4-3-3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.3.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-3"></span>
+Tout faisceau de torsion \(\mathscr{F}\) est limite inductive filtrante de faisceaux 
+constructibles.</p></div>
+</div>
+<p>En effet, si \(j:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est un schéma étale de type fini sur \(X\), un 
+élément \(\xi\in \mathscr{F}(U)\) tel que \(n\xi=0\) définit un homomorphisme de 
+faisceaux \(j_! \underline{\mathbb{Z}/n}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}\) dont l'image (le lus petit sous-faisceau de 
+\(\mathscr{F}\) dont \(\xi\) soit section locale) est un sous-faisceau constructible de \(\mathscr{F}\). 
+Il est clair que \(\mathscr{F}\) est limite inductive de tels sous-faisceaux.</p>
+<div class="thm thm-remark definition" id="I:4-3-4">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.3.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-4"></span>
+Soient \(\mathscr{C}\) une catégorie abélienne et \(T\) un foncteur défini sur \(\mathscr{C}\) 
+à valeurs dans la catégorie des groupes abéliens. On dira que \(T\) est 
+<em>effaçable</em> dans \(\mathscr{C}\) si, pour tout objet \(A\) de \(\mathscr{C}\) et tout 
+\(\alpha\in T(A)\), il existe un monomorphisme \(u:A\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} M\) dans \(\mathscr{C}\) tel que 
+\(T(u)\alpha = 0\).</p></div>
+</div>
+<div class="thm thm-plain lemma" id="I:4-3-5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.3.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-5"></span>
+Les foncteurs \(\underline{\operatorname{H}}^q(X,-)\) pour \(q&gt;0\) sont effaçables dans la catégorie des 
+faisceaux constructibles sur \(X\).</p></div>
+</div>
+<p>Il suffit de remarquer que, si \(\mathscr{F}\) est un faisceau constructible, il existe 
+nécessairement un entier \(n&gt;0\) tel que \(\mathscr{F}\) soit un faisceau de 
+\(\mathbb{Z}/n\)-modules. Alors il existe un monomorphisme \(\mathscr{F}\hookrightarrow \mathscr{G}\), où 
+\(\mathscr{G}\) est un faisceau de \(\mathbb{Z}/n\)-modules et \(\underline{\operatorname{H}}^q(X,\mathscr{G}) = 0\) pour tout \(q&gt;0\).  
+On peut par exemple prendre pour \(\mathscr{G}\) la résolution de Godement 
+\(\prod_{x\in X} i_{x*} \mathscr{F}_{\overline{x}}\), où \(x\) parcourt les points de \(X\) et 
+\(i_x:\overline{x}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est un point géométrique centré en \(X\). D'après 
+(<a class="ref" href="#I:4-3-3">4.3.3</a>) \(\mathscr{G}\) est limite inductive de faisceaux constructibles, d'o‘u le 
+lemme, car les foncteurs \(\underline{\operatorname{H}}^q(X,-)\) commutent aux limites inductives.</p>
+<div class="thm thm-plain lemma" id="I:4-3-6">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.3.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-6"></span>
+Soit \(\varphi^\bullet:T^\bullet\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} {T'}^\bullet\) un morphisme de foncteurs 
+cohomologiques définis sur une catégorie abélienne \(\mathscr{C}\) et à valeurs 
+dans la catégorie des groupes abéliens. Supposons que \(T^q\) est effaçable 
+pour \(q&gt;0\) et soit \(\mathscr{E}\) un sous-ensemble d'objets de \(\mathscr{C}\) tel que tout objet 
+de \(\mathscr{C}\) soit contenu dans un objet appartenant à \(\mathscr{E}\). Alors les 
+conditions suivantes sont équivalentes:</p>
+<ol class="enumerate">
+<li><p>\(\varphi^q(A)\) est bijectif pour tout \(q\geqslant 0\) et tout 
+    \(A\in\operatorname{Ob} \mathscr{C}\).</p></li>
+<li><p>\(\varphi^0(M)\) est bijectif et \(\varphi^q(M)\) surjectif pour tout 
+    \(q&gt;0\) et tout \(M\in\mathscr{E}\).</p></li>
+<li><p>\(\varphi^0(A)\) est bijectif pour tout \(A\in\operatorname{Ob} \mathscr{C}\) et \({T'}^q\) est 
+    effaçable pour tout \(q&gt;0\).</p></li>
+</ol></div>
+</div>
+<p>La démonstration se fait par récurrence sur \(q\) et ne présente pas de 
+difficultés.</p>
+<div class="thm thm-plain proposition" id="I:4-3-7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-3-7"></span>
+Soit \(X_0\) un sous-schéma de \(X\). Supposons que, pour tout \(n\geqslant 0\) et 
+pour tout schéma \(X'\) fini sur \(X\), l'application canonique</p>
+<div class="displaymath" id="disp-I:4-6">
+\[
+\underline{\operatorname{H}}^q(X',\mathbb{Z}/n) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^q(X_0',\mathbb{Z}/n)\text{,}
+\]
+</div>
+<p>où \(X_0' = X'\times_X X_0\), est bijective pour \(q=0\) et surjective pour 
+\(q&gt;0\). Alors, pour tout faisceau de torsion \(\mathscr{F}\) sur \(X\) et pour tout 
+\(q\geqslant 0\), l'application canonique</p>
+<div class="displaymath" id="disp-I:4-7">
+\[
+\underline{\operatorname{H}}^q(X,\mathscr{F}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^q(X_0,\mathscr{F})
+\]
+</div>
+<p>est bijective.</p></div>
+</div>
+<p>Par passage à la limite, il suffit de démontrer l'assertion pour \(\mathscr{F}\) 
+constructible. On applique le lemme (<a class="ref" href="#I:4-3-6">4.3.6</a>) en prenant pour \(\mathscr{C}\) la 
+catégorie des faisceaux constructibles sur \(X\), \(T^q=\underline{\operatorname{H}}^q(X,-)\), 
+\({T'}^q=\underline{\operatorname{H}}^q(X_0,-)\), et \(\mathscr{E}\) l'ensemble des faisceaux constructibles de la 
+forme \(\prod p_{i*} C_i\), où \(p_i:X_i'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) est un morphisme fini et \(C_i\) 
+un faisceau constant fini sur \(X_i'\).</p>
+<h3 id="I:4-4">4.4 Fin de la démonstration</h3>
+<p>Par la méthode de fibration par des courbes (<a class="ref" href="#I:3-4-3">3.4.3</a>), on se ramène 
+à démontrer le théorème en dimension relative \(\leqslant 1\). D'après 
+le paragraphe précédent, il suffira de montrer que, si \(S\) est le spectre 
+d'un anneau local noethérien strictement hensélien, \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un 
+morphisme propre dont la fibre fermée \(X_0\) est de dimension \(\leqslant 1\) 
+et \(n\) un entier \(\geqslant 0\), l'homomorphisme canonique</p>
+<div class="displaymath" id="disp-I:4-8">
+\[
+\underline{\operatorname{H}}^q(X,\mathbb{Z}/n) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^q(X_0,\mathbb{Z}/n)
+\]
+</div>
+<p>est bijectif pour \(q=0\) et surjectif pour \(q&gt;0\).</p>
+<p>Les cas \(q=0\) et \(1\) ont été vus plus haut et on a \(\underline{\operatorname{H}}^q(X_0,\mathbb{Z}/n) = 0\) 
+pour \(q\geqslant 3\); il suffit donc de traiter le cas \(q=2\). On peut 
+évidemment supposer que \(n\) est une puissance d'un nombre premier. Si 
+\(n=p^r\), où \(p\) est la caractéristique du corps résiduel de \(S\), la 
+théorie d'Artin-Schreier montre qu'un a \(\underline{\operatorname{H}}^2(X_0,\mathbb{Z}/p^r) = 0\). Si 
+\(n=\ell^r\), \(\ell\ne p\), on déduit de la théorie de Kummer un diagramme 
+commutatif</p>
+<div class="displaymath" id="disp-I:4-9">
+\[
+\xymatrix{
+  \operatorname{Pic}(X) \ar[d] \ar[r]^-\alpha 
+    &amp; \underline{\operatorname{H}}^2(X,\mathbb{Z}/\ell^r) \ar[d] \\
+  \operatorname{Pic}(X_0) \ar[r]^-\beta 
+    &amp; \underline{\operatorname{H}}^2(X_0,\mathbb{Z}/\ell^r)
+}
+\]
+</div>
+<p>où l'application \(\beta\) est surjective (On l'a vu au chapitre <a class="ref" href="#I:3">3</a> pour 
+une courbe lisse sur un corps algébriquement clos, mais des arguments 
+similaires s'appliquent à n'importe quelle courbe sur un corps 
+séparablement clos).</p>
+<p>Pour conclure, il suffira donc de montrer:</p>
+<div class="thm thm-plain proposition" id="I:4-4-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-4-1"></span>
+Soient \(S\) le spectre d'un anneau local noethérien hensélien et \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) 
+un morphisme propre dont la fibre fermée \(X_0\) est de dimension 
+\(\leqslant 1\). Alors l'application canonique de restriction</p>
+<div class="displaymath" id="disp-I:4-10">
+\[
+\operatorname{Pic}(X)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}(X_0)
+\]
+</div>
+<p>est surjective (Il suffit d'ailleurs que le morphisme \(f\) soit 
+<em>séparé</em> de type fini).</p></div>
+</div>
+<p>Pour simplifier la démonstration, nous supposerons que \(X\) est intègre, 
+bien que cela ne soit pas nécessaire. Tout faisceau inversible sur \(X_0\) est 
+associé à un diviseur de Cartier (car \(X_0\) est une courbe, donc 
+quasi-projectif), il suffit donc de montrer que l'application canonique 
+\(\operatorname{Div}(X)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{Div}(X_0)\) est surjective.</p>
+<p>Tout diviseur sur \(X_0\) est combinaison linéaire de diviseurs dont le 
+support est concentré en un seul point fermé non isolé de \(X_0\). Soient 
+\(x\) un tel point, \(t_0\in\mathscr{O}_{X_0,x}\) un élément régulier non inversible 
+de \(\mathscr{O}_{X_0,x}\) et \(D_0\) le diviseur concentré en \(x\) d'équation locale 
+\(t_0\). Soit \(U\) un voisinage ouvert de \(x\) dans \(X\) tel qu'il existe un section 
+\(t\in \Gamma(U,\mathscr{O}_U)\) relevant \(t_0\). Soit \(Y\) le fermé de \(U\) d'équation 
+\(t=0\); quitte à prendre \(U\) assez petit, on peut supposer que \(x\) est le 
+seul point de \(Y\cap X_0\). Alors \(Y\) est quasi-fini au-dessus de \(S\) en \(x\); 
+puisque \(S\) est le spectre d'un anneau local hensélien, on en déduit que 
+\(Y=Y_1\amalg Y_2\), où \(Y_1\) est fini sur \(S\) et où \(Y_2\) ne rencontre pas 
+\(X_0\). De plus, comme \(X\) est séparé sur \(S\), \(Y_1\) est fermé dans \(X\).</p>
+<p>Quitte à remplacer \(U\) par un voisinage ouvert plus petit de \(x\), on peut 
+supposer que \(Y=Y_1\), autrement dit que \(Y\) est fermé dans \(X\). On définit 
+alors un diviseur \(D\) sur \(X\) relevant \(D_0\) en posant \(D|X\setminus Y=0\) et 
+\(D|U=\operatorname{div}(t)\) ce qui a un sens car \(t\) est inversible sur \(U\setminus Y\).</p>
+<h3 id="I:4-4-2">4.4.2 Remarque</h3>
+<p>Dans le cas où \(f\) est propre, on pourrait aussi faire une démonstration 
+du même style que celle de la proposition (<a class="ref" href="#I:4-2-2">4.2.2</a>). En effet, comme 
+\(X_0\) est une courbe, il n'y a pas d'obstruction à relever un faisceau 
+inversible sur \(X_0\) aux voisinages infinitésimaux \(X_n\) de \(X_0\), donc au 
+complété formel \(\mathfrak{X}\) de \(X\) le long de \(X_0\). On conclut alors en 
+appliquant successivement le théorème d'existence de Grothendieck et le 
+théorème d'approximation d'Artin.</p>
+<h3 id="I:4-5">4.5 Cohomologie à support propre</h3>
+<div class="thm thm-remark definition" id="I:4-5-1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-5-1"></span>
+Soit \(X\) un schéma séparé de type fini sur un corps \(k\). D'après un 
+théorème de Nagata, il existe un schéma \(\overline{X}\) propre sur \(k\) et une 
+immersion ouverte \(j:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{X}\). Pour tout faisceau de torsion \(\mathscr{F}\) sur \(X\) on 
+note \(j_! \mathscr{F}\) le prolongement par \(0\) de \(\mathscr{F}\) à \(\overline{X}\) et on définit les 
+groupes de <em>cohomologie à support propre</em></p>
+<div class="displaymath" id="disp-I:4-11">
+\[
+\underline{\operatorname{H}}_c^q(X,\mathscr{F})=\underline{\operatorname{H}}^q(\overline{X}, j_! \mathscr{F}) \text{.}
+\]
+</div></div>
+</div>
+<p>Montrons que cette définition est indépendante de la compactification 
+\(j:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{X}\) choisie. Soient \(j_1:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \overline{X}_1\) et \(j_2:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \overline{X}_2\) deux 
+compactifications. Alors \(X\) s'envoie dans \(\overline{X}_1\times \overline{X}_2\) par 
+\(x\mapsto (j_1(x),j_2(x))\) et l'image fermée \(\overline{X}_3\) de \(X\) par cette 
+application est une compactification de \(X\). On a ainsi un diagramme commutatif</p>
+<div class="displaymath" id="disp-I:4-12">
+\[
+\xymatrix{
+  &amp; \overline{X}_1 \\
+  X \ar[ur]^-{j_1} \ar[rr]^-{(j_1,j_2)} \ar[dr]_-{j_2} 
+    &amp; &amp; \overline{X}_3 \ar[ul]_-{p_1} \ar[dl]^-{p_2} \\
+  &amp; \overline{X}_2
+}
+\]
+</div>
+<p>où \(p_1\) et \(p_2\), les restrictions des projections naturelles à 
+\(\overline{X}_3\), sont des morphismes propres. Il suffit donc de traiter le cas où 
+on a un diagramme commutatif</p>
+<div class="displaymath" id="disp-I:4-13">
+\[
+\xymatrix{
+  X \ar[r]^-{j_2} \ar[dr]_-{j_1} 
+    &amp; \overline{X}_2 \ar[d]^-p \\
+  &amp; \overline{X}_1
+}
+\]
+</div>
+<p>avec \(p\) un morphisme propre.</p>
+<div class="thm thm-plain lemma" id="I:4-5-2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.5.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-5-2"></span>
+On a \(p_*(j_{2!} \mathscr{F}) = j_{1!} \mathscr{F}\) et \(\mathsf{R}^q p_*(j_{2!} \mathscr{F}) = 0\), pour \(q&gt;0\).</p></div>
+</div>
+<p>Notons tout de suite que lemme suffit pour conclure. En utilisant la suite 
+spectrale de Leray du morphisme \(p\), on en déduit qu'on a, pour tout 
+\(q\geqslant 0\),</p>
+<div class="displaymath" id="disp-I:4-14">
+\[
+\underline{\operatorname{H}}^q(\overline{X}_2, j_{2!} \mathscr{F}) = \underline{\operatorname{H}}^q(\overline{X}_1, j_{1!} \mathscr{F}) \text{.}
+\]
+</div>
+<p>Pour démontrer le lemme, on raisonne fibre par fibre en utilisant le théorème 
+de changement de base (<a class="ref" href="#I:4-1-1">4.1.1</a>) pour \(p\). Le résultat est immédiat, car, 
+au-dessus d'un point de \(X\), \(p\) est un isomorphe et, au-dessus d'un point de 
+\(\overline{X}_1\setminus X\), \(j_{2!} \mathscr{F}\) est nul sur la fibre de \(p\).</p>
+<h3 id="I:4-5-3">4.5.3 </h3>
+<p>De même, si \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) est un morphisme séparé de type fini de schémas 
+noethériens, il existe un morphisme propre \(\overline{f}:\overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) et un 
+immersion ouverte \(j:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \overline{X}\). On définit alors les images directes s
+supérieures à support propre \(\mathsf{R}^q f_!\) en posant pour tout faisceau de 
+torsion \(\mathscr{F}\) sur \(X\)</p>
+<div class="displaymath" id="disp-I:4-15">
+\[
+\mathsf{R}^q f_! \mathscr{F} = \mathsf{R}^q f_*(j_! \mathscr{F}) \text{.}
+\]
+</div>
+<p>On vérifie comme précédemment que cette définition est indépendante de 
+la compactification choisie.</p>
+<div class="thm thm-plain theorem" id="I:4-5-4">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.5.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-5-4"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme séparé de type fini de schémas noethériens 
+et \(\mathscr{F}\) un faisceau de torsion sur \(X\). Alors la fibre de \(\mathsf{R}^q f_! \mathscr{F}\) en un 
+point géométrique \(s\) de \(S\) est isomorphe à la cohomologie à support 
+propre \(\underline{\operatorname{H}}_c^q(X_s,\mathscr{F})\) de la fibre \(X_s\) de \(f\) en \(s\).</p></div>
+</div>
+<p>C'est une simple variante du théorème de changement de base pour un morphisme 
+propre (<a class="ref" href="#I:4-1-1">4.1.1</a>). Plus généralement, si</p>
+<div class="displaymath" id="disp-I:4-16">
+\[
+\xymatrix{
+  X \ar[d]^-f
+    &amp; X' \ar[l]_-{g'} \ar[d]^-{f'} \\
+  S 
+    &amp; S' \ar[l]^-g
+}
+\]
+</div>
+<p>est un diagramme cartésien, on a un isomorphe canonique</p>
+<div class="equation" id="I:eq:4-5-4-1">
+\[
+\tag{4.5.4.1}
+  g^* (\mathsf{R}^q f_! \mathscr{F}) \simeq \mathsf{R}^q f_!'({g'}^* \mathscr{F}) \text{.}
+\]
+</div>
+<h3 id="I:4-6">4.6 Applications</h3>
+<div class="thm thm-plain theorem" id="I:4-6-1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.1</span> <span class="thm-title">(d'annulation)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-6-1"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme séparé de type fini dont les fibres sont de 
+dimension \(\leqslant n\) et \(\mathscr{F}\) un faisceau de torsion sur \(X\). Alors on a 
+\(\mathsf{R}^q f_! \mathscr{F} = 0\) pour \(q&gt;2 n\).</p></div>
+</div>
+<p>D'après le théorème de changement de base, on peut supposer que \(S\) est 
+le spectre d'un corps séparablement clos. Si \(\dim X = n\), il existe un 
+ouvert affine \(U\) de \(X\) tel que \(\dim(X\setminus U) &lt; n\); on a alors un suite 
+exacte \(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}_U \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}_{X\setminus U} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) et, par récurrence sur \(n\), 
+il suffit de démontrer le théorème pour \(X=U\) affine. Puis la méthode de 
+fibration par des courbes (<a class="ref" href="#I:3-4-1">3.4.1</a>) et le théorème de changement de 
+base permettent de se ramener à une courbe sur un corps séparablement clos 
+pour laquelle on déduit le résultat voulu du théorème de Tsen 
+(<a class="ref" href="#I:3-3-6">3.3.6</a>).</p>
+<div class="thm thm-plain theorem" id="I:4-6-2">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.2</span> <span class="thm-title">(de finitude)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-6-2"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme séparé de type fini et \(\mathscr{F}\) un faisceau 
+constructible sur \(X\). Alors les faisceaux \(\mathsf{R}^q f_! \mathscr{F}\) sont constructibles.</p></div>
+</div>
+<p>Nous ne considérons que le cas où \(\mathscr{F}\) est annulé par un entier inversible 
+sur \(X\).</p>
+<p>Par démontrer le théorème on se ramène au cas o‘u \(\mathscr{F}\) est un faisceau 
+constant \(\underline{\mathbb{Z}/n}\) et où \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) est un morphisme propre et lisse 
+dont les fibres sont des courbes géométriquement connexes de genre \(g\). 
+Pour \(n\) inversible sur \(X\), les faisceaux \(\mathsf{R}^q f_* \mathscr{F}\) sont alors localement 
+libres de rang fini, nuls pour \(q&gt;2\) (<a class="ref" href="#I:4-6-1">4.6.1</a>). Remplaçant \(\mathbb{Z}/n\) par le 
+faisceau localement isomorphe (sur \(S\)) \(\boldsymbol{\mu}_n\), on a canoniquement</p>
+<div class="equation" id="I:eq:4-6-2-1">
+\[
+\tag{4.6.2.1}
+\begin{aligned}
+  \mathsf{R}^0 f_* \boldsymbol{\mu}_n &amp;= \boldsymbol{\mu}_n \\
+  \mathsf{R}^1 f_* \boldsymbol{\mu}_n &amp;= \underline{\operatorname{Pic}}(X/S)_n \\
+  \mathsf{R}^2 f_* \boldsymbol{\mu}_n &amp;= \mathbb{Z}/n \text{.}
+\end{aligned}
+\]
+</div>
+<div class="thm thm-plain theorem" id="I:4-6-3">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.3</span> <span class="thm-title">(comparaison avec la cohomologie classique)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-6-3"></span>
+Soient \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme séparé de schémas de type fini sur \(\mathbb{C}\), 
+et \(\mathscr{F}\) un faisceau de torsion sur \(X\). Notons par un exposant \({(-)}^{\mathrm{an}}\) le 
+foncteur de passage aux espaces topologiques usuels, et par \(\mathsf{R}^q {f}^{\mathrm{an}}_!\) les 
+foncteurs dérivés du foncteur image directe à support propre par \({f}^{\mathrm{an}}\). On a</p>
+<div class="displaymath" id="disp-I:4-17">
+\[
+{(\mathsf{R}^q f_! \mathscr{F})}^{\mathrm{an}} \simeq \mathsf{R}^q {f}^{\mathrm{an}}_! {\mathscr{F}}^{\mathrm{an}} \text{.}
+\]
+</div>
+<p>En particulier, pour \(S=\) un point et \(\mathscr{F}\) le faisceau constant \(\mathbb{Z}/n\),</p>
+<div class="displaymath" id="disp-I:4-18">
+\[
+\underline{\operatorname{H}}_c^q(X,\mathbb{Z}/n) \simeq \underline{\operatorname{H}}_c^q({X}^{\mathrm{an}},\mathbb{Z}/n)\text{.}
+\]
+</div></div>
+</div>
+<p>Des dévissages utilisant le théorème de changement de bas nous ramènent au 
+cas où \(X\) est une courbe propre et lisse, où \(S=\) un point, et où 
+\(\mathscr{F}=\mathbb{Z}/n\). Les groupes de cohomologie considérés sont alors nuls pour 
+\(q\ne 0,1,2\), et on invoque <span class="cite">[<a class="cite-src" id="se55-cite-1" href="#se55">32</a>]</span>: en effet, si \(X\) est propre sur \(\mathbb{C}\), 
+on a \(\pi_0(X) = \pi_0({X}^{\mathrm{an}})\) et \(\pi_1(X) = \) complété profini de 
+\(\pi_1({X}^{\mathrm{an}})\), d'où l'assertion pour \(q=0,1\). Pour \(q=2\), on utilise la 
+suite exacte de Kummer et le fait que, par <span class="cite">[<a class="cite-src" id="se55-cite-2" href="#se55">32</a>]</span> encore, 
+\(\operatorname{Pic}(X)=\operatorname{Pic}({X}^{\mathrm{an}})\).</p>
+<div class="thm thm-plain theorem" id="I:4-6-4">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.6.4</span> <span class="thm-title">(dimension cohomologique des schémas affines)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="I:4-6-4"></span>
+Soient \(X\) un schéma affine de type fini sur un corps séparablement clos et 
+\(\mathscr{F}\) un faisceau de torsion sur \(X\). Alors on a \(\underline{\operatorname{H}}^1(X,\mathscr{F}) = 0\) pour 
+\(q&gt;\dim(X)\).</p></div>
+</div>
+<p>Pour la très jolie démonstration nous revoyons à <span class="cite">[<a class="cite-src" id="sga4-cite-5" href="#sga4">2</a>]</span>, XIV §2 et 3.</p>
+<h3 id="I:4-6-5">4.6.5 Remarque</h3>
+<p>Ce théorème est en quelque sorte un substitut pour la théorie de Morse. 
+Considérons en effet le cas classique où \(X\) est lisse et affine sur \(\mathbb{C}\) 
+plongé dans un espace affine type \(\mathbb{C}^N\). Alors, pour presque tout point 
+\(p\in\mathbb{C}^N\), la fonction “distance à \(p\)” sur \(X\) est une fonction de Morse 
+et les indices de ses points critiques sont plus petits que \(\dim(X)\). Ainsi 
+\(X\) est obtenu par recollement d'anses d'indice plus petit que \(\dim(X)\), d'où 
+l'analogue classique de (<a class="ref" href="#I:4-6-4">4.6.4</a>).</p>
+<nav class="pager"><span><a href="I_3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="I_5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#I:4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

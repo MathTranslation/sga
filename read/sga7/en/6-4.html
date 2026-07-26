@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 4. Formal moduli of deformations — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 4. Formal moduli of deformations. One amongst the nice cofibered categories in which the isomorphism classes of objects are usually not prorepresentable, but nevertheless admit a formal…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/6-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/6-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/6-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/6-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 4. Formal moduli of deformations — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé VI, 4. Formal moduli of deformations. One amongst the nice cofibered categories in which the isomorphism classes of objects are usually not prorepresentable, but nevertheless admit a formal…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/6-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 4. Formal moduli of deformations — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/6-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"by D. S. RIM","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/6-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé VI</nav>
+<main>
+<h2 id="6.4">4. Formal moduli of deformations</h2>
+<p>One amongst the nice cofibered categories in which the isomorphism classes of objects are
+usually not prorepresentable, but nevertheless admit a formal versal object is the cofibered
+category of deformations. We now come back to the situations and notations of paragraph 1.
+Thus, throughout the section, \(\Lambda\) is a fixed complete local noetherian ring with the
+residue field \(k\), and \(C_\Lambda\) is the category of artinian local \(\Lambda\)-algebras with
+the same residue field \(k\).</p>
+<p>Let \(X_0\) be a fixed scheme over the field \(k\). By an (infinitesimal) deformation of
+\(X_0\), we mean a pair \((R,X)\) where \(R\in\operatorname{ob}(C_\Lambda)\) and \(X\) is a flat
+\(R\)-scheme together with a commutative diagram
+\[
+\xymatrix{
+X_0\ar[r]^{i_X}\ar[d]&amp;X\ar[d]^{\mathrm{flat}}\\
+{\operatorname{Spec}(k)}\ar[r]&amp;{\operatorname{Spec}(R)}
+}
+\]</p>
+<p>such that the induced morphism \(X_0\to X\times_{\operatorname{Spec}(R)}\operatorname{Spec}(k)\) is an isomorphism. We note that, since \(R\) is an artinian local ring, \(i_X:X_0\to X\) is necessarily a closed immersion which is a homeomorphism on underlying topological spaces. If \((R,X)\), \((R',X')\) are deformations of \(X_0\) to \(R,R'\) respectively, we define an arrow \((R',X')\to(R,X)\) to consist of a map \(R'\xrightarrow{\varphi}R\) in \(C_\Lambda\) and a morphism \(\Phi:X\to X'\) of schemes with a commutative diagram
+\[\xymatrix@C=4em@R=2em{X\ar[rr]^{\Phi}\ar[ddd]&amp;&amp;X'\ar[ddd]\\
+&amp;X_0\ar[ul]_{i_X}\ar[ur]^{i_{X'}}\ar[d]&amp;\\
+&amp;{\operatorname{Spec}(k)}\ar[dl]\ar[dr]&amp;\\
+{\operatorname{Spec}(R)}\ar[rr]_{\operatorname{Spec}(\varphi)}&amp;&amp;{\operatorname{Spec}(R')}}\]</p>
+<p>We thus obtain the category \(M_{X_0}\) of (infinitesimal) deformations of \(X_0\) in which the objects and the arrows are defined as above. The category \(M_{X_0}\) is provided with a functor \(p:M_{X_0}\to C_\Lambda\) defined by \((R,X)\mapsto R\). Now let \((R,X)\in\operatorname{ob}(M_{X_0})\) and a map \(R\xrightarrow{\varphi}S\) in \(C_\Lambda\) be given. We then obtain a commutative diagram
+\[\xymatrix@C=5em@R=3em{{X\times_{\operatorname{Spec}(R)}\operatorname{Spec}(S)}\ar[r]^{p_1}\ar[d]_{\mathrm{flat}}&amp;X\ar[d]^{\mathrm{flat}}\\{\operatorname{Spec}(S)}\ar[r]_{\operatorname{Spec}(\varphi)}&amp;{\operatorname{Spec}(R)}}\]
+and \(\varphi\)-arrow \((\varphi,p_1):(R,X)\to(S,X\times_{\operatorname{Spec}(R)}\operatorname{Spec}(S))\) is obviously cocartesian in \(M_{X_0}\). It follows that the category \(M_{X_0}\) is a cofibered category over \(C_\Lambda\) via \(P:M_{X_0}\to C_\Lambda\). We observe the following facts:</p>
+<p id="6.4.1a"><u>4.1\(a\):</u> Let \((1_R,\Phi):(R,X_1)\to(R,X_2)\) be an arrow in \(M_{X_0}\) i.e., \(\Phi:X_2\to X_1\) is a morphism over \(R\) such that \(X_2\otimes_Rk\to X_1\otimes_Rk\) is an isomorphism. Since \(R\) is artinian and \(X_i\) is \(R\)-flat, it follows immediately that \(\Phi\) is an isomorphism so that \((1_R,\Phi):(R,X_1)\to(R,X_2)\) is an isomorphism in \(M_{X_0}\). Consequently, \(M_{X_0}\) is a cofibered category in groupoids over \(C_\Lambda\).</p>
+<p id="6.4.1b"><u>4.1\(b\):</u> Suppose that \(X_0\) is affine, say \(X_0=\operatorname{Spec}(A_0)\). Then for any object \((R,X)\in\operatorname{ob}(M_{X_0})\), \(X\) is also affine. Consequently, for any \(R\in\operatorname{ob}(C_\Lambda)\), the category \(M_{X_0}(R)\) is canonically equivalent, via the sections, to the category in which an object is a flat algebra \(A\) over \(R\) together with an \(R\)-algebra map \(j_A:A\to A_0\) inducing an isomorphism \(A\otimes_Rk\xrightarrow{\sim}A_0\), and a map \(\Phi:A_1\to A_2\) is an \(R\)-algebra map with a commutative diagram
+\[\xymatrix@C=5em@R=3em{A_1\ar[r]^{\Phi}\ar[d]_{j_{A_1}}&amp;A_2\ar[d]^{j_{A_2}}\\A_0\ar@{=}[r]&amp;A_0}\]</p>
+<p id="6.4.1c"><u>4.1\(c\):</u> Consider the cofibered category \(\widehat M_{X_0}\) in groupoids over \(\widehat C_\Lambda\). By definition, the category \(\widehat M_{X_0}(R)\) for any \(R\in\operatorname{ob}(\widehat C_\Lambda)\) is canonically equivalent to the category of formal schemes \(\mathfrak X\), adic over the formal spectrum \(\operatorname{Spf}(R)\), such that \(X_n=\mathfrak X\otimes_RR/\mathfrak m^{n+1}\) is flat over \(R/\mathfrak m^{n+1}\) for every \(n\geq0\) (or what amounts to the same, if \(X_0\) is noetherian, such that \(\mathfrak X\) is flat over \(\operatorname{Spf}(R)\)). Consequently, if \(X_0\) is noetherian, \(\widehat M_{X_0}\) is canonically \(\widehat C_\Lambda\)-equivalent to the category of deformations of \(X_0\) over the objects in \(\widehat C_\Lambda\), in the sense of formal schemes.</p>
+<p id="6.4.1d"><u>4.1\(d\):</u> Let \((R,X)\in\operatorname{ob}(M_{X_0})\) i.e., we have a commutative diagram
+\[\xymatrix@C=4em@R=3em{X_0\ar[r]^{i_X}\ar[d]&amp;X\ar[d]^{\mathrm{flat}}\\{\operatorname{Spec}(k)}\ar[r]&amp;{\operatorname{Spec}(R)}}\]
+such that \(X_0\to X\times_{\operatorname{Spec}(R)}\operatorname{Spec}(k)\) is an isomorphism. Now let \(U_0\subset X_0\) be a fixed open subscheme of \(X_0\). Since \(i_X:X_0\to X\) is a closed immersion which is a homeomorphism on the underlying topological spaces, we obtain a commutative diagram
+\[\xymatrix@C=4em@R=3em{U_0\ar[r]^{i_X|U_0}\ar[d]&amp;X|U_0\ar[d]^{\mathrm{flat}}\\{\operatorname{Spec}(k)}\ar[r]&amp;{\operatorname{Spec}(R)}}\]
+such that \(U_0\to(X|U_0)\times_{\operatorname{Spec}(R)}\operatorname{Spec}(k)=X\otimes_Rk|U_0\) is an isomorphism, so that \((R,X|U_0)\) is a deformation of \(U_0\) to \(R\). Furthermore, for any arrow \((\varphi,\Phi):(R,X)\to(R',X')\) in \(M_{X_0}\), \((\varphi,\Phi|U_0):(R,X|U_0)\to(R',X'|U_0)\) is an arrow in \(M_{U_0}\). Consequently we have the restriction functor \(M_{X_0}\to M_{U_0}\) over \(C_\Lambda\). One may also consider a localization as well as a formalization at a point. Namely let \(x_0\) be a fixed point in \(X_0\). If \((R,X)\in\operatorname{ob}(M_{X_0})\), then \(\operatorname{Spec}(\mathcal O_{X,x_0})\) is a deformation of \(\operatorname{Spec}(\mathcal O_{X_0,x_0})\) to \(R\) and \(\operatorname{Spec}(\widehat{\mathcal O}_{X,x_0})\) is a deformation of \(\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_0})\) over \(R\), where \(\widehat{\ }\) stands for the completion with respect to the linear topology given by the powers of the maximal ideal. We thus obtain functors
+\[M_{X_0}\to M_{\operatorname{Spec}(\mathcal O_{X_0,x_0})}\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_0})}.\]</p>
+<p>Firstly we establish that \(M_{X_0}\) is a homogeneous cofibered category over \(C_\Lambda\).</p>
+<div class="thm lemma" id="6.4.2"><div class="thm-head"><span class="thm-name">Lemma 4.2.</span> <u>Consider a diagram</u></div><div class="thm-body">
+\[\xymatrix@C=5em@R=2em{R'\ar[d]&amp;\\R\ar[r]_-{\mathrm{surjective}}&amp;\bar R}\]
+<p><u>in \(C_\Lambda\), and let \(E,E'\) be flat modules over \(R,R'\) respectively. Then for any \(R'\)-homomorphism \(E'\to\bar E=E\otimes_R\bar R\), the fibre-product \(E\times_{\bar E}E'\) is flat as \(R\times_{\bar R}R'\)-module.</u></p>
+<p><u>Proof:</u> Let \(0\to I\to R\to\bar R\to0\) be exact so that \(0\to I\to R\times_{\bar R}R'\to R'\to0\) is exact. Since \(E\) is \(R\)-flat, \(0\to I\otimes_RE\to E\to\bar E\to0\) is exact and hence we obtain the exact sequence
+\[(*)\qquad0\to I\otimes_RE\to E\times_{\bar E}E'\to E'\to0.\]
+Set \(S=R\times_{\bar R}R'\). Since \(I\) is nilpotent, \(E\times_{\bar E}E'\) is flat as an \(S\)-module if and only if \((E\times_{\bar E}E')\otimes_SR'\) is flat as an \(R'\)-module and \(\operatorname{Tor}_1^S(E\times_{\bar E}E',R')=0\). However, we note that \(I\otimes_RE=I\otimes_S(E\times_{\bar E}E')\) and \(E'=R'\otimes_S(E\times_{\bar E}E')\) and therefore the exact sequence \((*)\) can be rewritten as
+\[0\to I\otimes_S(E\times_{\bar E}E')\to E\times_{\bar E}E'\to R'\otimes_S(E\times_{\bar E}E')\to0.\]
+This means that \(\operatorname{Tor}_1^S(R',E\times_{\bar E}E')=0\) and \(R'\otimes_S(E\times_{\bar E}E')=E'\) is flat as \(R'\)-module, and therefore \(E\times_{\bar E}E'\) is \(S\)-flat.</p></div></div>
+<div class="thm corollary" id="6.4.3"><div class="thm-head"><span class="thm-name">Corollary 4.3.</span> <u>Given a diagram</u></div><div class="thm-body">
+\[\xymatrix@C=7em@R=3em{(R,X)\ar[dr]_{(\varphi,\Phi)}&amp;(R',X')\ar[dl]^{(\varphi',\Phi')}\\&amp;(\bar R,\bar X)&amp;}\]
+<p><u>in \(M_{X_0}\), the amalgamated sum \(X\coprod_{\bar X}X'\) (in the sense of schemes) is a flat scheme over \(R\times_{\bar R}R'\), provided \(\varphi:R\to\bar R\) is surjective. Consequently, \(M_{X_0}\) is a homogeneous cofibered category in groupoids over \(C_\Lambda\).</u></p>
+<p><u>Proof:</u> For each affine open \(U_0\subset X_0\), we have by definition that
+\[X\coprod_{\bar X}X'|U_0\simeq\operatorname{Spec}\bigl(\Gamma(U_0,X)\times_{\Gamma(U_0,\bar X)}\Gamma(U_0,X')\bigr).\]
+Consequently, if \(\varphi:R\to\bar R\) is surjective, \(X\coprod_{\bar X}X'\) is a flat scheme over \(R\times_{\bar R}R'\) by 4.2, and the morphism \(i_X\coprod_{i_{\bar X}}i_{X'}:X_0\to X\coprod_{\bar X}X'\) induces an isomorphism \(X_0\to(X\coprod_{\bar X}X')\otimes_Sk\), where \(S=R\times_{\bar R}R'\). Therefore \((R\times_{\bar R}R',X\coprod_{\bar X}X')\in\operatorname{ob}(M_{X_0})\) and we obviously have that
+\[(R\times_{\bar R}R',X\coprod_{\bar X}X')=(R,X)\times_{(\bar R,\bar X)}(R',X')\]
+in the category \(M_{X_0}\), which means that \(M_{X_0}\) is homogeneous over \(C_\Lambda\).</p></div></div>
+<div class="thm lemma" id="6.4.4"><div class="thm-head"><span class="thm-name">Lemma 4.4.</span> <u>For any scheme \(X_0\) over \(k\), we have a canonical exact sequence</u></div><div class="thm-body">
+\[0\to H^1(X_0,D^0_{X_0})\to[M_{X_0}(k[\epsilon])]\to H^0(X_0,D^1_{X_0})\]
+<p><u>where \(D^i_{X_0}\) are as defined in paragraph 3.</u></p>
+<p><u>Proof:</u> (Special case) Assume that \(X_0\) is affine and let \(\Gamma(X_0,\mathcal O_{X_0})=A_0\). Then as it was noted in 4.1\(b\), the category \(M_{X_0}(k[\epsilon])\) is canonically equivalent to the category \(E\), where</p>
+<p>\(\operatorname{ob}(E)\): object in \(E\) is a flat algebra \(A\) over \(k[\epsilon]\) together with a \(k[\epsilon]\)-algebra map \(j_A:A\to A_0\) inducing the isomorphism \(k\otimes_{k[\epsilon]}j_A:k\otimes_{k[\epsilon]}A\xrightarrow{\sim}A_0\). Alternatively, an object in \(E\) is a \(k\)-algebra \(A\) together with an exact sequence \(0\to A_0\xrightarrow{\epsilon}A\xrightarrow{j_A}A_0\to0\) in which \(\epsilon(A_0)^2=0\) as an ideal in \(A\).</p>
+<p>\(\operatorname{Fl}(E)\): An arrow \(A_1\to A_2\) in \(E\) with respect to first description of the object in \(E\) is a \(k[\epsilon]\)-algebra map \(\Phi:A_1\to A_2\) such that \(j_{A_1}=j_{A_2}\circ\Phi\). Therefore, an arrow \(A_1\to A_2\) in \(E\) with respect to the alternative description of objects in \(E\) is a \(k\)-algebra map \(\Phi:A_1\to A_2\) yielding a commutative diagram
+\[\xymatrix@C=4em@R=3em{0\ar[r]&amp;A_0\ar[r]^{\epsilon}\ar@{=}[d]&amp;A_1\ar[r]^{j_{A_1}}\ar[d]^{\Phi}&amp;A_0\ar[r]\ar@{=}[d]&amp;0\\0\ar[r]&amp;A_0\ar[r]&amp;A_2\ar[r]^{j_{A_2}}&amp;A_0\ar[r]&amp;0.}\]
+It follows that \([M_{X_0}(k[\epsilon])]\) is canonically isomorphic, via \(\Gamma(X_0,-)\), to the set of isomorphism classes of \(k\)-algebra extensions of \(A_0\) by \(A_0\). In other words, we have a canonical bijection \([M_{X_0}(k[\epsilon])]\xrightarrow{\sim}H^0(X_0,D^1_{X_0})\) via \(\Gamma(X_0,-)\), which is trivially seen to respect the vector space structures on both sides.</p></div></div>
+<p><u>(General case)</u> For each affine open \(U_0\subset X_0\), we get a canonical map
+\[[M_{X_0}(k[\epsilon])]\to H^0(U_0,D^1_{X_0})\]
+defined as the composite map
+\[[M_{X_0}(k[\epsilon])]\to[M_{U_0}(k[\epsilon])]\xrightarrow{\sim}H^0(U_0,D^1_{X_0})\]
+and hence we obtain a canonical map
+\[[M_{X_0}(k[\epsilon])]\to H^0(X_0,D^1_{X_0}).\]
+Its kernel is the set of isomorphism classes of locally-trivial deformations of \(X_0\) to
+\(k[\epsilon]\), i.e., the set of isomorphism classes of deformations of \(X_0\) to
+\(k[\epsilon]\), locally (on \(X\)) isomorphic to \(X_0\otimes_k k[\epsilon]\). Since
+\(D^0_{X_0}=\operatorname{Der}_k(\mathcal O_{X_0},\mathcal O_{X_0})=
+\operatorname{Aut}(X_0\otimes_k k[\epsilon]|X_0)\) = the sheaf of germs of automorphisms
+of \(X_0\otimes_k k[\epsilon]\) inducing the identity on the subscheme \(X_0\), it is
+canonically isomorphic to \(H^1(X_0,D^0_{X_0})\), so that we obtain the desired exact
+sequence.</p>
+<div class="thm theorem" id="6.4.5"><div class="thm-head"><span class="thm-name">Theorem 4.5.</span></div><div class="thm-body">
+<p><u>Let \(X_0\) be a scheme of finite type over \(k\) for which either (i) \(X_0\) is proper
+over \(k\) or (ii) \(X_0\) is affine but
+\(X_0^{\mathrm{Sing}}=\{x\in X_0\mid X_0\text{ is non-smooth over }k\text{ at the point }x\}\)
+is a finite set. Then</u></p>
+<p><u>\(a\) \(M_{X_0}\) admits a formal versal object (called a formal versal deformation of
+\(X_0\)) over \(C_\Lambda\). If \((R,\mathfrak X)\) is a formal versal deformation of
+\(X_0\), then for any \((S,\mathfrak Y)\in\operatorname{ob}(\widehat M_{X_0})\), there is
+a map \((\varphi,\Phi):(R,\mathfrak X)\to(S,\mathfrak Y)\) in \(\widehat M_{X_0}\) such
+that the diagram below is cartesian</u></p>
+\[\xymatrix@C=5em@R=3em{\mathfrak Y\ar[r]^{\Phi}\ar[d]&amp;\mathfrak X\ar[d]\\
+{\operatorname{Spf}(S)}\ar[r]_{\operatorname{Spf}(\varphi)}&amp;{\operatorname{Spf}(R)}}.\]
+<p><u>Furthermore a formal versal deformation \((R,\mathfrak X)\) of \(X_0\) prorepresents
+the functor \([M_{X_0}]\) if and only if, for every surjective map \(R'\to R\) in
+\(C_\Lambda\) and a deformation \((R',X')\) of \(X_0\) to \(R'\), the homomorphism</u></p>
+\[\operatorname{Aut}_{R'}(X'|X_0)\to
+\operatorname{Aut}_R(X'\otimes_{R'}R|X_0)\]
+<p><u>is surjective.</u></p>
+<p><u>\(b\) If \(X_0\) is proper over \(k\), then \(M_{X_0}\) is smoothly
+pseudo-representable over \(C_\Lambda\).</u></p>
+<p><u>Proof:</u> \(a\) Since \(M_{X_0}\) is a homogeneous cofibered category in groupoids over
+\(C_\Lambda\) by 4.3, it suffices to see that \([M(k[\epsilon])]\) is a finite-dimensional
+vector space over \(k\) by 1.11 and 2.9\(b\).</p>
+<p>Now consider the exact sequence
+\[(*)\qquad0\to H^1(X_0,D^0_{X_0})\to[M_{X_0}(k[\epsilon])]
+\to H^0(X_0,D^1_{X_0}).\]
+If \(X_0\) is proper over \(k\), then \(H^1(X_0,D^0_{X_0})\) and
+\(H^0(X_0,D^1_{X_0})\) are both finite dimensional since \(D^i_{X_0}\) are coherent for
+all \(i\geq0\) by 2.13\(a\). Now assume that \(X_0\) is affine such that
+\(X_0^{\mathrm{Sing}}\) is a finite set. Since \(D^1_{X_0}\) is a coherent sheaf on
+\(X_0\) such that \(\operatorname{Supp}D^1_{X_0}\subset X_0^{\mathrm{Sing}}\) by 2.13\(a\),
+we find that \(H^0(X_0,D^1_{X_0})\) is a finite-dimensional vector space over \(k\),
+whereas \(H^1(X_0,D^0_{X_0})=0\) since \(X_0\) is affine. Therefore, in either case,
+it follows from the exact sequence \((*)\) that \([M_{X_0}(k[\epsilon])]\) is a finite
+dimensional vector space over \(k\). The second statement of \(a\) follows from 2.7.</p>
+<p>\(b\) If \(X_0\) is proper, \(\operatorname{Aut}(X_0\otimes_k k[\epsilon]|X_0)
+=H^0(X_0,D^0_{X_0})\) is a finite dimensional vector space and hence our statement follows
+from 2.13.</p>
+</div></div>
+<p id="6.4.6a"><u>Remark 4.6\(a\):</u> Let \(X_0\) be affine. Then a formal versal deformation of
+\(X_0\) exists if and only if \(D^1_{X_0}\) has its support on a finite number of points.
+However this does not imply that non-smooth points of \(X_0\) are all isolated. There are
+affine schemes \(X_0\) over \(k\) having a non-isolated non-smooth point but
+\(\operatorname{supp}D^1_{X_0}\) is a finite set.</p>
+<p id="6.4.6b"><u>Remark 4.6\(b\):</u> Henceforth a deformation of \(X_0\) is meant by an object in
+\(M_{X_0}\). In case when there is a possible confusion, an object in \(M_{X_0}\) will be
+referred as an infinitesimal deformation of \(X_0\).</p>
+<p id="6.4.6c"><u>Remark 4.6\(c\):</u> Let \(X_0\) be a scheme over \(k\). We have fixed a complete
+local noetherian ring \(\Lambda\) with the residue field \(k\), and considered the
+deformations of \(X_0\) over the category \(C_\Lambda\). (In practice one usually takes
+\(\Lambda=k\) or \(W(k)\) if \(k\) is a perfect field of positive characteristic.) Now
+\(C_k\subset C_\Lambda\) is a fully faithful imbedding, and that \(M_{X_0}|C_k\) is simply
+the category of deformations of \(X_0\) over \(S\) where \(S\in\operatorname{ob}(C_k)\).
+Therefore if \((R,\mathfrak X)\) is a formal versal deformation of \(X_0\) over
+\(C_\Lambda\), then \((k\otimes_\Lambda R,k\otimes_\Lambda\mathfrak X)\) is a formal versal
+deformation of \(X_0\) over \(C_k\). It follows, for example, that
+\(\dim_{C_\Lambda}M_{X_0}=\dim k\otimes_\Lambda R\) does not depend on the choice of
+\(\Lambda\) but depends only on \(X_0\).</p>
+<p>One can generalize the above theorem in many ways. Let us for instance consider a pair
+\(Y_0\to X_0\) where \(X_0\) is a scheme of finite type over \(k\) and \(Y_0\) a fixed
+closed subscheme of \(X_0\). For each \(R\in\operatorname{ob}(C_\Lambda)\), a deformation of
+\((X_0,Y_0)\) to \(R\) is meant to be a commutative diagram</p>
+<p>
+\[\xymatrix@C=4em@R=3em{Y_0\ar[r]\ar[d]\ar@/_1.5pc/[dd]&amp;Y\ar[d]\ar@/^1.5pc/[dd]^{\mathrm{flat}}\\
+X_0\ar[r]\ar[d]&amp;X\ar[d]^{\mathrm{flat}}\\
+{\operatorname{Spec}(k)}\ar[r]&amp;{\operatorname{Spec}(R)}}\]
+</p>
+<p>such that \((X_0,Y_0)\to(X\times_{\operatorname{Spec}(R)}\operatorname{Spec}(k),
+Y\times_{\operatorname{Spec}(R)}\operatorname{Spec}(k))\) is an isomorphism. Defining a
+morphism \((R',X',Y')\to(R,X,Y)\) of deformations of \((X_0,Y_0)\) to be the obvious ones,
+we obtain the cofibered category \(M_{X_0,Y_0}\) in groupoids over \(C_\Lambda\). (This is a
+process often used in rigidification of automorphisms in moduli problems of deformations.)
+One sees immediately, by the same argument as in 4.3 based on 4.2, that \(M_{X_0,Y_0}\) is a
+homogeneous cofibered category in groupoids over \(C_\Lambda\).</p>
+<div class="thm lemma" id="6.4.7"><div class="thm-head"><span class="thm-name">Lemma 4.7.</span></div><div class="thm-body">
+\[0\to H^0(Y_0,\underline{\operatorname{Hom}}_{\mathcal O_{Y_0}}
+(I/I^2,\mathcal O_{Y_0}))\to[M_{X_0,Y_0}(k[\epsilon])]\to[M_{X_0}(k[\epsilon])]\]
+<p><u>is exact, where \(I\) is the ideal sheaf of \(\mathcal O_{X_0}\) defining \(Y_0\) i.e.</u></p>
+\[0\to I\to\mathcal O_{X_0}\to\mathcal O_{Y_0}\to0\quad\text{is exact}.\]
+<p><u>Proof:</u> Let \(B\) be the full subcategory of \(M_{X_0,Y_0}(k[\epsilon])\) whose
+objects are of the form \((k[\epsilon];X\times_{\operatorname{Spec}(k)}
+\operatorname{Spec}(k[\epsilon]),Y)\). We then have
+\[[B]=\operatorname{Ker}([M_{X_0,Y_0}(k[\epsilon])]\to[M_{X_0}(k[\epsilon])]).\]
+The category \(B\) is the groupoid of deformations of \(Y_0\) to \(k[\epsilon]\) “inside
+\(X_0\times_{\operatorname{Spec}(k)}\operatorname{Spec}(k[\epsilon])\)”, i.e., an object in
+\(B\) is a commutative diagram</p>
+\[\xymatrix@C=5em@R=3em{Y\ar[r]^{i_Y}\ar[dr]_{\mathrm{flat}}&amp;
+{X_0\times_{\operatorname{Spec}(k)}\operatorname{Spec}(k[\epsilon])}\ar[dl]\\
+&amp;{\operatorname{Spec}(k[\epsilon])}}\]
+<p>such that \(\operatorname{Spec}(k)\times_{\operatorname{Spec}(k[\epsilon])}Y=i_{Y_0}\),
+and an arrow \((Y_1,i_{Y_1})\to(Y_2,i_{Y_2})\) is a \(k[\epsilon]\)-morphism
+\(\Phi:Y_1\to Y_2\) (necessarily an isomorphism) such that
+\(\operatorname{Spec}(k)\times_{\operatorname{Spec}(k[\epsilon])}\Phi=\operatorname{id}_{Y_0}\)
+and \(i_{Y_2}\circ\Phi=i_{Y_1}\). Alternatively, an object in \(B\) is a pair
+\((Y,j_Y)\), where \(Y\) is a deformation of \(Y_0\) to \(k[\epsilon]\) and
+\(j_Y:Y\to X_0\) is a morphism over \(k\) such that the composite morphism
+\(Y_0\to Y\xrightarrow{j_Y}X_0\) is \(i_{Y_0}\), and an arrow
+\((Y_1,j_{Y_1})\to(Y_2,j_{Y_2})\) is a morphism \(\Phi:Y_1\to Y_2\) such that
+\(k\otimes_{k[\epsilon]}\Phi=\operatorname{id}_{Y_0}\) and
+\(j_{Y_2}\circ\Phi=j_{Y_1}\). Therefore the association</p>
+\[\xymatrix@C=3em@R=2em{&amp;0\ar[r]&amp;I\ar[r]\ar[d]&amp;\mathcal O_{X_0}\ar[r]\ar[d]^{j_Y}&amp;\mathcal O_{Y_0}\ar[r]\ar@{=}[d]&amp;0\\
+(Y,j_Y)\ar@{|-&gt;}[r]&amp;0\ar[r]&amp;\mathcal O_{Y_0}\ar[r]^{\epsilon}&amp;\mathcal O_Y\ar[r]&amp;\mathcal O_{Y_0}\ar[r]&amp;0}\]
+<p>gives rise to an isomorphism</p>
+\[[B]\xrightarrow{j|I}\operatorname{Hom}_{\mathcal O_{X_0}}(I,\mathcal O_{Y_0})
+=\operatorname{Hom}_{\mathcal O_{Y_0}}(I/I^2,\mathcal O_{Y_0})
+=H^0(Y_0,\underline{\operatorname{Hom}}_{\mathcal O_{Y_0}}
+(I/I^2,\mathcal O_{Y_0})).\]
+</div></div>
+<p id="6.4.8"><u>Remark 4.8.</u> For a more general formula implying the above lemma, see SGA3
+III 4.4. One may also note the following fact. One can define for any \(S\)-scheme \(X\)
+and a quasi-coherent \(X\)-module \(E\) a quasi-coherent \(X\)-module \(D^i_{X|S}(E)\) for
+all \(i\geq0\), generalizing the case when \(S\) is affine. As usual we simply write
+\(D^i_{X|S}(\mathcal O_X)=D^i_{X|S}\). We then have
+\[H^0(Y_0,\underline{\operatorname{Hom}}_{\mathcal O_{Y_0}}
+(I/I^2,\mathcal O_{Y_0}))=H^0(Y_0,D^0_{Y_0|X})\]
+where \(0\to I\to\mathcal O_{X_0}\to\mathcal O_{Y_0}\to0\) is exact.</p>
+<div class="thm theorem" id="6.4.9"><div class="thm-head"><span class="thm-name">Theorem 4.9.</span></div><div class="thm-body">
+<p><u>Let \(X_0\) be \(k\)-scheme of finite type and \(Y_0\) a closed subscheme of \(X_0\).
+Assume that either (i) \(X_0\) is proper over \(k\) or (ii) \(X_0\) is affine and smooth
+over \(k\) outside a finite number of points and \(Y_0\) is proper over \(k\). We then
+have</u></p>
+<p><u>\(a\) \(M_{X_0,Y_0}\) admits a formal versal deformation over \(C_\Lambda\), and it
+prorepresents the functor \([M_{X_0,Y_0}]\) if and only if, for every surjective map
+\(R'\to R\) in \(C_\Lambda\) and a deformation \((R';X',Y')\),</u></p>
+\[\operatorname{Aut}_{R'}((X',Y')|X_0)\to
+\operatorname{Aut}_R(X'\otimes_{R'}R,Y'\otimes_{R'}R|X_0)\]
+<p><u>is surjective.</u></p>
+<p><u>\(b\) If furthermore
+\(H^0(X_0,D^0_{Y_0|k}|_{D^0_{X_0|k}(\mathcal O_{Y_0})}
+\times_{D^0_{X_0|k}}k)\)
+is finite dimensional, then \(M_{X_0,Y_0}\) is smoothly pseudo-representable.</u></p>
+<p><u>Proof:</u> It is obvious from 4.4 and 4.6 together with 1.11, 2.7, and 2.13.</p>
+</div></div>
+<p>We now consider the passage to localization and completion in the deformation theory of
+schemes. Firstly on a notation: Let \(X_0\) be a \(k\)-scheme of finite type. Given a fixed
+point \(x_0\in X_0\), we have natural functors</p>
+<p>
+\[M_{X_0}\to M_{\operatorname{Spec}(\mathcal O_{X_0,x_0})}
+\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_0})}.\]
+
+</p>
+<p>and in turn we obtain the functors</p>
+<p>
+\[\widehat M_{X_0}\to\widehat M_{\operatorname{Spec}(\mathcal O_{X_0,x_0})}
+\to\widehat M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_0})}.\]
+
+</p>
+<p>As it was remarked in 4.1\(c\), \(M_{X_0}\) is canonically equivalent to the category
+in which an object is a pair \((R,\mathcal X)\) where \(R\in\operatorname{ob}(\widehat C_\Lambda)\)
+and \(\mathcal X\) is a flat \(R\)-adic formal scheme together with a fixed isomorphism
+\(\mathcal X_0\xrightarrow\sim X_0\). Henceforth we shall write, when there is no possible
+confusion, the images of \((R,\mathcal X)\) under</p>
+<p>
+\[M_{X_0}\to M_{\operatorname{Spec}(\mathcal O_{X_0,x_0})}\quad\text{and}\quad
+M_{X_0}\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_0})}\]
+</p>
+<p>by \((R,\mathcal X_{(x_0)})\) and \((R,\mathcal X_{(\widehat{x_0})})\) respectively.
+Therefore if \(\mathcal X=\varprojlim_\nu X_\nu\) where
+\(X_\nu=\mathcal X\times_{\operatorname{Spf}(R)}
+\operatorname{Spec}(R/\mathfrak m^{\nu+1})\), then</p>
+<p>
+\[\mathcal X_{(x_0)}=\varprojlim_\nu\operatorname{Spec}(\mathcal O_{X_\nu,x_0}),\qquad
+\mathcal X_{(\widehat{x_0})}=\varprojlim_\nu
+\operatorname{Spec}(\widehat{\mathcal O}_{X_\nu,x_0}).\]
+
+</p>
+<div class="thm theorem" id="6.4.10"><div class="thm-head"><span class="thm-name">Theorem 4.10.</span></div><div class="thm-body">
+<p><u>Let \(X_0\) be an affine scheme of finite type over \(k\).</u></p>
+<p><u>\(a\) If \(X_0\) is locally a complete-intersection, then \(M_{X_0}\) is smooth over
+\(C_\Lambda\).</u></p>
+<p><u>\(b\) Assume that, for a fixed closed point \(x\in X_0\), \(X_0-\{x\}\) is smooth
+over \(k\). Then</u></p>
+\[M_{X_0}\to M_{\operatorname{Spec}(\mathcal O_{X_0,x})}
+\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x})}\]
+<p><u>are both minimally smooth functors. In particular, if \((R,\mathcal X)\) is a formal
+versal deformation of \(X_0\), then \((R,\mathcal X_{(x)})\) and
+\((R,\mathcal X_{(\widehat x)})\) are formal versal deformations of
+\(\operatorname{Spec}(\mathcal O_{X_0,x})\) and
+\(\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x})\) respectively.</u></p>
+
+<p><u>Proof:</u> In this proof we go back to the notations of the cohomology of commutative
+algebras defined in the paragraph 3. We set \(X_0=\operatorname{Spec}(A_0)\).</p>
+
+<p>\(a\) It suffices to show that \(P:[M_{X_0}]\to C_\Lambda\) is smooth.</p>
+<p>Let \((R,\operatorname{Spec}(A))\) be a deformation of \(\operatorname{Spec}(A_0)\) to
+\(R\), where \(R\in\operatorname{ob}(C_\Lambda)\). Given a small extension \(R'\to R\)
+in \(C_\Lambda\) (i.e., \(0\to k\to R'\to R\to0\) is exact), we must show that
+\((R,\operatorname{Spec}(A))\) can be lifted to \(R'\). The exact sequence of \(D^i\)
+with coefficient \(A_0\) applied to the ring homomorphisms \(R'\to R\to A\) gives us
+the exact sequence</p>
+\[\cdots\to D^1(A|R,A_0)\to D^1(A|R',A_0)\to
+D^1(R|R',k)\otimes_k A_0\to D^2(A|R,A_0)\to\cdots.\]
+<p>Since \(R'\to R\) is a small extension, \(D^1(R'|R,k)\) is 1-dimensional vector space
+over \(k\) generated by the element (denoted by \([R']\)) represented by the extension
+\(0\to k\to R'\to R\to0\). On the other hand, \(A\) is \(R\)-flat and hence</p>
+\[D^i(A|R,A_0)=D^i(A_0|k,A_0)\quad\text{for all }i&gt;0\]
+<p>and in particular \(D^2(A|R,A_0)=0\) by 3.12(ii) since \(A_0\) is locally a
+complete-intersection. Consequently we get the exact sequence</p>
+\[\to D^1(A_0|k,A_0)\to D^1(A|R',A_0)\to
+D^1(R|R',k)\otimes_k A_0\to0.\]
+<p>This means that there exists an \(R'\)-algebra extension of \(A\) by \(A_0\), denoted
+by \(A'\), such that \([A']\mapsto[R']\otimes1\) under the map
+\(D^1(A|R',A_0)\to D^1(R|R',k)\otimes_kA_0\), which means that the deformation
+\((R,\operatorname{Spec}(A))\) can be lifted to a deformation
+\((R',\operatorname{Spec}(A'))\).</p>
+
+<p>\(b\) By 3.14 we have the isomorphisms</p>
+\[D^1(A_0|k,A_0)\simeq D^1((A_0)_x|k,(A_0)_x)
+\simeq D^1(\widehat{(A_0)_x}|k,\widehat{(A_0)_x}),\]
+<p>i.e.,</p>
+\[[M_{X_0}(k[\epsilon])]\simeq
+[M_{\operatorname{Spec}(\mathcal O_{X_0,x})}(k[\epsilon])]
+\simeq[M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x})}(k[\epsilon])].\]
+<p>It suffices to show, by 2.7\(a\), that</p>
+\[[M_{X_0}]\to[M_{\operatorname{Spec}(\mathcal O_{X_0,x})}]
+\to[M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x})}]\]
+<p>are both smooth functors. Let \((R,\operatorname{Spec}(A))\) be a deformation of
+\(X_0=\operatorname{Spec}(A_0)\), and let \(0\to k\to R'\to R\to0\) be a small
+extension in \(C_\Lambda\). As above, the ring homomorphisms \(R'\to R\to A\) gives us
+the exact commutative diagram</p>
+\[\xymatrix@C=2.4em{
+{{}\to D^1(A_0|k,A_0)}\ar[r]\ar[d]^{\sim}&amp;D^1(A|R',A_0)\ar[r]\ar[d]&amp;{D^1(R|R',k)\otimes_kA_0}\ar[r]\ar[d]&amp;D^2(A_0|k,A_0)\ar[r]\ar[d]^{\sim}&amp;\cdots\\
+{{}\to D^1(A_0|k,(A_0)_x)}\ar[r]&amp;D^1(A|R',(A_0)_x)\ar[r]&amp;{D^1(R|R',k)\otimes_k(A_0)_x}\ar[r]&amp;D^2(A_0|k,(A_0)_x)\ar[r]&amp;\cdots\\
+{{}\to D^1((A_0)_x|k,(A_0)_x)}\ar[r]\ar[u]&amp;D^1(A_x|R',(A_0)_x)\ar[r]^{p_x}\ar[u]&amp;{D^1(R|R',k)\otimes_k(A_0)_x}\ar[r]\ar[u]&amp;D^2((A_0)_x|k,(A_0)_x)\ar[r]\ar[u]&amp;\cdots}
+\]
+<p>where the indicated isomorphism comes from the fact that \(A_0\) is smooth over \(k\)
+except at one closed point \(x\) so that</p>
+\[D^i(A_0|k,(A_0)_x)=D^i(A_0|k,A_0)_x=D^i(A_0|k,A_0)\]
+<p>for all \(i&gt;0\). Now suppose that we are given an arrow</p>
+\[(R',\operatorname{Spec}(B))\to(R,\operatorname{Spec}(A_x))
+\quad\text{in }[M_{\operatorname{Spec}((A_0)_x)}].\]
+<p>It means that we are given a class \([B]\in D^1(A_x|R',(A_0)_x)\) such that
+\(p_x([B])=[R']\). Then a trivial diagram chasing shows that there exists
+\([A']\in D^1(A|R',A_0)\) such that \(p([A'])=[R']\) and \(A'_x=B\) i.e.,
+\((R',\operatorname{Spec}(A'))\) is a deformation of \(\operatorname{Spec}(A_0)\) to
+\(R'\) such that \(\operatorname{Spec}(A')_x=\operatorname{Spec}(B)\). This proves that
+\(M_{X_0}\to M_{\operatorname{Spec}(\mathcal O_{X_0,x})}\) is smooth. The smoothness of
+the functor</p>
+\[M_{\operatorname{Spec}((A_0)_x)}\to
+M_{\operatorname{Spec}(\widehat{(A_0)_x})}\]
+<p>comes from the similar diagram together with the fact that</p>
+\[D^i((A_0)_x|k,\widehat{(A_0)_x})
+=D^i(\widehat{(A_0)_x}|k,\widehat{(A_0)_x})
+=D^i((A_0)_x|k,(A_0)_x)\]
+<p>for all \(i&gt;0\) since \(x\) is an only possible non-smooth point.</p>
+</div></div>
+<div class="thm theorem" id="6.4.11"><div class="thm-head"><span class="thm-name">Theorem 4.11.</span></div><div class="thm-body">
+<p><u>Let \(X_0\) be a (separated) \(k\)-scheme of finite type, smooth outside a finite
+closed set \(X_0^{\mathrm{Sing}}=\{x_1,\ldots,x_r\}\) of \(X_0\). Let
+\(U_0^1,\ldots,U_0^r\) be affine open neighbourhoods of \(x_1,\ldots,x_r\) such that
+\(U_0^i\cap X_0^{\mathrm{Sing}}=\{x_i\}\). If \(H^2(X_0,D^0_{X_0})=0\), then the natural
+functor</u></p>
+\[M_{X_0}\to M_{U_0^1}\times\cdots\times M_{U_0^r}\]
+<p><u>is smooth.</u></p>
+
+<p><u>Proof:</u> We can complete \(U_0^1,\ldots,U_0^r\) into an affine open covering of
+\(X_0\) by choosing \(U_0^{r+1},\ldots,U_0^N\) such that
+\(U_0^j\cap X_0^{\mathrm{Sing}}=\varnothing\) for all \(j&gt;r\). Now let \(R'\to R\) be a
+small extension in \(C_\Lambda\), and let \((R',U'{}^1),\ldots,(R',U'{}^r)\) be
+deformations of \(U_0^1,\ldots,U_0^r\) to \(R'\) such that
+\(U'{}^i\otimes_{R'}R=X|U_0^i\), \(1\leq i\leq r\), for some deformation \((R,X)\) of
+\(X_0\) to \(R\). We must show that there exists a deformation \((R',X')\) of \(X_0\)
+to \(R'\) such that \(X'\otimes_{R'}R=X\) and \(X'|U_0^i=U'{}^i\) for
+\(1\leq i\leq r\). Since \(U_0^j\) for \(j&gt;r\) is smooth over \(k\), \(X|U_0^j\) can
+be lifted, by 4.9\(a\), to a deformation \((R',U'{}^j)\), i.e., there exist deformations
+\((R',U'{}^j)\) of \(U_0^j\) to \(R'\) such that
+\(U'{}^j\otimes_{R'}R=X|U_0^j\) for all \(j&gt;r\). Since, for any pair \(i\neq j\),
+\(U_0^i\cap U_0^j\) is affine and smooth over \(k\), we obtain an isomorphism</p>
+\[\tau_{i,j}:U'{}^i|U_0^i\cap U_0^j\xrightarrow\sim
+U'{}^j|U_0^i\cap U_0^j\]
+<p>such that \(\tau_{i,j}\otimes_{R'}R=\operatorname{id}_{X|U_0^i\cap U_0^j}\), and in
+turn defines a cohomology class in \(H^2(X_0,D^0_{X_0})\) given by</p>
+\[U_0^i\cap U_0^j\cap U_0^k\longmapsto
+\tau_{i,j}\tau_{j,k}\tau_{i,k}^{-1}.\]
+<p>Since \(H^2(X_0,D^0_{X_0})=0\) by hypothesis, the obstruction for glueing these to
+obtain a global deformation vanishes, and hence we get a deformation \((R',X')\) of
+\(X_0\) to \(R'\) such that \(X'\otimes_{R'}R=X\) and \(X'|U_0^j\simeq U'{}^j\).
+This completes our proof.</p>
+</div></div>
+<p id="6.4.12"><u>Remark 4.12.</u> The previous proof assumes \(X_0\) to be separated,
+which is unnecessary. In fact, for a fixed deformation \((R,X)\) of \(X_0\) and
+deformations \((R',U'{}^j)\) of \(U_0^j\), the deformations \((R',V')\) of open set
+\(V\) of \(X\) to \(R'\) compatible with the deformation \((R',U'{}^j)\) already
+given, form a “gerbe” (in Giraud's terminology) whose structure sheaf is
+\(D^0_{X_0}\). Hence the obstruction to the existence of a section of this “gerbe”
+(i.e., a global deformation \((R',X')\) of \(X\) compatible with the given datum
+\((R',U'{}^j)\)) is in \(H^2(X_0,D^0_{X_0})\) which is zero by assumption.</p>
+<div class="thm corollary" id="6.4.13"><div class="thm-head"><span class="thm-name">Corollary 4.13.</span></div><div class="thm-body">
+<p><u>Let \(X_0\) be a \(k\)-scheme of finite type, smooth outside a finite subset
+\(X_0^{\mathrm{Sing}}=\{x_1,\ldots,x_r\}\) of \(X_0\) such that
+\(H^2(X_0,D^0_{X_0})=0\). Then</u></p>
+<p><u>\(a\) \(M_{X_0}\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1})}
+\times\cdots\times M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})}\) is smooth.
+In particular,</u></p>
+\[\underline{\dim}\,M_{X_0}=\dim H^1(X_0,D^0_{X_0})+
+\sum_{i=1}^r\underline{\dim}\,M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_i})}.\]
+<p><u>\(b\) If furthermore \(X_0\) is locally a complete-intersection, then \(M_{X_0}\)
+is smooth.</u></p>
+
+<p><u>Proof:</u></p>
+<p>\(a\) The first statement follows from 4.10 and 4.9\(b\). Now let \((R,\mathcal X)\) and
+\((R_1,\mathcal X_1),\ldots,(R_r,\mathcal X_r)\) be formal versal deformations of
+\(X_0\) and \(\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1}),\ldots,
+\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})\) respectively. We then obtain a
+commutative diagram</p>
+\[\xymatrix@C=4em@R=3em{
+h_R\ar[r]\ar[d]&amp;h_{R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r}\ar[d]\\
+M_{X_0}\ar[r]&amp;M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1})}\times\cdots\times
+M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})}}
+\]
+<p>Since the composite functor</p>
+\[h_R\to M_{X_0}\to M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1})}
+\times\cdots\times M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})}\]
+<p>is smooth whereas</p>
+\[h_{R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r}\to
+M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1})}\times\cdots\times
+M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})}\]
+<p>is minimally smooth, it follows from 2.7\(a\) that</p>
+\[h_R\to h_{R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r}\]
+<p>is smooth i.e., \(R\) is a formal power-series ring over
+\(R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r\). Since</p>
+\[0\to H^1(X_0,D^0_{X_0})\to[M_{X_0}(k[\epsilon])]\to
+[M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_1})}(k[\epsilon])]
+\cdots[M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_r})}(k[\epsilon])]\]
+<p>is exact by 4.4 i.e.,</p>
+\[0\to H^1(X_0,D^0_{X_0})\to\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\epsilon])
+\to\operatorname{Hom}_{\Lambda\text{-alg}}
+(R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r,k[\epsilon])\]
+<p>is exact, it follows that \(R\) is a formal power-series ring over
+\(R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r\) in \(d\)-variables
+where \(d=\dim_k H^1(X_0,D^0_{X_0})\). Therefore</p>
+\[\begin{aligned}
+\underline{\dim}\,M_{X_0}=\dim k\widehat\otimes_\Lambda R
+&amp;=d+\dim k\widehat\otimes_\Lambda
+(R_1\widehat\otimes_\Lambda\cdots\widehat\otimes_\Lambda R_r)\\
+&amp;=d+\dim((k\widehat\otimes_\Lambda R_1)\widehat\otimes_k\cdots
+\widehat\otimes_k(k\widehat\otimes_\Lambda R_r))\\
+&amp;=d+\sum_{i=1}^r\dim k\widehat\otimes_\Lambda R_i
+=d+\sum_{i=1}^r\underline{\dim}\,
+M_{\operatorname{Spec}(\widehat{\mathcal O}_{X_0,x_i})}.
+\end{aligned}\]
+</div></div>
+<p>\(b\) follows from 4.10 and 4.9\(a\).</p>
+<p><strong>4.14.</strong> We close this paragraph with an explicit construction of a formal versal
+deformation in a simple situation. In fact, if \(X_0\) is affine and is a complete-
+intersection, it is trivial to write down explicitly. Thus let</p>
+<p>
+\[A_0=k[x_1,\ldots,x_n]/(f_1,\ldots,f_r)=S/J\]
+</p>
+<p>where \(S=k[x_1,\ldots,x_n]\), \(J=(f_1,\ldots,f_r)\), and \(f_1,\ldots,f_r\) is an
+\(S\)-regular sequence. We then obtain the exact sequence</p>
+<p>
+\[\cdots\to\operatorname{Der}_k(S,A_0)\to
+\operatorname{Hom}_{A_0}(J/J^2,A_0)\to D^1(A_0|k,A_0)\to0.\]
+</p>
+<p>We note that \(J/J^2\) is \(A_0\)-free module of rank \(r\) generated by
+\(f_1\pmod {J^2},\ldots,f_r\pmod {J^2}\), since \(f_1,\ldots,f_r\) is an
+\(S\)-regular sequence. We now assume that \(D^1(A_0|k,A_0)\) is a finite-dimensional
+vector space over \(k\), say \(A\) has isolated non-smooth points only. Let
+\(d=\dim_kD^1(A_0|k,A_0)\) and choose</p>
+<p>
+\[p_j:J/J^2\to A_0\qquad(j=1,2,\ldots,d)\]
+</p>
+<p>which form a \(k\)-basis of \(D^1(A_0|k,A_0)\). Now choose
+\(P_{ji}\in\Lambda[x_1,\ldots,x_n]\) such that
+\(p_j(f_i)=P_{ji}\pmod {\mathfrak m_\Lambda+J}\) where \(\mathfrak m_\Lambda\) is the
+maximal ideal of \(\Lambda\). We then consider</p>
+<p>
+\[R=\Lambda[[t_1,\ldots,t_d]],\qquad
+B=R[x_1,\ldots,x_n]/(G_1,\ldots,G_r)\]
+</p>
+<p>where \(G_j=F_j+\sum_{i=1}^d t_iP_{ji}\) and \(F_j\) is a polynomial with coefficients
+in \(\Lambda\) gotten from \(f_j\) by lifting the coefficients from \(k\) to \(\Lambda\).
+Since \(R[x_1,\ldots,x_n]\) is \(R\)-flat and \(G_1,\ldots,G_r\) modulo
+\(\mathfrak m_R\) (which becomes \(f_1,\ldots,f_r\)) is a regular sequence in
+\(k\otimes_\Lambda R[x_1,\ldots,x_n]\), it follows that \(B\) is \(R\)-flat, and
+\(k\otimes_RB=A_0\). Furthermore,</p>
+<p>
+\[\operatorname{Hom}_{\Lambda\text{-alg}}(R,k[\epsilon])\to D^1(A_0|k,A_0)
+\simeq[M_{\operatorname{Spec}(A_0)}(k[\epsilon])]\]
+</p>
+<p>is bijective by our construction of \(B\). Therefore, if we set</p>
+<p>
+\[\operatorname{Spf}(B)=\varprojlim_v\operatorname{Spec}(R/\mathfrak m^{v+1}\otimes_RB)\]
+</p>
+<p>then \((R,\operatorname{Spf}(B))\) is an object in
+\(\widehat M_{\operatorname{Spec}(A_0)}\) and the functor
+\(h_R\to\widehat M_{\operatorname{Spec}(A_0)}\) induced by
+\((R,\operatorname{Spf}(B))\) is smooth by 1.6, since \(R\) is a formal power-series
+ring over \(\Lambda\). In other words, \((R,\operatorname{Spf}(B))\) is a formal versal
+object of \(M_{\operatorname{Spec}(A_0)}\).</p>
+<p><u>Remark 4.15.</u> Let \(X_0\) be a \(k\)-scheme of finite type with isolated non-smooth
+points only, and let \((R,\mathcal X)\) be a formal versal deformation of \(X_0\). The above
+construction shows that if \(X_0\) is affine and locally a complete-intersection, then
+\(\mathcal X\) is a formalization of an \(R\)-scheme of finite type. This fact can easily be
+generalized to the case when \(X_0\) is not necessarily affine but
+\(H^2(X_0,D^0_{X_0})=0\).</p>
+<p><u>Remark 4.16.</u> The <u>global</u> theory of the relative cotangent complex (the latter
+theory being reduced to the truncated complex of length 1, which is sufficient however for
+many purposes of deformation theory) allows to generalize and simplify certain results,
+such as 4.10. Namely let \(S\) be a scheme, \(S_0\subset S'\subset S\) two subschemes of
+\(S\) defined by ideals \(J\supset I\) such that \(JI=0\), \(X'\) a scheme flat over
+\(S'\), \(L=L^{X_0/S_0}_{X'/S'}\) the relative cotangent complex of \(X_0\) over \(S_0\),
+which is an element of the derived category \(D(X_0,\mathcal O_{X_0})\). We consider the
+category \(F\) of all flat schemes \(X\) over \(S\) which extend \(X'/S'\), i.e., together
+with an \(S'\)-isomorphism \(X\times_SS'\simeq X'\). Then</p>
+<ol class="lettered">
+<li><span class="item-label">\(a\)</span> For an object \(X'\) of \(F\), the group of
+automorphisms is canonically isomorphic to
+\(\operatorname{Ext}^0(X_0;L,I_{X_0})\) (where \(I_{X_0}\) is the inverse image of \(I\),
+viewed as a module on \(S_0\), on \(X_0\)).</li>
+<li><span class="item-label">\(b\)</span> The set of isomorphism classes of objects of \(F\)
+is empty or a torsor \(= a principal homogeneous space\) under the group
+\(\operatorname{Ext}^1(X_0;L,I_{X_0})\).</li>
+<li><span class="item-label">\(c\)</span> One can define a canonical element
+\(c\in\operatorname{Ext}^2(X_0;L,I_{X_0})\) whose vanishing is necessary and sufficient
+for \(F\) to be non empty.</li>
+</ol>
+<p>In order to study the \(\operatorname{Ext}^i(X_0;L,I_{X_0})\), it is often convenient
+to write</p>
+<p>
+\[\operatorname{Ext}^i(X_0;L,I_{X_0})=
+H^i(X_0,R\!\operatorname{Hom}(L,I_{X_0}))\]
+</p>
+<p>and to notice that the complex \(R\!\operatorname{Hom}(L,I_{X_0})\) has as cohomology
+sheaves the sheaves \(D^i_{X_0}(I_{X_0})\) introduced in §3. For \(i=0,1,2\), these
+sheaves may be viewed respectively as the sheaf of automorphisms of any object \(X\) of
+\(F\) (understood: automorphisms inducing the identity on \(X'\)), the sheaf of
+indeterminacy of isomorphism classes of local solutions to the flat deformation problem,
+and the sheaf of obstructions to the existence of local solutions. On the other hand, the
+standard spectral sequence gives us</p>
+<p>
+\[\operatorname{Ext}^{p+q}(X_0,L,I_{X_0})\Leftarrow
+H^p(X_0,D^q_{X_0}(I_{X_0})),\]
+</p>
+<p>which yields the well-known isomorphism</p>
+<p>
+\[\operatorname{Aut}(X/X')\simeq H^0(X_0,D^0_{X_0}(I_{X_0}))
+\simeq H^0(X_0,\mathcal Hom(\Omega^1_{X_0/S_0},I_{X_0})),\]
+</p>
+<p>and the exact sequence in low degrees</p>
+<p>
+\[0\to H^1(X_0,D^0_{X_0})\to\operatorname{Ext}^1\to
+H^0(X_0,D^1_{X_0})\to H^2(X_0,D^0_{X_0})\to\operatorname{Ext}^2.\]
+</p>
+<p>This shows in particular that if \(H^2(X_0,D^0_{X_0})=0\), and if there exists any
+local flat deformation \(X\) of \(X'/S'\), then there exists a flat global deformation
+which corresponds to given local deformations. More precisely and generally, for a given
+local deformations (i.e. a section of the “sheaf of isomorphism classes of local
+flat deformations”), the argument 4.10 shows that the obstruction to finding a global flat
+deformation compatible with these is in \(H^2(X_0,D^0_{X_0})\), hence such a global flat
+deformation exists if \(H^2(X_0,D^0_{X_0})=0\): this is essentially 4.10.</p>
+<p>On the other hand, the spectral sequence shows that the \(\operatorname{Ext}^2\) is zero
+whenever we have the relations</p>
+<p>
+\[(*)\qquad H^0(X_0,D^2_{X_0})=0,\quad H^1(X_0,D^1_{X_0})=0,\quad
+H^2(X_0,D^0_{X_0})=0.\]
+</p>
+<p>The first relation is always satisfied if \(X_0\) is a relative complete intersection
+over \(S_0\) (as then \(D^2_{X_0}=0\) for any module on \(X_0\)), the second is satisfied
+provided the support of \(D^1_{X_0}\) is discrete, as is the case if \(X_0\) is smooth over
+\(S_0\) except on a discrete subset of \(X_0\) over \(S_0\). When the previous three
+relations (*) are all satisfied, then by \(c\) above, \(F\) is non empty, which generalizes
+4.12\(b\).</p>
+<p>More geometrically, and without using the global theory of the relative cotangent
+complex (but only the globalizing of the functors \(D^i_{X_0}\)), one can get a simple
+geometric interpretation of the three successive obstructions to deforming flatly \(X'\)
+to \(X\), lying in the three left hand terms of (*). Namely by the local theory, the first
+obstruction \(c_1\) in \(H^0(X_0,D^2_{X_0})\) can be defined as the obstruction to finding
+local solutions, when this obstruction vanishes, the sheaf \(F\) of isomorphism classes of
+local solutions of the problem is (by the local theory) in a canonical way a torsor under
+\(D^1_{X_0}\), and the second obstruction \(c_2\), lying in \(H^1(X_0,D^1_{X_0})\), is the
+obstruction to finding a section of this torsor, i.e. of finding a “coherent system of
+isomorphism classes of local solutions”; if this second obstruction also vanishes, then,
+choosing arbitrarily a section of \(F\), one gets, as noted above, an obstruction \(c_3\) in
+\(H^2(X_0,D^0_{X_0})\) to finding a global solution corresponding to the given system of
+(isomorphism classes of) local solutions. Using the fact that the section of \(F\) is
+determined up to adding a section of \(D^1_{X_0}\), we get a map
+\(d:H^1(X_0,D^1_{X_0})\to H^2(X_0,D^0_{X_0})\), and a solution to the deformation problem
+exists if and only if \(c_1=0\), \(c_2=0\), and \(c_3\) is zero as an element of
+\(\operatorname{Coker}d\) (each \(c_i\) being defined when the previous ones are zero).
+Of course, the groups \(H^0(X_0,D^2_{X_0})\), \(H^1(X_0,D^1_{X_0})\), and
+\(H^2(X_0,D^0_{X_0})/\operatorname{Im}d\) are just the initial terms
+\(E_2^{0,2}\), \(E_2^{1,1}\), and \(E_3^{2,0}\) of the spectral sequence above, \(d\)
+being the differential (up to sign ?)</p>
+<p>
+\[d_2:E_2^{0,1}\to E_2^{2,0}.\]
+
+</p>
+<nav class="pager"><span><a href="6-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="6-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#6-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

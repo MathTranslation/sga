@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 2. The functors K_\bullet and K&#x27; of a ringed topos — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé IV, 2. The functors K_\bullet and K&#x27; of a ringed topos. \begin{aligned} D^b(A^X)_{\mathrm{coh}}&amp;=\text{ catégorie des complexes pseudo-cohérents et à cohomologie}\\ &amp;\quad\text{bornée…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/IV-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/IV-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/IV-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/IV-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 2. The functors K_\bullet and K&#x27; of a ringed topos — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé IV, 2. The functors K_\bullet and K&#x27; of a ringed topos. \begin{aligned} D^b(A^X)_{\mathrm{coh}}&amp;=\text{ catégorie des complexes pseudo-cohérents et à cohomologie}\\ &amp;\quad\text{bornée…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/IV-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 2. The functors K_\\bullet and K' of a ringed topos — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/IV-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"L. Illusie","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/IV-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.2">2. The functors \(K_\bullet\) and \(K'\) of a ringed topos</h2>
+<h3 id="IV.2.1">2.1.</h3>
+<p>Let \((X,A)\) be a ringed topos. Recall the following notations:</p>
+<div class="display-formula">\[
+\begin{aligned}
+D^b(A^X)_{\mathrm{coh}}&amp;=\text{ catégorie des complexes pseudo-cohérents et à cohomologie}\\
+&amp;\quad\text{bornée de \(A\)-Modules à gauche (I 2.15),}\\
+D(A^X)_{\underline{\mathrm{parf}}}&amp;=\text{ catégorie des complexes de \(A\)-Modules à gauche d'amplitude}\\
+&amp;\quad\text{parfaite finie (I 5.8.4),}\\
+\operatorname{Loclib}(A^X)&amp;=\text{ catégorie des \(A\)-Modules à gauche localement facteurs}\\
+&amp;\quad\text{directs de Modules libres de type fini (II 2.0),}\\
+\operatorname{Coh}(A^X)&amp;=\text{ catégorie des \(A\)-Modules à gauche cohérents (relativement}\\
+&amp;\quad\text{à la catégorie des \(A\)-Modules libres de type fini) (I 3.1).}
+\end{aligned}
+\]</div>
+<p>The last two categories are full subcategories of the category \(\operatorname{Mod}(A^X)\) of left \(A\)-Modules, the first two full triangulated subcategories of \(D(A^X)=D(\operatorname{Mod}(A^X))\).</p>
+<div class="thm thm-definition definition" id="IV.2.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.2.</span></div>
+  <div class="thm-body"><p>Let \((X,A)\) be a ringed topos. Unless otherwise stated, we shall set</p>
+  <div class="display-formula">\[
+  K_\bullet(A^X)=k(D^b(A^X)_{\mathrm{coh}}),\qquad
+  K'(A^X)=k(D(A^X)_{\underline{\mathrm{parf}}}),
+  \]</div>
+  <p>where \(k(\ )\) is defined in (1.1), and</p>
+  <div class="display-formula">\[
+  K_{\bullet,\mathrm{naif}}(A^X)=k(\operatorname{Coh}(A^X)),\qquad
+  K'_{\mathrm{naif}}(A^X)=k(\operatorname{Loclib}(A^X)),
+  \]</div>
+  <p>where \(k(\ )\) is defined by (1.5.2), the ambient abelian category being \(\operatorname{Mod}(A^X)\)<a id="IV-fn-x2ref" href="#IV-fn-x2"><sup>(1)</sup></a>. We shall say that \(K_\bullet(A^X)\) (resp. \(K'(A^X)\)) is the Grothendieck group of pseudo-coherent (resp. perfect) complexes of left \(A\)-Modules, and that \(K_{\bullet,\mathrm{naif}}(A^X)\) (resp. \(K'_{\mathrm{naif}}(A^X)\)) is the Grothendieck group of coherent (resp. locally free) left \(A\)-Modules.</p></div>
+</div>
+<div class="thm thm-remark remarques" id="IV.2.3">
+  <div class="thm-head"><span class="thm-name">Remarks</span> <span class="thm-num">2.3.</span></div>
+  <div class="thm-body"><p>a) One can define variants of \(K_\bullet(\ )\) and \(K'(\ )\) by setting</p>
+  <div class="display-formula">\[
+  K_\bullet^{\mathrm{loc}}(A^X)=k(D^{\mathrm{locb}}(A^X)_{\mathrm{coh}})
+  \quad\text{(où « locb » signifie « à cohomologie localement bornée »),}
+  \]
+  \[
+  K'_{\mathrm{loc}}(A^X)=k(D(A^X)_{\mathrm{parf}}).
+  \]</div>
+  <p>These groups coincide with those defined in (2.2) when the final object of \(X\) is quasi-compact, but in general lend themselves less well to the computation of intersections.</p>
+  <p>b) The group \(K_{\bullet,\mathrm{naif}}(A^X)\) is of practically no interest unless \(A\) is coherent (otherwise there may well be very few coherent sheaves ...).</p>
+  <p>c) Considering the \(k\) of triangulated categories that are "too big" offers no interest. Thus, from (1.2 b)) one easily deduces the relations</p>
+  <div class="display-formula">\[
+  k(D(A^X))=k(D^-(A^X))=k(D^+(A^X))=k(D^b(A^X))
+  =k(D^-(A^X)_{\mathrm{coh}})=0
+  \]</div>
+  <p>(for the last equality, observe that \(L\in\operatorname{ob}D^-(A^X)_{\mathrm{coh}}\) implies \(\displaystyle\bigoplus_{i\geq0}L[2i]\in\operatorname{ob}D^-(A^X)_{\mathrm{coh}}\)).</p></div>
+</div>
+<h3 id="IV.2.4">2.4. Case of a coherent sheaf of rings.</h3>
+<p>Let \((X,A)\) be a ringed topos, where \(A\) is assumed to be coherent as a left \(A\)-Module (I 3.1 and 3.6). Every coherent left \(A\)-Module is a pseudo-coherent complex (I 3.5), so we have a fully faithful functor</p>
+<div class="display-formula">\[(2.4.1)\qquad \operatorname{Coh}(A^X)\xhookrightarrow{\ \ } D^b(A^X)_{\mathrm{coh}}.\]</div>
+<p>Now (I 3.4) \(\operatorname{Coh}(A^X)\) is a thick subcategory of \(\operatorname{Mod}(A^X)\), and, by virtue of (I 3.5), \(D^b(A^X)_{\mathrm{coh}}\) is the full subcategory of \(D^b(A^X)\) formed of the objects \(L\) such that \(H^i(L)\in\operatorname{ob}\operatorname{Coh}(A^X)\) for every \(i\). Consequently, it follows from (1.6) that the homomorphism</p>
+<div class="display-formula">\[(2.4.2)\qquad K_{\bullet,\mathrm{naif}}(A^X)\longrightarrow K_\bullet(A^X)\]</div>
+<p>defined by (2.4.1) is an isomorphism.</p>
+<h3 id="IV.2.5">2.5. The homomorphism \(K'\longrightarrow K_\bullet\).</h3>
+<p>Let \((X,A)\) be a ringed topos. The inclusion functor \(D(A^X)_{\underline{\mathrm{parf}}}\xhookrightarrow{\ \ } D^b(A^X)_{\mathrm{coh}}\) defines a homomorphism</p>
+<div class="display-formula">\[(2.5.1)\qquad K'(A^X)\longrightarrow K_\bullet(A^X).\]</div>
+<p>This is in general neither injective nor surjective. However, let us make the following hypotheses:</p>
+<p>(i) the final object of \(X\) is quasi-compact;</p>
+<p>(ii) \(X\) has enough points, and, for every point \(x\) of \(X\), every left \(A_x\)-module is of finite tor-dimension. Then we have, by (I 5.10),</p>
+<div class="display-formula">\[D(A^X)_{\underline{\mathrm{parf}}}=D^b(A^X)_{\mathrm{coh}},\]</div>
+<p>and the homomorphism (2.5.1) is an isomorphism.</p>
+<p>Hypotheses (i) and (ii) are satisfied for example in the case of a compact space ringed in regular local rings.</p>
+<h3 id="IV.2.6">2.6. Pairings between \(K'\) and \(K'\) (non-commutative case).</h3>
+<p>Let</p>
+<div class="display-formula">\[f:(X',A')\longrightarrow(X,A)\]</div>
+<p>be a morphism of ringed topoi. Denote by \(\operatorname{Mod}_{A',f^{-1}(A)}(X')\) the category of bi-Modules, left over \(A'\), right over \(f^{-1}(A)\), and by \(\operatorname{Loclib}_{A'}(X'_{A})\) the full subcategory formed of the objects belonging to \(\operatorname{Loclib}(A'^{X'})\). By analogy with (2.2), we shall set</p>
+<div class="display-formula">\[
+K'_{\mathrm{naif},A'}(X'_{A})=
+k(\operatorname{Loclib}_{A'}(X'_{A})).
+\]</div>
+<p>The tensor product</p>
+<div class="display-formula">\[
+\begin{aligned}
+\otimes_A:\operatorname{Mod}_{A',f^{-1}(A)}(X')\times\operatorname{Mod}(A^X)
+&amp;\longrightarrow\operatorname{Mod}(A'^{X'}),\\
+(E',E)&amp;\longmapsto E'\otimes_{f^{-1}(A)}f^{-1}(E)
+\end{aligned}
+\]</div>
+<p>induces a functor</p>
+<div class="display-formula">\[(2.6.1)\qquad
+\operatorname{Loclib}_{A'}(X'_{A})\times\operatorname{Loclib}(A^X)
+\longrightarrow\operatorname{Loclib}(A'^{X'}).
+\]</div>
+<p>The map \((E',E)\longmapsto\operatorname{cl}(E'\otimes E)\) deduced from (2.6.1) is biadditive in the sense of (1.5), and consequently defines a homomorphism</p>
+<div class="display-formula">\[(2.6.2)\qquad
+K'_{\mathrm{naif},A'}(X'_{A})\otimes K'_{\mathrm{naif}}(A^X)
+\longrightarrow K'_{\mathrm{naif}}(A'^{X'}).
+\]</div>
+<p>Denote by \(D_{A',f^{-1}(A)}(X')\) the derived category of \(\operatorname{Mod}_{A',f^{-1}(A)}(X')\), by \(D_{A',f^{-1}(A)}(X')_{A'\text{-}\underline{\mathrm{parf}}}\) the full subcategory formed of the complexes of finite perfect amplitude rel. to \(A'\) (i.e. as objects of \(D(A'^{X'})\)), and set, as in (2.2),</p>
+<div class="display-formula">\[
+K'_{A'}(X'_{A})=
+k(D_{A',f^{-1}(A)}(X')_{A'\text{-}\underline{\mathrm{parf}}}).
+\]</div>
+<p>The inclusion functors define in an obvious way homomorphisms</p>
+<div class="display-formula">\[
+\begin{aligned}
+(2.6.3.1)\qquad&amp;K'_{\mathrm{naif},A'}(X'_{A})\longrightarrow K'_{A'}(X'_{A}),\\
+(2.6.3.2)\qquad&amp;K'_{\mathrm{naif}}(A^X)\longrightarrow K'(A^X),\\
+(2.6.3.3)\qquad&amp;K'_{\mathrm{naif}}(A'^{X'})\longrightarrow K'(A'^{X'}).
+\end{aligned}
+\]</div>
+<p>We know on the other hand (I 4.18, 4.19) that the derived functor of \(\otimes_A\)</p>
+<div class="display-formula">\[
+\mathbin{\mathop{\otimes}^{\mathbf L}_A}:
+D^-_{A',f^{-1}(A)}(X')\times D^-(A^X)\longrightarrow D^-(A'^{X'})
+\]</div>
+<p>induces an (exact) functor</p>
+<div class="display-formula">\[(2.6.4)\qquad
+D_{A',f^{-1}(A)}(X')_{A'\text{-}\underline{\mathrm{parf}}}
+\times D(A^X)_{\underline{\mathrm{parf}}}
+\longrightarrow D(A'^{X'})_{\underline{\mathrm{parf}}}.
+\]</div>
+<p>The latter defines a homomorphism</p>
+<div class="display-formula">\[(2.6.5)\qquad
+K'_{A'}(X'_{A})\otimes K'(A^X)\longrightarrow K'(A'^{X'}).
+\]</div>
+<p>Since the functor (2.6.1) is induced by (2.6.4), the homomorphisms (2.6.2) and (2.6.5) are compatible with the homomorphisms (2.6.3.1), (2.6.3.2) and (2.6.3.3); in other words we have a commutative diagram</p>
+<div class="display-formula">\[(2.6.6)\qquad
+\xymatrix{
+K'_{\mathrm{naif},A'}(X'_{A})\otimes K'_{\mathrm{naif}}(A^X)
+\ar[r]\ar[d]&amp;K'_{\mathrm{naif}}(A'^{X'})\ar[d]\\
+K'_{A'}(X'_{A})\otimes K'(A^X)\ar[r]&amp;K'(A'^{X'}),
+}\]</div>
+<p>where the upper and lower horizontal arrows are respectively (2.6.2) and (2.6.5), and the vertical arrows are defined by (2.6.3.1), (2.6.3.2) and (2.6.3.3).</p>
+<h3 id="IV.2.7">2.7. Contravariant law and ring structure on \(K'\)</h3>
+<p>We shall make explicit some important special cases of the pairings (2.6) (their direct study is in any case immediate).</p>
+<p>a) Let \(f:(X',A')\longrightarrow(X,A)\) be a morphism of ringed topoi. The functor \(Lf^*:D^-(A^X)\longrightarrow D^-(A'^{X'})\) sends (I 4.19.1) \(D(A^X)_{\underline{\mathrm{parf}}}\) into \(D(A'^{X'})_{\underline{\mathrm{parf}}}\) (resp. \(\operatorname{Loclib}(A^X)\) into \(\operatorname{Loclib}(A'^{X'})\)), and defines a homomorphism</p>
+<div class="display-formula">\[(2.7.1)\qquad f^*:K'(A^X)\longrightarrow K'(A'^{X'})\]</div>
+<div class="display-formula">\[\left(\text{resp. }(2.7.2)\qquad
+f^*:K'_{\mathrm{naif}}(A^X)\longrightarrow K'_{\mathrm{naif}}(A'^{X'})
+\right),\]</div>
+<p>which can also be interpreted as the product by \(\operatorname{cl}(A')\) in (2.6.2) (resp. (2.6.5)). We have a commutative diagram (a special case of (2.6.6))</p>
+<div class="display-formula">\[
+\xymatrix{
+K'_{\mathrm{naif}}(A^X)\ar[r]^{f^*}\ar[d]&amp;
+K'_{\mathrm{naif}}(A'^{X'})\ar[d]\\
+K'(A^X)\ar[r]^{f^*}&amp;K'(A'^{X'}),
+}\]</div>
+<p>where the left and right vertical arrows are respectively (2.6.3.2) and (2.6.3.3).</p>
+<p>Let \(g:(X,A)\longrightarrow(X'',A'')\) be a morphism of ringed topoi; the transitivity of the inverse image functors implies that the homomorphisms of type (2.7.1) (resp. 2.7.2) satisfy the relation</p>
+<div class="display-formula">\[(2.7.3)\qquad (gf)^*=f^*g^*.\]</div>
+<p>Thus \(K'(A^X)\) (resp. \(K'_{\mathrm{naif}}(A^X)\)) is a contravariant functor of \((X,A)\).</p>
+<p>b) Let \((X,\mathcal O_X)\) be a commutatively ringed topos. Thanks to the associativity and commutativity of the tensor product, the homomorphism (2.6.5) (resp. (2.6.2)) (where we take \(A=\mathcal O_X\), \((X',A')=(X,A)\), \(f=\operatorname{Id}\)) endows \(K'(X)\) (resp. \(K'_{\mathrm{naif}}(X)\)) with the structure of a commutative ring with unit (\(1=\operatorname{cl}(\mathcal O_X)\)), and the canonical homomorphism (2.6.3.2)</p>
+<div class="display-formula">\[K'_{\mathrm{naif}}(X)\longrightarrow K'(X)\]</div>
+<p>is a homomorphism of unital rings.</p>
+<p>Let \(f:(X,\mathcal O_X)\longrightarrow(Y,\mathcal O_Y)\) be a morphism of topoi ringed in commutative rings. Then the compatibility of the tensor product with inverse images shows that the homomorphism</p>
+<div class="display-formula">\[
+f^*:K'(Y)\longrightarrow K'(X)
+\quad\left(\text{resp. }f^*:K'_{\mathrm{naif}}(Y)\longrightarrow K'_{\mathrm{naif}}(X)\right)
+\]</div>
+<p>is a homomorphism of unital rings.</p>
+<h3 id="IV.2.8">2.8. Augmentation from \(K'\) to \(H^0(\ ,\mathbb Z)\).</h3>
+<p>Let \((X,\mathcal O_X)\) be a locally ringed topos (I 2.15.1). Recall that we defined (I 6.11 to 6.14) a homomorphism of (unital) rings</p>
+<div class="display-formula">\[i:H^0(X,\mathbb Z)\longrightarrow K'_{\mathrm{naif}}(X),\]</div>
+<p>thus endowing \(K'_{\mathrm{naif}}(X)\) (and consequently also \(K'(X)\) via the canonical homomorphism \(K'_{\mathrm{naif}}(X)\longrightarrow K'(X)\)) with the structure of an algebra (with unit) over \(H^0(X,\mathbb Z)\). Moreover (loc. cit.) the algebra \(K'_{\mathrm{naif}}(X)\) (resp. \(K'(X)\)) is augmented to \(H^0(X,\mathbb Z)\) by the rank, and the canonical homomorphism \(K'_{\mathrm{naif}}(X)\longrightarrow K'(X)\) is a homomorphism of augmented algebras.</p>
+<p>Let \(f:(X,\mathcal O_X)\longrightarrow(Y,\mathcal O_Y)\) be a morphism of locally ringed topoi. The homomorphisms \(f^*:K'(Y)\longrightarrow K'(X)\) and \(f^*:K'_{\mathrm{naif}}(Y)\longrightarrow K'_{\mathrm{naif}}(X)\) are compatible (I 6.12, 6.13) with the preceding augmented algebra structures, which is expressed by the commutativity of the diagram (where \(\operatorname{rg}\) denotes the rank):</p>
+<div class="display-formula">\[
+\xymatrix{
+H^0(Y,\mathbb Z)\ar[r]^i\ar[d]&amp;K'_{\mathrm{naif}}(Y)\ar[r]\ar[d]&amp;
+K'(Y)\ar[r]^{\operatorname{rg}}\ar[d]&amp;H^0(Y,\mathbb Z)\ar[d]\\
+H^0(X,\mathbb Z)\ar[r]^i&amp;K'_{\mathrm{naif}}(X)\ar[r]&amp;
+K'(X)\ar[r]^{\operatorname{rg}}&amp;H^0(X,\mathbb Z).
+}\]</div>
+<p>* It will be seen later in the Seminar (V 3.9.1 and VI    ) that \(K'_{\mathrm{naif}}(X)\) can be endowed with a structure richer than that of an algebra augmented to \(H^0(X,\mathbb Z)\), namely with the structure of a \(\lambda\)-algebra augmented to \(H^0(X,\mathbb Z)\) regarded as a binomial ring (V 2.8), this structure being compatible with the inverse image homomorphisms. Deligne [5] has recently proved that \(K'(X)\) can be endowed with an analogous structure (at least if \(X\) is of characteristic \(p\geq0\)) and that the canonical homomorphism \(K'_{\mathrm{naif}}(X)\longrightarrow K'(X)\) is a homomorphism of augmented \(\lambda\)-algebras, thus answering in the affirmative a conjecture of Grothendieck (XIV I).*</p>
+<h3 id="IV.2.9">2.9. Comparison of \(K'\) and \(K'_{\mathrm{naif}}\).</h3>
+<p>Let \((X,A)\) be a ringed topos. There is no reason in general for the canonical homomorphism</p>
+<div class="display-formula">\[K'_{\mathrm{naif}}(X)\longrightarrow K'(X)\]</div>
+<p>to be injective or surjective. However, the "criteria for the existence of global resolutions" of Exp. II show that it is an isomorphism in the following cases:</p>
+<p>(i) \(X\) is the Zariski topos of a divisorial scheme, separated or noetherian (and \(A=\mathcal O_X\)) (II 2.2.9);</p>
+<p>(ii) \(X\) is the topos defined by a compact space and \(A\) is a soft sheaf (II 2.3.2);</p>
+<p>(iii) \(X\) is a Stein topos whose final object is quasi-compact and \(A=\mathcal O_X\) (II 2.4.5).</p>
+<h3 id="IV.2.10">2.10. Pairing between \(K'\) and \(K_\bullet\).</h3>
+<p>Let \((X,\mathcal O_X)\) be a commutatively ringed topos. We know (I 5.8.4 b)) that we have a pairing</p>
+<div class="display-formula">\[
+\mathbin{\mathop{\otimes}^{\mathbf L}_A}:
+D(X)_{\underline{\mathrm{parf}}}\times D^b(X)_{\mathrm{coh}}
+\longrightarrow D^b(X)_{\mathrm{coh}}.
+\]</div>
+<p>This defines a homomorphism</p>
+<div class="display-formula">\[(2.10.1)\qquad
+K'(X)\otimes K_\bullet(X)\longrightarrow K_\bullet(X).
+\]</div>
+<p>Thanks to the associativity of the tensor product, one sees that (2.10.1) endows \(K_\bullet(X)\) with the structure of a \(K'(X)\)-module. More generally, if \(f:(X,\mathcal O_X)\longrightarrow(Y,\mathcal O_Y)\) is a morphism of commutatively ringed topoi, one can regard \(K_\bullet(X)\) as a \(K'(Y)\)-module via the homomorphism \(f^*:K'(Y)\longrightarrow K'(X)\).</p>
+<h3 id="IV.2.11">2.11. Covariant law on \(K_\bullet\) and projection formula.</h3>
+<p>Let \((X,A)\) be a ringed topos. Unlike \(K'(A^X)\), the group \(K_\bullet(A^X)\) has no natural variance with respect to \((X,A)\). However, in Algebraic Geometry and in Analytic Geometry, \(K_\bullet(X)\) tends to be covariant in \(X\) for proper morphisms. Let us make this point precise:</p>
+<h3 id="IV.2.11.1">2.11.1.</h3>
+<p>Let \(f:X\longrightarrow Y\) be a proper and pseudo-coherent morphism (III 1.2) of quasi-compact schemes. Then, subject to the validity of the finiteness conjecture for \(f\) (III 2.1), hence in particular (III 2.2) if \(Y\) is noetherian (in which case the pseudo-coherence hypothesis on \(f\) is automatically satisfied (III 1.3)) or if \(f\) is projective, the functor \(Rf_*\) induces, by virtue of (III 2.5), a functor</p>
+<div class="display-formula">\[
+Rf_*:D^b(X)_{\mathrm{coh}}\longrightarrow D^b(Y)_{\mathrm{coh}}.
+\]</div>
+<p>This defines a homomorphism</p>
+<div class="display-formula">\[(2.11.1.1)\qquad
+f_*:K_\bullet(X)\longrightarrow K_\bullet(Y).
+\]</div>
+<p>This homomorphism is \(K'(Y)\)-linear (cf. (2.10)); in other words, for \(y\in K'(Y)\) and \(x\in K_\bullet(X)\) we have the so-called projection formula</p>
+<div class="display-formula">\[(2.11.1.2)\qquad f_*(yx)=yf_*(x).\]</div>
+<p>Indeed, if \(x=\operatorname{cl}(E)\) for \(E\in\operatorname{ob}D^b(X)_{\mathrm{coh}}\) and \(y=\operatorname{cl}(M)\) for \(M\in\operatorname{ob}D(Y)_{\underline{\mathrm{parf}}}\), we have (III 3.7)</p>
+<div class="display-formula">\[
+Rf_*(E)\mathbin{\mathop{\otimes}^{\mathbf L}}M
+\mathrel{\widetilde\longrightarrow}
+Rf_*\bigl(E\mathbin{\mathop{\otimes}^{\mathbf L}_Y}M\bigr).
+\]</div>
+<p>Finally, if \(g:Y\longrightarrow Z\) is a morphism satisfying the same hypotheses as \(f\) and for which the finiteness conjecture (III 2.1) holds, the transitivity of the direct image functors implies, for the homomorphisms (2.11.1.1), the formula</p>
+<div class="display-formula">\[(2.11.1.3)\qquad g_*f_*=(gf)_*.\]</div>
+<h3 id="IV.2.11.2">2.11.2.</h3>
+<p>Let \(f:X\longrightarrow Y\) be a proper morphism of analytic spaces of finite dimension. Then, by the finiteness theorem of Grauert [2], \(Rf_*\) sends \(D^b(X)_{\mathrm{coh}}\) into \(D^b(Y)_{\mathrm{coh}}\), and therefore defines a homomorphism</p>
+<div class="display-formula">\[(2.11.2.1)\qquad
+f_*:K_\bullet(X)\longrightarrow K_\bullet(Y).
+\]</div>
+<p>Like its algebraic analogue (2.11.1.1), this is \(K'(Y)\)-linear, i.e. formula (2.11.1.2) holds, as follows from the projection formula at the level of derived categories (III 5.9 b)). We likewise have the transitivity formula (2.11.1.3).</p>
+<h3 id="IV.2.11.3">2.11.3.</h3>
+<p>As soon as one leaves the algebraic or analytic setting, this covariant character of \(K_\bullet\) for proper morphisms disappears. Thus, let \(f:X\longrightarrow Y\) be a proper morphism of topological spaces ringed by the sheaf of complex-valued continuous functions. Then, if \(E\in\operatorname{ob}D^b(X)_{\mathrm{coh}}\), we do not in general have \(Rf_*(E)\in\operatorname{ob}D^b(Y)_{\mathrm{coh}}\), as is already evident for \(E=\mathcal O_X\) and \(Y\) reduced to a point. In fact, the definition (2.2) of \(K_\bullet\) seems mainly suited to the needs of Algebraic Geometry and Analytic Geometry, and a good definition of the \(K_\bullet\) of a topological space remains to be found. It seems moreover that one will have to leave the setting of \(\mathcal O_X\)-linear complexes, and define for a morphism \(f:X\longrightarrow Y\) (of topological spaces, resp. of mixed manifolds (II App. II), etc.) a suitable class of complexes of topological vector sheaves on \(X\), which should encompass for example, when \(f\) is the structural morphism of a mixed manifold, the elliptic complexes on \(X\) relative to \(Y\). This is what is suggested by the finiteness theorem (II App. II), as well as by an analogous theorem (where \(Y\) is assumed reduced to a point) proved by Grothendieck in [3].</p>
+<h3 id="IV.2.12">2.12. Unusual variances of \(K'\) and \(K_\bullet\).</h3>
+<p>Let \(f:(X,A)\longrightarrow(Y,B)\) be a morphism of finite tor-dimension of ringed topoi (III 3.1). The functor \(Lf^*:D^-(B^Y)\longrightarrow D^-(A^X)\) sends \(D^b(B^Y)\) into \(D^b(A^X)\), hence (I 2.16.1) \(D^b(B^Y)_{\mathrm{coh}}\) into \(D^b(A^X)_{\mathrm{coh}}\), and consequently defines a homomorphism</p>
+<div class="display-formula">\[(2.12.1)\qquad
+f^*:K_\bullet(B^Y)\longrightarrow K_\bullet(A^X).
+\]</div>
+<p>If \(A\) and \(B\) are commutative, the commutation of the inverse image with the tensor product shows that the homomorphism (2.12.1) is compatible with the module structures of \(K_\bullet(Y)\) and \(K_\bullet(X)\) over \(K'(Y)\) and \(K'(X)\) respectively (2.10); in other words, for \(a\in K'(Y)\) and \(y\in K_\bullet(Y)\), we have the formula</p>
+<div class="display-formula">\[(2.12.2)\qquad f^*(ay)=af^*(y).\]</div>
+<p>If \(g:(Y,B)\longrightarrow(Z,C)\) is a morphism of finite tor-dimension of ringed topoi, the transitivity of the inverse image functors implies that the homomorphisms (2.12.1) satisfy the formula:</p>
+<div class="display-formula">\[(2.12.1.1)\qquad f^*g^*=(gf)^*.\]</div>
+<p>Suppose now that we are in the situation (2.11.1) (resp. (2.11.2)), with \(f\) of finite tor-dimension. Then (III 4.8.1 and 5.9 b)) the functor \(Rf_*\) sends \(D(X)_{\underline{\mathrm{parf}}}\) into \(D(Y)_{\underline{\mathrm{parf}}}\), and consequently defines a homomorphism</p>
+<div class="display-formula">\[(2.12.3)\qquad
+f_*:K'(X)\longrightarrow K'(Y).
+\]</div>
+<p>This is not in general a ring homomorphism. However, for \(y\in K_\bullet(Y)\) (resp. \(K'(Y)\)) and \(x\in K'(X)\), we have the formula</p>
+<div class="display-formula">\[(2.12.4)\qquad
+f_*\bigl(f^*(y)x\bigr)=yf_*(x),
+\]</div>
+<p>where \(f^*\) is the homomorphism (2.12.1) (resp. (2.7.1)). The proof is analogous to that of (2.11.1.2). If \(g:Y\longrightarrow Z\) is a morphism satisfying the same hypotheses as \(f\), the homomorphisms (2.12.3) satisfy the transitivity formula:</p>
+<div class="display-formula">\[(2.12.3.1)\qquad g_*f_*=(gf)_*.\]</div>
+<p>The homomorphism (2.12.3) is one of the essential ingredients of the Riemann-Roch theorem, in Algebraic Geometry as well as in Analytic Geometry (for indications in the analytic case, see (Exp. 0, 5)). Suppose that \(X\) and \(Y\) are separated and divisorial schemes (II 2.2.5) (which is the case for example if \(X\) and \(Y\) possess ample invertible sheaves). Then (2.9 (i)) \(K'(X)\) (resp. \(K'(Y)\)) is identified with \(K'_{\mathrm{naif}}(X)\) (resp. \(K'_{\mathrm{naif}}(Y)\)), and (2.12.3) therefore defines a homomorphism</p>
+<div class="display-formula">\[(2.12.3')\qquad
+f_*:K'_{\mathrm{naif}}(X)\longrightarrow K'_{\mathrm{naif}}(Y).
+\]</div>
+<p>As has already been explained in (Exp. 0, 3.1), the definition of (2.12.3') was by no means obvious <em>a priori</em>. It even constitutes, from the point of view of our Seminar, one of the main motivations for the sorites of Exp. I to Exp. IV.</p>
+<section id="footnotes"><ol><li id="IV-fn-x2">We shall allow ourselves to omit the index \(A\) when no confusion can result. Sometimes also we shall drop the index "naive", but with explicit mention. <a class="backref" href="#IV-fn-x2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#IV-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 3. Geometric proof of the monodromy theorem — SGA 7</title>
+<meta name="description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé I, 3. Geometric proof of the monodromy theorem. Conjecture 3.1 (purity). Let A be a strictly local excellent (0.2) regular ring and D a regular divisor of \operatorname{Spec}(A) defined by a…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/en/1-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/1-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/1-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/1-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 3. Geometric proof of the monodromy theorem — SGA 7">
+<meta property="og:description" content="SGA 7 — Monodromy Groups in Algebraic Geometry, Exposé I, 3. Geometric proof of the monodromy theorem. Conjecture 3.1 (purity). Let A be a strictly local excellent (0.2) regular ring and D a regular divisor of \operatorname{Spec}(A) defined by a…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/en/1-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 3. Geometric proof of the monodromy theorem — SGA 7","url":"https://grothendiecksga.com/read/sga7/en/1-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/read/sga7/en/","author":"A. Grothendieck et al."},"author":"rédigé par P. Deligne","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga7/fr/1-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 7</a> › Exposé I</nav>
+<main>
+<h2 id="1.3">3. Geometric proof of the monodromy theorem</h2>
+<p>Let \(\Lambda\) be as in 2.2.</p>
+<div class="thm conjecture" id="1.3.1">
+<div class="thm-head"><span class="thm-name">Conjecture 3.1 (purity).</span></div>
+<div class="thm-body"><p>Let \(A\) be a strictly local excellent (0.2) regular ring and \(D\) a regular
+divisor of \(\operatorname{Spec}(A)\) defined by a parameter \(x\). Let
+\(U=\operatorname{Spec}(A)-D=\operatorname{Spec}(A[1/x])\). We have
+\[H^q(U,\Lambda)=\begin{cases}
+\Lambda&amp;\text{for }q=0,\\
+\Lambda(-1)&amp;\text{for }q=1\quad\text{(notation (0.0.6))},\\
+0&amp;\text{for }q&gt;1.
+\end{cases}\tag{3.1.1}\]</p></div>
+</div>
+<p>Here are cases where this conjecture is known (SGA 4 XIX): for \(q=0\) or \(1\), for
+\(A\) of characteristic 0, for \(A\) of equal characteristic \(p\) when resolution of
+singularities is available in dimension \(\leq\dim(A)\), and in characteristic \(p\), or for
+\((\operatorname{Spec}(A),D)\) a smooth pair (relative purity theorem SGA 4 XVI 3.7).</p>
+<p>When purity is available, and \(D=\sum_{i\in B}D_i\) is a divisor with normal
+crossings in \(\operatorname{Spec}A\), defined by part of a regular system of parameters,
+the cohomology of \(U=\operatorname{Spec}(A)-D\) is given by</p>
+<p>
+\[H^0(U,\Lambda)=\Lambda,\qquad H^1(U,\Lambda)=\Lambda(-1)^B,\qquad
+H^q(U,\Lambda)=\bigwedge^q H^1(U,\Lambda)\quad\text{(given by the cup-product).}\tag{3.1.2}\]
+</p>
+<p>These formulas are identical to those which, over \(\mathbb C\), give the cohomology of
+\(D^{*B}\times D^k\).</p>
+<p id="1.3.2"><strong>3.2.</strong> Let \(S\) be a strictly local trait. We keep the notations (0.0.1) (0.0.3).
+Let \(f\colon X\to S\) be a morphism of finite type. We assume that \(X\) is regular, that
+\(X_\eta\) is smooth and that \(X_s\) is a divisor with normal crossings in \(X\). We will assume
+that this divisor is (globally, and not only locally for the étale topology) a sum of
+regular divisors: \((X_s)_{\mathrm{red}}=\sum_{i\in B}D_i\) (the general case can be recovered
+by localization). Denote by \(m_i\) their multiplicities: \(X_s=\sum_{i\in B}m_iD_i\).</p>
+<p>Let \(x\) be a point of \(X_s\), \(\bar x\) a geometric point of \(X\) localized at \(x\)
+(for example \(x\) closed, \(x=\bar x\)), \(C=\{j\mid x\in D_j\}\), and \(K\) the complex
+concentrated in degrees 0 and \(-1\)
+\[K:\mathbb Z^C\xrightarrow d\mathbb Z,\qquad d((n_j))=\sum_jm_jn_j.\]
+
+</p>
+<div class="thm theorem" id="1.3.3">
+<div class="thm-head"><span class="thm-name">Theorem 3.3 (uses purity).</span></div>
+<div class="thm-body"><p>The groups of tame vanishing cycles \(\psi^i_{t\bar x}\) are the following:</p>
+<p>(i) We have a canonical isomorphism of graded \(\Lambda\)-algebras
+\[\psi^*_{t\bar x}\simeq\bigwedge^*\bigl(H_1(K)\otimes\Lambda(-1)\bigr)
+\otimes_\Lambda\psi^0_{t\bar x}.\]</p>
+<p>(ii) \(\psi^0_{t\bar x}\) is a \(\Lambda\)-algebra \(\Lambda^E\), for \(E\) a set
+on which the tame inertia group \(I_t=I/P=\widehat{\mathbb Z}(1)(k(\bar s))\) acts
+transitively, whose number of elements is the largest divisor prime to \(p\) of \(\#H_0(K)\).</p></div>
+</div>
+<p>Here is the method of proof.</p>
+<p>a) Let \(X_{(\bar x)}\) be the strict localization of \(X\) at \(\bar x\),
+\(U=X_{(\bar x)}-X_{(\bar x)s}\) (the complement of a divisor with normal crossings),
+\(t_j\) a local equation for \(D_j\), \(X_n=X_{(\bar x)}[(t_j^{1/n})]\)
+(for \((n,p)=1\); it is a regular scheme) and \(U_n\) the inverse image of \(U\)
+in \(X_n\). By 3.1.2, we have
+\(H^q(U_n,\Lambda)=\bigwedge^q(\Lambda(-1)^C)\); for \(m=nd\), the "inverse
+image" map from \(H^q(U_n,\Lambda)\) into \(H^q(U_m,\Lambda)\) is multiplication by \(d^q\).
+Setting \(\widetilde U=\varprojlim_{(n,p)=1}U_n\), we thus have
+\[H^0(\widetilde U,\Lambda)=\Lambda,\qquad
+H^q(\widetilde U,\Lambda)=\varinjlim_nH^q(U_n,\Lambda)=0\quad\text{for }q\ne0.\tag{3.3.1}\]</p>
+<p>b) \(\widetilde U\) is a pro-covering of \(U\) with group
+\(\widehat{\mathbb Z}(1)(k(\bar s))^C\). By definition, we have
+\(\psi^*_{t\bar x}=H^*(U_{\eta_t},\Lambda)\); \(\widetilde U\) is a pro-covering with group
+\(H_1(K)\otimes\widehat{\mathbb Z}(1)(k(\bar s))\) of each of the connected components of
+\(U_{\eta_t}\), and these are permuted transitively by the tame inertia group.
+From (3.3.1) and the Hochschild-Serre spectral sequence, we then deduce the formulas 3.3.</p>
+<p>In pictorial terms, we may say that \(U_{\bar\eta}\) is the fiber of a morphism \(\delta\)
+from a cohomological \(K(\widehat{\mathbb Z}(1)(k(\bar s))^C,1)\) \(U\) into the
+cohomological \(K(\widehat{\mathbb Z}(1)(k(\bar s)),1)\) \(\eta\), this morphism \(\delta\)
+inducing \(d=\sum m_jn_j\colon\widehat{\mathbb Z}(1)(k(\bar s))^C\to
+\widehat{\mathbb Z}(1)(k(\bar s))\).</p>
+<div class="thm corollary" id="1.3.4">
+<div class="thm-head"><span class="thm-name">Corollary 3.4 (uses purity).</span></div>
+<div class="thm-body"><p>Suppose \(f\) is proper. Let \(N\) be the least common multiple of the multiplicities
+\(m_j\) (\(j\in B\)). Let \(q&gt;0\), and \(q'\) the infimum of \(q\) and of the maximum
+number of divisors \(D_j\) passing through a single point. For \(T\) in the tame inertia
+group \(I_t=I/P\), we have
+\[(T^N-1)^{q'}=0\quad\text{on }H^q(X_{\bar\eta},\Lambda)^P.\]</p></div>
+</div>
+<p>This follows immediately from 3.3 and from the variant 2.7 of 2.5.</p>
+<p>The required purity results are available for the \(H^1\), in characteristic 0,
+or for \(S\) essentially of finite type over a field.</p>
+<div class="thm theorem" id="1.3.5">
+<div class="thm-head"><span class="thm-name">Theorem 3.5.</span></div>
+<div class="thm-body"><p>Let \(C\) be a smooth projective curve over the field of fractions \(k(\eta)\)
+of a discrete valuation ring \(V\). The inertia group \(I\) acts on
+\(H^1(C_{\bar\eta},\mathbb Q_\ell)\) by quasi-unipotent automorphisms of level 2:
+there exists \(N\) such that, for \(T\in I\), we have
+\[(T^N-1)^2=0\quad\text{on }H^1(C_{\bar\eta},\mathbb Q_\ell).\]</p></div>
+</div>
+<p>We reduce to assuming \(V\) strictly local. The assertion is that there exists an open
+subgroup \(I_1\) of \(I\) such that \((T-1)^2=0\) on \(H^1\) for \(T\in I_1\).</p>
+<p>We are free to extend the scalars from \(k(\eta)\) to a finite extension (replacing
+\(V\) by its normalization in this extension). Since the image of the pro-\(p\)-group \(P\) in
+an \(\ell\)-adic Lie group \(\operatorname{GL}(n,\mathbb Q_\ell)\) is finite, we may
+in particular assume that \(P\) acts trivially.</p>
+<p>Let \(C_0\) be a minimal model of \(C\) over \(V\) (for the existence of \(C_0\), based on
+Abhyankar's theorem, cf. the discussion in [3] § 2, p. 87; one could here reduce to the case
+\(V\) excellent by passing to the completion of \(V\): invoke SGA 4 XVI 1.6). Let \(C_1\) be a
+regular model of \(C\), deduced from \(C_0\) by blow-ups, whose special fiber is a divisor with
+normal crossings. The arguments 3.3, 3.4 apply to \(C_1\), \(\psi_t^0\), \(\psi_t^1\)
+and \(H^1(C_{\bar\eta},\mathbb Z/\ell^n)^P=H^1(C_{\bar\eta},\mathbb Z/\ell^n)\) with \(N\)
+independent of \(n\), and 3.5 follows.</p>
+<p id="1.3.6"><u>Remark 3.6.</u> Let \(A\) be an abelian variety over \(k(\eta)\). Since \(A\)
+is a quotient of a Jacobian, we find again that the action of \(I\) on
+\(H^1(A_{\bar\eta},\mathbb Q_\ell)\) or \(T_\ell(A)\) is quasi-unipotent of level 2.</p>
+<p id="1.3.7"><u>Remark 3.7.</u> The action of \(I\) on \(H^1(X_{\bar\eta},\mathbb Q_\ell)\)
+is in fact quasi-unipotent of level 2 for every scheme \(X\) of finite type over \(\eta\).</p>
+<p>Theorem 3.5 (or 3.6) is at the basis of the proof of the stable reduction theorem
+for abelian varieties which will be given in Exposé IX § 3.</p>
+<p id="1.3.8"><strong>3.8.</strong> It is clear that when purity and resolution of
+singularities are available (for example in characteristic 0) the preceding method proves the
+monodromy theorem, and provides bounds for the exponent of nilpotence. Thus, in equal characteristic 0,
+we find that for \(X\) proper and smooth over \(\eta\) and \(T\) in an open subgroup of \(I\),
+we have
+\[(T-1)^{q+1}=0\quad\text{on }H^q(X_{\bar\eta},\mathbb Z_\ell)
+\qquad(T\in I_1\subset I).\]</p>
+<nav class="pager"><span><a href="1-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="1-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#1-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

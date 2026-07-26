@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 7. Appendix: Čech cohomology — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 7. Appendix: Čech cohomology. Developing an idea due to P. Cartier, we show in this section how, in an arbitrary topos, one can compute the cohomology of a sheaf by means of…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/V-7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 7. Appendix: Čech cohomology — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 7. Appendix: Čech cohomology. Developing an idea due to P. Cartier, we show in this section how, in an arbitrary topos, one can compute the cohomology of a sheaf by means of…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/V-7.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 7. Appendix: Čech cohomology — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/V-7.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J. L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/V-7.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.7">7. Appendix: Čech cohomology</h2>
+<p>Developing an idea due to P. Cartier, we show in this section how, in an arbitrary topos, one can compute the
+cohomology of a sheaf by means of coverings. For the classical theory of paracompact spaces, we refer to [7]; for
+another method which applies to certain topoi, and in particular to the étale topos, see [14].</p>
+<h3 id="V.7.1">7.1 Skeleton and coskeleton</h3>
+<h3 id="V.7.1.0">7.1.0</h3>
+<p>Let \(\Delta\) be the category of standard simplices (the objects of \(\Delta\) are the ordered sets
+\(\Delta_n = [0, \dots, n]\), the morphisms are the increasing maps). Let \(E\) be a \(\mathcal{U}\)-topos and
+\(\Delta E\) the category of presheaves on \(\Delta\) with values in \(E\), in other words the category of
+<u>semisimplicial objects</u> of \(E\). Let us denote by \(\Delta[n]\) the full subcategory of \(\Delta\) defined
+by the objects \(\Delta_p\), \(p \leq n\), by \(i_n : \Delta[n] \to \Delta\) the inclusion functor, and by
+\(\Delta E[n]\) the category of presheaves on \(\Delta[n]\) with values in \(E\), in other words, the category of
+<u>semisimplicial objects of \(E\) truncated at order</u> \(n\). By I 5.1, we have a sequence of three adjoint
+functors (I 5.3)</p>
+<p>
+\[
+\xymatrix@C=4em{
+\Delta E[n] \ar@&lt;1ex&gt;[r]^-{i_{n!}} \ar@&lt;-1ex&gt;[r]_-{i_{n*}} &amp; \Delta E \ar[l]|-{i_n^*}
+}
+\]</p>
+<p>where the functor \(i_n^*\) is the restriction functor to the category \(\Delta[n]\), and where the functors
+\(i_{n*}\) and \(i_{n!}\) are respectively its right and left adjoints. Note that \(\Delta E\) and \(\Delta E[n]\)
+are \(\mathcal{U}\)-topoi (IV 1.2) and that \((i_n^*, i_{n*})\) is a morphism of topoi (IV 3.1) which is an
+embedding of \(\Delta E[n]\) into \(\Delta E\) (I 5.6 and IV 9.1.1).</p>
+<div class="thm thm-remark definition" id="V.7.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">7.1.1</span></div>
+  <div class="thm-body"><p>We denote by \(\operatorname{sk}_n\) (resp. \(\operatorname{cosk}_n\)) and call the
+<u>skeleton functor of order n</u> (resp. <u>coskeleton functor of order n</u>) the functor \(i_{n!} i_n^*\)
+(resp. \(i_{n*} i_n^*\)) from \(\Delta E\) to \(\Delta E\).</p></div>
+</div>
+<p>The skeleton and coskeleton functors are in constant use in the theory of semi-simplicial sets
+[3].</p>
+<div class="thm thm-plain proposition" id="V.7.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.1.2</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The adjunction morphism \(\operatorname{sk}_n \longrightarrow
+\operatorname{id}\) is a monomorphism. The canonical morphisms \(\operatorname{sk}_n \operatorname{sk}_m
+\longrightarrow \operatorname{sk}_n\) (resp. \(\operatorname{cosk}_n \longrightarrow \operatorname{cosk}_n
+\operatorname{cosk}_m\)) are isomorphisms when \(n \leq m\) (resp. \(n \geq m\)).</p></li>
+  <li><span class="item-label">2)</span> <p>Let \(u : E \longrightarrow E'\) be a morphism of topoi. The functor
+\(u^*\), extended to semi-simplicial and truncated semi-simplicial objects, commutes with the functors \(i_{n!}\),
+\(i_n^*\), \(\operatorname{sk}_n\), \(\operatorname{cosk}_n\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>The first assertion follows immediately from the definitions. To prove 2), it suffices to note that,
+by I 5.1, the functors \(i_{n!} \dots\), \(\operatorname{cosk}_n\) are computed by means of inductive
+limits and finite projective limits.</p>
+<h3 id="V.7.2">7.2 An acyclicity lemma</h3>
+<h3 id="V.7.2.0">7.2.0</h3>
+<p>Let \(M\) be an abelian group of \(E\). The <u>homology</u> of a semi-simplicial object \(K_\bullet\) of \(E\), with
+coefficients in \(M\), is defined in the usual way: we first consider \(A(K)\), the free abelian semi-simplicial
+group generated by \(K\), then we form the tensor product \(M \otimes_{\mathbf{Z}} A(K)\);
+we thus obtain an abelian semi-simplicial group of \(E\). We then consider the associated abelian group complex
+(by forming the alternating sum of the boundary operators) and take its homology. The homology objects
+are denoted \(H_i(K, M)\). These are abelian groups of \(E\). When \(M\) is the group \(\mathbf{Z}_E\)
+(the free abelian group generated by the final object of \(E\)), we simply write \(H_i(K)\). The groups
+\(H_i(K)\) are called the <u>homology groups of</u> \(K\). A semi-simplicial object \(K\) is said to be
+<u>acyclic</u> if for every abelian group \(M\) of \(E\), the groups \(H_i(K, M)\) are zero (\(i &gt; 0\)), or,
+equivalently, if the groups \(H_i(K)\) are zero (\(i &gt; 0\)).</p>
+<p>The formation of homology commutes with inverse images under morphisms of topoi.</p>
+<p>The purpose of this section is to prove the following lemma:</p>
+<div class="thm thm-plain lemma" id="V.7.2.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">7.2.1</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(K_\bullet\) and \(L_\bullet\) two semi-simplicial objects of \(E\),
+\(v_\bullet : K_\bullet \longrightarrow L_\bullet\) a morphism of semi-simplicial objects, \(n\) an integer
+\(\geq 0\). Suppose that the morphism \(v_\bullet\) has the following properties:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>For every integer \(p &lt; n\) (\(p \geq 0\)) the morphism
+\(v_p : K_p \longrightarrow L_p\) is an isomorphism.</p></li>
+  <li><span class="item-label">2)</span> <p>The morphism \(K_n \overset{v_n}{\longrightarrow} L_n\) is an
+epimorphism.</p></li>
+  <li><span class="item-label">3)</span> <p>The canonical morphisms \(K_\bullet \longrightarrow
+\operatorname{cosk}_n(K_\bullet)\), \(L_\bullet \longrightarrow \operatorname{cosk}_n(L_\bullet)\) are
+isomorphisms.</p></li>
+  </ol>
+  <p>Then, for every integer \(p\), the morphism \(v_p\) is an epimorphism and the morphism \(v_\bullet\) induces
+an isomorphism on the homology objects.</p>
+  </div>
+</div>
+<div class="thm thm-remark remark" id="V.7.2.1.rem">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>The proof shows in fact that, by adopting a suitable definition of
+homotopy in topoi, the morphism \(v_\bullet\) is a homotopy equivalence.</p></div>
+</div>
+<p><strong>Proof:</strong> We may assume that \(E\) is the topos of sheaves on a small site \(C\)
+(IV 1), and hence that \(E\) is a subtopos of a topos \(E'\) having enough fibre functors (for
+example the topos \(\widehat{C}\)). Let \(a^* : E' \longrightarrow E\) denote the inverse image functor for the
+embedding morphism \(E \hookrightarrow E'\). Let
+\[
+v_\bullet[n] : K_\bullet[n] \longrightarrow L_\bullet[n]
+\]
+be the morphism of truncated semi-simplicial objects obtained by truncating \(v_\bullet\) at order \(n\). Let
+\(L_\bullet[n]'\) denote the image (in \(E'\)) of \(K_\bullet[n]\) under \(v_\bullet[n]\), and \(v_\bullet[n]' : K_\bullet[n]
+\longrightarrow L_\bullet[n]'\) the morphism induced by \(v_\bullet[n]\). Set \(L! = i_{n*} L_\bullet[n]'\),
+\(K! = i_{n*} K_\bullet[n]\), \(v! = i_{n*} v_\bullet[n]'\) (the functor \(i_{n*}\) is here relative to \(E'\)).
+By 1), the morphism \(v! : K! \longrightarrow L!\) has properties 1), 2), 3) of the lemma. Moreover,
+by 2), 3) and 7.1.2, the morphism \(a^* v!\) is none other than \(v_\bullet\). It therefore suffices to prove the
+lemma for \(v!\), and hence we may assume that \(E\) has enough fibre functors; then, using these
+fibre functors, we can reduce to the case where \(E\) is the category of sets.</p>
+<p>We first observe that the hypotheses of the lemma on the morphism \(v_\bullet\) are stable under any
+base change \(M_\bullet \longrightarrow L_\bullet\) where \(M_\bullet\) is a coskeleton of order \(n\). Hence
+the fibre \(P_\bullet\) of \(v_\bullet\) at any base point of \(L_\bullet\) is of the type \(i_{n*}
+P_\bullet[n]\), where \(P_\bullet[n]\) is a nonempty complex truncated at order \(n\) of the form</p>
+<p>(7.2.2)
+\[
+P_n \longrightarrow e \longrightarrow e \longrightarrow e \longrightarrow \dots \longrightarrow e .
+\]</p>
+<p>For every integer \(i\), let \(\delta \Delta_i\) denote the semi-simplicial set that is the boundary of the simplex \(\Delta_i\).
+Every morphism from \(\delta \Delta_i\) to \(P_\bullet\) extends to a morphism from \(\Delta_i\) to
+\(P_\bullet\). Indeed, the property is obvious if \(i \geq n\), since \(P_\bullet\) is a coskeleton of order
+\(n\), and it is clear for \(i &lt; n\) from the description in 7.2.2. Since \(P_\bullet\) is a Kan complex,
+\(P_\bullet\) is homotopically trivial [6]. Note that the morphism \(v_\bullet\) is a fibration in the sense of
+Kan [6]. Since the fibres of this fibration are homotopically trivial, \(v_\bullet\) induces an isomorphism
+on the homotopy groups of \(K_\bullet\) and \(L_\bullet\) at all base points of \(K_\bullet\). By the
+Hurewicz theorem, this implies that \(v_\bullet\) induces an isomorphism on homology [6]. This proves the
+second assertion of the lemma. To prove the first assertion, we observe that every morphism from a complex
+truncated at order \(n\) into \(L_\bullet[n]\) lifts to a morphism into \(K_\bullet[n]\). Hence, by
+3), every morphism from a complex into \(L_\bullet\) lifts to a morphism into \(L_\bullet\). Therefore
+\(v_\bullet\) is surjective.</p>
+<h3 id="V.7.3">7.3. Hypercoverings</h3>
+<h3 id="V.7.3.0">7.3.0</h3>
+<p>Let \(C\) be a site, belonging to the universe \(\mathcal{U}\), in which fibre products and products of two
+objects are representable. Let \(\widehat{C}\) denote the topos of \(\mathcal{U}\)-presheaves on \(C\) and
+\(\widetilde{C}\) the topos of \(\mathcal{U}\)-sheaves on \(C\). An object \(K_\bullet\) of \(\widehat{C}\)
+is said to be <u>semi-representable</u> if it is isomorphic to a direct sum of representable presheaves.</p>
+<p>Let \(\operatorname{SR}(C)\) be the full subcategory of \(\widehat{C}\) defined by the semi-representable
+objects. In the category \(\operatorname{SR}(C)\), projective limits over finite nonempty index categories
+are representable, and the inclusion functor \(\operatorname{SR}(C) \hookrightarrow
+\widehat{C}\) commutes with these finite projective limits. By a remark already made, it follows that if
+\(K_\bullet\) is a semi-simplicial object of \(\widehat{C}\) truncated at order \(n\) all of whose objects are
+semi-representable, the extension \(i_n^*(K_\bullet)\) has the same property. Hence if \(K_\bullet\) is a
+semi-simplicial object of \(\widehat{C}\) all of whose objects are semi-representable, then for every \(n\),
+the object \(\operatorname{cosk}_n(K_\bullet)\) has the same property.</p>
+<h3 id="V.7.3.1">7.3.1 Definitions and notation</h3>
+<h3 id="V.7.3.1.1">7.3.1.1</h3>
+<p>Let \(p &gt; 0\) be an integer. A semi-simplicial object \(K_\bullet\) of \(\widehat{C}\) is called a
+<u>hypercovering of type</u> \(p\) <u>of</u> \(C\), or, when no confusion can result,
+a hypercovering of type \(p\), if it has the following properties:</p>
+<p>HR1) For every integer \(n \geq 0\), \(K_n\) is semi-representable.</p>
+<p>HR2) The canonical morphism \(K_\bullet \longrightarrow \operatorname{cosk}_p(K_\bullet)\) is an
+isomorphism.</p>
+<p>HR3) For every integer \(n \geq 0\) the canonical morphism of presheaves \(K_{n+1} \longrightarrow
+(\operatorname{cosk}_n(K_\bullet))_{n+1}\) is a covering morphism of presheaves (II 6.2). The canonical
+morphism of presheaves \(K_o \longrightarrow e\), where \(e\) is the final object of \(\widehat{C}\), is a
+covering morphism of presheaves.</p>
+<h3 id="V.7.3.1.2">7.3.1.2</h3>
+<p>A hypercovering of type \(p\) is a hypercovering of type \(q\) for every \(q \geq p\). A semi-simplicial
+object \(K_\bullet\) will be called a <u>hypercovering</u> (of \(C\)) if it has properties
+HR 1) and HR3).</p>
+<h3 id="V.7.3.1.3">7.3.1.3</h3>
+<p>We shall denote by \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) and call the category of
+hypercoverings of type \(p\) (resp. the category of hypercoverings) the following category:</p>
+<p>a) The objects of \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) are the hypercoverings of type \(p\)
+(resp. the hypercoverings).</p>
+<p>b) Let \(K_\bullet\) and \(L_\bullet\) be two objects of \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)). A
+morphism of \(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\)) with source \(K_\bullet\) and target \(L_\bullet\) is
+a morphism \(v_\bullet : K_\bullet \longrightarrow L_\bullet\) of semi-simplicial objects of \(\widehat{C}\).</p>
+<h3 id="V.7.3.1.4">7.3.1.4</h3>
+<p>Let \(C\) be a site in which fibre products are representable, and let \(X\) be an object of \(C\). A
+hypercovering of \(X\) (resp. a hypercovering of type \(p\) of \(X\)) will be a hypercovering of the site
+\(C/X\) (resp. a hypercovering of type \(p\) of \(C/X\)). One defines likewise the category of
+hypercoverings of \(X\) (resp. of hypercoverings of type \(p\) of \(X\)). We have a sequence of inclusion
+functors:</p>
+<p>
+\[
+\dots \hookrightarrow \operatorname{HR}_p \hookrightarrow \operatorname{HR}_{p+1} \hookrightarrow \dots
+\hookrightarrow \operatorname{HR}
+\]</p>
+<p>These functors are fully faithful. We shall denote by \(\operatorname{HR}_\infty\) the inductive limit of the
+categories \(\operatorname{HR}_p\).</p>
+<h3 id="V.7.3.1.6">7.3.1.6</h3>
+<p>Let us denote, for every integer \(n \geq 0\), by \(\underline{\Delta}_n^e\) the standard semi-simplicial object
+of dimension \(n\) with values in the category of sets, i.e. the functor on \(\Delta\) represented by
+the ordered set \([o, n]\). We denote by \(\underline{\Delta}_n^c\) the presheaf on \(C\) (with values in the
+category of semi-simplicial sets) constant with value \(\underline{\Delta}_n\). The presheaf
+\(\underline{\Delta}_n^c\) is thus a presheaf of semi-simplicial sets. The two canonical injections of
+\(\Delta_o\) into \(\Delta_1\) define two morphisms of semi-simplicial presheaves:</p>
+<p>
+\[
+\xymatrix@C=3em{
+\underline{\Delta}_0^c \ar@&lt;0.6ex&gt;[r]^-{e_0} \ar@&lt;-0.6ex&gt;[r]_-{e_1} &amp; \underline{\Delta}_1^c
+}
+\]</p>
+<p>and hence define, for every semi-simplicial presheaf \(K_\bullet\), two canonical
+injections:</p>
+<p>
+\[
+\xymatrix@C=3em{
+K_\bullet \ar@&lt;0.6ex&gt;[r]^-{e_0} \ar@&lt;-0.6ex&gt;[r]_-{e_1} &amp; K_\bullet \times \underline{\Delta}_1^c
+}
+\]</p>
+<p>Two morphisms \(\xymatrix@C=2em{K_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0} \ar@&lt;-0.6ex&gt;[r]_-{u_1} &amp; L_\bullet}\) of
+semi-simplicial presheaves are called <u>homotopic morphisms</u> if there exists a morphism
+\[
+v : K_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet
+\]
+such that the diagrams:</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+K_\bullet \ar[r]^-{e_i} \ar[dr]_-{u_i} &amp; K_\bullet \times \underline{\Delta}_1^c \ar[d]^-{v} \\
+&amp; L_\bullet
+}
+\qquad i = 0, 1
+\]</p>
+<p>are commutative. The morphism \(v\) is called a <u>homotopy connecting</u> \(u_0\) <u>to</u> \(u_1\). The
+relation "\(u_0\) and \(u_1\) are two homotopic morphisms from \(K_\bullet\) to \(L_\bullet\)" is not, in
+general, an equivalence relation. However the equivalence relation generated by this relation is
+compatible with composition of morphisms. This allows us to define the category of semi-simplicial presheaves
+up to homotopy, by passing to the quotient by the equivalence relation generated by the homotopy
+relation.</p>
+<h3 id="V.7.3.1.7">7.3.1.7</h3>
+<p>We thus define the categories \(\underline{\operatorname{HR}}_p\), \(\underline{\operatorname{HR}}_\infty\),
+\(\underline{\operatorname{HR}}\), the categories of hypercoverings up to homotopy.</p>
+<div class="thm thm-plain theorem" id="V.7.3.2">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">7.3.2</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a site satisfying conditions 7.3.0.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The category \(\underline{\operatorname{HR}}_p^\circ\) (resp.
+\(\underline{\operatorname{HR}}^\circ\)) is filtered (I 2.7).</p></li>
+  <li><span class="item-label">2)</span> <p>Let \(K_\bullet\) be an object of \(\operatorname{HR}_p\) (resp. of
+\(\operatorname{HR}\)), \(n\) an integer such that \(0 \leq n \leq p\) (resp. \(0 \leq n\)), and
+\[
+u : X \longrightarrow K_n
+\]
+a covering morphism of presheaves. There exists an object \(L_\bullet\) of \(\operatorname{HR}_p\) (resp. of
+\(\operatorname{HR}\)) and a morphism \(f : L_\bullet \longrightarrow K_\bullet\), such that the morphism
+\[
+f_n : L_n \longrightarrow K_n
+\]
+factors through \(u\).</p></li>
+  <li><span class="item-label">3)</span> <p>The associated semi-simplicial sheaves (II 3.5) of the
+hypercoverings are acyclic (7.2.0) in strictly positive degrees. The \(0\)-th homology sheaf is
+isomorphic to the sheaf associated to the constant sheaf \(\mathbf{Z}\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof:</strong> Let us prove 3). Let \(\widetilde{K}_\bullet\) be the associated semi-simplicial sheaf
+of \(K_\bullet\). The "associated sheaf" functor commutes with the functor \(\operatorname{cosk}_n\) (7.1.2. 2)). Hence
+the semi-simplicial sheaf \(\widetilde{K}_\bullet\) has the following properties:</p>
+<p>a) The canonical morphism \(\widetilde{K}_0 \longrightarrow e\) is an epimorphism of sheaves.</p>
+<p>b) For every integer \(n \geq 0\), the canonical morphism \(\widetilde{K}_{n+1} \longrightarrow
+(\operatorname{cosk}_n(\widetilde{K}_\bullet))_{n+1}\) is an epimorphism of sheaves.</p>
+<p>Set then, for \(n \geq 0\), \(L_{\bullet n} = \operatorname{cosk}_n \widetilde{K}_\bullet\). We then have, for
+every \(n\), a sequence of morphisms of semi-simplicial sheaves:</p>
+<p>
+\[
+\xymatrix@C=3em{
+\widetilde{K}_\bullet \ar[r]^-{u_n} &amp; L_{\bullet n} \ar[r]^-{v_n} &amp; L_{\bullet\, n-1} \ar[r] &amp; \dots \ar[r]^-{v_0} &amp; e .
+}
+\]</p>
+<p>and for every \(j\), \(0 \leq j \leq n\), \(v_j\) has the properties of 7.2.1. Moreover, the morphism \(u_n\)
+induces an isomorphism on the components of degree \(\leq n\). We then deduce from 2.1, by induction on \(n\), that
+\(\widetilde{K}_\bullet\) is acyclic.</p>
+<p>To prove 1) and 2) we shall introduce some terminology.</p>
+<div class="thm thm-remark definition" id="V.7.3.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">7.3.3</span></div>
+  <div class="thm-body">
+  <p>Let \(f : X_\bullet \longrightarrow Y_\bullet\) be a morphism of semi-simplicial presheaves. We say that
+\(f\) is <u>special of type</u> \(p\) (resp. <u>special</u>) if:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The objects \(X_\bullet\) and \(Y_\bullet\) are canonically
+isomorphic to their coskeletons of order \(p\) and \(\operatorname{cosk}_p(f) = f\) (resp. no conditions on
+\(f\), \(X^\bullet\) and \(Y^\bullet\)).</p></li>
+  <li><span class="item-label">2)</span> <p>For every integer \(n\) such that \(0 \leq n \leq p\) (resp.
+\(0 \leq n\)), the morphism \(\phi_{n+1}\) appearing in the diagram below is covering:</p>
+  <p>
+\[
+\xymatrix@C=3em@R=2.5em{
+X_{n+1} \ar[rr]^-{f_{n+1}} \ar[dr]|-{\phi_{n+1}} \ar[dd] &amp; &amp; Y_{n+1} \ar[dd] \\
+&amp; P_{n+1} \ar[ur]|-{p_{n+1}} \ar[dl] &amp; \\
+(\operatorname{cosk}_n X_\bullet)_{n+1} \ar[rr]_-{(\operatorname{cosk}_n f)_{n+1}} &amp; &amp; (\operatorname{cosk}_n Y_\bullet)_{n+1} .
+}
+\]</p>
+  <p>(The vertical arrows are defined by the canonical morphisms \(X_\bullet \longrightarrow
+\operatorname{cosk}_n X_\bullet\) and \(Y_\bullet \longrightarrow \operatorname{cosk}_n Y_\bullet\). The object
+\(P_{n+1}\) is the fibre product and \(\phi_{n+1}\) is the unique arrow making the diagram commutative).</p></li>
+  <li><span class="item-label">3)</span> <p>The morphism \(f_0 : X_0 \longrightarrow Y_0\) is covering.</p></li>
+  </ol>
+  <p>A semi-simplicial presheaf \(K_\bullet\) is said to be <u>special of type</u> \(p\) (resp. <u>special</u>) if the
+canonical morphism:
+\[
+K_\bullet \longrightarrow e
+\]
+(\(e\) being the final semi-simplicial object) is special of type \(p\) (resp. special), i.e. if \(K_\bullet\)
+satisfies conditions HR 2) and HR 3) (resp. HR 3)) of 7.3.1.1.</p>
+  </div>
+</div>
+<div class="thm thm-plain lemma" id="V.7.3.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">7.3.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The composite of two special morphisms (resp. special morphisms of type
+\(p\)) is a special morphism (resp. special of type \(p\)).</p></li>
+  <li><span class="item-label">2)</span> <p>Let \(K_\bullet\) be a special semi-simplicial presheaf (resp.
+special of type \(p\)), \(X_\bullet \overset{f}{\longrightarrow} Y_\bullet\) a special morphism (resp. special of
+type \(p\)) and \(u : K_\bullet \longrightarrow Y_\bullet\) a morphism of complexes. Then the fibre product
+\(P_\bullet = K_\bullet \times_{Y_\bullet} X_\bullet\) is special (resp. special of type \(p\)).</p></li>
+  </ol>
+  </div>
+</div>
+<p>The proof of this lemma is left to the reader.</p>
+<h3 id="V.7.3.5">7.3.5</h3>
+<p><u>Proof of assertion</u> 2) <u>of</u> 7.3.2.: We may first assume that \(X\) is
+semi-representable. For every semi-simplicial object \(L_\bullet\), let \(\operatorname{Hom}_{(X)}(L_\bullet,
+K_\bullet)\) denote the set of morphisms of semi-simplicial objects equipped with a factorization \(L_n \longrightarrow X
+\overset{u}{\longrightarrow} K_n\). The functor \(\operatorname{Hom}_{(X)}(\cdot, K_\bullet)\) is representable. Indeed
+this functor transforms inductive limits into projective limits, and the category \(\Delta(\widehat{C})\)
+is a topos. We shall denote by \(P\) an object representing this functor. For an object \(Z\) of \(\widehat{C}\),
+let us likewise denote by \(j_n^*(Z)\) the object representing the functor \(L_\bullet \longmapsto
+\operatorname{Hom}(L_n, Z)\) on \(\Delta \widehat{C}\), whose construction by \(\varprojlim\) is made explicit in
+III 1.1. We observe here that this construction involves only finite \(\varprojlim\)'s, from which we immediately
+conclude that \(j_n^*\) transforms semi-representable presheaves into semi-simplicial presheaves with
+semi-representable components, and covering morphisms \(Z' \longrightarrow Z\) into special morphisms (7.3.3).</p>
+<p>By definition of \(P_\bullet\), we have a cartesian square:</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+P_\bullet \ar[r] \ar[d] &amp; j_n^*(X) \ar[d]^-{j_n^*(u)} \\
+K_\bullet \ar[r] &amp; j_n^*(K_n)
+}
+\]</p>
+<p>By what we have just noted, the semi-simplicial objects \(j_n^*(X)\) and \(j_n^*(K_n)\) are
+semi-representable, and the morphism \(j_n^*(u)\) is a special morphism of type \(n\). To conclude it then suffices to apply 3.4. and the formal properties of 7.3.0.</p>
+<h3 id="V.7.3.6.0">7.3.6.0</h3>
+<p>Let \(M_\bullet\) and \(N_\bullet\) be two semi-simplicial presheaves. The functor:
+\[
+L_\bullet \longmapsto \operatorname{Hom}(L_\bullet \times M_\bullet, N_\bullet)
+\]
+is representable. The semi-simplicial presheaf representing it will be denoted
+\[
+\mathscr{H}om_\bullet(M_\bullet, N_\bullet) .
+\]
+The component presheaf of degree \(n\) of this object will be denoted \(\mathscr{H}om_n(M_\bullet, N_\bullet)\). We have a
+canonical isomorphism
+\[
+\mathscr{H}om_n(M_\bullet, N_\bullet) \overset{\sim}{\longrightarrow} \mathscr{H}om_0(M_\bullet \times
+\underline{\Delta}_n^c, N_\bullet) .
+\]</p>
+<div class="thm thm-plain lemma" id="V.7.3.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">7.3.6</span></div>
+  <div class="thm-body">
+  <p>Let</p>
+  <p>
+\[
+\xymatrix@C=3em@R=2.5em{
+M_\bullet \ar[r] &amp; N_\bullet \\
+\operatorname{sk}_n \underline{\Delta}_{n+1}^c \ar[r]^-{u} \ar[u] &amp; \underline{\Delta}_{n+1}^c \ar[u]
+}
+\qquad (u \text{ the canonical injection})
+\]</p>
+  <p>be a cocartesian diagram of semi-simplicial presheaves. For every hypercovering \(L_\bullet\), the
+morphism:
+\[
+\mathscr{H}om_0(N_\bullet, L_\bullet) \longrightarrow \mathscr{H}om_0(M_\bullet, L_\bullet)
+\]
+is covering.</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> We have a cartesian diagram:</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+\mathscr{H}om_0(N_\bullet, L_\bullet) \ar[r] \ar[d] &amp; \mathscr{H}om_0(M_\bullet, L_\bullet) \ar[d] \\
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c, L_\bullet) \ar[r]^-{(*)} &amp; \mathscr{H}om_0(\operatorname{sk}_n
+\underline{\Delta}_{n+1}^c, L_\bullet)
+}
+\]</p>
+<p>It therefore suffices to show that the morphism \((*)\) is covering. But the morphism \((*)\) is isomorphic to the
+morphism:
+\[
+L_{n+1} \longrightarrow (\operatorname{cosk}_n L_\bullet)_{n+1}
+\]
+which is covering by hypothesis, Q.E.D.</p>
+<h3 id="V.7.3.7">7.3.7.</h3>
+<p><u>Proof of assertion</u> 1) <u>of</u> 7.3.2.: The product of two objects of \(\operatorname{HR}_p\)
+(resp. of \(\operatorname{HR}\)) is again an object of \(\operatorname{HR}_p\) (resp. of \(\operatorname{HR}\))
+(7.3.4). To prove that the category \(\underline{\operatorname{HR}}_p^\circ\) (resp.
+\(\underline{\operatorname{HR}}^\circ\)) is filtered, it suffices to show that, given two morphisms of
+\(\operatorname{HR}_p\) (resp. \(\operatorname{HR}\))</p>
+<p>
+\[
+\xymatrix@C=3em{K_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0} \ar@&lt;-0.6ex&gt;[r]_-{u_1} &amp; L_\bullet}
+\]</p>
+<p>there exists a morphism \(v : M_\bullet \longrightarrow K_\bullet\) of \(\operatorname{HR}_p\) (resp. of
+\(\operatorname{HR}\)) such that the morphisms:</p>
+<p>
+\[
+\xymatrix@C=3em{M_\bullet \ar@&lt;0.6ex&gt;[r]^-{u_0 v} \ar@&lt;-0.6ex&gt;[r]_-{u_1 v} &amp; L_\bullet}
+\]</p>
+<p>are homotopic, i.e. such that there exists \(w : M_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet\)
+making the diagrams</p>
+<p>
+\[
+(*) \qquad
+\xymatrix@C=3em@R=2.5em{
+M_\bullet \ar[r]^-{e_i} \ar[d]_-{v} &amp; M_\bullet \times \underline{\Delta}_1^c \ar[d]^-{w} \\
+K_\bullet \ar[r]_-{u_i} &amp; L_\bullet
+}
+\qquad i = 0, 1 .
+\]</p>
+<p>Let then, for every semi-simplicial object \(M_\bullet\) of \(\widehat{C}\) (not necessarily a
+hypercovering), \(F(M_\bullet)\) be the set of pairs \((v, w) : v : M_\bullet \longrightarrow K_\bullet\),
+\(w : M_\bullet \times \underline{\Delta}_1^c \longrightarrow L_\bullet\) such that the diagrams \((*)\) are
+commutative. The functor \(M_\bullet \longmapsto F(M_\bullet)\) is a contravariant functor in \(M_\bullet\) which
+transforms inductive limits into projective limits, and which is therefore representable by a
+semi-simplicial object \(F_\bullet\). The object \(F_\bullet\) is evidently the vertex of a cartesian diagram:</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+F_\bullet \ar[r] \ar[d] &amp; \mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet) \ar[d]^-{\pi} \\
+K_\bullet \ar[r]_-{u_0, u_1} &amp; L_\bullet \times L_\bullet
+}
+\]</p>
+<p>where \(\pi\) is defined by the two inclusions of \(\underline{\Delta}_0^c\) into \(\underline{\Delta}_1^c\). To
+prove the assertion, it therefore suffices to show that \(F_\bullet\) is an object of \(\operatorname{HR}_p\) (resp.
+of \(\operatorname{HR}\)), and for this, by 7.3.4.2) and the formal properties of 7.3.0, it suffices to show that</p>
+<p>a) \(\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)\) is semi-representable,</p>
+<p>b) the morphism \(\pi\) is special of type \(p\) (resp. special).</p>
+<p>We first immediately verify that \(\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)\) is a
+semi-representable semi-simplicial object. Indeed the components of this object are computed by finite
+projective limits from the \(L_n\), and are hence semi-representable. Let us now verify b). First
+we show that, when \(L_\bullet\) is special of type \(p\), the morphism
+\[
+\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet) \longrightarrow \operatorname{cosk}_p
+\mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet)
+\]
+is an isomorphism; this establishes property 1) of 7.3.3. Next, the morphism:
+\[
+\pi_0 : \mathscr{H}om_0(\underline{\Delta}_1^c, L_\bullet) \longrightarrow L_0 \times L_0
+\]
+is isomorphic to the canonical morphism
+\[
+L_1 \overset{(d_0, d_1)}{\longrightarrow} L_0 \times L_0
+\]
+which is covering by hypothesis (\(L_\bullet\) is a hypercovering). It remains to verify property 2) of
+7.3.3, i.e. to verify that \(\forall n\), in the diagram</p>
+<p>
+\[
+\xymatrix@C=2em@R=2.5em{
+\mathscr{H}om_{n+1}(\underline{\Delta}_1^c, L_\bullet) \ar[rr]^-{\pi_{n+1}} \ar[dr]|-{\phi_{n+1}} \ar[dd] &amp; &amp;
+L_{n+1} \times L_{n+1} \ar[dd] \\
+&amp; P_{n+1} \ar[ur] \ar[dl] &amp; \\
+(\operatorname{cosk}_n \mathscr{H}om_\bullet(\underline{\Delta}_1^c, L_\bullet))_{n+1}
+\ar[rr]_-{(\operatorname{cosk}_n \pi)_{n+1}} &amp; &amp; (\operatorname{cosk}_n L_\bullet)_{n+1} \times (\operatorname{cosk}_n
+L_\bullet)_{n+1}
+}
+\]</p>
+<p>(\(P_{n+1}\) being the fibre product), the morphism \(\phi_{n+1}\) is covering. Now a simple "adjoint functors chasing"
+argument shows that:
+\[
+P_{n+1} \overset{\sim}{\longrightarrow} \mathscr{H}om_0(\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times
+\underline{\Delta}_1^c), L_\bullet) ,
+\]
+\[
+\mathscr{H}om_{n+1}(\underline{\Delta}_1^c, L_\bullet) \overset{\sim}{\longrightarrow}
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c, L_\bullet) ,
+\]
+and that the morphism \(\phi_{n+1}\) is isomorphic to the morphism
+\[
+\mathscr{H}om_0(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c, L_\bullet) \longrightarrow
+\mathscr{H}om_0(\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c), L_\bullet)
+\]
+coming from the injection
+\[
+\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c) \hookrightarrow
+\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c
+\]
+Now there exists a sequence of subobjects of \(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c\):
+\[
+\operatorname{sk}_{n+1}(\underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c) = M_0 \hookrightarrow M_1
+\hookrightarrow \dots \hookrightarrow M_k = \underline{\Delta}_{n+1}^c \times \underline{\Delta}_1^c ,
+\]
+such that for every \(o \leq i \leq k\), the morphism
+\[
+M_i \hookrightarrow M_{i+1}
+\]
+fits into a cocartesian diagram:</p>
+<p>
+\[
+\xymatrix@C=3em@R=2.5em{
+M_i \ar[r] &amp; M_{i+1} \\
+\operatorname{sk}_{n+1} \underline{\Delta}_{n+2}^c \ar[r] \ar[u] &amp; \underline{\Delta}_{n+2}^c \ar[u]
+}
+\]</p>
+<p>(We add, one after the other, the nondegenerate simplices of dimension \(n+2\) of \(\underline{\Delta}_{n+1}
+\times \underline{\Delta}_1\)). By 7.3.6 the morphism \(\phi_{n+1}\) is a composite of covering morphisms and
+is hence itself covering, which completes the proof of 7.3.2.</p>
+<h3 id="V.7.4">7.4. The isomorphism theorem</h3>
+<h3 id="V.7.4.0">7.4.0</h3>
+<p>Let \(F\) be a presheaf of abelian groups on a site \(C\) satisfying condition 7.3.0. For every
+hypercovering \(K_\bullet\), we set:
+\[
+H^q(K_\bullet, F) = H^q(\operatorname{Hom}_{\widehat{C}}(K_\bullet, F))
+\]
+The \(H^q(K_\bullet, F)\) form a \(\delta\)-functor on the category of abelian presheaves on \(C\), but
+they are not, in general, the derived functors of the functor \(H^0(K_\bullet, F)\).</p>
+<p>We now set:</p>
+<p>(7.4.0.1)
+\[
+{}^r\check{H}^q(C, F) = \varinjlim_{\operatorname{HR}_r} H^q(\cdot, F) \qquad (r \text{ may be infinite}) ,
+\]</p>
+<p>and</p>
+<p>(7.4.0.2)
+\[
+{}^\infty\check{H}^q(C, F) = \varinjlim_{\operatorname{HR}} H^q(\cdot, F) .
+\]</p>
+<p>The \({}^r\check{H}^q(C, F)\) (resp. \({}^\infty\check{H}^q(C, F)\)) again form a \(\delta\)-functor, since the
+category \(\underline{\operatorname{HR}}_p^\circ\) (resp. \(\underline{\operatorname{HR}}^\circ\)) is filtered
+(7.3.2). Since the categories \(\operatorname{HR}_p\) are not necessarily \(\mathcal{U}\)-categories, these
+\(\delta\)-functors take values in the category of \(\mathcal{V}\)-abelian groups, for a suitable universe
+\(\mathcal{V}\).</p>
+<p>Suppose now that the presheaf \(F\) is a sheaf. Since the semi-simplicial sheaf associated to a
+hypercovering is acyclic (7.3.2), we have a spectral sequence functorial in \(F\) and in \(K_\bullet\):</p>
+<p>(7.4.0.3)
+\[
+H^p(K_\bullet, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) .
+\]</p>
+<p>Hence, on passing to the limit, we obtain spectral sequences:</p>
+<p>(7.4.0.4)
+\[
+{}^r\check{H}^p(C, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) ,
+\]
+\[
+{}^\infty\check{H}^p(C, \mathscr{H}^q(F)) \Longrightarrow H^{p+q}(\widetilde{C}, F) .
+\]</p>
+<div class="thm thm-plain theorem" id="V.7.4.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">7.4.1</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a site satisfying condition 7.3.0, \(F\) an abelian sheaf on \(C\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The spectral sequences (7.4.0.4) define isomorphisms
+\[
+{}^r\check{H}^q(C, F) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) , \qquad q \leq r+1
+\]
+and a monomorphism
+\[
+{}^r\check{H}^{r+2}(C, F) \longrightarrow H^{r+2}(\widetilde{C}, F) .
+\]</p></li>
+  <li><span class="item-label">2)</span> <p>We have an isomorphism of \(\delta\)-functors:
+\[
+{}^\infty\check{H}^q(C, F) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) \qquad (\text{for all } q) .
+\]</p></li>
+  <li><span class="item-label">3)</span> <p>Let \(G\) be a presheaf of abelian groups and \(F\) the associated
+sheaf. There exist isomorphisms of functors:
+\[
+{}^r\check{H}^q(C, G) \overset{\sim}{\longrightarrow} H^q(\widetilde{C}, F) , \qquad q \leq r-1 ,
+\]
+and a monomorphism:
+\[
+{}^r\check{H}^r(C, G) \longrightarrow H^r(\widetilde{C}, F) .
+\]
+When \(G\) is a separated presheaf, this last morphism is an isomorphism and there exists a
+monomorphism:
+\[
+{}^r\check{H}^{r+1}(C, G) \longrightarrow H^{r+1}(\widetilde{C}, F) .
+\]</p></li>
+  <li><span class="item-label">4)</span> <p>We have isomorphisms:
+\[
+{}^\infty\check{H}^q(C, G) \overset{\sim}{\longrightarrow} {}^\infty\check{H}^q(C, F) \overset{\sim}{\longrightarrow}
+H^q(\widetilde{C}, F) \qquad (\text{all } q) .
+\]</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof:</strong> It suffices to show that if \(N\) is an abelian presheaf whose associated
+sheaf is zero, then \({}^r\check{H}^q(C, N) = 0\) for \(q \leq r\) (resp. \({}^\infty\check{H}^q(C, N) = 0\) for
+all \(q\)); this follows immediately using 3.2.</p>
+<div class="thm thm-remark remark" id="V.7.4.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">7.4.2</span></div>
+  <div class="thm-body">
+  <p>1) Note that for sites satisfying condition 7.3.0, the hypercoverings of type \(0\)
+are the ordinary coverings, and the functors \({}^0\check{H}^q\) are none other than the functors
+\(\check{H}^q\) introduced in (2.4.5.1).</p>
+  <p>2) Let \(C\) be a site with representable finite projective limits such that for every object \(X\) of \(C\) and
+every covering family \((X_i \longrightarrow X)\), \(i \in I\), there exists an \(i_0 \in I\) such that \(X_{i_0}
+\longrightarrow X\) is covering. One can then show that the hypercoverings of type \(p\) whose
+components are representable are cofinal in \(\operatorname{HR}_p\). Likewise, the hypercoverings
+\(K_\bullet\) such that there exists an integer \(p\) for which \(K_\bullet\) is of type \(p\) and such that the components
+of \(K_\bullet\) are representable, are cofinal in \(\operatorname{HR}\). (This can be proved by
+adapting the method of 3.5). These hypercoverings with representable components thus suffice, in the case under
+consideration, to compute the cohomology of sheaves associated to presheaves.</p>
+  </div>
+</div>
+<nav class="pager"><span><a href="V-6.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-8.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-7">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

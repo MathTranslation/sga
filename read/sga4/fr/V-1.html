@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 1. Modules plats — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 1. Modules plats. Définition 1.1 Soit (E, A) un topos annelé (IV 11.1.1). Un A-Module à droite (resp. à gauche) M est dit plat si le foncteur M \otimes_A - (resp. - \otimes_A M)…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/V-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 1. Modules plats — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé V, 1. Modules plats. Définition 1.1 Soit (E, A) un topos annelé (IV 11.1.1). Un A-Module à droite (resp. à gauche) M est dit plat si le foncteur M \otimes_A - (resp. - \otimes_A M)…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/V-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 1. Modules plats — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/V-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J. L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.1">1. Modules plats</h2>
+<div class="thm thm-remark definition" id="V.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>Soit \((E, A)\) un topos annelé (IV 11.1.1). Un \(A\)-Module à droite
+(resp. à gauche) \(M\) est dit <u>plat</u> si le foncteur \(M \otimes_A -\) (resp. \(- \otimes_A M\)) de la catégorie des
+\(A\)-Modules à gauche (resp. à droite) dans la catégorie des faisceaux abéliens de \(E\), est exact.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="V.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body">
+  <p>Soit \(M\) un \(B\text{-}A\) bi-Module.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Les propriétés suivantes sont équivalentes :</p>
+    <ol class="enumerate">
+    <li><span class="item-label">i)</span> <p>Le module \(M\) est \(A\)-plat à gauche.</p></li>
+    <li><span class="item-label">ii)</span> <p>Pour tout \(B\)-Module injectif \(I\), le \(A\)-Module à gauche \(\mathscr{H}om_B(M, I)\)
+est injectif.</p></li>
+    </ol></li>
+  <li><span class="item-label">2)</span> <p>Un Module \(M\), limite inductive pseudo-filtrante (I 2.7.1) de Modules plats,
+est plat.</p></li>
+  <li><span class="item-label">3)</span> <p>Enfin, si \(M_\bullet = \dots M_{i+1} \to M_i \dots\) est un complexe acyclique de modules
+plats (\(M_i = 0\) pour \(i &lt; i_0\)), alors pour tout Module \(F\), le complexe :
+\[
+M_\bullet \otimes_A F = \dots M_{i+1} \otimes_A F \longrightarrow M_i \otimes_A F \dots
+\]
+est acyclique.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve :</strong> D'après (IV 12.12) on a un isomorphisme d'adjonction :
+\[
+\operatorname{Hom}_B(M \otimes_A -, -) \overset{\sim}{\longrightarrow} \operatorname{Hom}_A(-, \mathscr{H}om_B(M, -)) .
+\]
+Il suffit alors d'appliquer 0.2 pour obtenir l'équivalence (i) \(\Longleftrightarrow\) (ii). Cet isomorphisme
+d'adjonction montre par ailleurs que le produit tensoriel commute aux limites inductives. Le fait que les
+limites inductives pseudo-filtrantes soient exactes (0.1) entraîne la deuxième assertion. Pour montrer que
+le complexe \(M_\bullet \otimes_A F\) est acyclique, il suffit de montrer que pour tout faisceau abélien injectif
+\(I\) le complexe \(\operatorname{Hom}_{\mathbf{Z}}(M_\bullet \otimes_A F, I)\) est acyclique. Ce complexe est isomorphe, en
+vertu des formules d'adjonction, au complexe \(\operatorname{Hom}_A(F, \mathscr{H}om_{\mathbf{Z}}(M_\bullet, I))\). Or d'après
+l'équivalence (i) \(\Longleftrightarrow\) (ii), le complexe de faisceaux
+\[
+\mathscr{H}om_{\mathbf{Z}}(M_\bullet, I)
+\]
+est un complexe acyclique dont les objets sont injectifs, d'où la conclusion.</p>
+<div class="thm thm-plain proposition" id="V.1.3.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.1</span></div>
+  <div class="thm-body"><p>Soient \((E, A)\) un topos annelé, \(H\) un objet de \(E\), \(M\) un
+\(A_{/H}\)-Module plat. Alors \(j_{H!} M\) est un \(A\)-Module plat. En particulier \(A_H\) est plat à droite et à
+gauche.</p></div>
+</div>
+<p>Supposons, pour fixer les idées, que \(M\) soit un \(A_{/H}\)-Module à droite. Pour tout
+\(A\)-Module à gauche \(P\), on a un isomorphisme canonique (IV 12)
+\[
+P \otimes_A j_{H!} M \simeq j_{H!}(P \otimes_{A_{/H}} M) .
+\]
+Les foncteurs \(j_{H!}\) et \(j_H^*\) sont exacts (IV 11.3.1 et 11.12.2) et par hypothèse, le foncteur
+\(- \otimes_{A_{/H}} M\) est exact. Par suite le foncteur \(P \longrightarrow P \otimes_A j_{H!} M\) est exact et \(j_{H!} M\)
+est plat.</p>
+<div class="thm thm-plain proposition" id="V.1.3.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.2</span> (Formule de projection pour les immersions fermées)</div>
+  <div class="thm-body"><p>Soient \((E, A)\) un topos annelé, \(i : F \to E\) un sous-topos fermé de \(E\).
+Posons \(i^*A = A_{/F}\). Pour tout \(A_{/F}\)-Module (à droite) \(M\) et tout \(A\)-Module (à gauche) \(P\), on a un
+isomorphisme fonctoriel
+\[
+i_*(M \otimes_{A_{/F}} i^*P) \simeq (i_*M) \otimes_A P .
+\]</p></div>
+</div>
+<p>Soient \(U\) l'ouvert complémentaire de \(F\) et \(j : U \to E\) le morphisme canonique d'immersion.
+On a \(j^*(i_*M \otimes_A P) \simeq 0 \otimes_{A_{/U}} j^*(P)\) (IV 12) ; par suite \(i_*M \otimes_A P\) a son support
+dans \(F\). Donc le morphisme d'adjonction \(i_*M \otimes_A P \to i_*i^*(i_*M \otimes_A P)\) est un isomorphisme
+(IV 14). On a \(i^*(i_*M \otimes_A P) \simeq i^*i_*M \otimes_{A_{/F}} i^*P\) (IV 12) et comme \(i : F \to E\) est une
+immersion fermée, \(i^*i_*M \simeq M\) (IV 14) ; d'où l'isomorphisme annoncé.</p>
+<div class="thm thm-plain corollary" id="V.1.3.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.3.3</span></div>
+  <div class="thm-body"><p>Pour tout \(A_{/F}\)-Module plat \(M\), \(i_*M\) est plat.</p></div>
+</div>
+<p>Il résulte de 1.3.2. et de (IV 14) que le foncteur \(P \longmapsto (i_*M) \otimes_A P\) est un foncteur
+exact.</p>
+<h3 id="V.1.4">1.4</h3>
+<p>Soient \((E, A)\) un topos annelé, \(x : P \to E\) un point de \(E\) (IV 6.1), \(\mathrm{vois}(x)\)
+la catégorie des voisinages de \(x\) (IV 6.8). A tout objet \(V\) de \(\mathrm{vois}(x)\) correspond un objet de \(E\),
+encore noté \(V\), et un point \(x_V : P \to E/V\) de \(E/V\). De plus, à tout morphisme \(u : V \to W\) de
+\(\mathrm{vois}(x)\), correspond un diagramme essentiellement commutatif de morphismes de topos (IV 6.7)</p>
+<p>(1.4.1)
+\[
+\xymatrix{
+P \ar[r]^{x_V} \ar[dr]_{x_W} &amp; E/V \ar[d]^{j_u} \\
+&amp; E/W
+}
+\]</p>
+<p>Soit \(N\) un \(A_x\)-module (resp. un ensemble). Du diagramme (1.4.1), on déduit un diagramme
+de \(A_x\)-modules (resp. d'ensembles) :</p>
+<p>(1.4.2)
+\[
+\xymatrix{
+x_W^* x_{W*}N \ar[r]^-{\mathrm{ad}_W} \ar[d]_{\phi(u)} &amp; N \\
+x_V^* x_{V*}N \ar[ur]_{\mathrm{ad}_V} &amp;
+}
+\]</p>
+<p>où \(\mathrm{ad}_W\) et \(\mathrm{ad}_V\) sont les morphismes d'adjonction. De plus, on vérifie immédiatement
+que \(\phi(uv) = \phi(v)\,\phi(u)\). On a donc un foncteur de la catégorie filtrante \(\mathrm{vois}(x)^\circ\) dans la
+catégorie des \(A_x\)-modules (resp. ensembles) et un homomorphisme :</p>
+<p>(1.4.3)
+\[
+\Lambda(N) : \varinjlim_{V \in \mathrm{vois}(x)^\circ} x_V^* x_{V*}N \longrightarrow N
+\]</p>
+<div class="thm thm-plain proposition" id="V.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5</span></div>
+  <div class="thm-body"><p>Pour tout \(A_x\)-modules (resp. ensemble) \(N\), \(\Lambda(N)\) est un
+isomorphisme.</p></div>
+</div>
+<p>Cette proposition est un cas particulier d'une proposition due à Deligne (8.2.6). Donnons-en
+une démonstration directe. En passant aux ensembles sous-jacents il suffit de démontrer la proposition
+lorsque \(N\) est un ensemble (I 2.8). La catégorie cofiltrante \(\mathrm{Fl}(\mathrm{vois}(x))\) des flèches de
+\(\mathrm{vois}(x)\) est fibrée sur la catégorie \(\mathrm{vois}(x)\) par le foncteur \(p : \mathrm{Fl}(\mathrm{vois}(x)) \to \mathrm{vois}(x)\)
+qui, à une flèche, associe son but. Soit \(D\) une catégorie et \(F : \mathrm{Fl}(\mathrm{vois}(x)) \to D\) un pro-objet
+(I 8.10). Pour tout objet \(V\) de \(\mathrm{vois}(x)\), notons \(F_V\) le pro-objet obtenu en restreignant le foncteur
+\(F\) à la catégorie fibre \(\mathrm{vois}(x)/V\). A tout morphisme \(m : U \to V\) de \(\mathrm{vois}(x)\), le foncteur
+changement de base par \(m\) associe un morphisme du pro-objet \(F_U\) dans le pro-objet \(F_V\) et les
+morphismes canoniques de pro-objets \(F \to F_V\) déterminent un morphisme de pro-objets :</p>
+<p>(1.5.1)
+\[
+F \longrightarrow \varinjlim_{V \in \mathrm{vois}(x)^\circ} F_V
+\]</p>
+<p>dont on vérifie immédiatement que c'est un isomorphisme. Appliquons cette remarque au pro-objet
+d'ensembles pointés :</p>
+<p>(1.5.2)
+\[
+(U, V, m) \longmapsto x_V^*(m) = F(U, V, m) .
+\]</p>
+<p>On obtient un isomorphisme de pro-objets :</p>
+<p>(1.5.3)
+\[
+F \overset{\sim}{\longrightarrow} \varinjlim_{\mathrm{vois}(x)^\circ} \varinjlim_{(\mathrm{vois}(x)/V)^\circ} x_V^*(m) ;
+\]</p>
+<p>d'où, pour tout ensemble \(N\), une bijection</p>
+<p>(1.5.4)
+\[
+\varinjlim_{\mathrm{Fl}(\mathrm{vois}(x))^\circ} \operatorname{Hom}(x_V^*(m), N) \simeq
+\varinjlim_{\mathrm{vois}(x)^\circ} \varinjlim_{(\mathrm{vois}(x)/V)^\circ} \operatorname{Hom}(x_V^*(m), N) .
+\]</p>
+<p>Mais, pour \(V\) fixé, \(\varinjlim_{(\mathrm{vois}(x)/V)^\circ} \operatorname{Hom}(x_V^*(m), N)\) s'identifie à
+\(x_V^* x_{V*}N\). En effet, on a \(x_V^* x_{V*}N \simeq \varinjlim_{\mathrm{vois}(x_V)^\circ} \operatorname{Hom}_{E/V}(W, x_{V*}N)\)
+d'après IV 6.8.1 donc, par adjonction, on a
+\(x_V^* x_{V*}N \simeq \varinjlim_{\mathrm{vois}(x_V)^\circ} \operatorname{Hom}(x_V^*(w), N)\) et de plus la catégorie
+\(\mathrm{vois}(x_V)\) est équivalente à la catégorie \(\mathrm{vois}(x)/V\) (IV 6.7.2). Enfin, les applications
+canoniques de transition
+\[
+\varinjlim_{(\mathrm{vois}(x)/U)^\circ} \operatorname{Hom}(x_U^*(m), N) \longrightarrow
+\varinjlim_{(\mathrm{vois}(x)/V)^\circ} \operatorname{Hom}(x_V^*(n), N)
+\]
+dans 1.5.4 s'identifient aux applications canoniques \(x_U^* x_{U*}N \longrightarrow x_V^* x_{V*}N\) (1.4.3) ainsi
+que le lecteur voudra bien le vérifier. On a donc une bijection</p>
+<p>(1.5.5)
+\[
+\varinjlim_{\mathrm{Fl}(\mathrm{vois}(x))^\circ} \operatorname{Hom}(x_V^*(m), N) \simeq
+\varinjlim_{\mathrm{vois}(x)^\circ} x_V^* x_{V*}N
+\]</p>
+<p>et l'application \(\Lambda(N) : \varinjlim_{\mathrm{vois}(x)^\circ} x_V^* x_{V*}N \longrightarrow N\) (1.4.3) composée
+avec la bijection 1.5.5 provient des applications \(\operatorname{Hom}(x_V^*(m), N) \longrightarrow N\) qui à une application
+\(r : x_V^*(m) \longrightarrow N\) associe l'image par \(r\) du point marqué de \(x_V^*(m)\). Pour démontrer la
+proposition, il suffit alors de remarquer que tout objet \((U, V, m)\) de \(\mathrm{Fl}(\mathrm{vois}(x))\) est minoré par
+\((U, U, \mathrm{id}_U)\) et que \(x_U^*(\mathrm{id}_U)\) est réduit à un élément ou, en d'autres termes, que le morphisme
+canonique du pro-objet constant réduit à un élément dans \(F\) est un isomorphisme de pro-objets.</p>
+<div class="thm thm-plain proposition" id="V.1.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.6</span></div>
+  <div class="thm-body">
+  <p>Soient \((E, A)\) un topos annelé, \(M\) un \(A\)-Module.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Lorsque \(M\) est plat, pour tout point \(x : P \to E\) de \(E\), le \(A_x\)-module
+\(M_x\) est plat.</p></li>
+  <li><span class="item-label">2)</span> <p>Soit \((x_i)_{i \in I}\) une famille conservatrice de point de \(E\) telle que pour
+tout \(i \in I\), \(M_{x_i}\) soit un \(A_{x_i}\)-module plat.</p></li>
+  </ol>
+  <p>Alors \(M\) est plat.</p>
+  </div>
+</div>
+<div class="thm thm-plain lemma" id="V.1.6.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.6.1</span></div>
+  <div class="thm-body"><p>Soient \(M\) un Module plat et \(V\) un objet de \(E\). Le \(A_{/V}\)-Module
+\(j_V^* M\) est plat.</p></div>
+</div>
+<p>Il faut montrer que le foncteur \(P \longmapsto P \otimes_{A_{/V}} j_V^* M\) est exact. Comme le foncteur
+prolongement par zéro \(j_{V!}\) est exact et fidèle (IV 11.3.1), il suffit de montrer que le foncteur
+\(P \longmapsto j_{V!}(P \otimes_{A_{/V}} j_V^* M)\) est exact. On a un isomorphisme fonctoriel
+\(j_{V!}(P \otimes_{A_{/V}} j_V^* M) \simeq j_{V!}(P) \otimes_A M\) (IV 12.11) et par suite le foncteur
+\(P \longmapsto j_{V!}(P) \otimes_A M\) est exact (IV 11.3.1).</p>
+<h3 id="V.1.6.2">1.6.2</h3>
+<p>Démontrons 1). Supposons pour fixer les idées que \(M\) soit un \(A\)-Module à gauche plat
+et soit \(x : P \to E\) un point de \(E\). Montrons que le foncteur \(N \longmapsto N \otimes_{A_x} M_x\) de la
+catégorie des \(A_x\)-modules à droite dans la catégorie des groupes commutatifs est exact. Il suffit pour
+cela de montrer que ce foncteur est exact à gauche. Avec les notations de 1.4, soient \(V\) un voisinage de
+\(x\) et \(j_V : E/V \to E\) le morphisme de localisation. On a, pour tout \(A_x\)-module \(N\),
+\[
+x_V^* x_{V*}N \otimes_{A_x} M_x \simeq x_V^* x_{V*}N \otimes_{A_x} x_V^*(j_V^* M) \simeq
+x_V^*(x_{V*}N \otimes_{A_{/V}} j_V^* M)
+\]
+(IV 12.11). Donc le foncteur \(N \longmapsto x_V^* x_{V*}N \otimes_{A_x} M_x\) est exact à gauche. Par suite, le
+foncteur \(N \longmapsto N \otimes_{A_x} M_x\), limite inductive filtrante de foncteurs exacts à gauche (1.5), est
+exact à gauche. Démontrons 2). Soit
+\[
+0 \longrightarrow P' \longrightarrow P \longrightarrow P'' \longrightarrow 0
+\]
+une suite exacte de \(A\)-Modules et montrons que la suite
+\(0 \to P' \otimes_A M \to P \otimes_A M \to P'' \otimes_A M \to 0\) est exacte. Il suffit pour cela de montrer
+que pour tout \(i \in I\), la suite obtenue en passant aux fibres en \(x_i\) est exacte (IV 6). Or la suite des
+fibres en \(x_i\) est la suite (IV 13.5)
+\[
+0 \longrightarrow P'_{x_i} \otimes_{A_{x_i}} M_{x_i} \longrightarrow P_{x_i} \otimes_{A_{x_i}} M_{x_i} \longrightarrow
+P''_{x_i} \otimes_{A_{x_i}} M_{x_i} \longrightarrow 0
+\]
+et comme \(M_{x_i}\) est plat, cette suite est exacte.</p>
+<div class="thm thm-plain proposition" id="V.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7</span></div>
+  <div class="thm-body">
+  <p>Soient \((E, A)\) un topos annelé, \(u : E' \to E\) un morphisme de topos et posons
+\(A' = u^*A\). Soit \(M\) un \(A'\)-Module à droite (resp. à gauche). Les conditions suivantes sont
+équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>Le foncteur \(N \longmapsto M \otimes_{A'} u^*N\) (resp. \(N \longmapsto u^*N \otimes_{A'} M\))
+de la catégorie des \(A\)-Modules à gauche (resp. à droite) dans la catégorie des faisceaux abéliens de \(E'\)
+est exact.</p></li>
+  <li><span class="item-label">ii)</span> <p>\(M\) est un \(A'\)-Module plat.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Il est clair que ii) \(\Longrightarrow\) i). Montrons que i) \(\Longrightarrow\) ii). Nous ne ferons la démonstration
+que dans le cas où \(E'\) possède une famille conservatrice de points \((x_i)_{i \in I}\). Le cas général est traité
+en (8.2.7). Dans ce cas particulier, qui couvre la plupart des applications, on est ramené au cas où \(E'\)
+est le topos ponctuel et où, par suite, le morphisme \(u\), qu'on notera \(x\), est un point de \(E\)
+(1.6. et IV 11.3.1). Nous nous bornerons au cas où \(M\) est un \(A'\)-Module à droite. Le cas où \(M\) est
+un \(A'\)-Module à gauche s'y ramène en passant aux anneaux opposés. Soient \(V\) un voisinage de \(x\) et
+\(V_x\) sa fibre en \(x\). On a, avec les notations de 1.4, un diagramme essentiellement commutatif de
+morphismes de topos :</p>
+<p>
+\[
+\xymatrix@C=3em{
+P \ar[r]^{j} \ar[dr]_{x_V} &amp; P/V_x \ar[r]^{j_{V_x}} \ar[d]^{x/V} &amp; P \ar[d]^{x} \\
+&amp; E/V \ar[r] &amp; E
+}
+\]</p>
+<p>où \(x/V\) est le morphisme déduit de \(x\) par localisation sur \(V\) (IV 5.10) et \(j\) est le morphisme
+déduit du point marqué de \(V_x\). Montrons que le foncteur \(N' \longrightarrow M \otimes_{A'} x_V^*N'\) est exact.
+On a \(x_V^* = j^*(x/V)^*\) et \(\mathrm{id} = j^* j_V^*\) et par suite, on a un isomorphisme canonique
+\(M \otimes_{A'} x_V^*N' \simeq j^*(j_{V_x}^* M \otimes_{A'_{/V}} (x/V)^*N')\). Comme le foncteur \(j^*\) est exact et
+comme le foncteur \(j_{V_x!}\) est exact et fidèle (IV 11.3.1), il suffit de montrer que le foncteur
+\(N' \longmapsto j_{V_x!}(j_{V_x}^* M \otimes (x/V)^*N')\) est exact, et par suite (IV 12.11), il suffit de montrer
+que le foncteur \(N' \longmapsto M \otimes_{A'} j_{V_x!}(x/V)^*N'\) est exact. Mais il résulte de la définition de
+l'image inverse d'un topos induit (IV 5.10.2) que \(j_{V_x!}(x/V)^*N'\) est égal à \(x^* j_{V!}N'\) et comme le
+foncteur \(j_{V!}\) est exact (IV 11.3.1), le foncteur \(N' \longmapsto M \otimes_{A'} x^* j_{V!}N'\) est exact par
+hypothèse. Pour tout \(A'\)-module \(Q\), on a un isomorphisme fonctoriel (1.5) :
+\[
+Q \overset{\sim}{\longrightarrow} \varinjlim_{\mathrm{vois}(x)^\circ} x_V^* x_{V*}Q .
+\]
+D'après ce qui précède, le foncteur \(Q \longmapsto M \otimes_{A'} Q\) est limite inductive filtrante de foncteurs
+exacts à gauche. Il est donc exact à gauche et par suite \(M\) est plat.</p>
+<div class="thm thm-plain corollary" id="V.1.7.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.7.1</span></div>
+  <div class="thm-body"><p>Soient \(u : (E', A') \to (E, A)\) un morphisme de topos annelés, \(M\)
+un \(A\)-Module plat. Alors \(u^*M\) est un \(A'\)-Module plat.</p></div>
+</div>
+<p>Résulte du critère donné dans 1.7 et de la formule (IV 13.4.5).</p>
+<div class="thm thm-plain corollary" id="V.1.7.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">1.7.2</span></div>
+  <div class="thm-body">
+  <p>Soit \(u : (E', A') \to (E, A)\) un morphisme de topos annelés. Les conditions
+suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>le \(u^{-1}(A)\)-Module à droite (resp. à gauche) \(A'\) est plat.</p></li>
+  <li><span class="item-label">ii)</span> <p>le foncteur \(u^*\) de la catégorie des \(A\)-Modules à gauche (resp. à droite)
+dans la catégorie des \(A'\)-Module à gauche (resp. à droite) est exact.</p></li>
+  </ol>
+  </div>
+</div>
+<p>L'équivalence résulte de 1.7 et de la définition de \(u^*\) (IV 13.2.1).</p>
+<div class="thm thm-remark definition" id="V.1.8">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.8</span></div>
+  <div class="thm-body"><p>Un morphisme de topos annelé qui possède les propriétés équivalentes de
+1.7.2 est appelé un <u>morphisme de topos plat à gauche</u> (resp. à droite).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="V.1.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.9</span></div>
+  <div class="thm-body">
+  <p>Soient \(\mathcal{U} \subset \mathcal{V}\) deux univers, \(C\) un \(\mathcal{U}\)-site,
+\(\widetilde{C}_{\mathcal{U}}\) et \(\widetilde{C}_{\mathcal{V}}\) les catégories des \(\mathcal{U}\) et \(\mathcal{V}\)-faisceaux
+d'ensembles respectivement, \(\varepsilon : \widetilde{C}_{\mathcal{U}} \to \widetilde{C}_{\mathcal{V}}\) le foncteur
+d'inclusion canonique, \(A\) un \(\mathcal{U}\)-faisceau d'anneaux sur \(C\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Le foncteur \(\varepsilon\) commute aux limites inductives et projectives
+\(\mathcal{U}\)-petites de Modules. Le foncteur \(\varepsilon\) est conservatif et pleinement fidèle sur les catégories
+de Modules.</p></li>
+  <li><span class="item-label">2)</span> <p>Pour tout objet \(H\) de \(\widetilde{C}_{\mathcal{U}}\), il existe un isomorphisme
+canonique \(\varepsilon(A_H) \simeq \varepsilon(A)_{\varepsilon(H)}\).</p></li>
+  <li><span class="item-label">3)</span> <p>Tout \(A\)-Module injectif à gauche ou à droite est transformé par \(\varepsilon\)
+en \(\varepsilon(A)\)-Module injectif.</p></li>
+  <li><span class="item-label">4)</span> <p>Tout \(A\)-Module plat à droite ou à gauche est transformé par \(\varepsilon\) en
+\(\varepsilon(A)\)-Module plat.</p></li>
+  <li><span class="item-label">5)</span> <p>Le foncteur \(\varepsilon\) commute à la formation du produit tensoriel et du
+faisceau des homomorphismes.</p></li>
+  </ol>
+  </div>
+</div>
+<p>La formation du faisceau associé ne dépend pas de l'univers (II 3.6). Il résulte alors de la
+construction des limites inductives et projectives dans les catégories de faisceaux (II 4.1 et 6.4) que le
+foncteur \(\varepsilon\) commute aux \(\mathcal{U}\)-petites limites projectives d'ensembles ou de Modules, d'où 1).
+Démontrons 2). En prenant une \(\mathcal{U}\)-petite sous-catégorie génératrice de \(\widetilde{C}_{\mathcal{U}}\), on peut
+se ramener au cas où \(C\) est \(\mathcal{U}\)-petite (III 4.1). Il résulte alors de (II 6.5) que le \(A\)-Module libre
+engendré par \(H\) s'obtient en formant le préfaisceau de \(A\)-modules libres engendré par \(H\), formation qui
+commute à l'agrandissement des univers, puis en formant le faisceau associé, opération qui elle aussi
+commute à l'agrandissement des univers (II 3.6). Pour démontrer 3) il suffit de montrer, en vertu de 0.5,
+que tout sous-\(\mathcal{V}\)-faisceau d'un \(\mathcal{U}\)-faisceau est un \(\mathcal{U}\)-faisceau ce qui est bien clair.
+Démontrons 4). Soit \(M\) un \(A\)-Module plat. Il suffit de montrer que pour tout \(\varepsilon(A)\)-Module injectif
+\(J\), le faisceau abélien \(\mathscr{H}om_{\varepsilon(A)}(\varepsilon(M), J)\) est injectif (1.2). En vertu de 0.5, \(J\) est
+sous-objet, donc facteur direct d'un objet du type \(\prod_\alpha \varepsilon(I_\alpha)\), où les \(I_\alpha\) sont
+injectifs. On peut donc supposer que \(J = \varepsilon(I)\) où \(I\) est un objet injectif. Si l'homomorphisme
+\(\varepsilon(\mathscr{H}om_A(M, I)) \longrightarrow \mathscr{H}om_{\varepsilon A}(\varepsilon M, \varepsilon(I))\) est un
+isomorphisme on en déduit que \(\mathscr{H}om_{\varepsilon(A)}(\varepsilon(M), \varepsilon(I))\) est injectif d'après 3).
+Il reste donc à démontrer 5). Le fait que la formation du produit tensoriel commute au foncteur
+\(\varepsilon\) résulte de IV 12.6 et du fait que la formation du faisceau associé commute à l'agrandissement de
+l'univers (II 3.6). Pour tout objet \(X\) de \(\widetilde{C}_{\mathcal{U}}\) et tout couple de \(A\)-Modules \(M\) et
+\(N\) de \(\widetilde{C}_{\mathcal{U}}\) on a donc
+\[
+\operatorname{Hom}_{\widetilde{C}_{\mathcal{V}}}(\varepsilon X, \mathscr{H}om_A(M, N)) \simeq
+\operatorname{Hom}_{\widetilde{C}_{\mathcal{U}}}(X, \mathscr{H}om_A(M, N)) \simeq
+\operatorname{Hom}_A(\mathbf{Z}_X \otimes_{\mathbf{Z}} M, N)
+\]
+en vertu de la pleine fidélité de \(\varepsilon\), puis
+\[
+\operatorname{Hom}_A(\mathbf{Z}_X \otimes_{\mathbf{Z}} M, N) \simeq
+\operatorname{Hom}_{\varepsilon A}(\varepsilon(\mathbf{Z}_X \otimes_{\mathbf{Z}} M), \varepsilon N) \simeq
+\operatorname{Hom}_{\varepsilon A}(\varepsilon\mathbf{Z}_X \otimes_{\mathbf{Z}} \varepsilon M, \varepsilon N)
+\]
+en vertu de la pleine fidélité de \(\varepsilon\) et de ce qui précède. Utilisant alors 2) et IV 12.14, on obtient
+en définitive un isomorphisme
+\[
+\operatorname{Hom}_{\widetilde{C}_{\mathcal{V}}}(\varepsilon X, \varepsilon\mathscr{H}om_A(M, N)) \simeq
+\operatorname{Hom}_{\widetilde{C}_{\mathcal{V}}}(\varepsilon X, \mathscr{H}om_{\varepsilon A}(\varepsilon M, \varepsilon N)) ;
+\]
+d'où l'isomorphisme annoncé.</p>
+<h3 id="V.1.10">1.10</h3>
+<p>Soient \(E\) un topos, \(\mathcal{U} = (U_i \to X)_{i \in I}\) une petite famille de morphismes
+de même but. Pour tout ensemble fini \(\Delta_n = [0, \dots, n]\), posons
+\[
+S_n(\mathcal{U}) = \coprod_{f : \Delta_n \to I} U_{f(1)} \times_X \dots \times_X U_{f(n)} ,
+\]
+la somme étant prise sur l'ensemble des applications de \(\Delta_n\) dans \(I\). Soient \(m\) et \(n\) deux entiers,
+\(g : \Delta_m \to \Delta_n\) une application. On définit un morphisme</p>
+<p>(1.10.1)
+\[
+s(g) : S_n(\mathcal{U}) \to S_m(\mathcal{U}) ,
+\]</p>
+<p>de la manière suivante : pour tout \(f : \Delta_n \to I\), la restriction de \(s(g)\) à
+\(U_{f(1)} \times_X \dots \times_X U_{f(n)}\) est le morphisme composé de l'inclusion canonique
+\[
+U_{f(g(1))} \times_X \dots \times_X U_{f(g(m))} \longrightarrow S_m(\mathcal{U}) ,
+\]
+et l'unique morphisme
+\[
+s_f(g) : U_{f(1)} \times_X \dots \times_X U_{f(n)} \longrightarrow U_{f(g(1))} \times_X \dots \times_X U_{f(g(m))}
+\]
+tel que pour tout \(i \in \Delta_m\)
+\[
+\operatorname{pr}_{f(g(i))} s_f(g) = \operatorname{pr}_{f(gi)}
+\]
+(\(\operatorname{pr}_\alpha\) désigne la \(\alpha\)-ème projection). On obtient ainsi un foncteur contravariant
+\(\Delta_n \longmapsto S_n\) de la catégorie des ensembles finis dans \(E\) ; autrement dit un complexe
+semi-simplicial \(S_\bullet(\mathcal{U})\) d'objets de \(E\). Notons que ce complexe est canoniquement augmenté
+vers \(X\). Tout foncteur de \(E\) dans une catégorie \(C\) transforme \(S_\bullet(\mathcal{U})\) en un objet simplicial
+de \(C\). En particulier si \(A\) est un Anneau de \(E\), le foncteur "\(A\)-Module libre engendré" transforme
+\(S_\bullet(\mathcal{U})\) en un complexe simplicial de \(A\)-biModules augmenté vers \(A_X\) et noté
+\(A_\bullet(\mathcal{U})\). On a</p>
+<p>(1.10.2)
+\[
+A_n(\mathcal{U}) = \bigoplus_{f : \Delta_n \to I} A_{U_{f(1)} \times_X \dots \times_X U_{f(n)}} .
+\]</p>
+<p>Ce complexe sera souvent noté</p>
+<p>(1.10.3)
+\[
+\xymatrix@C=3.5em{
+\dots
+  \ar@&lt;1ex&gt;[r]^{s_0} \ar[r]|{s_1} \ar@&lt;-1ex&gt;[r]_{s_2}
+&amp; \bigoplus_{i,j} A_{U_i \times_X U_j}
+  \ar@&lt;0.6ex&gt;[r]^{s_0} \ar@&lt;-0.6ex&gt;[r]_{s_1}
+&amp; \bigoplus_i A_{U_i}
+  \ar[r]
+&amp; A_X
+}
+\]</p>
+<p>où les flèches de 1.10.3 (sauf la dernière qui est l'augmentation) représentent les opérateurs faces du
+complexe simplicial \(A_\bullet(\mathcal{U})\), c'est-à-dire les morphismes correspondants aux applications
+injectives croissantes de \(\Delta_n\) dans \(\Delta_{n+1}\) (\(s_i\) évite l'entier \(i\)). Au complexe
+\(A_\bullet(\mathcal{U})\), on associe un complexe différentiel augmenté vers \(A_X\) :</p>
+<p>(1.10.4)
+\[
+\xymatrix@C=3em{
+\dots \ar[r]^-{d}
+&amp; \bigoplus_{i,j} A_{U_i \times_X U_j} \ar[r]^-{d}
+&amp; \bigoplus_i A_{U_i} \ar[r]
+&amp; A_X
+}
+\]</p>
+<p>en posant</p>
+<p>(1.10.5)
+\[
+d = \sum (-1)^i s_i .
+\]</p>
+<div class="thm thm-plain proposition" id="V.1.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.11</span></div>
+  <div class="thm-body"><p>Lorsque la famille \(\mathcal{U} = (U_i \to X)_{i \in I}\) est épimorphique, le
+complexe différentiel 1.10.4 est acyclique et fournit une résolution de \(A_X\).</p></div>
+</div>
+<p>Notons \(\underline{\mathbf{Z}}\) le faisceau constant de valeurs \(\mathbf{Z}\). Par définition du foncteur
+"\(A\)-Module libre engendré", on a, pour tout objet \(H\) de \(E\),
+\[
+A_H \simeq \underline{\mathbf{Z}}_H \otimes_{\underline{\mathbf{Z}}} A ,
+\]
+d'où
+\[
+A_\bullet(\mathcal{U}) \simeq \underline{\mathbf{Z}}_\bullet(\mathcal{U}) \otimes_{\underline{\mathbf{Z}}} A .
+\]
+Comme les composantes de \(\underline{\mathbf{Z}}_\bullet(\mathcal{U})\) sont des \(\underline{\mathbf{Z}}\)-Module plats
+((1.3.1)), il suffit de montrer la proposition lorsque \(A = \underline{\mathbf{Z}}\).</p>
+<p>Supposons tout d'abord que \(E\) soit le topos des ensembles. Alors le complexe augmenté
+\(S_\bullet(\mathcal{U})\) est somme directe de complexes augmentés du type
+\[
+\xymatrix@C=3em{
+\dots \ar@&lt;1.5ex&gt;[r] \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] \ar@&lt;-1.5ex&gt;[r]
+&amp; S \times S \times S \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r]
+&amp; S \times S \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r]
+&amp; S \ar[r]
+&amp; \{e\}
+}
+\]
+(\(\{e\}\) ensemble à un élément). Chacun de ces complexes augmentés est homotopiquement trivial. Donc
+\(S_\bullet(\mathcal{U})\) est un complexe augmenté homotopiquement trivial et par suite son homologie est
+triviale d'où la proposition dans ce cas.</p>
+<p>Soit maintenant \(p : \mathrm{Ens} \to E\) un point de \(E\). Comme la formation du complexe
+\(\underline{\mathbf{Z}}_\bullet(\mathcal{U})\) commute aux foncteurs image inverse par les morphismes de topos,
+\(p^*(\underline{\mathbf{Z}}_\bullet(\mathcal{U})) \simeq \underline{\mathbf{Z}}_\bullet(p^*(\mathcal{U}))\) est une résolution
+de \(\underline{\mathbf{Z}}_{p^*X} \simeq p^*(\underline{\mathbf{Z}}_X)\) ; d'où la proposition lorsque \(E\) possède
+suffisamment de foncteurs fibres (IV 4.6). Ceci est le cas en particulier lorsque \(E\) est un topos de
+préfaisceaux \(\widehat{C}\) car pour tout objet \(X\) de \(C\), \(\Gamma(X, -)\) est un foncteur fibre. Dans le cas
+général, \(E\) est équivalent à un topos de faisceaux sur un petit site \(C\) (IV 1) et la famille épimorphique
+\(\mathcal{U} = (U_i \to X)_{i \in I}\) est image, par le foncteur "faisceau associé", d'une famille épimorphique
+\(\mathcal{U}' = (U'_i \to X')_{i \in I}\). Par suite \(\underline{\mathbf{Z}}_\bullet(\mathcal{U}) \simeq
+a\underline{\mathbf{Z}}_\bullet(\mathcal{U}')\) est une résolution de \(a\underline{\mathbf{Z}}_{X'} \simeq
+\underline{\mathbf{Z}}_X\).</p>
+<nav class="pager"><span><a href="V-0.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIII · Appendix I: Variations on Abhyankar&#x27;s lemma — SGA 1</title>
+<meta name="description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XIII, Appendix I: Variations on Abhyankar&#x27;s lemma. This appendix contains various variants of Abhyankar&#x27;s lemma.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga1/en/XIII-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga1/fr/XIII-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga1/en/XIII-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga1/fr/XIII-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIII · Appendix I: Variations on Abhyankar&#x27;s lemma — SGA 1">
+<meta property="og:description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XIII, Appendix I: Variations on Abhyankar&#x27;s lemma. This appendix contains various variants of Abhyankar&#x27;s lemma.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga1/en/XIII-5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIII · Appendix I: Variations on Abhyankar's lemma — SGA 1","url":"https://grothendiecksga.com/read/sga1/en/XIII-5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 1 — Étale Coverings and the Fundamental Group","url":"https://grothendiecksga.com/read/sga1/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga1/fr/XIII-5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 1</a> › Exposé XIII</nav>
+<main>
+<h2 id="XIII.5">5 Appendix I: Variations on Abhyankar's lemma</h2>
+<p>This appendix contains various variants of Abhyankar's lemma.</p>
+<div class="thm thm-plain proposition" id="XIII.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.1"></span> Let \(X=\operatorname{Spec} A\) be a regular local scheme,
+\(D=\sum_{1\leqslant i\leqslant r} \operatorname{div} f_i\) a normal crossings
+divisor, where the \(f_i\) are elements of the maximal
+ideal of \(A\) forming part of a regular system of
+parameters. Let \(n_i\), \(1\leqslant i\leqslant r\), be integers \(\geqslant 0\)
+and set</p>
+<div class="displaymath" id="disp-XIII-5-1">
+\[
+X'=X[T_1,\dots,T_r]/(T_1^{n_1}-f_1,\dots,T_r^{n_r}-f_r),
+\]
+</div>
+<p>\(U'=U\times_X X'\). Then \(X'\) is regular and \(U'\) is the
+complement in \(X'\) of the normal crossings divisor
+\(\sum_{1\leqslant i\leqslant r}\operatorname{div} T_i\). If the integers \(n_i\) are prime
+to the residue characteristic \(p\) of \(X\), \(U'\) is a
+connected étale covering of \(U\), tamely
+ramified relatively to \(D\) <span class="upshape">(<a class="ref" href="#XIII.2.3">3</a> c))</span>.</p></div>
+</div>
+<p>Indeed \(X'\) is the spectrum of a local ring \(A'\) whose maximal
+ideal is generated by \(T_1,\dots,T_r\).
+(One may assume \(r=\dim(A)\).)
+Since \(A'\) is finite and flat over \(A\), hence of dimension \(r\), \(A'\) is
+regular (EGA \(0_{\textup{IV}}\) 17.1.1) and the \(T_i\) form a regular
+system of parameters of \(A'\). Suppose the \(n_i\) prime
+to \(p\). Since all the \(f_i\) are invertible on \(U\), the fact that
+\(U'\) is étale over \(U\) follows from I <a class="ref" href="#I.7.4">4</a>. Moreover \(U'\)
+is tamely ramified relatively to \(D\); indeed let
+\(x_i\) be the generic point of \(V(f_i)\), \(\overline{R}\) the
+strict localization of \(R=\mathscr{O}_{X,x_i}\), \(\overline{K}\) the field of
+fractions of \(\overline{R}\). Then the \(\overline{K}\)-algebra which
+represents \(U'|\overline{K}\) is obtained from the field
+\(\overline{K}[T_i]/(T_i^{n_i}-f_i)\) by making an unramified
+extension; it is therefore tamely ramified over \(\overline{R}\).</p>
+<div class="thm thm-plain proposition" id="XIII.5.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2</span> <span class="thm-title">(Absolute Abhyankar lemma)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.2"></span>
+Let \(X\) be a regular local scheme,</p>
+<div class="displaymath" id="disp-XIII-5-2">
+\[
+D=\sum_{1\leqslant i\leqslant r} \operatorname{div} f_i
+\]
+</div>
+<p>a normal crossings divisor as in <a class="ref" href="#XIII.5.1">1</a>,
+\(Y=\operatorname{Supp} D\), \(U=X-Y\). Let \(V\) be an étale covering of \(U\)
+tamely ramified relatively to \(D\). If \(x_i\) is the
+generic point of the closed set \(V(f_i)\), \(\mathscr{O}_{X,x_i}\) is
+a discrete valuation ring with field of fractions \(K_i\), and
+one has \(V|K_i=\operatorname{Spec}(\prod_{j\in J_i}L_j)\), where the \(L_j\) are finite
+separable extensions of \(K_i\); let us denote by \(n_j\) the order of the
+inertia group of a Galois extension generated by \(L_j\)
+and by \(n_i\) the l.c.m. of the \(n_j\) as \(j\) ranges over \(J_i\). If one sets</p>
+<div class="displaymath" id="disp-XIII-5-3">
+\[
+X'=X[T_1,\dots,T_r]/(T_1^{n_1}-f_1,\dots,T_r^{n_r}-f_r),
+\]
+</div>
+<p>\(U'=U_{(X')}\), \(V'=V_{(X')}\), etc., the étale covering \(V'\)
+of \(U'\) extends uniquely, up to unique isomorphism,
+to an étale covering of \(X'\), and the \(n_i\) are
+prime to the residue characteristic \(p\) of \(X\).</p></div>
+</div>
+<p>The uniqueness follows from the fact that \(X'\) is normal
+(<a class="ref" href="#XIII.5.1">1</a>); indeed
+an étale covering of \(X'\) which extends \(V'\) is isomorphic to the
+normalization of \(X'\) in the fibre of \(V'\) at the generic point
+of \(X'\) (<a class="ref" href="#I.10.2">2</a>). If \(\overline{x}'\) is a geometric point
+of \(Y'\), one denotes by \(\overline{X}'\) the strict localization of \(X'\) at
+\(\overline{x}'\), \(\overline{V}'=V'_{(\overline{X}')}\), etc. By descent, taking into account
+uniqueness, it suffices to show that, for every geometric
+point \(\overline{x}'\) of \(Y'\), the étale covering
+\(\overline{V}'\) of \(\overline{U}'\) extends to \(\overline{X}'\). Given
+that an étale covering of an open set of the regular scheme \(X'\) which contains all the points \(x'\) such that one has \(\dim
+\mathscr{O}_{X',x'}\leqslant 1\) extends to the whole of \(X\)
+(SGA 2 XIV 1.11), one may even restrict to the points \(\overline{x}'\) which
+project onto a maximal point of \(Y'\). Now, at such a point
+\(\overline{x}'\), the fact that \(\overline{V}'\) extends to an étale
+covering of \(\overline{X}'\) follows from <a class="ref" href="#X.3.6">6</a>.</p>
+<p>Let us show that the \(n_i\) are prime to \(p\). Indeed, if this were
+not the case, one would have for instance \(p|n_1\). Up to
+replacing \(X\) by</p>
+<div class="displaymath" id="disp-XIII-5-4">
+\[
+X[T_1,\dots,T_r]/(T_1^{n_1/p}-f_1,T_2^{n_2}-f_2,\dots,T_r^{n_r}-f_r),
+\]
+</div>
+<p>one reduces to the case where one has \(X'=X[T_1]/(T_1^p-f_1)\). It suffices
+to show that \(V\) extends to an étale covering of \(X\),
+for one will then have \(n_1=1\) contrary to the hypothesis. For this one may
+suppose that \(X\) is strictly local. Let \(Z\) be the
+closed subscheme of \(X\) with equation \(p=0\) and \(Z_1=Z\cap
+X_{f_1}\); \(Z_1\) is a non-empty open set of \(Z\). By what
+precedes, the étale covering \(V'\) of \(U'\) extends
+to an étale covering \(W'\) of \(X'\). Let \(W''_1\) and \(W''_2\)
+be the inverse images of \(W'\) by the two projections \(X''=X'\times_X
+X'\rightrightarrows X'\), and let us show that the descent isomorphism
+\(u\colon W''_1|U''\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} W''_2|U''\) extends to an \(X''\)-morphism
+\(W''_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} W''_2\) which will necessarily be a descent datum
+on \(W'\) relatively to \(X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\). Let \(Z''\)
+(resp. \(Z''_1\)) be the inverse image of \(Z\) (resp. \(Z_1\)) in \(X''\). Since
+the morphism \(Z''\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\) is radicial, there exists an isomorphism
+\(v\colon W''_1|Z''\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} W''_2|Z''\) which extends the isomorphism
+\(u|Z''_1\). But, since \(X\) is Henselian, one has a bijection</p>
+<div class="displaymath" id="disp-XIII-5-5">
+\[
+\operatorname{Hom}_{X''}(W''_1,W''_2)\simeq\operatorname{Hom}_{Z''}(W''_1|Z'',W_2''|Z''),
+\]
+</div>
+<p>whence a morphism \(w\colon W''_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} W''_2\) lifting \(v\). The
+subscheme, both open
+and closed, of \(X''\) above which \(u\) and \(w\) coincide
+contains \(Z''_1\), hence equal to \(X''\), whence the fact that \(V\)
+extends to \(X\).</p>
+<h3 id="XIII.5.3.0">3.0 </h3>
+<p>Let us resume the hypotheses and notations
+of <a class="ref" href="#XIII.5.2">2</a>, supposing moreover
+\(X\)
+strictly local. Then
+it follows from loc. cit. that every connected étale covering
+of \(U\) tamely ramified relatively to \(D\) is
+a quotient of a tamely ramified covering of the
+form</p>
+<div class="displaymath" id="disp-XIII-5-6">
+\[
+U'=U[T_1,\dots,T_r]/(T_1^{n_1}-f_1,\dots,T_r^{n_r}-f_r),
+\]
+</div>
+<p>where the \(n_i\) are integers prime to \(p\). Let
+\(\boldsymbol{\mu}_n\) be the group of \(n\)-th roots of unity of
+\(U\). The group of \(U\)-automorphisms of \(U'\) is none other than the
+group \(\boldsymbol{\mu}_{n_1}\times\dots\times\boldsymbol{\mu}_{n_r}\), an
+\(n_i\)-th root of unity \(\xi_i\) operating on \(U'\) by
+transforming \(T_i\) into \(\xi_i T_i\). One thus has the following statement:</p>
+<div class="thm thm-plain corollaire" id="XIII.5.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.3"></span> Let \(X\) be a strictly local regular scheme
+of residue characteristic \(p\geqslant 0\), \(D=\sum_{1\leqslant i\leqslant
+n} \operatorname{div} f_i\) a normal crossings divisor on \(X\),
+\(U=X-\operatorname{Supp} D\). Set</p>
+<div class="displaymath" id="disp-XIII-5-7">
+\[
+\widetilde{U}=\varprojlim_{(n_i)}
+U[T_1,\dots,T_r]/(T_1^{n_1}-f_1,\dots,T_r^{n_r}-f_r),
+\]
+</div>
+<p>the inverse limit being taken along the filtered ordered set
+(for the divisibility relation) of the families of integers
+\(n_i&gt;0\), prime to \(p\). Then \(\widetilde{U}\) is a universal
+tamely ramified covering of \(U\). Consequently the tamely
+ramified fundamental group of \(U\) is</p>
+<div class="displaymath" id="disp-XIII-5-8">
+\[
+\pi_1^{\mathrm{t}}(U)\simeq \prod_{\ell\neq p} \mathbf{Z}_\ell [1]^r
+\qquad \text{(canonical isomorphism)}
+\]
+</div>
+<p>where one has set
+\(\mathbf{Z}_\ell[1]=\varprojlim_{n&gt;0}\boldsymbol{\mu}_{\ell^n}\). The group
+\(\pi_1^{\mathrm{t}}(U)\) is non-canonically isomorphic to \(\prod_{\ell\neq p}
+\mathbf{Z}_\ell^r\).
+<span class="label-anchor" id="indnot:mm"></span></p></div>
+</div>
+<div class="thm thm-plain proposition" id="XIII.5.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.4"></span> Let \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) be a morphism of
+schemes, \(D=\sum_{1\leqslant i\leqslant r} \operatorname{div} f_i\) a normal
+crossings divisor relatively to \(S\) (<a class="ref" href="#XIII.2.1">1</a>), where,
+for each point \(x\) of \(Y=\operatorname{Supp} D\), if \(I(x)\subset[1,r]\) is
+the set of the \(i\) such that one has \(f_i(x)=0\), the subscheme
+\(V((f_i)_{i\in I(x)})\) is smooth over \(S\) of codimension
+\(\operatorname{card} I(x)\)
+in \(X\). Let \(U=X-Y\). Let \(x\) be a point of
+\(Y\), \(X_1=\operatorname{Spec}\mathscr{O}_{X,x}\), \(U_1=U\times_X X_1\), \(n_i\), \(i\in I(x)\)
+integers and</p>
+<div class="displaymath" id="disp-XIII-5-9">
+\[
+X'=X[T_i]_{i\in I(x)}/(T_i^{n_i}-f_i).
+\]
+</div>
+<p>Then, if \(x'\) is the point of \(X'\) above \(x\), \(X'\) is smooth
+over \(S\) at \(x'\). If the integers \(n_i\) are prime to the
+characteristic \(p\) of \(\mathit{k}(x)\), \(U'_1=U_1\times_X X'\) is a
+connected étale covering of \(U_1\) tamely
+ramified over \(X_1\) relatively to \(S_1\) (<a class="ref" href="#XIII.2.1.1">1.1</a>).</p></div>
+</div>
+<p>If \(s=f(x)\), the geometric fibre \(X'_{\overline{s}}\) is
+regular at the point \(x'\) (<a class="ref" href="#XIII.5.1">1</a>); since \(X'\) is flat
+over \(S\) in a neighbourhood of \(Y\), this proves that \(X'\) is smooth over \(S\) at
+\(x'\) (EGA IV 12.1.6). If the integers \(n_i\) are prime to \(p\),
+\(U'_1\) is an étale covering of \(U_1\) (<a class="ref" href="#I.7.4">4</a>); it is
+tamely ramified over \(X_1\) relatively to \(S\) because
+this is so on the geometric fibres at each point of \(S\)
+(<a class="ref" href="#XIII.5.1">1</a>). Finally the fact that \(U'_1\) is connected follows from
+(SGA 4 XVI 3.2).</p>
+<div class="thm thm-plain proposition" id="XIII.5.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5</span> <span class="thm-title">(Relative Abhyankar Lemma)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.5"></span>
+Let \(X\) be an \(S\)-scheme, \(D\) a
+normal crossings divisor relatively to \(S\), as
+in (<a class="ref" href="#XIII.5.4">4</a>). Let \(Y=X-\operatorname{Supp} D\),
+\(U=X- Y\), let \(x\) be a point of \(Y\), \(X_{1}\) the strict
+localization of \(X\) at a geometric point above \(x\),
+\(U_{1}=U\times_{X}X_{1}\), \(V_{1}\) an étale covering of
+\(U_{1}\). We suppose that, for every maximal point \(s\) of \(S\),
+\(V_{1\overline{s}}\) is tamely ramified over \(X_{1\overline{s}}\) relatively to \(\overline{s}\). Then one can
+find integers \(n_{i}\) prime to the characteristic \(p\)
+of \(\mathit{k}(x)\), with \(i\in I(x)\), such that, if one sets</p>
+<div class="displaymath" id="disp-XIII-5-10">
+\[
+X'_{1}=X_{1}[T_{i}]_{i\in I(x)}\big/ (T_{i}^{n_{i}}-f_{i}) ,
+\]
+</div>
+<p>\(U'_{1}=U_{1}\times_{X_{1}}X'_{1}\), etc., the étale covering
+\(V'_{1}\) of \(U'_{1}\) extends in a unique way up to
+unique isomorphism to an étale covering of
+\(X'_{1}\). In particular
+\(V_{1}\) is tamely ramified over \(X_{1}\) relatively
+to \(S\).</p></div>
+</div>
+<p>One may suppose \(S\) local Noetherian with closed point \(f(x)\).
+For each maximal point \(s\) of \(S\) and for each \(i\in I(x)\), let
+\(x_{i}\) be the generic point of the closed set \(V(f_{i})\) of the fibre
+\(X_{1\overline{s}}\). The local ring \((\mathscr{O}_{X_{1},x_{i}})_{\mathrm{r\acute{e}d}}\)
+is a discrete valuation ring with field of fractions \(K_{i}\)
+and one has
+\(V_{1}|K_{i}=\operatorname{Spec}(\prod_{j\in I(x_{i})}L_{j})\),
+where \(L_{j}\) is a finite separable extension of \(K\); one denotes by
+\(n_{j}\) the order of the inertia group of a Galois extension
+generated by \(L_{j}\) and by \(n_{i}\) the l.c.m. of the \(n_{j}\) when
+\(s\) runs through the maximal points of \(S\) and
+\(j\in I(x_{i})\).</p>
+<p>The \(n_{i}\) being thus chosen, we are going to show that \(V'_{1}\)
+extends in a unique way to an étale covering of
+\(X'_{1}\). The uniqueness follows from the fact that, \(X'\) being smooth
+over \(S\) at the points of \(Y\), one has \(\operatorname{prof}\mathrm{\acute{e}t}_{Y'_{1}}(X'_{1})\geqslant 2\)
+(SGA 4 XVI 3.2 or SGA 2 XIV 1.19). Let \(x'_{1}\) be a point of
+\(Y'_{1}\), \(\overline{x}'_{1}\) a geometric point above
+\(x'_{1}\), and let us denote by \(\overline{X'_{1}}\) the strict localization of
+\(X'_{1}\) at \(\overline{x}'_{1}\),
+\(\overline{U'_{1}}=U'_{1(\overline{X'_{1}})}\), etc. By descent,
+taking account of the uniqueness, it suffices to show that
+\(\overline{V}'_{1}\) extends to \(\overline{X'_{1}}\). Moreover one
+may restrict oneself to taking for \(x'_{1}\) the maximal points of
+\(Y'_{1}\); indeed one will then have an extension of \(V'_{1}\) over an
+open set \(W'_{1}\) of \(X'_{1}\) containing the maximal points of \(Y'_{1}\);
+now, if \(Z'_{1}=X'_{1}- W'_{1}\), one has
+\(\operatorname{codim}(Z'_{1s},X'_{1s})\geqslant 2\) if \(s\) is a maximal point of
+\(S\) and \(\operatorname{codim}(Z'_{1s},X'_{1s})\geqslant 1\), \(\operatorname{prof}\mathrm{\acute{e}t}_{s}(S)\geqslant
+1\) if \(s\) is a point of \(S\) which is not maximal; the fact that
+\(V'_{1}\) extends to the whole of \(X'_{1}\) then follows
+from (SGA 2 XIV 1.20). But, at a geometric point
+\(\overline{x}'_{1}\) above a maximal point of \(Y'_{1}\),
+\(X'_{1\mathrm{r\acute{e}d}}\) is the spectrum of a discrete valuation ring, and
+the fact that \(\overline{V'_{1}}\) extends to \(\overline{X'_{1}}\)
+then follows from X <a class="ref" href="#X.3.6">6</a>.</p>
+<p>Let us show that the \(n_{i}\) are prime to \(p\). Indeed, if this were
+not so, one would have an index \(i_{0}\in I(x)\) such that \(p\)
+divides \(n_{i_{0}}\). Up to replacing \(X\) by
+\(X_{1}[T_{i_{0}},T_{i}]_{i\in I(x)}\big/
+(T_{i}^{n_{i_{0}}/p}-f_{i_{0}},T_{i}^{n_{i}}-f_{i})\), one reduces
+to the case where \(X'_{1}=X_{1}[T]/T^{p}-f_{i_{0}}\). By what
+precedes the étale covering
+\(V'_{1}\) of \(U'_{1}\) extends to an étale
+covering \(E'_{1}\) of \(X'_{1}\). Let \(\eta\) be the closed point of
+\(S\); since the morphism \(X'_{1\eta}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{1\eta}\) is radicial,
+\(V_{1\eta}\) extends to an étale covering \(E_{1\eta}\) of
+\(X_{1\eta}\). One then deduces from this, as in <a class="ref" href="#XIII.5.2">2</a>, that
+\(E'_{1}\) is equipped with a descent datum relatively to the
+morphism \(X'_{1}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{1}\), which extends the natural descent datum
+that one has on \(E'_{1}|U'_{1}\). It follows that
+\(V_{1}\) extends to \(X_{1}\); but this entails that one has
+\(n_{i_{0}}=1\) contrary to the hypothesis \(n_{i_{0}}=p\).</p>
+<div class="thm thm-plain corollaire" id="XIII.5.6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.6"></span>
+Let \(X\) be an \(S\)-scheme, \(D=\sum_{1\leqslant i\leqslant
+r}\operatorname{div} f_{i}\) a normal crossings divisor relatively
+to \(S\), as in <a class="ref" href="#XIII.5.4">4</a>. Let \(\overline{x}\) be a
+geometric point of \(X\), \(\overline{X}\) the strict localization of
+\(X\) at \(\overline{x}\), \(\overline{Y}=Y_{(\overline{X})}\),
+\(\overline{U}=\overline{X}-\overline{Y}\) and</p>
+<div class="displaymath" id="disp-XIII-5-11">
+\[
+\widetilde{U}= \varprojlim_{(n_{i})}
+\overline{U}[T_{i}]_{i\in I(x)}\big/ (T_{i}^{n_{i}}-f_{i}) ,
+\]
+</div>
+<p>the inverse limit being taken over the filtered set of
+families of integers \(n_{i}&gt;0\), prime to the characteristic
+\(p\) of \(\mathit{k}(x)\). Then \(\widetilde{U}\) is a universal tamely ramified
+covering of \(\overline{U}\) relatively to \(S\). Consequently the tamely ramified fundamental group
+of \(\overline{U}\) is</p>
+<div class="displaymath" id="disp-XIII-5-12">
+\[
+\pi_{1}^{\mathrm{t}}(\overline{U})\simeq \prod_{\ell\neq
+p}\mathbf{Z}_{\ell}[1]^{I(x)} \qquad \textrm{(canonical isomorphism).}
+\]
+</div>
+<p>The group \(\pi_{1}^{\mathrm{t}}(\overline{U})\) is non-canonically isomorphic
+to \(\prod_{\ell\neq p}\mathbf{Z}_{\ell}^{I(x)}\).</p></div>
+</div>
+<div class="thm thm-remark subremarque" id="XIII.5.6.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.6.1"></span>
+Let \(X\) be an \(S\)-scheme, \(D=\sum_{1\leqslant i\leqslant
+r}\operatorname{div} f_{i}\) a normal crossings divisor relatively
+to \(S\), as in <a class="ref" href="#XIII.5.4">4</a>, \(U=X-\operatorname{Supp} D\).
+For every subset \(I\subset[1,r]\) let</p>
+<div class="displaymath" id="disp-XIII-5-13">
+\[
+X_{I}= \Big(\mathop{\textstyle\bigcap}\limits_{i\in I}V(f_{i})\Big) \cap \Big(\mathop{\textstyle\bigcap}\limits_{i\in\complement
+I}X_{f_{i}}\Big) .
+\]
+</div>
+<p>Let \(p\) be a prime or zero integer and let \(Z\) be a subset of
+\(X_{I}\) all of whose points are of characteristic \(p\). Let</p>
+<div class="displaymath" id="disp-XIII-5-14">
+\[
+\widetilde{U}_{I}= \varprojlim_{(n_{i})}
+U[T_{i}]_{i\in I}
+\big/ (T_{i}^{n_{i}}-f_{i}) ,
+\]
+</div>
+<p>where
+the inverse limit is taken over the filtered set of
+families of integers \(n_{i}&gt;0\), prime to \(p\). Then, for every
+geometric point \(\overline{x}\) of \(Z\), the inverse image of
+\(\widetilde{U}_{I}\) over \(\overline{U}\) is identified with the
+universal tamely ramified covering of \(\overline{U}\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XIII.5.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.5.7"></span>
+The notations are those of <a class="ref" href="#XIII.5.6">6</a>. Let \(\overline{S}\) be the
+strict localization of \(S\) at \(\overline{x}\),</p>
+<div class="displaymath" id="disp-XIII-5-15">
+\[
+\overline{g}\colon\overline{U}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S} \quad \text{and} \quad
+\widetilde{g}\colon\widetilde{U}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\widetilde{S}
+\]
+</div>
+<p>the canonical morphisms. Then the morphisms \(\overline{g}\) and
+\(\widetilde{g}\) are \(0\)-acyclic <span class="upshape">(SGA 4 XV 1.3)</span>. Let \(G\) be a constructible sheaf
+of groups on \(\overline{S}\), \(F=\overline{g}^*G\), \(P\)
+a torsor under \(F\). Then, in order that \(P\) be tamely
+ramified over \(\overline{X}\) relatively to \(\overline{S}\), it
+is necessary and sufficient that its inverse image \(\widetilde{P}\) over \(\widetilde{U}\) be trivial.</p></div>
+</div>
+<p>Indeed, for every scheme
+\(\overline{X'}=\overline{X}[T_{i}]_{i\in I(x)}\big/
+(T_{i}^{n_{i}}-f_{i})\), where the \(n_{i}\) are integers \(&gt;0\)
+prime to \(p\), the morphism
+\(\overline{f}'\colon\overline{X'}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S}\) is \(0\)-acyclic.
+The geometric fibres of \(\overline{f}'\) at the different
+points of \(\overline{S}\) are therefore connected and even
+irreducible. The same therefore holds for the geometric
+fibres of the morphisms
+\(\overline{g}'\colon\overline{U'}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S}\), which proves that
+the \(\overline{g}'\), and hence also \(\widetilde{g}\), are
+\(0\)-acyclic (SGA 4 XV 1.16).</p>
+<p>It is clear that a torsor \(P\) over \(\overline{U}\) with group \(F\), whose
+inverse image over \(\widetilde{U}\) is trivial, is
+tamely ramified over \(\overline{X}\) relatively to
+\(\overline{S}\). Let us show conversely that, if \(P\) is
+tamely ramified over \(\overline{X}\) relatively to
+\(\overline{S}\), its inverse image over \(\widetilde{U}\) is trivial.</p>
+<p>It follows from (SGA 4 IX 2.14 (ii)) that one can find a finite
+morphism \(n\colon S_{1}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S}\), a constant sheaf of groups
+\(C\) on \(S_{1}\), a monomorphism \(G\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} n_*C\).
+Let us consider the following commutative diagram formed of
+cartesian squares:</p>
+<div class="displaymath" id="disp-XIII-5-16">
+\[
+\xymatrix{{\widetilde{U}_{1}}\ar[r]\ar[d]_{r}&amp;{U_{1}}\ar[r]^{g_{1}}\ar[d]_{q}&amp;{S_{1}}\ar[d]_{n}\\{\widetilde{U}}\ar[r]&amp;{\overline{U}}\ar[r]^{\overline{g}}&amp;{\overline{S} \rlap{.}}\\ }
+\]
+</div>
+<p>Let
+\(C_{1}\) (resp. \(\widetilde{C}_{1}\)) be the inverse image of \(C\) on \(U_{1}\)
+(resp. on \(\widetilde{U}_{1}\)). We have a commutative diagram, in
+which \(i\) and \(j\) are isomorphisms (SGA 4 VIII 5.8):</p>
+<div class="equation" id="eq:XIII.5.7.*">
+\[
+\tag{*}
+\begin{array}{c}
+\xymatrix{{\mathrm{H}^{1}(\overline{U},q_*C_{1})}\ar[r]^{i}\ar[d]&amp;{\mathrm{H}^{1}(U_{1},C_{1})}\ar[d]\\{\mathrm{H}^{1}(\widetilde{U},r_*\widetilde{C}_{1})}\ar[r]^{j}&amp;{\mathrm{H}^{1}(\widetilde{U}_{1},\widetilde{C}_{1}) \rlap{.}}\\ }
+\end{array}
+\]
+</div>
+<p>Let \(Q\) be the torsor under \(q_*C_{1}\) deduced from \(P\) by
+extension of the structural group \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} q_*C_{1}\).
+By <a class="ref" href="#XIII.2.1.4">1.4</a>, \(Q\) is tamely ramified
+over \(\overline{X}\) relatively to \(\overline{S}\). To the torsor \(Q\)
+there corresponds, thanks to \(i\), a torsor \(Q_{1}\) under \(C_{1}\), and
+it is clear that \(Q_{1}\) is tamely ramified over \(X_{1}=\overline{X}\times_{\overline{S}}S_{1}\) relatively to \(S_{1}\). It therefore follows from <a class="ref" href="#XIII.5.6">6</a> that the inverse image
+\(\widetilde{Q}_{1}\) of \(Q_{1}\) on \(\widetilde{U}_{1}\) is trivial,
+and the diagram (<a class="eqref" href="#eq:XIII.5.7.*">*</a>) then shows that the inverse image
+\(\widetilde{Q}\) of \(Q\) on \(\widetilde{U}\) is trivial.</p>
+<p>Let us consider the following commutative diagram, whose second
+row is exact (SGA 4 XII 3.1):</p>
+<div class="equation" id="eq:XIII.5.7.**">
+\[
+\tag{**}
+\begin{array}{c}
+\xymatrix{{\mathrm{H}^{0}(\overline{S},n_*C/G)}\ar[r]\ar[d]_{k}&amp;{\mathrm{H}^{1}(\overline{S},G)\rlap{$~=~1$}}\ar[d]\\{\mathrm{H}^{0}(\widetilde{U},r_*\widetilde{C}_{1}/\widetilde{F})}\ar[r]&amp;{\mathrm{H}^{1}(\widetilde{U},\widetilde{F})}\ar[r]&amp;{\mathrm{H}^{1}(\widetilde{U},r_*\widetilde{C}_{1}) \rlap{.}}\\ }
+\end{array}
+\]
+</div>
+<p>Since the morphism \(\widetilde{U}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{S}\) is \(0\)-acyclic,
+\(k\) is an isomorphism. The fact that \(\widetilde{P}\) is trivial
+then follows from (<a class="eqref" href="#eq:XIII.5.7.**">**</a>).</p>
+<nav class="pager"><span><a href="XIII-4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XIII-6.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga1.html#XIII-5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga1.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

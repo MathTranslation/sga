@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 5. Fonctorialité des catégories de préfaisceaux — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé I, 5. Fonctorialité des catégories de préfaisceaux. Soient C, C&#x27;, D trois catégories et u : C \to C&#x27; un foncteur. On désignera par u^* le foncteur : u^* :…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 5. Fonctorialité des catégories de préfaisceaux — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé I, 5. Fonctorialité des catégories de préfaisceaux. Soient C, C&#x27;, D trois catégories et u : C \to C&#x27; un foncteur. On désignera par u^* le foncteur : u^* :…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/I-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 5. Fonctorialité des catégories de préfaisceaux — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/I-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.5">5. Fonctorialité des catégories de préfaisceaux</h2>
+<h3 id="I.5.0">5.0.</h3>
+<p>Soient \(C, C', D\) trois catégories et \(u : C \to C'\) un foncteur. On désignera
+par \(u^*\) le foncteur :
+\[
+u^* : \underline{\mathrm{Hom}}(C'^\circ,D) \to \underline{\mathrm{Hom}}(C^\circ,D), \qquad G \mapsto G \circ u,
+\]
+obtenu en composant avec le foncteur \(u\). Le foncteur \(u^*\) commute aux limites inductives
+et projectives.</p>
+<div class="thm thm-plain proposition" id="I.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.1</span></div>
+  <div class="thm-body"><p>Supposons que \(C\) soit petite, et que, dans \(D\), les \(\mathcal{U}\)-limites
+inductives (resp. projectives) soient représentables. Le foncteur \(u^*\) admet un adjoint à
+gauche \(u_!\) (resp. à droite \(u_*\)). On a donc un isomorphisme :
+\[
+\mathrm{Hom}_{\underline{\mathrm{Hom}}(C^\circ,D)}(F, u^*G) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C'^\circ,D)}(u_! F, G)
+\]
+\[
+(\text{resp. } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C^\circ,D)}(u^*G, F) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\underline{\mathrm{Hom}}(C'^\circ,D)}(G, u_* F) ) .
+\]</p></div>
+</div>
+<p>Preuve. Nous n'indiquerons que la démonstration de l'existence du foncteur adjoint à
+gauche. La partie resp. de la proposition s'en déduira alors formellement grâce aux
+isomorphismes :
+\[
+\underline{\mathrm{Hom}}(C^\circ,D) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}(C,D^\circ)^\circ \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}((C^\circ)^\circ, D^\circ)^\circ .
+\]</p>
+<p>Soit \(Y\) un objet de \(C'\). Désignons par \(I_u^Y\) la catégorie suivante : Les objets de
+\(I_u^Y\) sont les couples \((X,m)\) où \(X\) est un objet de \(C\) et \(m\) un morphisme \(Y \to u(X)\).
+Soient \((X,m)\) et \((X',m')\) deux objets de \(I_u^Y\). Un morphisme de \((X,m)\) dans \((X',m')\) est
+un morphisme \(\xi : X \to X'\) tel que \(m' = u(\xi)m\). La composition des morphismes se
+définit de la manière évidente.</p>
+<p>Soit \(f : Y \to Y'\) un morphisme de \(C'\). Le morphisme \(f\) définit par composition un
+foncteur \(I_u^f : I_u^Y \to I_u^{Y'}\).</p>
+<p>On a de plus un foncteur \(\mathrm{pr}_Y : I_u^Y \to C\) qui, à l'objet \((X,m)\) associe l'objet \(X\).
+Notons qu'alors le diagramme :
+\[
+\xymatrix{
+I_u^Y \ar[rr]^-{I_u^f} \ar[dr]_-{\mathrm{pr}_Y} &amp; &amp; I_u^{Y'} \ar[dl]^-{\mathrm{pr}_{Y'}} \\
+&amp; C &amp;
+} \tag{\(*\)}
+\]
+est commutatif.</p>
+<p>Soit maintenant \(F\) un préfaisceau sur \(C\) et posons :
+\[
+u_! F(Y) = \varinjlim_{I_u^Y} F\, \mathrm{pr}_Y(.) . \tag{5.1.1}
+\]
+La commutativité du diagramme (\(*\)) et la fonctorialité de la limite inductive font de \(u_! F\)
+un préfaisceau sur \(C'\). Montrons que le foncteur \(u_!\) est un adjoint à gauche du foncteur
+\(u^*\). Pour cela montrons que pour tout préfaisceau \(G\) sur \(C'\), il existe un isomorphisme
+fonctoriel \(\mathrm{Hom}(u_! F,G) \xrightarrow{\ \sim\ } \mathrm{Hom}(F,u^*G)\). Soit \(\xi \in \mathrm{Hom}(u_! F,G)\). Pour tout objet
+\(X\) de \(C\), on a donc un morphisme :
+\[
+\xi_X : u_! F(u(X)) \to G(u(X)) .
+\]</p>
+<p>Mais \((u(X), \mathrm{id}_{u(X)})\) est un objet de \(I_u^{u(X)}\), et par définition de la limite
+inductive, on a un morphisme canonique :
+\[
+F(X) \to u_! F(u(X)).
+\]
+On en déduit pour tout objet \(X\) de \(C\) un morphisme :
+\[
+\eta_X : F(X) \to G(u(X))
+\]
+qui est visiblement fonctoriel en \(X\). D'où un morphisme
+\[
+\eta : F \to u^*G .
+\]</p>
+<p>Réciproquement, soit \(\eta \in \mathrm{Hom}(F,u^*G)\). On en déduit, pour tout objet \(Y\) de \(C'\),
+un morphisme de foncteur :
+\[
+\eta_Y : F\,\mathrm{pr}_Y \to (u^*G)\,\mathrm{pr}_Y ,
+\]
+d'où, en composant avec le morphisme évident du foncteur \((u^*G)\,\mathrm{pr}_Y\) dans le foncteur
+constant \(G(Y)\), un morphisme :
+\[
+\xi_Y : u_! F(Y) \to G(Y)
+\]
+qui est fonctoriel en \(Y\). D'où un morphisme :
+\[
+\xi : u_! F \to G .
+\]</p>
+<p>Le lecteur vérifiera que les deux applications ainsi définies sont inverses l'une de
+l'autre, et achèvera ainsi la démonstration.</p>
+<div class="thm thm-plain proposition" id="I.5.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.2</span></div>
+  <div class="thm-body"><p>Supposons que dans \(D\), les \(\mathcal{U}\)-limites inductives soient
+représentables, les limites projectives finies soient représentables et que les \(\mathcal{U}\)-limites
+inductives filtrantes commutent aux limites projectives finies. Supposons de plus que dans
+\(C\) les limites projectives finies soient représentables et que le foncteur \(u\) soit exact à
+gauche (2.3.2). Alors les limites projectives finies sont représentables dans \(\underline{\mathrm{Hom}}(C^\circ,D)\)
+et dans \(\underline{\mathrm{Hom}}(C'^\circ,D)\), et le foncteur \(u_!\) est exact à gauche.</p></div>
+</div>
+<p>Preuve. La première assertion est triviale. Démontrons la seconde. D'après la
+démonstration de 5.1, pour tout préfaisceau \(F\) sur \(C\) et tout objet \(Y\) de \(C'\) on a :
+\[
+u_! F(Y) \xrightarrow{\ \sim\ } \varinjlim_{I_u^Y} F\,\mathrm{pr}_Y .
+\]
+Il suffit donc de montrer que la catégorie \((I_u^Y)^\circ\) vérifie les axiomes (PS 1) et (PS 2)
+(2.7) et que cette catégorie est connexe. La vérification est laissée au lecteur.</p>
+<h3 id="I.5.3">5.3.</h3>
+<p>En particularisant ces résultats au cas où \(D\) est la catégorie des \(\mathcal{U}\)-ensembles,
+on obtient une suite de trois foncteurs :
+\[
+u_! , \quad u^* , \quad u_* ,
+\]
+qui est une « suite de foncteurs adjoints » dans le sens que pour deux foncteurs consécutifs
+de la suite celui de droite est adjoint à droite de l'autre.</p>
+<p>Leurs propriétés essentielles sont résumées dans la :</p>
+<div class="thm thm-plain proposition" id="I.5.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.4</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) une petite catégorie, \(C'\) une \(\mathcal{U}\)-catégorie, et \(u : C \to C'\) un
+foncteur.</p>
+  <p>1) Le foncteur \(u^* : \widehat{C'} \to \widehat{C}\) commute aux limites inductives et projectives.</p>
+  <p>2) Le foncteur \(u_* : \widehat{C} \to \widehat{C'}\) commute aux limites projectives. Pour tout
+préfaisceau \(F\) sur \(C\) et tout objet \(Y\) de \(C'\), on a
+  \[
+  u_* F(Y) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\widehat{C}}(u^*(Y),F) .
+  \]</p>
+  <p>3) Le foncteur \(u_! : \widehat{C} \to \widehat{C'}\) commute aux limites inductives. Le foncteur \(u_!\)
+n'est défini qu'à isomorphisme près, mais on peut toujours le choisir tel que le diagramme
+  \[
+  \xymatrix{
+  C \ar[rr]^-{u} \ar[d]_-{h} &amp; &amp; C' \ar[d]^-{h'} \\
+  \widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+  }
+  \]
+  (\(h\) et \(h'\) sont les foncteurs d'inclusion canonique) soit commutatif. Pour tout préfaisceau
+\(F\) sur \(C\), on a :
+  \[
+  u_! F \xrightarrow{\ \sim\ } \varinjlim_{C/F} h'u .
+  \]</p>
+  <p>4) Si les limites projectives finies sont représentables dans \(C\) et si \(u\) est exact à
+gauche (2.3.2), le foncteur \(u_!\) est exact à gauche.</p>
+  </div>
+</div>
+<p>Preuve. L'assertion (1) est triviale. L'assertion (2) se déduit du fait que \(u_*\) est un
+foncteur adjoint à droite par (2.11) et (1.4). Il en est de même pour l'assertion (3) mais
+on applique en plus (3.4). Enfin l'assertion (4) n'est autre que 5.2 qu'on peut appliquer
+grâce à (2.7).</p>
+<div class="thm thm-plain proposition" id="I.5.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.5</span></div>
+  <div class="thm-body"><p>Soient \(C\) et \(C'\) deux petites catégories et \(C \underset{u}{\overset{v}{\rightleftarrows}} C'\) un couple
+de foncteurs, où \(v\) est adjoint à gauche de \(u\). Il existe alors des isomorphismes,
+compatibles avec les isomorphismes d'adjonction :
+\[
+v^* \xrightarrow{\ \sim\ } u_!
+\]
+\[
+v_* \xrightarrow{\ \sim\ } u^* .
+\]</p></div>
+</div>
+<p>Preuve. Il suffit d'exhiber un isomorphisme \(v^* \xrightarrow{\ \sim\ } u_!\) ; l'autre isomorphisme
+s'en déduira par adjonction. Soient \(F\) un préfaisceau sur \(C\) et \(Y\) un objet de \(C'\). On a
+alors :
+\[
+v^* F(Y) \xrightarrow{\ \sim\ } \mathrm{Hom}(v(Y),F) .
+\]
+Puis en utilisant (3.4) :
+\[
+\mathrm{Hom}(v(Y),F) \xrightarrow{\ \sim\ } \varprojlim_{C/F} \mathrm{Hom}(v(Y),.) .
+\]
+Mais \(v\) est adjoint à gauche de \(u\) et par suite :
+\[
+\varprojlim_{C/F} \mathrm{Hom}(v(Y),.) \xrightarrow{\ \sim\ } \varprojlim_{C/F} \mathrm{Hom}(Y,u(\,.\,)) .
+\]
+Utilisant alors 5.4 3), il vient :
+\[
+\varprojlim_{C/F} \mathrm{Hom}(Y,u(\,.\,)) \xrightarrow{\ \sim\ } \mathrm{Hom}(Y,u_! F) \xrightarrow{\ \sim\ } u_! F(Y) .
+\]
+On a donc déterminé, pour tout objet \(Y\) de \(C'\), un isomorphisme \(v^* F(Y) \xrightarrow{\ \sim\ } u_! F(Y)\)
+qui est visiblement fonctoriel en \(Y\) et en \(F\), cqfd.</p>
+<div class="thm thm-plain corollaire" id="I.5.5.1">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5.5.1</span></div>
+  <div class="thm-body"><p>Soit \(u : C \to C'\) un foncteur qui admet un adjoint à gauche. Le
+foncteur \(u_! : \widehat{C} \to \widehat{C'}\) commute aux limites projectives (rappelons qu'il commute aux
+limites inductives par (1.4, 3)).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="I.5.5.2">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">5.5.2</span></div>
+  <div class="thm-body"><p>On trouve ainsi une « suite de <em>quatre</em> foncteurs adjoints »
+(cf. 5.3) :
+\[
+v_! , \quad v^* = u_! , \quad v_* = u^* , \quad u_* ,
+\]
+dont les trois premiers (resp. derniers) commutent donc aux \(\varinjlim\) (resp. \(\varprojlim\)).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.5.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.6</span></div>
+  <div class="thm-body">
+  <p>Les hypothèses sont celles de 5.4. Les conditions suivantes sont
+équivalentes :</p>
+  <p>i) Le foncteur \(u\) est pleinement fidèle.</p>
+  <p>ii) Le foncteur \(u_!\) est pleinement fidèle.</p>
+  <p>iii) Le morphisme d'adjonction \(\mathrm{id}_{\widehat{C}} \to u^*u_!\) est un isomorphisme.</p>
+  <p>iv) Le foncteur \(u_*\) est pleinement fidèle.</p>
+  <p>v) Le morphisme d'adjonction \(u^*u_* \to \mathrm{id}_{\widehat{C}}\) est un isomorphisme.</p>
+  </div>
+</div>
+<p>Preuve. Il est clair que ii) ⟺ iii) et iv) ⟺ v) (propriétés générales des foncteurs
+adjoints) et que (5.4 3)). Montrons que i) ⟹ iii). Les foncteurs \(\mathrm{id}_{\widehat{C}}\), \(u^*\) et \(u_!\)
+commutent aux limites inductives. D'après (3.4), il suffit donc de démontrer que
+\(H \to u^*u_! H\) est un isomorphisme lorsque \(H\) est représentable ce qui est évident.
+Montrons que iii) est équivalent à v). Pour tout objet \(H\) (resp. \(K\)) de \(\widehat{C}\) désignons par
+\(\Phi(H) : H \to u^*u_! H\) (resp. par \(\Psi(K) : u^*u_* \to K\)) le morphisme d'adjonction. On a
+alors un diagramme commutatif :
+\[
+\xymatrix{
+\mathrm{Hom}_{\widehat{C}}(H,u^*u_*K) \ar[rr]^-{\mathrm{Hom}(H,\Psi(K))} \ar@{-}[d]|-{\wr} &amp; &amp; \mathrm{Hom}_{\widehat{C}}(H,K) \\
+\mathrm{Hom}_{\widehat{C'}}(u_!H,u_*K) \ar@{-}[d]|-{\wr} &amp; &amp; \\
+\mathrm{Hom}_{\widehat{C}}(u^*u_!H,K) \ar[uurr]_-{\mathrm{Hom}(\Phi(H),K)} &amp; &amp;
+}
+\]
+Par suite \(\Phi(H)\) est un isomorphisme pour tout \(H\) si et seulement si \(\Psi(K)\) est un
+isomorphisme pour tout \(K\), cqfd.</p>
+<div class="thm thm-remark remarque" id="I.5.7">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">5.7</span></div>
+  <div class="thm-body">
+  <p>a) Les équivalences ii) ⟺ iii) ⟺ iv) ⟺ v) sont des résultats généraux sur
+les foncteurs adjoints.</p>
+  <p>b) La forme explicite de \(u_!\), resp. \(u_*\) donnée dans la démonstration de 1.4 montre
+aussitôt que, sous les hypothèses générales de 1.1, si \(u\) est pleinement fidèle, alors le
+morphisme d'adjonction \(\mathrm{id} \to u^*u_!\) (resp. \(u^*u_* \to \mathrm{id}\)) est un isomorphisme, i.e. que
+\(u_!\) (resp. \(u_*\)) est pleinement fidèle.</p>
+  </div>
+</div>
+<h3 id="I.5.8.0">5.8.0.</h3>
+<p>Soient \(\gamma\) une espèce de structure algébrique définie par limites projectives
+finies, \(\mathcal{U}\text{-}\gamma\text{-Ens}\) la catégorie des \(\gamma\)-objets de \(\mathcal{U}\)-Ens, \(\mathrm{esj} : \mathcal{U}\text{-}\gamma\text{-Ens} \to \mathcal{U}\text{-Ens}\)
+le foncteur ensemble sous-jacent (pour simplifier nous supposons que l'espèce de structure
+envisagée a un seul ensemble de base). Soit \(C\) une catégorie. La composition avec \(\mathrm{esj}\)
+fournit un foncteur noté
+\[
+\widehat{\mathrm{esj}} : \underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens}) \to \widehat{C}.
+\]
+Comme dans \(\widehat{C}\), les limites projectives se calculent argument par argument, le foncteur
+\(\widehat{\mathrm{esj}}\) se factorise en une équivalence.
+\[
+\underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens}) \xrightarrow{\ \approx\ } \widehat{C}_\gamma , \tag{5.8.1}
+\]
+où \(\widehat{C}_\gamma\) est la catégorie des \(\gamma\)-objets de \(\widehat{C}\), et un foncteur encore noté
+\[
+\widehat{\mathrm{esj}} : \widehat{C}_\gamma \to \widehat{C},
+\]
+et appelé le foncteur « préfaisceau d'ensembles sous-jacent ».</p>
+<h3 id="I.5.8.2">5.8.2.</h3>
+<p>Supposons que le foncteur \(\mathrm{esj} : \mathcal{U}\text{-}\gamma\text{-Ens} \to \mathcal{U}\text{-Ens}\) admette un adjoint à
+gauche \(\mathrm{Lib} : \mathcal{U}\text{-Ens} \to \mathcal{U}\text{-}\gamma\text{-Ens}\)<sup class="footnote-ref"><a id="I-fn3ref" href="#I-fn3">∗</a></sup> (on peut montrer en fait que cette
+condition est toujours satisfaite). La composition avec \(\mathrm{Lib}\) fournit un foncteur
+\[
+\widehat{\mathrm{Lib}} : \widehat{C} \to \underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma\text{-Ens})
+\]
+et en composant avec l'équivalence (5.8.1), un foncteur encore noté
+\[
+\widehat{\mathrm{Lib}} : \widehat{C} \to \widehat{C}_\gamma ,
+\]
+et appelé le foncteur « préfaisceau de \(\gamma\)-objets libres engendré ». Le foncteur \(\widehat{\mathrm{Lib}}\) est
+adjoint à gauche au foncteur \(\widehat{\mathrm{esj}}\).</p>
+<div class="thm thm-plain proposition" id="I.5.8.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.8.3</span></div>
+  <div class="thm-body">
+  <p>Soient \(\gamma\) une espèce de structure algébrique définie par limites
+projectives finies telle que dans la catégorie des \(\gamma\)-objets de \(\mathcal{U}\)-Ens, les \(\mathcal{U}\)-limites
+inductives soient représentables<sup class="footnote-ref"><a id="I-fn4ref" href="#I-fn4">∗∗</a></sup>, \(C\) une catégorie appartenant à \(\mathcal{U}\), \(C'\)
+une \(\mathcal{U}\)-catégorie, \(u : C \to C'\) un foncteur. Désignons par \(\widehat{C}_\gamma\) (resp. \(\widehat{C'}_\gamma\)) la
+catégorie des \(\gamma\)-objets de \(\widehat{C}\) (resp. \(\widehat{C'}\)) et par \(u^{*\gamma}\) le foncteur sur les \(\gamma\)-objets
+déduit du foncteur \(u^*\). Il résulte de 5.1 et de l'équivalence 5.8.1 qu'il existe un foncteur
+adjoint à gauche (resp. à droite) au foncteur \(u^{*\gamma}\). Ce foncteur est noté \(u_{!\gamma}\) (resp.
+\(u_{*\gamma}\)).</p>
+  <p>1) Le foncteur \(u^{*\gamma}\) commute aux limites inductives et projectives. Le diagramme
+  \[
+  \xymatrix{
+  \widehat{C'}_\gamma \ar[rr]^-{u^{*\gamma}} \ar[d]_-{\widehat{\mathrm{esj}'}} &amp; &amp; \widehat{C}_\gamma \ar[d]^-{\widehat{\mathrm{esj}}} \\
+  \widehat{C'} \ar[rr]_-{u^*} &amp; &amp; \widehat{C}
+  } \tag{\(*\)}
+  \]
+  est commutatif (\(\widehat{\mathrm{esj}'}\) et \(\widehat{\mathrm{esj}}\) désignent les foncteurs « ensemble sous-jacent »).</p>
+  <p>2) Le foncteur \(u_{*\gamma}\) commute aux limites projectives. Le diagramme
+  \[
+  \xymatrix{
+  \widehat{C}_\gamma \ar[rr]^-{u_{*\gamma}} \ar[d]_-{\widehat{\mathrm{esj}}} &amp; &amp; \widehat{C'}_\gamma \ar[d]^-{\widehat{\mathrm{esj}'}} \\
+  \widehat{C} \ar[rr]_-{u_*} &amp; &amp; \widehat{C'}
+  } \tag{\(**\)}
+  \]
+  est commutatif à isomorphisme près.</p>
+  <p>3) Le foncteur \(u_{!\gamma}\) commute aux limites inductives. Supposons que \(\widehat{\mathrm{esj}}\) (resp.
+\(\widehat{\mathrm{esj}'}\)) admette un adjoint à gauche \(\widehat{\mathrm{Lib}}\) (resp. \(\widehat{\mathrm{Lib}'}\)) (5.8.2). Le diagramme
+  \[
+  \xymatrix{
+  \widehat{C} \ar[rr]^-{u_!} \ar[d]_-{\widehat{\mathrm{Lib}}} &amp; &amp; \widehat{C'} \ar[d]^-{\widehat{\mathrm{Lib}'}} \\
+  \widehat{C}_\gamma \ar[rr]_-{u_{!\gamma}} &amp; &amp; \widehat{C'}_\gamma
+  } \tag{\(***\)}
+  \]
+  est commutatif à isomorphisme près.</p>
+  <p>Supposons que \(u_!\) commute aux limites projectives finies (5.4 4) et 5.6). Alors le
+diagramme
+  \[
+  \xymatrix{
+  \widehat{C}_\gamma \ar[rr]^-{u_{!\gamma}} \ar[d]_-{\widehat{\mathrm{esj}}} &amp; &amp; \widehat{C'}_\gamma \ar[d]^-{\widehat{\mathrm{esj}'}} \\
+  \widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+  } \tag{\(****\)}
+  \]
+  est commutatif à isomorphisme près, et \(u_{!\gamma}\) commute aux limites projectives finies.</p>
+  </div>
+</div>
+<p>Preuve. L'assertion (1) est évidente. L'assertion (2) aussi car \(u_*\) est un adjoint à
+droite et par suite (2.11) commute aux limites projectives et, en particulier, aux limites
+projectives finies ; d'où la commutativité du diagramme (\(**\)). La commutativité du
+diagramme (\(***\)) se déduit de l'unicité, à isomorphisme près du foncteur adjoint à gauche,
+et enfin la commutativité du diagramme (\(****\)) se déduit immédiatement du fait que \(u_!\)
+commute aux limites projectives finies.</p>
+<div class="thm thm-remark notation" id="I.5.9">
+  <div class="thm-head"><span class="thm-name">Notation</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body"><p>Par abus de notation, les foncteurs \(u^{*\gamma}\) et \(u_{*\gamma}\) seront souvent
+notés \(u^*\) et \(u_*\), ce qui ne risque pas d'apporter des confusions en vertu de la
+commutativité des diagrammes (\(*\)) et (\(**\)). En revanche, lorsque \(u_!\) ne commute pas aux
+limites projectives finies, le diagramme (\(****\)) n'est pas commutatif à isomorphisme près,
+et les notations \(u_!\) et \(u_{!\gamma}\) devront être employées pour éviter des confusions.</p></div>
+</div>
+<h3 id="I.5.10">5.10.</h3>
+<p>Soit \(C\) une petite catégorie. Pour tout objet \(X\) de \(\widehat{C}\), on désigne par \(C/X\)
+la catégorie des flèches de but \(X\) et de source un objet de \(C\). Le foncteur source définit
+un foncteur \(j_X : C/X \to C\). Soit \(m : Y \to X\) un morphisme de \(\widehat{C}\). La composition des
+morphismes définit un foncteur \(j_m : C/Y \to C/X\). Le diagramme :
+\[
+\xymatrix{
+C/Y \ar[rr]^-{j_m} \ar[dr]_-{j_Y} &amp; &amp; C/X \ar[dl]^-{j_X} \\
+&amp; C &amp;
+}
+\]
+est commutatif. Il résulte de 5.1 que pour tout objet \(F\) de \(\widehat{C/X}\) et tout objet \(Y\) de \(C\),
+on a :
+\[
+j_{X!} F(Y) = \coprod_{u\in\mathrm{Hom}_C(Y,X)} F(u) . \tag{5.10.1}
+\]</p>
+<p>La formule (5.10.1) permet de définir \(j_{X!}\) lorsque \(C\) est une \(\mathcal{U}\)-catégorie, et on
+vérifie que le foncteur \(j_{X!}\) ainsi défini est toujours adjoint à gauche au foncteur
+\(j_X^* : \widehat{C} \to \widehat{C/X}\) (5.0).</p>
+<div class="thm thm-plain proposition" id="I.5.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body">
+  <p>Soit \(C\) une \(\mathcal{U}\)-catégorie, \(X\) un préfaisceau sur \(C\).</p>
+  <p>1) Le foncteur
+  \[
+  j_{X!} : \widehat{C/X} \to \widehat{C}
+  \]
+  se factorise par la catégorie \(\widehat{C}/X\) :
+  \[
+  \widehat{C/X} \xrightarrow{\ e_X\ } \widehat{C}/X \to \widehat{C} .
+  \]
+  Le foncteur \(e_X\) est une équivalence de catégories.</p>
+  <p>2) Le foncteur \(e_X \circ j_X^* : \widehat{C} \to \widehat{C}/X\) est canoniquement isomorphe au foncteur
+\(H \mapsto (H\times X \xrightarrow{\mathrm{pr}_2} X)\).</p>
+  </div>
+</div>
+<p>Preuve. 1) Soit \(f\) l'objet final de \(\widehat{C/X}\). On a un isomorphisme canonique
+\(f \xrightarrow{\ \sim\ } \varinjlim_{Y\in\mathrm{ob}\,C/X} Y\) et par suite \(j_{X!}(f) = \varinjlim_{Y\in\mathrm{ob}\,C/X} j_X(Y)\) (5.4). Or
+\(j_{X!}(f) \xrightarrow{\ \sim\ } X\) ; d'où la factorisation. Pour montrer que \(e_X\) est une équivalence nous
+nous contenterons d'exhiber un foncteur quasi-inverse : A tout objet \(H \to X\) de \(\widehat{C}/X\)
+on associe le préfaisceau sur \(C/X\) :
+\[
+(Y \to X) \mapsto \mathrm{Hom}_{\widehat{C}/X}((Y \to X), (H \to X)) .
+\]</p>
+<p>2) Le foncteur \(e_X \circ j_X^*\) est adjoint à droite au foncteur d'oubli et par suite le
+foncteur \(e_X \circ j_X^*\) est canoniquement isomorphe au foncteur \(H \mapsto (H\times X \xrightarrow{\mathrm{pr}_2} X)\).</p>
+<h3 id="I.5.12">5.12.</h3>
+<p>Soit \(m : Y \to X\) un morphisme de \(\widehat{C}\). D'après (5.11), le morphisme \(m\) est
+canoniquement isomorphe à l'image par \(e_X\) d'un objet de \(\widehat{C/X}\) que nous noterons \([m]\).
+Le foncteur \(e_X\) définit, par restriction aux sous-catégories, une équivalence
+\[
+(C/X)/[m] \xrightarrow{\ e_m\ } C/Y .
+\]
+Le diagramme
+\[
+\xymatrix{
+(C/X)/[m] \ar[rr]^-{e_m} \ar[dr]_-{j_{[m]}} &amp; &amp; C/Y \ar[dl]^-{j_m} \\
+&amp; C/X &amp;
+}
+\]
+est commutatif à isomorphisme canonique près.</p>
+<h3 id="I.5.13">5.13.</h3>
+<p>Signalons un résultat qui nous sera utile dans Exp. VI. Soit \(u : C \to C'\) un
+foncteur entre petites catégories. Pour tout objet \(H\) de \(\widehat{C}\) désignons par
+\(u/H : C/H \to C'/u_! H\) le foncteur qui associe à tout morphisme \(m : X \to H\) le
+morphisme \(u_! X \xrightarrow{\ u_! m\ } u_! H\) (on sait (5.4) qu'on peut toujours poser \(u_! X = uX\)). Le
+diagramme ci-après est commutatif :
+\[
+\xymatrix{
+C/H \ar[rr]^-{u/H} \ar[d]_-{j_H} &amp; &amp; C'/u_! H \ar[d]^-{j_{u_! H}} \\
+C \ar[rr]_-{u} &amp; &amp; C'
+} \tag{5.13.1}
+\]
+On a donc un diagramme commutatif à isomorphisme près :
+\[
+\xymatrix{
+\widehat{C/H} \ar[rr]^-{(u/H)_!} \ar[d]_-{(j_H)_!} &amp; &amp; \widehat{C'/u_! H} \ar[d]^-{(j_{u_! H})_!} \\
+\widehat{C} \ar[rr]_-{u_!} &amp; &amp; \widehat{C'}
+} \tag{5.13.2}
+\]
+et comme \((u/H)_!\) transforme l'objet final de \(\widehat{C/H}\) en l'objet final de \(\widehat{C'/u_! H}\), le
+diagramme :
+\[
+\xymatrix{
+\widehat{C/H} \ar[rr]^-{(u/H)_!} \ar[d]_-{e_H} &amp; &amp; \widehat{C'/u_! H} \ar[d]^-{e_{u_! H}} \\
+\widehat{C}/H \ar[rr]_-{u_!/H} &amp; &amp; \widehat{C'}/u_! H
+} \tag{5.13.3}
+\]
+est commutatif à isomorphisme près (6.1).</p>
+<div class="thm thm-plain proposition" id="I.5.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.14</span></div>
+  <div class="thm-body">
+  <p>Soit \(u : C \to C'\) un foncteur entre petites catégories. On suppose que \(u\)
+possède la propriété suivante :</p>
+  <p>(PPF) Pour tout objet \(X\) de \(C\) le foncteur \(u/X : C/X \to C'/uX\) est pleinement
+fidèle.</p>
+  <p>Alors :</p>
+  <p>1) Soit \(f\) l'objet final de \(\widehat{C}\). Le foncteur \(u\) se factorise en
+  \[
+  C = C/f \xrightarrow{\ u/f\ } C'/u_! f \xrightarrow{\ \overline{j}_{u_! f}\ } C' .
+  \]
+  Le foncteur \(u/f\) est pleinement fidèle.</p>
+  <p>2) Le foncteur \(u_! : \widehat{C} \to \widehat{C'}\) se factorise en
+  \[
+  \widehat{C} = \widehat{C/f} \xrightarrow{\ (u/f)_!\ } \widehat{C'/u_! f} \xrightarrow{\ e_{u_! f}\ } \widehat{C'}/u_! f \to \widehat{C'} ,
+  \]
+  où le foncteur \((u/f)_!\) est pleinement fidèle, le foncteur \(e_{u_! f}\) une équivalence, et le
+foncteur \(\widehat{C'}/u_! f \to \widehat{C'}\) le foncteur d'oubli.</p>
+  <p>3) En particulier le foncteur \(u_!\) est fidèle et par suite le morphisme d'adjonction
+\(\mathrm{id} \xrightarrow{\ \Phi\ } u^*u_!\) est un monomorphisme. De plus, pour tout morphisme \(\alpha : H \to K\) de \(\widehat{C}\),
+le diagramme :
+  \[
+  \xymatrix{
+  H \ar@{^{(}-&gt;}[rr]^-{\Phi(H)} \ar[d]_-{\alpha} &amp; &amp; u^*u_! H \ar[d]^-{u^*u_!(\alpha)} \\
+  K \ar@{^{(}-&gt;}[rr]_-{\Phi(K)} &amp; &amp; u^*u_! K
+  }
+  \]
+  est cartésien.</p>
+  </div>
+</div>
+<p>Preuve. 1) La factorisation provient du diagramme (5.13.1). Le foncteur \(u\) est fidèle.
+Donc \(u/f\) est fidèle. Montrons qu'il est pleinement fidèle. Soient \(X\) et \(Y\) deux objets de
+\(C\), \(\mathrm{can}_X : uX \to u_! f\) (resp. \(\mathrm{can}_Y : uY \to u_! f\)) les morphismes canoniques et
+\[
+\xymatrix{
+uX \ar[rr]^-{m} \ar[dr]_-{\mathrm{can}_X} &amp; &amp; uY \ar[dl]^-{\mathrm{can}_Y} \\
+&amp; u_! f &amp;
+}
+\]
+un morphisme de \(C'/u_! f\). On a \(u_! f = \varinjlim_{Z\in\mathrm{ob}\,C} uZ\) et par suite (3.1) :
+\[
+\mathrm{Hom}_{\widehat{C'}}(uX, u_! f) = \varinjlim_{Z\in\mathrm{ob}\,C} \mathrm{Hom}_{C'}(uX, uZ) .
+\]
+Par définition de la limite inductive, dire que \(\mathrm{can}_Y\, m = \mathrm{can}_X\) équivaut à dire qu'il
+existe</p>
+<p>a) une suite finie d'objets de \(C\), \(X_i\), \(i \in [0,n]\), \(X_0 = X\), \(X_n = Y\),</p>
+<p>b) pour tout \(i\), un morphisme \(m_i : uX \to uX_i\) (\(m_0 = \mathrm{id}_{uX}\), \(m_n = m\)),</p>
+<p>c) pour tout couple \((i,i+1)\) un morphisme \(f_i : X_i \to X_{i+1}\) ou bien \(f_i : X_{i+1} \to X_i\),</p>
+<p>tels que les diagrammes
+\[
+\xymatrix{
+&amp; uX \ar[dl]_-{m_i} \ar[dr]^-{m_{i+1}} &amp; \\
+uX_i \ar[rr]_-{u(f_i)} &amp; &amp; uX_{i+1}
+}
+\qquad \text{ou bien} \qquad
+\xymatrix{
+&amp; uX \ar[dl]_-{m_i} \ar[dr]^-{m_{i+1}} &amp; \\
+uX_i &amp; &amp; uX_{i+1} \ar[ll]^-{u(f_i)}
+}
+\]
+soient commutatifs.</p>
+<p>On démontre alors immédiatement, par récurrence sur \(i\) et en utilisant la propriété
+(PPF), que \(m_i\) est de la forme \(u(p_i)\). En particulier \(m = u(p)\) et par suite \(u/f\) est
+pleinement fidèle.</p>
+<p>2) La factorisation est immédiate. Le foncteur \((u/f)_!\) est pleinement fidèle en vertu
+de 5.6. Les autres assertions résultent de 5.11.</p>
+<p>3) Le foncteur \(u_!\) est composé du foncteur d'oubli qui est fidèle, et de foncteurs
+pleinement fidèles. Il est par suite fidèle. Il en résulte, d'après les propriétés générales
+des foncteurs adjoints, que le morphisme d'adjonction \(\mathrm{id} \to u^*u_!\) est un monomorphisme.
+D'après 2) le foncteur \(u_!\) apparaît comme le composé d'un foncteur pleinement fidèle
+\(v : \widehat{C} \to \widehat{C'}/u_! f\) et du foncteur d'oubli. Le foncteur \(u^*\), adjoint à droite de \(u_!\), est
+donc le composé du foncteur « produit par \(u_! f\) », adjoint à droite du foncteur d'oubli, et
+d'un foncteur \(w\) adjoint à droite de \(v\). De plus, \(v\) étant pleinement fidèle, le morphisme
+d'adjonction \(\mathrm{id} \to wv\) est un isomorphisme. La dernière assertion en résulte aisément.</p>
+<section id="footnotes"><ol><li id="I-fn3"><p>(∗) Le foncteur Lib est le foncteur « \(\gamma\)-objets libre engendré ». Exemple : groupe libre, groupe commutatif libre, A-module libre, etc... . </p> <a class="backref" href="#I-fn3ref">↩</a></li><li id="I-fn4"><p>(∗∗) On peut montrer que cette condition est toujours satisfaite. </p> <a class="backref" href="#I-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="I-6.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

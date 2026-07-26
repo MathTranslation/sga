@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 9. Subtopoi and gluing of topoi — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 9. Subtopoi and gluing of topoi. Definition 9.1.1 a) A morphism of topoi f : F \to E is called an embedding if the functor f_* : F \to E is fully faithful (i.e. if the adjunction…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IV-9.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-9.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-9.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-9.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 9. Subtopoi and gluing of topoi — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 9. Subtopoi and gluing of topoi. Definition 9.1.1 a) A morphism of topoi f : F \to E is called an embedding if the functor f_* : F \to E is fully faithful (i.e. if the adjunction…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IV-9.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 9. Subtopoi and gluing of topoi — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IV-9.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IV-9.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.9">9. Subtopoi and gluing of topoi</h2>
+<h3 id="IV.9.1">9.1. Subtopoi and embedding of topoi</h3>
+<div class="thm thm-remark definition" id="IV.9.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.1.1</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>A morphism of topoi \(f : F \to E\) is called an <u>embedding</u> if the functor
+\(f_* : F \to E\) is fully faithful (i.e. if the adjunction morphism \(f^* f_* \to \mathrm{id}_F\) is an isomorphism).</p></li>
+  <li><span class="item-label">b)</span> <p>One calls a <u>subtopos</u> of a topos \(E\) a strictly full subcategory \(E'\)
+of \(E\) that is a topos and such that the inclusion functor \(\alpha : E' \to E\) is of the form \(i_*\), where \(i : E' \to E\) is
+a morphism of topoi (i.e. (3.1.1.) \(\alpha\) admits a left adjoint \(i^*\) that is left exact). The
+morphism \(i\) (which is determined up to unique isomorphism) is then called the <u>inclusion morphism</u> of the
+subtopos \(E'\) into \(E\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark remark" id="IV.9.1.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.1.2</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>It is clear that the inclusion morphism of a subtopos is an embedding, and
+that a subcategory \(E'\) of the topos \(E\) is a subtopos if and only if it is the essential image of a
+direct image functor \(f_*\) associated with a morphism of topoi \(g : F \to E\) that is an embedding.</p></li>
+  <li><span class="item-label">b)</span> <p>It follows at once from the definitions that a morphism of topoi \(f : F \to E\) is an
+embedding if and only if it is isomorphic to a composite morphism
+\[
+F \xrightarrow{\ g\ } E' \xrightarrow{\ i\ } E ,
+\]
+where \(g\) is an equivalence of topoi and \(i\) the inclusion morphism of a subtopos \(E'\) of \(E\). The latter is
+determined uniquely by the preceding conditions, as the essential image of \(f_*\), and the
+preceding factorization is also unique up to unique isomorphism. Of course, in practice it is appropriate to identify, by means of \(g\), \(F\) with the subtopos \(E'\) of \(E\) (compare IV 3.4.1).</p></li>
+  <li><span class="item-label">c)</span> <p>An equivalence of topoi (3.4.) \(u : E \approx E_1\) defines in an obvious way a
+bijection between the set of subtopoi of \(E\) and the set of subtopoi of \(E_1\). Indeed, \(u_*\) being an
+equivalence of categories, establishes a bijection between the set of strictly full subcategories of
+\(E\) and the set of strictly full subcategories of \(E_1\) (to \(E' \subset E\) corresponding the essential
+image \(E'_1\) of \(u_*|E'\)), and one verifies at once that \(E'\) is a subtopos of \(E\) if and only if \(E'_1\) is
+a subtopos of \(E_1\). One can therefore, for the study of subtopoi, reduce to the case where \(E\) is of the form \(\widetilde{C}\),
+where \(C\) is a small site. In this case, it follows from II 5.5 that a strictly full subcategory \(E'\) of \(E\) is
+a subtopos if and only if the inclusion functor \(\alpha : E' \to E\) admits a left adjoint that is left exact
+(this therefore already implies that \(E'\) is a topos), and that the set of these subtopoi is in
+bijective correspondence with the set of topologies \(T'\) on \(C\) that are finer than the given topology
+\(T\) of \(C\), by associating with every such \(T'\) the strictly full subcategory \((C, T')^{\sim}\) of \(\widetilde{C}\), consisting
+of the sheaves for the topology \(T'\). This shows at the same time, for <u>every</u> \(\mathcal{U}\)-topos \(E\): a subcategory
+strictly full \(E'\) of \(E\) is a subtopos if and only if the inclusion functor \(\alpha : E' \to E\) admits
+a left adjoint that is left exact; <u>the ordered set \(\mathscr{C}(E)\) of subtopoi of \(E\) is \(\mathcal{U}\)-small, and
+every subset of \(\mathscr{C}(E)\) admits a least upper bound and a greatest lower bound</u>.</p></li>
+  <li><span class="item-label">d)</span> <p>If \(E'\) and \(E''\) are two subtopoi of the topos \(E\), their intersection is a subtopos
+of \(E\). Indeed, since this intersection is strictly full, one reduces to the case where \(E\) is of the form
+\(\widetilde{C}\). With the notation of b), \(E'\) and \(E''\) then correspond to two topologies \(T'\), \(T''\) on \(C\) finer than
+\(T\), and it suffices to see that then \(E' \cap E''\) is the category of sheaves for the topology \(T'''\), the least upper
+bound of \(T'\) and \(T''\). Let us indicate the proof of this fact (which should have appeared as a corollary after
+II 4.4 or II 5.5!). Let \(E'''\) be the category of sheaves for \(T'''\), evidently contained in \(E'\) and \(E''\) hence
+in \(E' \cap E''\). Let, for every full subcategory \(D\) of \(E\), \(t(D)\) be the finest topology among those
+for which the elements of \(D\) are sheaves (II 2.2). The inclusions \(E''' \subset E' \cap E'' \subset E'\), \(E''\)
+evidently imply \(t(E'), t(E'') \le t(E' \cap E'') \le t(E''')\); on the other hand one has (II 4.4.1) \(t(E') = T'\),
+\(t(E'') = T''\), \(t(E''') = T'''\), so that the preceding inequalities and the definition of \(T'''\) as least upper
+bound imply that \(T''' = t(E' \cap E'')\), hence \(E' \cap E'' \subset E'''\), q.e.d. More generally, this
+argument shows that if \(T'\) is a topology that is the least upper bound of an arbitrary family of topologies \((T_i)\),
+the category \(E'\) of sheaves for \(T'\) is the intersection of the categories \(E_i\) of sheaves for the \(T_i\). One
+concludes in particular:</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="IV.9.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.1.3</span></div>
+  <div class="thm-body"><p>Let \(E\) be a topos. Then for every family of subtopoi \((E_i)_{i \in I}\) of \(E\),
+the intersection \(\bigcap_{i \in I} E_i\) is a subtopos of \(E\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IV.9.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.1.4</span></div>
+  <div class="thm-body"><p>Let \(i : E' \to E\) be an embedding of topoi, and \(F\) a topos. The functor
+\[
+(9.1.4.1) \qquad f \mapsto i \circ f : \underline{\mathrm{Homtop}}(F,E') \to \underline{\mathrm{Homtop}}(F,E)
+\]
+is fully faithful, and its essential image consists of the morphisms of topoi \(g : F \to E\) such that
+the essential image of \(g_*\) is contained in that of \(i_*\).</p></div>
+</div>
+<p>Consider indeed the obvious commutative diagram
+\[
+\xymatrix{
+\underline{\mathrm{Homtop}}(F,E') \ar[r] &amp; \underline{\mathrm{Homtop}}(F,E) \\
+\underline{\mathrm{Hom}}(F,E') \ar[u] \ar[r] &amp; \underline{\mathrm{Hom}}(F,E) \ar[u]
+}
+\]
+where the vertical arrows are the functors \(h \mapsto h_*\), which are fully faithful by definition of
+\(\underline{\mathrm{Homtop}}\) (IV 3.2.). On the other hand the second horizontal arrow \(G \mapsto i_* G\) is fully faithful, since
+\(i_*\) is, hence so is the first horizontal arrow. It remains to prove the characterization of the
+essential image of (9.1.4.1.). The necessity of the condition being evident by the formula \((if)_* = i_* f_*\),
+it remains to prove that if the essential image of \(g_*\) is contained in that of \(i_*\), i.e. if one can write
+\(g_* = f_* i_*\), with \(f_* : F \to E'\) a functor, then \(g\) is in the essential image of (9.1.4.1.). It amounts to
+the same to say that \(f_*\) admits a left adjoint that is right exact. Now it is clear that \(f_*\) admits \(g_* i_*\)
+as left adjoint, and this functor is left exact, being a composite of the left exact functors
+\(g_*\) and \(i_*\), q.e.d.</p>
+<p>For a converse of 9.1.4, cf. exercise 9.1.6.</p>
+<p>Taking for \(F\) the punctual topos (IV 2.2), one deduces in particular from 9.1.5.:</p>
+<div class="thm thm-plain corollary" id="IV.9.1.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.1.5</span></div>
+  <div class="thm-body"><p>If \(f : E' \to E\) is an embedding morphism of topoi, the corresponding
+functor
+\[
+(9.1.5.1.) \qquad \underline{\mathrm{Point}}(f) : \underline{\mathrm{Point}}(E') \to \underline{\mathrm{Point}}(E)
+\]
+is fully faithful.</p></div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.6">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.6</span> (Embeddings of topoi and 2-monomorphisms)</div>
+  <div class="thm-body">
+  <p>Let \(i : E' \to E\) be a morphism of topoi.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>If \(F\) and \(G\) are two topoi over \(E'\), define (with the notation of
+5.14 a)) a canonical functor
+\[
+(9.1.6.1.) \qquad f \mapsto f \circ i : \underline{\mathrm{Homtop}}_{E'}(F, G) \to \underline{\mathrm{Homtop}}_E(F, G) .
+\]</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that \(i\), as a 1-arrow of the 2-category of \(\mathcal{V}\)-\(\mathcal{U}\)-topoi (3.3.2.),
+is a <u>2-monomorphism</u>, i.e. such that for every \(\mathcal{U}\)-topos \(F\) that is an element of \(\mathcal{V}\), the functor (9.1.4.1.)
+is fully faithful. Show that for every pair of \(\mathcal{U}\)-topoi \(F\), \(G\) (not necessarily \(\in \mathcal{V}\)) the
+functor (9.1.6.1.) is fully faithful.</p></li>
+  <li><span class="item-label">c)</span> <p>Show that \(i\) is an embedding if and only if \(i\) is a 2-monomorphism.
+(For the sufficiency, apply b) to induced topoi \(E'_{/X'}\) and \(E'_{/Y'}\), and use 5.14. c)).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(g : F \to E\) be a morphism of topoi, and suppose that the 2-fibre product (5.11)
+\(F' = F \times^2_E E'\) exists (a condition always satisfied, as P. DELIGNE showed). Let \(j : F' \to F\) be the
+projection morphism. Prove that \(j\) is an embedding, and the same holds for \(j\). (Use c), and note
+that the stability of the notion of 2-monomorphism under 2-base change is formal). In the case where \(E'\)
+is a subtopos of \(E\) and \(i : E' \to E\) is the canonical inclusion morphism, the essential image of \(F'\) by
+\(j_*\) (which is a subtopos of \(F\) that does not
+depend on the indeterminacy in the construction of a 2-fibre product) is called the <u>subtopos of \(F\)
+inverse image by</u> \(g : F \to E\) <u>of the subtopos \(E'\) of \(E\)</u>.</p></li>
+  <li><span class="item-label">e)</span> <p>With the notation of the end of d), let us choose as 2-fibre product the subtopos
+of \(F\) inverse image of the subtopos \(E'\) of \(E\). Let \(X\) be an object of \(F\). Show that for \(X\) to belong to
+\(F'\), it is necessary that it satisfy the following condition: for every object \(U\) of \(F\), denoting by \(g_U : F_{/U} \to E\) the
+morphism of topoi induced by \(f\), one has \(g_{U*}(X|U) \in \operatorname{Ob} E'\), where \(X|U = (X \times U \xrightarrow{\mathrm{pr}_2} U)\) is the
+"restriction of \(X\) to \(U\)". (NB: One can note that if \(i_U : F_{/U} \to F\) is the canonical inclusion, one has
+\(g_U = g \circ i_U\), whence \(g_{U*}(X|U) = g_*(i_{U*}(X|U)) = g_*(\underline{\mathrm{Hom}}(U,X))\) where \(\underline{\mathrm{Hom}}(U,X)\) is the object defined in
+10.1 below).</p>
+  <p><strong>Problem</strong> Conversely, is the preceding condition on \(X\) sufficient for \(X\) to
+belong to \(F'\)? It amounts to the same to ask whether the strictly full subcategory of \(F\) formed by
+these objects \(X\) is a subtopos of \(F\)</p></li>
+  <li><span class="item-label">f)</span> <p>Let \(X\) be an object of \(E\), \(X' = i^*(X)\), and \(i_{/X} : E'_{/X'} \to E_{/X}\) the
+morphism of topoi induced by \(i\) (5.10.1). Show that if \(i\) is an embedding, the same holds for \(i_{/X}\).
+(Use d) and 5.11). Conversely, if \((X_\alpha)_\alpha\) is a family of objects covering the final object, and if for
+every \(\alpha\), \(i_{/X_\alpha}\) is an embedding, the same holds for \(i\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.7">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.7</span> (Subtopoi and multiplicative sets of arrows)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(i : E' \to E\) be a morphism of topoi, \(S\) the set of arrows \(u\) of \(E\) such
+that \(i^*(u)\) is an isomorphism, and consider the canonical functor induced by \(i^*\) (cf. [2, Chap I] or
+VI):
+\[
+(9.1.7.1.) \qquad \rho : E[S^{-1}] \to E' .
+\]
+Show that \(i\) is an embedding if and only if the preceding functor \(\rho\) is an equivalence of
+categories, and in this case \(S\) admits a left calculus of fractions and a right calculus of fractions.
+(Use [2, Chap I 1.3.]). In this case, the essential image of \(i_*\) can be recovered from \(S\) as the set
+of \(X \in \operatorname{Ob} E\) such that for every \(u : Y \to Y'\) in \(S\), \(\mathrm{Hom}(u,X) : \mathrm{Hom}(Y',X) \to \mathrm{Hom}(Y,X)\) is
+bijective.</p></li>
+  <li><span class="item-label">b)</span> <p>We henceforth assume that \(i\) is an embedding. Show that for every topos
+\(F\), the functor
+\[
+f^* \mapsto f^* i^* : \underline{\mathrm{Hom}}(E',F) \to \underline{\mathrm{Hom}}(E,F)
+\]
+induces an equivalence between the category of \(f^*\) arising from morphisms of topoi \(f : F \to E'\) (i.e. left exact
+and admitting a right adjoint) and the category of functors \(g^* : E \to F\) arising from
+morphisms of topoi \(g : F \to E\), and such that \(g^*\) transforms objects of \(S\) into isomorphisms.</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(S\) be a subset of \(\mathrm{Fl}\, E\), where \(E\) is a \(\mathcal{U}\)-topos. Show that \(S\) is associated with
+a subtopos \(E'\) of \(E\) by the process of a) if and only if \(S\) satisfies the following conditions:</p>
+  <p>ST 1) \(S\) contains the invertible arrows, and is stable under composition and under base change.</p>
+  <p>ST 2) If a composite \(vu\) is in \(S\), then \(u \in S\) if and only if \(v \in S\).</p>
+  <p>ST 3) If \(u : X \to Y\) is such that there exists a covering family \(Y_i \to Y\), \(i \in I\), such that
+\(u_i : X_i = X \times_Y Y_i \to Y_i\) is in \(S\) for every \(i \in I\), then \(u \in S\). Show that one thus obtains a
+one-to-one correspondence between the set of subtopoi \(E'\) of \(E\), and the set of subsets \(S\) of \(\mathrm{Fl}\, E\)
+satisfying conditions ST 1), ST 2), ST 3). (Given \(S\), associate with it a \(\mathcal{U}\)-topology \(T'\), finer
+than the canonical topology \(T\) of \(E\), whose covering families \((X_i \to X)_{i \in I}\) are those for which
+the inclusion \(X'_i \hookrightarrow X\) of the image of the \(X_i\) is \(\in S\). Show that the category of sheaves for \(T'\) is
+equivalent to a subtopos \(E'\) of \(E\), and use II 4.4. to prove that this recovers \(S\).</p></li>
+  <li><span class="item-label">d)</span> <p>Show that \(S\) is known once one knows the subset \(S_o\) of \(S\) formed by the
+<u>monomorphisms</u>. Show that the map \(S \mapsto S_o\) establishes a bijection between the set of subsets \(S\)
+of \(\mathrm{Fl}\, E\) satisfying conditions ST 1) to ST 3) of c), and the set of subsets of \(\mathrm{Fl}\, E\) formed by
+monomorphisms and satisfying the same conditions ST 1) to ST 3).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \((E'_i)_{i \in I}\) be a family of subtopoi of \(E\), and \((S_i)_{i \in I}\) the family of
+corresponding subsets of \(\mathrm{Fl}\, E\). Show that \(\bigcap_{i \in I} S_i\) satisfies conditions ST 1) to ST 3) of c),
+hence corresponds to a subtopos \(E'\) of \(E\), and that the latter is the subtopos generated by the \(E_i\), i.e. the
+least upper bound (cf. 9.1.2. c) ) of the subtopoi \(E'_i\).</p></li>
+  <li><span class="item-label">f)</span> <p>Let \(A\) be a subset of \(\mathrm{Fl}\, E\). Show that there exists a smallest subset \(S\) of \(\mathrm{Fl}\, E\)
+among those containing \(A\) and satisfying conditions ST 1) to ST 3), and that \(S\) corresponds to the largest
+subtopos \(E'\) of \(E\) such that the corresponding multiplicative subset of \(\mathrm{Fl}\, E\) contains \(S\). Show that \(S\) is
+equal to the union of the subsets \(A_n\) (\(n \ge 0\)) of \(\mathrm{Fl}\, E\), constructed recursively as follows:
+\(A_o = A\), \(A_{n+1}\) is formed by the arrows \(u : X \to Y\) that are of one of the following three types (i) to (iv):</p>
+  <p>(i) \(u\) is invertible, or the composite of two arrows of \(A_n\), or deduced by base change
+from an arrow of \(A_n\).</p>
+  <p>(ii) \(u\) is one of the factors of a composite arrow of which the other factor as well as the composite are
+in \(A_n\).</p>
+  <p>(iii) \(u\) is a sum of a small family of arrows \(\in A_n\).</p>
+  <p>(iv) There exists an epimorphism \(Y' \to Y\), such that \(u' : X' = X \times_Y Y' \to Y'\) deduced from \(u\) by
+base change is in \(A_n\).</p></li>
+  <li><span class="item-label">g)</span> <p>With the notation of e), let \(A\) be the union of the \(S_i\), \(S\) the subset of \(\mathrm{Fl}\, E\)
+deduced from \(A\) by the process of f), and \(E'\) the corresponding subtopos of \(E\). Show that \(E'\) is the intersection
+(= greatest lower bound) of the subtopoi \(E'_i\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.7.2">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.7.2</span> (Canonical factorization of a morphism of topoi)</div>
+  <div class="thm-body">
+  <p>Let
+\[
+f : F \to E
+\]
+be a morphism of topoi. Show that one can find a factorization of \(f\), up to isomorphism,
+\[
+(9.1.7.3.) \qquad F \xrightarrow{\ f'\ } E' \xrightarrow{\ i\ } E ,
+\]
+where \(f'\) is <u>conservative</u> (i.e. (6.4.0.) \(f'^*\) is conservative, or equivalently faithful) and where \(i\) is an
+embedding, and that this factorization is unique up to equivalence (cf. 9.1.4.). For this, introduce the set
+\(S_f \subset \mathrm{Fl}\, E\) of arrows \(u\) of \(E\) such that \(f^*(u)\) is an isomorphism, prove that \(S_f\) satisfies the
+conditions of 9.1.7. c), take \(E'\) to be the corresponding subtopos of \(E\), and define \(f'^*\) by (9.1.7.1.), which
+corresponds to a morphism of topoi \(f'\) by 9.1.7 b).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">b)</span> <p>The subtopos of \(E\) defined by the embedding \(i\) is called the <u>subtopos of \(E\)
+that is the image of the morphism of topoi</u> \(f\). Show that it is the smallest of the subtopoi \(E_1\) of \(E\) such that \(f\)
+factors, up to isomorphism, through \(E_1\), i.e. (9.1.4.) the smallest of the subtopoi of \(E\) containing
+the image of \(f_*\) (or again, the essential image of \(f_*\)). For \(f\) to be an embedding, it is necessary and sufficient that \(f\)
+induce an equivalence \(f'\) of \(E\) with its image ; for \(f\) to be conservative, it is necessary and sufficient that its image be equal to
+\(E\) in its entirety.</p></li>
+  <li><span class="item-label">c)</span> <p>Suppose that \(f = \mathrm{Top}(f_o)\) is associated with a continuous map of sober
+topological spaces \(f_o : Y \to X\) (4.1.) Consider the canonical factorization of \(f_o\) as
+\[
+Y \xrightarrow{\ f'_o\ } X' = f_o(Y) \xrightarrow{\ i_o\ } X ,
+\]
+where \(i_o\) is the inclusion. Show that the canonical factorization of \(f\) then identifies with the
+corresponding factorization
+\[
+\mathrm{Top}(Y) \xrightarrow{\mathrm{Top}(f'_o)} \mathrm{Top}(X') \xrightarrow{\mathrm{Top}(i_o)} \mathrm{Top}(X) .
+\]
+Let \(Z\) be the smallest sober subspace of \(X\) containing \(X' = f(Y)\), i.e. the set of points \(x\) of \(X\) such that
+\(\overline{\{x\}} \cap X'\) is dense in \(\overline{\{x\}}\). (Note that \(Z = X'\) if the points of \(X\) are closed, or if \(X'\) is
+a constructible subset of \(X\), assumed to be locally noetherian). Then \(f\) is conservative, i.e. the subtopos of
+\(E = \mathrm{Top}(X)\) that is the image of \(F = \mathrm{Top}(Y)\) under \(f = \mathrm{Top}(f_o)\) is equal to \(E\) itself, if and only if \(Z = X\), i.e. if and
+only if \(f(Y)\) is <u>very dense</u> (EGA IV 10.13) in \(X\). This makes precise the extent to which it is legitimate to
+regard the notion of a conservative morphism of topoi as the natural generalization of the notion
+of a <u>surjective</u> continuous map of topological spaces.</p></li>
+  <li><span class="item-label">d)</span> <p>Let
+\[
+\xymatrix{
+Y \ar[d] &amp; Y' \ar[l] \ar[d] \\
+X &amp; X' \ar[l]
+}
+\]
+be a cartesian diagram of topological spaces. If \(Y\) and \(X'\) are discrete spaces, hence \(Y'\) discrete, then
+the corresponding diagram of topoi is 2-cartesian (5.11). (NB. For a counterexample when \(Y\), \(X'\) are no longer
+assumed discrete, \(Y\), \(X'\) being subspaces of the separated space \(X\), cf. 9.1.10. c)). Deduce from this
+an example of a 2-cartesian diagram of topoi
+\[
+\xymatrix{
+F \ar[d]_-{f} &amp; F' \ar[l] \ar[d]^-{f'} \\
+E &amp; E' \ar[l]
+}
+\]
+such that \(f\) is conservative, but \(f'\) is not conservative, more precisely \(E'\) = punctual topos, \(F'\) = empty topos
+(2.2). (Take \(Y\) such that the image of \(Y\) in \(X\) is very dense and \(\neq X\), and take \(X'\) reduced to a point that
+is not in the image).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \((E_i)_{i \in I}\) be a family of subtopoi of a topos \(E\). Prove that \(E\) is the sup
+of the \(E_i\) if and only if the family of embedding morphisms \(E_i \to E\) is conservative (6.4.0).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.8">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.8</span> (Subtopoi and points of E. The case of topological spaces)</div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(Z\) be a full subcategory of \(\underline{\mathrm{Point}}(E)\) (or equivalently: a
+subset of \(\operatorname{Ob} \underline{\mathrm{Point}}(E)\)). Show that the set \(S(Z)\) of arrows of \(E\) that are transformed into bijections
+by the fibre functors corresponding to the \(z \in \operatorname{Ob} Z\) satisfies the conditions of 9.1.7. c), and hence defines a
+subtopos \(E_Z\) of \(E\). Show that the latter has enough points, and that \(Z\) is equivalent to a
+full subcategory of \(\underline{\mathrm{Point}}(E_Z)\). Show that every subtopos
+\(E'\) of \(E\) that has enough points can be obtained by the preceding process. (Take \(Z\) to be the essential image of the functor (9.1.5.1.) ).
+Show that one obtains a bijection between the set of subtopoi \(E'\) of \(E\) having enough
+points, and a subset of the set of strictly full subcategories \(Z\) of \(\underline{\mathrm{Point}}(E)\) that are
+stable under direct factors (I 10.) and under small filtered projective limits (cf. 7.3.). (Problem: Which
+are the subcategories of \(\underline{\mathrm{Point}}(E)\) that one finds in this way? This is essentially, in another form, the
+problem already raised in 6.5.3., taking into account the dictionary of 9.1.2.c). Note that besides the
+necessary conditions just mentioned, there are also subtler conditions on the topological nature of
+\(\underline{\mathrm{Point}}(E)\), of sobriety type, cf. e).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \((Z_i)_{i \in I}\) be a family of full subcategories of \(\underline{\mathrm{Point}}(E)\), and let \(Z\) be the
+full subcategory that is the union of the \(Z_i\). Show that the corresponding subtopos \(E_Z\) defined in a) is the
+subtopos of \(E\) generated by the \(E_{Z_i}\). (Use 9.1.7. e) ). Deduce that the subtopos of \(E\) generated
+by a family of subtopoi having enough points also has enough points.</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(f : E' \to E\) be an embedding of topoi. Show that the map \(U \mapsto f^*(U)\)
+\[
+(9.1.8.1.) \qquad \mathrm{Ouv}(E) \to \mathrm{Ouv}(E')
+\]
+is surjective, and deduce that the map
+\[
+(9.1.8.2.) \qquad \underline{\mathrm{Point}}(E') \to \underline{\mathrm{Point}}(E)
+\]
+induced by \(f\) on isomorphism classes of points induces a homeomorphism of \(\underline{\mathrm{Point}}(E')\) onto a
+subspace of \(\underline{\mathrm{Point}}(E)\), for the topologies defined in 7.8. a). (For injectivity, use 9.1.5.).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(f : X' \to X\) be a continuous map, hence a morphism of topoi (4.1.)
+\[
+\mathrm{Top}(f) : \mathrm{Top}(X') \to \mathrm{Top}(X) .
+\]
+Prove that the latter is an embedding if and only if the topology of \(X'\) is the inverse image under \(f\) of
+that of \(X\) (i.e., when \(X'\) is a Kolmogoroff space, for example a sober space, if and only if \(f\)
+induces a homeomorphism of \(X'\) onto a subspace of \(X\)). (For necessity, use c), for
+sufficiency, 9.1.7.2. c) ).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(X\) be a sober topological space, and \(E = \mathrm{Top}(X)\). Using a) and d), establish an
+isomorphism of ordered sets \(X' \mapsto E_{X'}\), between the set of sober subspaces \(X'\) of \(X\)
+(i.e., when \(X\) is separated, between the set of <u>all</u> subsets of \(X\) and the set of subtopoi of \(E\)
+having enough points. Show that \(E_{X'}\) is equivalent to \(\mathrm{Top}(X')\). If \((X'_i)_{i \in I}\) is a family of
+sober subspaces of \(X\), show that there exists a smallest sober subspace \(X'\) of \(X\) containing the \(X'_i\),
+equal to the union of the \(X'_i\) if \(I\) is finite or \(X\) is separated, and that \(E_{X'}\) is the subtopos of \(E\) generated by the
+\(E_{X'_i}\). (Use b)).</p></li>
+  <li><span class="item-label">f)</span> <p>Give an example of a topos \(E\) of the form \(\mathrm{Top}(X)\), and of a subtopos \(E'\) that does
+not have enough points, and is even nonempty (2.2.) without points. (Take \(E\) of the form \(\widehat{\underline{U}}\),
+\(E' = \underline{U}^{\sim}\), where \(U\) is the ordered set defined in 7.4. Or better, take the example of 9.1.10. b), which
+shows that one can take for \(X\) any nonempty compact space without isolated points.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.9</span> (The case of topoi defined by an ordered set)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>We use the yoga of 7.8. b) and c), which gives a dictionary between, on the one hand, the
+topoi generated by their opens and the morphisms of such topoi, and on the other hand, the ordered sets
+having arbitrary Sups, finite Infs, and in which the Inf of two elements is distributive with respect to arbitrary
+Sups, the morphisms between such ordered sets being the increasing maps commuting with finite Infs
+and arbitrary Sups.</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(E\) be a topos, \(f : E' \to E\) an embedding of topoi. Show that for every
+generating family \((X_i)_{i \in I}\) in \(E\), the family \((f^*(X_i))_{i \in I}\) is generating. Deduce that if \(E\) is
+generated by its opens, the same holds for \(E'\) (Use 9.1.8. c) ).</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(f : E' \to E\) be a morphism of topoi generated by their opens, associated with a
+morphism \(g : \mathcal{O} \to \mathcal{O}'\) on the corresponding ordered sets. Show that \(f\) is an embedding if and
+only if \(g\) is surjective, <u>and</u> \(g\) is surjective on the graphs of the order relations, i.e. the order of \(\mathcal{O}'\) is
+a quotient of that of \(\mathcal{O}\).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(E\) be a topos of the form \(\mathcal{O}^{\sim}\) as in a). Deduce from b) and c) a
+one-to-one correspondence between the set of subtopoi of \(E\), and the set of equivalence relations
+\(R\) on \(\mathcal{O}\) having the following properties, analogous to conditions ST 1) to ST 3) of 9.1.7 c):</p>
+  <p>QO 1) The relation \(R\) is compatible with finite Infs, or again: if \(U, U'\) are equivalent under \(R\),
+the same holds for \(U \cap V\) and \(U' \cap V\) for every \(V \in \mathcal{O}\).</p>
+  <p>QO 2) The relation \(R\) is compatible with arbitrary Sups, or again: if \(U_i\) is equivalent to \(U'_i\)
+for every \(i \in I\), then \(\mathrm{Sup}_i U_i\) is equivalent to \(\mathrm{Sup}_i U'_i\).</p>
+  <p>Show that if subtopoi \(E'_i\) of \(E\) correspond to the equivalence relations \(R_i\), then the
+subtopos generated by the \(E'_i\) corresponds to the intersection relation of the \(R_i\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.10">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.10</span> (Intersection of subspaces; new topoi without points; nonexistence of the complement of a subtopos)</div>
+  <div class="thm-body">
+  <p>Let \(X\) be a topological space, \(E = \mathrm{Top}(X) = \mathrm{Ouv}(X)^{\sim}\) (2.1).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(R\) be the following relation on \(\mathrm{Ouv}(X)\): \((U, U') \in R \iff U \cap U'\) is dense in \(U\)
+and in \(U'\). Show that \(R\) is an equivalence relation satisfying conditions QO 1) and QO 2) of
+9.1.9. d), and hence defines a subtopos \(E'\) of \(E\). Show that for a point \(x \in X\), the corresponding point
+is in the essential image of \(\underline{\mathrm{Point}}(E')\) if and only if \(x\) is <u>thick</u> i.e. belongs to the closure of
+the interior of \(\overline{\{x\}}\). Show that \(E'\) is the empty topos (2.2.) if and only if \(X\) is empty.</p></li>
+  <li><span class="item-label">b)</span> <p>If \(X\) is sober, show that the category \(\underline{\mathrm{Point}}(E')\) is equivalent to the category
+defined by the ordered subset of \(X\) (for the specialization relation) defined by the thick points of
+\(X\). Show that if the points of \(X\) are closed (resp. if \(X\) is noetherian) then the thick points of \(X\) are
+the isolated points of \(X\) i.e. such that \(\{x\}\) is open (resp. are the maximal points of \(X\)). Deduce that if
+\(X\)
+is a nonempty separated topological space without isolated points, then the subtopos \(E'\) of \(E = \mathrm{Top}(X)\) is a
+topos that is not "empty" but has no points.</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(X'\) be a subset of \(X\), and \(E_{X'}\) the subtopos of \(E\) associated with \(X'\) by the
+process 9.1.8. a). Show that if \(X'\) is dense, then \(E_{X'}\) contains \(E'\). Show that if \(X\) is sober and if \(X'\) and
+\(X''\) are two sober subsets of \(X\), their intersection \(X' \cap X''\) is sober and \(E_{X' \cap X''} \subset E_{X'} \cap E_{X''}\),
+and that the inclusion can be strict<sup class="footnote-ref"><a id="IV-fn18ref" href="#IV-fn18">(∗)</a></sup>. (Take a nonempty separated space \(X\) admitting two
+disjoint dense subsets \(X'\), \(X''\)). Show that the preceding inclusion is an equality if and only if the subtopos
+\(E_{X'} \cap E_{X''}\) has enough points. Show that this is the case if \(X'\) or \(X''\) is a <u>locally closed</u> subset
+of \(X\).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(X'\) be a subset of \(X\), and \(X''\) the complement of \(X'\). A subtopos \(F\) of \(E\)
+contains the \(E_x\) for \(x \in X''\) if and only if it contains \(E_{X''}\) (cf. 9.1.8. b) ). Deduce that if \(X''\) is a
+union of locally closed subsets of \(X\) (for example if the points of \(X''\) are closed), then the set
+of subtopoi \(F\) of \(E\) whose intersection with \(E_{X'}\) is the empty subtopos \(\mathrm{Top}(\varnothing)\) contains a largest
+element (which then deserves the name of the subtopos of \(E\) <u>weakly complementary to</u> \(E_{X'}\), cf. 9.1.13.),
+only if \(E_{X'} \cap E_{X''}\) is the empty subtopos (a condition that is not satisfied if \(X \neq \varnothing\) and if \(X'\) and \(X''\)
+are both dense in \(X\), with \(X, X', X''\) sober, cf. c) ). Show that when this condition fails, then in the
+ordered set of subtopoi of \(E\), the Inf of two elements is not distributive with respect to arbitrary Sups. (The
+author does not know whether it is distributive with respect to finite Sups; cf.
+however 9.1.11. e) and 9.1.12. d) ).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.11">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.11</span> (Subtopoi of locally noetherian topoi. The case of noetherian spaces)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(f : E' \to E\) be an embedding of topoi. Show that if \(X\) is a
+pre-noetherian object of \(E\) (i.e. (VI 1.) every increasing sequence of subobjects of \(X\) is stationary) then
+\(X' = f^*(X)\) is a pre-noetherian object of \(E'\). (Introducing the induced topoi \(E'_{/X}\), and \(E_{/X}\), and using
+9.1.6. e), first reduce to the case where \(X\) is the final object \(e\) of \(E\), so \(X'\) is the final object \(e'\) of \(E'\). Then note
+that every increasing sequence of subobjects of \(e'\) defines, by applying \(f_*\), an increasing sequence of
+subobjects of \(f_*(e') = e\) ). Deduce that if \(E\) admits a generating family formed of
+pre-noetherian objects (resp. if \(E\) is a noetherian topos, resp. locally noetherian (VI 2.)) then \(E'\) satisfies
+the same condition. (Use 9.1.9. b) ).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(E\) be a locally noetherian topos (VI 2.). Show that every subtopos of \(E\)
+is of the form \(E_Z\) (9.1.8. a)), for a suitable full subcategory \(Z\) of \(\underline{\mathrm{Point}}(E)\). (Use a) and the
+theorem of DELIGNE that every locally noetherian topos has enough points). Deduce that
+if \(E\) is of the form \(\mathrm{Top}(X)\), where \(X\) is a locally noetherian sober topological space, then \(Z \mapsto E_Z\)
+is an isomorphism of the ordered set of sober subspaces of \(X\), with the ordered set of
+subtopoi of \(X\). (Use 9.1.8. e) ). The intersection of sober subspaces \(Z_i\) (is necessarily sober and)
+defines the intersection of the subtopoi \(E_{Z_i}\) (unlike what can happen in the general case
+(9.1.10. c)).</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(X\) be a locally noetherian sober space, \(X'\) a subset of \(X\), \(X''\) its
+complement. Show that the following conditions are equivalent:</p>
+  <p>(i) \(X'\) is constructible.</p>
+  <p>(ii) \(X'\) and \(X''\) are sober.</p>
+  <p>(iii) \(X'\) is sober, and the subtopos \(E_{X'} \approx \mathrm{Top}(X')\) of \(E = \mathrm{Top}(X)\) admits a
+"complementary" subtopos (cf. 9.1.13. e)).</p>
+  <p>(iv) The intersection of the subtopoi \(E_{X'} \approx \mathrm{Top}(X')\) and \(E_{X''} \approx \mathrm{Top}(X'')\) of \(E = \mathrm{Top}(X)\) is the
+"empty" subtopos of \(E\).</p>
+  <p>Show that if \(E'\) and \(E''\) are two subtopoi of \(E\), they are weak complements if and
+only if they are complements (9.1.13. c) ).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(X\) be a noetherian sober space. Show the equivalence of the following
+conditions:</p>
+  <p>(i) Every sober subspace \(X'\) of \(X\) is constructible, i.e. (c) ) its complement is sober.</p>
+  <p>(i bis) For every maximal point \(x\) of \(X\), \(X - \{x\}\) is sober, i.e. \(\{x\}\) is constructible.</p>
+  <p>(ii) \(X\) is finite.</p>
+  <p>(iii) Every subtopos of \(\mathrm{Top}(X)\) admits a complementary subtopos (cf. 9.1.13.).</p>
+  <p>(iv) In the ordered set of subtopoi of \(\mathrm{Top}(X)\), the Inf of two elements is distributive with
+respect to arbitrary Sups.</p>
+  <p>(Use the argument of 9.1.10. d), thanks to the intersection formula proved in b) ).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(X\) be a locally noetherian space. Show that in the ordered set of
+subtopoi of \(\mathrm{Top}(X)\), the Inf of two elements is distributive with respect to <u>finite</u> Sups. (Reduce to the case
+where \(X\) is sober, and use b) ).</p></li>
+  <li><span class="item-label">f)</span> <p>For every sober subspace \(Z\) of the locally noetherian sober space \(X\), let \(T_Z\)
+be the topology on the category \(\mathrm{Ouv}(X)\) of opens of \(X\) for which a family of inclusions \(U_i \to U\) is
+covering if and only if \(U \cap Z = \bigcup_i U_i \cap Z\). Show that \(Z \mapsto T_Z\) establishes a bijection
+(reversing inclusion relations) between the set of sober subspaces \(Z\) of \(X\), and the set of
+topologies on \(\mathrm{Ouv}(X)\) finer than the canonical topology \(T_X\). (Use b) and 9.1.2. c) ).</p></li>
+  <li><span class="item-label">g)</span> <p>Let \(X\) be a sober topological space. A subset \(X'\) of \(X\) is sober if and only
+if its complement is a union of locally closed subsets; if \(X\) is locally noetherian, this also
+means that \(X'\) is "proconstructible" (EGA IV 1.9.4). Show that there exists on \(X\) a topology
+\(T_{\mathrm{cons}'}\), such that the closed subsets of \(X_{\mathrm{cons}'} = (X, T_{\mathrm{cons}'})\) are the sober subsets of \(X\).
+Assume from now on that \(X\) is locally noetherian; \(X_{\mathrm{cons}'}\) is then none other than the space \(X_{\mathrm{cons}}\) of
+EGA IV 9.1.13. Deduce then from b) and c) that the ordered set \(\Sigma\) of subtopoi of \(\mathrm{Top}(X)\) is isomorphic
+to the ordered set of closed subsets of \(X_{\mathrm{cons}}\), and in this correspondence, the subtopoi admitting
+a complement correspond to the subsets of \(X_{\mathrm{cons}}\) that are both open and closed. Show that \(X\) is
+locally compact, and that it is compact if and only if \(X\) is noetherian, i.e. the topos \(\mathrm{Top}(E)\) is
+noetherian.</p></li>
+  <li><span class="item-label">h)</span> <p>Let \(E\) be a locally noetherian topos. Suppose that it has the property considered
+in 9.1.14. b) (a condition perhaps always satisfied ... ). Show that the essential images of the
+canonical functors \(\underline{\mathrm{Point}}(E') \to \underline{\mathrm{Point}}(E)\), where \(E'\) runs over the set \(\Sigma\) of subtopoi of \(E\), define in
+the set \(X = \underline{\mathrm{Point}}(E)\) of isomorphism classes of points of \(E\) a set of subsets, which is the set
+of closed subsets for a topology \(T_{\mathrm{cons}}\) on \(X\), and that one obtains in this way an isomorphism
+of ordered sets between the set \(\Sigma\) of subtopoi of \(E\) and the set of closed subsets of \(X_{\mathrm{cons}}\).
+Deduce that in \(\Sigma\), the Sup of two elements is distributive with respect to arbitrary <u>Infs</u>. Show
+that \(X_{\mathrm{cons}}\), which is not necessarily \(\mathcal{U}\)-small, has an associated sober space (4.2.1.) that is \(\mathcal{U}\)-small.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.12">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.12</span> (Finite topoi)</div>
+  <div class="thm-body">
+  <p>A topos \(E\) is said to be <u>finite</u> if it is equivalent to a topos of the form \(\widehat{C}\), with \(C\) a
+finite category.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>(Dictionary). Let \(\mathcal{V}\) be a universe such that \(\mathcal{U} \in \mathcal{V}\). Let \((\mathrm{Karfiness})\) be the
+2-category defined as the full 2-subcategory of the category \((\mathrm{Cat})_{\mathcal{V}}\), formed of the categories that are
+elements of \(\mathcal{V}\), which are <u>Karoubian and equivalent to a finite category</u> and \((\mathrm{Topfin})\) the 2-category defined
+as the full 2-subcategory of \((\mathcal{V}\text{-}\mathcal{U}\text{-Top})\) (3.3.1.) formed of the <u>finite</u> \(\mathcal{U}\)-topoi that are \(\in \mathcal{V}\).
+Show that one has 2-equivalences that are quasi-inverse to one another:
+\[
+(9.1.12.1.) \qquad C \mapsto \widehat{C} : (\mathrm{Karfiness}) \to (\mathrm{Topfin})
+\]
+\[
+(9.1.12.2.) \qquad E \mapsto \underline{\mathrm{Point}}(E) : (\mathrm{Topfin}) \to (\mathrm{Karfiness}) .
+\]
+(Use 7.6. h), e) ).</p></li>
+  <li><span class="item-label">b)</span> <p>Show that a finite topos is noetherian (VI 2).</p></li>
+  <li><span class="item-label">c)</span> <p>Show that every subtopos of a finite topos \(E\) is a finite topos. More precisely, if
+\(E\) is equivalent to \(\widehat{C}\), where \(C\) is a finite Karoubian category (or, more generally, equivalent to a
+finite category), show that one obtains an order isomorphism between the set of subtopoi \(E'\) of \(E\) and
+the set of strictly full subcategories \(C'\) of \(C\) that are Karoubian (or, equivalently,
+stable in \(C\) under direct factors), by associating to every \(C'\) the essential image of \(f : \widehat{C}' \to \widehat{C}\), where
+\(f : C' \to C\) is the inclusion functor. (Use 5.6. to ensure that \(f_*\) is fully faithful, and b) and
+9.1.11. b) for the fact that every subtopos \(E'\) of \(E\) is obtained as indicated).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(E\) be a finite topos. Construct on the finite set \(X = \underline{\mathrm{Point}}(E)\) of
+isomorphism classes of points of \(E\) a topology that makes it a sober topological space, and such that the
+ordered set of subtopoi of \(E\) is canonically isomorphic to the set of closed subsets of \(X\). (Take
+the "constructible topology" \(\mathscr{C}_{\mathrm{cons}}\) of \(X\), defined via the order relation
+\((x \le y) \iff (x \text{ is a direct factor of } y)\), for which the closure of a point \(x\) is formed of the \(y\) such
+that \(y \le x\) ). In particular the set \(\Sigma\) of subtopoi of \(E\) is finite, and the Inf there is distributive with respect
+to arbitrary Sups.</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(C\) be a category equivalent to a finite category. Show that for every
+full subcategory \(C'\) of \(C\), there exists on \(C\) a topology \(T_{C'}\) for which a family \((X_i \to X)_{i \in I}\)
+is covering if and only if for every \(Y \in \operatorname{Ob} C'\), the family of maps
+\(\mathrm{Hom}(Y,X_i) \to \mathrm{Hom}(Y,X)\) (\(i \in I\)) is surjective. Show that the category of sheaves on \((C,T_{C'})\) is
+equivalent to \(\widehat{C}'\), and that \(C' \mapsto T_{C'}\) is a bijection (reversing order relations) between the set
+of strictly full subcategories \(C'\) of \(C\) that are Karoubian (or, equivalently, stable
+in \(C\) under direct factors), and the set of topologies (II 1.1) on the category \(C\). (Use c) and
+9.1.2. c) ). In particular, if \(C\) is a site whose underlying category is equivalent to a
+finite category, then the topos \(\widetilde{C}\) is a finite topos.</p></li>
+  <li><span class="item-label">f)</span> <p>Let \(f : C' \to C\) be a functor of \(\mathcal{U}\)-categories, with \(C\) equivalent to a
+finite category. Show that the morphism of topoi \(\widehat{f} : \widehat{C}' \to \widehat{C}\) (4.6.) is conservative if and only if every object
+of \(C\) is isomorphic to a direct factor of an object in the image of \(f\). (Reduce to the case where \(f\) is an
+inclusion \(f : C' \to C\), with \(C'\) as in c) ).</p></li>
+  <li><span class="item-label">g)</span> <p>Let \(C\) be the category having two objects \(e\) (the final object) and \(a\), and, in
+addition to the identity arrows, three arrows \(f : a \to e\), \(g : e \to a\), \(p = gf\) (so \(p^2 = p\) ). Show that \(E = \widehat{C}\) has, in
+addition to the subtopoi \(E\) and \(\mathrm{Top}(\varnothing)\), exactly one subtopos \(E'\), namely \(E' = \{e\}^{\wedge}\) ; consequently, for every
+subtopos \(E''\) of \(E\), \(E'' \neq \mathrm{Top}(\varnothing)\), we have \(E' \cap E'' \neq \mathrm{Top}(\varnothing)\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.1.13">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.1.13</span> (Complementary subtopoi of a topos)</div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(E'\) and \(E''\) two subtopoi. We say that \(E'\) and \(E''\) are <u>complementary</u>
+to one another if \(E' \cap E'' = \mathrm{Top}(\varnothing)\), \(E' \vee E'' = E\). (Where the sign \(\vee\) denotes the Sup in the ordered
+set of subtopoi of \(E\) ).</p>
+  <p>We assume that in the set \(\Sigma\) of subtopoi of \(E\), the Inf of two elements is distributive
+with respect to finite Sup.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>If \(E'\) and \(E''\) are complementary, \(E''\) is the largest among the subtopoi \(E''_1\)
+such that \(E' \cap E''_1 = \mathrm{Top}(\varnothing)\) (i.e. \(E''\) is a weak complement of \(E'\), in the terminology of
+9.1.10. d) ).</p></li>
+  <li><span class="item-label">b)</span> <p>Show that the following conditions on \(E\) are equivalent:</p>
+  <p>(i) If \(E'\) and \(E''\) are two subtopoi of \(E\) such that \(E''\) is a weak complement of \(E'\), then
+\(E''\) is a complement of \(E'\).</p>
+  <p>(ii) For every subtopos \(E'\) of \(E\) such that \(E' \neq E\), there exists a subtopos \(E''\) of \(E\) such that
+\(E'' \neq \mathrm{Top}(\varnothing)\) and \(E' \cap E'' = \mathrm{Top}(\varnothing)\).</p>
+  <p>(i bis) If \(E'\) and \(E''\) are two subtopoi of \(E\) such that \(E''\) is maximal in the set of
+subtopoi \(E''_1\) such that \(E' \cap E''_1 = \mathrm{Top}(\varnothing)\), then \(E''\) is a complement of \(E\).</p>
+  <p>Show that even if \(E\) is a finite topos (9.1.12.), these conditions are not necessarily
+satisfied (9.1.12. g) ). They are, however, if \(E\) is of the form \(\mathrm{Top}(X)\), with \(X\) a locally
+noetherian space. (Use 9.1.11. b) ).</p></li>
+  <li><span class="item-label">c)</span> <p>A subtopos \(E'\) of \(E\) is called <u>complemented</u> if it admits a complement
+(compare 9.1.12. c) ). Prove that the set of complemented subtopoi is stable under finite Inf and Sup,
+and under complementation, and that the latter turns Inf into Sup, and Sup into Inf.</p></li>
+  <li><span class="item-label">d)</span> <p>State the duals of observations a), b), c) (which were in fact
+trivial general statements about an abstract ordered set \(\Sigma\); note that the hypothesis made on
+\(\Sigma\) is in fact self-dual).</p></li>
+  </ol>
+  </div>
+</div>
+<h4 id="IV.9.1.14">9.1.14. Open questions.</h4>
+<p>Let \(E\) be a topos.</p>
+<p>a) In the set of subtopoi of \(E\), is the Inf of two elements distributive with respect to
+finite sups?</p>
+<p>b) Let \(E'\), \(E''\) be two subtopoi of \(E\) such that \(E = E' \vee E''\). Is it then true that every point of
+\(E\) is isomorphic to the image of a point of \(E'\) or of a point of \(E''\)?</p>
+<p>Note that if the answer to b) is affirmative for \(E\) and all its subtopoi, then the answer to
+a) is affirmative at least for the case of subtopoi having enough points (hence for all
+subtopoi, if \(E\) is locally noetherian (9.1.11. b) ). The answer to a) (and, a fortiori to b) ), is not known
+however, for all noetherian topoi. However the answer to a) and b) is affirmative if \(E\) is of the
+form \(\mathrm{Top}(X)\), with \(X\) a locally noetherian space (9.1.11.), or if \(E\) is a finite topos (9.1.12.).</p>
+<p>Note that a) can be reformulated in the following form (applied to all subtopoi \(F\) of
+\(E\) ):</p>
+<p>a') If \(E'\) and \(E''\) are two subtopoi of a topos \(F\), such that the canonical morphism (cf. 8.7. b) )
+\[
+(9.1.14.1.) \qquad E' \sqcup E'' \to F
+\]
+is conservative (which also means \(E = E' \vee E''\) (9.1.7.2. e) ), then the same holds for the morphism
+deduced by 2-base change \(F_1 \to F\), where \(F_1\) is a subtopos of \(F\).</p>
+<p>We have an analogous reformulation b') of b), by taking a base change \(F_1 \to F\) by a
+<u>punctual</u> topos \(F_1\) (2.2.). We thus see that an affirmative answer to a), b) would follow from an
+affirmative answer to the following question (where we take \(F\) to be any subtopos of \(E\) ):</p>
+<p>c) If \(E'\) and \(E''\) are two subtopoi of the topos \(F\), whose sup is \(F\), i.e. such that the
+morphism of topoi (9.1.14.1.) is conservative, is this morphism then even <u>universally conservative</u>, i.e.
+does it remain conservative after every 2-base change \(F_1 \to F\)?</p>
+<p>This statement makes sense, thanks to DELIGNE's result ( ) asserting the existence of the 2-fibre products
+of topoi. See, however, the example 9.1.7.2. d).</p>
+<p>On the other hand, we see by 9.1.11. h) that an affirmative answer to b) would provide, in the
+locally noetherian case, an affirmative answer to the following question:</p>
+<p>d) In the ordered set \(\Sigma\) of subtopoi of \(E\), is the Sup of two elements distributive with
+respect to <u>arbitrary</u> Infs (not necessarily finite)?</p>
+<p>This also means that \(\Sigma\) can be interpreted as the ordered set of "closed subtopoi" of a
+suitable topos \(E_{\mathrm{cons}'}\) (namely \(\Sigma^{\circ\sim}\), where the opposite ordered set \(\Sigma^\circ\) of \(\Sigma\), regarded as
+a category, is equipped with its canonical topology, cf. 7.8.b) ), which is generated by the subobjects of
+the final object, and hence is very close to an ordinary topological space. It would remain to study this topos \(E_{\mathrm{cons}'}\),
+drawing inspiration from the examples 9.1.11. g) and 9.1.12. d), and in particular to determine whether it is
+noetherian if \(E\) is, which amounts to the following question for subtopoi \(F\) of \(E\), which makes
+sense independently of d):</p>
+<p>e) Let \(F\) be a noetherian topos, \((E_i)_{i \in I}\) a family of subtopoi of \(E\) whose intersection is
+\(\mathrm{Top}(\varnothing)\). Does there then exist a finite subfamily having the same property?</p>
+<p>In a rather different vein, let us also recall the question raised in (9.1.6 e)), which
+would deserve to be clarified.</p>
+<h3 id="IV.9.2">9.2. The case of open subtopoi.</h3>
+<h4 id="IV.9.2.1">(9.2.1)</h4>
+<p>Let \(U\) be an open of a topos \(E\), i.e. a subobject of the final object \(e\) of \(E\) (8.3). Consider the
+localization morphism (5.2)
+\[
+(9.2.2) \qquad j : E_{/U} \to E .
+\]
+Since \(U \to e\) is here a monomorphism, the functor \(j_!\) (which can be interpreted as the forgetful functor) is
+fully faithful, hence its biadjoint \(j_*\) is fully faithful as well (1.5.7 a)). In other words, <u>the morphism of
+localization \(j\) (9.2.2) associated with an open</u> \(U\) <u>of the topos</u> \(E\) <u>is an embedding of topoi</u> (9.1.1 a)).</p>
+<p>An embedding of topoi \(F \to E\) is called an <u>open embedding</u> if it is isomorphic to the embedding
+of topoi defined by an open \(U\) of \(E\). A subtopos \(E'\) (9.1.1. b)) of \(E\) is called an <u>open subtopos</u>
+if it is defined by means of an open of \(E\), i.e. if the canonical inclusion morphism \(E' \to E\) is an open
+embedding. Note that the open \(U\) of \(E\) associated with an open embedding of topoi \(j : E' \to E\) is determined
+uniquely as being equal to the subobject \(j_!(e')\) of \(e\), where \(e'\) denotes the final object of \(E'\). Consequently, we obtain
+a one-to-one correspondence between opens \(U\) of \(E\) and open subtopoi of \(E\).</p>
+<div class="thm thm-remark remark" id="IV.9.2.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.2.3</span></div>
+  <div class="thm-body"><p>In accordance with the preceding definitions, the open subtopos of \(E\) associated
+with the open \(U\) of \(E\) is the strictly full subcategory of \(E\) that is the essential image of the direct image functor
+\[
+j_* : E_{/U} \to E
+\]
+One should be careful not to confuse this subcategory of \(E\) with the strictly full subcategory, essential
+image of \(j_!\), formed of the objects \(X\) of \(E\) such that the structural morphism \(X \to e\) factors through \(U\). It is
+clear, however, that these two subcategories mutually determine one another, and that they are canonically
+equivalent. This is why certain authors have been tempted to call (indeed, have called) "open subtopos
+defined by \(U\)" the strictly full subcategory that is the essential image of \(j_!\), whose description in
+terms of \(U\) is simpler than that of the essential image of \(j_*\). This terminology presents no
+drawback as long as one does not intend to study other kinds of subtopoi than open
+subtopoi. Since this is not our case, we shall not follow the above-mentioned authors here.</p></div>
+</div>
+<p>For the reader's convenience, we shall summarize the most important special properties of the
+open embeddings:</p>
+<div class="thm thm-plain proposition" id="IV.9.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.2.4</span></div>
+  <div class="thm-body">
+  <p>Let
+\[
+j : \mathscr{U} \to E
+\]
+be an open embedding of topoi (9.2.1). Then the functor \(j_!\) left adjoint to \(j^*\) exists, so that we have
+a sequence of three adjoint functors
+\[
+j_! , \quad j^* , \quad j_* : \qquad
+\xymatrix{
+\mathscr{U} \ar@&lt;1ex&gt;[r]^-{j_!} \ar@&lt;-1ex&gt;[r]_-{j_*} &amp; E \ar[l]_-{j^*}
+}
+\]
+Moreover:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The functor \(j_!\) and the functor \(j_*\) are fully faithful.</p></li>
+  <li><span class="item-label">b)</span> <p>The functor \(j_!\) commutes with fibre products, with products indexed by small
+sets \(I \neq \varnothing\), and with projective limits relative to small cofiltered index categories
+(1.2.7).</p></li>
+  <li><span class="item-label">c)</span> <p>For every object \(X\) of \(E\), the adjunction morphism
+\[
+j_! j^*(X) \to X
+\]
+is a monomorphism.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> We may assume that \(j\) is the localization morphism defined by an open
+\(U\) of \(E\). Then a) is recalled for the record, b) follows from the interpretation of \(j_!\) as a forgetful functor and from the
+fact that \(U \to e\) is a monomorphism. Finally c) is immediate, noting that the morphism in question is
+none other than the morphism deduced from the inclusion \(U \to e\) by the base change \(X \to e\), taking into
+account that under base change a monomorphism is transformed into a monomorphism.</p>
+<div class="thm thm-remark remark" id="IV.9.2.4.1">
+  <div class="thm-head"><span class="thm-name">Remarks</span> <span class="thm-num">9.2.4.1</span></div>
+  <div class="thm-body"><p>One can find embeddings of topoi \(j : E' \to E\) such that \(j_!\) exists, but
+such that \(j_!\) does not commute with products of two objects, nor with cofiltered projective limits
+(exercise 9.5.9 c)).</p></div>
+</div>
+<h4 id="IV.9.2.5">9.2.5.</h4>
+<p>Now let
+\[
+g : E' \to E
+\]
+be an arbitrary morphism of topoi, and let \(U' = g^*(U)\) be the inverse image of the open \(U\) of \(E\). We saw in 5.11
+that the diagram of topoi
+\[
+\xymatrix{
+E'_{/U'} \ar[r]^-{j'} \ar[d]_-{g_U} &amp; E' \ar[d]^-{g} \\
+E_{/U} \ar[r]_-{j} &amp; E
+}
+\]
+is 2-cartesian. We conclude in particular that the inverse image under \(g\) of an open subtopos of \(E\)
+(cf. 9.1.6 d)) is an open subtopos of \(E'\), or equivalently, that the notion of an open embedding
+of topoi (9.2.1) is stable under 2-base changes in the 2-category of \(\mathcal{U}\)-topoi (elements of a given
+universe \(\mathcal{V}\)).</p>
+<p>Let us also note that for the morphism of topoi \(g : E' \to E\) to factor, up to isomorphism, through
+\(j : E_{/U} \to E\), it is clearly necessary and sufficient that \(j' : E'_{/U'} \to E'\) be an equivalence of categories, which
+also means that the inclusion \(U' \to e'\) (=final object of \(E'\)) is an isomorphism. This therefore makes 9.1.4
+precise, by giving a simple characterization of the essential image of the functor considered in loc. cit.</p>
+<h4 id="IV.9.2.6">9.2.6.</h4>
+<p>Let us apply 9.2.5 to the case where \(E'\) is of the form \(E_{/V}\), where \(V\) is a second open of \(E\),
+\(g\) being the localization morphism. Then \(U' = U \cap V\), and we find that the 2-cartesian product of \(E_{/U}\) and \(E_{/V}\) over \(E\)
+identifies with \(E_{/U \cap V}\). We conclude <u>that a finite intersection of open subtopoi of \(E\) is an open
+subtopos of \(E\)</u>, more precisely the map (9.2.6.1)
+\[
+U \mapsto \text{subtopos of } E \text{ defined by } U
+\]
+commutes with finite intersections.</p>
+<div class="thm thm-remark exercise" id="IV.9.2.7">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.2.7</span></div>
+  <div class="thm-body"><p>Prove that the map (9.2.6.1) also commutes with <u>arbitrary</u> Sups.
+(Use 9.1.7.2 e)).</p></div>
+</div>
+<h3 id="IV.9.3">9.3. Construction of the closed subtopos complementary to an open subtopos.</h3>
+<h4 id="IV.9.3.1">9.3.1</h4>
+<p>Let \(T\) be a topological space, and \(U\) an open of \(T\), so that \(\mathrm{Top}(U)\) identifies with a
+open subtopos of \(\mathrm{Top}(T)\) (notation of 2.1). Let \(Y\) be the closed topological subspace of \(T\)
+complementary to \(U\). We can then, (up to equivalence) regard \(\mathrm{Top}(Y)\) as a subtopos of \(\mathrm{Top}(T)\),
+namely the subtopos formed of the objects \(F\) of \(\mathrm{Top}(T)\) whose restriction to \(U\) is the final topos of \(U\). This
+description of a subcategory of \(E = \mathrm{Top}(T)\) continues to make sense whenever we have a topos and an open \(U\) of
+it, and we shall see that it always yields a subtopos of \(E\). Moreover, it is immediate, in the
+particular case first considered (and with the terminology introduced in exercise 9.1.13), that \(\mathrm{Top}(Y)\) and \(\mathrm{Top}(U)\)
+are complementary subtopoi of one another (use 9.2.5 and 9.1.7.2 e)). The same will still hold
+in the general case, and we shall see that this property uniquely characterizes the subtopos in question.
+It therefore deserves, in every respect, the name <u>closed subtopos complementary</u> to the open \(U\) in question, or to the
+open subtopos defined by \(U\). The details of the construction of this topos \(\mathscr{F}\), and of the inverse image functor
+\(i^* : E \to \mathscr{F}\), will be given in the present section, while section 9.4 will develop its first
+properties.</p>
+<h4 id="IV.9.3.2">9.3.2.</h4>
+<p>Let, then, as in 9.2.1, \(E\) be a topos, \(U\) an open of \(E\), and consider the localization
+morphism
+\[
+(9.3.2.1) \qquad j : \mathscr{U} = E_{/U} \to E ,
+\]
+which is an open embedding.</p>
+<p>For every object \(X\) of \(E\), set
+\[
+(9.3.2.2) \qquad X_{\mathbf{C}U} = U \sqcup_{U \times X} X ,
+\]
+where the amalgamation is taken over the canonical projections
+\[
+\mathrm{pr}_1 : U \times X \to U , \qquad \mathrm{pr}_2 : U \times X \to X
+\]
+We thus have a <u>cocartesian</u> diagram (I 10) in \(E\), depending functorially on \(X\):
+\[
+(9.3.2.3) \qquad
+\xymatrix{
+U \times X \ar[r]^-{\mathrm{pr}_2} \ar[d]_-{\mathrm{pr}_1} &amp; X \ar[d] \\
+U \ar[r] &amp; X_{\mathbf{C}U}
+}
+\]
+Note that in the example considered in 9.3.1, \(X_{\mathbf{C}U}\) is canonically isomorphic to \(i_* i^*(X)\) (where
+\(i : Y \to T\) is the inclusion), and \(X \to X_{\mathbf{C}U}\) identifies with the adjunction morphism.</p>
+<div class="thm thm-plain proposition" id="IV.9.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.3.3</span></div>
+  <div class="thm-body">
+  <p>With the preceding notation, we have the following:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>For every object \(X\) of \(E\), the following conditions are equivalent:</p>
+  <p>(i) There exists an object \(Y\) of \(E\) and an isomorphism \(X \approx Y_{\mathbf{C}U}\).</p>
+  <p>(ii) The canonical morphism \(X \to X_{\mathbf{C}U}\) is an isomorphism.</p>
+  <p>(iii) The canonical morphism \(\mathrm{pr}_2 : X \times U \to U\) is an isomorphism (i.e. \(j^*(X)\) is a
+final object of \(E_{/U}\)).</p></li>
+  <li><span class="item-label">b)</span> <p>For every morphism
+\[
+m : X \to X'
+\]
+in \(E\), the following conditions are equivalent:</p>
+  <p>(i') The diagram
+\[
+\xymatrix{
+X \ar[r]^-{m} \ar[d] &amp; X' \ar[d] \\
+X_{\mathbf{C}U} \ar[r] &amp; X'_{\mathbf{C}U}
+}
+\]
+is cartesian.</p>
+  <p>(ii') The morphism \(m \times \mathrm{id}_U : X \times U \to X' \times U\) is an isomorphism, i.e. \(j^*(m)\) is an
+isomorphism.</p></li>
+  <li><span class="item-label">c)</span> <p>the functor
+\[
+X \to X_{\mathbf{C}U}
+\]
+from \(E\) to \(E\) is left exact, transforms epimorphic families into epimorphic families, commutes
+with filtered inductive limits and with amalgamated sums.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> We first prove the proposition in the case where \(E\) is of the form \(\widehat{C}\), where \(C\)
+is a small category, and for this we are reduced by I.3.1 to the case where \(E\) is the "punctual" topos (Ens), where
+the proposition is obvious. We pass from there to the general case by the standard procedures of II 4, by using the
+"associated sheaf" functor.</p>
+<div class="thm thm-plain proposition" id="IV.9.3.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.3.4</span></div>
+  <div class="thm-body"><p>With the notation of 9.3.2, the strictly full subcategory \(\mathscr{F}\) of \(E\)
+defined by the subobjects \(X\) of \(E\) such that \(j^*(X)\) is a final object of \(\mathscr{U}\) (cf. 9.3.3 a)) is a subtopos of
+\(E\), i.e. (9.1.1. ) it is a topos, and the inclusion functor \(i_* : \mathscr{F} \to E\) is the direct image functor for a
+morphism of topoi \(i : \mathscr{F} \to E\), whose inverse image functor is the functor \(X \mapsto i^* X = X_{\mathbf{C}U}\). The
+adjunction morphism \(X \to i^* i_* X\) is the canonical morphism \(X \to X_{\mathbf{C}U}\) of (9.3.2.3)</p></div>
+</div>
+<p><strong>Proof:</strong> For every object \(X\) of \(E\), denote by \(u(X)\) the canonical morphism
+\(X \to X_{\mathbf{C}U}\). The morphism \(u(X)\) is functorial in \(X\) and for every object \(X\),
+\(u(X_{\mathbf{C}U})\) is an isomorphism.
+It then follows formally and trivially from these two properties that the functor \(i^*\) is left adjoint to the
+functor \(i_*\) and that the adjunction morphism is \(u(X)\). Since the functor \(X \to X_{\mathbf{C}U}\) is left exact, the
+functor \(i^*\) is left exact. It then follows from II 5.5 that \(\mathscr{F}\) is a topos, and from definition 3.1 that the
+pair \((i^*, i_*)\) is a morphism of topoi.</p>
+<h4 id="IV.9.3.5">9.3.5.</h4>
+<p>The subtopos \(\mathscr{F}\) of \(E\) described in 9.3.4 is called the <u>closed subtopos of \(E\) complementary to
+the open</u> \(U\) of \(E\), or (equivalently) to the open subtopos of \(E\) corresponding to \(U\). In accordance with 9.1.1 b), the
+morphism \(i : \mathscr{F} \to E\) constructed in 9.3.4. is called the <u>inclusion morphism</u>. A full subcategory
+\(\mathscr{F}\) of \(E\) is called a <u>closed subtopos</u> of \(E\) if there exists an open \(U\) of \(E\) such that \(\mathscr{F}\) is the closed
+subtopos complementary to \(U\). Note that this \(U\) is uniquely determined as \(i_*(\varnothing_{\mathscr{F}})\), where
+\(\varnothing_{\mathscr{F}}\) is the initial object of \(\mathscr{F}\), equal to \(i^*(\varnothing_E)\) ; it is also called the <u>open of \(E\) complementary to the
+closed subtopos</u> \(\mathscr{F}\) and the subtopos of \(E\) defined by \(U\) is also called the <u>open subtopos of \(E\)
+complementary to</u> \(\mathscr{F}\). Finally, an embedding of topoi (9.1.1 a)) \(i : F \to E\) is said to be a <u>closed
+embedding</u> if the corresponding subtopos of \(E\) is closed.</p>
+<p>If \(G\) is a Group over \(E\), \(s \in \mathrm{Hom}(e_E,G)\), we call <u>support</u> of \(G\) (resp. of \(S\)) the closed subtopos
+of \(E\) complementary to the open cosupport of \(G\) (resp. \(s\)) (8.5.1, 8.5.2).</p>
+<h4 id="IV.9.3.6">9.3.6.</h4>
+<p>With the notation of 9.3.2. and 9.3.4. we thus obtain two morphisms of topoi
+\[
+(9.3.6.1) \qquad \mathscr{U} \xrightarrow{\ j\ } E \xleftarrow{\ i\ } \mathscr{F} ,
+\]
+defining five functors forming two sequences of adjoint functors \((j_! , j^* , j_*)\) and \((i^* , i_*)\):
+\[
+(9.3.6.2) \qquad
+\xymatrix@C=3em{
+\mathscr{U} \ar@&lt;1ex&gt;[r]^-{j_!} \ar@&lt;-1ex&gt;[r]_-{j_*} &amp; E \ar[l]_-{j^*} \ar@&lt;1ex&gt;[r]^-{i^*} &amp; \mathscr{F} \ar@&lt;1ex&gt;[l]^-{i_*}
+}
+\]
+The functor
+\[
+(9.3.6.3) \qquad \rho = i^* j_* : \mathscr{U} \to \mathscr{F}
+\]
+is called the <u>gluing functor</u> relative to the open \(U\) of \(E\); more generally if \(\mathscr{U}\) and \(\mathscr{F}\) are two
+arbitrary topoi, a functor \(\rho : \mathscr{U} \to \mathscr{F}\) is called a <u>gluing functor</u> if it is left exact and
+accessible (I.9.2), or equivalently (I.8 ), if it admits a pro-adjoint. The reasons for this
+terminology will appear in 9.4.1 d) and 9.5.4. below.</p>
+<h3 id="IV.9.4">9.4. First properties of the closed subtopos \(\mathscr{F}\) and of \(i : \mathscr{F} \to E\)</h3>
+<div class="thm thm-plain proposition" id="IV.9.4.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.4.1</span></div>
+  <div class="thm-body">
+  <p>The notation is that of 9.3.2 and 9.3.4.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The functor \(i_* : \mathscr{F} \to E\) transforms epimorphic families into epimorphic
+families. It commutes with the formation of amalgamated sums and filtered inductive limits.</p></li>
+  <li><span class="item-label">b)</span> <p>For every object \(X\) of \(E\) such that the projection morphism \(U \times X \to U\) is an
+epimorphism, the adjunction morphism \(X \to i_* i^* X\) is an epimorphism.</p></li>
+  <li><span class="item-label">c)</span> <p>The pair of functors \((i^*, j^*)\) from \(E\) to \(\mathscr{F}\) and \(\mathscr{U}\) respectively is
+conservative (I 6.1) i.e. a morphism \(m\) of \(E\) is an isomorphism if and only if \(i^*(m)\) and \(j^*(m)\) are
+isomorphisms (this is equivalent to saying that the pair of functors \((i^*, j^*)\) is faithful (6.4.0)).</p></li>
+  <li><span class="item-label">d)</span> <p>The gluing functor \(\rho = i^* j_* : \mathscr{U} \to \mathscr{F}\) is a left exact and
+accessible functor (I 9.2), or equivalently (I 8. ) it admits a pro-adjoint \(\sigma : \mathrm{Pro}\, \mathscr{F} \to \mathrm{Pro}\, \mathscr{U}\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof:</strong> a) follows from 9.3.3 c). To prove b), it suffices to refer to the
+definition (9.3.2.2) of \(X_{\mathbf{C}U}\), taking into account that \(i_* i^* X = X_{\mathbf{C}U}\) (9.3.4). Assertion c) follows from
+9.3.3 b). The functors \(i_*\) and \(j_*\) are left exact and consequently \(\rho\) is left exact. The functor \(j_*\) is a
+direct image functor for a morphism of topoi and consequently it is accessible (I 9.5; note that a topos
+is an accessible category (I 9.11.3)). Since the functor \(i^*\) commutes with inductive limits (it is an
+inverse image functor), the functor \(\rho\), being the composite of two accessible functors, is accessible.</p>
+<div class="thm thm-plain proposition" id="IV.9.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.4.2</span></div>
+  <div class="thm-body"><p>Let \(E'\) be a topos. Then the functor \(h \mapsto i \circ h\):
+\[
+\underline{\mathrm{Homtop}}(E' ,\mathscr{F}) \to \underline{\mathrm{Homtop}}(E', E)
+\]
+is fully faithful, and its essential image consists of the morphisms of topoi \(g : E' \to E\) such that
+\(g^*(U)\) is an initial object \(\varnothing_{E'}\) of \(E'\).</p></div>
+</div>
+<p>By 9.1.4, we know that the functor in question is fully faithful and that \(g\) is in its essential
+image if and only if for every object \(X'\) of \(E'\), the object \(g_*(X')\) of \(E\) belongs to \(\mathscr{F}\), i.e. that we have
+\[
+(*) \qquad j^*(g_*(X')) \approx e_{\mathscr{U}} \quad \text{for all } X' \in \operatorname{Ob} E' .
+\]
+Now, set \(U' = g^*(U)\), and consider the diagram of topoi
+\[
+\xymatrix{
+E'_{/U'} \ar[r]^-{j'} \ar[d]_-{g_U} &amp; E' \ar[d]^-{g} \\
+E_{/U} \ar[r]_-{j} &amp; E
+}
+\]
+
+it is clear that we have a canonical isomorphism
+\[
+j^*(g_*(X')) \xrightarrow{\ \sim\ } g_{U*}(j'^*(X')) ,
+\]
+on the other hand it is also immediate that the functor \(j'^*\) is essentially surjective, so the condition (∗)
+is equivalent to the condition
+\[
+(**) \qquad g_{U*}(Y') \xrightarrow{\ \sim\ } e_{\mathscr{U}} \quad \text{for all } Y' \in \operatorname{Ob} E'_{/U'} .
+\]
+Using the adjunction property of \(g_{U*}\) and \(g_U^*\), we see immediately that this means that \(g_U^*(Y)\) is an
+initial object of \(E'_{/U'}\), for every object \(Y\) of \(\mathscr{U}\), or again (using the fact that the initial object of \(E'_{/U'}\) is strict
+(II 4.5)) that this holds for \(Y = e_{\mathscr{U}}\), the final object of \(\mathscr{U}\). But this also means that the final object \(U'\) of
+\(E'_{/U'}\) is initial, or, which is manifestly the same thing, if and only if \(U'\) is an initial object \(\varnothing_{E'}\)
+of \(E'\), q.e.d.</p>
+<div class="thm thm-plain corollary" id="IV.9.4.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.4.3</span></div>
+  <div class="thm-body"><p>Let \(g : E' \to E\) be a morphism of topoi, \(U' = g^*(U)\), \(\mathscr{U}' = E'_{/U'}\), and let \(\mathscr{F}'\)
+be the closed subtopos of \(E'\) complementary to the open \(U'\), and finally \(i' : \mathscr{F}' \to E'\) the inclusion morphism. Then the
+morphism of topoi \(g \circ i' : \mathscr{F}' \to E\) factors, up to isomorphism, through a morphism of topoi
+\(g_{\mathscr{F}} : \mathscr{F}' \to \mathscr{F}\), and the corresponding diagram of topoi
+\[
+(9.4.3.1) \qquad
+\xymatrix{
+\mathscr{F}' \ar[r]^-{i'} \ar[d]_-{g_{\mathscr{F}}} &amp; E' \ar[d]^-{g} \\
+\mathscr{F} \ar[r]_-{i} &amp; E
+}
+\]
+is 2-cartesian (cf. 5.11).</p></div>
+</div>
+<p>This follows formally from 9.4.2 and the definitions.</p>
+<p>With the terminology introduced in 9.1.6 d), one can thus say, in particular, that <u>the inverse
+image under a morphism of topoi \(g : E' \to E\) of a <u>closed</u> subtopos \(\mathscr{F}\) of \(E\) is a <u>closed</u> subtopos \(\mathscr{F}'\)
+of \(E'\)</u> (namely the closed subtopos complementary to the open \(U' = g^*(U)\), where \(U\) is the open of \(E\)
+complementary to \(\mathscr{F}\)).</p>
+<div class="thm thm-plain corollary" id="IV.9.4.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.4.4</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(\mathscr{U}\) an open subtopos of \(E\), and \(\mathscr{F}\) the complementary closed
+subtopos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>One has
+\[
+\mathscr{U} \cap \mathscr{F} \approx \mathrm{Top}(\varnothing) , \qquad \mathscr{U} \vee \mathscr{F} = E ,
+\]
+where the sign \(\vee\) denotes the Sup in the set of all subtopoi of \(E\) (9.1.2 c)). (With the terminology
+introduced in 9.1.13, \(\mathscr{U}\) and \(\mathscr{F}\) are subtopoi of \(E\) complementary to one another.)</p></li>
+  <li><span class="item-label">b)</span> <p>\(\mathscr{U}\) (resp. \(\mathscr{F}\)) is the largest among the subtopoi \(E'\) of \(E\) such that one has
+\(E' \cap \mathscr{F} \approx \mathrm{Top}(\varnothing)\) (resp. \(\mathscr{U} \cap E' \approx \mathrm{Top}(\varnothing)\)).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> a) The first relation amounts to saying that if \(E'\) is a topos and \(g : E' \to E\) is a
+morphism of topoi that factors, up to isomorphism, through both \(\mathscr{U}\) and \(\mathscr{F}\), then \(E' \approx \mathrm{Top}(\varnothing)\); now by
+virtue of 9.2.5 and 9.4.2, the hypothesis means that \(g^*(U)\) is at once an initial object and a final object of \(E'\),
+whence the conclusion. For the second relation, one notes that by 9.1.7.2 e) it is equivalent to 9.4.1 c).</p>
+<p>b) Suppose that \(E' \cap \mathscr{F} \approx \mathrm{Top}(\varnothing)\); by virtue of 9.4.3 \(E' \cap \mathscr{F}\) is equivalent to the subtopos
+of \(E'\) complementary to \(g^*(U)\), where \(g : E' \to E\) is the inclusion morphism, so the condition considered
+means that \(U' = g^*(U)\) is a final object of \(E'\), i.e. (9.2.5) that \(E' \subset \mathscr{U}\). Suppose that
+\(\mathscr{U} \cap E' \approx \mathrm{Top}(\varnothing)\); by virtue of 5.11 \(U \cap E'\) is equivalent to \(E'_{/U'}\), so the condition considered
+means that \(U'\) is an initial object of \(E'\), i.e. (9.4.2) that \(E' \subset \mathscr{F}\).</p>
+<div class="thm thm-plain corollary" id="IV.9.4.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.4.5</span></div>
+  <div class="thm-body"><p>Let \((\mathscr{F}_i)_{i \in I}\) be a family of closed subtopoi of the topos \(E\), and for every
+\(i \in I\), let \(U_i\) be the open of \(E\) complementary to \(\mathscr{F}_i\). Then the subtopos of \(E\) intersection of the \(\mathscr{F}_i\) (9.1.3)
+is a closed subtopos, whose complementary open is \(U = \mathrm{Sup}\, U_i\).</p></div>
+</div>
+<p>This follows formally from the universal property of the intersection as a 2-product and from 9.4.2,
+taking into account that for a morphism of topoi \(g : E' \to E\), \(g^*(U) = \mathrm{Sup}\, g^*(U_i)\) is an initial object if and
+only if the \(g^*(U_i)\) are.</p>
+<p>One proves in an analogous way:</p>
+<div class="thm thm-plain corollary" id="IV.9.4.6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.4.6</span></div>
+  <div class="thm-body"><p>With the notation of 9.4.5 suppose \(I\) finite. Then the subtopos of \(E\) least
+upper bound of (9.1.2 c)) is a closed subtopos of \(E\), whose complementary open is equal to \(\bigcap U_i\).</p></div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.4.7">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.4.7</span> (Gluing of subtopoi)</div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(E'\) be a subtopos of \(E\), \((S_i)_{i \in I}\) a family of objects of \(E\) covering
+the final object, and for every \(i \in I\), let \(S'_i\) be the inverse image of \(S_i\) in \(E'\), and \(E'_i \approx E'_{/S'_i}\) the subtopos of
+\(E_i = E_{/S_i}\) inverse image under the localization morphism \(E_i \to E\) of the subtopos \(E'\) of \(E\) (9.1.6 d) and 5.11).
+Show that for an object \(X\) of \(E\), \(X\) belongs to \(E'\) if and only if for every \(i \in I\), the inverse image \(X|S_i\)
+of \(X\) in \(E_i\) belongs to \(E'_i\).</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that \(E\) is of the form \(\widetilde{C}\), where \(C\) is a \(\mathcal{U}\)-site. Show that the
+presheaf on \(C\)
+\[
+S \mapsto \text{set of subtopoi of the topos } (C_{/S})^{\sim} \approx E_{/\varepsilon(S)}
+\]
+is a sheaf. \(E\) being again arbitrary, conclude that there exists an element of \(E\) which represents the
+functor
+\[
+S \mapsto \text{set of subtopoi of the topos } E_{/S} ;
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>With the notation of a), show that in order for the subtopos \(E'\) of \(E\) to be an
+open subtopos (resp. a closed subtopos), it is necessary and sufficient that for every \(i \in I\), the same hold for the
+induced subtopos \(E'_i\) of \(E_i\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.4.8">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.4.8</span> (Interior, exterior, closure and boundary of a subtopos)</div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(E'\) a subtopos, \(i : E' \to E\) the inclusion morphism.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Show that \(i_*(\varnothing_{E'})\) is the largest open \(U\) of \(E\) such that one has
+\(E' | \mathscr{U} \approx \mathrm{Top}(\varnothing)\), where \(\mathscr{U}\) is the open subtopos of \(E\) defined by \(U\). This \(U\), or \(\mathscr{U}\), will be called
+the <u>exterior</u> of the subtopos \(E'\) of \(E\), and the closed subtopos of \(E\) complementary to \(U\) the <u>closure</u> of \(E'\).</p></li>
+  <li><span class="item-label">b)</span> <p>Show that there exists a largest open \(V\) of \(E\) such that the corresponding open
+subtopos \(\mathscr{V}\) of \(E\) is contained in \(E'\). (Use 9.2.7.) This \(V\), or \(\mathscr{V}\), will be called the <u>interior</u> of the
+subtopos \(E'\) of \(E\). The opens \(U\) and \(V\) of \(E\) are disjoint (\(U \cap V = \varnothing_E\)); the closed subtopos of \(E\)
+complementary to \(\mathrm{Sup}(U,V) = \mathscr{U} \cup \mathscr{V}\) is called the <u>boundary</u> of the subtopos \(E'\) of \(E\).</p></li>
+  <li><span class="item-label">c)</span> <p>In order for \(E'\) to be an open (resp. closed) subtopos of \(E\), it is necessary and sufficient that it
+be equal to its interior (resp. that it be equal to its closure). In order for the boundary of \(E'\) to be empty, it is necessary
+and sufficient that \(E'\) be an open and closed subtopos of \(E\), or again, that it be the open subtopos of \(E\)
+defined by an open \(V\) of \(E\) which is a <u>direct summand</u> of the final object \(e\), i.e. such that there exists a subobject \(V\)
+of \(e\) with \(e \approx U \cup V\). In order for the exterior of \(E'\) to be "empty", i.e. for the closure to be equal to \(E\), it is
+necessary and sufficient that \(i : E' \to E\) be dominant (8.8).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(S\) be an object of \(E\), \(F = E_{/S}\) the induced topos, \(F' \approx F_{/S'}\) the subtopos of \(F\)
+induced by the subtopos \(E'\) of \(E\). Show that the exterior (resp. the closure, resp. the interior, resp. the
+boundary) of \(F'\) is induced by the exterior (resp. ...) of \(E'\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.4.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.4.9</span> (Locally closed subtopoi of a topos)</div>
+  <div class="thm-body">
+  <p>A subtopos \(F\) of a topos \(E\) is called a <u>locally closed subtopos</u> of \(E\) if it is an
+intersection of an open subtopos and a closed subtopos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Prove that the intersection of a finite family of locally closed subtopoi of \(E\)
+is locally closed. If \(g : E' \to E\) is a morphism of topoi, prove that the inverse image (9.1.6 d)) of a
+locally closed subtopos of \(E\) is a locally closed subtopos of \(E'\).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(X\) be a topological space, and \(E = \mathrm{Top}(X)\). For every subset \(X'\) of \(X\),
+consider the subtopos \(T(X')\) of \(E\) essential image of \(\mathrm{Top}(X')\) in \(\mathrm{Top}(X)\). Show that if \(X'\) is a
+locally closed subset, \(T(X')\) is a locally closed subtopos of \(E\), the converse being true if one
+assumes moreover \(X\) and \(X'\) sober. Prove that \(X' \mapsto T(X')\) establishes an isomorphism of ordered sets
+between the set of locally closed subsets \(X'\) of \(X\) and the set of locally closed subtopoi of
+\(E\).</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(F\) be a subtopos of \(E\). Show that every open subtopos of \(F\) is induced by
+an open subtopos of \(E\). (Use 9.1.8 c).) Show that \(F\) is a locally closed subtopos of \(E\) if and
+only if it is an open subtopos of its closure (9.4.8 a)). Conclude, using 9.4.8 d), that the
+property for \(F\) of being a locally closed subtopos of \(E\) is a local property on \(E\).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(F\) be a locally closed subtopos of \(E\). Show that among all the ways
+of writing \(F\) as an intersection of an open subtopos \(\mathscr{U}\) and a closed subtopos \(\mathscr{F}\) of \(E\), there is one
+with \(\mathscr{U}\) the largest possible, and \(\mathscr{F}\) the smallest possible. (Take \(\mathscr{F}\) = closure of \(F\), and \(\mathscr{U}\) = largest
+open subtopos inducing on \(\mathscr{F}\) the subtopos \(F\).) Compatibility of the formation of \(\mathscr{U}, \mathscr{F}\) with
+localization on \(E\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.4.10">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.4.10</span></div>
+  <div class="thm-body"><p>Develop the notion of <u>constructible subtopos</u>, <u>locally constructible</u>,
+<u>quasi-constructible</u>, <u>locally quasi-constructible</u>, on the model of the notions familiar in the case of
+topological spaces (EGA \(0_{\mathrm{III}}\) 9.1, EGA IV 10.1). In the case of a topos of the form \(\mathrm{Top}(X)\), one
+recovers a bijection between the set of constructible (resp. ...) subsets of \(X\), and the set of
+constructible (resp. ...) subtopoi of \(\mathrm{Top}(X)\).</p></div>
+</div>
+<h3 id="IV.9.5">9.5. The gluing theorem</h3>
+<h4 id="IV.9.5.1">9.5.1.</h4>
+<p>Let \(f : A \to B\) be a functor between two categories. Denote by \((B,A,f)\) the following category:
+the objects of \((B,A,f)\) are the triples
+\[
+(X,Y,u)
+\]
+where \(X\) is an object of \(B\), \(Y\) an object of \(A\), and \(u\) a morphism of \(X\) into \(f(Y)\); the morphisms between two
+objects \((X,Y,u)\) and \((X',Y',u')\) are the pairs \((m,m')\), where \(m\) is a morphism of \(X\) into \(X'\) and \(m'\) a
+morphism of \(Y\) into \(Y'\), such that the diagram below is commutative:
+\[
+\xymatrix{
+X \ar[r]^-{u} \ar[d]_-{m} &amp; f(Y) \ar[d]^-{f(m')} \\
+X' \ar[r]_-{u'} &amp; f(Y')
+}
+\]
+the composition of morphisms is defined in the obvious manner.</p>
+<h4 id="IV.9.5.2">9.5.2.</h4>
+<p>Let us remark that the category \((B,A,f)\) depends functorially on the system of data \(A, B,
+f\), in a sense that we leave to the reader the task of making precise. In particular, if \(f'\) is a second functor from
+\(A\) into \(B\), then any morphism of functors
+\[
+f \xrightarrow{\ u\ } f'
+\]
+defines a functor \((A,B,f) \to (A,B,f')\), which is an isomorphism if \(u : f \to f'\) is.</p>
+<h4 id="IV.9.5.3">9.5.3.</h4>
+<p>Let us return to the situation of 9.3, and consider the category \((\mathscr{F}, \mathscr{U}, \rho)\) defined in 9.5.1. To
+each object \(X\) of \(E\) there corresponds an object \((i^*X, j^*X, h(X) : i^*X \to \rho j^*X)\) of \((\mathscr{F},\mathscr{U},\rho)\) where \(h(X)\)
+is obtained by transforming, under the functor \(i^*\), the adjunction morphism \(X \to j_* j^*(X)\) (one has \(\rho = i^* j_*\) (9.10)).
+One has thus defined a functor
+\[
+(9.5.3.1) \qquad \Phi : E \to (\mathscr{F}, \mathscr{U}, \rho) .
+\]</p>
+<div class="thm thm-plain theorem" id="IV.9.5.4">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">9.5.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(E\) be a topos, \(\mathscr{U}\) an open subtopos of \(E\), \(\mathscr{F}\) the complementary closed
+subtopos. The functor
+\[
+\rho = i^* j_* : \mathscr{U} \to \mathscr{F}
+\]
+is left exact and accessible and the functor \(\Phi\) (9.5.3.1) is an equivalence of categories.</p></li>
+  <li><span class="item-label">b)</span> <p>Conversely, let \(\mathscr{U}\) and \(\mathscr{F}\) be two topoi and \(\rho : \mathscr{U} \to \mathscr{F}\) a gluing functor
+(9.3.6) (i.e. accessible (I 9.2) and left exact). The category \(E = (\mathscr{F},\mathscr{U}, \rho)\) is a topos. Let
+\(\varnothing_{\mathscr{F}}\) be an initial object of \(\mathscr{F}\), \(e_{\mathscr{U}}\) a final object of \(\mathscr{U}\), and let
+\(U = (\varnothing_{\mathscr{F}}, e_{\mathscr{U}}, \varnothing_{\mathscr{F}} \to \rho(e_{\mathscr{U}})) \in \operatorname{Ob} E\). The functor \(X \mapsto (\varnothing_{\mathscr{F}}, X, \rho(X))\) induces an
+equivalence of \(\mathscr{U}\) onto \(E_{/U}\), hence with the open subtopos \(\mathscr{U}\) of \(E\) defined by \(U\). The functor
+\(Y \mapsto (Y,e,Y \to \rho(e))\) is a closed embedding (9.3.5), i.e. induces an equivalence of \(\mathscr{F}\) with a closed
+subtopos \(\mathscr{F}'\) of \(E\). The subtopoi \(\mathscr{U}\) and \(\mathscr{F}'\) are complementary. Let \(\rho' : \mathscr{U} \to \mathscr{F}'\) be the gluing
+functor. The functors \(\rho\) and \(\rho'\) are compatible with the equivalences made explicit above.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark definition" id="IV.9.5.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">9.5.5</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{U}\) and \(\mathscr{F}\) be two topoi and \(\rho : \mathscr{U} \to \mathscr{F}\) a gluing functor (9.3.6). The
+topos \((\mathscr{F},\mathscr{U},\rho)\) is called the <u>topos constructed from \(\mathscr{U}\) and \(\mathscr{F}\) by gluing</u> by means of the functor
+\(\rho\).</p></div>
+</div>
+<h4 id="IV.9.5.6">9.5.6. Proof of 9.5.4. a)<sup class="footnote-ref"><a id="IV-fn19ref" href="#IV-fn19">(∗)</a></sup></h4>
+<p>The first assertion is merely a reminder of 9.4.1 d). The pair of functors \((i^*, j^*)\) is conservative,
+or again, faithful (9.4.1 c)). A fortiori the functor \(\Phi\) is faithful. Let us show that it is fully faithful. It follows
+from 9.3.3 b) that, for every object \(X\) of \(E\), the diagram below is cartesian:
+\[
+(*) \qquad
+\xymatrix{
+X \ar[r] \ar[d] &amp; j_* j^* X \ar[d] \\
+i_* i^* X \ar[r] &amp; i_* i^* j_* j^* X
+}
+\]
+Let then \(X\) and \(Y\) be two objects of \(E\), and \((m,m')\):
+\[
+\xymatrix{
+i^* X \ar[r] \ar[d]_-{m} &amp; i^* j_* j^* X \ar[d]^-{i^* j_* m'} \\
+i^* Y \ar[r] &amp; i^* j_* j^* Y
+}
+\]
+a morphism between \(\Phi(X)\) and \(\Phi(Y)\). Using the functoriality of the cartesian product and the diagrams (∗),
+one obtains a morphism \(w : X \to Y\) which makes commutative the diagrams below:
+\[
+\xymatrix{
+X \ar[r]^-{w} \ar[d] &amp; Y \ar[d] \\
+j_* j^* X \ar[r] &amp; j_* j^* Y
+}
+\qquad
+\xymatrix{
+X \ar[r]^-{w} \ar[d] &amp; Y \ar[d] \\
+i_* i^* X \ar[r] &amp; i_* i^* Y
+}
+\]
+Applying respectively the functors \(j^*\) and \(i^*\) one obtains: \(j^* w = m'\), \(i^* w = m\). Let us now show
+that the functor \(\Phi\) is essentially surjective. Let \((Y,X,u : Y \to i^* j_*(X))\) be an object of \((\mathscr{F},\mathscr{U},i^* j_*)\). One
+deduces from it a diagram:
+\[
+\xymatrix{
+&amp; j_* X \ar[d] \\
+i_* Y \ar[r]_-{i_* u} &amp; i_* i^* j_* X
+}
+\]
+Whence, taking the fibre product, a cartesian diagram:
+\[
+(**) \qquad
+\xymatrix{
+W \ar[r] \ar[d] &amp; j_* X \ar[d] \\
+i_* Y \ar[r]_-{i_* u} &amp; i_* i^* j_* X
+}
+\]
+We leave to the reader the task of showing that \(\Phi(W)\) is isomorphic to \((Y,X,u : Y \to i^* j_*(X))\) and that the
+diagram (∗∗) is isomorphic to the diagram (∗) relative to \(W\).</p>
+<h4 id="IV.9.5.7">9.5.7. Proof of 9.5.4.1).</h4>
+<p>We shall confine ourselves to showing that \((\mathscr{F},\mathscr{U},\rho)\) is a topos. The proof of the other
+assertions is left to the reader. Let us verify properties a), b), c), d) of 1.1.2.</p>
+<p>a) <u>Finite projective limits are representable</u>: Clear, since the categories \(\mathscr{U}\) and \(\mathscr{F}\) are
+topoi and \(\rho\) commutes with finite projective limits.</p>
+<p>b) <u>Direct sums are representable, disjoint and universal</u> Let
+\((Y_i \xrightarrow{u_i} \rho(X_i))\), \(i \in I\), be a family of objects of \((\mathscr{F},\mathscr{U},\rho)\) By definition of inductive limits, one has
+a canonical morphism
+\[
+\coprod_{i \in I} \rho(X_i) \to \rho(\coprod_{i \in I} X_i)
+\]
+
+whence, by composing with the morphism \(\coprod u_i\), a morphism
+\[
+n : \coprod_{i \in I} Y_i \to \rho(\coprod_{i \in I} X_i) .
+\]
+One verifies immediately that this last object is the direct sum of the family considered, and that this
+direct sum is disjoint and universal.</p>
+<p>c) <u>Equivalence relations are effective and universal</u>: Let
+\[
+\xymatrix{
+R_1 \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] \ar[d] &amp; Y \ar[d]^-{w} \\
+\rho(R_2) \ar@&lt;0.5ex&gt;[r]^-{\rho(u)} \ar@&lt;-0.5ex&gt;[r]_-{\rho(v)} &amp; \rho(X)
+}
+\]
+be an equivalence relation on the object \(Y \xrightarrow{\ w\ } \rho(X)\). The relation \(R_1 \rightrightarrows Y\) is then an equivalence
+relation on \(Y\) in \(\mathscr{F}\), and the relation \(R_2 \underset{v}{\overset{u}{\rightrightarrows}} X\) is an equivalence relation on \(X\) in
+\(\mathscr{U}\). The quotients \(Y/R_1\), \(\rho(X)/\rho(R_2)\), \(X/R_2\) are representable in \(\mathscr{F}\) and \(\mathscr{U}\) since these categories are
+topoi. Moreover, by definition of inductive limits, the canonical morphism \(\rho(X) \to \rho(X/R_2)\) factors
+through \(\rho(X)/\rho(R_2)\). One deduces from it, by the functoriality of inductive limits, a canonical morphism
+\(Y/R_1 \xrightarrow{\ t\ } \rho(X/R_2)\). One verifies that this last object is the quotient of \(Y \xrightarrow{\ w\ } \rho(X)\) by the
+equivalence relation considered, that this quotient is effective (I 10) and that all these properties are
+preserved by base change.</p>
+<p>d) <u>\((\mathscr{F},\mathscr{U},\rho)\) admits a small generating family</u>. This property follows from (1.9.2 5) (taking into
+account that \(\mathscr{F}\) is accessible), by taking \(B = \Delta_1 = (0 \to 1)\), \(E_o = \mathscr{F}\), \(E_1 = \mathscr{U}\),
+\(f^* = \rho : E_1 \to E_o\), whence \(\underline{\mathrm{Hom}}_B(B,E) = (\mathscr{F},\mathscr{U},\rho)\).</p>
+<p>One can also avoid recourse to 1.9.25 (whose given proof was rather painful!) and
+use the hypothesis on \(\rho\) in the form that \(\rho\) admits a pro-adjoint
+\[
+\sigma : \mathrm{Pro}(\mathscr{F}) \to \mathrm{Pro}(\mathscr{U}) ,
+\]
+(this interpretation (I 8) resting on (I 9.), whose proof is markedly more comprehensible). It then
+suffices to note that if \(C'\) (resp. \(C''\)) is a generating subcategory of \(\mathscr{U}\) (resp. \(\mathscr{F}\)), and if for every
+\(X'' \in \operatorname{Ob} C''\), one represents \(\sigma(X'')\) in the form of a projective system \((\sigma(X'')_i)_{i \in I(X')}\), where \(I(X')\) is
+a small filtered ordered set, then the family of objects of \(E\) which are, either of the form
+\((\varnothing_{\mathscr{F}}, X', \varnothing_{\mathscr{F}} \to \rho(X'))\) with \(X' \in \operatorname{Ob} C'\), or of the form
+\((X'', \sigma(X'')_i , u_{X''} : X'' \to \rho(\sigma(X'')_i))\), where \(X'' \in \operatorname{Ob} C''\), \(i \in I(X'')\), and \(u_{X''}\) corresponds by
+adjunction to the canonical morphism \(\sigma(X'') \to \sigma(X'')_i\), — is a generating family (obviously small) if
+\(C'\), \(C''\) are chosen small. The verification of this fact is indeed immediate, and left to the reader.</p>
+<h4 id="IV.9.5.4.8">9.5.4.8.</h4>
+<p>Let us use the notation of 9.5.7 b), and show how one can make explicit, up to canonical
+isomorphisms of functors, the system of functors (9.3.6.2), where one takes \(E = (\mathscr{F},\mathscr{U},\rho)\). The detail of the
+verifications of the assertions below (essentially mechanical with the help of 9.5.4) is left to the reader.</p>
+<h4 id="IV.9.5.8.1">9.5.8.1.</h4>
+<p>The functor
+\[
+i^* : (\mathscr{F},\mathscr{U},\rho) \to \mathscr{F}
+\]
+is given by
+\[
+i^*(X,Y,u : X \to \rho(Y)) = X .
+\]</p>
+<h4 id="IV.9.5.8.2">9.5.8.2.</h4>
+<p>The functor
+\[
+i_* : \mathscr{F} \to (\mathscr{F},\mathscr{U},\rho)
+\]
+is given by \(i_*(X) = (X,e,X \to \rho(e))\) (\(e\) = final object of \(\mathscr{U}\)).</p>
+<h4 id="IV.9.5.8.3">9.5.8.3.</h4>
+<p>The adjunction morphism
+\[
+\mathrm{id} \to i_* i^*
+\]
+is isomorphic to the functorial morphism
+\[
+\xymatrix{
+X \ar[r]^-{u} \ar[d]_-{\mathrm{id}} &amp; \rho(Y) \ar[d] \\
+X \ar[r] &amp; \rho(e)
+}
+\]</p>
+<h4 id="IV.9.5.8.4">9.5.8.4.</h4>
+<p>The functor
+\[
+j^* : (\mathscr{F},\mathscr{U},\rho) \to \mathscr{U}
+\]
+is given by \(j^*(X,Y,u : X \to \rho(Y)) = Y\).</p>
+<h4 id="IV.9.5.8.5">9.5.8.5.</h4>
+<p>The functor
+\[
+j_! : \mathscr{U} \to (\mathscr{F},\mathscr{U},\rho)
+\]
+is given by \(j_!(Y) = (\varnothing_{\mathscr{F}}, Y, \varnothing_{\mathscr{F}} \to \rho(Y))\) (\(\varnothing\) initial object of \(\mathscr{F}\)).</p>
+<h4 id="IV.9.5.8.6">9.5.8.6.</h4>
+<p>The functor
+\[
+j_* : \mathscr{U} \to (\mathscr{F},\mathscr{U},\rho)
+\]
+is given by \(j_*(Y) = (\rho(Y), Y, \mathrm{id} : \rho(Y) \to \rho(Y))\).</p>
+<h4 id="IV.9.5.8.7">9.5.8.7.</h4>
+<p>The adjunction morphism
+\[
+j_! j^* \to \mathrm{id}
+\]
+is isomorphic to the functorial morphism
+\[
+\xymatrix{
+\varnothing_{\mathscr{F}} \ar[r] \ar[d] &amp; \rho(Y) \ar[d]^-{\rho(\mathrm{id})} \\
+X \ar[r]_-{u} &amp; \rho(Y)
+}
+\]</p>
+<h4 id="IV.9.5.8.8">9.5.8.8.</h4>
+<p>The adjunction morphism
+\[
+\mathrm{id} \to j_* j^*
+\]
+is isomorphic to the functorial morphism
+\[
+\xymatrix{
+X \ar[r]^-{u} \ar[d]_-{u} &amp; \rho(Y) \ar[d]^-{\rho(\mathrm{id})} \\
+\rho(Y) \ar[r]_-{\mathrm{id}} &amp; \rho(Y)
+}
+\]</p>
+<div class="thm thm-remark exercise" id="IV.9.5.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.5.9</span> (Exactness properties of a glued topos)</div>
+  <div class="thm-body">
+  <p>Let \(\mathscr{U}\), \(\mathscr{F}\) be two topoi, \(\rho : \mathscr{U} \to \mathscr{F}\) a gluing functor, \(E = (\mathscr{F},\mathscr{U},\rho)\) the
+glued topos, \(j : \mathscr{U} \to E\) and \(i : \mathscr{F} \to E\) the canonical morphisms of topoi, so that \(\rho = i^* j_*\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Prove that \(i^*\) commutes with (small) products (i.e. (1.8 or 1.8) the functor \(i^*\)
+admits a left adjoint \(i_!\)) if and only if the same holds for \(\rho\), i.e. (loc. cit.) if and only if \(\rho\)
+admits a left adjoint \(\sigma : \mathscr{F} \to \mathscr{U}\) (or again if and only if the pro-adjoint of \(\rho\) restricted to \(\mathscr{F}\)
+(9.6.3) factors, up to isomorphism, through \(\mathscr{U}\)): one then has \(\sigma = j^* i_!\). Thus the gluing functors
+\(\rho\) having this property correspond, up to isomorphism, to the functors \(\sigma : \mathscr{F} \to \mathscr{U}\) which have a right
+adjoint, i.e. (1.6) which commute with \(\mathcal{U}\)-inductive limits, or again which are continuous. When \(\mathscr{F}\) is
+equivalent to a topos \(\widetilde{C}\), where \(C\) is a \(\mathcal{U}\)-site, these functors correspond therefore, up to isomorphism, to the
+continuous functors \(C \to \mathscr{U}\) (III 1.2 and 1.7).</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose that the functor \(i_!\) is defined. Show that in order for \(i_!\) to commute with a
+given type of small projective limits, it is necessary and sufficient that \(\sigma : \mathscr{F} \to \mathscr{U}\) commute with them. (For necessity,
+use that \(j^*\) commutes with small projective limits; for sufficiency, use the equivalent description
+of \(E\) in terms of \(\sigma\) as formed of the triples \((Y,X,u)\) with \(Y \in \operatorname{Ob} \mathscr{F}\), \(X \in \operatorname{Ob} \mathscr{U}\), \(u : \sigma(Y) \to X\).)</p></li>
+  <li><span class="item-label">c)</span> <p>Deduce from a) and b) an example of a closed embedding of topoi \(i : \mathscr{F} \to E\) such that \(i_!\)
+exists, but commutes neither with fibre products, nor with filtered projective limits. (It suffices to find a
+continuous functor between two topoi which possesses neither of these two exactness properties.)</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.5.10">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.5.10</span> (Gluing of topoi of the form \(\widehat{C}\))</div>
+  <div class="thm-body">
+  <p>Let \(C\) be a small category, and \(E = \widehat{C}\), which is a \(\mathcal{U}\)-topos.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Recall that the opens \(U\) of \(E\) correspond to the <u>sieves</u> \(C'\) of \(C\) (1.4.1, 4.2),
+\(E_{/U}\) being then equivalent to \(\widehat{C}'\), the functor \(j^* : E \to E_{/U}\) identifying with the restriction functor (1.5.11), the
+inclusion morphism \(j : E_{/U} \to E\) being \(\widehat{f} : \widehat{C}' \to \widehat{C}\) (4.6.1), where \(f : C' \to C\) is the inclusion. Let \(C''\) be the
+full subcategory of \(C\) complementary to \(C'\) (i.e. \(\operatorname{Ob} C''\) is the complement of \(\operatorname{Ob} C'\) in \(\operatorname{Ob} C\)),
+\(g : C'' \to C\) the inclusion. Then the closed subtopos \(\mathscr{F}\) of \(E = \widehat{C}\), complementary to the open subtopos defined
+by \(C'\), is canonically equivalent to \(\widehat{C}''\), the inclusion morphism \(i : \mathscr{F} \to E\) identifying with
+\(\widehat{g} : \widehat{C}'' \to \widehat{C}\).</p></li>
+  <li><span class="item-label">b)</span> <p>Consider the functor
+\[
+(9.5.10.1) \qquad h : C'^\circ \times C'' \to (\mathrm{Ens}) , \qquad h(X',X'') = \mathrm{Hom}_C(X',X'') ,
+\]
+and note that \(C\) is reconstituted, up to isomorphism, together with its full subcategory \(C'\), by the knowledge of the
+categories \(C',C''\) and of the bifunctor \(h\) (this last being freely choosable). (Compare 9.7.1 further
+below.) The datum of \(h\) is equivalent to that of a functor \(C'' \to \widehat{C}' = \underline{\mathrm{Hom}}(C'^\circ,(\mathrm{Ens}))\), or again
+(III 1.2 and 1.7) to that of a functor
+\[
+(9.5.10.2) \qquad \sigma : \widehat{C}'' \to \widehat{C}'
+\]
+continuous, i.e. (1.6) commuting with small inductive limits, or again, admitting a right adjoint.
+\[
+(9.5.10.3) \qquad \rho : \widehat{C}' \to \widehat{C}'' .
+\]
+Show that \(\rho\) is none other than the gluing functor associated with the open subtopos \(\widehat{C}'\) of \(E = \widehat{C}\).</p></li>
+  <li><span class="item-label">c)</span> <p>Deduce from a) and b) that if one is given a gluing functor (9.5.10.3) between two
+categories of presheaves, whence a glued topos \(E\), the following conditions are equivalent:</p>
+  <p>(i) \(E\) is equivalent to a topos of the form \(\widehat{C}\).</p>
+  <p>(ii) The functor \(\rho\) commutes with small products (or again, it admits a left adjoint
+(9.5.10.2)).</p>
+  <p>(iii) The inclusion morphism \(i : \widehat{C}'' \to E\) is "essential" i.e. \(i^*\) commutes with products, or
+again \(i^*\) admits a left adjoint \(i_!\).</p>
+  <p>When this is the case, make explicit a category \(C\) such that \(E \approx \widehat{C}\) with the help of the bifunctor (9.5.10.1)
+defined by the restriction of (9.5.10.2) to \(C''\).</p></li>
+  <li><span class="item-label">d)</span> <p>Show that a topos obtained by gluing two punctual topoi is not necessarily
+equivalent to a topos of the form \(\widehat{C}\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.5.11">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.5.11</span> (Morphism of a glued topos into a topos)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(\rho : \mathscr{U} \to \mathscr{F}\) be a functor between two categories, \(E = (\mathscr{F},\mathscr{U},\rho)\) the
+"glued" category of 9.5.1, and \(F\) an arbitrary category. Consider the functor \(f \mapsto \rho \circ f\):
+\[
+\widetilde{\rho} : \underline{\mathrm{Hom}}(F,\mathscr{U}) \to \widetilde{\mathscr{F}} = \underline{\mathrm{Hom}}(F,\mathscr{F}) ,
+\]
+and define an equivalence of categories
+\[
+\underline{\mathrm{Hom}}(F,E) \xrightarrow{\ \sim\ } (\widetilde{\mathscr{F}},\widetilde{\mathscr{U}},\widetilde{\rho}) .
+\]</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(f : F \to E\) be a functor, and consider its composites with the canonical functors
+\(j^* : E \to \mathscr{U}\) and \(i^* : E \to \mathscr{F}\). Show that \(f\) commutes with a given type of inductive limits (assumed
+representable in \(\mathscr{U}\) and \(\mathscr{F}\), hence in \(E\)) if and only if \(j^* f\) and \(i^* f\) commute with them. Show that if \(\rho\)
+commutes with a given type of projective limits (which is therefore representable in \(E\)), then \(f\) commutes with them if
+and only if the same holds for \(j^* f\) and \(i^* f\).</p></li>
+  <li><span class="item-label">c)</span> <p>Suppose now that \(\mathscr{U}\) and \(\mathscr{F}\) are topoi, and \(\rho\) a gluing functor. Let
+\(F\) be a topos, \(f : F \to E\) a functor. Conclude from b) that \(f\) is an inverse image functor
+associated with a morphism of topoi \(E \to F\) if and only if the same holds for the functors \(j^* f : F \to \mathscr{U}\) and
+\(i^* f : F \to \mathscr{F}\). Conclude from this and from a) that one has an equivalence between the category \(\underline{\mathrm{Homtop}}(E,F)\), and the
+category of triples \((f',f'',u)\), where \(f'\) (resp. \(f''\)) is an object of \(\underline{\mathrm{Homtop}}(\mathscr{U},F)\) (resp.
+\(\underline{\mathrm{Homtop}}(\mathscr{F},F)\)), and where \(u : f''^* \to \rho \circ f'^*\) is a homomorphism of functors \(F \to \mathscr{F}\): if \(f\) is an
+object of \(\underline{\mathrm{Homtop}}(E,F)\), \((f',f'',u)\) the corresponding triple, then \(f' = f \circ j\), \(f'' = f \circ i\).</p></li>
+  <li><span class="item-label">d)</span> <p>Make precise in what sense one may say that c) provides a characterization, up to equivalence
+(in the 2-category of topoi), of the topos \(E\) in terms of the triple \((\mathscr{U},\mathscr{F},\rho)\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.5.12">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.5.12</span> (Gluing of two topological spaces)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(X\) be a topological space, \(\rho : \mathrm{Top}(X) \to (\mathrm{Ens}) = \mathrm{Top}(\mathrm{pt})\) a gluing
+functor, i.e. (I 8.) a prorepresentable functor, \(A \in \operatorname{Ob} \mathrm{Pro}(\mathrm{Top}(X))\) the object which prorepresents it, \(E\) the
+topos deduced from \(\rho\) by gluing. Show that \(E\) is equivalent to a topos of the form \(\mathrm{Top}(Y)\) if and
+only if \(A\) is isomorphic to an object of \(\mathrm{Pro}(\mathrm{Ouv}(X))\). Conclude that if \(X\) is nonempty, one can find
+\(\rho\) such that \(E\) is not equivalent to a topos of the form \(\mathrm{Top}(Y)\).</p></li>
+  <li><span class="item-label">b)</span> <p>More generally, consider a gluing functor \(\rho : \mathrm{Top}(X) \to \mathrm{Top}(Y)\), with
+\(X,Y\) two topological spaces. Deduce from it a map
+\[
+\varphi : X \to \operatorname{Ob}\mathrm{Pro}(\mathrm{Top}(Y))
+\]
+(composite of \(X \to \operatorname{Ob}\underline{\mathrm{Point}}(\mathrm{Top}(X)) \to \operatorname{Ob}\mathrm{Pro}(\mathrm{Top}(X))\) (6.8.5) and of the pro-adjoint \(\sigma\) of \(\rho\). (N. B. for
+\(x \in X\), \(\varphi(x)\) identifies with the <u>stalk at \(x\) of the gluing sheaf</u> (9.6.4) <u>defined by</u> \(\rho\).) Show that if
+\(E\) is equivalent to a topos of the form \(\mathrm{Top}(Z)\), then \(\varphi\) takes its values in the essential image of
+\(\mathrm{Pro}(\mathrm{Ouv}(Y))\).</p></li>
+  </ol>
+  <p><strong>Problem</strong>: Is there a converse?</p>
+  </div>
+</div>
+<h3 id="IV.9.6">9.6. Gluing sheaf</h3>
+<p>We have seen in 9.5.4 that the datum of a topos \(E\) equipped with an open \(U\) amounts essentially to
+that of two topoi \(\mathscr{U}\) and \(\mathscr{F}\) and of a gluing functor
+\[
+(9.6.1) \qquad \rho : \mathscr{U} \to \mathscr{F}
+\]
+i.e. of a functor admitting a pro-adjoint
+\[
+(9.6.2) \qquad \sigma : \mathrm{Pro}(\mathscr{F}) \to \mathrm{Pro}(\mathscr{U}) .
+\]
+By the sorites on pro-adjoint functors (I 8), the functor \(\rho\) is known up to unique isomorphism (and
+consequently the glued topos \(E = (\mathscr{F},\mathscr{U},\rho)\) is known up to equivalence of topoi) when one knows the functor
+\(\sigma\), or again, the functor induced by \(\sigma\)
+\[
+(9.6.3) \qquad \sigma_o : \mathscr{F} \to \mathrm{Pro}(\mathscr{U}) .
+\]
+The functor \(\sigma\) is determined, up to unique isomorphism, by the property of commuting with small filtered
+projective limits and of extending the functor \(\sigma_o\). On the other hand, in order for a given functor (9.6.3) to be
+isomorphic to a pro-adjoint, it is obviously necessary and sufficient that for every object \(X\) of \(\mathscr{U}\), the
+contravariant functor
+\[
+Y \mapsto \mathrm{Hom}_{\mathrm{Pro}(\mathscr{U})}(\sigma_o(Y),X)
+\]
+on \(\mathscr{F}\) be representable, or again, that it be a sheaf on \(\mathscr{F}\) for the canonical topology (1.1.2 (iii)).
+One sees at once that this also means that the opposite functor
+\[
+(9.6.4) \qquad \sigma_o^\circ : \mathscr{F}^\circ \to \mathrm{Pro}(\mathscr{U})^\circ \subset \widetilde{\mathscr{U}} = \underline{\mathrm{Hom}}(\mathscr{U},(\mathrm{Ens}))
+\]
+is a sheaf on \(\mathscr{F}\) with values in \(\mathrm{Pro}(\mathscr{U})^\circ\) (II 6.1). Thus, <u>the datum of a gluing functor
+(9.6.1) is also equivalent</u> (up to isomorphism) <u>to that of a sheaf on \(\mathscr{F}\) with values in \(\mathrm{Pro}(\mathscr{U})^\circ\)</u>. The
+sheaf thus associated with a gluing functor (or with a situation \((E,U,\mathscr{F})\) as in (9.3)) is called the
+<u>gluing sheaf</u> associated with the gluing functor \(\rho\) considered (resp. with the open \(U\) of the topos \(E\)).</p>
+<div class="thm thm-remark exercise" id="IV.9.6.5">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.6.5</span></div>
+  <div class="thm-body"><p>Make 9.5.4 precise as a statement of 2-equivalence of 2-categories, between the 2-category
+formed by the pairs \((E,U)\) of a topos \(E\) and an open \(U\) thereof, and the 2-category formed by the triples \((\mathscr{U},\mathscr{F},\rho)\)
+of topoi \(\mathscr{U},\mathscr{F}\) and a gluing functor \(\rho : \mathscr{U} \to \mathscr{F}\) (the explicit description of the 2-categories in
+question being left to the reader). Give a variant of this statement bringing into play the 2-category
+of triples \((\mathscr{U},\mathscr{F},\varphi)\), where \(\varphi\) is now a sheaf on \(\mathscr{F}\) with values in \(\mathrm{Pro}(\mathscr{U})^\circ\).</p></div>
+</div>
+<h3 id="IV.9.7">9.7. Points of a glued topos</h3>
+<h4 id="IV.9.7.1">9.7.1.</h4>
+<p>Let \(C\) be a category, and
+\[
+u : D' \to C , \qquad v : D'' \to C
+\]
+two fully faithful functors, such that the essential images \(C'\), \(C''\) of \(u\) and of \(v\) are such that
+\[
+\operatorname{Ob} C' \cap \operatorname{Ob} C'' = \varnothing , \qquad \operatorname{Ob} C' \cup \operatorname{Ob} C'' = \operatorname{Ob} C .
+\]
+Suppose moreover that
+\[
+X' \in \operatorname{Ob} C' , X'' \in \operatorname{Ob} C'' \implies \mathrm{Hom}(X'',X') = \varnothing ,
+\]
+or what amounts to the same, that one has
+\[
+\mathrm{Hom}(v(A''),u(A')) = \varnothing \quad \text{for } A' \in \operatorname{Ob} D' , A'' \in \operatorname{Ob} D'' .
+\]
+It is then immediate that the category \(C\) is reconstituted, up to canonical
+isomorphism, by the knowledge of the categories \(C'\) and \(C''\) and of the functor
+\[
+(X',X'') \mapsto \mathrm{Hom}(X',X'') : C'^\circ \times C'' \to (\mathrm{Ens}) ;
+\]
+likewise, \(C\) is reconstituted up to equivalence (the latter defined up to unique isomorphism) by the
+knowledge of \(D',D''\) and of the functor
+\[
+(A',A'') \mapsto \mathrm{Hom}(u(A'),v(A'')) : D'^\circ \times D'' \to (\mathrm{Ens}) .
+\]
+This remark applies in particular to the situation described in the following proposition, and shows us
+that the category \(\underline{\mathrm{Point}}(E)\) is determined, up to equivalence, by the knowledge of the categories
+\(\underline{\mathrm{Point}}(\mathscr{U})\) and \(\underline{\mathrm{Point}}(\mathscr{F})\) and of a certain functor
+\[
+\underline{\mathrm{Point}}(\mathscr{U})^\circ \times \underline{\mathrm{Point}}(\mathscr{F}) \to (\mathrm{Ens})
+\]
+deduced from the gluing functor \(\rho : \mathscr{U} \to \mathscr{F}\).</p>
+<div class="thm thm-plain proposition" id="IV.9.7.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9.7.2</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a topos, \(U\) an open of \(E\), \(\mathscr{U} = E_{/U}\) and \(\mathscr{F}\) the closed subtopos of \(E\)
+complementary to \(U\). Consider the functors \(p \mapsto p \circ j\) and \(q \mapsto q \circ i\) induced by the inclusion
+morphisms \(j : \mathscr{U} \to E\) and \(i : \mathscr{F} \to E\):
+\[
+(9.7.2.1) \qquad u : \underline{\mathrm{Point}}(\mathscr{U}) \to \underline{\mathrm{Point}}(E), \quad v : \underline{\mathrm{Point}}(\mathscr{F}) \to \underline{\mathrm{Point}}(E) .
+\]
+Then one has the following:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The preceding functors \(u\) and \(v\) are fully faithful, and every point of \(E\)
+belongs to the essential image of one or the other of the functors \(u\) and \(v\) exclusively.</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(p\) and \(q\) be two points of \(E\), such that \(p\) (resp. \(q\)) belongs to the essential
+image of \(u\) (resp. of \(v\)). Then one has
+\[
+(9.7.2.2) \qquad \mathrm{Hom}(q,p) = \varnothing .
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(p\) (resp. \(q\)) be a point of \(\mathscr{U}\) (resp. \(\mathscr{F}\)). One then has an isomorphism,
+functorial in \((q,p)\):
+\[
+(9.7.2.3) \qquad \mathrm{Hom}(u(p),v(q)) \approx \mathrm{Hom}(\mathrm{Pro}(\rho)(p),q) \approx \mathrm{Hom}(p,\sigma(q)) ,
+\]
+where
+\[
+\sigma : \mathrm{Pro}(\mathscr{F}) \to \mathrm{Pro}(\mathscr{U})
+\]
+is the functor (9.6.2) pro-adjoint of the gluing functor \(\rho : \mathscr{U} \to \mathscr{F}\), and where \(\rho : \mathscr{U} \to \mathscr{F}\), one has
+identified (up to equivalence) the categories \(\underline{\mathrm{Point}}(\mathscr{U})\), \(\underline{\mathrm{Point}}(\mathscr{F})\) with full subcategories of
+\(\mathrm{Pro}(\mathscr{U})\), \(\mathrm{Pro}(\mathscr{F})\) respectively (6.8.5).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof.</strong> a) The full faithfulness of \(u\) and \(v\) is known (9.1.4). The assertion on the essential
+images of \(u,v\) follows from the criteria 9.2.5 and 9.2.4 for a point \(P \to E\) to factor, up to isomorphism,
+through \(\mathscr{U}\) resp. \(\mathscr{F}\), taking into account the fact that the punctual topos \(P\) has only two opens, namely the initial object
+and the final object of \(P\).</p>
+<p>b) Taking into account a), the assertion means that if the point \(p : P \to E\) factors through \(\mathscr{U}\), the same holds
+for every point \(p' : P \to E\) such that \(\mathrm{Hom}(p',p) \neq \varnothing\). Now if \(\alpha : p' \to p\) it induces \(p^*(U) \to p'^*(U)\),
+and then \(p^*(U) = e_p\) implies \(p'^*(U) = e_p\), q.e.d.</p>
+<p>c) Thanks to the lemma 9.7.2.4 below, applied to the inclusions \(j : \mathscr{U} \to E\) and \(i : \mathscr{F} \to E\), one has a
+diagram of functors commutative up to canonical isomorphisms
+\[
+\xymatrix{
+\underline{\mathrm{Point}}(\mathscr{U}) \ar[r]^-{u} \ar[d] &amp; \underline{\mathrm{Point}}(E) \ar[d] &amp; \underline{\mathrm{Point}}(\mathscr{F}) \ar[l]_-{v} \ar[d] \\
+\mathrm{Pro}(\mathscr{U}) \ar[r]_-{\mathrm{Pro}(j_*)} &amp; \mathrm{Pro}(E) &amp; \mathrm{Pro}(\mathscr{F}) \ar[l]^-{\mathrm{Pro}(i_*)}
+}
+\]
+where the vertical arrows denote the canonical fully faithful functors (6.8.5). On the other hand, since
+\(i_*\) admits a left adjoint \(i^*\) \(\mathrm{Pro}(i_*)\) admits a left adjoint \(\mathrm{Pro}(i^*)\) (I 8), and one finally obtains
+functorial isomorphisms
+\[
+\begin{aligned}
+\mathrm{Hom}(u(p),v(q)) &amp;\approx \mathrm{Hom}_{\mathrm{Pro}(E)}(\mathrm{Pro}(j_*)(p),\mathrm{Pro}(i_*)(q)) \\
+&amp;\approx \mathrm{Hom}_{\mathrm{Pro}(\mathscr{F})}(\mathrm{Pro}(i^*)(\mathrm{Pro}(j_*)(p)),q) \\
+&amp;\approx \mathrm{Hom}_{\mathrm{Pro}(\mathscr{F})}(\mathrm{Pro}(i^* j_*)(p),q),
+\end{aligned}
+\]
+which is none other than the first formula (9.7.2.3), the second being then trivial by definition of \(\sigma\)
+as pro-adjoint of \(\rho\). This therefore proves 9.7.2, modulo the</p>
+<div class="thm thm-plain lemma" id="IV.9.7.2.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">9.7.2.4</span></div>
+  <div class="thm-body"><p>Let \(f : F \to E\) be a morphism of topoi. Then the diagram of functors
+\[
+(9.7.2.4.1) \qquad
+\xymatrix{
+\underline{\mathrm{Point}}(F) \ar[r]^-{p \mapsto f \circ p} \ar[d] &amp; \underline{\mathrm{Point}}(E) \ar[d] \\
+\mathrm{Pro}(F) \ar[r]_-{\mathrm{Pro}(f_*)} &amp; \mathrm{Pro}(E)
+}
+\]
+is commutative up to canonical isomorphism (the vertical arrows denoting the fully faithful
+functors 6.8.5).</p></div>
+</div>
+<p>The verification is immediate from the definitions, and left to the reader.</p>
+<div class="thm thm-plain corollary" id="IV.9.7.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">9.7.3</span></div>
+  <div class="thm-body"><p>Let \(E\) be a topos admitting enough points, then the same holds for every
+closed subtopos \(\mathscr{F}\) of \(E\). More precisely, if \((p_i)_{i \in I}\) is a conservative family of points of \(E\), then the
+family of points of \(\mathscr{F}\), defined by the subfamily \((p_i)_{i \in J}\) formed of the \(p_i\) which come from points of \(\mathscr{F}\),
+is conservative. (Compare 6.7.3, 6.7.4.)</p></div>
+</div>
+<p>Indeed, let \(f : X \to Y\) be an arrow of \(\mathscr{F}\) transformed into an isomorphism by the fibre functors
+associated with the points of \(\mathscr{F}\) considered. Since \(i^* i_* \approx \mathrm{id}_{\mathscr{F}}\), one sees that \(i_*(f) : i_*(X) \to i_*(Y)\) is
+transformed into an isomorphism by the fibre functors associated with the \(p_i\) with \(i \in J\); the same holds for the \(p_i\)
+with \(i \in I - J\), i.e., coming from points of \(U\), since \(j^* i_*\) is the constant functor with value the final object.
+Hence \(i_*(f)\) is an isomorphism, hence also \(f \approx i^* i_*(f)\), q.e.d.</p>
+<div class="thm thm-remark remark" id="IV.9.7.4">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">9.7.4</span></div>
+  <div class="thm-body"><p>If \(E\) is a topos having enough points, it is clear that an open \(U\) of \(E\) is
+determined when one knows the full subcategory of \(\underline{\mathrm{Point}}(E)\) essential image of \(\underline{\mathrm{Point}}(E_{/U})\); in fact,
+if \(C\) is a full subcategory of \(\underline{\mathrm{Point}}(E)\) defining a conservative family of points of \(E\), it even suffices
+to know the subcategory \(C_{/U}\) of the elements of \(C\) belonging to the essential image of
+\(\underline{\mathrm{Point}}(U)\). From this and from 9.7.2 a) it follows that a closed subtopos \(\mathscr{F}\) of \(E\) is determined when one knows
+the essential image of \(\underline{\mathrm{Point}}(\mathscr{F})\) in \(\underline{\mathrm{Point}}(E)\) or even only the intersection of the latter with \(C\).</p></div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.7.5">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.7.5</span></div>
+  <div class="thm-body"><p>Let \(E\) be a topos. For every subtopos \(F\) of \(E\), let \(P(F)\) be the subset of
+\(\underline{\mathrm{Point}}(E)\) formed of the isomorphism classes of points of \(E\) which factor through \(E\). Thus, \(P(F)\) is
+homeomorphic to \(\underline{\mathrm{Point}}(F)\) (9.1.8 c)). Show that if \(F\) is an open (resp. closed, resp.
+locally closed 9.4.9)) subtopos of \(E\), then \(P(F)\) is an open (resp. closed, resp. locally closed) part of
+\(E\). Show that when \(E\) has enough points, the same holds for every locally closed subtopos of
+\(E\), and the map \(F \mapsto P(F)\) induces a bijection between the set of open (resp. closed,
+resp. locally closed) subtopoi of \(E\), and the set of open (resp. closed, resp. locally closed) parts of
+\(\underline{\mathrm{Point}}(E)\). Generalize the preceding considerations to the case where one replaces \(\underline{\mathrm{Point}}(E)\) by any
+subspace \(X\) of \(\underline{\mathrm{Point}}(E)\) corresponding to a conservative family of points of \(E\).</p></div>
+</div>
+<h3 id="IV.9.8">9.8. Complements on certain topoi related to topological spaces.</h3>
+<p>We indicate in this subsection some complements, which will be given in the form of exercises. The
+reader is advised to skim through them, in order to become accustomed to the point of view of topoi in various situations of
+classical type.</p>
+<div class="thm thm-remark exercise" id="IV.9.8.1">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.8.1</span> (Descent of sheaves on a topological space)</div>
+  <div class="thm-body">
+  <p>Let \(f : X \to Y\) be a continuous map of topological spaces \(\in \mathcal{U}\), whence a functor
+\[
+f^* : \mathrm{Top}(Y) \to \mathrm{Top}(X).
+\]</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The following conditions are equivalent:</p>
+  <p>(i) \(f^*\) is faithful.</p>
+  <p>(ii) \(f^*\) is conservative.</p>
+  <p>(iii) \(f(X)\) is a very dense part (EGA IV 10.1.3) of \(Y\).</p>
+  <p>For this it suffices that \(f\) or \(f_{\mathrm{sob}}\) be surjective. Give an example where \(f^*\) is faithful and where
+\(f = f_{\mathrm{sob}}\) is not surjective (take \(X\) discrete, \(f\) injective, \(f(X)\) = set of closed points of \(Y\), \(Y\) a
+noetherian non-discrete topological space). Give an example where \(f_{\mathrm{sob}}\) is surjective but not \(f\), another where
+\(f\) is surjective but not \(f_{\mathrm{sob}}\).</p></li>
+  <li><span class="item-label">b)</span> <p>Suppose \(f(X)\) very dense in \(Y\), and its topology quotient of that of \(X\). Prove that
+the arrow \(f^*\) of \((\mathrm{Esp})\) is a descent morphism for the fibred category of sheaves of sets on
+variable spaces, i.e. that the functor \(f^*\) induces a <u>fully faithful</u> functor of the category \(\mathrm{Top}(Y)\) into the
+category of objects of \(\mathrm{Top}(X)\) equipped with a descent datum relative to \(f : X \to Y\). Reduce to the case \(f\)
+surjective, and mimic the reasoning of VIII 9.1 given in the context of étale topologies of schemes.)
+Give a converse.</p></li>
+  <li><span class="item-label">c)</span> <p>Suppose that \(f(X)\) is very dense in \(Y\), that its topology is quotient of that of \(X\),
+and that the fibres of \(f\) are connected. Prove that the functor \(f^*\) is fully faithful. (Mimic the
+reasoning of SGA 1 IX 3.4.) Give a converse, at least if the points of \(Y\) are closed.</p></li>
+  <li><span class="item-label">d)</span> <p>Suppose that \(Y\) is a union of opens \(Y_i\) over which \(X\) admits sections.
+Prove that then \(f\) is an <u>effective descent morphism</u> for the fibred category of sheaves of sets
+on variable topological spaces, i.e. that the functor considered in c) is even an equivalence of
+categories.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.8.2">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.8.2</span> (Quotient topoi of topological spaces. Topological étendues)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let
+\[
+(9.8.5.1) \qquad
+\xymatrix{
+X_2 \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r] &amp; X_1 \ar@&lt;0.5ex&gt;[r]^-{p_1} \ar@&lt;-0.5ex&gt;[r]_-{p_2} &amp; X_o
+}
+\]
+be a semi-simplicial object truncated at order 2 of the category \((\mathrm{Esp})\) of topological spaces \(\in \mathcal{U}\), whence, by
+the inverse image functors, a diagram of categories of sheaves
+\[
+\xymatrix{
+\mathrm{Top}(X_o) \ar@&lt;0.5ex&gt;[r]^-{p_1^*} \ar@&lt;-0.5ex&gt;[r]_-{p_2^*} &amp; \mathrm{Top}(X_1) \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r] &amp; \mathrm{Top}(X_2) ,
+}
+\]
+(more precisely, one has a category cofibred over the category of standard simplices \(\Delta_n\), \(0 \le n \le 2\)).
+Show that the category \(\varprojlim\) of this diagram (i.e. the category of sheaves of sets on \(X_o\), <u>equipped</u>
+with a descent datum relative to the diagram (9.8.6.1), i.e. with an isomorphism \(p_1^*(F) \xrightarrow{\ \sim\ } p_2^*(F)\)
+such that ...), is a \(\mathcal{U}\)-topos \(T\). (For a more general statement of the stability of topoi under \(\varprojlim\) operations, cf. VI.)
+Define a morphism of topoi \(q : \mathrm{Top}(X_o) \to T\), and prove that for every \(\mathcal{U}\)-topos \(E\), \(\underline{\mathrm{Homtop}}(T,E)\) is
+equivalent via \(q^*\) to the category \(\varprojlim\) of the following diagram of categories, deduced from (9.8.2.1):
+\[
+\xymatrix{
+\underline{\mathrm{Homtop}}(\mathrm{Top}(X_o),E) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; \underline{\mathrm{Homtop}}(\mathrm{Top}(X_1),E) \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r] &amp; \underline{\mathrm{Homtop}}(\mathrm{Top}(X_2),E) .
+}
+\]</p></li>
+  <li><span class="item-label">b)</span> <p>In particular, let \(R\) be an equivalence relation in an object \(X\) of \((\mathrm{Esp})\), i.e. (I 10)
+a subobject \(R\) of \(X \times X\) (N. B. the inclusion \(R \hookrightarrow X \times X\) is continuous, but the topology of \(R\) is not
+necessarily induced by that of \(X \times X\)), such that for every object \(Y\) of \((\mathrm{Esp})\), \(\mathrm{Hom}(Y,R)\) is the graph of an
+equivalence relation in \(\mathrm{Hom}(Y,X)\). One deduces from it a diagram of the form (9.8.2.1), with
+\(X_o = X, X_1 = R, X_2 = (R,p_2) \times_X (R,p_1)\), where \(p_1, p_2\) are the two projections of \(R\) into \(X\), whence a topos,
+which one will denote \(\mathrm{Top}(X)/R\), or even \(\mathrm{Top}(X/R)\), or indeed \(X/R\), by abuse of notation, and which
+plays the role of a quotient of \(X\) by \(R\), in a sense made precise by a). Suppose that the topology of \(R\) is induced by that of
+\(X \times X\), and that, denoting by \(X/R\) the ordinary quotient topological space, \(X\) admits sections locally
+over \(X/R\); prove that then \(T\) is equivalent to \(\mathrm{Top}(X/R)\). (Use 9.8.1 d).)</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(H \to X\) be an injective morphism of topological groups, i.e. a monomorphism of group objects
+in \((\mathrm{Esp})\), and let \(R\) be the equivalence relation it defines in \(X\), i.e. \(R = H \times H\), with
+\(p_1 = \mathrm{pr}_1\) and \(p_2\) defined by the action of \(H\) on \(X\) via left translations. Show that in order for the topology of
+\(R\) to be induced by that of \(X \times X\), it is necessary and sufficient that the topology of \(H\) be induced by that of \(X\). Give
+examples where this condition is not fulfilled, and where the ordinary quotient topology of \(X/H\) is the coarse
+topology, with a) \(H = \mathbf{Z} \times \mathbf{Z}\), \(X = \mathbf{R}\), and b) \(H = \mathbf{R}\), \(X = \mathbf{T} \times \mathbf{T}\), with \(\mathbf{T} = \mathbf{R}/\mathbf{Z}\),
+("geodesics of the torus"). Prove that the two topoi obtained are equivalent and are not equivalent to
+\(\mathrm{Top}(X/H)\) (which is a final topos (2.2)), nor to any topos of the form \(\mathrm{Top}(Y)\).</p></li>
+  <li><span class="item-label">d)</span> <p>Let \(G\) be a topological group operating on a topological space \(X\), whence, in the well-known
+manner, a semi-simplicial object
+\[
+\xymatrix{
+\ldots\ G \times G \times X \ar@&lt;1ex&gt;[r] \ar[r] \ar@&lt;-1ex&gt;[r] &amp; G \times X \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; X .
+}
+\]
+Show that the topos \(T\) deduced from it by virtue of a) identifies with the category of spaces \(X'\) with group
+of operators \(G\) over \(X\), such that \(X' \to X\) is an étale map (compatible with the action of \(G\)). In particular,
+when \(G\) is discrete, one recovers the topos \(\mathrm{Top}(X,G)\) of 2.3.</p>
+  <p>The preceding considerations justify the notation \(\mathrm{Top}(X)/G\), or indeed \(\mathrm{Top}(X/G)\) or even simply
+\(X/G\), for the preceding topos \(T\). One should nevertheless take care that when \(G\) is a discrete group (to fix the
+ideas) operating <u>properly</u> on \(X\), so that the ordinary quotient space \(X/G\) possesses fairly
+reasonable properties, the natural morphism of topoi \(T \to \mathrm{Top}(X/G)\) deduced from the universal characterization a) of \(T\) is
+an equivalence of topoi only if \(G\) operates freely, i.e. without fixed points, i.e. when \(G \times X \to X \times X\) is a
+monomorphism; hence in the case of a "pre-equivalence relation" (or "groupoid" in the sense of (SGA 3 V 1))
+which is not an equivalence relation, the notion of passage to the quotient in the sense of topoi (or "passage to the
+fine quotient") does not correspond in general (via the correspondence \(X \to \mathrm{Top}(Y)\)) to the usual
+topological passage to the quotient.</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(T\) be a \(\mathcal{U}\)-topos. Show that the following conditions are equivalent:</p>
+  <p>i) There exists a family \((S_i)_{i \in I}\) of objects of \(T\) covering the final object of \(T\), such that for every \(i \in I\),
+the induced topos \(T_{/S_i}\) is equivalent to a topos of the form \(\mathrm{Top}(X)\), with \(X \in (\mathrm{Esp})\).</p>
+  <p>i') There exists an \(S \in \operatorname{Ob} T\) covering the final object such that the induced topos \(T_{/S}\) is equivalent to a
+topos of the form \(\mathrm{Top}(X)\).</p>
+  <p>(ii) There exists a topological space \(X\), and a pre-equivalence relation \(R\) in \(X\) (in the sense of the
+category \((\mathrm{Esp})\)) which is <u>étale</u> (i.e. such that \(p_1 : R \to X\) is an étale map), such that \(T\) is equivalent to
+\(\mathrm{Top}(X/R)\), where the notation is that of b).</p>
+  <p>One then says that the topos \(T\) is <u>locally a topological space</u>, or again that \(T\) is a <u>topological
+étendue</u> (or simply an <u>étendue</u>, if no confusion is to be feared).</p></li>
+  <li><span class="item-label">f)</span> <p>Show that the topos \(T\) constructed in a) has enough points and more precisely, that it
+admits a conservative family of points parametrized by the (small) set \(X_o\). In particular, every étendue
+has a small conservative family of points, hence has enough points. When an étendue \(T\) is realized
+in the form \(\mathrm{Top}(X/R)\) as in e) ii), prove that every point of \(T\) is isomorphic to the image of a point of
+\(\mathrm{Top}(X)\), hence is defined by an ordinary point of \(X_{\mathrm{sob}}\) (or again of \(X\), when \(X\) is sober).</p></li>
+  <li><span class="item-label">g)</span> <p>Show that the topos \(\mathrm{Top}(X/G)\) of 2.3 is an étendue. (Use its description d) or
+7.1.10 c).) Show that for every \(x \in X\), the monoid of endomorphisms of the point of \(\mathrm{Top}(X,G) = \mathrm{Top}(X)/G\)
+defined by \(x\) is canonically isomorphic to the stabilizer group \(G_x\) of \(x\). In particular, the points of an
+étendue can have nontrivial automorphism groups. Determine \(\underline{\mathrm{Point}}(T)\) for the étendue \(T\)
+defined by an étale pre-equivalence relation in a space \(X\), and show that every endomorphism of a
+point of \(T\) is an automorphism.</p></li>
+  <li><span class="item-label">h)</span> <p>Let \(T\) be a topos. Show that the following conditions are equivalent:</p>
+  <p>i) For every point \(p\) of \(T\), every endomorphism of \(p\) (resp. every automorphism of \(p\)) is the identity.</p>
+  <p>ii) For every topos \(S\) having enough points, and every morphism of topoi \(f : S \to T\), every
+endomorphism of \(f\) (resp. every automorphism of \(f\)) is the identity.</p>
+  <p>Show likewise that the following conditions are equivalent:</p>
+  <p>i') For two points \(p,q\) of \(T\), there exists at most one morphism of \(p\) into \(q\).</p>
+  <p>ii') For two morphisms \(f,g : S \rightrightarrows T\) of a topos \(S\) having enough
+
+points into \(T\), there exists at most one morphism of \(f\) into \(g\).</p>
+  <p>When these last conditions are satisfied, one says that the topos \(T\) is <u>pointwise rigid</u>, or
+simply <u>rigid</u>. Show that if \(X\) is a topological space equipped with an étale pre-equivalence relation
+\(R\), the quotient étendue \(T = \mathrm{Top}(X)/R\) is rigid if and only if \(R\) is an equivalence relation.</p></li>
+  <li><span class="item-label">i)</span> <p>Let \((X,G)\) be a topological space with discrete group of operators, \(H\) a normal subgroup
+of \(G\) such that the induced operation of \(H\) on \(X\) is proper and free, and let \(X' = X/H\), \(G' = G/H\), so that \(G'\)
+operates on \(X'\) in the obvious way. Prove that the morphism of topoi
+\[
+\mathrm{Top}(X,G) \to \mathrm{Top}(X',G')
+\]
+induced by the canonical morphism \((X,G) \to (X',G')\) of spaces with operators (4.12) is an equivalence of topoi.</p>
+  <p>Show that the set of opens of the topos \(\mathrm{Top}(X/G)\) identifies with the set of opens of \(X\)
+stable under the action of \(G\), or again with the set of opens of the quotient topological space \(X/G\). Conclude
+that \(\mathrm{Top}(X/G)\) is connected if and only if every part of \(X\) at once open and closed and stable
+under the action of \(G\) is empty or equal to \(X\). When the connected components of \(X\) are open, \(\mathrm{Top}(X,G)\) is
+connected if and only if \(G\) operates transitively on the set \(\pi_o(X)\) of connected components of \(X\);
+more generally \(\pi_o(\mathrm{Top}(X))\) (8.7 g) is an essentially constant pro-set isomorphic to the quotient
+set \(\pi_o(X)/G\).</p>
+  <p>Show that when \(X\) is locally connected and locally simply connected, and \(T = \mathrm{Top}(X,G)\)
+connected, i.e. \(G\) transitive on \(\pi_o(X)\), then among all the ways of realizing \(T\) with the help of a space with
+operators \((X',G')\) (cf. above for certain such ways), there is one, unique up to non-unique isomorphism,
+for which \(X'\) is connected and simply connected. Show that the choice of such a \((X',G')\) amounts to the choice
+of a "universal covering" of the final object of \(T\), and that \(G'\) is isomorphic to the group \(\pi_1(T)\) relative to this
+universal covering (cf. 2.7.5).</p>
+  <p>(Hint: show that the datum of an equivalence of \(T\) with a \(\mathrm{Top}(X,G)\) amounts to the datum of a
+\(G_T\)-torsor \(P\) in \(T\), and that if \((X,G)\) and \(P\) correspond, one has a canonical equivalence
+\(\mathrm{Top}(X) = T_{/P}\).)</p>
+  <p>Conclude from this a trivial proof of the last assertion of c). Characterize the topoi \(T\)
+equivalent to \(\mathrm{Top}(X,G)\)'s, where \(G\) is a discrete group operating on a locally connected topological space
+and locally simply connected by permuting transitively the connected components, as being the
+connected, locally connected and locally simply connected étendues whose universal covering \(P\) of the
+final object \(e_T\) of \(T\) is such that the induced topos \(T_{/P}\) is equivalent to a topos of the form \(\mathrm{Top}(X)\) (or,
+as one will simply say by abuse of language, \(T_{/P}\) "is" a topological space).</p>
+  <p>Give an example of an étendue, locally isomorphic to \(\mathbf{R}\), which is connected and simply
+connected but which is not a topological space. (Take the universal covering of the line \(\mathbf{R}\) with doubled
+origin.)</p></li>
+  <li><span class="item-label">j)</span> <p>A ringed topos \((T,\mathcal{O}_T)\) (cf. §11) is called a <u>differentiable étendue</u> (resp. a <u>real
+analytic étendue</u>, resp. a <u>complex analytic étendue</u>) if there exist objects \(S_i\) of \(T\) covering the final object,
+such that the induced ringed topos \((T_{/S_i}, \mathcal{O}_T/S_i)\) is equivalent to the ringed topos defined by a
+differentiable manifold with its sheaf of \(C^\infty\) real functions (resp. to the ringed topos defined by a real analytic
+space, resp. to the ringed topos defined by a complex analytic space). Give a constructive description of these
+ringed topoi, of the type of e) ii) (where one will take for \(X\) respectively a differentiable manifold, a complex
+analytic space or a real analytic space). Give examples of such ringed topoi which are not
+equivalent to ringed topoi associated with topological spaces, by taking up again the examples considered in
+c).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.9.8.3">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">9.8.3</span> (Topoi associated with local equivalence relations and with foliations)<sup class="footnote-ref"><a id="IV-fn20ref" href="#IV-fn20">(∗)</a></sup></div>
+  <div class="thm-body">
+  <p>Let \(X\) be a topological space.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>For every open \(U\) of \(X\), let \(\mathrm{Quot}(U)\) be the set of equivalence relations in \(U\), and
+for an open \(V \subset U\), consider the natural map \(\mathrm{Quot}(U) \to \mathrm{Quot}(V)\), whence a presheaf \(\mathrm{Quot}_X\)
+on \(X\). Let \(Q_X\) or simply \(Q\) be the associated sheaf, and let \(r\) be a section of \(Q\) ("<u>local equivalence relation
+on \(X\)</u>"). From the order relation on the set \(\mathrm{Quot}(U)\) of equivalence relations on an open \(U\) of \(X\),
+deduce on the presheaf \(\mathrm{Quot}\), and on the associated sheaf \(Q\), an order structure, i.e. a structure of
+presheaf resp. of sheaf with values in the category of ordered sets.</p></li>
+  <li><span class="item-label">b)</span> <p>Consider, for every equivalence relation \(R\) on \(X\), the section \(\mathrm{loc}(R)\) of \(Q\) which it
+defines. Let \(E(r)\) be the set of equivalence relations on \(X\) such that \(\mathrm{loc}(R)\) is coarser than \(r\), and let
+\(\mathrm{glob}(r)\) be the equivalence relation least upper bound of \(E(r)\), (whose graph is the intersection of the graphs of the
+\(R \in E(r)\)). Let \((U_x)_{x \in X}\) be a family of open neighbourhoods of the \(x \in X\), and for every \(x \in X\) let \(R_x\) be an
+equivalence relation in \(U_x\) whose germ at \(x\) is \(r_x\). For every family \(\underline{V}\) of opens \(V_x\)
+(\(x \in X, x \in V_x \subset U_x\)), let \(R_{\underline{V}}\) be the equivalence relation in \(X\) generated by the family of relations
+\(R_x|V_x\). Show that if \(\underline{V}' \le \underline{V}\) (in an obvious sense) one has \(R_{\underline{V}'} \ge R_{\underline{V}}\), and that \(\mathrm{glob}(r)\) is the
+least upper bound of the increasing filtered family of equivalence relations \(R_{\underline{V}}\). Give an example where
+\(\mathrm{glob}(r)\) is not in \(E(r)\), i.e. where there exists an \(a \in X\) such that, for every open neighbourhood \(W \subset U_a\) of \(a\), there
+exists a \(\underline{V} = (V_x)\) and two points \(y,z\) of \(W\) which are equivalent for \(R_a\), but which are not equivalent
+for \(R_{\underline{V}}\). Show that for every \(R \in \mathrm{Quot}(X)\) one has \(\mathrm{glob}\,\mathrm{loc}(R) \ge R\).</p></li>
+  <li><span class="item-label">c)</span> <p>One says that \(r\) is a <u>precoherent local equivalence relation</u> (resp. <u>coherent</u>) if
+\(\mathrm{glob}(r) \in E(r)\) i.e. \(\mathrm{loc}(\mathrm{glob}(r)) \le r\) (resp. if for every open \(U\) of \(X\), the restriction of \(r\) to \(U\) is
+precoherent). One says that \(r\) is <u>globally coherent</u> if it is coherent, and if, moreover, \(r = \mathrm{loc}\,\mathrm{glob}(r)\).
+One says that an equivalence relation \(R\) on \(X\) is <u>locally coherent</u> if \(r = \mathrm{loc}(R)\) is coherent,
+<u>coherent</u> if moreover \(R = \mathrm{glob}(r)\) i.e. \(R = \mathrm{glob}(\mathrm{loc}(R))\). Show that the
+<u>globally</u> coherent equivalence relations \(R\) on \(X\) correspond bijectively to the coherent equivalence relations on \(X\),
+by \(r \mapsto \mathrm{glob}(r)\) and \(R \mapsto \mathrm{loc}(R)\);</p></li>
+  <li><span class="item-label">d)</span> <p>Show that in order for \(r\) to be coherent it suffices that for every \(a \in X\) and every open neighbourhood
+\(W' \subset U_a\) of \(a\), there exists an open neighbourhood \(W \subset W'\) of \(a\), such that every equivalence class of \(R_a|W\)
+is contained in a connected component of an equivalence class of \(R_a|W'\) (a fortiori, it suffices that there exist
+a fundamental family of open neighbourhoods \(W_a \subset U_a\) of \(a\) such that the fibres of the induced equivalence
+relation \(R_a|W_a\) are connected). (Hint: reduce to establishing precoherence in the case where \(r\) is defined by
+an \(R \in \mathrm{Quot}(X)\), and note in this case that the fibres of the equivalence relations \(R_{\underline{V}}\) are relatively
+open —hence also relatively closed— parts of the fibres of \(R\)). Show that in order for a global equivalence
+relation \(R\) to be coherent, it suffices that it be locally coherent and that its fibres be
+connected; prove that this condition is necessary if the fibres are closed. Give an example of an
+equivalence relation with connected and locally connected fibres, and which is not locally coherent (?).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(f : X' \to X\) be a continuous map. Define a natural homomorphism of presheaves
+\(f_*(\mathrm{Quot}_{X'}) \to \mathrm{Quot}_X\), inducing a homomorphism of sheaves \(f_*(Q_{X'}) \to Q_X\) whence \(f^*(Q_X) \to Q_{X'}\).
+If \(r\) is a local equivalence relation on \(X\), one says that \(f\) is a "<u>fibre map</u>" for the local
+equivalence relation \(r\) on \(X\), if the inverse image of \(r\) is the coarse local equivalence relation on \(X'\). Let,
+for every topological space \(X'\), \(\mathrm{Homfib}_r(X',X)\) be the set of continuous maps of \(X'\) into \(X\) which are
+fibre maps relative to \(r\). Show that for \(X'\) variable, one obtains a contravariant functor in \(X'\).</p></li>
+  <li><span class="item-label">f)</span> <p>Suppose \(r\) coherent. Show that the preceding functor is representable by a topological space
+\(X^r\) over \(X\). Show that the universal fibre map \(\varphi : X^r \to X\) is bijective, and that
+every \(x \in X^r\) admits an open neighbourhood \(U\) such that the map \(U \to X\) induced by \(\varphi\) is a homeomorphism of
+\(U\) onto its image. Show that the connected components of \(X^r\) are open and correspond by the bijection \(\varphi\)
+to the fibres of the equivalence relation \(R = \mathrm{glob}(r)\). Give an example where the restriction of \(\varphi\) to the connected
+components of \(X^r\) does not induce homeomorphisms of these spaces with their images in \(X\).</p></li>
+  <li><span class="item-label">g)</span> <p>The local equivalence relation \(r\) is said to be <u>open</u> if it is a section of the subsheaf
+\(Q^{\mathrm{ouv}}_X\) of \(Q\) coming from the subpresheaf \(\mathrm{Quot}^{\mathrm{ouv}}_X\) of \(\mathrm{Quot}_X\) whose value on every open \(U\) of \(X\)
+is the set of <u>open</u> equivalence relations of \(U\). One will say that the local equivalence relation \(r\) is
+<u>strictly open</u> if it is coherent and open, or what amounts to the same, if it is coherent and if for
+every open \(U\) of \(X\), \(\mathrm{glob}(r|U)\) is an open equivalence relation in \(U\). One says that the equivalence
+relation \(R\) in \(X\) is <u>strictly open</u> if it is coherent and if \(\mathrm{loc}(R)\) is a strictly open local
+equivalence relation. Prove that in order for \(r\), assumed open, to be strictly open, it suffices that it satisfy the condition considered in d);
+if \(r\) is locally defined by an \(R\) with closed fibres, then this condition is also necessary.</p></li>
+  <li><span class="item-label">h)</span> <p>Let \(F\) be a sheaf of sets on \(X\). For every open \(U\) of \(X\), let \(\mathrm{Quot}(U,F)\) be the set
+of pairs formed of an equivalence relation \(R_U\) in \(U\) and an equivalence relation \(R_{F|U}\) in \(F|U\) (\(F\)
+being interpreted as étale space over \(X\)) such that the structural morphism \(p : F|U \to U\) is compatible with
+the equivalence relations \(R_U\), \(R_{F|U}\), and that the corresponding diagram of topological spaces
+\[
+\xymatrix{
+F|U \ar[r] \ar[d]_-{p} &amp; (F|U)/R_{F|U} \ar[d]^-{q} \\
+U \ar[r] &amp; U/R_U
+}
+\]
+is cartesian with \(q\) an étale map (so that \(F|U\) identifies with the inverse image of the sheaf
+\((F|U)/R_{F|U}\) on \(U/R_U\)). Show that the \(\mathrm{Quot}(U,F)\) for \(U\) variable define a presheaf on \(X\), whose
+associated sheaf will be denoted \(Q(F/X)\). For a given section \(r\) of \(Q_X\), one calls <u>\(r\)-structure</u> on the
+sheaf \(F\) any section of \(Q(F/X)\) above the given section \(r\) of \(Q_X\). Define the category \(\mathrm{Top}(X/r)\)
+of <u>\(r\)-sheaves</u> on \(X\), and define a conservative and faithful functor: "forgetting the \(r\)-structure"
+\(\mathrm{Top}(X/r) \to \mathrm{Top}(X)\). Prove that in \(\mathrm{Top}(X/r)\) the finite projective limits and the finite inductive limits
+are representable, and that the preceding functor commutes with the said limits. Conclude that in \(\mathrm{Top}(X/r)\) the
+finite sums are disjoint and universal and the equivalence relations are effective universal. Prove
+that \(\mathrm{Top}(X/r)\) admits a small generating family. Give an example with \(r\) coherent, where \(\mathrm{Top}(X/r)\) does not admit
+infinite direct sums (?), hence is not a topos.</p></li>
+  <li><span class="item-label">i)</span> <p>Let \(f : X \to Y\) be a continuous map compatible with \(R = \mathrm{glob}(r)\). Define a functor
+\[
+f_r^* : \mathrm{Top}(Y) \to \mathrm{Top}(X/r)
+\]
+whose composite with the inclusion functor \(\mathrm{Top}(X/r) \to \mathrm{Top}(X)\) is \(f^*\). Show that if \(r\) is globally
+coherent and strictly open (i.e. if \(R\) is strictly open and \(r = \mathrm{loc}(R)\)), and if \(f\) is the canonical map
+\(X \to Y = X/R\), then \(f_r^*\) is an equivalence of categories, hence \(\mathrm{Top}(X/r)\) is a \(\mathcal{U}\)-topos, and
+\(\mathrm{Top}(X/r) \to \mathrm{Top}(X)\) is the inverse image functor of a morphism of topoi.</p></li>
+  <li><span class="item-label">j)</span> <p>Conclude from i) that if \(r\) is strictly open, then \(\mathrm{Top}(X/r)\) is a topos, and the inclusion functor
+\(\mathrm{Top}(X/r) \to \mathrm{Top}(X)\) is the inverse image functor associated with a morphism of topoi
+\[
+p : \mathrm{Top}(X) \to \mathrm{Top}(X/r) .
+\]</p></li>
+  <li><span class="item-label">k)</span> <p>Define a functorial law for the topos \(\mathrm{Top}(X/r)\) and the preceding morphism of topoi \(p\), with
+respect to the pair \((X,r)\) of a topological space \(X\) equipped with a strictly open local equivalence relation.
+Show that if \(X' \to X\) is an étale map and if \(r'\) is the inverse image of \(r\) in \(X'\), then the induced morphism
+\(\mathrm{Top}(X'/r') \to \mathrm{Top}(X/r)\) is equivalent to a localization morphism \(\mathrm{Top}(X/r)_{/E} \to \mathrm{Top}(X/r)\), where \(E\) is
+an object of \(\mathrm{Top}(X/r)\) (determined up to unique isomorphism). In order for \(E\) to cover the final object of \(\mathrm{Top}(X/r)\), it
+is necessary and sufficient that the saturation under \(R = \mathrm{glob}(r)\) of the image of \(X'\) in \(X\) be equal to \(X\).</p></li>
+  <li><span class="item-label">l)</span> <p>Deduce from k) that \(\mathrm{Top}(X/r)\) is a <u>rigid étendue</u> (9.8.2 b)). Show that if \(X\) is sober
+the set of isomorphism classes of points of \(\mathrm{Top}(X/r)\) is homeomorphic, for its canonical topology ( ), to
+the quotient topological space \(X/\mathrm{glob}(r)\), and that for two points of \(\mathrm{Top}(X/r)\), coming from points \(x\) and \(x'\) of
+\(X\), there exists at most one morphism of one into the other; there is effectively one if and only if \(x'\) and \(x\) are
+equivalent mod \(\mathrm{glob}(r)\) to points \(x'_1\) and \(x_1\) such that \(x_1\) generizes \(x'_1\).</p></li>
+  <li><span class="item-label">m)</span> <p>Study the canonical morphism of topoi \(\mathrm{Top}(X) \to \mathrm{Top}(X/r)\), noting that for every object
+\(U\) of \(\mathrm{Top}(X/r)\) such that the topos induced on \(U\) "is" an ordinary topological space, the induced morphism
+\(\mathrm{Top}(X)_{/p^*(U)} \to \mathrm{Top}(X/r)_{/U}\) "is" a continuous map of ordinary topological spaces \(X_U \to U\).
+Show that the fibres of the map \(X_U \to U\) are homeomorphic to connected components of the space \(X^r\)
+of \(f\).</p></li>
+  <li><span class="item-label">n)</span> <p>Let \(X\) be a differentiable manifold equipped with a foliation, i.e. with a subsheaf \(F\) locally
+a direct factor of the tangent sheaf of \(X\), stable under brackets. Define on \(X\) a strictly open local equivalence relation
+associated with the foliation, and define on the quotient topos \(T = \mathrm{Top}(X/r)\) a Ring which makes it a
+<u>differentiable étendue</u> (9.8.2. j)). Define an equivalence of the category of locally free Modules on
+the differentiable étendue \(T\) (also called differentiable vector bundles on \(T\)), and the category of Modules
+locally free on \(X\) equipped with a connection relative to the given subbundle \(F\) of the tangent bundle. Give
+variants in the real analytic and complex analytic case.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn18"><p>(∗) See however 9.1.11. b) below for the case \(X\) locally noetherian. </p> <a class="backref" href="#IV-fn18ref">↩</a></li><li id="IV-fn19"><p>(∗) For a gluing statement more general than 9.5.5, cf. exercise. </p> <a class="backref" href="#IV-fn19ref">↩</a></li><li id="IV-fn20"><p>(∗) This exercise is given with all reservations, having been written hastily and insufficiently checked. Mr. N. SAAVEDRA has checked parts a) to e). The reader is kindly asked to communicate to us any observations he may have. </p> <a class="backref" href="#IV-fn20ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-8.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-10.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-9">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

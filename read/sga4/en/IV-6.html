@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 6. Points of a topos and fibre functors — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 6. Points of a topos and fibre functors. Let P be the standard punctual \mathcal{U}-topos (2.2) P = (\mathcal{U}\text{-Ens}) . Given the rather different intuitions attached, on…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IV-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 6. Points of a topos and fibre functors — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 6. Points of a topos and fibre functors. Let P be the standard punctual \mathcal{U}-topos (2.2) P = (\mathcal{U}\text{-Ens}) . Given the rather different intuitions attached, on…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IV-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 6. Points of a topos and fibre functors — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IV-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IV-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.6">6. Points of a topos and fibre functors</h2>
+<h3 id="IV.6.0">6.0.</h3>
+<p>Let \(P\) be the standard punctual \(\mathcal{U}\)-topos (2.2)
+\[
+P = (\mathcal{U}\text{-Ens}) .
+\]
+Given the rather different intuitions attached, on the one hand, to<sup class="footnote-ref"><a id="IV-fn14ref" href="#IV-fn14">(∗)</a></sup> the symbol \(P\), representing a
+geometric object of the nature of a point, and, on the other hand, to \((\mathcal{U}\text{-Ens})\), representing a "large category",
+which we shall interpret as "the category of sheaves on \(P\)", it is appropriate, depending on the context, to use one
+symbol or the other exclusively, even though, from a strictly logical point of view, they denote one and the same
+object.</p>
+<div class="thm thm-remark definition" id="IV.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>Let \(E\) be a \(\mathcal{U}\)-topos. We call a <u>point of \(E\)</u> any morphism of topoi
+\(P \to E\) from the punctual topos \(P\) (6.0) to \(E\). We call the <u>category of points of \(E\)</u>, denoted \(\underline{\mathrm{Point}}(E)\)
+or \(\underline{\mathrm{Pt}}(E)\), the category \(\underline{\mathrm{Homtop}}(P,E)\) (3.2). If \(p : P \to E\) is a point of \(E\), associated with the inverse
+image functor \(p^* : E \to (\mathcal{U}\text{-Ens})\), and if \(F\) is an object of \(E\), the set \(p^*(F)\) is called the <u>fibre of \(E\) at \(p\)</u>,
+and denoted \(F_p\).</p></div>
+</div>
+<h4 id="IV.6.1.1">6.1.1.</h4>
+<p>Of course, when \(F\) is a group object (resp. ring object, resp. ...) of \(E\), its fibre \(F_p\) at \(p\)
+is a group (resp. a ring, resp. ...) (3.1.2).</p>
+<h4 id="IV.6.1.2">6.1.2.</h4>
+<p>By virtue of 3.2.1, the category of points of \(E\) is equivalent, via the functor \(p \mapsto p^*\), to
+the category opposite to that of the functors
+\[
+\varphi : E \to (\mathcal{U}\text{-Ens})
+\]
+that commute with \(\mathcal{U}\)-inductive limits and are left exact. Thus, giving a point of \(E\) essentially amounts to the
+same thing as giving such a functor \(\varphi\).</p>
+<div class="thm thm-remark definition" id="IV.6.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>We call a <u>fibre functor</u> of the \(\mathcal{U}\)-topos \(E\) any functor
+\(\varphi : E \to (\mathcal{U}\text{-Ens})\) that commutes with \(\mathcal{U}\)-inductive limits and is left exact. We call the
+<u>category of fibre functors on \(E\)</u>, denoted \(\underline{\mathrm{Fib}}(E)\), the full subcategory of
+\(\underline{\mathrm{Hom}}(E,(\mathcal{U}\text{-Ens}))\) formed by the fibre functors on \(E\).</p></div>
+</div>
+<h4 id="IV.6.2.1">6.2.1.</h4>
+<p>By virtue of 6.1.2, the category \(\underline{\mathrm{Fib}}(E)\) of fibre functors on \(E\) is therefore equivalent to
+the opposite of the category \(\underline{\mathrm{Point}}(E)\) of points of \(E\), via the functor \(p \mapsto p^*\) from the latter to the
+former:
+\[
+(6.2.1.1) \qquad \underline{\mathrm{Point}}(E) \approx \underline{\mathrm{Fib}}(E)^\circ .
+\]
+For a functor
+\[
+\varphi : E \to (\mathcal{U}\text{-Ens})
+\]
+to be a fibre functor, it is necessary and sufficient that it be the fibre functor \(F \mapsto F_p\) associated with a point \(p\) of \(E\)
+(6.1). In other words, the functor (6.2.1.1) is surjective. Let us also point out that a functor \(\varphi\) is a
+fibre functor if and only if it is left exact and transforms covering families into surjective
+families (1.7). This last condition is also expressed by saying that \(\varphi\) commutes with \(\mathcal{U}\)-sums and
+transforms epimorphisms into epimorphisms.</p>
+<h3 id="IV.6.3">6.3.</h3>
+<p>Let \(C \in \mathcal{U}\) be a site. We call a <u>point of the site \(C\)</u> any point of the topos \(\widetilde{C}\), and the <u>category of
+points of the site \(C\)</u> the category
+\[
+\underline{\mathrm{Point}}(C) = \underline{\mathrm{Point}}(\widetilde{C}) .
+\]
+Consider, on the other hand, the functor
+\[
+(6.3.1) \qquad \varphi \mapsto \varphi|C = \varphi \circ \varepsilon_C : \underline{\mathrm{Fib}}(\widetilde{C}) \to \underline{\mathrm{Hom}}(C,(\mathcal{U}\text{-Ens})) ,
+\]
+which is fully faithful and whose essential image is the full subcategory
+\(\underline{\mathrm{Morsite}}((\mathcal{U}\text{-Ens}),C)^\circ\) (4.9.4), which we shall also denote \(\underline{\mathrm{Fib}}(C)\). A functor
+
+\[
+\psi : C \to (\mathcal{U}\text{-Ens})
+\]
+is called a <u>fibre functor on the site \(C\)</u> if it lies in the essential image of (6.3.1), which has just
+been made explicit. Such a functor is thus <u>continuous</u> (a fortiori (III 1.6 ), it transforms covering families into
+covering families, i.e. into surjective families), and it is left exact. When in \(C\) the finite
+projective limits are representable, (a condition satisfied in almost all cases encountered in
+practice,) the preceding properties <u>characterize</u> the fibre functors on \(C\), which are then the functors
+\(\psi : C \to (\mathcal{U}\text{-Ens})\) that are left exact and transform covering families into surjective
+families (4.9.4).</p>
+<p>Note that the functor \(\varphi \mapsto \varphi|C\) is an equivalence of categories
+\[
+\underline{\mathrm{Fib}}(\widetilde{C}) \xrightarrow{\ \sim\ } \underline{\mathrm{Fib}}(C) ,
+\]
+so that <u>it amounts essentially to the same thing to give a fibre functor on the topos \(\widetilde{C}\)</u> (or equivalently
+a point of this topos), <u>or a fibre functor on the site \(C\)</u>. Given a fibre functor \(\psi\) on \(C\),
+arising, therefore, up to isomorphism, from a fibre functor \(\varphi\) on \(\widetilde{C}\), we recover the latter from \(\psi\),
+up to canonical isomorphism, by the formula
+\[
+(6.3.2) \qquad \varphi(F) \xrightarrow{\ \sim\ } \varinjlim_{C_{/F}} \psi(X) ,
+\]
+where \(C_{/F}\) is the category of objects \(X\) of \(C\) equipped with a morphism \(X \to F\) (in \(\widehat{C}\)), i.e. with an element of
+\(F(X)\). Formula (6.3.2) is an immediate consequence of the fact that \(\varphi\) commutes with inductive limits and
+that we have a canonical isomorphism, functorial in \(F\) (II 4.1.1):
+\[
+F \xrightarrow{\ \sim\ } \varinjlim_{C_{/F}} \varepsilon_C(X) .
+\]
+More generally, when \(G\) is a presheaf on \(C\), we have a canonical isomorphism, functorial in \(G\):
+\[
+(6.3.3) \qquad \varphi(aG) \xrightarrow{\ \sim\ } \varinjlim_{C_{/G}} \psi(X) ,
+\]
+where \(aG\) is the sheaf associated with \(G\) (II 4.1.1). Indeed, we know that we have the formula
+\[
+aG \xrightarrow{\ \sim\ } \varinjlim_{C_{/G}} \varepsilon_C(X) .
+\]</p>
+<h4 id="IV.6.4.0">6.4.0.</h4>
+<p>We refer to I 6.1 for the notion of a <u>conservative family</u> of functors
+\[
+\varphi_i : E \to E_i \qquad i \in I .
+\]
+Note that when \(E\) and the \(E_i\) are \(\mathcal{U}\)-topoi, and the functors \(\varphi_i\) are inverse image
+functors \(f_i^*\) associated with morphisms of topoi
+\[
+f_i : E_i \to E ,
+\]
+then all the exactness properties postulated in I 6.2, I 6.3 and I 6.4 are satisfied, provided that in
+I 6.2 (v) one assumes \(D\) finite. It then amounts to the same thing whether \((f_i^*)_{i \in I}\) is conservative, or
+conservative for monomorphisms (I 6.1), or conservative for epimorphisms, or, finally, whether it
+is <u>faithful</u>.</p>
+<p>When the family of functors \(f_i^*\) is conservative, we shall also sometimes say that <u>the family of
+morphisms of topoi \((f_i)_{i \in I}\) is</u> conservative. In particular:</p>
+<div class="thm thm-remark definition" id="IV.6.4.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.4.1</span></div>
+  <div class="thm-body"><p>Let \(E\) be a \(\mathcal{U}\)-topos, \((p_i : P \to E)_{i \in I}\) a family of points of
+\(E\). We say that this family of points is <u>conservative</u> if the family of associated fibre functors
+\(F \mapsto F_{p_i}\) from \(E\) to \((\mathcal{U}\text{-Ens})\) is <u>conservative</u> ( 6.4.0). We say that the topos \(E\) has <u>enough
+points</u> when it admits a conservative family of points (i.e. when the family of all points of the topos
+is conservative).</p></div>
+</div>
+<h4 id="IV.6.4.2">6.4.2.</h4>
+<p>Let us point out that all the \(\mathcal{U}\)-topoi used so far have enough points. One can,
+however, "on purpose," construct topoi that do not have enough points (7.2.6 e) and 7.4);
+note that such a topos is necessarily not "empty" in the geometric sense of 2.2. A topos admitting
+enough points admits a conservative family of points indexed by an \(I \in \mathcal{U}\) (6.5). Note,
+however, in this connection, that if \(E\) is a \(\mathcal{U}\)-topos, the set of isomorphism classes of points of \(E\) is not
+necessarily \(\mathcal{U}\)-small (7.3). It is, however, in many cases encountered in practice. Finally,
+for an interesting existence theorem (due to P. Deligne) for enough points, covering all the cases
+encountered in algebraic geometry,</p>
+<h4 id="IV.6.4.3">6.4.3.</h4>
+<p>When \((p_i)_{i \in I}\) is a conservative family of points of the topos \(E\), we can apply the
+remarks of I 6.2, which imply in particular that two arrows \(u,v : F \rightrightarrows G\) of \(E\) are equal if and
+only if, for every \(i \in I\), the induced arrows on the fibres \(u_{p_i}, v_{p_i} : F_{p_i} \rightrightarrows G_{p_i}\) are equal;
+that an arrow \(u : F \to G\) of \(E\) is a monomorphism (resp. an epimorphism) if and only if, for every
+\(i \in I\), the same holds for the map \(u_{p_i} : F_{p_i} \to G_{p_i}\); that an object \(F\) of \(E\) is initial (resp. final) if
+and only if, for every \(i \in I\), \(F_{p_i}\) is empty (resp. reduced to a point); that an object \(F\) is a subobject of
+the final object \(e_E\) if and only if, for every \(i \in I\), \(F_{p_i}\) has at most one point.</p>
+<div class="thm thm-plain proposition" id="IV.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(C\) be a \(\mathcal{U}\)-site, \((\varphi_i)_{i \in I}\) a family of fibre functors on \(C\)
+(6.3). For the family \((p_i)_{i \in I}\) of corresponding points of the topos \(E = \widetilde{C}\) to be conservative, it is necessary
+and sufficient that, for every family \((X_j \to X)_{j \in J}\) in \(C\) such that, for every \(i \in I\), the
+corresponding family \((\varphi_i(X_j) \to \varphi_i(X))_{j \in J}\) is surjective, the given family \((X_j \to X)_{j \in J}\) be
+covering.</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(E\) be a \(\mathcal{U}\)-topos. If \(E\) admits enough points (6.4.1), then \(E\)
+admits a conservative family of points that is \(\mathcal{U}\)-small.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Assertion b) is a special case of I 7.7. To prove a), let us apply I 7.7 to the generating
+family in \(E\) formed by the \(\varepsilon(X)\) (\(X \in \operatorname{ob} C\)). Recall (II 4.4 ) that the family \(X_j \to X\) is
+covering if and only if the family \(\varepsilon(X_j) \to \varepsilon(X)\) is epimorphic. If the family of points
+\((p_i)_{i \in I}\) is conservative, it amounts to the same thing (6.4.3) to say that, for every \(i \in I\), the family of
+\((X_j)_{p_i} \to (X)_{p_i}\) is surjective, i.e. that the family \(\varphi_i(X_j) \to \varphi_i(X)\) is surjective. This establishes the
+"necessity" in a). For the "sufficiency", we apply the criterion I 7.7, which reduces us to verifying that any
+monomorphism \(F \to \varepsilon(X)\), such that \(F_{p_i} \to \varepsilon(X)_{p_i}\) is an isomorphism for every \(i \in I\), is an
+isomorphism, or, equivalently, an epimorphism. Now, one can find a covering family of
+morphisms \(\varepsilon(X_j) \to F\), and, refining further if necessary, one may assume that the morphisms
+\(\varepsilon(X_j) \to \varepsilon(X)\) are induced by morphisms \(X_j \to X\). By hypothesis, for every \(i \in I\), the
+composite morphisms \((X_j)_{p_i} \to F_{p_i} \to (X)_{p_i}\) form a surjective family (as the composite of
+two surjective families), i.e. the family of \(\varphi_i(X_j) \to \varphi_i(X)\) is surjective. It follows, by
+hypothesis, that the family \(X_j \to X\) is covering, hence that the family of \(\varepsilon(X_j) \to \varepsilon(X)\) is
+epimorphic, and a fortiori that \(F \to \varepsilon(X)\) is epimorphic.</p>
+<div class="thm thm-plain corollary" id="IV.6.5.1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.5.1</span></div>
+  <div class="thm-body"><p>Let \(C\) be a category. A topology on \(C\) making \(C\) a \(\mathcal{U}\)-site
+admitting enough fibre functors (i.e. such that the associated topos admits enough points)
+is entirely known once one knows the full subcategory \(\Phi\) of \(\underline{\mathrm{Hom}}(C,\mathrm{Ens})\) formed by the
+fibre functors on \(C\).</p></div>
+</div>
+<p>Indeed, by virtue of 6.5 a), one then knows how to describe the covering families in terms of the
+family of fibre functors.</p>
+<p>In fact, we shall see below (6.8.3) that the subcategory \(\Phi\) is contained in the category of
+pro-representable functors on \(C\), so that \(\Phi^\circ \xrightarrow{\ \sim\ } \underline{\mathrm{Point}}(\widetilde{C})\) is identified, up to equivalence, with a
+full subcategory of \(\mathrm{Pro}\text{-}C\).</p>
+<p>One should compare 6.5.1 with GIRAUD's theorem II 5.5 , which establishes a one-to-one correspondence
+between the set of topologies on \(C\) and a certain set of full subcategories of
+\(\underline{\mathrm{Hom}}(C^\circ,\mathrm{Ens})\).</p>
+<div class="thm thm-remark exercise" id="IV.6.5.2">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">6.5.2</span></div>
+  <div class="thm-body"><p>Let \(C\) be a category equivalent to a category \(\in \mathcal{U}\), \(P\) a
+subcategory of \(\mathrm{Pro}(C)\). For every \(p \in P\), denote by \(X \mapsto X_p\) the functor pro-represented by \(p\).
+A family \((X_i \to X)_{i \in I}\) in \(C\) is said to be <u>\(P\)-covering</u> if, for every \(p \in P\), the family
+\((X_{i\,p} \to X_p)_{i \in I}\) is surjective. Show that there exists a topology \(T_P\) on \(C\) for which the
+covering families are exactly the \(P\)-covering families, and that \(T_P\) is the finest topology
+on \(C\) for which the functors \(X \mapsto X_p\) (\(p \in P\)) are fibre functors. Show that the
+topology \(T_P\) makes \(C\) a site having <u>enough</u> fibre functors. Show that for every topology
+\(T\) on \(C\), among the topologies \(T'\) finer than \(T\) that have enough fibre functors, there is a least
+fine one: it is the topology \(T_P\), where \(P\) is the strictly full subcategory of \(\mathrm{Pro}(C)\), equivalent to
+\(\underline{\mathrm{Point}}(C)\), described in 6.8.3 below.</p></div>
+</div>
+<div class="thm thm-remark problem" id="IV.6.5.3">
+  <div class="thm-head"><span class="thm-name">Problem</span> <span class="thm-num">6.5.3</span></div>
+  <div class="thm-body"><p>Characterize the subcategories (strictly full, stable under \(\mathcal{U}\)-filtered
+projective limits ...) \(P\) of \(\mathrm{Pro}(C)\) that can be obtained from a topology on \(C\) as the essential
+image of \(\underline{\mathrm{Point}}(\widetilde{C})\) (6.8.5).<sup class="footnote-ref"><a id="IV-fn15ref" href="#IV-fn15">(∗)</a></sup></p></div>
+</div>
+<h3 id="IV.6.6">6.6.</h3>
+<p>Let
+\[
+f : E \to E'
+\]
+be a morphism of \(\mathcal{U}\)-topoi; from it we deduce a canonical functor
+\[
+\underline{\mathrm{Point}}(f) = ( p \mapsto f \circ p) : \underline{\mathrm{Point}}(E) \to \underline{\mathrm{Point}}(E') .
+\]
+When we have two composable morphisms of topoi
+\[
+E \xrightarrow{\ f\ } E' \xrightarrow{\ g\ } E'' ,
+\]
+one verifies trivially that we have
+\[
+\underline{\mathrm{Point}}(gf) = \underline{\mathrm{Point}}(g) \circ \underline{\mathrm{Point}}(f) : \underline{\mathrm{Point}}(E) \to \underline{\mathrm{Point}}(E') \to \underline{\mathrm{Point}}(E'')
+\]
+This thus makes precise the functorial dependence (with no abuse of language, for once) of \(\underline{\mathrm{Point}}(E)\) on
+the topos \(E\): if \(\mathcal{V}\) is a universe such that \(\mathcal{U} \in \mathcal{V}\), we obtain a (genuine!) functor
+\[
+\underline{\mathrm{Point}} : (\mathcal{V}\text{-}\mathcal{U}\text{-top}) \to (\mathcal{V}\text{-cat})
+\]
+from the category of \(\mathcal{U}\)-topoi that are elements of \(\mathcal{V}\) to the category of categories that are elements of \(\mathcal{V}\).</p>
+<h3 id="IV.6.7">6.7.</h3>
+<p>Let \(E\) be a \(\mathcal{U}\)-topos. Then every object \(F\) of \(E\) defines a contravariant functor
+\[
+p \mapsto F_p = p^*(F) : \underline{\mathrm{Point}}(E)^\circ \to (\mathcal{U}\text{-Ens}) ,
+\]
+whence, for variable \(F\), a canonical functor
+\[
+(6.7.1) \qquad E \to \widehat{\underline{\mathrm{Point}}(E)} = \underline{\mathrm{Hom}}(\underline{\mathrm{Point}}(E)^\circ, (\mathcal{U}\text{-Ens})) ,
+\]
+which, by definition (6.5), is faithful if and only if \(E\) possesses enough points. (The functor (6.7.1)
+bears a certain formal analogy with a Fourier transform ...)</p>
+<p>Let \(X\) be an object of \(E\), which therefore defines a presheaf \(\widehat{X}\) on
+\[
+C = \underline{\mathrm{Point}}(E) .
+\]
+We can thus define the category
+\[
+C_{/\widehat{X}} = \underline{\mathrm{Point}}(E)_{/\widehat{X}}
+\]
+of morphisms \(p \to \widehat{X}\) in the category \(\widehat{C}\) of presheaves on \(C\), i.e. the category of pairs
+\((p,\xi)\), where \(p\) is a point of \(E\) and \(\xi\) an element of \(\widehat{X}(p) = X_p\), the fibre of \(X\) at \(p\). This being said, I claim
+that <u>we have a canonical equivalence of categories</u>
+\[
+(6.7.2) \qquad C' = \underline{\mathrm{Point}}(E_{/X}) \xrightarrow{\ \sim\ } C_{/\widehat{X}} , \qquad \text{where } C = \underline{\mathrm{Point}}(E) ,
+\]
+whose composite with the inclusion functor \(C_{/\widehat{X}} \to C\) is none other than the functor
+\[
+\underline{\mathrm{Point}}(j_X) : C' = \underline{\mathrm{Point}}(E_{/X}) \to C = \underline{\mathrm{Point}}(E)
+\]
+deduced, by functoriality (6.6), from the localization morphism (5.2.1)
+\[
+j_X : E_{/X} \to E .
+\]
+This is simply the special case of 5.12 obtained by taking \(E' = P\).</p>
+<div class="thm thm-plain corollary" id="IV.6.7.3">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.7.3</span></div>
+  <div class="thm-body"><p>Let \(E\) be a topos. If \(E\) has enough points, so does
+every induced topos \(E_{/X}\) (\(X \in \operatorname{ob} E\)). Conversely, if \((X_i)_{i \in I}\) is a family of objects of \(E\) that covers
+the final object, such that, for every \(i \in I\), \(E_{/X_i}\) has enough points, then \(E\) has enough
+points.</p></div>
+</div>
+<p>For the first assertion, let \(f : X' \to X''\) be a morphism in \(E_{/X}\) that is not an
+isomorphism; let us prove that there exists a point \(q\) of \(E_{/X}\) such that \(f_q\) is not an isomorphism. Since
+\(E\) has enough points, there exists a point \(p\) of \(E\) such that \(f_p : X'_p \to X''_p\) is not an isomorphism.
+This implies that there exists a \(q \in X_p\) such that the morphism induced by \(f_p\) on the fibres \(X'_{q,p}\), \(X''_{q,p}\)
+of \(X'_p\), \(X''_p\) over \(X_p\) at \(q\) is not an isomorphism. But by virtue of the equivalence 6.7.2, \(q\) can
+be identified with a point of \(E_{/X}\), and the map \(X'_q \to X''_q\) just considered is none other than
+the map on the fibres at \(q\) induced by \(f : X' \to X''\), whence the conclusion.</p>
+<p>Conversely, suppose that the \(X_i\) cover the final object of \(E\), and that the \(E_{/X_i}\) have enough
+points; let us prove that the same holds for \(E\).
+
+Let \(f : X' \to X''\) be a morphism in \(E\) that is not an isomorphism. There thus exists an \(i \in I\) such that
+\(f_i : X'_i \to X''_i\) is not an isomorphism, where the index \(i\) indicates restriction to \(X_i\). There thus exists a
+point \(p_i\) of \(E_{/X_i}\) such that \(f_{i\,p_i} : X'_{i\,p_i} \to X''_{i\,p_i}\) is not an isomorphism. Denoting by \(p\)
+the image of \(p_i\) in \(E\) under the localization morphism \(E_{/X_i} \to E\), this means that \(X'_p \to X''_p\) is
+not an isomorphism, which proves that \(E\) has enough points.</p>
+<div class="thm thm-remark remark" id="IV.6.7.4">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.7.4</span></div>
+  <div class="thm-body"><p>The preceding argument shows that if \((p_\alpha)\) is a conservative family of
+points of \(E\), then the family of points of \(E_{/X}\) that lie above one of the \(p_\alpha\) (a family indexed by
+the disjoint union of the \(E_{p_\alpha}\)) is conservative. Likewise, if the \(X_i\) cover the final object of \(E\), and if for
+every \(i \in I\), \(P_i\) is a conservative set of points of \(E_{/X_i}\), then the set of points of \(E\) that are the <u>images</u>
+of the \(p \in P_i\) under the localization morphisms \(E_{/X_i} \to E\) (\(i \in I\) and \(p\) varying) is conservative.</p></div>
+</div>
+<h3 id="IV.6.8">6.8.</h3>
+<p>Let \(E\) be a topos, \(p\) a point of \(E\). We call a <u>neighbourhood of the point \(p\) of the topos</u> \(E\) a pair
+\((X,u)\), where \(X \in \operatorname{ob} E\) and \(u \in X_p\). By virtue of (6.7.2), we may also interpret \(u\) as a lifting of
+\(p\) to a point of the induced topos \(E_{/X}\). Introducing the fibre functor \(\varphi_p\) associated with the point \(p\), we may also
+interpret a neighbourhood of the point \(p\) as an object of the category \(E_{/\varphi_p}\) (the full subcategory of
+\((E^\circ)^{\wedge}_{/\varphi_p}\) formed by the objects whose source lies in \(E \subset \widehat{E}\)). This latter category, i.e. the
+category of pairs \((X,u)\) as above, will fittingly be called the <u>category of neighbourhoods</u> of the
+point \(p\) of the topos \(E\); it is also denoted \(\underline{\mathrm{Vois}}(p)\). Since \(\varphi_p\) is left exact and finite
+projective limits are representable in \(E\), finite projective limits are representable in the
+category \(\underline{\mathrm{Vois}}(p)\), and the canonical functor \(\underline{\mathrm{Vois}}(p) \to E\) commutes with them (I ). A fortiori, the opposite
+category \(\underline{\mathrm{Vois}}(p)^\circ\) is filtered. Moreover, it is clear (I 3.4 ) that we have a canonical isomorphism,
+functorial in \(F \in \operatorname{ob} E\)
+\[
+(6.8.1) \qquad \varphi_p(F) = F_p \xrightarrow{\ \sim\ } \varinjlim_{\underline{\mathrm{Vois}}(p)^\circ} F(X) .
+\]
+In other words, the functor \(\varphi_p\) "fibre at the point \(p\)" is isomorphic to the filtered inductive limit of the
+functors represented in the topos \(E\) by the neighbourhoods of the point \(p\) of \(E\). One sees likewise that the
+fibre functor is <u>ind-representable</u> (I 8), which also means that it is representable by a pro-object
+\((X_i)_{i \in I}\) of \(E\), where \(I\) is a filtered ordered set such that \(I \in \mathcal{U}\). Indeed, by virtue of loc. cit. , it
+amounts to the same thing to say that the category \(\underline{\mathrm{Vois}}(p)\) admits a small full cofinal subcategory. Now let
+\(C\) be a small full generating subcategory of \(E\); I claim that the full subcategory \(C_{/\varphi_p}\) of
+\(\underline{\mathrm{Vois}}(p) = E_{/\varphi_p}\), formed by the neighbourhoods \((X,u)\) of \(p\) such that \(X \in \operatorname{ob} C\) (a category that is evidently
+small) is cofinal in \(\underline{\mathrm{Vois}}(p)\). Indeed, let \((X,u)\) be a neighbourhood of \(p\); we must find a neighbourhood
+\((X',u')\) of \(p\) above \((X,u)\), with \(X' \in \operatorname{ob} C\). Now there exists a covering family \(X'_i \to X\), with the
+\(X'_i\) in \(C\), from which it follows that the \(X'_{i\,p}\) cover \(X_p\), so there exists an \(X' = X'_{i_o}\) and a \(u' \in X'_p\) such
+that \((X',u')\) is above \((X,u)\), as claimed.</p>
+<h4 id="IV.6.8.2">6.8.2.</h4>
+<p>Let \(C\) be a \(\mathcal{U}\)-site, and \(p\) a point of \(C\), i.e. a point of the topos \(\widetilde{C}\). Let us again denote, by
+abuse of notation, by \(\varphi_p\) the "restriction" of the fibre functor \(\varphi_p\) to \(C\), i.e. the composite \(\varphi_p \circ \varepsilon\) ; we
+shall also often write, for an object \(X\) of \(C\)
+\[
+X_p = \varphi_p(X) = \varepsilon(X)_p .
+\]
+We call a <u>neighbourhood of the point \(p\) in the site \(C\)</u> a pair \((X,u)\), where \(X \in \operatorname{ob} C\) and \(u \in X_p = \varphi_p(X)\). These
+neighbourhoods again form a category \(C_{/\varphi_p}\), which we may denote \(\underline{\mathrm{Vois}}_C(p)\). Let us show that the category
+\(\underline{\mathrm{Vois}}_C(p)^\circ\) is again filtered, that it admits a \(\mathcal{U}\)-small full cofinal subcategory, and that we have an
+isomorphism, functorial in the sheaf \(F\) on \(C\):
+\[
+(6.8.3) \qquad F_p \xrightarrow{\ \sim\ } \varinjlim_{\underline{\mathrm{Vois}}_C(p)^\circ} F(X) .
+\]
+We first note, taking up the argument of 6.8.1, that if \(C'\) is a full subcategory of \(C\) that is
+topologically generating (II 3.0.1), then \(\underline{\mathrm{Vois}}_{C'}(p)^\circ\) is cofinal in \(\underline{\mathrm{Vois}}_C(p)^\circ\). Taking \(C'\)
+\(\mathcal{U}\)-small, we are thus reduced, in order to establish the assertion, to the case where \(C \in \mathcal{U}\). In this case \(\widetilde{C}\) is a
+\(\mathcal{U}\)-topos, and we have an associated sheaf functor \(a : \widehat{C} \to \widetilde{C}\), which allows us to construct on \(\widehat{C}\) the
+composite fibre functor \(\varphi_p a\). Applying 6.8.1 to the topos \(\widehat{C}\) and to the full generating subcategory \(C\) of it,
+we find that the category \(C_{/\varphi_p a}\), which is manifestly isomorphic to \(\underline{\mathrm{Vois}}_C(p)^\circ\), is filtered, and
+that we have an isomorphism, functorial in the presheaf \(P\) on \(C\):
+\[
+\varphi_p a(P) \xrightarrow{\ \sim\ } \varinjlim_X P(X) .
+\]
+If \(F\) is a sheaf on \(C\), we have \(F = aF\), and applying the preceding isomorphism to \(F\) regarded as a
+presheaf, we obtain (6.8.3). At the same time, this argument establishes the more general formula
+\[
+(6.8.4) \qquad (a P)_p \xrightarrow{\ \sim\ } \varinjlim_{\underline{\mathrm{Vois}}_C(p)^\circ} P(X) ,
+\]
+an isomorphism functorial in the arbitrary presheaf \(P\) on \(C\), at least when \(C\) is small. The general case
+follows, by introducing a universe \(\mathcal{V}\) such that \(C \in \mathcal{V}\), regarding \(\varphi_p\) on \(C\) as a fibre
+functor with values in \((\mathcal{V}\text{-Ens})\), and using the compatibility of the formation of the associated presheaf with
+the enlargement of universes (II 3.6).</p>
+<h4 id="IV.6.8.5">6.8.5.</h4>
+<p>We have associated to every point \(p\) of the topos \(\widetilde{C}\) a pro-object of the \(\mathcal{U}\)-site \(C\), defined by the
+canonical functor \(\underline{\mathrm{Vois}}_C(p) \to C\), taking into account the fact that the category of neighbourhoods of \(p\) in \(C\) is
+cofiltered and admits a small full cofinal subcategory. One checks at once that, for variable \(p\), we
+thus obtain a functor
+\[
+(6.8.5.1) \qquad \underline{\mathrm{Point}}(\widetilde{C}) \to \mathrm{Pro}(C) .
+\]
+This functor is <u>fully faithful</u>. Indeed, via the associated fibre functors, it can be interpreted as a
+functor \(\underline{\mathrm{Fib}}(C) \to \underline{\mathrm{Fib}}(\widetilde{C}) \approx \mathrm{Pro}(C)^\circ\). The first functor is an equivalence by virtue of 4.9.4
+(recalled for fibre functors in 6.3), and the second is fully faithful according to the general formalism
+(I 8) of pro-objects.</p>
+<h4 id="IV.6.8.6">6.8.6.</h4>
+<p>Let us take the special case where \(C\) is \(\mathcal{U}\)-small and equipped with the chaotic topology, so that
+\(C = \widehat{C}\). I claim that in this case the preceding functor is in fact an equivalence of categories
+\[
+(6.8.6.1) \qquad \underline{\mathrm{Point}}(\widehat{C}) \xrightarrow{\ \sim\ } \mathrm{Pro}(C) ,
+\]
+Indeed, it remains to prove that this functor is essentially surjective, which follows from the fact that the
+functors of the form \(P \mapsto P(X)\) on \(\widehat{C}\) are fibre functors, and from the obvious fact that every
+filtered inductive limit of fibre functors on a topos is again a fibre functor.</p>
+<p>Identifying \(C\) with a full subcategory of \(\mathrm{Pro}(C)\) (I 8), the functor
+\[
+C \to \underline{\mathrm{Point}}(\widehat{C})
+\]
+induced by a quasi-inverse functor of (6.8.5.2) is manifestly isomorphic to the canonical functor already
+considered in (4.6.2.2), and its quasi-inverse can be regarded as the canonical
+extension (I 8), given that \(\underline{\mathrm{Point}}(\widehat{C})\) is stable under small projective limits.</p>
+<h4 id="IV.6.8.7">6.8.7.</h4>
+<p>Let, in general, \((X_i)_{i \in I}\) be a pro-object of the \(\mathcal{U}\)-site \(C\), whence, on \(\widetilde{C}\), a functor
+\[
+(6.8.7.1) \qquad \varphi(F) = \varinjlim_I F(X_i) ,
+\]
+and it is natural to ask, in view of (6.8.5), when this functor is a fibre functor. One finds that the
+following conditions are equivalent:</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> <p>The preceding functor \(\varphi\) is a fibre functor on \(\widetilde{C}\).</p></li>
+<li><span class="item-label">(ii)</span> <p>The "restriction" of \(\varphi\) to \(C\) is a fibre functor on the site \(C\) (6.3).</p></li>
+<li><span class="item-label">(iii)</span> <p>For every covering family \(Y_\alpha \to Y\) of an object \(Y\) of \(C\), every \(i_o \in I\)
+and every morphism \(X_{i_o} \to Y\), there exists an \(i \ge i_o\), an \(\alpha\) and a morphism \(X_i \to Y_\alpha\) making
+commutative the diagram
+\[
+\xymatrix{
+X_i \ar[r] \ar[d] &amp; Y_\alpha \ar[d] \\
+X_{i_o} \ar[r] &amp; Y
+}
+\]</p></li>
+</ol>
+<p>In fact, condition (iii) simply expresses the fact that \(\varphi|C\) transforms covering families into
+covering families. The implications (i) \(\Longrightarrow\) (ii) \(\Longrightarrow\) (iii) are trivial, and it remains to prove
+(iii) \(\Longrightarrow\) (i). Since the functor \(\varphi\) is manifestly left exact, it remains to prove (4.9.4)
+that it transforms covering families \(F_\alpha \to F\) in \(\widetilde{C}\) into covering families, i.e. that for every \(i_o\) and
+every \(x_o \in F(X_{i_o})\), there exists an \(i \ge i_o\), an \(\alpha\) and a \(y \in F_\alpha(X_i)\), such that \(x_o\) and \(y\) have the same
+image in \(F(X_i)\). Now since \(F_\alpha \to F\) is covering, there exists a covering family \(Z_\lambda \to X_{i_o}\) of
+\(X_{i_o}\), such that for every \(\lambda\) the inverse image of \(x_o\) in \(F(Z_\lambda)\) lifts to an element of some
+\(F_\alpha(Z_\lambda)\). By hypothesis (iii), there exists an \(i \ge i_o\) and an \(X_{i_o}\)-morphism \(X_i \to Z_\lambda\). Then the image
+of \(x_o\) in \(F(X_i)\) thus lifts to an element \(y\) of some \(F_\alpha(X_i)\), q.e.d.</p>
+<div class="thm thm-remark exercise" id="IV.6.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a site \(\in \mathcal{U}\), \(\varphi\) a fibre functor on \(C\), pro-represented by an object
+\((X_i)_{i \in I}\) of \(\mathrm{Pro}(C)\). For every index \(i \in I\), every object \(Y\) of \(C\), every morphism \(u : X_i \to Y\) and every
+covering sieve \(R\) of \(Y\), choose an index \(j \ge i\) such that the composite \(X_j \to X_i \xrightarrow{\ u\ } Y\) factors
+through \(R\). For \(i\) fixed, let \(J(i)\) be the set formed by \(i\), and the \(j\) obtained for variable \(Y,u,R\); for a
+subset \(I'\) of \(I\), let \(J(I')\) likewise be the union of the \(J(i)\) for \(i \in I'\). On the other hand, if \(I'\) is a finite
+subset of \(I\), let \(m(I') \in I\) be an upper bound of \(I'\), and for an arbitrary subset \(I'\) of \(I\), let \(M(I')\) be the union of the
+\(M(I'')\), where \(I''\) ranges over the set of finite subsets of \(I'\). Suppose the function
+\(I' \to m(I')\) is chosen so that for \(I'\) reduced to a single element \(i\), one has \(m(I') = i\), which implies that for every
+subset \(I'\) of \(I\), one has \(I' \subset M(I')\). Consider the iterates \((MJ)^n\) of the map \(MJ\) of the set of
+subsets of \(I\) into itself, and let, for every subset \(I'\) of \(I\), \(P(I')\) be the union of the \((MJ)^n(I')\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Show that for every subset \(I'\) of \(I\), \(P(I')\) is a filtered subset of \(I\) for
+the induced order, and that \(I\) is an increasing filtered union of the \(P(I')\), as \(I'\) ranges over the set of
+finite subsets of \(I\).</p></li>
+  <li><span class="item-label">b)</span> <p>Show that there exists a cardinal \(c \in \mathcal{U}\), depending only on the cardinal
+\(\operatorname{card} \mathrm{fl}(C) = a\), such that for every finite subset \(I'\) of \(I\), one has \(\operatorname{card}(P(I')) \le c\). (If \(a\) is infinite, one
+may take \(c = 2^a\)).</p></li>
+  <li><span class="item-label">c)</span> <p>Show, using 6.8.7, that for every subset \(I'\) of \(I\) the functor \(\varphi_{I'}\)
+on \(C\) pro-represented by the pro-object \((X_i)_{i \in I'}\) is a fibre functor on \(C\), and that the fibre functor \(\psi\)
+is the filtered inductive limit of the functors \(\varphi_{I'}\), as \(I'\) ranges over the set of finite subsets of \(I\).</p></li>
+  <li><span class="item-label">d)</span> <p>Conclude that there exists a small full subcategory \(\Phi\) of
+\(\underline{\mathrm{Fib}}(C) \approx \underline{\mathrm{Fib}}(\widetilde{C})\), such that every object of \(\underline{\mathrm{Fib}}(C)\) is a filtered inductive limit of objects of \(\Phi\). (If
+\(a\) is infinite, one may take \(\Phi\) of cardinal \(\le 2^{2^a}\) ; if \(a\) is finite, one may of course take \(\Phi = C\)).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.6.10">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">6.10</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-site, \(D\) a \(\mathcal{U}\)-category in which small filtered \(\varinjlim\)
+are representable, \(\underline{\mathrm{Fais}}(C,D)\) the category of sheaves on \(C\) with values in \(D\) (II 6.1). Define, by
+extending (6.8.3), a "fibre functor"
+\[
+(6.10.1) \qquad F \mapsto F_p : \underline{\mathrm{Fais}}(C,D) \to D .
+\]
+If in \(D\) the finite \(\varinjlim\) are representable, and commute with filtered \(\varinjlim\), then the preceding
+functor is left exact.</p></div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn14"><p>(∗) Result due to P. DELIGNE. The case where \(E\) is the punctual topos had previously been treated by Mme HAKIM. </p> <a class="backref" href="#IV-fn14ref">↩</a></li><li id="IV-fn15"><p>(∗) cf. 9.1.8 a) and e) for necessary conditions, and 9.1.12 b) for necessary and sufficient conditions in the case of \(\mathrm{Top}(X)\), \(X\) a locally noetherian sober space. </p> <a class="backref" href="#IV-fn15ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

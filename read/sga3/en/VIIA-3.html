@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIIA · 3. Coalgebras and Cartier duality — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé VIIA, 3. Coalgebras and Cartier duality. Let S be a scheme (or, more generally, a ringed space). An \mathscr{O}_S- Coalgebra is a pair (\mathscr{U}, \Delta_\mathscr{U}) consisting of an \mathscr{O}_\mathrm{S}-Module…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/VIIA-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIIA-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIIA-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIIA-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIIA · 3. Coalgebras and Cartier duality — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé VIIA, 3. Coalgebras and Cartier duality. Let S be a scheme (or, more generally, a ringed space). An \mathscr{O}_S- Coalgebra is a pair (\mathscr{U}, \Delta_\mathscr{U}) consisting of an \mathscr{O}_\mathrm{S}-Module…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/VIIA-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIIA · 3. Coalgebras and Cartier duality — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/VIIA-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"P. Gabriel","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/VIIA-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé VIIA</nav>
+<main>
+<h2 id="VIIA.3">3. Coalgebras and Cartier duality</h2>
+<h3 id="VIIA.3.1">3.1.</h3>
+<p>Let S be a scheme (or, more generally, a ringed space). An \(\mathscr{O}_S\)-<em>Coalgebra</em>
+is a pair \((\mathscr{U}, \Delta_\mathscr{U})\) consisting of an \(\mathscr{O}_\mathrm{S}\)-Module \(\mathscr{U}\) and a morphism of \(\mathscr{O}_\mathrm{S}\)-Modules
+\(\Delta_\mathscr{U} : \mathscr{U} \to \mathscr{U} \otimes_{\mathscr{O}_S} \mathscr{U}\) (called the <em>diagonal morphism</em>) such that:</p>
+<p>(i) \(\sigma \circ \Delta_\mathscr{U} = \Delta_\mathscr{U}\), where \(\sigma(a\otimes b) = b\otimes a\).</p>
+<p>(ii) The square
+\[
+\xymatrix{
+U \ar[r]^-{\Delta_U} \ar[d]_-{\Delta_U} &amp; U\otimes_{\mathscr{O}_S} U \ar[d]^-{\mathrm{id}_U\otimes\Delta_U} \\
+U\otimes_{\mathscr{O}_S} U \ar[r]_-{\Delta_U\otimes\mathrm{id}_U} &amp; U\otimes_{\mathscr{O}_S} U\otimes_{\mathscr{O}_S} U
+}
+\]
+is commutative.</p>
+<p>(iii) There exists a morphism of \(\mathscr{O}_\mathrm{S}\)-Modules \(\varepsilon_\mathscr{U} : \mathscr{U} \to \mathscr{O}_S\), called the <em>augmentation</em>, such
+that the composite morphisms
+\[
+\xymatrix{ U \ar[r]^-{\Delta_U} &amp; U\otimes\mathscr{O}_S U \ar[r]^-{\mathrm{id}_U\otimes\varepsilon_U} &amp; U\otimes_{\mathscr{O}_S}\mathscr{O}_S \simeq U }
+\]
+\[
+\xymatrix{ U \ar[r]^-{\Delta_U} &amp; U\otimes\mathscr{O}_S U \ar[r]^-{\varepsilon_U\otimes\mathrm{id}_U} &amp; \mathscr{O}_S\otimes_{\mathscr{O}_S} U \simeq U }
+\]
+are the identity morphism of \(\mathscr{U}\).</p>
+<p>If \(\varepsilon_\mathscr{U}\) and \(\varepsilon'_\mathscr{U}\) are two augmentations, we have \(\varepsilon_\mathscr{U} \simeq (\varepsilon_\mathscr{U}\otimes\varepsilon'_\mathscr{U})\circ\Delta_\mathscr{U} \simeq \varepsilon'_\mathscr{U}\); the augmentation is therefore uniquely determined by (iii).</p>
+<p>If \((\mathscr{U},\Delta_\mathscr{U})\) and \((\mathscr{V},\Delta_\mathscr{V})\) are two \(\mathscr{O}_\mathrm{S}\)-Coalgebras, a morphism from the first
+to the second is a morphism of \(\mathscr{O}_\mathrm{S}\)-Modules \(f : \mathscr{U} \to \mathscr{V}\) such that the diagrams
+\[
+\xymatrix{
+U \ar[r]^-{f} \ar[d]_-{\Delta_U} &amp; V \ar[d]^-{\Delta_V} \\
+U\otimes U \ar[r]_-{f\otimes f} &amp; V\otimes V
+}
+\qquad \text{and} \qquad
+\xymatrix{
+U \ar[rr]^-{f} \ar[dr]_-{\varepsilon_U} &amp; &amp; V \ar[dl]^-{\varepsilon_V} \\
+&amp; \mathscr{O}_S &amp;
+}
+\]
+are commutative. Morphisms of Coalgebras compose like morphisms of \(\mathscr{O}_\mathrm{S}\)-Modules, so that we may speak of the <em>category of \(\mathscr{O}_\mathrm{S}\)-Coalgebras</em>.</p>
+<p>This category has finite products: the final object is the \(\mathscr{O}_\mathrm{S}\)-Module \(\mathscr{O}_\mathrm{S}\), the diagonal morphism being the identity; the product of two Coalgebras \((\mathscr{U},\Delta_\mathscr{U})\) and \((\mathscr{V},\Delta_\mathscr{V})\)
+is the tensor product \(\mathscr{U} \otimes_{\mathscr{O}_S} \mathscr{V}\), the diagonal morphism being the composite morphism
+\[
+\xymatrix{ U\otimes V \ar[r]^-{\Delta_U\otimes\Delta_V} &amp; U\otimes U\otimes V\otimes V \ar[r]^-{\mathrm{id}_U\otimes\sigma\otimes\mathrm{id}_V} &amp; U\otimes V\otimes U\otimes V }
+\]
+where \(\sigma(a\otimes b) = b\otimes a\); the canonical projections of \(\mathscr{U} \otimes \mathscr{V}\) onto the factors \(\mathscr{U}\) and \(\mathscr{V}\)
+are the morphisms \(\mathrm{id}_U\otimes\varepsilon_V\) and \(\varepsilon_U\otimes\mathrm{id}_V\).</p>
+<h3 id="VIIA.3.1.1">3.1.1.</h3>
+<p>Let \(\mathscr{A}\) be a commutative \(\mathscr{O}_\mathrm{S}\)-Algebra, locally free and of finite type as
+an \(\mathscr{O}_\mathrm{S}\)-Module. If we set
+\[
+\mathscr{A}^* = \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{A}, \mathscr{O}_S),
+\]
+the canonical morphism \(\varphi\) from \(\mathscr{A}^* \otimes_{\mathscr{O}_S} \mathscr{A}^*\) to \((\mathscr{A} \otimes_{\mathscr{O}_S} \mathscr{A})^*\) is invertible. If
+\(m : \mathscr{A} \otimes \mathscr{A} \to \mathscr{A}\) is the morphism defining the multiplication of \(\mathscr{A}\), one obtains by
+composition a diagonal morphism
+\[
+\xymatrix{ \Delta_{\mathscr{A}^*} : \mathscr{A}^* \ar[r]^-{m^*} &amp; (\mathscr{A}\otimes\mathscr{A})^* \ar[r]^-{\varphi^{-1}} &amp; \mathscr{A}^*\otimes\mathscr{A}^* }.
+\]</p>
+<p>This diagonal morphism obviously makes \(\mathscr{A}^*\) an \(\mathscr{O}_\mathrm{S}\)-Coalgebra whose augmentation is the transpose of the morphism \(\mathscr{O}_\mathrm{S} \to \mathscr{A}\) defined by the unit section
+of \(\mathscr{A}\). Moreover, it is clear that <em>the functor \(\mathscr{A} \mapsto \mathscr{A}^*\) is an antiequivalence from the
+category of \(\mathscr{O}_\mathrm{S}\)-Algebras that are locally free and of finite type as \(\mathscr{O}_\mathrm{S}\)-Modules,
+to the category of \(\mathscr{O}_\mathrm{S}\)-Coalgebras that are locally free and of finite type as
+\(\mathscr{O}_\mathrm{S}\)-Modules.</em></p>
+<h3 id="VIIA.3.1.2">3.1.2.</h3>
+<p>With every \(\mathscr{O}_\mathrm{S}\)-Coalgebra \(\mathscr{U}\) is canonically associated an S-functor
+\(\mathrm{Spec}^*\,\mathscr{U} : (\mathbf{Sch}/\mathrm{S})^\circ \to (\mathbf{Ens})\): indeed, note that, for every S-scheme
+\(q : \mathrm{T} \to \mathrm{S}\), \(q^*(\mathscr{U} \otimes_{\mathscr{O}_S} \mathscr{U})\) is identified with \(q^*(\mathscr{U}) \otimes_{\mathscr{O}_T} q^*(\mathscr{U})\), so that \(q^*(\Delta_\mathscr{U})\)
+makes \(\mathscr{U}_\mathrm{T} = q^*(\mathscr{U})\) an \(\mathscr{O}_\mathrm{T}\)-Coalgebra; we may therefore set by definition, with an
+obvious abuse of notation:
+\[
+(\mathrm{Spec}^*\,\mathscr{U})(\mathrm{T}) = \{x \in \Gamma(\mathrm{T},\mathscr{U}_T) \mid \varepsilon_{\mathscr{U}_T}(x) = 1 \ \text{and} \ \Delta_{\mathscr{U}_T}(x) = x\otimes x\}.
+\]</p>
+<p>The sections \(x\) of \(\mathscr{U}_\mathrm{T}\) obviously correspond to the morphisms of \(\mathscr{O}_\mathrm{T}\)-Modules
+\(\xi : \mathscr{O}_\mathrm{T} \to \mathscr{U}_\mathrm{T}\); the conditions \(\varepsilon(x) = 1\) and \(\Delta(x) = x\otimes x\) simply express that \(\xi\)
+is a morphism of Coalgebras. We therefore also have:
+\[
+(\mathrm{Spec}^*\,\mathscr{U})(\mathrm{T}) = \mathrm{Hom}_{\mathscr{O}_T\text{-coalg.}}(\mathscr{O}_T, \mathscr{U}_T).
+\]</p>
+<p>In particular, if \(\mathscr{A}\) is a commutative \(\mathscr{O}_\mathrm{S}\)-Algebra that is locally free of
+finite type as an \(\mathscr{O}_\mathrm{S}\)-Module, we have isomorphisms
+\[
+(\mathrm{Spec}^*\,\mathscr{A}^*)(\mathrm{T}) = \mathrm{Hom}_{\mathscr{O}_T\text{-coalg.}}(\mathscr{O}_T, \mathscr{A}^*_T) \simeq \mathrm{Hom}_{\mathscr{O}_T\text{-alg.}}(\mathscr{A}_T, \mathscr{O}_T) \simeq (\mathrm{Spec}\ \mathrm{A})(\mathrm{T})
+\]
+and
+\[
+\mathrm{Spec}^*\,\mathscr{A}^* \simeq \mathrm{Spec}\ \mathscr{A}.
+\]</p>
+<h3 id="VIIA.3.2">3.2.</h3>
+<p>An \(\mathscr{O}_\mathrm{S}\)-<em>Coalgebra in groups</em>, that is, a group in the category of \(\mathscr{O}_\mathrm{S}\)-Coalgebras,
+consists of the data of an \(\mathscr{O}_\mathrm{S}\)-Coalgebra \((\mathscr{U},\Delta_\mathscr{U})\) and a morphism
+of \(\mathscr{O}_\mathrm{S}\)-Coalgebras \(m_\mathscr{U} : \mathscr{U} \otimes \mathscr{U} \to \mathscr{U}\). Such a morphism is a morphism of
+\(\mathscr{O}_\mathrm{S}\)-Modules making the following diagrams commutative</p>
+<p>(iv)
+\[
+\xymatrix{
+U\otimes U\otimes U\otimes U \ar[d]_-{\mathrm{id}_U\otimes\sigma\otimes\mathrm{id}_U} &amp; U\otimes U \ar[l]_-{\Delta_U\otimes\Delta_U} \ar[ddr]^-{m_U} \\
+U\otimes U\otimes U\otimes U \ar[r]_-{m_U\otimes m_U} &amp; U\otimes U \ar[dr]_-{\Delta_U} \\
+&amp; &amp; U
+}
+\]</p>
+<p>(v)
+\[
+\xymatrix{
+U\otimes U \ar[rr]^-{m_U} \ar[dr]_-{\varepsilon_U\otimes\varepsilon_U} &amp; &amp; U \ar[dl]^-{\varepsilon_U} \\
+&amp; \mathscr{O}_S &amp;
+}
+\]</p>
+<p>The morphism of \(\mathscr{O}_\mathrm{S}\)-Coalgebras \(m_\mathscr{U}\) must in addition satisfy the conditions (ii)\(^*\), (iii)\(^*\)
+and (vi) below:</p>
+<p>(ii)\(^*\) The square
+\[
+\xymatrix{
+U\otimes U\otimes U \ar[r]^-{\mathrm{id}_U\otimes m_U} \ar[d]_-{m_U\otimes\mathrm{id}_U} &amp; U\otimes U \ar[d]^-{m_U} \\
+U\otimes U \ar[r]_-{m_U} &amp; U
+}
+\]
+is commutative.</p>
+<p>(iii)\(^*\) There exists a morphism of \(\mathscr{O}_\mathrm{S}\)-Coalgebras \(\eta_\mathscr{U} : \mathscr{O}_S \to \mathscr{U}\) such that the composite
+morphisms
+\[
+\xymatrix{ U \simeq U\otimes\mathscr{O}_S \ar[r]^-{\mathrm{id}_U\otimes\eta_U} &amp; U\otimes U \ar[r]^-{m_U} &amp; U }
+\]
+\[
+\text{and} \qquad \xymatrix{ U \simeq \mathscr{O}_S\otimes U \ar[r]^-{\eta_U\otimes\mathrm{id}_U} &amp; U\otimes U \ar[r]^-{m_U} &amp; U }
+\]
+are the identity morphisms of \(\mathscr{U}\).</p>
+<p>(vi) There exists a morphism of \(\mathscr{O}_\mathrm{S}\)-Coalgebras \(c_\mathscr{U} : \mathscr{U} \to \mathscr{U}\) such that the composite
+morphism
+\[
+\xymatrix{ U \ar[r]^-{\Delta_U} &amp; U\otimes U \ar[r]^-{c_U\otimes\mathrm{id}_U} &amp; U\otimes U \ar[r]^-{m_U} &amp; U }
+\]
+equals \(\eta_\mathscr{U} \circ \varepsilon_\mathscr{U}\).</p>
+<h3 id="VIIA.3.2.1">3.2.1.</h3>
+<p>The morphisms \(\eta_\mathscr{U}\) and \(c_\mathscr{U}\) of (iii)\(^*\) and (vi) are obviously unique. The
+conditions (ii)\(^*\) and (iii)\(^*\) simply express that \(m_\mathscr{U}\) makes \(\mathscr{U}\) an \(\mathscr{O}_\mathrm{S}\)-algebra whose
+unit section is the image under \(\eta_\mathscr{U}\) of the unit section of \(\mathscr{O}_\mathrm{S}\). Condition (iv) also expresses
+that the diagonal morphism \(\Delta_\mathscr{U}\) is compatible with the multiplication; and indeed,
+\(\Delta_\mathscr{U} : \mathscr{U} \to \mathscr{U} \otimes \mathscr{U}\) must be a homomorphism of Coalgebras in groups, which
+also implies the commutativity of the triangle</p>
+<p>(v)\(^*\)
+\[
+\xymatrix{
+&amp; \mathscr{O}_S \ar[dl]_-{\eta_U} \ar[dr]^-{\eta_U\otimes\eta_U} &amp; \\
+U \ar[rr]_-{\Delta_U} &amp; &amp; U\otimes U
+}\ .
+\]</p>
+<p>On the other hand, as in any category, the antipodism \(c_\mathscr{U}\) is an isomorphism
+from \(\mathscr{U}\) onto the opposite Coalgebra in groups; in particular, \(c_\mathscr{U}\) induces an isomorphism
+of algebras from \(\mathscr{U}\) onto the opposite algebra \(\mathscr{U}^\circ\).</p>
+<h3 id="VIIA.3.2.2">3.2.2.</h3>
+<p>Since the functor \(\mathscr{U} \mapsto \mathrm{Spec}^*\,\mathscr{U}\) commutes with finite products, it transforms
+a Coalgebra in groups into an S-group functor; and indeed, for every S-scheme
+T, the elements \(x \in \Gamma(\mathrm{T}, \mathscr{U}_T)\) belonging to \((\mathrm{Spec}^*\,\mathscr{U})(\mathrm{T})\) form a group under the
+multiplication of the algebra \(\Gamma(\mathrm{T}, \mathscr{U}_T)\); the inverse of \(x\) is none other than \(c_\mathscr{U}(x)\).</p>
+<p>For example, let \(\mathfrak{g}\) be an \(\mathscr{O}_\mathrm{S}\)-Lie Algebra and \(\mathscr{U}(\mathfrak{g})\) the enveloping Algebra of
+\(\mathfrak{g}\), that is, the sheaf on S associated with the presheaf assigning to every open subset V
+the enveloping algebra \(\mathrm{U}(\Gamma(\mathrm{V},\mathfrak{g}))\) of the Lie algebra \(\Gamma(\mathrm{V},\mathfrak{g})\).</p>
+<p>Every homomorphism from \(\mathfrak{g}\) into the Lie Algebra underlying an \(\mathscr{O}_\mathrm{S}\)-Algebra
+factors in one and only one way through the canonical morphism from \(\mathfrak{g}\) to
+\(\mathscr{U}(\mathfrak{g})\); moreover, this universal property implies, besides the functoriality of \(\mathscr{U}(\mathfrak{g})\) in
+\(\mathfrak{g}\), that the enveloping Algebra of a product of Lie Algebras is identified with the tensor
+product of the enveloping Algebras.</p>
+<p>In particular, the diagonal morphism \(\delta : \mathfrak{g} \to \mathfrak{g} \times \mathfrak{g}\) induces a homomorphism
+of Algebras \(\Delta : \mathscr{U}(\mathfrak{g}) \to \mathscr{U}(\mathfrak{g}\times\mathfrak{g}) \simeq \mathscr{U}(\mathfrak{g}) \otimes \mathscr{U}(\mathfrak{g})\). The zero morphism \(\mathfrak{g} \to 0\) induces
+a homomorphism \(\varepsilon : \mathscr{U}(\mathfrak{g}) \to \mathscr{U}(0) \simeq \mathscr{O}_S\). The isomorphism \(x \mapsto -x\) from \(\mathfrak{g}\) onto
+the opposite Lie algebra \(\mathfrak{g}^\circ\) induces an antiisomorphism \(c\) of the algebra \(\mathscr{U}(\mathfrak{g})\). One then
+easily checks that the multiplication \(m\) of the Algebra \(\mathscr{U}(\mathfrak{g})\) makes \((\mathscr{U}(\mathfrak{g}),\Delta)\) an \(\mathscr{O}_\mathrm{S}\)-Coalgebra
+in groups having \(\varepsilon\) as augmentation and \(c\) as antipodism.</p>
+<h3 id="VIIA.3.2.3">3.2.3.</h3>
+<p>Let \(\mathscr{U}\) be an \(\mathscr{O}_\mathrm{S}\)-Coalgebra in groups. One easily checks that \(\mathrm{G} = \mathrm{Spec}^*\,\mathscr{U}\)
+is a good S-group (II 4.6). Since we have
+\[
+\Gamma(\mathrm{I}_S, \mathscr{U}_{I_S}) \simeq \Gamma(\mathrm{S},\mathscr{U}) \oplus d\,\Gamma(\mathrm{S},\mathscr{U}),
+\]
+an element \(u_0+du_1\) of \(\Gamma(\mathrm{I}_S,\mathscr{U}_{I_S})\) belongs to \((\mathrm{Spec}^*\,\mathscr{U})(\mathrm{I}_S)\) if and only if we have
+\[
+\Delta(u_0+du_1) = (u_0+du_1)\otimes(u_0+du_1) \qquad \text{and} \qquad \varepsilon(u_0+du_1) = 1,
+\]
+whence \(\Delta u_0 + d\Delta u_1 = u_0\otimes u_0 + (u_1\otimes u_0 + u_0\otimes u_1)d\) and \(\varepsilon(u_0)+d\varepsilon(u_1) = 1\), that is
+\[
+\Delta u_0 = u_0\otimes u_0, \qquad u_1 = u_1\otimes u_0 + u_0\otimes u_1 \qquad \text{and} \qquad \varepsilon(u_0)=1,\ \varepsilon(u_1)=0.
+\]</p>
+<p>In particular, \((\mathrm{Lie}\,\mathrm{G})(\mathrm{T})\) is the set of primitive elements of \(\Gamma(\mathrm{T},\mathscr{U}_T)\), that is,
+of the elements \(u\) such that \(\Delta u = u\otimes 1 + 1\otimes u\) (with the obvious abuse of notation
+already mentioned).</p>
+<p>The \(\Gamma(\mathrm{T},\mathscr{O}_T)\)-module structure of \((\mathrm{Lie}\,\mathrm{G})(\mathrm{T})\) is obviously induced by that
+of \(\Gamma(\mathrm{T},\mathscr{U}_T)\). On the other hand, consider two primitive elements \(u\) and \(v\) of \((\mathrm{Lie}\,\mathrm{G})(\mathrm{S})\)
+and set \(\mathrm{I} = \mathrm{Spec}\ \mathscr{O}_S[d]/(d^2)\) and \(\mathrm{I}' = \mathrm{Spec}\ \mathscr{O}_S[d']/(d'^2)\). Since the composition law
+of \(\mathrm{G}(\mathrm{I}\times \mathrm{I}')\) is induced by the multiplication of the Algebra \(\mathscr{U}_{I\times I'}\), we have
+\[
+(1+ud)(1+vd')(1+ud)^{-1}(1+vd')^{-1} = (1+ud)(1+vd')(1-ud)(1-vd)
+\]
+\[
+= 1 + (uv-vu)dd'
+\]
+Whence the equality \([u,v] = uv-vu\), which proves that G is very good (II 4.10).</p>
+<h3 id="VIIA.3.3">3.3.</h3>
+<p>Suppose finally that \(\mathscr{U}\) is an \(\mathscr{O}_\mathrm{S}\)-Coalgebra in commutative groups, that is,
+that the triangle</p>
+<p>(i)\(^*\)
+\[
+\xymatrix{
+U\otimes U \ar[rr]^-{\sigma} \ar[dr]_-{m_U} &amp; &amp; U\otimes U \ar[dl]^-{m_U} \\
+&amp; U &amp;
+}
+\]</p>
+<p>is commutative, or equivalently that \(m_\mathscr{U}\) makes \(\mathscr{U}\) a commutative \(\mathscr{O}_\mathrm{S}\)-Algebra. The
+conditions (i), (ii), (iii), (iv), (v), (vi), (i)\(^*\), (ii)\(^*\), (iii)\(^*\) and (v)\(^*\) then also mean that
+\(\mathscr{U}\) is a cogroup in the category of commutative \(\mathscr{O}_\mathrm{S}\)-Algebras. In particular,
+<em>if moreover \(\mathscr{U}\) is a quasi-coherent \(\mathscr{O}_\mathrm{S}\)-Module, \(\mathrm{Spec}\ \mathscr{U}\) is a commutative S-group
+scheme.</em></p>
+<p>A homomorphism of S-groups from \(\mathrm{Spec}\ \mathscr{U}\) to \(\mathbb{G}_{m,S}\) (I 4.3.2) is then induced
+by a homomorphism of unital \(\mathscr{O}_\mathrm{S}\)-Algebras
+\[
+\varphi : \mathscr{O}_S[\mathrm{T},\mathrm{T}^{-1}] \longrightarrow \mathscr{U}
+\]
+such that \((\varphi\otimes\varphi)\circ\Delta' = \Delta_U\circ\varphi\) (the diagonal morphism \(\Delta'\) of \(\mathscr{O}_S[\mathrm{T},\mathrm{T}^{-1}]\) sends
+T to \(\mathrm{T}\otimes\mathrm{T}\)). Such a homomorphism \(\varphi\) is determined by the image \(\varphi(\mathrm{T})\), which must
+be an invertible element \(x\) of \(\mathscr{U}\) such that \(\Delta_\mathscr{U} x = x\otimes x\); since \(\varphi\) then necessarily
+commutes with the augmentation, we have \(\varepsilon_\mathscr{U} x = 1\) (the augmentation of \(\mathscr{O}_S[\mathrm{T},\mathrm{T}^{-1}]\)
+sends T to 1). We therefore have
+\[
+\mathrm{Hom}_{S\text{-gr.}}(\mathrm{Spec}\ \mathscr{U}, \mathbb{G}_{m,S}) \simeq (\mathrm{Spec}^*\,\mathscr{U})(\mathrm{S}).
+\]
+Since this formula remains valid after any base change, we finally have
+
+\[
+\mathrm{Spec}^*\,\mathscr{U} = \underline{\mathrm{Hom}}_{S\text{-gr.}}(\mathrm{Spec}\ \mathscr{U}, \mathbb{G}_m)
+\]
+for every quasi-coherent \(\mathscr{O}_\mathrm{S}\)-Coalgebra in commutative groups \(\mathscr{U}\).</p>
+<h3 id="VIIA.3.3.1">3.3.1.</h3>
+<p>If we suppose moreover that \(\mathscr{U}\) is a locally free \(\mathscr{O}_\mathrm{S}\)-Module of finite
+type, \(\mathrm{Spec}^*\,\mathscr{U}\) is also representable and we have (cf. 3.1.2):
+\[
+\mathrm{Spec}^*\,\mathscr{U} \simeq \mathrm{Spec}\ \mathscr{U}^*.
+\]
+The functor \(\mathscr{U} \mapsto \mathscr{U}^* = \underline{\mathrm{Hom}}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{U},\mathscr{O}_S)\) therefore induces a <em>duality</em><sup>(*)</sup> of the category
+of commutative S-group schemes that are finite locally free over S (this is
+<em>Cartier duality</em>). By 3.3, this duality associates \(\underline{\mathrm{Hom}}_{S\text{-gr.}}(\mathrm{G},\mathbb{G}_{m,S})\) with an
+S-group G.</p>
+<p><small>(*) A duality of a category \(\mathscr{C}\) is a pair \((\mathrm{D},\varphi)\) consisting of a contravariant functor D from \(\mathscr{C}\)
+to \(\mathscr{C}\) and a functorial isomorphism \(\varphi : \mathrm{Id}_{\mathscr{C}} \to \mathrm{DD}\) such that the isomorphisms \(\varphi\mathrm{D} : \mathrm{D} \to \mathrm{DDD}\) and
+\(\mathrm{D}\varphi : \mathrm{DDD} \to \mathrm{D}\) are inverse to each other.</small></p>
+<nav class="pager"><span><a href="VIIA-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIIA-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIIA-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

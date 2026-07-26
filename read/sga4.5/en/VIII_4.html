@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>8 · The derived functors — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 8, The derived functors. Definition 4.1.1 Let \mathscr{C} and \mathscr{C}&#x27; be two graded categories (we denote by T the translation functor of \mathscr{C} and of \mathscr{C}&#x27;), and F and G two graded functors from…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VIII_4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VIII_4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8 · The derived functors — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 8, The derived functors. Definition 4.1.1 Let \mathscr{C} and \mathscr{C}&#x27; be two graded categories (we denote by T the translation functor of \mathscr{C} and of \mathscr{C}&#x27;), and F and G two graded functors from…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VIII_4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"8 · The derived functors — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VIII_4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VIII_4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 8</nav>
+<main>
+<h2 id="VIII:4">4 The derived functors</h2>
+<h3 id="VIII:4-1">4.1 Definition of derived functors</h3>
+<div class="thm thm-remark definition" id="VIII:4-1-1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-1-1"></span>
+Let \(\mathscr{C}\) and \(\mathscr{C}'\) be two graded categories (we denote by \(T\) the
+translation functor of \(\mathscr{C}\) and of \(\mathscr{C}'\)), and \(F\) and \(G\) two graded functors
+from \(\mathscr{C}\) to \(\mathscr{C}'\). A <em>morphism of graded functors</em> is
+a morphism of functors:</p>
+<div class="displaymath" id="disp-VIII:4-1">
+\[
+u:F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G
+\]
+</div>
+<p>which has the following property:</p>
+<p>For every object \(X\) of \(\mathscr{C}\), the following diagram is commutative:</p>
+<div class="displaymath" id="disp-VIII:4-2">
+\[
+\xymatrix{
+  F(T X) \ar[r]^-{u(T X)} 
+    &amp; G(T X) \\
+  T F(X) \ar[r]^-{T u(X)} \ar[u]_-\wr 
+    &amp; T G(X) \ar[u]_-\wr 
+}
+\]
+</div></div>
+</div>
+<p>Let \(\mathscr{C}\) and \(\mathscr{C}'\) be two triangulated categories. We denote by
+\(\mathsf{Fex}(\mathscr{C},\mathscr{C}')\) the category of exact functors from \(\mathscr{C}\) to
+\(\mathscr{C}'\), the morphisms between two functors being the morphisms of graded
+functors.</p>
+<p>Let \(\mathscr{A}\) and \(\mathscr{B}\) be two abelian categories and \(\Phi:\mathsf{K}^\ast(\mathscr{A})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{K}^{\ast'}(\mathscr{B})\) an exact functor (\(\ast\) and \(\ast'\)
+denote one of the signs \(+\), \(-\), \(b\), or \(v\) “empty”). The canonical
+functor \(Q:\mathsf{K}^\ast(\mathscr{A})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^\ast(\mathscr{A})\) gives us, by composition, a
+functor</p>
+<div class="displaymath" id="disp-VIII:4-3">
+\[
+\xymatrix{
+  \mathsf{Fex}(\mathsf{D}^\ast(\mathscr{A}),\mathsf{D}^{\ast'}(\mathscr{B})) \ar[r] 
+    &amp; \mathsf{Fex}(\mathsf{K}^\ast(\mathscr{A}),\mathsf{D}^{\ast'}(\mathscr{B})) 
+}
+\]
+</div>
+<p>whence (also denoting by \(Q'\) the canonical functor
+\(\mathsf{K}^{\ast'}(\mathscr{B}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^{\ast'}(\mathscr{B})\)) a functor
+\(\%\) (resp. \(\%'\)):
+\(\mathsf{Fex}(\mathsf{D}^\ast(\mathscr{A}),\mathsf{D}^{\ast'}(\mathscr{B})) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{Ab}\):</p>
+<div class="displaymath" id="disp-VIII:4-4">
+\begin{align*}
+\Psi  &amp;\mapsto \hom(Q'\circ \Phi,\Psi\circ Q) \\
+  (\text{resp. }\Psi &amp;\mapsto \hom(\Psi\circ Q,Q'\circ \Phi)\text{ ).}
+\end{align*}
+</div>
+<div class="thm thm-remark definition" id="VIII:4-1-2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-1-2"></span>
+We shall say that \(\Phi\) admits a <em>total derived functor</em> on the right (resp.
+on the left) if the functor \(\%\) (resp. \(\%'\)) is representable. An object
+representing the functor \(\%\) (resp. \(\%'\)) will be called the total derived
+functor on the right (resp. on the left) of \(\Phi\) and will be denoted
+\(\mathsf{R} \Phi\) (resp. \(\mathsf{L} \Phi\)).<a class="footnote-ref" id="fn-VIII:4-1ref" href="#fn-VIII:4-1"><sup>1</sup></a></p></div>
+</div>
+<h3 id="VIII:4-1-3">4.1.3 Notations</h3>
+<p>Let \(\mathscr{A}\) and \(\mathscr{B}\) be two abelian categories and \(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) an
+additive functor. The <em>total derived functor on the right</em> of the functor
+\(\mathsf{K}^+(f):\mathsf{K}^+(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{K}^+(\mathscr{B})\) will be denoted \(\mathsf{R}^+ f\). One defines
+similarly \(\mathsf{R}^- f\), \(\mathsf{R} f\), \(\mathsf{L}^+ f\), \(\mathsf{L}^- f\), \(\mathsf{L} f\).</p>
+<p>Similarly, let \(F:\mathsf{K}^\ast(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) be a cohomological functor. The
+canonical quotient functor \(Q:\mathsf{K}^\ast(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^\ast(\mathscr{A})\)
+defines, by composition, a functor:</p>
+<div class="displaymath" id="disp-VIII:4-5">
+\[
+\xymatrix{
+  \mathsf{Foco}(\mathsf{D}^\ast(\mathscr{A}),\mathscr{B}) \ar[r] 
+    &amp; \mathsf{Foco}(\mathsf{K}^\ast(\mathscr{A}),\mathscr{B}) 
+}
+\]
+</div>
+<p>(\(\mathsf{Foco}(-,-)\) denotes the category of cohomological functors)
+whence a functor \(\%\) (resp. \(\%'\))
+\(\mathsf{Foco}(\mathsf{D}^\ast(\mathscr{A}),\mathscr{B}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{Ab}\), \(G\mapsto \hom(F,G\circ Q)\)
+(resp. \(G\mapsto \hom(G\circ Q,F)\)).</p>
+<div class="thm thm-remark definition" id="VIII:4-1-4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.1.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-1-4"></span>
+We shall say that the functor \(F\) admits a <em>cohomological derived functor</em>
+on the right (resp. on the left) if the functor \(\%\) (resp. \(\%'\)) is
+representable. An object representing the functor \(\%\) (resp. \(\%'\)) will be
+called the cohomological derived functor on the right (resp. on the left) and
+will be denoted \(\mathsf{R} F\) (resp. \(\mathsf{L} F\)).</p></div>
+</div>
+<h3 id="VIII:4-1-5">4.1.5 Notations</h3>
+<p>Let \(\mathscr{A}\) and \(\mathscr{B}\) be two abelian categories and \(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) an
+additive functor. The cohomological derived functor on the right of the functor:</p>
+<div class="displaymath" id="disp-VIII:4-6">
+\[
+\underline{\operatorname{H}}^0{}\circ \mathsf{K}^+ f:\mathsf{K}^+(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}
+\]
+</div>
+<p>will be denoted \(\mathsf{R}^+ f\). When no confusion results, the functor
+\(\mathsf{R}^+ f\circ T^i\) (\(T\) is the translation functor) will be denoted
+\(\mathsf{R}^i f\). The cohomological derived functor on the right of the functor
+\(\underline{\operatorname{H}}{}\circ \mathsf{K} f\) will be denoted \(\mathsf{R} f\). When no confusion results,
+the functor \(\mathsf{R} f\circ T^i\) will be denoted \(\mathsf{R}^i f\).</p>
+<p>One defines similarly the functors \(\mathsf{L}^- f\), \(\mathsf{L} f\), \(\mathsf{L}^i f\).</p>
+<h3 id="VIII:4-1-6">4.1.6 Remarks</h3>
+<p>These definitions contain, as we shall see in the following section,
+the classical definition of derived functors when the
+categories have enough injectives or projectives and the complexes
+are suitably bounded. They are, however, more general. But
+without further hypotheses they are not very tractable. For example, let
+\(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) be an additive functor between two abelian categories.
+Suppose that the functors \(\mathsf{R}^+ f\) and \(\mathsf{R} f\) exist. I do not know how to
+prove that \(\mathsf{R} f\) induces on \(\mathsf{D}^+(\mathscr{A})\) the functor \(\mathsf{R}^+ f\). Suppose
+moreover that the functor \(\mathsf{R}^+ f\) (cohomological derived functor) exists. I do not
+know how to prove that the functor \(\underline{\operatorname{H}}^0{}\circ \mathsf{R}^+ f\) is isomorphic to the functor
+\(\mathsf{R}^+ f\). Nevertheless, in practice these properties will be satisfied.</p>
+<h3 id="VIII:4-2">4.2 Existence of derived functors</h3>
+<div class="thm thm-plain proposition" id="VIII:4-2-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-2-1"></span>
+The hypotheses are those of Definition <a class="ref" href="#VIII:4-1-4">4.1.4</a>. Suppose
+in addition that \(\mathscr{A}\) is a \(\mathscr{U}\)-category, where \(\mathscr{U}\) is a universe such
+that the set \(\mathbb{Z}\) of rational integers is an element of \(\mathscr{U}\), and such
+that the set of objects of \(\mathscr{A}\) is an element of \(\mathscr{U}\). Suppose
+moreover that the category \(\mathscr{B}\) is the category of \(\mathscr{U}\)-abelian
+groups, or more generally the category of sheaves of
+\(\mathscr{U}\)-abelian groups on an arbitrary \(\mathscr{U}\)-site. (A \(\mathscr{U}\)-site is a
+\(\mathscr{U}\)-category whose set of objects is an element of \(\mathscr{U}\),
+equipped with a topology.) The functor \(F\) admits a cohomological derived
+functor on the right. This functor is computed in the following way:</p>
+<p>Let \(X\) be an object of \(\mathsf{D}^\ast(\mathscr{A})\), and \(\underline X\) the object of
+\(\mathsf{K}^\ast(\mathscr{A})\) above \(X\). We then have a functorial isomorphism:</p>
+<div class="displaymath" id="disp-VIII:4-7">
+\[
+\mathsf{R} F(X) = \varinjlim_{\underline X/\mathsf{Qis}^\ast} F(-) \text{.}
+\]
+</div></div>
+</div>
+<p>In particular, let \(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) be an additive functor. The functors
+\(\mathsf{R} f\) and \(\mathsf{R}^+ f\) exist and are computed in the manner indicated
+above. The functor \(\mathsf{R} f\) induces on \(\mathsf{D}^+(\mathscr{A})\) the functor
+\(\mathsf{R}^+ f\). Since no confusion can then result, we
+shall use the notation \(\mathsf{R}^i f\).</p>
+<h3 id="VIII:4-2-2">4.2.2 Remarks</h3>
+<p>One can express Proposition <a class="ref" href="#VIII:4-2-1">4.2.1</a> in a more
+general form within the framework of triangulated categories. The hypotheses
+to be made on the category \(\mathscr{B}\), in order to ensure the validity of
+Proposition <a class="ref" href="#VIII:4-2-1">4.2.1</a>, are hypotheses of existence and exactness
+of inductive limits along pseudo-filtered \(\mathscr{U}\)-categories whose
+sets of objects are elements of \(\mathscr{U}\). Proposition
+<a class="ref" href="#VIII:4-2-1">4.2.1</a> introduces an asymmetry between the right derived
+functors and the left derived functors, at least in practice.</p>
+<div class="thm thm-plain theorem" id="VIII:4-2-3">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">4.2.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-2-3"></span>
+The data are those of Definition <a class="ref" href="#VIII:4-1-2">4.1.2</a>. We are moreover given
+a full triangulated subcategory of \(\mathsf{K}^\ast(\mathscr{A})\): \(\mathscr{C}\), and we
+denote by \(\mathscr{N}\) the full triangulated subcategory of the objects of \(\mathscr{C}\)
+that are acyclic. Suppose that</p>
+<ol class="enumerate">
+<li><p>Every object of \(\mathscr{N}\) is transformed by \(\Phi\) into an acyclic object
+    of \(\mathsf{K}^{\ast'}(\mathscr{B})\).</p></li>
+<li><p>Every object \(X\) of \(\mathsf{K}^\ast(\mathscr{A})\) is the source (resp. target) of a
+    quasi-isomorphism whose target (resp. source) is an object of \(\mathscr{C}\).</p></li>
+</ol>
+<ol class="enumerate">
+<li><p>Then \(\Phi\) admits a total derived functor on the right (resp.
+    on the left).</p></li>
+<li><p>The functor \(\mathsf{R} \Phi\) (resp. \(\mathsf{L} \Phi\)) is obtained in the following
+    manner:</p>
+<p>The restriction of the functor
+    \(Q'\circ \Phi:\mathsf{K}^\ast(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^{\ast'}(\mathscr{B})\) to the category \(\mathscr{C}\)
+    vanishes on the objects of \(\mathscr{N}\), hence factors through \(\mathscr{C}/\mathscr{N}\). One
+    thus obtains a functor \(\Phi':\mathscr{C}/\mathscr{N}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^{\ast'}(\mathscr{B})\). But the
+    natural functor \(\mathscr{C}/\mathscr{N}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{D}^\ast(\mathscr{A})\) is an equivalence of
+    categories (Theorem <a class="ref" href="#VIII:2-4-2">2.4.2</a>). Whence, by composing with the
+    quasi-inverse functor, the functor \(\mathsf{R}\Phi\) (resp. \(\mathsf{L} \Phi\)).</p></li>
+<li><p>Let \(X\) be an object of \(\mathsf{K}^\ast(\mathscr{A})\). Let \(Y\) be an object of \(\mathscr{C}\) and
+    \(X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) (resp. \(Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\)) a quasi-isomorphism. The object
+    \(\mathsf{R}\Phi\circ Q(X)\) (resp. \(\mathsf{L} \Phi\circ Q(X)\)) is isomorphic to
+    \(Q\circ \Phi(Y)\).</p></li>
+<li><p>The functor \(X\mapsto \mathsf{R}\Phi\circ Q(X)\) (resp.
+    \(X\mapsto \mathsf{L} \Phi\circ Q(X)\)) is isomorphic to the functor
+    \(X\mapsto \varinjlim_{X/\mathsf{Qis}^\ast} Q\circ\Phi(-)\) (resp.
+    \(X\mapsto \varinjlim_{\mathsf{Qis}^\ast/X} Q\circ \Phi(-)\)).</p></li>
+<li><p>The functor \(\underline{\operatorname{H}}^0{}\circ \Phi:\mathsf{K}^\ast(\mathscr{A})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) admits a
+    cohomological derived functor on the right (resp. on the left), which is none
+    other than the functor \(\underline{\operatorname{H}}^0{}\circ\mathsf{R}\Phi\) (resp. \(\underline{\operatorname{H}}^0{}\circ \mathsf{L}\Phi\)).</p></li>
+</ol></div>
+</div>
+<div class="thm thm-plain corollary" id="VIII:4-2-3-1">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.2.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-2-3-1"></span>
+Suppose that \(\ast=+\) (resp. \(\ast=-\)) in the hypotheses of the preceding
+theorem, and that \(\mathscr{A}\) has enough injectives (resp. of
+projectives). Then Theorem <a class="ref" href="#VIII:4-2-3">4.2.3</a> applies, taking for
+\(\mathscr{C}\) the category of injective (resp. projective) complexes. Suppose moreover
+that \(\mathscr{A}\) is of finite cohomological dimension; then the theorem
+applies, without restriction on \(\ast\), taking for \(\mathscr{C}\) the category
+of injective (resp. projective) complexes.</p></div>
+</div>
+<div class="thm thm-remark definition" id="VIII:4-2-5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">4.2.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-2-5"></span>
+Let \(\mathscr{A}\) and \(\mathscr{B}\) be two abelian categories and \(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) an
+additive functor.</p>
+<p>We shall say that \(f\) is of <em>finite cohomological dimension</em> on the right (resp.
+on the left) if \(\mathsf{R}^+ f\) (resp. \(\mathsf{L}^- f\)) exists and if there exists an integer
+\(m\geqslant 0\) such that for every integer \(n&gt;m\), \(\mathsf{R}^n f\) (resp.
+\(\mathsf{L}^{-n} f\)) is zero on the objects coming from \(\mathscr{A}\) via the functor \(D\).
+The <em>cohomological dimension</em> on the right (resp. on the left) of \(f\) is
+then the smallest of the integers \(m\) having the above property. If
+\(\mathsf{R}^+ f\) (resp. \(\mathsf{L}^- f\)) exists and if \(f\) is not of finite cohomological
+dimension, we shall say that \(f\) is of infinite cohomological dimension.</p>
+<p>An object \(X\) of \(\mathscr{A}\) will be said to be <em>\(f\)-acyclic</em> on the right (resp. on the
+left) if for every integer \(n&gt;0\), \(\mathsf{R}^n f(D(X)) = 0\) (resp.
+\(\mathsf{L}^{-n} f(D(X))=0\)).</p></div>
+</div>
+<div class="thm thm-plain corollary" id="VIII:4-2-3-2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4.2.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-2-3-2"></span>
+The data are those of Definition <a class="ref" href="#VIII:4-2-5">4.2.5</a>. Suppose that there
+exists a set \(\sigma\) of objects of \(\mathscr{A}\), stable under direct sum,
+having the following properties:</p>
+<ol class="enumerate">
+<li><p>Every acyclic complex \(\in \operatorname{Ob}{\mathsf{K}^+(\mathscr{A})}\) (resp.
+    \(\in\operatorname{Ob}{\mathsf{K}^-(\mathscr{A})}\)) of objects of \(\sigma\) is transformed
+    by \(f\) into an acyclic complex.</p></li>
+<li><p>Every object \(X\) of \(\mathscr{A}\) injects into (resp. is a quotient of) an object
+    of \(\sigma\). The hypotheses of Theorem <a class="ref" href="#VIII:2-4-3">2.4.3</a> are
+    satisfied by taking \(\ast=+\) (resp. \(\ast=-\)) and by taking for the
+    category \(\mathscr{C}\) the category of complexes whose objects, in every
+    degree, are elements of \(\sigma\). The elements of \(\sigma\)
+    are right (resp. left) \(f\)-acyclic objects.</p></li>
+</ol>
+<p>If moreover \(f\) is of finite cohomological dimension on the right (resp. on the
+left), the set of right (resp. left) \(f\)-acyclic objects
+[possesses, in addition to properties (1) and (2) above, property
+(2) of Proposition <a class="ref" href="#VIII:3-1-9">3.1.9</a>. Theorem <a class="ref" href="#VIII:4-2-3">4.2.3</a>
+then applies to the functor \(\mathsf{K} f\) by taking for the category \(\mathscr{C}\) the
+category of complexes whose objects are right (resp. left) \(f\)-acyclic
+in every degree. The functor \(\mathsf{R} f\) (resp. \(\mathsf{L} f\)) exists
+and induces on \(\mathsf{D}^+(\mathscr{A})\) the functor \(\mathsf{R}^+ f\) (resp. \(\mathsf{L}^+ f\)) and on
+\(\mathsf{D}^-(\mathscr{A})\) the functor \(\mathsf{R}^- f\) (resp. \(\mathsf{L}^- f\)).</p></div>
+</div>
+<h3 id="VIII:4-3">4.3 Product. Composition</h3>
+<p>Let \(\mathscr{A}\) be an abelian category and \(F:\mathsf{D}(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{Ab}\) a
+cohomological functor. Let \(X^\bullet\) and \(Y^\bullet\) be two objects of
+\(\mathsf{C}(\mathscr{A})\). The functor \(F\) defines a map:</p>
+<div class="displaymath" id="disp-VIII:4-8">
+\[
+\operatorname{Ext}^0(X^\bullet,Y^\bullet) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \hom_{\mathsf{Ab}}(F(D(X^\bullet)),F(D(Y^\bullet)))
+\]
+</div>
+<p>whence a pairing:
+\(F(D(X^\bullet))\times \operatorname{Ext}^0(X^\bullet,Y^\bullet) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F(D(Y^\bullet))\).</p>
+<p>This pairing gives, by applying translations, pairings:</p>
+<div class="displaymath" id="disp-VIII:4-9">
+\[
+F^i(D(X^\bullet))\times \operatorname{Ext}^j(X^\bullet,Y^\bullet) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} F^{i+j}(D(Y^\bullet)) \text{.}
+\]
+</div>
+<p>These pairings, applied to the cohomological derived functors, are none
+other, by definition, than the Yoneda products. The properties
+of these products follow immediately from this definition. We shall not
+develop them here.</p>
+<p>Let \(\mathscr{A}\), \(\mathscr{A}'\), \(\mathscr{A}''\) be three abelian categories and
+\(f:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}'\), \(g:\mathscr{A}'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}''\) two additive functors. Suppose that the
+functors \(\mathsf{R}^+ f\) and \(\mathsf{R}^+ g\) exist. I do not know how to deduce from this that the
+functor \(\mathsf{R}^+ g\circ f\) exists, and even if this latter functor exists, it
+is probably not true in general that one has the formula:</p>
+<div class="displaymath" id="disp-VIII:4-10">
+\[
+\xymatrix{
+  \mathsf{R}^+ g\circ f\ar[r]^-\sim 
+    &amp; \mathsf{R}^+ g \circ \mathsf{R}^+ f 
+}
+\]
+</div>
+<p>We have, however, the following proposition:</p>
+<div class="thm thm-plain proposition" id="VIII:4-3-1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:4-3-1"></span>
+Suppose that the category \(\mathscr{A}'\) has enough right \(g\)-acyclic objects
+and that the category \(\mathscr{A}\) has enough right \(f\)-acyclic objects
+transformed by \(f\) into right \(g\)-acyclic objects. Then the functor \(\mathsf{R}^+ g\circ f\) exists and one has an
+isomorphism:</p>
+<div class="displaymath" id="disp-VIII:4-11">
+\[
+\xymatrix{
+  \mathsf{R}^+ g\circ f \ar[r]^-\sim 
+    &amp; \mathsf{R}^+ g \circ \mathsf{R}^+ f .
+}
+\]
+</div></div>
+</div>
+<p>Analogous statements for the left derived functors.</p>
+<section id="footnotes"><ol><li id="fn-VIII:4-1">A more tractable (and in
+practice equivalent) definition is given in <span class="cite">[<a class="cite-src" id="sga4-cite-54" href="#sga4">2</a>]</span>. <a class="backref" href="#fn-VIII:4-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VIII_3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII_6.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VIII:4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

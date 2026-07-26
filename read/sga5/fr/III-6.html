@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 6. Appendice. Formule de Lefschetz pour les faisceaux cohérents. — SGA 5</title>
+<meta name="description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 6. Appendice. Formule de Lefschetz pour les faisceaux cohérents.. Dans ce numéro, S désigne un schéma noethérien. Les S-schémas considérés seront supposés séparés et de type fini. Rappelons…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/fr/III-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/III-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/III-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/III-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 6. Appendice. Formule de Lefschetz pour les faisceaux cohérents. — SGA 5">
+<meta property="og:description" content="SGA 5 — Cohomologie ℓ-adique et Fonctions L, Exposé III, 6. Appendice. Formule de Lefschetz pour les faisceaux cohérents.. Dans ce numéro, S désigne un schéma noethérien. Les S-schémas considérés seront supposés séparés et de type fini. Rappelons…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/fr/III-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 6. Appendice. Formule de Lefschetz pour les faisceaux cohérents. — SGA 5","url":"https://grothendiecksga.com/read/sga5/fr/III-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 5 — Cohomologie ℓ-adique et Fonctions L","url":"https://grothendiecksga.com/read/sga5/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck, rédigé par L. Illusie"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 5</a> › Exposé III</nav>
+<main>
+<h2 id="III.6">6. Appendice. Formule de Lefschetz pour les faisceaux cohérents.</h2>
+<p>Dans ce numéro, \(S\) désigne un schéma noethérien. Les \(S\)-schémas considérés
+seront supposés séparés et de type fini. Rappelons que, d'après Nagata, tout
+\(S\)-morphisme entre de tels schémas est compactifiable, i.e. se factorise en une
+immersion ouverte suivie d'un morphisme propre. Pour tout \(S\)-schéma \(X\), nous noterons
+\(D(X)\) la catégorie dérivée de celle des \(\mathcal O_X\)-Modules.</p>
+<p id="III.6.1"><b>6.1</b> Rappelons ([8] App.) que pour tout \(S\)-morphisme
+\(f:X\longrightarrow Y\), on dispose d'un foncteur
+\(f^!:D^+(Y)\longrightarrow D^+(X)\) (et d'isomorphismes de transitivité
+\((gf)^!=f^!g^!\) pour un composé (gf), avec condition de cocycle). Pour \(f\) propre,
+\(f^!\) est « adjoint » à droite du foncteur
+\(f_*:D^+(X)_{\mathrm{coh}}\longrightarrow D^+(Y)_{\mathrm{coh}}\) (l'indice
+« coh » désignant la sous-catégorie pleine formée de complexes à cohomologie cohérente),
+cette adjonction se précisant en un isomorphisme</p>
+<p>
+\[
+f_*R\underline{\operatorname{Hom}}(E,f^!F)\xrightarrow{\sim}
+R\underline{\operatorname{Hom}}(f_*E,F) \tag{6.1.1}
+\]
+</p>
+<p>pour \(E\in\operatorname{ob}D(X)_{\mathrm{coh}}\), \(F\in\operatorname{ob}D^+(Y)\),
+défini de manière analogue à l'isomorphisme (SGA 4 XVIII 3.1.9.6). Les considérations
+de ([8] App.5), jointes au théorème de dualité pour l'espace projectif, montrent que,
+si \(f\) est lisse, purement de dimension \(d\), on a un isomorphisme canonique</p>
+<p>
+\[
+f^!L\xleftarrow{\sim}f^*L\otimes\Omega^d_{X/Y}[d] ; \tag{6.1.2}
+\]
+</p>
+<p>si de plus \(f\) est propre, la flèche</p>
+<p>
+\[
+\operatorname{Tr}_f:f_*(f^*L\otimes\Omega^d_{X/Y}[d])\longrightarrow L \tag{6.1.3}
+\]
+</p>
+<p>déduite, par 6.1.2, de la flèche d'adjonction \(f_*f^!\longrightarrow I\), coïncide
+avec le morphisme trace ([8] VI).</p>
+<p id="III.6.2"><b>6.2</b> Contrairement à ce qui se passe dans le cas des coefficients
+discrets, il n'y a pas ici de sous-catégorie raisonnable de \(D\) stable par « les six
+opérations » \((f^*,f_*,f^!,f_!,\mathbin{\overset L\otimes},
+R\underline{\operatorname{Hom}})\). La notion de finitude la plus naturelle semble être
+celle de perfection relative (SGA 6 III 4). Si \(X\) est un \(S\)-schéma, et
+\(L\in\operatorname{ob}D(X)\),</p>
+<p>rappelons qu'on dit que \(L\) est parfait rel. à \(S\) si \(L\) est de tor-dimension
+finie rel. à \(S\) et à cohomologie cohérente. Nous noterons \(D(X)_{\mathrm{parf}/S}\)
+la sous-catégorie pleine de \(D(X)\) formée des complexes parfaits rel. à \(S\). Elle
+n'est stable en général ni par \(\mathbin{\overset L\otimes}\), ni par
+\(R\underline{\operatorname{Hom}}\). Cependant, si \(E\) est parfait (au sens absolu),
+et \(F\) parfait rel. à \(S\), \(R\underline{\operatorname{Hom}}(E,F)\) est parfait rel.
+à \(S\) (SGA 6 III 4.9). D'autre part, soient, pour \(i=1,2\), \(X_i\) un \(S\)-schéma,
+\(L_i\in\operatorname{ob}D^-(X_i)\). Nous poserons, comme 1.5,</p>
+<p>
+\[
+L_1\mathbin{\overset L\otimes}_S L_2=Lp_1^*L_1\mathbin{\overset L\otimes}Lp_2^*L_2,
+\]
+</p>
+<p>où \(p_i:X_1\times_SX_2\longrightarrow X_i\) est la projection. La considération
+de cet objet n'est raisonnable que si \(X_1\) et \(X_2\) sont tor-indépendants sur
+\(S\), i.e. (SGA 6 III 1.5) si
+\(\operatorname{Tor}_i^S(\mathcal O_{X_1},\mathcal O_{X_2})=0\) pour \(i\ne0\).
+Supposons qu'il en soit ainsi : alors, si \(L_1\) et \(L_2\) sont parfaits rel. à
+\(S\), il en est de même de \(L_1\mathbin{\overset L\otimes}_S L_2\) (SGA 6 III 4.7).</p>
+<p>Soit \(f:X\longrightarrow Y\) un \(S\)-morphisme. Si \(f\) est propre, on a
+\(f_*D(X)_{\mathrm{parf}/S}\subset D(Y)_{\mathrm{parf}/S}\) (SGA 6 III 4.8). Si
+\(f\) est de tor-dimension finie, on a
+\(f^*D(Y)_{\mathrm{parf}/S}\subset D(X)_{\mathrm{parf}/S}\) (SGA 6 III 4.5), et
+\(f^!D(Y)_{\mathrm{parf}/S}\subset D(X)_{\mathrm{parf}/S}\) (SGA 6 III 4.9).</p>
+<p>Pour tout \(S\)-schéma \(a:X\longrightarrow S\), nous poserons</p>
+<p>
+\[
+K_X=a^!\mathcal O_S, \tag{6.2.1}
+\]
+</p>
+<p>et noterons \(D_X\) (ou simplement \(D\)) le foncteur
+\(R\underline{\operatorname{Hom}}(-,K_X)\). Si \(X\) est de tor-dimension finie sur
+\(S\), \(K_X\) est parfait rel. à \(S\) et, pour tout
+\(L\in\operatorname{ob}D(X)_{\mathrm{parf}/S}\), on a
+\(DL\in\operatorname{ob}D(X)_{\mathrm{parf}/S}\), et la flèche canonique
+\(L\longrightarrow DDL\) est un isomorphisme (SGA 6 III 4.9).</p>
+<p>Soient \(f:X\longrightarrow Y\) un \(S\)-morphisme,
+\(L\in\operatorname{ob}D(X)\), \(M\in\operatorname{ob}D(Y)\). Si \(f^*M\) est défini
+(par exemple si \(M\in\operatorname{ob}D^-(Y)\), ou si \(f\) est de tor-dimension finie),
+on posera</p>
+<p>
+\[
+\operatorname{Hom}_f^{(1)}(L,M)=\operatorname{Hom}(f^*M,L),\qquad
+\operatorname{Hom}_f^{(2)}(L,M)=\operatorname{Hom}(L,f^*M).
+\]
+</p>
+<p>Si \(f^!M\) est défini (par exemple si \(M\in\operatorname{ob}D^+(Y)\), ou si
+\(f\) est lisse, ou fini</p>
+<p>et de tor-dimension finie, ou composé de tels morphismes, car dans ces cas \(f^!\)
+se prolonge, par 6.1.1, 6.1.2 en un foncteur défini sur la catégorie \(D(Y)\) toute
+entière), on posera</p>
+<p>
+\[
+\operatorname{Hom}_f^{(3)}(L,M)=\operatorname{Hom}(L,f^!M),\qquad
+\operatorname{Hom}_f^{(4)}(L,M)=\operatorname{Hom}(f^!M,L).
+\]
+</p>
+<p>Les éléments de \(\operatorname{Hom}_f^{(i)}(L,M)\) s'appelleront, comme en 1.4,
+<u>flèches de type (i) de \(L\) dans \(M\) au-dessus de \(f\)</u> (ou \(f\)-flèches
+de type (i) de \(L\) dans \(M\)). On laisse au lecteur le soin d'expliciter la
+composition des flèches de type (i), pour (i) fixé, et les catégories fibrées et
+cofibrées correspondantes. Rappelons seulement les formules d'adjonction partielle
+\(\operatorname{Hom}_f^{(1)}(L,M)=\operatorname{Hom}(M,f_*L)\) (pour
+\(M\in\operatorname{ob}D^-(Y)\), \(L\in\operatorname{ob}D^+(X)\)),
+\(\operatorname{Hom}_f^{(3)}(L,M)=\operatorname{Hom}(f_*L,M)\) (pour \(f\) propre,
+\(L\in\operatorname{ob}D(X)_{\mathrm{coh}}\), \(M\in\operatorname{ob}D^+(Y)\)).</p>
+<p id="III.6.3"><b>6.3</b> Dans la situation de 1.6, supposons \(X_1\) et \(X_2\)
+tor-indépendants sur \(S\), ainsi que \(Y_1\) et \(Y_2\). Alors, pour
+\(L_i\in\operatorname{ob}D(X_i)_{\mathrm{parf}/S}\), la flèche de Künneth 1.6.4 est
+définie (utiliser le fait que la tor-dimension finie relative se conserve par image
+directe (SGA 6 III 3.7.1)) et est un isomorphisme (pour le vérifier, on peut supposer
+\(S\) et \(Y_i\) affines, et, pour un calcul à la Čech, on se ramène à supposer aussi
+\(X_1\) et \(X_2\) affines, la conclusion est alors conséquence triviale des hypothèses
+de tor-indépendance). D'autre part, pour
+\(M_i\in\operatorname{ob}D(Y_i)_{\mathrm{parf}/S}\), avec \(f_1^!M_1\) ou \(f_2^!M_2\)
+dans \(D^b\), la flèche de Künneth 1.7.3 est définie<sup class="footnote-ref"><a id="III-fn-III-6.3ref" href="#III-fn-III-6.3">(*)</a></sup>,
+et est un isomorphisme quand \(f_1\) et \(f_2\) sont de tor-dimension finie, comme on
+le vérifie facilement à l'aide de l'isomorphisme de Künneth de type 1.6.4 qu'on vient
+d'indiquer, conjugué à 6.1.2, et 6.1.1 dans le cas où \(f_i\) est une immersion fermée.
+En particulier, si \(X_1\) et \(X_2\) sont de tor-dimension finie sur \(S\) et
+tor-indépendants, 1.7.6 est un isomorphisme.</p>
+<p>On définit comme en 2.1 \(R\underline{\operatorname{Hom}}(u,v)\) pour \((u,v)\)
+de type (2,1) (resp. (3,4), avec \(f\) propre afin d'éviter les pro-objets dûs à un
+\(f_!\)). Avec des hypothèses de degré convenables (voir par exemple ([9] V 2.3)),
+les flèches d'évaluation (2.2.2) et de produit tensoriel (2.2.3, 2.2.4) sont définies,
+et les flèches</p>
+<p>2.2.3, 2.2.4 (sous réserve qu'elles soient définies) sont des isomorphismes dès que
+\(E_1\) et \(E_2\) sont parfaits (au sens absolu).</p>
+<p>Dans la situation de 2.4, supposons les couples \((X_1,X_2)\), \((X_1,Y_2)\),
+\((Y_1,X_2)\), \((Y_1,Y_2)\) tor-indépendants sur \(S\), \(f_1\) propre, \(E_i\), \(F_i\),
+\(P_i\), \(Q_i\), \(R\underline{\operatorname{Hom}}(E_i,F_i)\),
+\(R\underline{\operatorname{Hom}}(P_i,Q_i)\) parfaits rel. à \(S\), et les flèches de
+Künneth
+\[
+f_1^!Q_1\mathbin{\overset L\otimes}_S Q_2\longrightarrow
+(f_1\times_S Y_2)^!(Q_1\mathbin{\overset L\otimes}_S Q_2),\qquad
+f_1^!Q_1\mathbin{\overset L\otimes}_S F_2\longrightarrow
+(f_1\times_S Y_2)^!(Q_1\mathbin{\overset L\otimes}_S F_2)
+\]
+des isomorphismes. Alors 2.4.1 et le diagramme de 2.5 sont définis, et ce dernier
+est commutatif (toutefois les flèches horizontales ne sont pas nécessairement des
+isomorphismes). La vérification est la même que pour 2.5.</p>
+<p id="III.6.4"><b>6.4</b> Soient, pour \(i=1,2\), \(X_i\) un \(S\)-schéma,
+\(X=X_1\times_SX_2\), \(p_i:X\longrightarrow X_i\),
+\(q_i:X_i\longrightarrow S\) les projections canoniques. On suppose \(X_1\) et \(X_2\)
+tor-indépendants, et \(q_1\) de tor-dimension finie. Soient d'autre part
+\(L_i\in\operatorname{ob}D(X_i)_{\mathrm{parf}/S}\). Par l'analogue de 2.2.4, on a
+une flèche canonique</p>
+<p>
+\[
+DL_1\mathbin{\overset L\otimes}_S L_2\longrightarrow
+R\underline{\operatorname{Hom}}(L_1\mathbin{\overset L\otimes}_S\mathcal O_{X_2},
+q_1^!\mathcal O_S\mathbin{\overset L\otimes}_S L_2), \tag{6.4.1}
+\]
+</p>
+<p>d'où, en composant avec l'isomorphisme de Künneth (6.3)
+\(q_1^!\mathcal O_S\mathbin{\overset L\otimes}_S L_2\xrightarrow{\sim}p_2^!L_2\),
+une flèche</p>
+<p>
+\[
+DL_1\mathbin{\overset L\otimes}_S L_2\longrightarrow
+R\underline{\operatorname{Hom}}(p_1^*L_1,p_2^!L_2). \tag{6.4.2}
+\]
+</p>
+<p>La flèche 6.4.1 (donc aussi 6.4.2) est un isomorphisme, comme on le voit en se
+ramenant au cas où \(q_1\) est une immersion fermée.</p>
+<p>Comme en 3.1.2, nous poserons</p>
+<p>
+\[
+R\underline{\operatorname{Hom}}(p_1^*L_1,p_2^!L_2)
+=R\underline{\operatorname{Hom}}_S(L_1,L_2),\quad
+\operatorname{Hom}(p_1^*L_1,p_2^!L_2)=\operatorname{Hom}_S(L_1,L_2), \tag{6.4.3}
+\]
+</p>
+<p>et appellerons les éléments de \(\operatorname{Hom}_S(L_1,L_2)\)
+<u>correspondances cohomologiques de \(L_1\) à \(L_2\)</u>. Si
+\(c:C\longrightarrow X\) est une correspondance (propre, en pratique), on a par la
+formule d'induction ([8] III 8.8)<sup class="footnote-ref"><a id="III-fn-III-6.4ref" href="#III-fn-III-6.4">(*)</a></sup></p>
+<p>
+\[
+c^!R\underline{\operatorname{Hom}}(p_1^*L_1,p_2^!L_2)
+=R\underline{\operatorname{Hom}}(c_1^*L_1,c_2^!L_2), \tag{6.4.4}
+\]
+</p>
+<p>et les éléments de
+\(\operatorname{Hom}(c_1^*L_1,c_2^!L_2)=H^0(X,c_*c^!R\underline{\operatorname{Hom}}
+(p_1^*L_1,p_2^!L_2))\) s'appelleront <u>correspondances (cohomologiques) de
+\(L_1\) à \(L_2\) à support dans \(C\)</u>. Nous verrons plus loin des exemples, analogues
+à ceux de 3.2.</p>
+<p id="III.6.5"><b>6.5</b> Soient, pour \(i=1,2\),
+\(f_i:X_i\longrightarrow Y_i\) un \(S\)-morphisme propre,
+\(f=f_1\times_Sf_2:X\longrightarrow Y\). On suppose \(X_i\) et \(Y_i\) de tor-dimension
+finie sur \(S\), et les carrés de 2.4.0 tor-indépendants. Soient
+\(L_i\in\operatorname{ob}D(X_i)_{\mathrm{parf}/S}\). On définit comme en 3.3.1 un
+isomorphisme</p>
+<p>
+\[
+f_*R\underline{\operatorname{Hom}}_S(L_1,L_2)\xrightarrow{\sim}
+R\underline{\operatorname{Hom}}_S(f_{1*}L_1,f_{2*}L_2), \tag{6.5.1}
+\]
+</p>
+<p>d'où, par application de \(R\Gamma(Y,-)\), un isomorphisme</p>
+<p>
+\[
+f_*:\operatorname{Hom}_S(L_1,L_2)\xrightarrow{\sim}
+\operatorname{Hom}_S(f_{1*}L_1,f_{2*}L_2), \tag{6.5.2}
+\]
+</p>
+<p>qu'on notera simplement \(u\longmapsto u_*\) quand \(Y_1=Y_2=S\). On a un diagramme
+commutatif analogue à 3.4.1, comme il découle de l'analogue de 2.5 signalé en 6.3.
+On en déduit un corollaire analogue à 6.5, et, dans le cas où \(Y_1=Y_2=S\) est le
+spectre d'un corps, une description, analogue à celle de 3.6, des opérations \(u_*\)
+sur la cohomologie.</p>
+<p>Étant donné un carré commutatif 3.7.1, avec \(c\) propre, on a, pour
+\(K\in\operatorname{ob}D^+(C)\) une flèche canonique</p>
+<p>
+\[
+f_*c_*c^!K\longrightarrow d_*d^!f_*K, \tag{6.5.3}
+\]
+</p>
+<p>définie de la même manière que 3.7.3 (l'isomorphisme
+\(g_*c^!\xrightarrow{\sim}d^!f_*\) est valable aussi dans le présent contexte :
+définition de la flèche par transposition d'une flèche de changement de base, et
+vérification du fait que c'est un isomorphisme par réduction aux cas où \(d\) est lisse
+et est une immersion fermée). Prenant \(K=R\underline{\operatorname{Hom}}_S(L_1,L_2)\),
+on déduit de 6.5.3 et 6.5.1 des flèches canoniques</p>
+<p>
+\[
+f_*c_*R\underline{\operatorname{Hom}}(c^*L_1,c^!L_2)\longrightarrow
+d_*R\underline{\operatorname{Hom}}(d^*f_{1*}L_1,d^!f_{2*}L_2), \tag{6.5.4}
+\]
+\[
+f_*:\operatorname{Hom}(c^*L_1,c^!L_2)\longrightarrow
+\operatorname{Hom}(d^*f_{1*}L_1,d^!f_{2*}L_2), \tag{6.5.5}
+\]
+</p>
+<p>analogues à 3.7.5, 3.7.6.</p>
+<p id="III.6.6"><b>6.6</b> Soient, pour \(i=1,2\), \(X_i\) des \(S\)-schémas de
+tor-dimension finie et tor-indépendants, et
+\(L_i\in\operatorname{ob}D(X_i)_{\mathrm{parf}/S}\). Le produit tensoriel externe des
+flèches d'évaluation
+\(DL_i\mathbin{\overset L\otimes}L_i\longrightarrow K_{X_i}\) définit, comme en 4.1,
+des accouplements « cup-produits » analogues à 4.1.2, 4.1.3, 4.1.4.</p>
+<p>Soient \(c:C\longrightarrow X\), \(d:D\longrightarrow X\) des morphismes propres,
+\(e=c\times_Xd:E\longrightarrow X\),
+\(P,Q\in\operatorname{ob}D(X)_{\mathrm{parf}/S}\). D'après 6.1.1, on a</p>
+<p>
+\[
+c_*c^!P=R\underline{\operatorname{Hom}}(Rc_*\mathcal O_C,P)
+\]
+</p>
+<p>(et un isomorphisme analogue avec \(d\)). Supposant \(c\) et \(d\) de tor-dimension
+finie aux points au-dessus de \(e(E)\), on en déduit, par produit tensoriel, une flèche
+canonique</p>
+<p>
+\[
+c_*c^!P\mathbin{\overset L\otimes}d_*d^!Q\longrightarrow
+R\underline{\operatorname{Hom}}(Rc_*\mathcal O_C\mathbin{\overset L\otimes}
+Rd_*\mathcal O_D,P\mathbin{\overset L\otimes}Q). \tag{6.6.1}
+\]
+</p>
+<p>Quand \(c\) et \(d\) sont tor-indépendants, le second membre se récrit, par Künneth et
+6.1.1, \(e_*e^!(P\mathbin{\overset L\otimes}Q)\), et 6.6.1 prend la forme 4.2.3. Pour
+\(P=DL_1\mathbin{\overset L\otimes}_SL_2\),
+\(Q=L_1\mathbin{\overset L\otimes}_SDL_2\), on déduit de 6.6.1 et des accouplements
+indiqués ci-dessus des accouplements analogues à 4.2.4, 4.2.5 :</p>
+<p>
+\[
+c_*R\underline{\operatorname{Hom}}(c_1^*L_1,c_2^!L_2)
+\mathbin{\overset L\otimes}d_*R\underline{\operatorname{Hom}}(d_2^*L_2,d_1^!L_1)
+\longrightarrow R\underline{\operatorname{Hom}}(Rc_*\mathcal O_C
+\mathbin{\overset L\otimes}Rd_*\mathcal O_D,K_X), \tag{6.6.2}
+\]
+\[
+\langle\ ,\ \rangle:\operatorname{Hom}(c_1^*L_1,c_2^!L_2)\otimes
+\operatorname{Hom}(d_2^*L_2,d_1^!L_1)\longrightarrow
+\operatorname{Hom}(Rc_*\mathcal O_C\mathbin{\overset L\otimes}Rd_*\mathcal O_D,K_X).
+\tag{6.6.3}
+\]
+</p>
+<p>Tout comme les accouplements de 4.2, ceux-ci sont compatibles à la localisation
+étale. Quand \(c\) et \(d\) sont tor-indépendants, le second membre de 6.6.2 (resp. 6.6.3)
+s'identifie canoniquement à \(e_*K_E\) (resp. \(H^0(E,K_E)\)).</p>
+<p>Le théorème 4.4 a l'analogue suivant :</p>
+<p id="III.6.7"><u>Théorème 6.7</u> – <u>Soient, pour \(i=1,2\),
+\(f_i:X_i\longrightarrow Y_i\) un \(S\)-morphisme propre,</u>
+\(f=f_1\times_Sf_2:X\longrightarrow Y\), \(p_i:X\longrightarrow X_i\),
+\(q_i:Y\longrightarrow Y_i\) <u>les projections. Soit d'autre part un cube 4.4.0 à
+faces horizontales cartésiennes, avec \(c'\), \(c''\), \(d'\), \(d''\) propres, et \(c'\),
+\(c''\) (resp. \(d'\), \(d''\)) de tor-dimension finie aux points au-dessus de \(c(C)\)
+(resp. \(d(D)\)). On pose \(c_i'=p_ic'\), \(c_i''=p_ic''\), \(d_i'=q_id'\),
+\(d_i''=p_id''\). Soient enfin \(L_i\in\operatorname{ob}D(X_i)_{\mathrm{parf}/S}\).
+On suppose les couples \((X_1,X_2)\), \((X_1,Y_2)\), \((Y_1,X_2)\), \((Y_1,Y_2)\)
+tor-indépendants sur \(S\), et \(X_i\) et \(Y_i\) de tor-dimension finie sur \(S\). On a
+alors un carré commutatif</u></p>
+<p>
+\[
+\begin{CD}
+f_*c_*'R\underline{\operatorname{Hom}}(c_1'^*L_1,c_2'^!L_2)\otimes
+f_*c_*''R\underline{\operatorname{Hom}}(c_2''^*L_2,c_1''^!L_1)
+@&gt;{(1)}&gt;&gt; f_*R\underline{\operatorname{Hom}}(Rc'_*\mathcal O_{C'}\otimes
+Rc''_*\mathcal O_{C''},K_X)\\
+@V{(2)}VV @VV{(4)}V\\
+d_*'R\underline{\operatorname{Hom}}(d_1'^*M_1,d_2'^!M_2)\otimes
+d_*''R\underline{\operatorname{Hom}}(d_2''^*M_2,d_1''^!M_1)
+@&gt;{(3)}&gt;&gt; R\underline{\operatorname{Hom}}(Rd'_*\mathcal O_{D'}\otimes
+Rd''_*\mathcal O_{D''},K_Y),
+\end{CD} \tag{6.7.1}
+\]
+</p>
+<p><u>où \(M_i=f_{i*}L_i\), (3) est donné par 6.6.2, (1) est déduit de 6.6.2 par
+application de \(f_*\) et composition avec la flèche canonique</u>
+\(f_*c_*'\mathbin{\overset L\otimes}f_*c_*''\longrightarrow
+f_*(c_*'\mathbin{\overset L\otimes}c_*'')\), <u>(2) est produit tensoriel des flèches
+6.5.4 relatives aux faces contenant \(f\), et (4) est composé de l'isomorphisme de
+dualité 6.1.1 et de la flèche définie par la flèche canonique</u>
+\[
+Rd'_*\mathcal O_{D'}\mathbin{\overset L\otimes}Rd''_*\mathcal O_{D''}
+\longrightarrow f_*(Rc'_*\mathcal O_{C'}\mathbin{\overset L\otimes}
+Rc''_*\mathcal O_{C''})
+\]
+</p>
+<p><u>(adjointe du produit tensoriel des flèches « de changement de base »
+\(f^*Rd'_*\mathcal O_{D'}\longrightarrow Rc'_*\mathcal O_{C'}\),
+\(f^*Rd''_*\mathcal O_{D''}\longrightarrow Rc''_*\mathcal O_{C''}\)).</u></p>
+<p>La démonstration est essentiellement la même que celle de 4.4, nous laissons au
+lecteur les menues modifications à apporter.</p>
+<p>Lorsque \(c'\), \(c''\) sont tor-indépendants, ainsi que \(d'\), \(d''\), la flèche (4)
+de 6.7.1 se récrit sous la forme \(f_*c_*K_C\longrightarrow d_*K_D\), elle est simplement
+définie par la flèche d'adjonction \(g_*K_C=g_*g^!K_D\longrightarrow K_D\) (comme la
+flèche (4) de 4.4.1). Il ne serait cependant pas naturel de ne considérer que ce cas,
+car on exclurait ainsi les correspondances à intersection excédentaire.</p>
+<p>On déduit de 6.7 des formules analogues à 4.5.1, 4.7.1 : sous les hypothèses de
+6.7, on a, pour \(u\in\operatorname{Hom}(c_1'^*L_1,c_2'^!L_2)\),
+\(v\in\operatorname{Hom}(c_2''^*L_2,c_1''^!L_1)\),</p>
+<p>
+\[
+\langle f_*u,f_*v\rangle=f_*\langle u,v\rangle, \tag{6.7.2}
+\]
+</p>
+<p>où \(f_*u\) (resp. \(f_*v\)) désigne la correspondance image directe de \(u\) (resp.
+\(v\)) au sens de 6.5.5, et \(f_*\) au second membre est l'homomorphisme</p>
+<p>
+\[
+\operatorname{Hom}(Rc'_*\mathcal O_{C'}\mathbin{\overset L\otimes}
+Rc''_*\mathcal O_{C''},K_X)\longrightarrow
+\operatorname{Hom}(Rd'_*\mathcal O_{D'}\mathbin{\overset L\otimes}
+Rd''_*\mathcal O_{D''},K_Y) \tag{6.7.3}
+\]
+</p>
+<p>composé de l'isomorphisme de dualité 6.1.1 et de la flèche induite par la flèche
+canonique
+\(Rd'_*\mathcal O_{D'}\mathbin{\overset L\otimes}Rd''_*\mathcal O_{D''}
+\longrightarrow f_*(Rc'_*\mathcal O_{C'}\mathbin{\overset L\otimes}
+Rc''_*\mathcal O_{C''})\) citée dans 6.7. Quand \(Y_1=Y_2=S=D'=D''\), 6.7.2 est la
+<u>formule de Lefschetz-Verdier</u>.</p>
+<p>À titre d'illustration, nous allons montrer que cette formule implique la formule
+de Woods Hole [1].</p>
+<p id="III.6.8"><b>6.8</b> Nous aurons besoin pour cela de quelques rappels sur la
+classe de cohomologie « de Hodge » associée à un sous-schéma régulièrement plongé
+d'un schéma lisse et les résidus de Grothendieck ([8] III 9). Soient
+\(f=X\longrightarrow S\) un morphisme lisse purement de dimension relative \(N\),
+\(i:Y\longrightarrow X\) une immersion régulière de codimension \(d\) (i.e. \((SGA IV
+16.9.2), (SGA 6 VII 1)\) un sous-schéma fermé défini localement par une suite régulière
+de \(d\) équations, ou, dans une terminologie équivalente \((8 III 1), (SGA 6 VIII 1)\)
+une immersion fermée (localement) d'intersection complète de codimension \(d\)). Posons
+\(g=fi\). On associe alors à \(Y\) un élément</p>
+<p>
+\[
+cl_{X/S}^{\ell}(Y)\in\operatorname{Ext}_{\mathcal O_X}^d
+(\mathcal O_Y,\Omega_{X/S}^d), \tag{6.8.1}
+\]
+</p>
+<p>appelé <u>classe de cohomologie associée à \(Y\)</u>, défini de la manière suivante.
+D'après le théorème « de pureté » ([8] III 7.2), on a</p>
+<p>
+\[
+\operatorname{Ext}_{\mathcal O_X}^i(\mathcal O_Y,\Omega_{X/S}^d)=
+\begin{cases}
+0&amp;\text{si }i\ne d,\\
+\operatorname{Hom}(\bigwedge^dN_{Y/X},\Omega_{X/S}^d\otimes\mathcal O_Y)&amp;
+\text{si }i=d,
+\end{cases} \tag{6.8.2}
+\]
+</p>
+<p>où \(N_{Y/X}=I/I^2\) est le faisceau conormal \((I=\operatorname{Ker}
+(\mathcal O_X\longrightarrow\mathcal O_Y))\). Par suite,</p>
+<p>
+\[
+\operatorname{Ext}_{\mathcal O_X}^d(\mathcal O_Y,\Omega_{X/S}^d)
+=H^0(Y,\operatorname{Hom}(\bigwedge^dN_{Y/X},\Omega_{X/S}^d\otimes\mathcal O_Y)).
+\tag{6.8.3}
+\]
+
+</p>
+<p>La différentielle \(d_{X/S}:\mathcal O_X\longrightarrow\Omega^1_{X/S}\) induit une
+application \(\mathcal O_Y\)-linéaire</p>
+<p>
+\[
+d_{X/S}\otimes1:N_{Y/X}\longrightarrow\Omega^1_{X/S}\otimes\mathcal O_Y.
+\]
+</p>
+<p>La puissance extérieure \(d\)-ième de cette application est une section globale,
+sur \(Y\), de
+\(\bigwedge^dN^\vee_{Y/S}\otimes\Omega^d_{X/S}\), dont l'image dans
+\(\operatorname{Ext}^d_{\mathcal O_X}(\mathcal O_Y,\Omega^d_{X/S})\) par
+l'isomorphisme 6.8.3 est par définition la classe 6.8.1.</p>
+<p>Supposons \(g\) fini et plat (donc \(d=N\)). Soit
+\(\omega\in H^0(Y,\bigwedge^dN^\vee_{Y/S}\otimes\Omega^d_{X/S})\). D'après 6.8.2
+et 6.1, on peut voir \(\omega\) comme un homomorphisme</p>
+<p>
+\[
+\mathcal O_Y\longrightarrow g^!\mathcal O_S
+(=\bigwedge^dN^\vee_{Y/S}\otimes\Omega^d_{X/S}),
+\]
+</p>
+<p>donc, par adjonction, comme un homomorphisme
+\(g_*\mathcal O_Y\longrightarrow\mathcal O_S\). On définit le <u>résidu</u>
+\(relatif à (g)\) de \(\omega\) comme la section de \(\mathcal O_S\) image de 1 par
+cet homomorphisme, et on le note \(\operatorname{Res}_{Y/S}(\omega)\) (cf. ([8]
+III 9)). Notons d'autre part
+\(i_*\omega\in H^N(X,\Omega^N_{X/S})\) l'image de \(\omega\) par le composé de
+l'isomorphisme 6.8.3 et de la flèche canonique</p>
+<p>
+\[
+\operatorname{Ext}^N_{\mathcal O_X}(\mathcal O_Y,\Omega^N_{X/S})
+\longrightarrow H^N(X,\Omega^N_{X/S}).
+\]
+</p>
+<p>Quand \(f\) est <u>propre</u>, il découle de la transitivité pour les morphismes
+trace (ou flèches d'adjonction) \(i_*i^!\longrightarrow1\),
+\(f_*f^!\longrightarrow1\), que l'on a</p>
+<p>
+\[
+\operatorname{Res}_{Y/S}(\omega)=\operatorname{Tr}_f(i_*\omega), \tag{6.8.4}
+\]
+</p>
+<p>où
+\(\operatorname{Tr}_f:H^N(X,\Omega^N_{X/S})\longrightarrow H^0(S,\mathcal O_S)\)
+est défini par la flèche d'adjonction
+\(f_*f^!\mathcal O_S=Rf_*\Omega^N_{X/S}[N]\longrightarrow\mathcal O_S\) (6.1).
+D'autre part, sans hypothèse de propreté, on a la compatibilité importante
+([8] III 9 R6)</p>
+<p>
+\[
+\operatorname{Res}_{Y/S}(y\,cl^\ell_{X/S}(Y))=\operatorname{Tr}_{Y/S}(y),
+\tag{6.8.5}
+\]
+</p>
+<p>pour \(y\in H^0(Y,\mathcal O_Y)\), où
+\(\operatorname{Tr}_{Y/S}:g_*\mathcal O_Y\longrightarrow\mathcal O_S\) désigne la
+trace au sens classique, i.e. \(\operatorname{Tr}_{Y/S}(y)\) = trace de
+l'endomorphisme de \(g_*\mathcal O_Y\) défini par la multiplication par \(y\)
+(cette compatibilité n'est pas démontrée dans (loc. cit.) ; le cas \(N=1\) est
+traité dans [Raynaud, Anneaux locaux henséliens, VII 1, Lecture Notes in Math.
+nº169, Springer Verlag, 1970]). En d'autres termes, \(\operatorname{Tr}_{Y/S}\)
+correspond, par adjonction, à l'homomorphisme
+\(\mathcal O_Y\longrightarrow g^!\mathcal O_S\) défini par la multiplication par
+\(cl^\ell_{X/S}(Y)\). Il en résulte que, pour \(F\in\operatorname{ob}D(S)_{\rm coh}\),
+la flèche</p>
+<p>
+\[
+g^*F\longrightarrow g^!F=g^*F\otimes g^!\mathcal O_S \tag{6.8.6}
+\]
+</p>
+<p>donnée par le produit par \(cl^\ell_{X/S}(Y)\) correspond par adjonction à la
+flèche</p>
+<p>
+\[
+g_*g^*F=F\mathbin{\overset L\otimes}g_*\mathcal O_Y\longrightarrow F \tag{6.8.7}
+\]
+</p>
+<p>définie par
+\(\operatorname{Tr}_{Y/S}:g_*\mathcal O_Y\longrightarrow\mathcal O_S\).</p>
+<p id="III.6.9"><b>6.9</b> Soient \(X\) (resp. \(Y\)) un \(S\)-schéma propre et
+lisse de dimension relative \(m\) (resp. \(n\)), \(Z=X\times_SY\),
+\(a:A\longrightarrow Z\), \(b:B\longrightarrow Z\) des immersions régulières
+telles que \(a_2:A\longrightarrow Y\), \(b_1:B\longrightarrow X\) soient finis et
+plats (on note \(p_1:Z\longrightarrow X\), \(p_2:Z\longrightarrow Y\) les
+projections, et \(a_i=p_ia\), \(b_i=p_ib\)),
+\(c:C=A\times_ZB\longrightarrow Z\),
+\(L\in\operatorname{ob}D(X)_{\rm parf}\),
+\(M\in\operatorname{ob}D(Y)_{\rm parf}\) (l'indice parf signifie « parfait au sens
+absolu », ce qui équivaut aussi à parfait rel. à \(S\), \(X\) et \(Y\) étant
+lisses). On suppose \(C\) fini et plat sur \(S\). Les hypothèses faites entraînent
+donc que \(c\) est une immersion régulière et que \(a\) et \(b\) sont
+tor-indépendants.</p>
+<p>On a \(p_1^*\Omega^1_{X/S}=\Omega^1_{Z/Y}\),
+\(p_2^*\Omega^1_{Y/S}=\Omega^1_{Z/X}\), et une décomposition</p>
+<p>
+\[
+\Omega^1_{Z/S}=\Omega^1_{Z/Y}\oplus\Omega^1_{Z/X},
+\]
+</p>
+<p>d'où, pour tout entier \(r\), une décomposition</p>
+<p>
+\[
+\Omega^r_{Z/S}=\bigoplus_{i+j=r}\Omega^i_{Z/Y}\otimes\Omega^j_{Z/X}. \tag{6.9.0}
+\]
+</p>
+<p>D'autre part, d'après 6.1.2, on a
+\(p_2^!M=p_2^*M\otimes\Omega^m_{Z/Y}[m]\), donc</p>
+<p>
+\[
+H^0(Z,a_*a^!R\underline{\operatorname{Hom}}(p_1^*L,p_2^!M))
+=\operatorname{Ext}^m_{\mathcal O_Z}
+(a_1^*L,a_2^*M\otimes\Omega^m_{Z/Y}),
+\]
+</p>
+<p>d'où, par 6.4.4 et 6.8.2, un isomorphisme</p>
+<p>
+\[
+\operatorname{Hom}(a_1^*L,a_2^!M)=H^0(A,
+R\underline{\operatorname{Hom}}(a_1^*L,a_2^*M)\otimes
+\bigwedge^mN^\vee_{A/Z}\otimes\Omega^m_{Z/Y}). \tag{6.9.1}
+\]
+</p>
+<p>On a de même un isomorphisme</p>
+<p>
+\[
+\operatorname{Hom}(b_2^*M,b_1^!L)=H^0(B,
+R\underline{\operatorname{Hom}}(b_2^*M,b_1^*L)\otimes
+\bigwedge^nN^\vee_{B/Z}\otimes\Omega^n_{Z/X}). \tag{6.9.2}
+\]
+</p>
+<p>Soient \(u\in\operatorname{Hom}(a_1^*L,a_2^!M)\),
+\(v\in\operatorname{Hom}(b_2^*M,b_1^!L)\), notons</p>
+<p>
+\[
+\langle u,v\rangle\in H^0(C,\mathcal O_C), \tag{6.9.3}
+\]
+
+</p>
+<p>la section \(\operatorname{Tr}(u_C\circ v_C)=\operatorname{Tr}(v_C\circ u_C)\),
+où \(u_C\in\operatorname{Hom}(c_1^*L,c_2^*M)\) et
+\(v_C\in\operatorname{Hom}(c_2^*M,c_1^*L)\) sont induits par \(u\) et \(v\).
+Considérons la correspondance cohomologique
+\(u'\in\operatorname{Hom}(a_1^*L,a_2^!M)\) (resp.
+\(v'\in\operatorname{Hom}(b_2^*M,b_1^!L)\)) déduite de \(u\) (resp. \(v\)) par
+composition avec l'homomorphisme trace 6.8.7
+\(a_{2*}a_2^*M\longrightarrow M\) (resp.
+\(b_{1*}b_1^*L\longrightarrow L\)), ou, ce qui revient au même (6.8.6), par
+produit avec \(cl^\ell_{Z/Y}(A)\) (resp. \(cl^\ell_{Z/X}(B)\)). Notons en passant
+que \(cl^\ell_{Z/Y}(A)\) (resp. \(cl^\ell_{Z/X}(B)\)) est la composante dans</p>
+<p>
+\[
+H^0(A,\bigwedge^mN^\vee_{A/Z}\otimes\Omega^m_{Z/Y})
+\quad(\text{resp. }H^0(B,\bigwedge^nN^\vee_{B/Z}\otimes\Omega^n_{Z/X}))
+\]
+</p>
+<p>de \(cl^\ell_{Z/S}(A)\) (resp. \(cl^\ell_{Z/S}(B)\)) définie par la projection
+\(\Omega^m_{Z/S}\longrightarrow\Omega^m_{Z/Y}\) (resp.
+\(\Omega^n_{Z/S}\longrightarrow\Omega^n_{Z/X}\)) de 6.9.0. On vérifie aisément
+que le cup-produit</p>
+<p>
+\[
+\langle u',v'\rangle\in
+\operatorname{Ext}^{m+n}_{\mathcal O_Z}(\mathcal O_C,\Omega^{m+n}_{Z/S})
+=H^0(C,\bigwedge^{m+n}N^\vee_{C/Z}\otimes\Omega^{m+n}_{Z/S})
+\]
+</p>
+<p>défini en 6.6.3 est donné par</p>
+<p>
+\[
+\langle u',v'\rangle=\langle u,v\rangle
+cl^\ell_{Z/Y}(A)cl^\ell_{Z/X}(B). \tag{6.9.4}
+\]
+</p>
+<p>On vérifie d'autre part que l'homomorphisme 6.7.3</p>
+<p>
+\[
+\operatorname{Ext}^{m+n}_{\mathcal O_Z}(\mathcal O_C,\Omega^{m+n}_{Z/S})
+\longrightarrow H^0(S,\mathcal O_S)
+\]
+</p>
+<p>est composé de la flèche canonique</p>
+<p>
+\[
+\operatorname{Ext}^{m+n}_{\mathcal O_Z}(\mathcal O_C,\Omega^{m+n}_{Z/S})
+\longrightarrow H^{m+n}(Z,\Omega^{m+n}_{Z/S})
+\]
+</p>
+<p>et du morphisme trace
+\(\operatorname{Tr}_{Z/S}:H^{m+n}(Z,\Omega^{m+n}_{Z/S})\longrightarrow
+H^0(S,\mathcal O_S)\). La formule de Lefschetz-Verdier 6.7.2 fournit donc la
+relation</p>
+<p>
+\[
+\langle(u')_*,(v')_*\rangle=
+\operatorname{Tr}_{Z/S}(\langle u,v\rangle cl^\ell_{Z/Y}(A)cl^\ell_{Z/X}(B)).
+\tag{6.9.5}
+\]
+</p>
+<p>Grâce à 6.8.4 on peut récrire le second membre comme un résidu, de sorte qu'en
+résumé on a obtenu :</p>
+<div class="theorem" id="III.6.10">
+<p><span class="theorem-title"><u>Théorème 6.10</u></span> – <u>Sous les hypothèses
+du premier alinéa de 6.9, soient</u>
+\(u\in\operatorname{Hom}(a_1^*L,a_2^*M)\),
+\(v\in\operatorname{Hom}(b_2^*M,b_1^*L)\), <u>et considérons la correspondance
+cohomologique \(u'\) (resp. \(v'\)) de \(L\) à \(M\) (resp. \(M\) à \(L\)) à
+support dans \(A\) (resp. \(B\)) déduite de \(u\) (resp. \(v\)) par composition
+avec la trace</u> \(a_{2*}a_2^*M\longrightarrow M\) (resp.
+\(b_{1*}b_1^*L\longrightarrow L\)) <u>(6.8.7), et l'homomorphisme \((u')_*:f_*L
+\longrightarrow g_*M\) (resp. \((v')_*:g_*M\longrightarrow f_*L\)) déduit de
+\(u'\) (resp. \(v'\)) par image directe (6.5.5) (\(f:X\longrightarrow S\),
+\(g:Y\longrightarrow S\)</u></p>
+
+<!-- Source PDF page 59 (printed page 131) -->
+<p><u>désignant les projections). Alors, avec les notations de 6.8, 6.9.3, on a</u></p>
+\[
+\langle(u')_*,(v')_*\rangle=
+\operatorname{Res}_{C/S}(\langle u,v\rangle cl^\ell_{Z/Y}(A)cl^\ell_{Z/X}(B)).
+\tag{6.10.1}
+\]
+</div>
+<p id="III.6.11"><u>Remarques 6.11.</u> – a) On vérifie comme en 3.6, à l'aide de
+la description 3.5 b) de l'image directe d'une correspondance, que, si
+\(h:Z\longrightarrow S\) est la projection, \((u')_*\) (resp. \((v')_*\)) est
+composé des flèches</p>
+<p>
+\[
+f_*L\xrightarrow{(1)}(ha)_*a_1^*L\xrightarrow{(ha)_*u}(ha)_*a_2^*M
+=g_*a_{2*}a_2^*M\xrightarrow{(2)}g_*M
+\]
+\[
+(\text{resp. }g_*M\xrightarrow{(1)}(hb)_*b_2^*M\xrightarrow{(hb)_*v}
+(hb)_*b_1^*L=f_*b_{1*}b_1^*L\xrightarrow{(2)}f_*L),
+\]
+</p>
+<p>où (1) est la flèche de fonctorialité usuelle (définie par la flèche d'adjonction
+\(1\longrightarrow a_{1*}a_1^*\) (resp. \(1\longrightarrow b_{2*}b_2^*\))) et
+(2) est donnée par la trace \(a_{2*}a_2^*M\longrightarrow M\) (resp.
+\(b_{1*}b_1^*L\longrightarrow L\)) (6.8.7).</p>
+<p>b) Supposons que \(S\) soit le spectre d'un corps. L'intersection
+\(C=A\times_{(X\times_SY)}B\) est donc formée de points isolés. En chaque point
+\(z\) de \(C\), choisissons, près des images de \(z\), des suites régulières
+\((s_1,\ldots,s_m)\), \((t_1,\ldots,t_n)\) d'équations de \(A,B\). Alors 6.10.1
+s'écrit, avec la notation des symboles résiduels de ([8] III 9),</p>
+<p>
+\[
+\langle(u')_*,(v')_*\rangle=\sum_{z\in C}\operatorname{Res}_z\left(
+\langle u,v\rangle\prod_{1\leq i\leq m}(d_{Z/Y}s_i/s_i)
+\prod_{1\leq j\leq n}(d_{Z/X}t_j/t_j)\right), \tag{6.11.1}
+\]
+</p>
+<p>où \(d_{Z/Y}s_i\) (resp. \(d_{Z/X}t_j\)) désigne la composante de type (1,0)
+(resp. (0,1)) de \(d_{Z/S}s_i\) (resp. \(d_{Z/S}t_j\)) dans la décomposition
+6.9.0.</p>
+<div class="theorem" id="III.6.12">
+<p><span class="theorem-title"><u>Corollaire 6.12</u></span> – <u>(formule de
+Woods-Hole [1]). On suppose que \(S\) est le spectre d'un corps. Soient \(X\) un
+\(S\)-schéma propre et lisse, \(F\) un \(S\)-endomorphisme de \(X\), \(L\) un
+objet de \(D(X)_{\rm parf}\) (i.e. un complexe parfait sur \(X\)),</u>
+\(u\in\operatorname{Hom}(F^*L,L)\). <u>On suppose que le schéma des points fixes
+\(X^F\) est fini et formé de points transversaux (i.e. où le graphe de \(F\) coupe
+transversalement la diagonale). Alors on a</u></p>
+\[
+\sum_i(-1)^i\operatorname{Tr}((F,u),H^i(X,L))
+=\sum_{x\in X^F}\operatorname{Tr}(u_x)/\det(1-dF_x),
+\]
+<p><u>où \((F,u)\) est l'endomorphisme de \(H^i(X,L)\) composé de
+\(H^i(X,L)\longrightarrow H^i(X,F^*L)\)</u></p>
+
+<!-- Source PDF page 60 (printed page 132) -->
+<p><u>(image inverse) et de \(H^i(X,u)\), \(\operatorname{Tr}(u_x)\) désigne la
+valeur en \(x\) de l'endomorphisme induit par \(u\) sur la fibre de \(L\) en \(x\),
+et \(\det(1-dF_x)\) la valeur en \(x\) du déterminant de l'application (1 −
+application induite par \(F\) sur \(\Omega^1_{X,x}\)).</u></p>
+</div>
+<p><u>Démonstration.</u> On applique 6.10 en tenant compte de 6.11 a), b). Posons
+\(Z=X\times_SX\). Soit \(x\in X^F\). Près de \(x\), choisissons un système de
+coordonnées locales \((x_1,\ldots,x_n)\) (définissant un morphisme étale dans
+\(\mathbb A^n_S\)), posons \(F_i=x_iF\), notons \((x_1,\ldots,x_n,y_1,\ldots,y_n)\)
+les coordonnées locales correspondantes sur \(Z\) près de
+\(z=(x,x)\) \((x_i=x_i\otimes1), (y_i=1\otimes x_i)\). Alors, près de \(z\),
+\((x_1-y_1,\ldots,x_n-y_n)\) (resp. \((y_1-F_1,\ldots,y_n-F_n)\)) est un système
+régulier d'équations de la diagonale \(A\) (resp. du graphe \(B\) de \(F\)). La
+contribution du second membre de 6.11.1 en \(z\) est</p>
+<p>
+\[
+\langle u,1\rangle_z=\operatorname{Res}_z\left(\operatorname{Tr}(u)
+\frac{dx_1\cdots dx_n\,dy_1\cdots dy_n}
+{(x_1-y_1)\cdots(x_n-y_n)(y_1-F_1)\cdots(y_n-F_n)}\right).
+\]
+</p>
+<p>Notons qu'au numérateur on peut remplacer \(dy_i\) par</p>
+<p>
+\[
+dy_i-dF_i=dy_i-\sum_{1\leq j\leq n}(dF_i/dx_j)dx_j.
+\]
+</p>
+<p>Appliquant alors la formule ([8] III 9 R3) à la situation
+\((B\longrightarrow Z\longrightarrow S)\),
+\((s_1,\ldots,s_p)=(y_1-F_1,\ldots,y_n-F_n)\),
+\((t_1,\ldots,t_n)=(x_1-y_1,\ldots,x_n-y_n)\),
+\(\omega=(\operatorname{Tr}(u)\,dx_1\cdots dx_n)\), on obtient</p>
+<p>
+\[
+(*)\qquad \langle u,1\rangle_z=\operatorname{Res}_x\left(
+\operatorname{Tr}(u)\frac{dx_1\cdots dx_n}
+{(x_1-F_1)\cdots(x_n-F_n)}\right).
+\]
+</p>
+<p>Comme \(x\) est transversal, les \(x_i-F_i\) forment un système régulier de
+paramètres de \(\mathcal O_{X,x}\), donc on peut écrire, près de \(x\),</p>
+<p>
+\[
+x_i=\sum_j(x_j-F_j)c_{ij},
+\]
+</p>
+<p>où \((c_{ij})\) est une matrice de sections de \(\mathcal O_X\) inversible en
+\(x\), son déterminant ayant pour valeur en \(x\)
+\(\det(1-dF_x)^{-1}\). Grâce à ([8] III 9 R1) on déduit donc de (*)</p>
+<p>
+\[
+\langle u,1\rangle_z=\operatorname{Res}_x\left(
+\operatorname{Tr}(u)\det(c_{ij})\frac{dx_1\cdots dx_n}{x_1\cdots x_n}\right),
+\]
+</p>
+<p>d'où, par ([8] III 9 R6),</p>
+<p>
+\[
+\langle u,1\rangle_z=\operatorname{Tr}(u(x))\det(c_{ij}(x))
+=\operatorname{Tr}(u(x))\det(1-dF_x)^{-1}.
+\]
+
+</p>
+<p>Le corollaire résulte donc de 6.11.1.</p>
+<p id="III.6.12.1"><u>Remarque 6.12.1.</u> – Si \(X^F\) est supposé seulement
+fini, le calcul précédent montre que l'on a</p>
+<p>
+\[
+\sum(-1)^i\operatorname{Tr}((F,u),H^i(X,L))=
+\sum_{x\in X^F}\operatorname{Res}_x\left(\operatorname{Tr}(u)
+\frac{dx_1\cdots dx_n}{(x_1-F_1)\cdots(x_n-F_n)}\right),
+\]
+</p>
+<p>où \((x_i)\) est un système de coordonnées locales en \(x\), et les
+\(F_i\) sont les coordonnées de \(F\) (près de \(x\)) dans ce système.</p>
+<p>Le lecteur se convaincra, d'autre part, que la formule précédente est
+encore valable si \(X\) est propre et supposé seulement lisse aux points de
+\(X^F\).</p>
+<p id="III.6.13"><span class="theorem-title">6.13</span> Supposons que \(S\)
+soit le spectre d'une clôture algébrique du corps fini \(\mathbb F_q\) et que
+\(X/S\) provienne par extension des scalaires d'un schéma propre et lisse
+\(X_0/\mathbb F_q\). Prenons pour \(F\) l'endomorphisme de Frobenius de \(X/S\)
+« défini par l'élévation à la puissance \(q\)-ième sur les coordonnées ». On a
+\(X^F=X_0(\mathbb F_q)\) et \(X^F\) est formé de points transversaux puisque
+\(dF=0\). Si \(L\) est un faisceau localement libre de type fini sur \(X\) et
+\(u\in\operatorname{Hom}(F^*L,L)\), la formule de Woods-Hole s'écrit donc</p>
+<p>
+\[
+\sum(-1)^i\operatorname{Tr}((F,u),H^i(X,L))=
+\sum_{x\in X_0(\mathbb F_q)}\operatorname{Tr}(u_x,L_x). \tag{6.13.1}
+\]
+</p>
+<p>En particulier, pour \(L=\mathcal O_X\), \(u\) l'isomorphisme canonique
+\(F^*\mathcal O_X\xrightarrow{\sim}\mathcal O_X\), on trouve :</p>
+<p>
+\[
+\sum(-1)^i\operatorname{Tr}(F,H^i(X,\mathcal O_X))
+=\operatorname{Card}(X_0(\mathbb F_q))\pmod p. \tag{6.13.2}
+\]
+</p>
+<p>La théorie d'Artin-Schreier permet de récrire le premier membre sous la
+forme \(\sum(-1)^i\operatorname{Tr}(F,H^i(X,\mathbb F_p))\), où
+\(H^*(X,\mathbb F_p)\) désigne la cohomologie étale de \(X\) à valeurs dans le
+faisceau constant \(\mathbb F_p\). Par un raffinement de cet argument, Deligne,
+dans (SGA 4<sup>1/2</sup> Fonctions L), a déduit de 6.13.1 la généralisation
+suivante de 6.13.2 :</p>
+<div class="theorem" id="III.6.13.3">
+<p><span class="theorem-title"><u>Théorème 6.13.3 (Deligne)</u></span> – <u>Soient
+\(X_0\) un schéma séparé et de type fini sur \(\mathbb F_q\), \(X\) le schéma
+déduit de \(X_0\) par extension des scalaires à une clôture algébrique \(k\)
+de \(\mathbb F_q\), \(F\) l'endomorphisme de Frobenius de \(X/k\). Alors, pour
+tout \(L_0\in\operatorname{ob}D_{ctf}(X_0,\mathbb F_p)\), on a, notant \(L\)
+l'image inverse de \(L_0\) sur \(X\),</u></p>
+\[
+\sum(-1)^i\operatorname{Tr}(F,H_c^i(X,L))
+=\sum_{x\in X^F}\operatorname{Tr}(F,L_x).
+\]
+</div>
+<p>Signalons que le cas particulier de 6.13.3 correspondant à
+\(L_0=\mathbb F_p\) a été établi par Katz dans (SGA 7 XXII) par une méthode
+toute différente, fondée sur le calcul à la Dwork de la fonction zêta d'une
+hypersurface. Par ailleurs, 6.13.2 dans le cas propre et lisse est aussi
+conséquence immédiate de la formule de Lefschetz en cohomologie cristalline
+([5] VII 3.1.9). En fait, la cohomologie cristalline donne l'information plus
+précise que chaque facteur \(\det(1-Ft,H^i(X_0/W))\in W[t]\) de la fonction
+zêta est congru mod \(p\) à \(\det(1-Ft,H^i(X_0,\mathcal O_{X_0}))\) (du moins
+si \(H^*(X_0/W)\) est sans torsion). Katz a montré [11] qu'on pouvait obtenir,
+à l'aide des estimations de B. Mazur [14], des congruences supérieures
+(faisant intervenir les \(H^i(X_0,\Omega^j_{X_0})\) et l'opération de Cartier)
+pour des hypersurfaces (ou intersections complètes) lisses dont on suppose
+les nombres de Hodge (dans la dimension intéressante) nuls jusqu'à un
+certain cran.</p>
+<p>D'autre part, si \(X_0\) est un schéma propre sur \(\mathbb F_q\),
+géométriquement intègre, et tel que \(H^i(X_0,\mathcal O_{X_0})=0\) pour
+\(i&gt;0\), la formule de Lefschetz-Verdier 6.7.2, appliquée à
+\(X=X_0\otimes k\) et l'endomorphisme de Frobenius de \(X\), entraîne aussitôt
+que \(X_0\) possède au moins un point rationnel sur \(\mathbb F_q\) (puisque
+\(\operatorname{Tr}(F,R\Gamma(X,\mathcal O_X))=1\)). Serre demande si cette
+conclusion est encore vraie lorsqu'on remplace \(\mathbb F_q\) par un corps
+vérifiant \((C_1)\) ([17] II 3), par exemple \(\mathbb C(t)\) (Tsen), ou
+\(\mathbb C((t))\) (Lang) (voir loc. cit. pour d'autres exemples) ; il fait
+observer en effet que, si \(X_0\) est une intersection complète de
+multi-degré \((m_1,\ldots,m_r)\) dans \(\mathbb P^n\), la condition de
+trivialité de la cohomologie équivaut ([16] n° 78) à la condition
+\(m_1+\cdots+m_r&lt;n+1\), qui est aussi celle qui intervient quand on écrit la
+condition \((C_1)\).</p>
+<p id="III.6.14"><span class="theorem-title">6.14</span> La formule de Woods Hole
+a de nombreuses autres applications, pour lesquelles nous renvoyons à [2]
+et à l'exposé de Beauville [4].</p>
+<p id="III.6.15"><span class="theorem-title">6.15</span> Le rédacteur n'a pas
+examiné le cas des composantes de points fixes de dimension \(\geq1\), mais il
+n'est pas exclu que l'on puisse déduire de 6.7.2 (conjugué probablement à
+Riemann-Roch) des formules de Lefschetz-Riemann-Roch dans le style de celles
+de Donovan [7], Iversen [10], Nielsen [15] (du moins à valeurs dans le corps
+de base). Il n'est pas exclu d'autre part que la formule 6.7.2, appliquée
+au-dessus des nombres duaux, fournisse des formules de résidus pour les champs
+de vecteurs analogues à celles de Bott [6], [3].</p>
+<section id="footnotes"><ol><li id="III-fn-III-6.3">Dans le cas propre ou
+lissifiable, la définition de la flèche est immédiate ; on peut ramener le cas général
+au cas lissifiable par descente cohomologique. <a class="backref" href="#III-fn-III-6.3ref">↩</a></li><li id="III-fn-III-6.4">L'hypothèse de « lissifiabilité »
+de (loc. cit.) est inutile. <a class="backref" href="#III-fn-III-6.4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="III-5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="III-bibliographie.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#III-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

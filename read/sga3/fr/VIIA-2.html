@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIIA · 2. Opérateurs différentiels invariants sur les schémas en groupes — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé VIIA, 2. Opérateurs différentiels invariants sur les schémas en groupes. Soit G un S-schéma en groupes. Nous désignons par \varepsilon ou \varepsilon_\mathrm{G} : \mathrm{S} \to \mathrm{G} la section unité de G et…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/VIIA-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIIA-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIIA-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIIA-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIIA · 2. Opérateurs différentiels invariants sur les schémas en groupes — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé VIIA, 2. Opérateurs différentiels invariants sur les schémas en groupes. Soit G un S-schéma en groupes. Nous désignons par \varepsilon ou \varepsilon_\mathrm{G} : \mathrm{S} \to \mathrm{G} la section unité de G et…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/VIIA-2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIIA · 2. Opérateurs différentiels invariants sur les schémas en groupes — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/VIIA-2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"P. Gabriel"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé VIIA</nav>
+<main>
+<h2 id="VIIA.2">2. Opérateurs différentiels invariants sur les schémas en groupes</h2>
+<h3 id="VIIA.2.1">2.1.</h3>
+<p>Soit G un S-schéma en groupes. Nous désignons par \(\varepsilon\) ou \(\varepsilon_\mathrm{G} : \mathrm{S} \to \mathrm{G}\) la section
+unité de G et par U(G) le \(\Gamma(\mathscr{O}_\mathrm{S})\)-module des S-déviations de \(\varepsilon_\mathrm{G}\) (ou S-<em>déviations de
+l'origine</em>) (cf. 1.1). Si \(d\) et \(e\) sont deux éléments de U(G), \(d \times e\) est une S-déviation
+de \(\varepsilon \times \varepsilon : \mathrm{S} \simeq \mathrm{S} \times \mathrm{S} \to \mathrm{G} \times \mathrm{G}\). L'image de \(d \times e\) par le morphisme multiplication
+\(m : \mathrm{G} \times \mathrm{G} \to \mathrm{G}\) (cf. 1.2) sera appelé le <em>produit</em> de \(d\) et \(e\) et sera noté \(d \cdot e\). Le \(\Gamma(\mathscr{O}_\mathrm{S})\)-
+module U(G) se trouve ainsi muni d'une structure de \(\Gamma(\mathscr{O}_\mathrm{S})\)-algèbre associative qui
+a \(\varepsilon_\mathrm{G}\) pour élément unité (1.1). Nous dirons que U(G) est <em>l'algèbre infinitésimale</em> de
+G. Lorsque T parcourt les schémas au-dessus de S, l'algèbre infinitésimale \(\mathrm{U}(\mathrm{G}_\mathrm{T})\) du
+T-groupe \(\mathrm{G} \times \mathrm{T}\) varie évidemment de façon contravariante en T, de sorte que nous
+pourrons parler du foncteur algèbre infinitésimale. En particulier, lorsque T parcourt
+les ouverts de S, le foncteur \(\mathrm{T} \mapsto \mathrm{U}(\mathrm{G}_\mathrm{T})\) est un faisceau d'algèbres que nous noterons
+\(\mathscr{U}(\mathrm{G})\) et que nous appellerons <em>l'Algèbre infinitésimale</em>.</p>
+<p>L'algèbre U(G) est aussi un foncteur covariant en G : si \(u : \mathrm{G} \to \mathrm{H}\) est un homomorphisme de S-groupes et \(d\) une S-déviation de \(\varepsilon_\mathrm{G}\), l'image de \(d\) par \(u\) est un élément
+\(\mathrm{U}(u)(d) = ud\) de U(H). L'application \(\mathrm{U}(u) : \mathrm{U}(\mathrm{G}) \to \mathrm{U}(\mathrm{H})\) ainsi définie est évidemment
+un homomorphisme de \(\Gamma(\mathscr{O}_\mathrm{S})\)-algèbres. On définit de même un homomorphisme \(\mathscr{U}(u)\)
+de \(\mathscr{U}(\mathrm{G})\) dans \(\mathscr{U}(\mathrm{H})\).</p>
+<h3 id="VIIA.2.2">2.2.</h3>
+<p>Soient maintenant \(d\) une S-déviation de l'origine de G et \(d \times \mathrm{G}\) la S-déviation
+de \(\varepsilon \times \mathrm{G} : \mathrm{G} \simeq \mathrm{S} \times \mathrm{G} \to \mathrm{G} \times \mathrm{G}\) obtenue à partir de \(d\) par changement de base. L'image
+de \(d \times \mathrm{G}\) par le morphisme multiplication \(m : \mathrm{G} \times \mathrm{G} \to \mathrm{G}\) est un opérateur différentiel
+\(d^\mathrm{G}\) de G sur S. De plus, l'application \(d \mapsto d^\mathrm{G}\) est évidemment \(\Gamma(\mathscr{O}_\mathrm{S})\)-linéaire et le
+diagramme « commutatif »
+\[
+\xymatrix{
+&amp; &amp; G\times G\times G \ar[rr]^-{m\times G} \ar[dl]_-{d\times G\times G} \ar[dr]^-{\varepsilon\times G\times G} &amp; &amp; G\times G \ar[dl]^-{G\times m} \ar[dd]^-{m} &amp; \\
+&amp; G\times G \ar[dl]_-{\varepsilon\times G} \ar[dr]^(.4){m} &amp; &amp; G\times G \ar[dl]_(.4){d\times G} \ar[dr]^-{\varepsilon\times G} &amp; &amp; \\
+G \ar[rr]_-{e^G}^-{\mathrm{Id}\,G} &amp; &amp; G \ar[rr]_-{d^G}^-{\mathrm{Id}\,G} &amp; &amp; G &amp;
+}
+\]
+montre qu'on a \((d \cdot e)^\mathrm{G} = d^\mathrm{G} \cdot e^\mathrm{G}\) : la commutativité des deux triangles du bas résulte
+en effet de la définition de \(d^\mathrm{G}\) et \(e^\mathrm{G}\) ; d'autre part, la S-déviation composée de \(e \times \mathrm{G}\),
+\(d \times \mathrm{G} \times \mathrm{G}\) et \(m \times \mathrm{G}\) coïncide avec \((d \cdot e) \times \mathrm{G}\) ; son image par \(m\) est donc égale à \((d \cdot e)^\mathrm{G}\).</p>
+<p>On obtient ainsi un homomorphisme, appelé <em>translation à droite</em>, de la \(\Gamma(\mathscr{O}_\mathrm{S})\)-
+algèbre U(G) dans \(\mathrm{Dif}_{G/S}\). Si \(\mathscr{D}\mathrm{if}_{G/S}\) désigne le faisceau \(\mathrm{U} \mapsto \mathrm{Dif}_{G\times \mathrm{U}/\mathrm{U}}\) sur S (1.4),
+on définit de même une « Translation à droite » du faisceau \(\mathscr{U}(\mathrm{G})\) dans \(\mathscr{D}\mathrm{if}_{G/S}\).</p>
+<h3 id="VIIA.2.3">2.3.</h3>
+<p>Nous allons maintenant caractériser les opérateurs différentiels de G sur S de
+la forme \(d^\mathrm{G}\) : soient \(g : \mathrm{S} \to \mathrm{G}\) une section du morphisme structural de G et \(g_\mathrm{G}\) la
+translation à droite de G par \(g\), c'est-à-dire le morphisme composé
+\[
+\xymatrix{ G \simeq G\times S \ar[r]^-{G\times g} &amp; G\times G \ar[r]^-{m} &amp; G }.
+\]</p>
+<p>Pour tout opérateur différentiel D de G sur S, nous notons alors \(\mathrm{D}^g\) l'opérateur
+\(g_\mathrm{G}^{-1}\mathrm{D}g_\mathrm{G}\) (1.2). Nous disons que D est <em>invariant à droite</em> si, pour tout changement de base
+\(t : \mathrm{T} \to \mathrm{S}\) et toute section \(g : \mathrm{T} \to \mathrm{G} \times \mathrm{T}\), on a \((\mathrm{D}_\mathrm{T})^g = \mathrm{D}_\mathrm{T}\).</p>
+<div class="thm thm-plain lemme" id="VIIA.2.3.lemme">
+  <div class="thm-head"><span class="thm-name">Lemme</span></div>
+  <div class="thm-body"><p>Pour tout opérateur différentiel D de G sur S, les assertions suivantes
+sont équivalentes :</p>
+<p>(i) D <em>est invariant à droite.</em></p>
+<p>(ii) <em>Si \(m\) est le morphisme multiplication de G, on a</em> \(\mathrm{D}m = m(\mathrm{D} \times \mathrm{G})\).</p></div>
+</div>
+<p>(ii) \(\Rightarrow\) (i) : comme la condition (ii) est stable par changement de base, il suffit de
+montrer que (ii) entraîne l'égalité \(\mathrm{D}^g = \mathrm{D}\) pour toute section \(g : \mathrm{S} \to \mathrm{G}\). Ceci résulte
+du diagramme commutatif
+\[
+\xymatrix{
+G \ar[d]_-{\mathrm{D}}^-{\mathrm{Id}\,G} &amp; G\times G \ar[l]_-{m} \ar[d]_-{\mathrm{D}\times G}^-{\mathrm{Id}(G\times G)} &amp; G \ar[l]_-{h} \ar[d]^-{\mathrm{D}}_-{\mathrm{Id}\,G} \\
+G &amp; G\times G \ar[l]^-{m} &amp; G \ar[l]^-{h}
+}
+\]
+où \(h\) est le morphisme
+\[
+\xymatrix{ G \ar[r]^-{\sim} &amp; G\times S \ar[r]^-{G\times g} &amp; G\times G }
+\]
+et \(m \circ h\) la translation à droite par \(g\).</p>
+<p>(i) \(\Rightarrow\) (ii) : prenons en effet pour \(t : \mathrm{T} \to \mathrm{S}\) le morphisme structural \(p : \mathrm{G} \to \mathrm{S}\),
+pour section \(g : \mathrm{T} \to \mathrm{G} \times \mathrm{T}\) le morphisme diagonal \(\Delta : \mathrm{G} \to \mathrm{G} \times \mathrm{G}\). La translation
+à droite de \(\mathrm{G} \times \mathrm{G}\) par \(\Delta\) est alors le morphisme de \(\mathrm{G} \times \mathrm{G}\) dans \(\mathrm{G} \times \mathrm{G}\) qui a pour
+composantes \(m\) et \(\mathrm{pr}_2\). L'égalité \((\mathrm{D}_\mathrm{G})^\Delta = \mathrm{D}_\mathrm{G}\) équivaut alors à la commutativité du
+premier carré du diagramme suivant
+\[
+\xymatrix{
+G\times G \ar[r]^-{\Delta_{G\times G}} \ar[d]_-{\mathrm{D}_G}^-{\mathrm{Id}\,G\times G} &amp; G\times G \ar[r]^-{\mathrm{pr}_1} \ar[d]_-{\mathrm{D}_G}^-{\mathrm{Id}\,G\times G} &amp; G \ar[d]^-{\mathrm{D}}_-{\mathrm{Id}\,G} \\
+G\times G \ar[r]_-{\Delta_{G\times G}} &amp; G\times G \ar[r]_-{\mathrm{pr}_1} &amp; G
+}
+\]
+L'égalité (ii) résulte donc de ce que \(m = \mathrm{pr}_1 \circ \Delta_{G\times G}\).</p>
+<p>Considérons par exemple un élément \(d\) de l'algèbre infinitésimale U(G). Les deux
+carrés du diagramme
+\[
+\xymatrix{
+G\times G \ar[r]^-{d\times G\times G}_-{\varepsilon\times G\times G} \ar[d]_-{m} &amp; G\times G\times G \ar[r]^-{m\times G} \ar[d]^-{G\times m} &amp; G\times G \ar[d]^-{m} \\
+G \ar[r]_-{d\times G}^-{\varepsilon\times G} &amp; G\times G \ar[r]_-{m} &amp; G
+}
+\]
+sont alors commutatifs. Comme on a \(m \circ (d\times \mathrm{G}) = d^\mathrm{G}\) et \((m\times \mathrm{G}) \circ (d\times \mathrm{G}\times \mathrm{G}) = d^\mathrm{G}\times \mathrm{G}\),
+on a aussi \(d^\mathrm{G} \circ m = m \circ (d^\mathrm{G} \times \mathrm{G})\). Pour toute S-déviation \(d\) de l'origine, \(d^\mathrm{G}\) est donc
+un opérateur différentiel invariant à droite.</p>
+<div class="thm thm-plain theoreme" id="VIIA.2.4">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p>L'application \(d \mapsto d^\mathrm{G}\) est un isomorphisme de l'algèbre infinitésimale U(G) sur la sous-algèbre \(\mathrm{Dif}^\mathrm{G}_{G/S}\) de \(\mathrm{Dif}_{G/S}\) formée des opérateurs différentiels
+invariants à droite.</p></div>
+</div>
+<p>Soit en effet D un opérateur différentiel quelconque de G sur S et désignons par \(\mathrm{D}_0\)
+sa <em>valeur à l'origine</em>, c'est-à-dire la déviation composée \(\mathrm{S} \xrightarrow{\ \varepsilon\ } \mathrm{G} \xrightarrow[\mathrm{id}_G]{\ \mathrm{D}\ } \mathrm{G}\). L'opérateur
+différentiel invariant à droite \((\mathrm{D}_0)^\mathrm{G}\) est alors obtenu par composition :
+\[
+\xymatrix{ G \simeq S\times G \ar[r]^-{\varepsilon\times G} &amp; G\times G \ar[r]^-{\mathrm{D}\times G}_-{\mathrm{id}_{G\times G}} &amp; G\times G \ar[r]^-{m} &amp; G }.
+\]</p>
+<p>Si D est invariant à droite, on a \(\mathrm{D}m = m(\mathrm{D} \times \mathrm{G})\), d'où \(\mathrm{D} = \mathrm{D}m(\varepsilon \times \mathrm{G}) =
+m(\mathrm{D} \times \mathrm{G})(\varepsilon \times \mathrm{G}) = \mathrm{D}_0^\mathrm{G}\). En particulier, l'application \(d \mapsto d^\mathrm{G}\) est surjective.</p>
+<p>Réciproquement, soit \(d\) une S-déviation de l'origine. On a alors un carré commutatif
+\[
+\xymatrix{
+G\times G &amp; G \ar[l]_-{d\times G} \\
+G\times S \simeq G \ar[u]^-{G\times\varepsilon} &amp; S \ar[l]^-{d} \ar[u]_-{\varepsilon}
+}
+\]
+d'où il résulte que \(d = m(\mathrm{G} \times \varepsilon)d = m(d\times \mathrm{G})\varepsilon = (d^\mathrm{G})_0\). <em>A fortiori</em>, l'application
+\(d \mapsto d^\mathrm{G}\) est injective.</p>
+<p>Lorsque S varie, le théorème 2.4 implique évidemment que la Translation à droite
+\(\mathscr{U}(\mathrm{G}) \to \mathscr{D}\mathrm{if}_{G/S}\) est un isomorphisme de \(\mathscr{O}_\mathrm{S}\)-Algèbres de \(\mathscr{U}(\mathrm{G})\) sur la sous-Algèbre
+\(\mathscr{D}\mathrm{if}^\mathrm{G}_{G/S} : \mathrm{U} \mapsto \mathrm{Dif}^{G_U}_{G_U/U}\).</p>
+<div class="thm thm-remark remarque" id="VIIA.2.4.1">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">2.4.1</span></div>
+  <div class="thm-body"><p>Considérons le diagramme commutatif
+\[
+\xymatrix{
+G \ar@&lt;0.5ex&gt;[d]^-{p} &amp; G\times G \ar[l]_-{\eta} \ar@&lt;0.5ex&gt;[d]^-{\mathrm{pr}_1} \\
+S \ar@&lt;0.5ex&gt;[u]^-{\varepsilon} &amp; G \ar[l]^-{p} \ar@&lt;0.5ex&gt;[u]^-{\Delta}
+}\ ,
+\]
+où \(\eta\) désigne le morphisme « \((x,y) \mapsto yx^{-1}\) ». Celui-ci induit des morphismes
+\[
+\eta' : \eta^{-1}(\mathscr{O}_G) \longrightarrow \mathscr{O}_{G\times G} \qquad \text{et} \qquad \Delta^{-1}(\eta') : p^{-1}\varepsilon^{-1}(\mathscr{O}_G) \longrightarrow \Delta^{-1}(\mathscr{O}_{G\times G}).
+\]</p>
+<p>Pour tout entier \(n \geqslant 1\), \(\Delta^{-1}(\eta')\) définit par passage au quotient un homomorphisme
+de faisceaux :
+\[
+\eta^n : p^{-1}(p^n_{G/S}) \longrightarrow \mathrm{P}^n_{G/S},
+\]
+où nous avons posé \(p^n_{G/S} = \varepsilon^{-1}(\mathscr{O}_G)/\mathrm{I}_\varepsilon^{n+1}\) (confer 1.3 et 1.4 pour les notations). Comme le
+carré formé par les morphismes \(\eta\), \(p\), \(\mathrm{pr}_1\) et \(p\) est cartésien, \(\eta^n\) induit un
+<em>isomorphisme de \(p^*(p^n_{G/S})\) sur \(\mathrm{P}^m_{G/S}\)</em>.</p>
+<p>Les opérateurs différentiels de G sur S d'ordre \(\leqslant n\) correspondent donc biunivoquement aux morphismes de \(\mathscr{O}_\mathrm{G}\)-Modules \(p^*(p^n_{G/S}) \longrightarrow \mathscr{O}_\mathrm{G}\), c'est-à-dire aux morphismes
+de \(\mathscr{O}_\mathrm{S}\)-Modules
+\[
+p^n_{G/S} \longrightarrow p_*(\mathscr{O}_G).
+\]
+Dans cette bijection, les opérateurs différentiels invariants à droite sont associés aux
+flèches composées
+\[
+\xymatrix{ p^n_{G/S} \ar[r] &amp; \mathscr{O}_S \ar[r]^-{\mathrm{can.}} &amp; p_*(\mathscr{O}_G) }.
+\]
+On retrouve ainsi l'isomorphisme du théorème 2.4.</p></div>
+</div>
+<h3 id="VIIA.2.5">2.5.</h3>
+<p>Soit \(\gamma : \mathrm{G} \to \underline{\mathrm{Aut}}\ \mathrm{G}\) l'homomorphisme de foncteurs en groupes qui associe
+à un S-morphisme \(g : \mathrm{T} \to \mathrm{G}\) la translation <em>à gauche</em> de \(\mathrm{G}_\mathrm{T}\) par \(g\), c'est-à-dire le
+morphisme composé
+\[
+\xymatrix{ G_T \simeq T\times_T G_T \ar[r]^-{g\times G_T} &amp; G_T\times_T G_T \ar[r]^-{m_T} &amp; G_T }.
+\]</p>
+<p>Cet homomorphisme \(\gamma\) définit le diagramme d'ensembles ci-dessous
+\[
+\xymatrix{
+\mathrm{Lie}\,G \ar[r]^-{\mathrm{Lie}\,\gamma} &amp; \mathrm{Lie}(\underline{\mathrm{Aut}}\,G) \ar[d]^-{\beta} \\
+U(G) \ar[r]_-{\delta} &amp; \mathrm{Dif}_{G/S}
+}
+\]
+où l'on désigne par \(\beta\) l'application \(u \mapsto \mathrm{D}_u\) de 1.5, par \(\delta\) la translation à droite définie
+en 2.2. Si \(x\) est un élément de \(\mathrm{Lie}\,\mathrm{G}\), c'est-à-dire un morphisme de \(\mathrm{I}_\mathrm{S}\) dans G tel qu'on
+ait \(xs = \varepsilon_\mathrm{G}\) avec les notations de 1.5, on a le carré commutatif suivant qui détermine
+l'image de \(x\) par \(\mathrm{Lie}\,\gamma\) :
+\[
+\xymatrix{
+I_S\times G \ar[r]^-{(\mathrm{Lie}\,\gamma)(x)} \ar[d]_-{x\times G} &amp; I_S\times G \ar[d]^-{\mathrm{pr}_2} \\
+G\times G \ar[r]_-{m} &amp; G
+}.
+\]</p>
+<p>D'après 1.5, l'image de \((\mathrm{Lie}\,\gamma)(x)\) par \(\beta\) est la déviation composée
+\[
+\xymatrix{ G \simeq S\times G \ar[r]^-{\sigma\times G}_-{\mathrm{Id}} &amp; I_S\times G \ar[r]^-{x\times G} &amp; G\times G \ar[r]^-{m} &amp; G }.
+\]
+D'après 2.2, cette déviation composée n'est autre que \((x\sigma)^\mathrm{G}\). En notant \(\alpha\) l'application
+\(x \mapsto x\sigma\) de \(\mathrm{Lie}\,\mathrm{G}\) dans U(G), on a donc
+\[
+\beta(\mathrm{Lie}\,\gamma) = \delta\alpha.
+\]</p>
+<p>En particulier, \(\alpha\) est un homomorphisme injectif de \(\mathrm{Lie}\,\mathrm{G}\) dans l'algèbre de Lie sous-
+jacente à l'algèbre infinitésimale U(G).</p>
+<nav class="pager"><span><a href="VIIA-1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VIIA-3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIIA-2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIII · 4. Torseurs sous un groupe diagonalisable — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé VIII, 4. Torseurs sous un groupe diagonalisable. Soient S un préschéma, et G = \mathrm{D}_S(M) un groupe diagonalisable sur S. Nous nous proposons de déterminer les G-torseurs (ou G-fibrés principaux homogènes)…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/VIII-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIII-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIII-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIII-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIII · 4. Torseurs sous un groupe diagonalisable — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé VIII, 4. Torseurs sous un groupe diagonalisable. Soient S un préschéma, et G = \mathrm{D}_S(M) un groupe diagonalisable sur S. Nous nous proposons de déterminer les G-torseurs (ou G-fibrés principaux homogènes)…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/VIII-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIII · 4. Torseurs sous un groupe diagonalisable — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/VIII-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé VIII</nav>
+<main>
+<h2 id="VIII.4">4. Torseurs sous un groupe diagonalisable</h2>
+<p>Soient S un préschéma, et \(G = \mathrm{D}_S(M)\) un groupe diagonalisable sur S. Nous nous
+proposons de déterminer les G-torseurs (ou G-fibrés principaux homogènes) sur S, au
+sens de la « topologie fidèlement plate quasi-compacte », cf. Exp. IV, 5.1. Rappelons
+qu'un préschéma P sur S, à groupe d'opérateurs G, est dit <em>un torseur ou principal
+homogène</em> si tout point de S admet un voisinage ouvert U et un morphisme fidèlement
+plat et quasi-compact \(S' \to U\), tel que \(P' = P \times_S S'\) soit un fibré à opérateurs iso-
+morphe à \(G' = G \times_S S'\) (opérant sur lui-même par translations à droite). Comme G
+est affine sur S, il en résulte par SGA 1, VIII 5.6 que P <em>est nécessairement affine sur</em>
+S. Notons aussi que puisque G est lui-même fidèlement plat et quasi-compact sur S,
+alors P est principal homogène sous G si et seulement si il est « formellement principal
+homogène », et s'il est de plus fidèlement plat et quasi-compact sur S (cf. IV, 5.1.6).</p>
+<p>Rappelons d'autre part (Exp. I, 4.7.3) que la donnée d'un S-préschéma P <em>affine
+sur</em> S à groupe d'opérateurs \(G = \mathrm{D}_S(M)\) revient à la donnée d'une algèbre quasi-
+cohérente commutative <em>graduée de type M</em> sur S, i.e. d'une algèbre quasi-cohérente
+\(\mathscr{A}\) sur S, munie d'une décomposition en somme directe (en tant que module) :
+\[
+\mathscr{A} = \coprod_{m \in M} \mathscr{A}_m,
+\]
+avec
+\[
+\mathscr{A}_m \cdot \mathscr{A}_{m'} \subseteq \mathscr{A}_{m+m'} \qquad \text{pour} \quad m, m' \in M.
+\]
+Ceci posé, la réponse au problème posé plus haut est donnée par la</p>
+<div class="thm thm-plain proposition" id="VIII.4.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body"><p>Pour que le préschéma P à groupe d'opérateurs \(G = \mathrm{D}_S(M)\), défini
+par l'algèbre \(\mathscr{A}\) graduée de type M, soit un fibré principal homogène sous G, il faut
+et il suffit que \(\mathscr{A}\) satisfasse les conditions suivantes :</p>
+<p>a) Pour tout \(m \in M\), \(\mathscr{A}_m\) est un module inversible sur S.</p>
+<p>b) Pour \(m, m' \in M\), l'homomorphisme
+
+\[
+\mathscr{A}_m \otimes_{\mathscr{O}_S} \mathscr{A}_{m'} \longrightarrow \mathscr{A}_{m+m'}
+\]
+induit par la multiplication dans \(\mathscr{A}\), est un isomorphisme.</p></div>
+</div>
+<p>La nécessité des conditions est immédiate par descente, car elles sont vérifiées dans
+le cas où P est le fibré principal homogène trivial, i.e. \(\mathscr{A} = \mathscr{O}_S(M)\). Pour la suffisance,
+on note que a) implique déjà que P est fidèlement plat sur S, il est de toutes façons
+quasi-compact sur S (étant affine sur S), donc il reste à vérifier qu'il est formellement
+principal homogène sous G, i.e. que l'homomorphisme bien connu
+\[
+P \underset{S}{\times} G \longrightarrow P \underset{S}{\times} P
+\]
+est un isomorphisme. Or sur les algèbres affines, cet homomorphisme s'explicite comme
+l'homomorphisme
+\[
+\mathscr{A} \otimes \mathscr{A} \longrightarrow \mathscr{A}(\mathrm{M}) = \mathscr{A} \otimes \mathscr{O}_S(M)
+\]
+qui en bidegré \((m,n)\) (où \(m,n \in M\)) est donné par
+\[
+x_m \otimes y_n \longmapsto x_m y_n \otimes e_n.
+\]
+Du point de vue degrés, cet homomorphisme est compatible avec l'homomorphisme
+\(M \times M \to M \times M\) donné par \((m,n) \longmapsto (m+n, n)\), qui est un isomorphisme.
+Cela montre que b) exprime précisément (indépendamment de a)) que P est formelle-
+ment principal homogène, et établit 4.1.</p>
+<p>Notons aussi qu'on obtient, par descente fidèlement plate :</p>
+<div class="thm thm-plain corollaire" id="VIII.4.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p>Les conditions de 4.1 impliquent que l'homomorphisme
+\[
+\mathscr{O}_S \longrightarrow \mathscr{A}_0
+\]
+est un isomorphisme.</p></div>
+</div>
+<p>Si par exemple \(M = \mathbb{Z}\), alors sous les conditions de 4.1 on voit que \(\mathscr{A}\) est essentiel-
+lement connu quand on connaît \(\mathscr{A}_1 = \mathscr{L}\), savoir
+\[
+\mathscr{A} \simeq \coprod_{n \in \mathbb{Z}} \mathscr{L}^{\otimes n}
+\]
+(isomorphisme d'algèbres graduées). On retrouve ainsi le résultat bien connu :</p>
+<div class="thm thm-plain corollaire" id="VIII.4.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p>Il y a une équivalence entre la catégorie des fibrés principaux homo-
+gènes P sur S de groupe \(\mathbb{G}_{m,S}\), et la catégorie des modules inversibles \(\mathscr{L}\) sur S (en
+prenant comme morphismes pour définir l'une et l'autre catégorie, les isomorphismes
+pour les structures entrant en jeu). On obtient deux foncteurs quasi-inverses l'un de
+l'autre en associant à tout P le composant de degré 1 de son algèbre affine \(\mathbb{Z}\)-graduée,
+et en associant à tout \(\mathscr{L}\) le spectre de l'algèbre \(\mathbb{Z}\)-graduée \(\coprod_{n \in \mathbb{Z}} \mathscr{L}^{\otimes n}\).</p></div>
+</div>
+<p>En particulier :</p>
+<div class="thm thm-plain corollaire" id="VIII.4.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>Le groupe des classes de fibrés principaux homogènes sur S de
+groupe \(\mathbb{G}_{m,S}\), est isomorphe au groupe \(\mathrm{Pic}(S)\) des classes de modules inversibles sur
+S, i.e. à \(\mathrm{H}^1(S, \mathscr{O}_S^{\times})\).</p></div>
+</div>
+<p>Compte tenu que \(\mathbb{G}_{m,S}\) est le schéma des automorphismes du module \(\mathscr{O}_S\), on voit
+que 4.4 est équivalent à l'énoncé suivant, qui est une des variantes du « théorème 90 »
+de Hilbert.</p>
+<div class="thm thm-plain corollaire" id="VIII.4.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body"><p>Tout fibré principal homogène sur S de groupe \(\mathbb{G}_m\) est localement
+trivial (au sens de la topologie de Zariski).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="VIII.4.5.1">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.5.1</span></div>
+  <div class="thm-body"><p>On notera que l'énoncé précédent n'est plus vrai en général pour
+un groupe tel que \(\boldsymbol{\mu}_n\), ou pour une « forme tordue » de \(\mathbb{G}_m\) ; par exemple l'unique
+forme tordue de \(\mathbb{G}_m\) sur le corps \(\mathbb{R}\) des réels donne un groupe de 1-cohomologie égal
+à \(\mathbb{Z}/2\mathbb{Z}\).<sup class="footnote-ref"><a id="VIII-fn14ref" href="#VIII-fn14">14</a></sup></p></div>
+</div>
+<p>Nous aurons besoin au N° suivant du résultat suivant :</p>
+<div class="thm thm-plain proposition" id="VIII.4.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body"><p>Sous les conditions de 4.1, les conditions a) et b) sont équivalentes
+aux conditions suivantes :</p>
+<p>a′) \(\mathscr{O}_S \to \mathscr{A}_0\) est un isomorphisme.</p>
+<p>b′) Pour tout m dans M (il suffit : dans un système de générateurs de M), on a :
+\[
+\mathscr{A}_m \cdot \mathscr{A}_{-m} = \mathscr{A}_0.
+\]</p></div>
+</div>
+<p>La nécessité étant évidente, compte tenu de 4.2<sup class="footnote-ref"><a id="VIII-fn15ref" href="#VIII-fn15">15</a></sup>, on va se ramener à prouver le</p>
+<div class="thm thm-plain corollaire" id="VIII.4.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>Soit \(A = \coprod_{n \in \mathbb{Z}} A_n\) un anneau \(\mathbb{Z}\)-gradué, tel que
+\[
+A_1 \cdot A_{-1} = A_0.
+\]
+Alors les \(A_n\) sont des \(A_0\)-modules inversibles, et pour \(n, n' \in \mathbb{Z}\), l'homomorphisme
+\[
+A_n \otimes_{A_0} A_{n'} \longrightarrow A_{n+n'}
+\]
+induit par la multiplication dans A, est un isomorphisme.</p></div>
+</div>
+<p>Par hypothèse, il existe des \(f_i \in A_1\), \(g_i \in A_{-1}\), tels que</p>
+<p>(*)   \(\displaystyle\sum_i f_i g_i = 1.\)</p>
+<p>Comme la conclusion à établir est locale sur \(\mathrm{Spec}(A_0)\),<sup class="footnote-ref"><a id="VIII-fn16ref" href="#VIII-fn16">16</a></sup> et comme, d'après (*),
+\(\mathrm{Spec}(A_0)\) est recouvert par les ouverts affines \(D(f_i g_i)\), on est ramené au cas où il existe
+un élément \(f \in A_1\), <em>inversible</em> dans A. Alors pour tout \(n \in \mathbb{Z}\), \(f^n\) est un élément de
+\(A_n\) inversible dans A, donc définit un isomorphisme \(h \mapsto f^n h\) de \(A_0\) sur \(A_n\). De plus,
+ceci montre que l'on obtient un isomorphisme \(A_0[t,t^{-1}] \to A\) de \(A_0\)-algèbres graduées
+en envoyant t dans f, ce qui achève la démonstration de 4.7.</p>
+<p>Alors, sous les conditions de 4.6, 4.7 implique déjà que les \(\mathscr{A}_m\) (\(m \in M\)) sont
+inversibles. Pour prouver la condition 4.1 b), on peut donc supposer que \(\mathscr{A}_m\) et \(\mathscr{A}_{m'}\)
+ont des bases \(f_m\) et \(f_{m'}\), ayant des inverses \(f_m^{-1} \in \Gamma(\mathscr{A}_{-m})\) et \(f_{m'}^{-1} \in \Gamma(\mathscr{A}_{-m'})\). Alors
+le produit par \(f_m^{-1} f_{m'}^{-1} \in \Gamma(\mathscr{A}_{-m-m'})\) définit un homomorphisme \(\mathscr{A}_{m+m'} \to \mathscr{A}_0 \simeq \mathscr{O}_S\),
+transformant l'image de \(f_m \otimes f_{m'}\) en la section 1 de \(\mathscr{O}_S\). Dans le diagramme
+\[
+\xymatrix{
+\mathscr{A}_m \otimes \mathscr{A}_{m'} \ar[rr]^-{u} \ar[drr]_-{w} &amp; &amp; \mathscr{A}_{m+m'} \ar[d]^-{v} \\
+&amp; &amp; \mathscr{A}_0 \simeq \mathscr{O}_S
+}
+\]
+w et v sont donc des épimorphismes de faisceaux inversibles, donc des isomorphismes,
+donc u est un isomorphisme. C.Q.F.D.</p>
+<section id="footnotes"><ol><li id="VIII-fn14"><p>N.D.E. : On a ajouté ce qui suit. </p> <a class="backref" href="#VIII-fn14ref">↩</a></li><li id="VIII-fn15"><p>N.D.E. : On a corrigé 4.1 en 4.2. </p> <a class="backref" href="#VIII-fn15ref">↩</a></li><li id="VIII-fn16"><p>N.D.E. : On a détaillé le passage qui suit. </p> <a class="backref" href="#VIII-fn16ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VIII-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VIII-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIII-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

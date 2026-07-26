@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 5. Le théorème d&#x27;orthogonalité dans le cas \ell=p (cas semi-stable). Dualité des schémas abéliens B_o et B&#x27;_o. Caractérisation de la partie fixe. Critères de bonne réduction, de bonne réduction essentielle et semi-stable. — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé IX, 5. Le théorème d&#x27;orthogonalité dans le cas \ell=p (cas semi-stable). Dualité des schémas abéliens B_o et B&#x27;_o. Caractérisation de la partie fixe. Critères de bonne réduction, de…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/9-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/9-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/9-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/9-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 5. Le théorème d&#x27;orthogonalité dans le cas \ell=p (cas semi-stable). Dualité des schémas abéliens B_o et B&#x27;_o. Caractérisation de la partie fixe. Critères de bonne réduction, de bonne réduction essentielle et semi-stable. — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé IX, 5. Le théorème d&#x27;orthogonalité dans le cas \ell=p (cas semi-stable). Dualité des schémas abéliens B_o et B&#x27;_o. Caractérisation de la partie fixe. Critères de bonne réduction, de…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/9-5.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 5. Le théorème d'orthogonalité dans le cas \\ell=p (cas semi-stable). Dualité des schémas abéliens B_o et B'_o. Caractérisation de la partie fixe. Critères de bonne réduction, de bonne réduction essentielle et semi-stable. — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/9-5.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck (avec un appendice par M. Raynaud)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé IX</nav>
+<main>
+<h2 id="9.5">5. Le théorème d'orthogonalité dans le cas \(\ell=p\) (cas semi-stable). Dualité
+des schémas abéliens \(B_o\) et \(B'_o\). Caractérisation de la partie fixe. Critères
+de bonne réduction, de bonne réduction essentielle et semi-stable.</h2>
+<p id="9.5.1"><b>5.1.</b> Plaçons nous dans le cas 2.2.3 où \(S\) est hensélien et \(A^o\) est
+\(\ell\)-divisible, de sorte que la <u>partie fixe</u></p>
+<p>
+\[T_\ell(A^o)^f\xhookrightarrow{\ \ } T_\ell(A)\]
+</p>
+<p>est définie comme le pro-\(\ell\)-groupe de Barsotti-Tate formé des \(({}_{\ell^\nu}A^o)^f\).
+Nous allons maintenant donner une définition de la partie torique (2.3.2)
+de \(T_\ell(A^o)\), indépendante de l'hypothèse \(\ell\ne p\) faite dans 2.3, mais
+supposant en revanche \(S\) <u>complet</u> (*). Pour ceci, introduisons pour tout
+entier \(n\geq0\) le schéma artinien local</p>
+<p>
+\[(5.1.1)\qquad S_n=\operatorname{Spec}(V/\mathfrak m^{n+1}),\]
+</p>
+<p>\(n\).ième voisinage infinitésimal de \(s\) dans \(S\), et pour tout \(S\)-schéma \(X\) soit
+\(X_n=X\times_S S_n\). Comme \((A^o)_n=(A_n)^o\) est lisse sur \(S_n\), il est connu
+(SGA 3 IX 3.6 bis) que \(T_o\) est la fibre spéciale d'un unique sous-tore</p>
+<p>
+\[(5.1.2)\qquad T_n\subset A_n^o.\]
+</p>
+<p>D'après l'unicité des \(T_n\), ceux-ci se déduisent les uns des autres par
+les changements de base \(S_{n'}\longrightarrow S_n\). En d'autres termes, il définissent
+un <u>sous-tore formel</u> \(\widehat T\) du groupe \(\widehat A^o\) (dans la catégorie des schémas formels
+sur \(S\)) complété formel de \(A^o\) le long de la fibre spéciale :</p>
+<p>
+\[(5.1.3)\qquad \widehat T\subset\widehat A^o.\]
+
+</p>
+<p>Comme le foncteur \(X\longmapsto\widehat X\) (complétion formelle le long de la fibre
+spéciale) induit une équivalence entre la catégorie des schémas finis
+sur \(S\), et celle des schémas formels finis sur \(S\) (EGA III 4.8), nous
+allons identifier simplement un schéma fini sur \(S\) avec le schéma formel
+correspondant. Avec cette identification, la définition des "parties
+fixes" nous donne aussitôt pour tout \(\nu\geq0\) :</p>
+<p>
+\[(5.1.4)\qquad ({}_{\ell^\nu}A^o)^f={}_{\ell^\nu}(\widehat A^o),\]
+</p>
+<p>ce qu'on peut écrire aussi comme une identité de systèmes projectifs</p>
+<p>
+\[(5.1.5)\qquad T_\ell(A^o)^f=T_\ell(\widehat A^o).\]
+</p>
+<p>On obtient donc un sous-pro-groupe de Barsotti-Tate de la partie fixe de
+\(T_\ell(A^o)\) en prenant \(T_\ell(\widehat T)\subset T_\ell(\widehat A^o)\). On définira alors la <u>partie torique</u>
+de \(T_\ell(A^o)\) comme</p>
+<p>
+\[(5.1.6)\qquad T_\ell(A^o)^t\mathrel{\mathop=\limits^{\mathrm{dfn}}}T_\ell(\widehat T)
+\subset T_\ell(\widehat A^o)=T_\ell(A^o)^f.\]
+</p>
+<p>Donc par définition, on aura</p>
+<p>
+\[(5.1.7)\qquad T_\ell(A^o)^t=({}_{\ell^\nu}\widehat T)_{\nu\geq0},\]
+</p>
+<p>le \(S\)-groupe fini et plat \({}_{\ell^\nu}\widehat T\) étant lui-même décrit comme la limite
+inductive des \(S_n\)-groupes finis et plats</p>
+<p>
+\[(5.1.8)\qquad {}_{\ell^\nu}(T_n),\quad n\text{ variable},\]
+</p>
+<p>i.e. son algèbre affine est décrite comme la limite projective des algèbres
+affines des groupes (5.1.8). Bien entendu, on aura</p>
+<p>
+\[(5.1.9)\qquad (T_\ell(A^o)^t)_n=T_\ell(T_n),\]
+</p>
+<p>ce qui, pour \(n=0\), n'est autre que la formule (2.3.3) par laquelle on
+avait caractérisé la partie torique (comme groupe pro-fini-étale) dans
+le cas \(\ell\ne p\). Ceci montre que la définition (5.1.6) est compatible avec
+celle donnée dans 2.3 lorsque \(\ell\ne p\).</p>
+<p>Passant aux fibres génériques, les parties fixe et torique
+de \(T_\ell(A^o)\) nous définissent des parties fixes et toriques dans \(T_\ell(A_K)\) :</p>
+<p>
+\[(5.1.10)\qquad T_\ell(A_K)^t\subset T_\ell(A_K)^f\subset T_\ell(A_K).\]
+</p>
+<p>Ce sont des inclusions de pro-\(\ell\)-groupes de Barsotti-Tate. Considérons
+la filtration analogue, correspondante au schéma abélien dual \(A'_K\) :</p>
+<p>
+\[(5.1.11)\qquad T_\ell(A'_K)^t\subset T_\ell(A'_K)^f\subset T_\ell(A'_K).\]
+</p>
+<p>On a alors le résultat suivant, qui généralise 2.4 (du moins dans le
+cas \(S\) complet, auquel on pourrait facilement se réduire dans 2.4) :</p>
+<div class="thm theorem" id="9.5.2"><div class="thm-head"><u>Théorème 5.2.</u> <u>Supposons que \(S\) soit un trait complet, et soient \(A_K\) un schéma
+abélien sur \(K\), \(A'_K\) le schéma abélien dual, \(\ell\) un nombre premier tel que
+le modèle de Néron connexe \(A^o\) soit \(\ell\)-divisible (cf. 2.2.1), de sorte
+qu'on dispose alors des filtrations (5.1.10) et (5.1.11) des pro-groupes
+\(T_\ell(A_K)\) et \(T_\ell(A'_K)\). Ceci posé, les parties toriques se reconstituent en
+termes des parties fixes par la formule</u></div></div>
+<p>
+\[(5.2.1)\qquad T_\ell(A_K)^t=T_\ell(A_K)^f\cap\bigl(T_\ell(A'_K)^f\bigr)^\perp\]
+</p>
+<div class="thm theorem"><div class="thm-head"><u>et la formule analogue obtenue en échangeant les rôles de \(A_K\) et de \(A'_K\),
+où le signe \(\perp\) désigne l'orthogonal par rapport à l'accouplement
+canonique (1.0.2).</u></div></div>
+<p><u>Enfin, lorsque \(A_K\) est à réduction semi-stable sur \(S\) (ce qui
+résulte des autres hypothèses dans le cas \(\ell=p\)), alors on a même la formule</u></p>
+<p>
+\[(5.2.2)\qquad T_\ell(A_K)^t=\bigl(T_\ell(A'_K)^f\bigr)^\perp.\]
+
+</p>
+<p id="9.5.2.3"><b>5.2.3.</b> La signification de la formule (5.2.1) étant bien claire si \(\ell\)
+est premier à la caractéristique de \(K\) (où elle peut s'interpréter en
+passant aux \(\mathbb Z_\ell\)-modules ordinaires, à action de \(\pi=\operatorname{Gal}(\overline K/K)\), formés
+des \(\overline K\)-points des pro-groupes en jeu, comme dans 2.4), explicitons-là
+dans le cas général, en utilisant la notion de dual</p>
+<p>
+\[(5.2.3.1)\qquad D(G)=\operatorname{Hom}(G,T_\ell(\mathbb G_m))\]
+</p>
+<p>d'un pro-\(\ell\)-groupe de Barsotti-Tate \(G=(G(\nu))\), qui par définition est
+le système projectif des duals de Cartier \(D(G(\nu))\) (SGA 3 VII 3.3.1 et
+VIII 1), où les morphismes de transition se définissent de façon évidente
+(par transposition à partir des morphismes d'<u>inclusion</u> entre les \(G(\nu)\),
+par exemple). La théorie de dualité des variétés abéliennes nous apprend
+que l'accouplement mentionné dans 5.2 définit en fait un <u>isomorphisme</u></p>
+<p>
+\[(5.2.3.2)\qquad T_\ell(A'_K)\xrightarrow{\sim}D(T_\ell(A_K)),\]
+</p>
+<p>d'où par composition un morphisme</p>
+<p>
+\[(5.2.3.3)\qquad T_\ell(A_K)^f\longrightarrow D(T_\ell(A'_K)^f),\]
+</p>
+<p>et la formule (5.2.1) affirme que le noyau de l'homomorphisme précédent
+(qui à priori est un sous-pro-groupe du premier terme) n'est autre que
+la partie torique \(T_\ell(A_K)^t\). On notera qu'<u>il s'agit d'un isomorphisme de
+pro-objets, et non de systèmes projectifs</u> : nous n'affirmons pas (et il
+serait faux en général) que pour tout entier \(\nu\), \(T_\ell(A_K)^t(\nu)\) soit égal
+au noyau de \(T_\ell(A_K)^f(\nu)\longrightarrow D(T_\ell(A'_K)^f)(\nu)\) ; ce dernier pourra être plus
+grand à priori. (Nous verrons cependant plus bas qu'il ne l'est pas si
+\(A_K\) a réduction semi-stable, ce qui est le cas en particulier, d'après
+les hypothèses faites dans 5.2, lorsque \(\ell=p\)).</p>
+<p id="9.5.2.4"><b>5.2.4.</b> La démonstration de (5.2.1) ne fait que répéter, pratiquement sans
+changement, celle de 2.4. On note que l'accouplement induit</p>
+<p>
+\[(5.2.4.1)\qquad T_\ell(A_K)^f\times T_\ell(A'_K)^f\longrightarrow T_\ell(\mathbb G_{mK})\]
+</p>
+<p>donnant naissance à (5.2.3.3) est induit par un accouplement</p>
+<p>
+\[(5.2.4.2)\qquad T_\ell(A^o)^f\times T_\ell(A'^o)^f\longrightarrow T_\ell(\mathbb G_{mS})\]
+</p>
+<p>de pro-groupes de Barsotti-Tate sur \(S\), lui-même induit par l'accouplement
+de pro-groupes</p>
+<p>
+\[(5.2.4.3)\qquad T_\ell(A^o)\times T_\ell(A'^o)\longrightarrow T_\ell(\mathbb G_{mS})\]
+</p>
+<p>déduite de la biextension \(W\) de \((A^o,A'^o)\) par \(\mathbb G_{mS}\). Par suite, l'accouplement</p>
+<p>
+\[(5.2.4.4)\qquad T_\ell(A_o^o)\times T_\ell(A_o'^o)\longrightarrow T_\ell(\mathbb G_{mk})\]
+</p>
+<p>déduit de (5.2.4.2) par passage aux fibres spéciales, n'est autre que
+celui déduit de la biextension \(W_o\) de \((A_o^o,A_o'^o)\) par \(\mathbb G_{mk}\). En vertu de
+VIII 4.11 et de 1.5, l'annulateur gauche de l'accouplement (5.2.4.4)
+est donc égal à \(T_\ell(T_o)\), qui n'est autre que la fibre spéciale de la
+partie torique \(T_\ell(A^o)^t\). On conclut donc, en revenant à la définition
+des annulateurs gauches explicitée dans 5.2.3, à l'aide du</p>
+<div class="thm lemma" id="9.5.2.5"><div class="thm-head"><u>Lemme 5.2.5.</u> <u>Soit \(u:G\longrightarrow H\) un homomorphisme de pro-\(\ell\)-groupes de
+Barsotti-Tate sur \(S\). Si \(u_o:G_o\longrightarrow H_o\) est nul, alors \(u\) est nul. Si
+\(u_o:G_o\longrightarrow H_o\) est une isogénie (resp. un isomorphisme), \(u\) est une
+isogénie (resp. un isomorphisme).</u></div></div>
+<p>Nous appliquerons en effet la première assertion de 5.2.5 au
+morphisme composé</p>
+<p>
+\[T_\ell(\widehat A^o)^t\longrightarrow T_\ell(\widehat A^o)^f\longrightarrow D(T_\ell(\widehat {A'^o})^f),\]
+</p>
+<p>où le deuxième morphisme est celui déduit de l'accouplement (5.2.4.2) ;
+on trouve que ce composé est nul, donc que l'accouplement envisagé
+s'annule sur la partie torique à gauche. Par symétrie, il s'annule donc
+sur la partie torique à droite, donc il provient d'un accouplement sur
+les quotients, ou «morceaux abéliens»</p>
+<p>
+\[T_\ell(\widehat A^o)^{ab}\times T_\ell(\widehat {A'^o})^{ab}\longrightarrow T_\ell(\mathbb G_m),\]
+</p>
+<p>lesquels quotients sont encore des pro-groupes de Barsotti-Tate, comme
+on vérifie aisément. Il reste à prouver que le morphisme correspondant
+à cet accouplement</p>
+<p>
+\[T_\ell(\widehat A^o)^{ab}\longrightarrow D(T_\ell(\widehat {A'^o})^{ab})\]
+</p>
+<p>est une isogénie, ce qui résulte encore de 5.2.5.</p>
+<p>Nous laisserons au lecteur la démonstration (facile) de 5.2.5,
+qui est un résultat valable sur toute base noethérienne connexe. Nous
+trouverons d'ailleurs plus bas (7.4.7), par une analyse un peu plus
+précise des biextensions \(W_n\) des \((A_n^o,A_n'^o)\), une démonstration directe
+assez évidente des deux cas particuliers où nous avons eu à utiliser 5.2.5.</p>
+<p id="9.5.2.6"><b>5.2.6.</b> Supposons maintenant que \(A_K\) ait une réduction semi-stable sur \(S\),
+de sorte que nous pouvons prendre pour \(\ell\) n'importe quel nombre premier
+(distinct ou non de \(p\)). D'ailleurs, en vertu du critère galoisien de
+réduction semi-stable 3.5, on a pour \(\ell\ne p\)</p>
+<p>
+\[(5.2.7)\qquad (T_\ell(A'_K)^f)^\perp\;(=T_\ell(A_K)^t)\subset T_\ell(A_K)^f.\]
+</p>
+<p>Il reste à prouver, pour terminer la preuve de 5.2, que cette inclusion
+est valable sans restriction sur \(\ell\).</p>
+<p>En effet, le membre de gauche est canoniquement isomorphe à
+\(D(T_\ell(A'_K)/T_\ell(A'_K)^f)\), et est donc de «rang» (ou «hauteur») égal à
+\(2n-2\alpha-\mu=\mu\) (notations de (2.1.9), où par hypothèse \(\lambda=0\)), qui
+est aussi celui de \(T_\ell(A_K)^t\). Comme l'inclusion</p>
+<p>
+\[(*)\qquad T_\ell(A_K)^t\subset T_\ell(A_K)\]
+</p>
+<p>est <u>stricte</u>, dans le sens qu'elle induit déjà un monomorphisme pour tous
+les termes du systèmes projectifs envisagés, il s'ensuit aisément que
+le premier membre de (*) est maximal parmi les sous-pro-groupes de
+Barsotti-Tate de \(T_\ell(A_K)\) ayant même rang que lui, de sorte qu'on a bien
+l'égalité de (5.2.7), qui équivaut à l'inclusion entre les termes extrêmes
+de 5.2.7 par le théorème d'orthogonalité.</p>
+<p id="9.5.3"><b>5.3.</b> Utilisant la correspondance par orthogonalité entre sous-pro-groupes
+de Barsotti-Tate stricts (au sens précisé plus haut) des pro-groupes duals
+\(T_\ell(A_K)\) et \(T_\ell(A'_K)\), on déduit formellement de (5.2.2) que l'accouplement
+(1.0.2) entre ces pro-groupes induit un accouplement</p>
+<p>
+\[(5.3.2)\qquad T_\ell(A_K)^{ab}\times T_\ell(A'_K)^{ab}\longrightarrow T_\ell(\mathbb G_{mK})\]
+</p>
+<p>qui est une <u>dualité parfaite</u>, i.e. identifiant chacun des deux facteurs
+du premier membre au dual de l'autre (au sens de 5.2.2). (NB les exposants
+ab désignent les «parties abéliennes», quotient de la partie fixe par
+la partie torique). Il est clair d'autre part que (5.3.2) est induit
+par l'accouplement</p>
+<p>
+\[(5.3.3)\qquad T_\ell(A^o)^{ab}\times T_\ell(A'^o)^{ab}\longrightarrow T_\ell(\mathbb G_{mS})\]
+</p>
+<p>déduit par passages aux quotients de l'accouplement (5.2.4.2). Celui-ci
+étant une dualité parfaite sur les fibres génériques, i.e. l'homomorphisme
+correspondant</p>
+<p>
+\[(5.3.4)\qquad T_\ell(A^o)^{ab}\longrightarrow D(T_\ell(A'^o)^{ab})\]
+</p>
+<p>étant un isomorphisme sur les fibres génériques, nous avons évidemment
+envie d'en déduire qu'il en est de même sur \(S\) tout entier, ou ce qui
+revient au même, sur les fibres spéciales. Cette déduction est valable,
+trivialement, si \(\ell\ne p\) ; elle est valable également, du moins dans le
+cas d'inégales caractéristiques, si \(\ell=p\), grâce à un théorème profond
+de TATE [33, th.4]. Nous allons cependant pouvoir l'établir directement,
+sans l'aide du théorème de Tate, plus bas (7.4.6).</p>
+<p>Pour préciser la signification géométrique du résultat que nous
+désirons établir, notons que l'accouplement déduit de (5.3.3) par passage
+aux fibres spéciales n'est autre que l'accouplement</p>
+<p>
+\[(5.3.5)\qquad T_\ell(B_o)\times T_\ell(B'_o)\longrightarrow T_\ell(\mathbb G_{mk})\]
+</p>
+<p>déduit de la biextension \(W_o\) de \((A_o^o,A_o'^o)\) par passage au quotient, \(B_o\) et \(B'_o\)
+désignant respectivement les parties abéliennes de \(A_o^o\) et \(A_o'^o\). Comme,
+en vertu de VIII 4.8, la biextension \(W_o\) provient d'une biextension
+\(W_o^{ab}\) de \((B_o,B'_o)\) par \(\mathbb G_{mk}\), déterminée à isomorphisme unique près, l'accouplement
+(5.3.5) peut aussi s'interpréter comme déduit de la correspondance
+divisorielle \(W_o^{ab}\), et l'homomorphisme correspondant</p>
+<p>
+\[(5.3.6)\qquad T_\ell(B_o)\longrightarrow D(T_\ell(B'_o))\xrightarrow{\sim}T_\ell(D(B'_o))\]
+</p>
+<p>(où dans le dernier terme, la lettre \(D\) désigne le schéma abélien dual)
+n'est autre que celui déduit par fonctorialité de \(T_\ell\) de l'homomorphisme</p>
+<p>
+\[(5.3.7)\qquad B_o\longrightarrow D(B'_o)\]
+</p>
+<p>défini par \(W_o^{ab}\). Donc le fait que (5.3.5) soit une dualité parfaite
+signifie aussi, par le dictionnaire bien connu (cf. [5]) que le noyau
+de (5.3.7), qui est un groupe fini sur \(k\) en vertu de 1.5, a une composante
+\(\ell\)-primaire nulle. Dire qu'il en est ainsi pour tout \(\ell\) signifie donc
+que l'isogénie (5.3.7) est un isomorphisme, i.e. que la correspondance
+divisorielle \(W_o^{ab}\) est une dualité parfaite entre \(B_o\) et \(B'_o\). Les considérations
+qui précèdent montrent seulement que le noyau de (5.3.7)
+est un \(p\)-groupe. Énonçons donc le résultat plus complet :</p>
+<div class="thm theorem" id="9.5.4"><div class="thm-head"><u>Théorème 5.4.</u> <u>Soit \(S\) un trait, et \(A_K\) un schéma abélien sur \(S\) ayant une
+réduction semi-stable sur \(S\). Désignons par \(B_o,B'_o\) les parties abéliennes
+des modèles de Néron de \(A_K\), et du schéma abélien dual \(A'_K\), respectivement.
+Alors la correspondance divisorielle canonique \(W_o^{ab}\) sur \((B_o,B'_o)\), déduite
+par VIII 4.8 de la biextension canonique \(W_o\) de \((A_o^o,A_o'^o)\) (fibre spéciale
+de la biextension \(W\) de 1.4), est une dualité parfaite entre \(B_o\) et \(B'_o\).</u></div></div>
+<div class="thm theorem"><div class="thm-head"><u>i.e. définit un isomorphisme de chacun de ces schémas abéliens avec
+le dual de l'autre.</u></div></div>
+<p>La démonstration de 5.4 dans le cas général va être donnée au
+n° 7, comme conséquence d'une construction fort naturelle et importante
+due à RAYNAUD. Notons seulement ici que pour prouver 5.4, on peut
+supposer \(S\) complet, compte tenu de 3.3.</p>
+<p id="9.5.5"><b>5.5.</b> Pour exprimer commodément les facteurs extrêmes dans les filtrations
+(5.1.10) et (5.1.11), dans le cas de la réduction semi-stable, introduisons
+les schémas en groupes constants tordus sur \(S\)</p>
+<p>
+\[(5.5.1)\qquad \underline{M}'_o=D(T_o),\qquad \underline{M}_o=D(T'_o),\]
+</p>
+<p>duals des tores maximaux \(T_o,T'_o\) des fibres spéciales de \(A,A'\) (SGA 3 X 5.7).
+Comme \(S\) est local complet, ces schémas en groupes peuvent être considérés
+comme les fibres spéciales de schémas constants tordus</p>
+<p>
+\[(5.5.2)\qquad \underline{M}',\ \underline{M}\text{ sur }S\ ;\]
+</p>
+<p>ainsi, si le tore \(T_o\) est déployé (par exemple si \(k\) est séparablement
+clos) i.e. si \(\underline{M}'_o\) est le groupe constant défini par le groupe ordinaire</p>
+<p>
+\[(5.5.3)\qquad M'=\operatorname{Hom}_{k\text{-gr}}(T_o,\mathbb G_{mk}),\]
+</p>
+<p>alors \(\underline{M}'\) est le groupe constant défini par \(M'\) :</p>
+<p>
+\[\underline{M}'=M'_S.\]
+</p>
+<p>On peut d'ailleurs noter que, puisque \(T_o\) et \(T'_o\) sont isogènes (2.2.6),
+\(T'_o\) est déployé si \(T_o\) l'est, de sorte qu'il y a lieu d'introduire également
+dans ce cas</p>
+<p>
+\[(5.5.4)\qquad M=\operatorname{Hom}_{k\text{-gr}}(T'_o,\mathbb G_{mk}),\]
+</p>
+<p>et on aura alors</p>
+<p>
+\[\underline{M}=M_S.\]
+</p>
+<p>Ceci posé, on aura évidemment, pour tout entier \(n\), des isomorphismes</p>
+<p>
+\[(5.5.5)\qquad \underline{M}'_n\xrightarrow{\sim}D(T_n),\qquad
+\underline{M}_n\xrightarrow{\sim}D(T'_n),\]
+</p>
+<p>où \(T'_n\) est défini en termes de \(A'\) comme \(T_n\) en termes de \(A\) (5.1.2),
+d'où on déduit des isomorphismes canoniques (où on pose
+\(\mathbb Z_\ell(1)=T_\ell(\mathbb G_{mS})\)) :</p>
+<p>
+\[(5.5.6)\qquad T_\ell(T_n)\xrightarrow{\sim}\underline{M}'_n\otimes_{\mathbb Z}\mathbb Z_\ell(1),\qquad
+T_\ell(T'_n)\xrightarrow{\sim}\underline{M}_n\otimes_{\mathbb Z}\mathbb Z_\ell(1),\]
+</p>
+<p>et par passage à la limite sur \(n\) des isomorphismes canoniques :</p>
+<p>
+\[(5.5.7)\qquad \left\{\begin{aligned}
+T_\ell(A^o)^t=T_\ell(\widehat T)&amp;\xrightarrow{\sim}\underline{M}'\otimes\mathbb Z_\ell(1),\\
+T_\ell(A'^o)^t=T_\ell(\widehat T')&amp;\xrightarrow{\sim}\underline{M}\otimes\mathbb Z_\ell(1).
+\end{aligned}\right.\]
+
+</p>
+<p>Dans le cas de la réduction semi-stable, on en conclut par dualité, en
+utilisant le théorème d'orthogonalité 5.2 et la relation (5.2.2), des
+isomorphismes canoniques :</p>
+<p>
+\[(5.5.8)\qquad \left\{\begin{aligned}
+T_\ell(A_K)/T_\ell(A_K)^f&amp;\xrightarrow{\sim}\underline{M}_K\otimes_{\mathbb Z}\mathbb Z_\ell,\\
+T_\ell(A'_K)/T_\ell(A'_K)^f&amp;\xrightarrow{\sim}\underline{M}'_K\otimes_{\mathbb Z}\mathbb Z_\ell.
+\end{aligned}\right.\]
+</p>
+<p>On trouve de même, grâce à la même formule (5.2.2), des isomorphismes
+canoniques :</p>
+<p>
+\[(5.5.9)\qquad \left\{\begin{aligned}
+T_\ell(A_K)/T_\ell(A_K)^t&amp;\xrightarrow{\sim}D(T_\ell(A'_K)^f),\\
+T_\ell(A'_K)/T_\ell(A'_K)^t&amp;\xrightarrow{\sim}D(T_\ell(A_K)^f),
+\end{aligned}\right.\]
+</p>
+<p>où on se rappellera que les groupes \(T_\ell(A_K)^f\) et \(T_\ell(A'_K)^f\) qui figurent au
+second membre sont les restrictions à \(\eta\) de pro-\(\ell\)-groupes de Barsotti-Tate
+définis sur \(S\), \(T_\ell(A^o)^f\) et \(T_\ell(A'^o)^f\) respectivement ; la lettre \(D\) désigne
+ici les duals au sens des pro-groupes de Barsotti-Tate, savoir
+\(\operatorname{Hom}(-,\mathbb Z_\ell(1))\). Ainsi :</p>
+<div class="thm proposition" id="9.5.6"><div class="thm-head"><u>Proposition 5.6.</u> <u>Supposons \(S\) complet et que \(A_K\) ait réduction semi-stable
+sur \(S\). Alors pour tout nombre premier \(\ell\) (qui peut être égal à la caractéristique
+résiduelle de \(S\)), le pro-\(\ell\)-groupe de Barsotti-Tate \(T_\ell(A_K)^t\)
+est la fibre générique d'un pro-groupe de Barsotti-Tate sur \(S\), "de type
+torique", donné par (5.5.7), tandis que \(T_\ell(A_K)/T_\ell(A_K)^f\) est la fibre générique
+d'un pro-groupe de Barsotti-Tate sur \(S\) de type pro-étale, donné par
+(5.5.8). Enfin les groupes \(T_\ell(A_K)^f\) et \(T_\ell(A_K)/T_\ell(A_K)^t\) sont les fibres
+génériques de pro-groupes de Barsotti-Tate définis sur \(S\), égaux respectivement
+à \(T_\ell(A^o)^f\) et à \(D(T_\ell(A'^o)^f)=\operatorname{Hom}(T_\ell(A'^o)^f,\mathbb Z_\ell(1))\).</u></div></div>
+<p id="9.5.6.1"><b>5.6.1.</b> On notera qu'il revient au même pour le revêtement étale \(S'\)
+de déployer \(T_\ell(A_K)^t\) ou de déployer \(T_\ell(A_K)/T_\ell(A_K)^f\), car cela signifie
+respectivement que \(S'\) déploie les groupes constants tordus \(\underline M\) et \(\underline M'\), or
+ceux-ci sont isogènes, puisque \(T_o\) et \(T'_o\) le sont. On voit en même temps
+qu'il existe une plus petite extension étale \(S'\) de \(S\) qui fait l'affaire.</p>
+<p>Signalons aussi la conséquence facile suivante des définitions
+de 2.2.3 :</p>
+<div class="thm proposition" id="9.5.7"><div class="thm-head"><u>Proposition 5.7.</u> <u>Supposons \(A^o\) \(\ell\)-divisible, \(S\) hensélien, soit \(F_K\) un
+faisceau \(\ell\)-adique constructible sur \(K\) qui soit "non ramifié" i.e. qui
+se prolonge en un faisceau \(\ell\)-adique constant tordu \(F\) sur \(S\), et soit
+\(u:F_K\longrightarrow T_\ell(A_K)\) un homomorphisme de pro-groupes, alors \(u\) se factorise
+en un homomorphisme de \(F\) dans \(T_\ell(A_K)^f\).</u></div></div>
+<p>En effet, on aura</p>
+<p>
+\[(5.7.1)\qquad u=(u(\nu))_{\nu\geq0},\quad\text{avec }u(\nu):F_K(\nu)\longrightarrow T_\ell(A_K)(\nu)={}_{\ell^\nu}A_K.\]
+</p>
+<p>Par la propriété universelle de \(A\), comme \(F(\nu)\) est étale donc lisse sur
+\(S\), le morphisme \(u(\nu)\) provient d'un homomorphisme</p>
+<p>
+\[v(\nu):F(\nu)\longrightarrow{}_{\ell^\nu}A,\]
+</p>
+<p>et par définition de la partie fixe, cet homomorphisme se factorise en</p>
+<p>
+\[v(\nu):F(\nu)\longrightarrow({}_{\ell^\nu}A)^f.\]
+</p>
+<p>Comme l'image du morphisme induit sur les fibres spéciales tombe dans
+la partie infiniment \(\ell\)-divisible de \(A_o\), on conclut que \(v(\nu)\) se factorise
+même par \(({}_{\ell^\nu}A^o)^f\). Par passage à la limite sur \(\nu\), on trouve un homomorphisme</p>
+<p>
+\[v:F\longrightarrow T_\ell(A^o)^f,\]
+</p>
+<p>et le morphisme induit sur les fibres génériques donne évidemment la
+factorisation cherchée.</p>
+<p id="9.5.7.2"><u>Remarques 5.7.2.</u> Lorsque \(\ell\ne p\), il est clair que la propriété 5.7 du
+sous-pro-groupe \(T_\ell(A_K)^f\) de \(T_\ell(A_K)\) caractérise celui-ci de façon unique,
+comme le plus grand sous-faisceau \(\ell\)-adique de \(T_\ell(A_K)\) qui soit "non ramifié".
+Lorsque \(\ell=p\), l'énoncé 5.7 cesse d'être bien raisonnable, et on va donner
+une propriété nettement plus forte que celle énoncée dans 5.7, qui pourra
+alors servir de caractérisation intrinsèque de la partie fixe de \(T_p(A_K)\)
+(en termes de la seule structure de pro-groupe de Barsotti-Tate de
+\(T_p(A_K)\)), — du moins dans le cas d'inégales caractéristiques :</p>
+<div class="thm theorem" id="9.5.8"><div class="thm-head"><u>Théorème 5.8. (M. RAYNAUD).</u> <u>Soit \(A_K\) un schéma abélien à réduction semi-stable
+sur le corps des fonctions \(K\) d'un trait hensélien \(S\). Soit \(\ell\) un
+nombre premier (le cas intéressant étant celui où \(\ell=p\)), et considérons
+le pro-\(\ell\)-groupe de Barsotti-Tate \(X_\eta=T_\ell(A_K)\) et sa "partie fixe" \(X_\eta^f\),
+qui est la fibre générique du pro-\(\ell\)-groupe de Barsotti-Tate \(X^f=T_\ell(A^o)^f\).
+Supposons, si \(\ell=p\), qu'on ait \(\operatorname{car}.K=0\) (de sorte que nous disposons
+sur \(S\) du théorème de TATE [33, th.4]). Soit \(F\) un pro-\(\ell\)-groupe de
+Barsotti-Tate sur \(S\). Alors tout homomorphisme \(F_\eta\longrightarrow X_\eta\) se factorise par \(X_\eta^f\).</u></div></div>
+<p>Passant aux ind-\(\ell\)-groupes associés aux pro-\(\ell\)-groupes de
+Barsotti-Tate envisagés, l'énoncé précédent devient équivalent au suivant,
+grâce au théorème cité de TATE :</p>
+<div class="thm corollary" id="9.5.9"><div class="thm-head"><u>Corollaire 5.9.</u> <u>Si \(F\) est un ind-\(\ell\)-groupe de Barsotti-Tate, alors tout
+homomorphisme \(u_\eta:F_\eta\longrightarrow A_\eta\) se prolonge (de façon unique) en un homomorphisme
+\(u:F\longrightarrow A\).</u></div></div>
+<p>En d'autres termes, la propriété "néronienne" caractéristique
+(1.1.2) du modèle de Néron reste valable pour des homomorphismes de
+ind-schémas en groupes de Barsotti-Tate, sans hypothèse de lissité sur
+celui-ci. (Seul le cas des groupes ind-étales résulterait directement
+de la définition.)</p>
+<p id="9.5.9.1"><u>Remarque 5.9.1.</u> En fait, M. RAYNAUD démontre 5.9 sans supposer \(A_K\)
+à réduction semi-stable, et même pour tout schéma en groupes néronien \(A\)
+sur \(S\) (dont la fibre générique n'a pas besoin d'être un schéma abélien) ;
+bien sûr, il est également inutile dans la formulation 5.9 que \(S\) soit
+hensélien. La démonstration de RAYNAUD de ce cas plus général procède
+par réduction au cas particulier envisagé dans 5.8, en utilisant une
+propriété inédite dans la construction des modèles de Néron. Nous nous
+bornerons ici à donner la démonstration de RAYNAUD de 5.9.</p>
+<p><u>Démonstration de 5.9.</u> On sait [33] que \(F\) est une extension d'un groupe
+de Barsotti-Tate \(F'\) qui est ind-étale par un groupe de Barsotti-Tate \(F''\)
+à fibre spéciale connexe, de sorte que pour tout entier \(n\), on a une
+suite exacte</p>
+<p>
+\[0\longrightarrow F''(n)\longrightarrow F(n)\longrightarrow F'(n)\longrightarrow0,\]
+</p>
+<p>avec \(F'(n)\) connexe et \(F''(n)_o\) purement infinitésimal. L'homomorphisme
+donné \(u_\eta\) se définit par une suite d'homomorphismes</p>
+<p>
+\[u_\eta(n):F(n)_\eta\longrightarrow A_\eta,\]
+</p>
+<p>et tout revient à prolonger séparément ceux-ci en des \(u(n):F(n)\longrightarrow A\).
+Le lemme 5.9.2 ci-dessous nous ramène alors à prouver que l'homomorphisme
+\(u''_\eta:F''_\eta\longrightarrow A_\eta\) induit par \(u_\eta\) se prolonge en
+\(u'':F''\longrightarrow A\). Par suite, <u>on peut supposer \(F\) à fibre spéciale connexe</u>.</p>
+<p>Nous pouvons considérer \(u_\eta\) comme un homomorphisme de \(F_\eta\) dans
+le ind-\(\ell\)-groupe de Barsotti-Tate \(Y_\eta\) associé à \(X_\eta=T_\ell(A_K)\), et considérer
+alors le composé</p>
+<p>
+\[(*)\qquad v_\eta:F_\eta\longrightarrow Y_\eta\longrightarrow Y_\eta/Y_\eta^f.\]
+</p>
+<p>En vertu de 5.6 ce dernier groupe se prolonge en un groupe de Barsotti-Tate
+ind-étale \(Z\) sur \(S\) (savoir \(\underline M\otimes_{\mathbb Z}(\mathbb Q_\ell/\mathbb Z_\ell)\)). En vertu du théorème de TATE
+cité dans 5.8, l'homomorphisme (*) se prolonge alors en un homomorphisme</p>
+<p>
+\[v:F\longrightarrow Z.\]
+</p>
+<p>Comme \(F\) est à fibre spéciale connexe et que \(Z\) est ind-étale, ce morphisme
+est <u>nul</u>. Donc il en est de même de \(v_\eta\), donc \(u_\eta\) se factorise par \(Y_\eta^f\).
+C'est ce qu'il fallait démontrer !</p>
+<p>Reste à prouver le</p>
+<div class="thm lemma" id="9.5.9.2"><div class="thm-head"><u>Lemme 5.9.2.</u> <u>Soient \(S\) un trait, \(A\) un schéma en groupes néronien sur
+\(S\) (1.1.2),</u></div>
+<div class="thm-body"><p>\[1\longrightarrow G'\longrightarrow G\longrightarrow G''\longrightarrow1\]</p>
+<p><u>une extension de schémas en groupes sur \(S\), avec \(G''\) lisse,</u></p>
+\[u:G'\longrightarrow A\]
+<p><u>un homomorphisme de groupes, et</u></p>
+\[v_\eta:G_\eta\longrightarrow A_\eta\]
+<p><u>un homomorphisme de groupes prolongeant \(u_\eta\). Supposons que l'extension
+de \(G''\) par \(A\) image de l'extension \(G\) par \(u\) soit représentable (*), — ce
+qui est le cas par exemple si \(G\to G''\) admet une section localement
+pour la topologie "fidèlement libre" (cf. SGA 3 IV 6.3) et si \(A\)
+est quasi-projectif sur \(S\). Alors il existe un unique morphisme de groupes</u></p>
+\[v:G\longrightarrow A\]
+<p><u>prolongeant \(v_\eta\) et \(u\).</u></p></div></div>
+<p>En effet, la dernière hypothèse faite nous ramène au cas où
+\(G'=A\), \(u=\) identité, et où \(v_\eta:G_\eta\longrightarrow A_\eta\) est donc une projection, qu'on
+se propose de prolonger en une projection \(v:G\longrightarrow A\). Or \(G\) est <u>lisse</u>
+comme extension de deux schémas en groupes lisses, de sorte que la
+conclusion résulte de la définition de la propriété néronienne de \(A\).</p>
+<div class="thm corollary" id="9.5.10"><div class="thm-head"><u>Corollaire 5.10.</u> <u>Soient \(A_K\) un schéma abélien sur le corps des fonctions \(K\)
+d'un trait \(S\), \(\ell\) un nombre premier. Lorsque \(\ell=p\), on suppose \(\operatorname{car}.K=0\),
+pour pouvoir disposer du théorème de TATE déjà invoqué dans 5.8. Pour
+que \(A_K\) ait bonne réduction sur \(S\), il faut et il suffit que le pro-\(\ell\)-groupe
+de Barsotti-Tate \(T_\ell(A_K)\) "ait bonne réduction sur \(S\)", i.e. se prolonge
+en un groupe de Barsotti-Tate sur \(S\).</u></div></div>
+<p style="text-align:center">(C'est le résultat conjecturé dans [8, 4.9].)</p>
+<p>La nécessité étant claire, il reste à prouver la suffisance ;
+notons d'ailleurs que le cas \(\ell\ne p\) a déjà été traité (2.2.9). On peut
+supposer \(S\) hensélien (2.2.9). Supposons d'abord que \(A_K\) ait réduction
+semi-stable sur \(S\). Alors 5.8 appliqué à \(F=X\) nous montre qu'on a
+\[T_\ell(A_K)=T_\ell(A_K)^f,\]
+ce qui signifie aussi que le tore maximal de \(A_o\) est
+nul, i.e. que \(A_o^o\) est un schéma abélien, de sorte que la conclusion
+résulte de (2.2.9 (iii<sup>o</sup>)). Traitons maintenant le cas général. En vertu
+de 2.2.9 on peut supposer évidemment \(S\) strictement local. Soit \(K'\) une
+extension galoisienne finie telle que \(A_{K'}\) ait réduction semi-stable sur
+le normalisé \(S'\) de \(S\) dans \(K'\) (3.6). Si \(A^*\) désigne le modèle de Néron
+correspondant, \(G=\operatorname{Gal}(K'/K)\) opère sur la situation \((A^*,S')\), donc sur
+\(A_o^{*o}\) et d'après ce qu'on a vu dans 4.1, il suffit de prouver que \(G\) opère
+trivialement sur ce dernier, ce qui impliquera en effet que \(A_K\) a réduction
+semi-stable, i.e. qu'on est dans le cas déjà traité. Or soit \(X\) un groupe
+de Barsotti-Tate sur \(S\) qui prolonge \(X_\eta=T_\ell(A_K)\). En vertu du théorème
+d'unicité de TATE déjà invoqué, il existe un (unique) isomorphisme</p>
+<p>
+\[X\times_S S'\xrightarrow{\sim}T_\ell(A^{*o})\]
+</p>
+<p>qui induit l'identité sur les fibres génériques. Par transport de structure,
+cet isomorphisme est compatible avec les opérations de \(G\). Or il
+est clair que \(G\) opère trivialement sur la fibre spéciale de \(X\times_S S'\), donc
+il opère trivialement sur \(T_\ell(A_o^{*o})\), d'où il résulte évidemment qu'il
+opère trivialement sur \(A_o^{*o}\), ce qui achève la démonstration.</p>
+<p id="9.5.11"><u>Remarque 5.11.</u> Une fois le théorème de TATE prouvé sans hypothèse restrictive
+sur \(\operatorname{car}.K\), les résultats précédents 5.8, 5.9, 5.10, ainsi que
+5.13 plus bas, seraient évidemment établis sans une telle restriction.</p>
+<p>Posons une définition, qui pourra être encore utile ailleurs :</p>
+<div class="thm definition" id="9.5.12"><div class="thm-head"><u>Définition 5.12.</u> <u>Soient \(S\) un trait hensélien, \(\ell\) un nombre premier, \(X_\eta\)
+un pro-\(\ell\)-groupe de Barsotti-Tate sur le point générique \(\eta\) de \(S\). On dit
+que \(X\) a bonne réduction sur \(S\) si \(X\) se prolonge en un groupe de Barsotti-Tate
+sur \(S\) (cf. 5.10), qu'il a bonne réduction virtuelle sur \(S\), s'il existe
+une filtration \((\operatorname{Fil}^i(X_\eta))_{i\geq0}\) de \(X\) par des sous-groupes de Barsotti-Tate
+stricts (*) telle que les groupes de Barsotti-Tate
+\(\operatorname{Gr}^i(X_\eta)=\operatorname{Fil}^i(X_\eta)/\operatorname{Fil}^{i+1}(X_\eta)\) aient bonne réduction sur \(S\) ; si on peut
+choisir la filtration de sorte qu'elle soit de longueur \(\leq n\) (i.e. que \(n\)
+au plus parmi les \(\operatorname{Gr}^i\) sont \(\ne0\)), on dit que \(X\) a bonne réduction virtuelle
+d'échelon \(n\) sur \(S\). Enfin on dit que \(X\) a bonne réduction essentielle sur \(S\)
+(resp. bonne réduction virtuelle essentielle, resp. bonne réduction
+virtuelle essentielle d'échelon \(n\)) s'il existe une extension finie \(K'\)
+telle que \(X_{K'}\) ait bonne réduction (resp. bonne réduction virtuelle,
+resp. bonne réduction virtuelle d'échelon \(n\)) sur le normalisé \(S'\) dans \(K'\).</u></div></div>
+<p id="9.5.12.1"><b>5.12.1.</b> Lorsque \(\ell\ne p\), de sorte que la catégorie des pro-\(\ell\)-groupes de
+Barsotti-Tate sur \(\eta\) resp. sur \(S\) s'interprète en termes de représentations
+\(\ell\)-adiques de \(\pi=\pi_1(\eta)\) resp. de \(\pi_o=\pi_1(S)\), on voit aussitôt que les
+six notions introduites s'expriment en termes de la représentation
+naturelle du groupe d'inertie \(I\) sur \(X_\eta(\bar K)\), par la propriété respectivement
+que celle-ci soit triviale, resp. unipotente, resp. unipotente d'échelon
+\(n\), resp. essentiellement triviale, resp. essentiellement unipotente,
+resp. essentiellement unipotente d'échelon \(n\).</p>
+<p id="9.5.12.2"><b>5.12.2.</b> Supposons qu'on prenne \(X_\eta=T_\ell(A_K)\), où \(A_K\) est un schéma abélien
+sur \(K\). On a vu dans 5.6 que si \(A_K\) a réduction semi-stable sur \(S\), alors
+\(X_\eta\) a bonne réduction virtuelle d'échelon 2 (et on verra une réciproque
+dans un instant) ; donc en vertu du théorème de réduction semi-stable
+3.6, \(X_\eta\) <u>a bonne réduction essentielle virtuelle d'échelon 2</u>. Il convient
+de regarder cet énoncé comme donnant la "bonne" formulation du théorème
+de monodromie géométrique III, dans le cas du \(H^1\) d'un schéma propre
+et lisse sur \(K\), <u>sans exclure le cas \(\ell=p\)</u> (dont il n'avait pas été question
+dans loc. cit.). Il conviendrait de reformuler également le théorème</p>
+<p>(ou plutôt, pour l'instant, la conjecture) de monodromie géométrique
+pour les \(H^i\) supérieurs, donné dans III, de façon à tenir compte
+des coefficients "\(p\)-adiques", comme il a été dit dans 0.4.</p>
+<p>Donnons un énoncé récapitulatif des relations entre les propriétés de réduction
+des schémas abéliens sur \(K\), et des groupes de Barsotti-Tate associés :</p>
+<div class="thm proposition" id="9.5.13"><div class="thm-head"><u>Proposition 5.13.</u> <u>Soient \(S\) un trait hensélien, \(A_K\) un schéma abélien sur
+son corps des fractions, \(\ell\) un nombre premier. Lorsque \(\ell=p\), on suppose
+que \(K\) est de car. nulle (cf. 5.11).</u></div>
+<div class="thm-body">
+<p><u>a) Pour que \(A_K\) ait bonne réduction sur \(S\) (2.2.9), il faut et il
+suffit que \(T_\ell(A_K)\) ait bonne réduction sur \(S\) (5.12).</u></p>
+<p><u>b) Pour que \(A_K\) ait bonne réduction essentielle sur \(S\), i.e.
+qu'il existe une extension finie \(K'\) de \(K\) telle que \(A_{K'}\) ait bonne
+réduction sur le normalisé \(S'\) de \(S\) dans \(K'\), il faut et il suffit que
+\(T_\ell(A_K)\) ait bonne réduction essentielle sur \(S\) (5.12). On peut alors
+prendre pour \(K'\) une extension finie séparable de \(K\).</u></p>
+<p><u>c) Les conditions suivantes sont équivalentes :</u></p>
+<p style="margin-left:3em">1) \(A_K\) a réduction semi-stable sur \(S\) (3.4).</p>
+<p style="margin-left:3em">2) \(T_\ell(A_K)\) a bonne réduction virtuelle d'échelon 2 sur \(S\) (5.12).</p>
+<p style="margin-left:3em">3) \(T_\ell(A_K)\) a bonne réduction virtuelle sur \(S\).</p>
+</div></div>
+<p><u>Démonstration.</u> Le cas a) n'est autre que 5.10 et a été mis pour mémoire.</p>
+<p>b) La première assertion est une conséquence triviale de a)
+et des définitions. Pour prouver la dernière assertion dans b), on
+peut supposer que \(\ell\ne p\), mais alors grâce à a) il suffit de prendre
+pour \(K'\) une extension finie séparable de \(K\) correspondant à un sous-groupe
+ouvert \(\pi'\) de \(\pi=\operatorname{Gal}(\bar K/K)\) dont l'intersection avec le groupe d'inertie
+\(I\) est contenue dans le noyau de la représentation de \(I\) sur \(T_\ell(A_K(\bar K))\),
+lequel est ouvert par hypothèse (cf. 5.12.1).</p>
+<p>c) On a déjà signalé que 1) \(\Longrightarrow\) 2) (5.12.2), il est trivial
+que 2) \(\Longrightarrow\) 3), reste à prouver que 3) \(\Longrightarrow\) 1). Pour \(\ell\ne p\), ce n'est
+autre que le critère galoisien de réduction semi-stable 3.5. Pour \(\ell=p\),
+on peut procéder ainsi. Choisissons un nombre premier \(\ell'\ne p\), et appliquons
+à celui-ci les considérations de 4.1. Supposons \(S\) strictement
+local, ce qui est loisible (3.4.0), prenons une extension galoisienne
+finie \(K'\) de \(K\), de groupe \(G\), telle que \(A_{K'}\) ait réduction semi-stable.
+Il faut prouver que la représentation de \(G\) sur les trois quotients intervenant
+dans (4.1.1) est triviale, ou ce qui revient au même, que
+la représentation somme est triviale, ou encore, que la trace de cette
+dernière est "triviale", i.e. constante. Or nous avons vu dans 4.3 a)
+que cette fonction trace est indépendante du choix de \(\ell'\ne p\), et dans
+6.4 plus bas nous indiquons une méthode de calcul de cette fonction
+en termes de \(T_p(A_K)\) également. Ce calcul donne trivialement une fonction
+constante dans le cas où \(T_p(A_K)\) a bonne réduction virtuelle, et cela
+achève la démonstration.</p>
+<p id="9.5.13.1"><u>Remarque 5.13.1.</u> Il semble plausible que si \(X_\eta\) est un pro-\(\ell\)-groupe de
+Barsotti-Tate sur \(\eta\), qui a bonne réduction virtuelle sur \(S\), et bonne
+réduction virtuelle essentielle d'échelon \(n\), alors il a bonne réduction
+virtuelle d'échelon \(n\). (C'est vrai pour \(\ell\ne p\).)</p>
+<p>Le résultat suivant, conséquence facile de 5.7 et du théorème
+de réduction semi-stable 3.6, m'a été signalé par J.P. SERRE :</p>
+<div class="thm proposition" id="9.5.14"><div class="thm-head"><u>Proposition 5.14. (Critère de bonne réduction essentielle.)</u> <u>Soient \(S\)
+un trait de corps de fonctions \(K\), \(A_K\) un schéma abélien sur \(K\), \(\ell\) un
+nombre premier distinct de la caractéristique de \(K\).</u></div>
+<div class="thm-body">
+<p><u>a) Supposons \(\ell\ne p=\operatorname{car}.k\). Alors les conditions suivantes
+sont équivalentes :</u></p>
+<p style="margin-left:3em"><u>(i) \(A_K\) a essentiellement bonne réduction sur \(S\), i.e. il
+existe une extension finie séparable \(K'\) de \(K\) telle que \(A_{K'}\) ait bonne
+réduction relativement au normalisé \(S'\) de \(S\) dans \(K'\).</u></p>
+<p style="margin-left:3em"><u>(ii) L'action du groupe d'inertie \(I\) sur \(U_\ell=T_\ell(A(\bar K))\) est
+essentiellement triviale, i.e. est triviale sur un sous-groupe ouvert
+de \(I\), i.e. se fait par l'intermédiaire d'un groupe quotient fini \(\Gamma\) de \(I\).</u></p>
+<p style="margin-left:3em"><u>(iii) L'action du groupe d'inertie \(I\) sur \(U_\ell\otimes_{\mathbb Z_\ell}\mathbb Q_\ell\) est semi-simple.</u></p>
+<p><u>b) Supposons \(\ell=p\), alors, si \(n=\dim A_K\ne0\), l'image de \(I\)
+dans le groupe des automorphismes de \(U_\ell\) n'est pas finie, plus précisément
+son image dans le groupe \(\mathbb Z_\ell^*\) des automorphismes de \({}^{2n}\!\bigwedge U_\ell\) est d'indice
+fini. Pour que \(A_K\) ait essentiellement bonne réduction, il suffit (mais
+il n'est nullement nécessaire) que l'action de \(I\) sur \(U_\ell\otimes_{\mathbb Z_\ell}\mathbb Q_\ell\) soit
+semi-simple.</u></p>
+</div></div>
+<p><u>Démonstration.</u> Dans le cas \(\ell\ne p\), l'équivalence de (i) et (ii) est une
+conséquence triviale du critère de bonne réduction 2.2.9, et (ii)
+implique (iii) puisque \(\mathbb Q_\ell\) est de caractéristique nulle. L'homomorphisme
+\[\pi=\operatorname{Gal}(\bar K/K)\longrightarrow\mathbb Z_\ell^*\simeq\operatorname{Aut}({}^{2n}\!\bigwedge U_\ell)\]
+est égal à \(\chi^n\), où \(\chi\) est induit par le caractère
+\[\mathbb Z_\ell^*=\operatorname{Aut}(\mathbb Z_\ell(1))\]
+provenant de l'action de \(I\) sur les racines \(\ell^\nu\)-èmes de l'unité, et on
+sait que si \(\ell=p\), l'image de \(I\) par ce caractère est bien d'indice fini
+[33] ; le fait que l'action de \(I\) sur \(U_p\otimes\mathbb Q_p\) puisse ne pas être semi-simple,
+même si \(A_K\) est une courbe elliptique avec bonne réduction, se voit dans
+[28, IV A 2.4]. Il reste à prouver que (quel que soit \(\ell\)) (iii) implique
+(i). Pour ceci, nous utilisons le théorème de réduction semi-stable 3.6,
+qui nous permet de nous ramener aussitôt au cas où \(A_K\) a une réduction
+semi-stable sur \(S\) (puisque l'hypothèse (iii) est conservée en remplaçant
+\(K\) par une extension séparable finie \(K'\), i.e. \(I\) par un sous-groupe ouvert
+\(I'\)). Lorsque \(\ell\ne p\), l'action de \(I\) sur \(U_\ell\otimes\mathbb Q_\ell\) est unipotente \(3.5 (v)\)
+et semi-simple, donc triviale, et on gagne par le critère de bonne
+réduction 2.2.9. Donnons une démonstration valable sans restriction
+sur \(\ell\), et qui donne un résultat légèrement plus précis :</p>
+<div class="thm corollary" id="9.5.15"><div class="thm-head"><u>Corollaire 5.15.</u> <u>Les notations étant celles de 5.14, supposons que \(A_K\)
+ait une réduction semi-stable sur \(S\), et que la partie fixe \((U_\ell\otimes\mathbb Q_\ell)^f\mathrel{\mathop=\limits^{\mathrm{dfn}}}(U_\ell^f)\otimes\mathbb Q_\ell\)
+admette un supplémentaire dans \(U_\ell\otimes\mathbb Q_\ell\) stable sous \(I\). Alors \(A_K\) a bonne
+réduction.</u></div></div>
+<p>Il suffit de prouver que sous ces conditions, on a \(U_\ell=U_\ell^f\),
+ce qui par 5.6 signifie en effet que la partie torique \(T_o\) de \(A_o^o\) est
+nulle, donc que \(A_o^o\) est un schéma abélien, ce qui implique bien que \(A\)
+est un schéma abélien (2.2.9). On peut évidemment supposer \(k\) séparablement
+clos. Alors l'intersection du supplémentaire postulé dans 5.15 avec \(U_\ell\)
+définit un sous-pro-\(\ell\)-groupe \(F_K\) de \(T_\ell(A_K)\), isogène à la partie cotorique
+\(T_\ell(A_K)/T_\ell(A_K)^f\). Comme celle-ci est proétale non ramifiée en vertu de
+5.6, il en est de même de \(F\), et on conclut par 5.7 que \(F_K\) est contenu
+dans \(T_\ell(A_K)^f\), donc que \(F_K=0\) ce qui prouve bien que \(U_\ell\) est égal à
+sa partie fixe.</p>
+<nav class="pager"><span><a href="9-4.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="9-6.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#9-5">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

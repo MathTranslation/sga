@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>4 · La classe de cohomologie associée à un cycle — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 4, La classe de cohomologie associée à un cycle. Soit D un diviseur de Cartier dans un schéma X. Hors de D, le faisceau inversible \mathscr{O}(D) est trivialisé par la section 1. La classe \operatorname{cl}(D) de D, dans…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/IV_2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/IV_2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/IV_2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/IV_2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4 · La classe de cohomologie associée à un cycle — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 4, La classe de cohomologie associée à un cycle. Soit D un diviseur de Cartier dans un schéma X. Hors de D, le faisceau inversible \mathscr{O}(D) est trivialisé par la section 1. La classe \operatorname{cl}(D) de D, dans…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/IV_2.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"4 · La classe de cohomologie associée à un cycle — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/IV_2.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 4</nav>
+<main>
+<h2 id="IV:2">2 La classe de cohomologie associée à un cycle</h2>
+<h3 id="IV:2-1">2.1 La classe d'un diviseur</h3>
+<h3 id="IV:2-1-1">2.1.1 </h3>
+<p>Soit \(D\) un diviseur de Cartier dans un schéma \(X\). Hors de \(D\), le faisceau 
+inversible \(\mathscr{O}(D)\) est trivialisé par la section \(1\). La classe 
+\(\operatorname{cl}(D)\) de \(D\), dans \(\underline{\operatorname{H}}_D^1(X,\mathbb{G}_m)\), est la classe du 
+\(\mathbb{G}_m\)-torseur trivialisé sur \(X\setminus D\) correspondant 
+(<a class="ref" href="#IV:1-1-6">1.1.6</a> et <a class="ref" href="#IV:1-1-4">1.1.4</a>).</p>
+<p>Soit \(\partial:\underline{\operatorname{H}}^i(X\setminus D,\mathbb{G}_m)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_D^i(X,\mathbb{G}_m)\) le morphisme 
+<a class="ref" href="#IV:1-1-4">1.1.4</a>. Si \(D\) admet une équation globale \(f\), la multiplication par 
+\(f\) est un isomorphisme de \(\mathscr{O}(D)\), trivialisé par \(1\) sur \(X\setminus D\), 
+avec \(\mathscr{O}\), trivialisé par \(f\) sur \(X\setminus D\). D'après <a class="ref" href="#IV:1-1-4">1.1.4</a>, 
+on a donc</p>
+<div class="equation" id="IV:eq:2-1-1">
+\[
+\tag{2.1.1}
+  \operatorname{cl}(D) = \partial f \text{.}
+\]
+</div>
+<p>Pour tout morphisme \(u:X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) tel que \(u^* D\) soit encore un diviseur de 
+Cartier (i.e., \(u^{-1} D\) disjoint de \(\operatorname{Ass}(X')\)), on a 
+\(\operatorname{cl}(u^* D) = u^*\operatorname{cl}(D)\). Si on voulait une telle 
+fonctorialité pour tout morphisme \(u\), il faudrait considérer non pas des 
+diviseurs de Cartier, mais plus généralement des faisceaux inversibles 
+munis d'une section.</p>
+<p>Rappelons que l'entier \(n\) est dorénavant supposé inversible sur les 
+schémas considérés. Soit 
+\(\partial:\underline{\operatorname{H}}_D^i(X,\mathbb{G}_m) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_D^{i+1}(X,\boldsymbol{\mu}_n)\) le cobord pour la suite 
+exacte de Kummer \(0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \boldsymbol{\mu}_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\).</p>
+<div class="thm thm-remark definition" id="IV:2-1-2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-1-2"></span>
+La <em>classe \(\operatorname{cl}_n(D)\)</em> de \(D\) dans \(\underline{\operatorname{H}}_D^2(X,\boldsymbol{\mu}_n)\) est 
+\(\partial \operatorname{cl}(D)\).</p></div>
+</div>
+<p>Quand il n'y aura pas de risque de confusion, on omettra la mention de \(n\).</p>
+<h3 id="IV:2-1-3">2.1.3 </h3>
+<p>Le diagramme</p>
+<div class="displaymath" id="disp-IV:2-1">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^0(X\setminus D,\mathbb{G}_m) \ar[r]^-\partial \ar[d]^-\partial 
+    &amp; \underline{\operatorname{H}}_D^1(X,\mathbb{G}_m) \ar[d]^-\partial \\
+  \underline{\operatorname{H}}^1(X\setminus D,\boldsymbol{\mu}_n) \ar[r]^-\partial 
+    &amp; \underline{\operatorname{H}}_D^2(X,\boldsymbol{\mu}_n)
+}
+\]
+</div>
+<p>est anticommutatif. Si \(D\) admet une équation globale \(f\), 
+\(\operatorname{cl}_n(D)\) est donc l'opposé de l'image par \(\partial\) de la 
+classe dans \(\underline{\operatorname{H}}^1(X\setminus D,\boldsymbol{\mu}_n)\) de \(\boldsymbol{\mu}_n\)-torseur des racines 
+\(n\)-ièmes de \(f\).</p>
+<div class="thm thm-plain proposition" id="IV:2-1-4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.1.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-1-4"></span>
+Soit \(i\) l'inclusion de \(D\) dans \(X\). Si \(D\) et \(X\) sont réguliers, les 
+faisceaux de cohomologie à support \(\mathsf{R}^p i^! \boldsymbol{\mu}_n\) sont nuls pour \(p=0,2\), 
+et \(\mathsf{R}^2 i^!\boldsymbol{\mu}_n = \underline{\mathbb{Z}/n}\), engendré par 
+\(\operatorname{cl}_n(D)\).</p></div>
+</div>
+<p>Il suffit de prouver que, pour \(X\) strictement locale et \(D\) défini par un 
+paramètre régulier, on a \(\underline{\operatorname{H}}_D^p(X,d\mu_n) = 0\) pour \(p=0,1\) et 
+\(\underline{\operatorname{H}}^2(X,\boldsymbol{\mu}_n) = \mathbb{Z}/n\) engendré par \(\operatorname{cl}(D)\). Notant par 
+\(\sim\) la cohomologie réduite, on a 
+\(\widetilde{\underline{\operatorname{H}}}^{p-1}(X\setminus D,\boldsymbol{\mu}_n)\xrightarrow{\sim} \underline{\operatorname{H}}_D^p(X,\boldsymbol{\mu}_n)\). L'assertion 
+pour \(p=0,1\) exprime que \(D\) ne disconnecte par \(X\), et pour \(p=2\) résulte, 
+via <a class="ref" href="#IV:2-1-3">2.1.3</a>, du lemme d'Abhyankar.</p>
+<p>Ceci est un analogue partiel du théorème relatif 
+([I]Cohomologie étale, <a class="ref" href="#I:5-3-4">5.3.4</a>). Grothendieck conjecture 
+que les \(\mathsf{R}^p i^! \boldsymbol{\mu}_n\) sont nuls pour \(p\ne 2\), du moins pour \(X\) excellent 
+(conjecture de pureté), mais ceci n'est connu qu'en caractéristique \(0\) 
+(<span class="cite">[<a class="cite-src" id="sga4-cite-25" href="#sga4">2</a>]</span>).</p>
+<div class="thm thm-plain theorem" id="IV:2-1-5">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.1.5</span> <span class="thm-title">(Compatibilité fondamentale)</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-1-5"></span>
+Soient \(X\) uen courbe lisse sur un corps algébriquement clos \(k\), \(P\) un 
+point fermé de \(X\) et \(\operatorname{tr}\) le composé \(\underline{\operatorname{H}}_P^2(X,\boldsymbol{\mu}_n) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) \xrightarrow{\operatorname{tr}} \mathbb{Z}/n\). On a</p>
+<div class="displaymath" id="disp-IV:2-2">
+\[
+\operatorname{tr} \operatorname{cl}(P) = 1 \text{.}
+\]
+</div></div>
+</div>
+<p>Soit \(\overline{X}\) la courbe projective et lisse complétant \(X\). La formule 
+exprime que le faisceau inversible \(\mathscr{O}(P)\) sur \(\overline{X}\) est de degré \(1\).</p>
+<h3 id="IV:2-2">2.2 Méthode cohomologique</h3>
+<h3 id="IV:2-2-1">2.2.1 </h3>
+<p>Soit \(X\) un schéma (noethérien). Rappelons qu'un sous-schéma \(Y\) de \(X\) 
+est dit d'intersection complète locale, de codimension \(c\), si, localement 
+(sur \(Y\)), il est défini par une suite régulière de \(c\) équations dans 
+\(X\). Pour \(X\) le spectre d'un anneau locale \(A\) d'idéal maximal \(\mathfrak{m}\) et 
+\(Y\) d'idéal \(\mathfrak{a}\), cela signifie que \(\exp^i(A/\mathfrak{a},A) = 0\) pour 
+\(i&lt;\dim(\mathfrak{a}/\mathfrak{m}\mathfrak{a})=c\), et toute suite d'éléments de \(\mathfrak{a}\), d'image dans 
+\(\mathfrak{a}/\mathfrak{m}\mathfrak{a}\) une base de \(\mathfrak{a}/\mathfrak{m}\mathfrak{a}\), est une suite régulière 
+d'équations pour \(Y\).</p>
+<h3 id="IV:2-2-2">2.2.2 </h3>
+<p>Soit \(i:Y\hookrightarrow X\) d'intersection complète locale, de codimension 
+\(c\). On se propose de définir une classe fondamentale locale 
+\(\operatorname{cl}(Y)\) qui soit une section globale du faisceau de cohomologie à support 
+\(\mathsf{R}^{2c}i^! \mathbb{Z}/n(c)\) (rappelons que \(\mathbb{Z}/n(c)=\boldsymbol{\mu}_n^{\otimes c}\)).</p>
+<p>Localement, \(Y\) est l'intersection d'une suite de \(c\) diviseurs \(D_i\), et on 
+définit \(\operatorname{cl}(Y)\) comme le cup-produit des \(\operatorname{cl}(D_i)\). Chaque \(\operatorname{cl}(D_i)\) est 
+à support dans \(D_i\), leur produit est à support dans \(Y\). Que, localement, 
+ce produit ne dépende pas du choix des \(D_i\), résulte de <a class="ref" href="#IV:2-2-3">2.2.3</a> 
+ci-dessous et des propriétés d'invariance suivantes:</p>
+<ol class="enumerate">
+<li><p>compatibilité à la localisation;</p></li>
+<li><p>indépendance de l'ordre des \(D_i\) (les \(\operatorname{cl}(D_i)\) sont de degré 
+    \(2\), pair, donc le cup-produit est commutatif);</p></li>
+<li><p>le produit ne dépend que du “drapeau” 
+    \(D_1\supset D_1\cap D_2\supset \cdots\supset Y\).</p></li>
+</ol>
+<p>Pour prouver c), on note l'existence d'un produit (variante de <a class="ref" href="#IV:1-2-1">1.2.1</a>)</p>
+<div class="displaymath" id="disp-IV:2-3">
+\[
+\underline{\operatorname{H}}_{D_1}^\bullet(X)\otimes \underline{\operatorname{H}}_{D_1\cap D_2}^\bullet(D_1)\otimes \cdots \otimes \underline{\operatorname{H}}_Y^\bullet(D_1\cap \cdots \cap D_{c-1}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_Y^\bullet(X) \text{;}
+\]
+</div>
+<p>le produit des \(\operatorname{cl}(D_i)\) est encore le produit des (\(\operatorname{cl}(D_i)\) restreint à 
+\(D_1\cap \cdots \cap D_{i-1})=(\operatorname{cl}(D_1\cap \cdots \cap D_i)\) dans 
+\(D_1\cap \cdots \cap D_{i-1})\).</p>
+<div class="thm thm-plain lemma" id="IV:2-2-3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.2.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-2-3"></span>
+Soient \(A\) un anneau locale d'idéal maximal \(\mathfrak{m}\) et \(u=(u_1,\dots,u_c)\), 
+\(v=(v_1,\dots,v_c)\) deux suites régulières engendrant le même idéal 
+\(\mathfrak{a}\). Il existe alors une suite \(w_i\) (\(1\leqslant i\leqslant N\)) de telles 
+suites, les reliant, telle que \(w_{i+1}\) se déduise de \(w_i\) par une 
+permutation, ou en ne changeant que le dernier élément.</p></div>
+</div>
+<p>Puisqu'on dispose des permutations, il reviendrait au même de se permettre de 
+changer un seul élément, plutôt que le dernier. Par <a class="ref" href="#IV:2-2-1">2.2.1</a>, on se 
+ramène alors à vérifier que, dans l'espace vectoriel \(\mathfrak{a}/\mathfrak{m}\mathfrak{a}\), on 
+peut passer d'une base à une autre par une suite de permutations et de 
+changements de base ne modifiant qu'un seul vecteur. Le groupe linéaire est 
+en effet engendré par les matrices diagonales, élémentaires et de 
+permutation.</p>
+<h3 id="IV:2-2-4">2.2.4 </h3>
+<p>Les mêmes méthodes permettent de définir une classe fondamentale locale 
+pour tout \(Y\subset X\) localement définissable par \(c\) équations (la où 
+moins d'équations suffisent, la classe est nulle).</p>
+<h3 id="IV:2-2-5">2.2.5 </h3>
+<p>On peut passer d'une telle classe fondamentale locale, dans 
+\(\underline{\operatorname{H}}^0\left(Y,\mathsf{R}^{2 c} i^!\mathbb{Z}/n(c)\right)\), à une classe fondamentale globale, 
+dans \(\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right)\), lorsqu'on dispose de résultats de 
+semi-pureté:</p>
+<div class="thm thm-plain proposition" id="IV:2-2-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.2.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-2-6"></span></p>
+<ol class="enumerate">
+<li><p>Si \(\mathsf{R}^p i^!\mathbb{Z}/n=0\) pour \(p&lt;2 c\), alors</p>
+<div class="displaymath" id="disp-IV:2-4">
+\[
+\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right) \xrightarrow{\sim} \underline{\operatorname{H}}^0\left(Y,\mathsf{R}^{2 c} i^! \mathbb{Z}/n(c)\right) \text{.}
+\]
+</div></li>
+<li><p>Soit \(Z\) une partie fermée de \(Y\), de complément \(V\) dans \(Y\), et 
+    \(k\) l'inclusion de \(Z\) dans \(X\). Si \(\mathsf{R}^p i^! \mathbb{Z}/n = 0\) pour 
+    \(p\leqslant 2 c\), alors</p>
+<div class="displaymath" id="disp-IV:2-5">
+\[
+\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right) \hookrightarrow \underline{\operatorname{H}}_V^{2 c}\left(X,\mathbb{Z}/n(c)\right) \text{.}
+\]
+</div>
+<p>Si \(\mathsf{R}^p i^!\mathbb{Z}/n=0\) pour \(p\leqslant 2 c+1\), cette flèche est une 
+    isomorphisme.</p></li>
+</ol></div>
+</div>
+<p>L'hypothèse \(\mathsf{R}^p i^!\mathbb{Z}/n=0\) équivaut à \(\mathsf{R}^p i^!\mathbb{Z}/n(c)=0\). Ceci dit, 
+(i) se lit sur la suite spectrale 
+\(\underline{\operatorname{H}}^p(Y,\mathsf{R}^q i^!)\Rightarrow \underline{\operatorname{H}}_Y^{p+q}(X,-)\). Si \(k_1\) l'inclusion de \(Z\) dans 
+\(Y\), on a \(k=i k_1\), d'où \(\mathsf{R} k^! \mathbb{Z}/n=\mathsf{R} k_1^! \mathsf{R} i^!\), et la suite exacte 
+longue de cohomologie pour \(Z\subset Y\) fournit une suite exacte longue</p>
+<div class="displaymath" id="disp-IV:2-6">
+\[
+\xymatrix{
+  \cdots \ar[r] 
+    &amp; \underline{\operatorname{H}}^i\left(Z,\mathsf{R} k^! \mathbb{Z}/n(c)\right) \ar[r] 
+    &amp; \underline{\operatorname{H}}_Y^i\left(X,\mathbb{Z}/n(c)\right) \ar[r] 
+    &amp; \underline{\operatorname{H}}_V^i\left(X,\mathbb{Z}/n(c)\right) \ar[r] 
+    &amp; \cdots
+}
+\]
+</div>
+<p>dont (ii) résulte.</p>
+<h3 id="IV:2-2-7">2.2.7 Amplification</h3>
+<p>La proposition <a class="ref" href="#IV:2-2-6">2.2.6</a> reste valable pour \(i\) un quelconque morphisme 
+séparé de type fini, et \(2 c\) un entier (positif ou négatif) quelconque, 
+pour autant qu'on y remplace \(\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right)\) par 
+\(\underline{\operatorname{H}}^{2 c}\left(Y,\mathsf{R} i^!\mathbb{Z}/n(c)\right)\), et de même pour \(\underline{\operatorname{H}}_V\).</p>
+<p>Les résultats de semi-pureté suivants résultent de 
+<span class="cite">[<a class="cite-src" id="sga2-cite-1" href="#sga2">24</a>]</span>. Nous rappellerons leur preuve.</p>
+<div class="thm thm-plain theorem" id="IV:2-2-8">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.2.8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-2-8"></span>
+Soit un morphisme de \(S\)-schémas de type fini</p>
+<div class="displaymath" id="disp-IV:2-7">
+\[
+\xymatrix{
+  X \ar[r]^-i \ar[dr]_-f 
+    &amp; X \ar[d]^-g \\
+  &amp; S
+}
+\]
+</div>
+<p>On suppose \(X\) lisse, purement de dimension relative \(N\) et que \(Y\) est fibre 
+par fibre de dimension \(\leqslant d\). Soit \(c=N-d\).</p>
+<ol class="enumerate">
+<li><p>On a \(\mathsf{R}^p i^!\mathbb{Z}/n=0\) pour \(p&lt;2 c\); de même pour \(\mathbb{Z}/n\) remplacé 
+    par un faisceau \(g^* \mathscr{F}\).</p></li>
+<li><p>Si, au dessus d'un ouvert dense \(U\) de \(S\), \(Y\) est fibre par fibre de 
+    dimension \(&lt;d\), on a \(\mathsf{R}^p i^!\mathbb{Z}/n=0\) pour \(p\leqslant 2 c\). Si de plus le 
+    complément \(Z\) de \(U\) ne disconnecte pas localement \(S\), on a 
+    \(\mathsf{R}^pi^!\mathbb{Z}/n=0\) pour \(p\leqslant 2 c+1\).</p></li>
+</ol></div>
+</div>
+<p>Puisque \(\mathsf{R} g^! \mathscr{F}=g^*\mathscr{F}(N)[2N]\), la formule de transitivité 
+\(\mathsf{R} i^!\mathsf{R} g^!=\mathsf{R} f^!\) montre que 
+\(\mathsf{R}^{2 c+q} i^!(g^*\mathscr{F})=0\Leftrightarrow \mathsf{R}^{-2 d+q}f^!(\mathscr{F})\). Ceci nous 
+ramène à étudier \(f\), i.e. à supposer que \(X=S\). L'assertion (i) est 
+alors <span class="cite">[<a class="cite-src" id="sga4-cite-26" href="#sga4">2</a>]</span>.</p>
+<p>Soit \(Y'\) l'image inverse de \(Z\) dans \(Y\):</p>
+<div class="displaymath" id="disp-IV:2-8">
+\[
+\xymatrix{
+  Y' \ar[r]^-v \ar[d]^-f 
+    &amp; Y \ar[d]^-f \\
+  Z \ar[r]^-u 
+    &amp; S
+}
+\]
+</div>
+<p>D'après (i), les \(\mathsf{R}^p f^! \mathbb{Z}/n\) sont à support dans \(Y'\) pour 
+\(p\leqslant -2 d+1\); et la suite spectrale 
+\(\mathsf{R}^a v^!\mathsf{R}^b f^! \Rightarrow \mathsf{R}^{a+b} (f v)^!\) montre qu'ils coïncident avec 
+les \(\mathsf{R}^p(f v)^!\mathbb{Z}/n=\mathsf{R}^p(u f)^!\mathbb{Z}/n\). Appliquant (i) à \(Y'/Z\) et à la 
+suite spectrale \(\mathsf{R}^a f^!\mathsf{R}^b u^! \Rightarrow \mathsf{R}^{a+b} (u f)^!\), on trouve que 
+(ii) résulte de la nullité de \(\mathsf{R}^b u^! \mathbb{Z}/n\) pour \(b=0\), ou \(b=0\) et \(1\) 
+selon le cas.</p>
+<h3 id="IV:2-2-9">2.2.9 </h3>
+<p>Grothendieck conjecture l'analogue absolu suivant de <a class="ref" href="#IV:2-2-8">2.2.8</a> (conjecture 
+de semi-pureté – une conséquence de la conjecture de pureté): pour \(Y\) 
+de codimension \(\geqslant c\) dans \(X\) régulier, on a \(\underline{\operatorname{H}}_Y^i(X,\mathbb{Z}/n)=0\) pour 
+\(i&lt;2 c\), tout au moins si \(X\) est excellent.</p>
+<h3 id="IV:2-2-10">2.2.10 </h3>
+<p>On est maintenant à pied d'œuvre pour définir la classe d'un cycle \(Y\) de 
+codimension \(c\) dans \(X\) lisse sur un corps \(k\). On écrit \(Y=\sum d_i Y_i\), 
+où les \(Y_i\) sont réduits irréductibles. Un ouvert \(U_i\) de \(Y_i\), de 
+complémentaire de codimension \(&gt;c\), est alors d'intersection complète 
+locale dans \(X\). Ceci permet de définir la classe fondamentale locale de 
+\(U_i\). D'après <a class="ref" href="#IV:2-2-6">2.2.6</a> et <a class="ref" href="#IV:2-2-8">2.2.8</a>, celle-ci provient d'une 
+unique classe fondamentale \(\operatorname{cl}(Y_i)\in \underline{\operatorname{H}}_{Y_i}^{2 c}\left(X,\mathbb{Z}/n(c)\right)\), 
+et on pose</p>
+<div class="displaymath" id="disp-IV:2-9">
+\[
+\operatorname{cl}(Y) = \sum d_i \operatorname{cl}(Y_i) \in \underline{\operatorname{H}}_{|Y|}^{2 c}\left(X,\mathbb{Z}/n(c)\right) \text{.}
+\]
+</div>
+<h3 id="IV:2-2-11">2.2.11 </h3>
+<p>En géométrie analytique complexe, une construction de Baum, Fulton et 
+Mac Pherson <span class="cite">[<a class="cite-src" id="bfm75-cite-1" href="#bfm75">4</a>]</span> permet de définir sans restriction la classe de 
+cohomologie d'une intersection complète locale \(Y\subset X\). Supposons \(Y\) 
+purement de codimension \(c\), et soit \(\mathscr{N}\) le fibré vectoriel sur \(Y\) fibré 
+normal de \(Y\) dans \(X\). Ses sections locales sont celles de \((\mathscr{I}/\mathscr{I}^2)^\vee\), 
+d'où \(\mathscr{I}\) est le faisceau d'idéaux de \(Y\). Rappelons que le faisceau des 
+fonctions \(C^\infty\) sur \(X\) est défini localement, en terme de plongements 
+locaux de \(X\) dans \(\mathbb{C}^n\), comme la restriction à \(X\) du quotient du 
+faisceaux des fonctions \(C^\infty\) sur \(\mathbb{C}^n\) par l'idéal engendré par les 
+parties réelles et imaginaires des équations qui définissent \(X\). Le 
+fibré \(\mathscr{N}\) se prolonge en un fibré vectoriel complexe \(C^\infty N\) sur un 
+voisinage \(U\) de \(Y\) dans \(X\), et pour \(U\) assez petit, il existe des sections 
+\(f\) de \(N\), de lieu des zéros \(Y\), et telles que, sur \(Y\), \(d f:\mathscr{N}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} N\) 
+soit l'identité. Deux choix de \(N\) et \(f\) sont homotopes sur \(Y\) assez petit.</p>
+<p>La classe de cohomologie \(\operatorname{cl}(U)\) de la section \(0\) de \(N\) (notée \(z:U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} N\)) 
+est définie: \(U\) est d'intersection complète locale dans \(N\), et 
+\(\mathsf{R}^i z^!\mathbb{Z} = 0\) pour \(i\ne 2 c\), \(\mathsf{R}^{2 c} z^!\mathbb{Z} = \mathbb{Z}\). On dispose de 
+\(f^*:\underline{\operatorname{H}}_U^\bullet(N,\mathbb{Z}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_Y^\bullet(X,\mathbb{Z})\) et on pose</p>
+<div class="displaymath" id="disp-IV:2-10">
+\[
+\operatorname{cl}(Y) = f^*\operatorname{cl}(U) \text{.}
+\]
+</div>
+<p>La même construction marche dès qu'on a sur un sous-espace analytique \(Y\) 
+de \(X\) la structure normale suivante: un faisceau localement libre \(\mathscr{C}\) de 
+rang \(c\) sur \(Y_\text{red}\), et un épimorphisme 
+\(\mathscr{C}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{I}/\mathscr{I}\cdot \mathscr{I}_\text{red}\).</p>
+<h3 id="IV:2-3">2.3 Méthode homologique</h3>
+<h3 id="IV:2-3-1">2.3.1 </h3>
+<p>Soit \(f:Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) un morphisme plat de type fini, à fibres de dimension 
+\(\leqslant d\). Dans <span class="cite">[<a class="cite-src" id="sga4-cite-27" href="#sga4">2</a>]</span>, nous avons défini un morphisme 
+trace</p>
+<div class="equation" id="IV:eq:2-3-1-1">
+\[
+\tag{2.3.1.1}
+  \operatorname{tr}_f:\mathsf{R}^{2 d} f_! \mathbb{Z}/n(d) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n \text{.}
+\]
+</div>
+<p>On a \(\mathsf{R}^i f_!\mathbb{Z}/n(d)=0\) pour \(i&gt;2 d\), et \(\mathsf{R}^i f^!\mathbb{Z}/n=0\) pour \(i&lt;-2 d\). 
+Ceci, et l'adjonction entre \(\mathsf{R} f_!\) et \(\mathsf{R} f^!\), fournissent des isomorphismes</p>
+<div class="equation" id="IV:eq:2-1-3-2">
+\[
+\tag{2.1.3.2}
+\begin{aligned}
+  \hom\left(\mathsf{R}^{2 d}f_!\mathbb{Z}/n(d),\mathbb{Z}/n\right) 
+    &amp;= \hom\left(\mathsf{R} f_!\mathbb{Z}/n(d),\mathbb{Z}/n[-2 d]\right) \\
+    &amp;= \hom\left(\mathbb{Z}/n,\mathsf{R} f^!\mathbb{Z}/n(-d)[-2 d]\right) \\
+    &amp;= \underline{\operatorname{H}}^0\left(Y,\mathsf{R}^{-2 d}f^!\mathbb{Z}/n\right) \text{.}
+\end{aligned}
+\]
+</div>
+<p>Au moins sur \(S\) un point, l'image de \(\operatorname{tr}_f\) dans les deux derniers groupes 
+mérite le nom de classe fondamentale de \(Y\) (en homologie).</p>
+<p>On note encore \(\operatorname{tr}_f\) l'image de \(\operatorname{tr}_f\) dans le second groupe, et les 
+morphismes qui s'en déduisent par fonctorialité. Par exemple, pour \(Y/S\) 
+propre, le morphisme</p>
+<div class="equation" id="IV:eq:2-3-1-3">
+\[
+\tag{2.3.1.3}
+\xymatrix{
+  \underline{\operatorname{H}}^i\left(Y,\mathbb{Z}/n(d)\right) = \underline{\operatorname{H}}^i\left(S,\mathsf{R} f_!\mathbb{Z}/n(d)\right) \ar[r] 
+    &amp; \underline{\operatorname{H}}^{i-2 d}(S,\mathbb{Z}/n) .
+}
+\]
+</div>
+<p>Supposons \(Y\) contenu dans \(X\) lisse sur \(S\), purement de dimension relative 
+\(N\), et posons \(c=N-d\).</p>
+<div class="displaymath" id="disp-IV:2-11">
+\[
+\xymatrix{
+  Y \ar@{^{(}-&gt;}[r]^-i \ar[dr]_-f 
+    &amp; X \ar[d] \\
+  &amp; S
+}
+\]
+</div>
+<p>On a \(\mathsf{R} f^! = \mathsf{R} i^!\mathsf{R} g^!\), et \(\mathsf{R} g^! \mathbb{Z}/n=\mathbb{Z}/n(-N)[-2 N]\). La classe 
+fondamentale de \(Y\) s'identifie à un élément de 
+\(\underline{\operatorname{H}}^0\left(Y,\mathsf{R} i^!\mathbb{Z}/n(c)[2 c]\right)=\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right)\), la 
+classe \(\operatorname{cl}(Y)\) de \(Y\) dans \(X\). Nous verrons plus loin qu'elle ne dépend que 
+de \(Y\subset X\), non de la projection de \(X\) sur \(S\), et que pour \(Y\) 
+d'intersection complète locale, elle induit la classe locale du numéro 
+précédent.</p>
+<p>Explicitons l'isomorphisme</p>
+<div class="displaymath" id="disp-IV:2-12">
+\[
+\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right) \xrightarrow{\sim} \hom\left(\mathsf{R}^{2 d}f_!\mathbb{Z}/n(d),\mathbb{Z}/n\right)
+\]
+</div>
+<p>qui transforme \(\operatorname{cl}(Y)\) en \(\operatorname{tr}_f\): via les isomorphismes</p>
+<div class="displaymath" id="disp-IV:2-13">
+\begin{align*}
+\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right) 
+    &amp;= \underline{\operatorname{H}}_Y^{2 c}\left(\mathsf{R} i^!\mathbb{Z}/n(c)\right) \\
+    &amp;= \hom_Y\left(\mathbb{Z}/n(d)[2 d],\mathsf{R} i^!\mathbb{Z}/n(N)[2 N]\right) \\
+    &amp;= \hom_X\left(\mathbb{Z}/n(d)[2 d]_Y,\mathbb{Z}/n(N)[2 n]\right) \text{,}
+\end{align*}
+</div>
+<p>c'est la ligne supérieure de</p>
+<div class="displaymath" id="disp-IV:2-14">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}_Y^{2 c} \ar[r] \ar[dr]_-{(3)} 
+    &amp; \hom\left(\mathsf{R} f_!\mathbb{Z}/n(d)[2 d],\mathsf{R} f_! \mathsf{R} i^!\mathbb{Z}/n(N)[2 n]\right) \ar[r]^-{(1)} \ar[d]^-{\operatorname{tr}_i} \ar@{}[dr]|-{(2)}
+    &amp; \hom\left(\mathsf{R} f_!\mathbb{Z}/n(d)[2d],\mathbb{Z}/n\right) \ar@{=}[d] \\
+  &amp; \hom\left(\mathsf{R} g_!\mathbb{Z}/n(d)[2 d]_Y,\mathsf{R} g_!\mathbb{Z}/n(N)[2 N]\right) \ar[r]^-{\operatorname{tr}_g} 
+    &amp; \hom\left(\mathsf{R} g_!\mathbb{Z}/n(d)[2 d]_Y,\mathbb{Z}/n\right) ,
+}
+\]
+</div>
+<p>où (1) est la flèche d'adjonction \(\mathsf{R} f_!\mathsf{R} f^!\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \text{id}\). La 
+commutativité (2) exprime que l'isomorphisme \(\mathsf{R} f^!=\mathsf{R} i^!\mathsf{R} g^!\) est 
+défini par adjonction. Enfin, la flèche déduite de (3)</p>
+<div class="displaymath" id="disp-IV:2-15">
+\[
+\underline{\operatorname{H}}_Y^{2c}\left(X,\mathbb{Z}/n(c)\right) \otimes \mathsf{R}^{2 d} g_!\mathbb{Z}/n(d) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}^{2 N} g_!\mathbb{Z}/n(N)
+\]
+</div>
+<p>s'interprète comme un cup-produit (cf. <a class="ref" href="#IV:1-2">1.2</a>).</p>
+<div class="thm thm-remark definition" id="IV:2-3-2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">2.3.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-3-2"></span>
+La classe \(\operatorname{cl}(Y)\in\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right)\) a pour propriété 
+caractéristique que, pour tout section locale \(u\) de \(\mathsf{R}^{2 d}f_! \mathbb{Z}/n(d)\), 
+on a</p>
+<div class="displaymath" id="disp-IV:2-16">
+\[
+\operatorname{tr}_f(u) = \operatorname{tr}_g\left(\operatorname{cl}(Y)\smallsmile u\right) \text{.}
+\]
+</div></div>
+</div>
+<p>Du fait que \(\operatorname{cl}(Y)\) ait déjà une image \(\operatorname{tr}_f\) dans 
+\(\hom\left(\mathsf{R} f_!\mathbb{Z}/n(d)[2 d],\mathbb{Z}/n\right)\), le formule <a class="ref" href="#IV:2-3-2">2.3.2</a> vaut 
+pour les flèches déduites de \(\operatorname{tr}_f\) par fonctorialité. Par exemple, 
+pour \(X\) sur \(S\) propre et \(u\in \underline{\operatorname{H}}^\bullet(Y,\mathbb{Z}/n)\), la formule vaut dans 
+\(\underline{\operatorname{H}}^\bullet\left(S,\mathbb{Z}/n(-d)\right)\). Pour \(v\in \underline{\operatorname{H}}^\bullet(X,\mathbb{Z}/n)\), elle 
+donne</p>
+<div class="displaymath" id="disp-IV:2-17">
+\[
+\operatorname{tr}_f(i^* v) = \operatorname{tr}_g\left(\operatorname{cl}(Y)\smallsmile v\right) \text{,}
+\]
+</div>
+<p>où le cup-produit peut se calculer dans \(\underline{\operatorname{H}}^\bullet(X,\mathbb{Z}/n)\).</p>
+<h3 id="IV:2-3-3">2.3.3 </h3>
+<p>Nous allons définir les morphisme trace, et donc la classe \(\operatorname{cl}(Y)\), sous des 
+hypothèses plus générales. Soit donc un diagramme</p>
+<div class="displaymath" id="disp-IV:2-18">
+\[
+\xymatrix{
+  Y \ar@{^{(}-&gt;}[r] \ar[dr]_-f 
+    &amp; X \ar[d]^-g \\
+  &amp; S
+}
+\]
+</div>
+<p>avec \(g\) lisse, purement de dimension relative \(N\) et \(Y\) fermé dans \(X\), 
+fibre par fibre de dimension \(\leqslant d\). On munit de plus \(Y\) d'un 
+“poids” \(\mathscr{K}\) du type suivant: \(\mathscr{K}\in\mathsf{D}_{\text{parf},X}^b\) est un 
+complexe borné de faisceaux de \(\mathscr{O}\)-modules sur \(X\), de \(\operatorname{Tor}\)-dimension 
+finie sur \(S\) (ou sur \(X\), cela revient au même) et dont les faisceaux de 
+cohomologie soient cohérents et à support dans \(Y\). On se propose de 
+définir un morphisme \(\operatorname{tr}_{f,\mathscr{K}}:\mathsf{R}^{2 d}f_! \mathbb{Z}/n(d) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n\). Pour \(Y\) 
+plat sur \(S\) et \(\mathscr{K}=\mathscr{O}_Y\), ce sera le morphisme trace précédent. En 
+général, il ne dépend que des longueurs de \(\mathscr{K}\) aux points 
+génériques \(y\) des composantes irréductibles de 
+\(Y(\operatorname{lg}_y(\mathscr{K}) = \sum (-1)^i \operatorname{lg} \underline{\operatorname{H}}^i(\mathscr{K})_y)\).</p>
+<p>Enfin, on notera \(\operatorname{cl}(Y,\mathscr{K})\) la classe à support dans \(Y\) telle que</p>
+<div class="equation" id="IV:eq:2-3-3-1">
+\[
+\tag{2.3.3.1}
+  \operatorname{tr}_g\left(\operatorname{cl}(Y,\mathscr{K})\smallsmile u\right) = \operatorname{tr}_{f,\mathscr{K}}(u) \text{.}
+\]
+</div>
+<h3 id="IV:2-3-4">2.3.4 </h3>
+<p>La construction de \(\operatorname{tr}_{f,\mathscr{K}}\) est parallèle à celle de 
+<span class="cite">[<a class="cite-src" id="sga4-cite-28" href="#sga4">2</a>]</span>; nour n'en indiquerons que les grandes lignes.</p>
+<h3 id="sub-IV:2-19">A</h3>
+<p>\(d=0\) (\(f\) quasi-fini). Soit \(x\) un point géométrique de \(Y\). \(s\) son image 
+dans \(S\), \(\mathscr{K}_{(x)}\) l'image réciproque de \(\mathscr{K}\) sur le localisé stricte 
+de \(X\) en \(x\), \(\mathscr{K}_{(x)s} = \mathscr{K}_{(x)}\overset{\mathsf{L}}{\otimes}_{\mathscr{O}_{S,s}^h} k(s)\) son image 
+réciproque sur la fibre géométrique en \(s\), et 
+\(n(x)=\sum (-1)^i \dim_{k(s)} \underline{\operatorname{H}}^i(\mathscr{K}_{(x)s})\). La fonction \(x\mapsto n(x)\) 
+est une pondération de \(f\), et on prend le morphisme trace correspondant 
+<span class="cite">[<a class="cite-src" id="sga4-cite-29" href="#sga4">2</a>]</span>. La pondération \(n(x)\), et \(\operatorname{tr}_{f,\mathscr{K}}\) sont de 
+formation compatible à tout changement de base.</p>
+<h3 id="sub-IV:2-20">B</h3>
+<p>Cas général. Si \(u:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{A}_S^d\) est tel que \(u i\) soit quasi-fini, on pose 
+\(\operatorname{tr}_{f,\mathscr{K}} = \operatorname{tr}_{\mathbb{A}_S^d}\circ \operatorname{tr}_{u i,\mathscr{K}}\). Ce morphisme trace est 
+clairement compatible à tout changement de base \(S'/S\). Pour prouver qu'il ne 
+dépend pas de \(u\), on peut donc supposer que \(S\) est le spectre d'un corps 
+algébriquement clos \(k\). Soient dans ce cas \(Y_i\) les composantes 
+irréductibles de \(Y\), et \(\operatorname{lg}_i\) la longueur de \(\mathscr{K}\) au 
+point générique de \(Y_i\). Si \(\alpha_i\) est l'inclusion de 
+\((Y_i)_\text{red}\) dans \(Y\), on a</p>
+<div class="equation" id="IV:eq:2-3-4">
+\[
+\tag{2.3.4}
+  \operatorname{tr}_{f,\mathscr{K}} = \sum \operatorname{lg}_i \operatorname{tr}_{Y_{i,\text{red}/S}} \alpha_i^\ast
+\]
+</div>
+<p>(cette formule résulte de la formule analogue et facile pour \(\operatorname{tr}_{u i}\)).</p>
+<p>Ceci définit \(\operatorname{tr}_{f,\mathscr{K}}\) localement sur \(Y\); on procède ensuite comme en 
+<span class="cite">[<a class="cite-src" id="sga4-cite-30" href="#sga4">2</a>]</span>.</p>
+<div class="thm thm-plain lemma" id="IV:2-3-5">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.3.5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-3-5"></span>
+Si \(g=g'g'':X\xrightarrow{g''} S'\xrightarrow{g'} S\), avec \(g'\) et \(g''\) lisse 
+et purement de dimension relative \(N'\) et \(N''\), et que \(Y\) est encore, sur 
+\(S'\), fibre par fibre de codimension \(\geqslant c\), alors la classe 
+\(\operatorname{cl}(Y,\mathscr{K})\) est la même, calculée en terme de \(g\) ou de 
+\(g''\).</p></div>
+</div>
+<p>Soient \(f'=g'' i\) et \(d'=d-N'\). La formule \(\operatorname{tr}_g=\operatorname{tr}_{g'}\operatorname{tr}_{g''}\) 
+(<span class="cite">[<a class="cite-src" id="sga4-cite-31" href="#sga4">2</a>]</span> Var 3) assure la commutativité de</p>
+<div class="displaymath" id="disp-IV:2-21">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}_X^{2 c}\left(Z,\mathbb{Z}/n(c)\right) \ar[d] \\
+  \hom_{S'}\left(\mathsf{R} f_!\mathbb{Z}/n(d')[2 d'],\mathsf{R} g_!''\mathbb{Z}/n(N'')[2 N'']\right) \ar[r] \ar[d]^-{\mathsf{R} g_!'(N')} 
+    &amp; \hom_{S'}\left(\mathsf{R}^{2 d'} f_!' \mathbb{Z}/n,\mathbb{Z}/n\right) \ar[d]^-{\operatorname{tr}_{g'}\circ \mathsf{R}^{2 N'} g_!'} \\
+  \hom_S\left(\mathsf{R} f_!\mathbb{Z}/n(d)[2d],\mathsf{R} g_!'\mathbb{Z}/n(N)[2 N]\right) \ar[r] 
+    &amp; \hom_S\left(\mathsf{R}^{2 d} f_!\mathbb{Z}/n,\mathbb{Z}/n\right)
+}
+\]
+</div>
+<p>tandis que la formule analogue et facile à vérifier 
+\(\operatorname{tr}_{f,\mathscr{K}}=\operatorname{tr}_{g'}\operatorname{tr}_{f',\mathscr{K}}\) assure que l'image de \(\operatorname{tr}_{f',\mathscr{K}}\) est 
+\(\operatorname{tr}_{f,\mathscr{K}}\). L'assertion en résulte.</p>
+<div class="thm thm-plain lemma" id="IV:2-3-6">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.3.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-3-6"></span>
+Si \(Y\) est un diviseur dans \(X\), la classe <a class="ref" href="#IV:2-3-2">2.3.2</a> coïncide avec la 
+classe <a class="ref" href="#IV:2-1-2">2.1.2</a>.</p></div>
+</div>
+<p>Par semi-pureté (<a class="ref" href="#IV:2-2-6">2.2.6</a>(i) et <a class="ref" href="#IV:2-2-8">2.2.8</a>(i)), le problème est 
+locale sur \(Y\); utilisant <a class="ref" href="#IV:2-3-5">2.3.5</a> pour remplacer \(S\) par \(S'\) 
+convenable, ceci nous permet de supposer que \(N=1\). Utilisant à nouveau la 
+semi-pureté (<a class="ref" href="#IV:2-2-6">2.2.6</a>(ii) et <a class="ref" href="#IV:2-2-8">2.2.8</a>(ii)) il suffit de prouver 
+<a class="ref" href="#IV:2-3-6">2.3.6</a> au-dessus des points génériques de \(S\). Une localisation 
+étale nous ramène alors à supposer \(S\) spectre d'un corps 
+algébriquement clos \(k\). Les classes <a class="ref" href="#IV:2-3-2">2.3.2</a> et <a class="ref" href="#IV:2-1-2">2.1.2</a> étant 
+chacune additive en \(Y\), ceci nous ramène au cas où \(Y\) est un point 
+fermé sur un courbe lisse sur \(k\). Que la propriété caractéristique 
+<a class="ref" href="#IV:2-3-2">2.3.2</a> soit vérifiée est alors la compatibilité fondamentale 
+<a class="ref" href="#IV:2-1-5">2.1.5</a>.</p>
+<div class="thm thm-plain lemma" id="IV:2-3-7">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">2.3.7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-3-7"></span>
+La formation de \(\operatorname{cl}(Y,\mathscr{K})\) est compatible à tout changement de base 
+\(S'/S\).</p></div>
+</div>
+<p>Résulte de la même assertion pour les morphismes trace.</p>
+<div class="thm thm-plain theorem" id="IV:2-3-8">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">2.3.8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IV:2-3-8"></span>
+(i) \(\operatorname{cl}(Y,\mathscr{K})\) ne dépend que de \(Y\subset X\) et des longueurs de \(\mathscr{K}\) aux 
+points génériques de \(Y\). Cette classe est additive en \(\mathscr{K}\). Pour 
+\(\mathscr{K}=\mathscr{O}_Y\) et \(Y\) d'intersection complète locale, elle induit la classe 
+locale <a class="ref" href="#IV:2-2-2">2.2.2</a>.</p>
+<p>(ii) Soit un diagramme commutatif</p>
+<div class="displaymath" id="disp-IV:2-22">
+\[
+\xymatrix{
+  X' \ar[r]^-u \ar[d] 
+    &amp; X \ar[d] \\
+  S' \ar[r] 
+    &amp; S
+}
+\]
+</div>
+<p>avec \(X'\) lisse sur \(S'\). Si \(u^{-1}(Y)\) est encore fibre par fibre de 
+codimension \(\geqslant c\), alors</p>
+<div class="displaymath" id="disp-IV:2-23">
+\[
+\operatorname{cl}\left(u^{-1}(Y),\mathsf{L} u^\ast\mathscr{K}\right) = u^\ast \operatorname{cl}(Y,\mathscr{K}) \text{.}
+\]
+</div>
+<p>(iii) Soit \(Y'\subset X\) fibre par fibre de codimension \(\geqslant c'\), 
+\(\mathscr{K}'\) un poids sur \(Y'\) et supposons que \(Y\cap Y'\) soit fibre par fibre de 
+codimension \(\geqslant c+c'\). Alors</p>
+<div class="displaymath" id="disp-IV:2-24">
+\[
+\operatorname{cl}\left(Y\cap Y',\mathscr{K}\overset{\mathsf{L}}{\otimes} \mathscr{K}'\right) = \operatorname{cl}(Y,\mathscr{K}) \smallsmile \operatorname{cl}(Y',\mathscr{K}') \text{.}
+\]
+</div></div>
+</div>
+<h3 id="sub-IV:2-25">(A)</h3>
+<p>Etant donné \(Y\subset X/S\) comme dit, il résulte de la semi-pureté 
+(<a class="ref" href="#IV:2-2-6">2.2.6</a>, <a class="ref" href="#IV:2-2-8">2.2.8</a>) que pour vérifier que deux classes dans 
+\(\underline{\operatorname{H}}_Y^{2 c}\left(X,\mathbb{Z}/n(c)\right)\) coïncident, il suffit de le vérifier 
+localement aux points génériques de \(Y\), voire même après tout 
+changement de bas \(s\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) (\(s\) point géométrique générique de \(S\)), 
+aux points génériques de \(Y\).</p>
+<h3 id="sub-IV:2-26">(B) Preuve de (ii) pour \(S=S'\) et \(u\) un plongement fermé</h3>
+<p>Par localisation (A) on peut supposer que \(X'\) est l'image 
+réciproque de la section \(0\) par un morphisme lisse \(v:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{A}_S^{N'}\)</p>
+<div class="displaymath" id="disp-IV:2-27">
+\[
+\xymatrix{
+  X' \ar[r]^-u \ar[d] 
+    &amp; X \ar[d]^-v \\
+  S \ar[r]^-0 
+    &amp; \mathbb{A}_S^{N'} \ar[r]^-\pi 
+    &amp; S
+}
+\]
+</div>
+<p>On applique <a class="ref" href="#IV:2-3-5">2.3.5</a> à \(g=\pi v\) et <a class="ref" href="#IV:2-3-7">2.3.7</a> au changement de 
+base \(S\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{A}_S^{N'}\).</p>
+<h3 id="sub-IV:2-28">(C) Dans une situation produit:</h3>
+<p>\(X=X'\times_S X''\), \(Y=Y'\times_S Y''\), \(\mathscr{K}=\mathscr{K}\overset{\mathsf{L}}{\otimes}_S \mathscr{K}''\), on a 
+\(\operatorname{cl}(Y,\mathscr{K}) = \operatorname{cl}(Y,\mathscr{K}')\smallsmile \operatorname{cl}(Y'',\mathscr{K}'')\) (cup-produit extérieur, 
+i.e. \(\operatorname{pr}_1^\ast \operatorname{cl}(Y',\mathscr{K}')\smallsmile \operatorname{pr}_2^\ast \operatorname{cl}(Y'',\mathscr{K}'')\)).</p>
+<p>Des propriétés fonctorielles de \(\operatorname{tr}_g\) <span class="cite">[<a class="cite-src" id="sga4-cite-32" href="#sga4">2</a>]</span> résulte 
+la commutativité de</p>
+<div class="displaymath" id="disp-IV:2-29">
+\[
+\xymatrix@=0.5cm{
+  \underline{\operatorname{H}}_{X'}^{2c'}\otimes \underline{\operatorname{H}}_{X''}^{2 c''}\ar[r] \ar[d] 
+    &amp; \hom_S\left(\mathsf{R} f_!' \mathbb{Z}/n(d')[2 d'],\mathsf{R} g_!'\mathbb{Z}/n(N')[2 N']\right)\otimes \cdots \ar[r] \ar[d] 
+    &amp; \hom_S\left(\mathsf{R}^{2 d'} f_!' \mathbb{Z}/n,\mathbb{Z}/n\right) \otimes \cdots \ar[d] \\
+  \underline{\operatorname{H}}_X^{2 c} \ar[r] 
+    &amp; \hom_S\left(\mathsf{R} f_!\mathbb{Z}/n(d)[2 d],\mathsf{R} g_!\mathbb{Z}/n(N)[2 N]\right) \ar[r] 
+    &amp; \hom_S\left(\mathsf{R}^{2 d}f_!\mathbb{Z}/n,\mathbb{Z}/n\right)
+}
+\]
+</div>
+<p>et on vérifie que \(\operatorname{tr}_f\) est l'image de \(\operatorname{tr}_{f'}\otimes \operatorname{tr}_{f''}\) d'où 
+l'assertion.</p>
+<h3 id="sub-IV:2-30">Preuve de (ii)</h3>
+<p>(<a class="ref" href="#IV:2-3-7">2.3.7</a>) et un changement de base préliminaire nous ramènent à 
+supposer que \(S=S'\). Factorisons \(u\) par son graphe:</p>
+<div class="displaymath" id="disp-IV:2-31">
+\[
+\xymatrix{
+  X' \ar[r]^-{(\text{id},u)} 
+    &amp; X'\times X \ar[r]^-{\operatorname{pr}_2} 
+    &amp; X .
+}
+\]
+</div>
+<p>Ceci nous amène à traiter séparément \(\operatorname{pr}_2\), justiciable 
+de (C) pour \(X'=X'\), \(\mathscr{K}'=\mathscr{O}_{x'}\) (avec \(\operatorname{cl}(Y')=1\in \underline{\operatorname{H}}^0(X,\mathbb{Z}/n)\)), et 
+\((\text{id},u)\), justiciable de (B).</p>
+<h3 id="sub-IV:2-32">Preuve de (iii)</h3>
+<p>Soit \(\delta:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\times_S X\) l'inclusion diagonale. On utilise la formule 
+\(\delta^\ast(Y_1\times_S Y_2) = Y_1\cap Y_2\) pour se ramener à 
+(B) et (C).</p>
+<h3 id="sub-IV:2-33">Preuve de (i)</h3>
+<p>Le changement de base \(S_\text{red}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) remplace \(X\) par \(X_\text{red}\); ceci 
+nous ramène à supposer \(X\) et \(S\) réduits. Une localisation au voisinage 
+des points génériques de \(Y\) nour ramène ensuite au cas où 
+\(Y_\text{red}\) est irréductibles et l'intersection complète de \(c\) 
+diviseurs \(D_i\). La même localisation, et la définition de \(\operatorname{tr}\) dans le 
+cas quasi-fini. montre ensuite que 
+\(\operatorname{cl}(Y,\mathscr{K})=\operatorname{lg}\operatorname{cl}(Y_\text{red},\mathscr{O}_{Y_\text{red}})\), où 
+\(\operatorname{lg}\) est la longueur de \(\mathscr{K}\) au point générique de \(Y\). 
+D'après (iv), on a donc</p>
+<div class="displaymath" id="disp-IV:2-34">
+\[
+\operatorname{cl}(Y,\mathscr{K}) = \operatorname{lg} \prod_i \operatorname{cl}(D_i,\mathscr{O}_{D_i})
+\]
+</div>
+<p>et on conclut par <a class="ref" href="#IV:2-3-6">2.3.6</a>.</p>
+<h3 id="IV:2-3-9">2.3.9 Remarque</h3>
+<p>Pour \(S\) le spectre d'un corps, et la classe d'un cycle étant définie comme 
+en <a class="ref" href="#IV:2-2-10">2.2.10</a>, l'assertion (iii) dit que, si deux cycles \(Y'\) et \(Y''\) se 
+coupent avec la bonne dimension, alors</p>
+<div class="displaymath" id="disp-IV:2-35">
+\[
+\operatorname{cl}(Y'\cap Y'') = \operatorname{cl}(Y')\smallsmile \operatorname{cl}(Y'')\text{,}
+\]
+</div>
+<p>pourvu que les multiplicités des composantes de \(Y'\cap Y''\) soient 
+calculées comme sommes alternées de \(\operatorname{Tor}\).</p>
+<h3 id="IV:2-3-10">2.3.10 Remarque</h3>
+<p>Soit \(X/\operatorname{Spec}(k)\), \(k\) algébriquement clos. Si deux cycles de codimension \(c\) 
+dans \(X\) sont algébriquement équivalents, il résulte de l'existence de la 
+théorie relative ci-dessus que les images dans \(\underline{\operatorname{H}}^{2 c}(X,\mathbb{Z}/n(c))\) de 
+leurs classes sont les fibres, en deux points de \(S\) connexe convenable, d'une 
+section sur \(S\) du faisceau constant \(\underline{\operatorname{H}}^{2 c}(X,\mathbb{Z}/n(c))\) (le faisceau 
+\(\mathsf{R}^{2 c} f_\ast \mathbb{Z}/n(c)\) pour \(f=\operatorname{pr}_2:X\times S\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\)): deux 
+cycles algébriquement équivalentes ont même classe dans 
+\(\underline{\operatorname{H}}^{2 c}(X,\mathbb{Z}/n(c))\).</p>
+<nav class="pager"><span><a href="IV_1.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV_3.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#IV:2">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

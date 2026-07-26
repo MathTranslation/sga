@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · Rappels sur les morphismes étales — SGA 1</title>
+<meta name="description" content="SGA 1 — Revêtements étales et groupe fondamental, Exposé IX, Rappels sur les morphismes étales. Nous allons ici passer en revue les propriétés des morphismes étales (développés dans I ) qui vont nous servir, en profitant de cette occasion pour…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga1/fr/IX-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga1/fr/IX-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga1/en/IX-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga1/fr/IX-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · Rappels sur les morphismes étales — SGA 1">
+<meta property="og:description" content="SGA 1 — Revêtements étales et groupe fondamental, Exposé IX, Rappels sur les morphismes étales. Nous allons ici passer en revue les propriétés des morphismes étales (développés dans I ) qui vont nous servir, en profitant de cette occasion pour…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga1/fr/IX-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · Rappels sur les morphismes étales — SGA 1","url":"https://grothendiecksga.com/read/sga1/fr/IX-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 1 — Revêtements étales et groupe fondamental","url":"https://grothendiecksga.com/read/sga1/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 1</a> › Exposé IX</nav>
+<main>
+<h2 id="IX.1">1 Rappels sur les morphismes étales</h2>
+<p>Nous allons ici passer en revue les propriétés des morphismes
+étales (développés dans <a class="ref" href="#I">I</a>) qui vont nous servir,
+en profitant de cette occasion pour éliminer de la théorie les
+hypothèses noethériennes superflues. Le lecteur notera que
+même si on ne s'intéresse qu'aux schémas noethériens, la
+technique de descente conduit à introduire des schémas non
+noethériens (tels que \(\operatorname{Spec}(\widehat{A}\otimes_{A}\widehat{A})\),
+où \(A\) est un anneau local noethérien), et pour pouvoir
+appliquer le langage des catégories fibrées, il importe de
+définir les notions telles que morphisme étale etc., sans y
+introduire de restriction noethérienne. Le lecteur qui
+répugnerait à vérifier ou à admettre que les
+énoncés ci-dessous sont vrais sans hypothèses
+noethériennes, pourra se contenter de les admettre sous les
+hypothèses noethériennes de <a class="ref" href="#I">I</a>, à condition
+d'introduire ces mêmes hypothèses noethériennes dans les
+énoncés des numéros suivants, et d'utiliser la
+définition <a class="ref" href="#IX.1.1">1</a> ci-dessous pour les schémas non
+noethériens qui s'introduisent dans les raisonnements.</p>
+<div class="thm thm-remark definition" id="IX.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.1"></span>
+Soient \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de préschémas, et \(x\) un
+point de \(X\). On dit que \(f\) est <em>étale en</em> \(x\),
+ou que \(X\) est étale sur \(S\) en \(x\), s'il existe un voisinage
+ouvert affine \(U\) de \(s=f(x)\), un voisinage ouvert affine \(V\) de \(x\)
+au-dessus de \(U\), un schéma <em>noethérien</em> affine \(U_{0}\),
+un \(U_{0}\)-schéma <em>étale</em> (<a class="ref" href="#I">I</a>) et affine \(V_{0}\), un
+morphisme \(U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U_{0}\), et un \(U\)-isomorphisme</p>
+<div class="displaymath" id="disp-IX-1-1">
+\[
+V\overset{\sim}{\longrightarrow} V_{0}\times_{U_{0}}U.
+\]
+</div></div>
+</div>
+<p>On
+notera que lorsque \(S\) est localement noethérien, cette
+terminologie coïncide avec celle de loc. cit. On dira de même
+que \(f\) <em>est étale</em>, ou que \(X\) <em>est étale sur</em> \(S\),
+si \(f\) est étale en tout point \(x\) de \(X\). Avec ces
+définitions, les propositions ci-dessous se ramènent sans
+difficulté au cas noethérien, où elles sont
+démontrées dans I <a class="ref" href="#I.4">4</a>,
+<a class="ref" href="#I.5">5</a>, <a class="ref" href="#I.7">7</a>. Pour des détails, le lecteur pourra
+consulter EGA IV<a class="footnote-ref" id="fn-IX-1-1ref" href="#fn-IX-1-1"><sup>1</sup></a>.</p>
+<div class="thm thm-remark remarques" id="IX.1.2">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.2"></span>
+Si \(f\) est étale en \(x\), alors \(f\) est « <em>de présentation
+finie en</em> \(x\) » (VIII <a class="ref" href="#VIII.3.5">5</a>), l'anneau local de \(x\) dans la
+fibre \(f^{-1}(s)\) est une <em>extension finie séparable</em> de
+\(\mathit{k}(s)\), enfin \(f\) est <em>plat en</em> \(x\). On peut montrer que la
+réciproque est vraie, donc que la définition <a class="ref" href="#IX.1.1">1</a> est
+la même que dans le cas où \(S\) est localement noethérien,
+sauf qu'il faut remplacer la condition « de type fini en \(x\) » par
+« de présentation finie en \(x\) ». Comme ce résultat est de
+démonstration délicate, nous n'avons pas voulu ici donner
+cette définition de la notion de morphisme étale, qui ne se
+prête pas directement à la démonstration des
+propriétés qui vont suivre.</p></div>
+</div>
+<p>Notons d'abord qu'on a trivialement:</p>
+<div class="thm thm-plain proposition" id="IX.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.3"></span>
+Si \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) est étale, alors tout morphisme \(f'\colon
+X'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S'\) qui s'en déduit par changement de base \(S'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) est
+également étale.</p></div>
+</div>
+<p>On peut donc dire que les morphismes étales forment une
+<em>sous-catégorie fibrée</em> de la catégorie des
+flèches dans \(\mathbf{Sch}\)
+(cf. VI <a class="ref" href="#VI.11">11</a> a)). L'objet du présent
+exposé est l'étude des propriétés d'exactitude de
+cette catégorie fibrée sur \(\mathbf{Sch}\).</p>
+<div class="thm thm-plain proposition" id="IX.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.4"></span>
+Soit \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) un morphisme de préschémas. Pour que ce
+soit une immersion ouverte, il faut et il suffit qu'il soit étale
+et radiciel.</p></div>
+</div>
+<p>Cf. I <a class="ref" href="#I.5.1">1</a>. On en conclut que si \(X\) est étale sur \(S\), toute section de \(X\) sur \(S\) est une immersion ouverte, donc,
+utilisant encore <a class="ref" href="#IX.1.4">4</a>, on trouve:</p>
+<div class="thm thm-plain corollaire" id="IX.1.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.5"></span>
+Soit \(X\) un \(S\)-préschéma étale. Alors il y a une
+correspondance biunivoque entre l'ensemble des sections de \(X\)
+sur \(S\), et l'ensemble des parties
+ouvertes \(\Gamma\) de \(X\) telles que le morphisme \(\Gamma \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) induit
+par le morphisme structural soit <em>radiciel</em> et <em>surjectif</em>.</p></div>
+</div>
+<p>Si d'ailleurs \(X\) est séparé sur \(S\), \(\Gamma\) sera une partie
+de \(X\) à la fois ouverte et fermée, mais peu importe. — Faisant un changement de base évident, on peut mettre <a class="ref" href="#IX.1.5">5</a>
+sous la forme en apparence plus générale:</p>
+<div class="thm thm-plain corollaire" id="IX.1.6">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.6"></span>
+Soient \(X\) et \(Y\) deux \(S\)-préschémas, \(Y\) étant étale
+sur \(S\). Alors l'application \(f \mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} \Gamma_f\) qui associe à
+tout \(S\)-morphisme \(f\) de \(X\) dans \(Y\) la partie de \(X\times_S Y\)
+sous-jacente au graphe de \(f\), est une bijection de \(\operatorname{Hom}_S(X,Y)\) sur
+l'ensemble des parties ouvertes de \(\Gamma\) de \(X\times_S Y\) telles
+que le morphisme \(\Gamma\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) induit par \(\mathrm{pr}_1\) soit
+<em>radiciel</em> et <em>surjectif</em>.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IX.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.7"></span>
+Soit \(S_0\) le sous-préschéma de \(S\) défini par un
+Nil-idéal quasi-cohérent, i.e. tel que \(S_0\) ait même
+ensemble sous-jacent que \(S\). Alors le foncteur \(X \mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} X\times_S
+S_0\) de la catégorie des préschémas étales sur \(S\)
+dans la catégorie des préschémas étales sur \(S_0\), est
+une équivalence de catégories.</p></div>
+</div>
+<p>Le fait que ce foncteur soit pleinement fidèle est une
+conséquence immédiate de <a class="ref" href="#IX.1.6">6</a>. Le fait qu'il soit
+essentiellement surjectif est contenu dans I <a class="ref" href="#I.8.3">3</a>. On notera
+que dans l'équivalence précédente,
+\(X\) est de type fini i.e. quasi-fini sur \(S\), (resp. fini i.e. un revêtement étale
+de \(S\)), si et seulement si \(X_0\) satisfait à la condition
+analogue sur \(S_0\); même remarque pour la condition de
+séparation. Ces faits sont immédiats, et aussi contenus
+dans <a class="ref" href="#IX.2.4">4</a> plus bas.</p>
+<div class="thm thm-plain corollaire" id="IX.1.8">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.8"></span>
+Soit \(A\) un anneau local noethérien complet de corps résiduel
+\(k\). Alors le foncteur \(B \mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} B\otimes_A k\) est une
+équivalence de la catégorie des algèbres finies et
+étales sur \(A\), avec la catégorie des algèbres finies et
+étales sur \(k\), (i.e. composées d'un nombre fini d'extensions
+finies séparables de \(k\)).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="IX.1.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.9"></span>
+Pour que \(X\) soit un <em>revêtement étale</em> de \(S\) i.e. fini
+et étale sur \(S\), il faut et il suffit que \(X\) soit \(S\)-isomorphe
+au spectre d'une Algèbre \(\mathscr{A}\) sur \(S\), qui soit un Module
+localement libre de type fini, et telle que pour tout
+\(s \in S\), \(\mathscr{A}_s\otimes_{\mathscr{O}_s}\mathit{k}(s)\) soit une algèbre
+séparable sur \(\mathit{k}(s)\), donc en l'occurrence composée directe
+d'extensions finies séparables de \(\mathit{k}(s)\).</p></div>
+</div>
+<p>Enfin le résultat suivant est de nature moins élémentaire,
+étant la conjonction de I <a class="ref" href="#I.8.4">4</a> et du
+<em>théorème d'existence de faisceaux en géométrie
+algébrique</em>, (EGA III 5; cf. aussi <span class="cite">[<a class="cite-src" id="IX.1-cite-1" href="#IX.1">1</a>]</span> th.  3).</p>
+<div class="thm thm-plain theoreme" id="IX.1.10">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">10</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="IX.1.10"></span>
+Soient \(S\) le spectre d'un anneau local noethérien complet, \(X\) un
+\(S\)-schéma propre, \(X_0\) la fibre de \(X\) au point fermé de
+\(S\), (de sorte que \(X_0\) est un sous-schéma fermé de
+\(X\)). Alors le foncteur restriction \(X' \mathchoice{\longmapsto}{\mapsto}{\mapsto}{\mapsto} X'\times_X X_0\) est
+une équivalence de la catégorie des revêtements étales
+de \(X\) avec la catégorie des revêtements étales de \(X_0\).</p></div>
+</div>
+<section id="footnotes"><ol><li id="fn-IX-1-1">De façon précise, EGA IV 17, 18. <a class="backref" href="#fn-IX-1-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IX.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IX-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga1.html#IX-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga1.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

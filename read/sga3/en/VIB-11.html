@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIB · 11. Affine group schemes — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé VIB, 11. Affine group schemes. Let S be a scheme, X an S-scheme, f : X \to S the structural morphism; we set \mathscr{A}(X) = f_*(\mathscr{O}_X).">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/VIB-11.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIB-11.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIB-11.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIB-11.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIB · 11. Affine group schemes — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé VIB, 11. Affine group schemes. Let S be a scheme, X an S-scheme, f : X \to S the structural morphism; we set \mathscr{A}(X) = f_*(\mathscr{O}_X).">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/VIB-11.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIB · 11. Affine group schemes — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/VIB-11.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"J.-E. Bertin","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/VIB-11.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé VIB</nav>
+<main>
+<h2 id="VIB.11">11. Affine group schemes</h2>
+<h3 id="VIB.11.0">11.0. Notation.</h3>
+<p>Let S be a scheme, X an S-scheme, \(f : X \to S\) the structural
+morphism; we set \(\mathscr{A}(X) = f_*(\mathscr{O}_X)\).</p>
+<div class="thm thm-plain lemme" id="VIB.11.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">11.1</span></div>
+  <div class="thm-body"><p>Let X and Y be two S-schemes quasi-compact and quasi-separated over
+S, \(f : X \to S\) and \(g : Y \to S\) the structural morphisms. Then the canonical
+homomorphism
+\[
+\varphi : \mathscr{A}(X)\otimes_{\mathscr{O}_S} \mathscr{A}(Y) \longrightarrow \mathscr{A}\Bigl(X\underset{S}{\times} Y\Bigr)
+\]
+is an isomorphism in each of the following cases:</p>
+  <p>a) f and g are affine,</p>
+  <p>b) g (or f) is flat and affine,</p>
+  <p>c) g is flat and \(f_*(\mathscr{O}_X)\) is a flat \(\mathscr{O}_S\)-Module.</p></div>
+</div>
+<p>In case b), we may assume that it is g that is flat and affine. Set \(S' =
+\mathrm{Spec}\,\mathscr{A}(X)\), \(Y' = Y\times_S S'\), \(g' = g\times_S S'\) and denote by v the morphism \(S'\to S\). Then Y
+is quasi-compact and quasi-separated over S, and either S' is flat over S (case c), by
+(EGA III (1.4.15.5)), or g is affine (cases a) and b)). Then (EGA III 1.4.15 and IV
+1.2.7 or II 1.5.2), we have: \(g'_*(\mathscr{O}_{Y'}) = v^*g_*(\mathscr{O}_Y) = \mathscr{A}(Y)\otimes_{\mathscr{O}_S}\mathscr{O}_{S'}\).</p>
+<p>By (EGA II 1.2.7), f factors through v by means of a morphism \(p :
+G \to S'\), and we have: \(X\times_S Y = X\times_{S'} Y'\) and \(p_*(\mathscr{O}_X) = \mathscr{O}_{S'}\). Since v and f are quasi-compact
+and quasi-separated, the same holds for p (EGA IV 1.2.2 and 1.2.4). Either
+Y is flat over S (cases b) and c)) and then Y' is flat over S', or X is affine
+over S (case a)), and then p is an isomorphism. In the first case, one can again
+apply (EGA III 1.4.15 and IV 1.2.7), and in both cases one finds: \(p'_*(\mathscr{O}_{X\times_S Y}) =
+g'^*p_*(\mathscr{O}_X) = g'^*(\mathscr{O}_{S'}) = \mathscr{O}_{Y'}\), where \(p' = p\times_{S'} Y'\).</p>
+<p>Whence: \(\mathscr{A}(X\times_S Y) = v_*g'_*p'_*(\mathscr{O}_{X\times_S Y}) = v_*g'_*(\mathscr{O}_{Y'}) = v_*(\mathscr{A}(Y)\otimes_{\mathscr{O}_S}\mathscr{O}_{S'}) =
+\mathscr{A}(Y)\otimes_{\mathscr{O}_S}\mathscr{A}(X)\) by (EGA II 1.4.7).</p>
+<div class="thm thm-plain corollaire" id="VIB.11.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">11.2</span></div>
+  <div class="thm-body"><p>One defines a functor \(X\mapsto \mathrm{Spec}\,\mathscr{A}(X)\) from the full subcategory
+of \(\mathbf{Sch}_{/S}\) of the X-schemes, flat, quasi-compact and quasi-separated over S, such that \(\mathscr{A}(X)\)
+is a flat \(\mathscr{O}_S\)-Module, to that of the S-schemes flat and affine over S. This functor
+commutes with finite products, hence transforms S-groups into S-groups.</p></div>
+</div>
+<div class="thm thm-remark definition" id="VIB.11.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">11.3</span></div>
+  <div class="thm-body"><p>Given an S-group G, flat, quasi-compact and quasi-separated
+over S, such that \(\mathscr{A}(G)\) is flat over \(\mathscr{O}_S\), we shall denote by \(G_{\mathrm{af}}\), and call the <em>affine
+envelope</em> of G, the S-group \(G_{\mathrm{af}} = \mathrm{Spec}\,\mathscr{A}(G)\).</p></div>
+</div>
+<h3 id="VIB.11.4">11.4.</h3>
+<p>Let \(\mathscr{E},\mathscr{F}\) be two quasi-coherent \(\mathscr{O}_S\)-Modules; denote by \(\mathrm{Hom}_S(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\)
+the S-functor of morphisms of S-functors from \(\mathbb{V}(\mathscr{F})\) to \(\mathbb{V}(\mathscr{E})\), and by \(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),
+\mathbb{V}(\mathscr{E}))\) the S-subfunctor of \(\mathrm{Hom}_S(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\) consisting of the \(\mathscr{O}_S\)-homomorphisms of
+\(\mathscr{O}_S\)-module functors (cf. <a class="ref" href="#I">I</a>). Then \(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))(T)\) is in canonical
+one-to-one correspondence with \(\mathrm{Hom}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{E}\otimes_{\mathscr{O}_S}\mathscr{O}_T, \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{O}_T)\), i.e. we have
+\(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\simeq \mathrm{Hom}_{\mathscr{O}_S}(\mathbb{W}(\mathscr{E}),\mathbb{W}(\mathscr{F}))\).</p>
+<p>Let X be an S-scheme. Then the set of morphisms of S-functors from X to
+\(\mathrm{Hom}_S(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\) is in one-to-one correspondence with \(\mathrm{Hom}_S(X\times_S \mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\),
+hence the set of morphisms of S-functors from X to \(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\) is
+in one-to-one correspondence with a subset of \(\mathrm{Hom}_S(X\times_S \mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E})) =
+\mathrm{Hom}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{E},\mathscr{A}(X\times_S \mathbb{V}(\mathscr{F})))\) (EGA II 1.7.13).</p>
+<div class="thm thm-plain proposition" id="VIB.11.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">11.5</span></div>
+  <div class="thm-body"><p>Let X be an S-scheme quasi-compact and quasi-separated over S, \(f : X \to
+S\) the structural morphism, \(\mathscr{E}\) and \(\mathscr{F}\) two quasi-coherent \(\mathscr{O}_S\)-Modules. We suppose
+that one of the two following conditions is satisfied:</p>
+  <p>a) f is affine</p>
+  <p>b) \(\mathscr{F}\) is flat over \(\mathscr{O}_S\).</p>
+  <p>Then:</p>
+  <p>(i) the canonical homomorphism \(\varphi : \mathscr{A}(X)\otimes_{\mathscr{O}_S} \mathscr{S}(\mathscr{F}) \to \mathscr{A}(X\times_S \mathbb{V}(\mathscr{F}))\) is an
+isomorphism (where \(\mathscr{S}(\mathscr{F})\) denotes the symmetric Algebra of \(\mathscr{F}\)).</p>
+  <p>(ii) the set of morphisms of S-functors from X to \(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\) is
+in one-to-one correspondence with \(\mathrm{Hom}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{E},\mathscr{A}(X)\otimes\mathscr{F})\).</p></div>
+</div>
+<p>To prove i), by (<a class="ref" href="#VIB.11.1">11.1</a> a) and b)), it suffices to show that if \(\mathscr{F}\) is flat over
+\(\mathscr{O}_S\), then \(\mathbb{V}(\mathscr{F})\) is flat over S. By (EGA III 1.4.15.5) it suffices to see that if \(\mathscr{F}\)
+is flat over \(\mathscr{O}_S\), the same holds for \(\mathscr{S}(\mathscr{F})\), which is a corollary of a result
+due to Daniel Lazard, according to which every flat module over a ring is a filtered
+inductive limit of free modules of finite type.</p>
+<p>Let us now prove ii). Let \(\alpha\) be a morphism of S-functors from X to
+\(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\); to it corresponds a homomorphism \(\rho\) of \(\mathscr{O}_S\)-Modules from \(\mathscr{E}\)
+to \(\mathscr{A}(X\times_S \mathbb{V}(\mathscr{F})) = \mathscr{A}(X)\otimes_{\mathscr{O}_S}\mathscr{S}(\mathscr{F})\) such that if \(\eta\) is an S-section of X, the
+homomorphism \((\mathscr{A}(\eta)\otimes\mathrm{id}_{\mathscr{S}(\mathscr{F})})\circ\rho : \mathscr{E} \to \mathscr{O}_S\otimes_{\mathscr{O}_S}\mathscr{S}(\mathscr{F}) = \mathscr{S}(\mathscr{F})\) corresponds to \(\alpha(\eta)\).
+But since \(\alpha(\eta)\in \mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))(S)\), \(\mathscr{A}(\eta)\otimes \mathrm{id}_{\mathscr{S}(\mathscr{F})}\) factors through
+the canonical injective homomorphism \(\mathscr{F}\to\mathscr{S}(\mathscr{F})\). We thus have, for each S-section
+\(\eta\) of X, a commutative diagram:
+\[
+\xymatrix{
+\mathscr{E} \ar[r]^-{\rho} \ar[dr]_-{\mathscr{A}(\eta)\otimes\mathrm{id}} &amp; \mathscr{A}(X)\otimes\mathscr{S}(\mathscr{F}) \ar[d] \\
+&amp; \mathscr{S}(\mathscr{F})
+}
+\ ,
+\]
+which shows that \(\rho\) factors through the canonical injective homomorphism
+\(\mathscr{A}(X)\otimes_{\mathscr{O}_S}\mathscr{F} \to \mathscr{A}(X)\otimes_{\mathscr{O}_S}\mathscr{S}(\mathscr{F})\), hence \(\rho\) can be regarded as a homomorphism
+of \(\mathscr{O}_S\)-Modules from \(\mathscr{E}\) to \(\mathscr{A}(X)\otimes_{\mathscr{O}_S}\mathscr{F}\).</p>
+<p>Conversely, let
+\[
+\rho \in \mathrm{Hom}_{\mathscr{O}_S\text{-Mod.}}(\mathscr{E},\mathscr{A}(X)\otimes_{\mathscr{O}_S}\mathscr{F}) \subset \mathrm{Hom}_{\mathscr{O}_S\text{-Mod.}}\Bigl(\mathscr{E},\mathscr{A}\bigl(X\underset{S}{\times}\mathbb{V}(\mathscr{F})\bigr)\Bigr) ;
+\]
+to it corresponds a morphism \(\alpha\) of S-functors from X to \(\mathrm{Hom}_S(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\). For
+every S-scheme T and every T-section \(\eta\) of \(X\times_S T\), \(\alpha(\eta)\) corresponds to \(\mathscr{A}(\eta)\otimes\mathrm{id}_{\mathscr{S}(\mathscr{F})\otimes\mathscr{O}_T}\),
+a homomorphism from \(\mathscr{E}\otimes_{\mathscr{O}_S}\mathscr{O}_T\) to \(\mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{O}_T\), hence \(\alpha(\eta)\in \mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))(T)\), which
+shows that \(\alpha\) is a morphism from X to \(\mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{F}),\mathbb{V}(\mathscr{E}))\), which proves ii).</p>
+<h3 id="VIB.11.6">11.6.</h3>
+<p>Let G be an S-group, flat, quasi-compact and quasi-separated over S, such that
+\(\mathscr{A} = \mathscr{A}(G)\) is a flat \(\mathscr{O}_S\)-Module, and \(\mathscr{E}\) a quasi-coherent and flat \(\mathscr{O}_S\)-Module. Note
+that a morphism of S-functors from G to \(\mathrm{End}_{\mathscr{O}_S}(\mathbb{W}(\mathscr{E})) = \mathrm{Hom}_{\mathscr{O}_S}(\mathbb{V}(\mathscr{E}),\mathbb{V}(\mathscr{E}))\)
+defines an action of G on \(\mathscr{E}\) if and only if the corresponding morphism
+\(\theta : G\times_S \mathbb{V}(\mathscr{E}) \to \mathbb{V}(\mathscr{E})\) satisfies the two following conditions:</p>
+<p>1) if \(\mu : G\times_S G \to G\) denotes the structural morphism, the diagram
+\[
+\xymatrix{
+G\times_S G\times_S \mathbb{V}(\mathscr{E}) \ar[r]^-{\mathrm{id}_G\times\theta} \ar[d]_-{\mu\times\mathrm{id}_{\mathbb{V}(\mathscr{E})}} &amp; G\times_S \mathbb{V}(\mathscr{E}) \ar[d]^-{\theta} \\
+G\times_S \mathbb{V}(\mathscr{E}) \ar[r]_-{\theta} &amp; \mathbb{V}(\mathscr{E})
+}
+\]</p>
+<p>is commutative.</p>
+<p>2) if \(\varepsilon : S \to G\) is the unit section of G, the diagram
+\[
+\xymatrix{
+S\times_S \mathbb{V}(\mathscr{E}) \ar[rr]^-{\varepsilon\times\mathrm{id}_{\mathbb{V}(\mathscr{E})}} \ar[dr]_-{\cong} &amp; &amp; G\times_S \mathbb{V}(\mathscr{E}) \ar[dl]^-{\theta} \\
+&amp; \mathbb{V}(\mathscr{E}) &amp;
+}
+\]</p>
+<p>is commutative.</p>
+<p>It then amounts to the same thing to say that the morphism \(\rho : \mathscr{E} \to \mathscr{A}(G)\otimes_{\mathscr{O}_S}\mathscr{E}\) deduced from
+\(\theta\) satisfies the two following axioms:</p>
+<p>(CM 1) If \(\Delta : \mathscr{A} \to \mathscr{A}\otimes\mathscr{A} = \mathscr{A}(G\times_S G)\) is the homomorphism \(\mathscr{A}(\theta)\), the diagram
+\[
+\xymatrix{
+\mathscr{A}\otimes\mathscr{A}\otimes\mathscr{E} &amp; \mathscr{A}\otimes\mathscr{E} \ar[l]_-{\mathrm{id}_{\mathscr{A}}\otimes\rho} \\
+\mathscr{A}\otimes\mathscr{E} \ar[u]^-{\Delta\otimes\mathrm{id}_{\mathscr{E}}} &amp; \mathscr{E} \ar[l]^-{\rho} \ar[u]_-{\rho}
+}
+\]</p>
+<p>is commutative.</p>
+<p>(CM 2) If \(\eta : \mathscr{A} \to \mathscr{O}_S\) is the homomorphism \(\mathscr{A}(\varepsilon)\), the diagram
+\[
+\xymatrix{
+\mathscr{O}_S\otimes\mathscr{E} &amp; \mathscr{A}\otimes\mathscr{E} \ar[l]_-{\eta\otimes\mathrm{id}_{\mathscr{E}}} \\
+&amp; \mathscr{E} \ar[ul]^-{\cong} \ar[u]_-{\rho}
+}
+\]</p>
+<p>is commutative.</p>
+<p>It amounts to the same thing to say that the morphism \(\theta_{\mathrm{af}} : G_{\mathrm{af}}\times_S \mathbb{V}(\mathscr{E}) \to \mathbb{V}(\mathscr{E})\) corresponding
+to \(\rho\) defines an action of \(G_{\mathrm{af}}\) on \(\mathscr{E}\) (compare <a class="ref" href="#I.4.2">I, 4.2</a>).</p>
+<p>Consequently, there is a one-to-one correspondence between actions of G on \(\mathscr{E}\) and
+actions of \(G_{\mathrm{af}}\) on \(\mathscr{E}\).</p>
+<div class="thm thm-plain lemme" id="VIB.11.7">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">11.7</span></div>
+  <div class="thm-body"><p>Let G be an S-group quasi-compact and quasi-separated over S, flat and such
+that \(\mathscr{A}(G)\) is a flat \(\mathscr{O}_S\)-Module \(\mathscr{A}\), and \(\mathscr{E}\) a quasi-coherent \(\mathscr{O}_S\)-Module. We suppose
+either that G is affine over S, or that \(\mathscr{E}\) is flat over S. Let \(\rho : \mathscr{E} \to \mathscr{A}\otimes\mathscr{E}\) be a
+homomorphism defining an action of G on \(\mathscr{E}\). Let \(\mathscr{E}_0\) be a quasi-coherent sub-\(\mathscr{O}_S\)-Module
+of \(\mathscr{E}\) such that the homomorphism \(\mathscr{E}_0 \to \mathscr{A}\otimes\mathscr{E}\) deduced from \(\rho\) factors through
+the canonical homomorphism (injective, thanks to the fact that \(\mathscr{A}\) is flat!) \(\mathscr{A}\otimes\mathscr{E}_0 \to
+\mathscr{A}\otimes\mathscr{E}\) by means of the homomorphism \(\rho_0 : \mathscr{E}_0 \to \mathscr{A}\otimes\mathscr{E}_0\). Then \(\rho\) defines an action
+of G on \(\mathscr{E}_0\) (which will be called the <em>induced action</em> on \(\mathscr{E}_0\) by \(\rho\), and one says that \(\mathscr{E}_0\) is
+<em>stable</em> under \(\rho\)).</p></div>
+</div>
+<p>This follows immediately from the definitions and from (<a class="ref" href="#VIB.11.6">11.6</a>). One will note, however,
+that in general the canonical map \(\mathbb{W}(\mathscr{E}_0) \to \mathbb{W}(\mathscr{E})\) is not injective.</p>
+<div class="thm thm-plain lemme" id="VIB.11.8">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">11.8</span></div>
+  <div class="thm-body"><p>Let G be an S-group quasi-separated and quasi-compact over S such that
+\(\mathscr{A}(G)\) is a free \(\mathscr{O}_S\)-Module \(\mathscr{A}\) with basis \((\varphi_i)\), and \(\mathscr{E}\) a quasi-coherent \(\mathscr{O}_S\)-Module. We
+suppose either that G is affine over S, or that G and \(\mathscr{E}\) are flat over S. Let \(\rho : \mathscr{E} \to \mathscr{A}\otimes\mathscr{E}\)
+be a homomorphism defining an action of G on \(\mathscr{E}\), and let \(x\in \Gamma(S,\mathscr{E})\). Set
+\(\rho(x) = \sum \varphi_i\otimes x_i\), where the \(x_i\in\Gamma(S,\mathscr{E})\) are well determined by this relation. Then
+the submodule \(\mathscr{F}\) of \(\mathscr{E}\) generated by the \(x_i\) is stable under \(\rho\), quasi-coherent and of
+finite type over \(\mathscr{O}_S\), and \(x\in \Gamma(S,\mathscr{F})\).</p></div>
+</div>
+<p>It is clear that \(\mathscr{F}\) is quasi-coherent and of finite type. Axiom (CM 1) shows that
+\(\sum\Delta(\varphi_i)\otimes x_i = \sum\varphi_i\otimes\rho(x_i)\); on the other hand, \(\Delta(\varphi_i) = \sum\varphi_j\otimes a_{ij}\), whence \(\sum\varphi_j\otimes a_{ij}x_i =
+\sum\varphi_i\otimes\rho(x_i)\), whence, since the \(\varphi_i\) form a basis of \(\mathscr{A}\), \(\rho(x_i) = \sum a_{ji}\otimes x_i\), where
+\(a_{ji}\in\Gamma(S,\mathscr{A})\), which shows that \(\rho(\mathscr{F})\subset \mathscr{A}\otimes\mathscr{F}\), hence \(\mathscr{F}\) is stable under \(\rho\). Finally,
+axiom (CM 2) shows that \(x = \sum_i \eta(\varphi_i)x_i \in \Gamma(S,\mathscr{F})\).</p>
+<div class="thm thm-plain proposition" id="VIB.11.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">11.9</span></div>
+  <div class="thm-body"><p>Let G be an S-group quasi-compact and quasi-separated over S such that \(\mathscr{A} =
+\mathscr{A}(G)\) becomes locally free after a faithfully flat quasi-compact extension of the
+base S (which is the case, for example, when G is a reductive group, as we shall
+see in XXV), and let \(\mathscr{E}\) be a quasi-coherent \(\mathscr{O}_S\)-Module. We suppose either that G is
+affine over S, or that G and \(\mathscr{E}\) are flat over S. Let \(\rho : \mathscr{E} \to \mathscr{A}\otimes\mathscr{E}\) be a homomorphism
+defining an action of G on \(\mathscr{E}\). Then, for every quasi-coherent sub-\(\mathscr{O}_S\)-Module
+\(\mathscr{F}\) of \(\mathscr{E}\), there exists a smallest quasi-coherent sub-\(\mathscr{O}_S\)-Module \(\widetilde{\mathscr{F}}\) of \(\mathscr{E}\) containing \(\mathscr{F}\)
+that is stable under \(\rho\). Its formation commutes with every base extension \(S' \to S\).
+When \(\mathscr{F}\) is of finite type, so is \(\widetilde{\mathscr{F}}\).</p></div>
+</div>
+<p>One easily reduces, by faithfully flat descent, to the case where \(\mathscr{A}\) is a free \(\mathscr{O}_S\)-Module,
+in which case the proposition is a consequence of lemma <a class="ref" href="#VIB.11.8">11.8</a>.</p>
+<div class="thm thm-plain corollaire" id="VIB.11.10">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">11.10</span></div>
+  <div class="thm-body"><p>Let S be a quasi-compact and quasi-separated scheme, G an S-group
+quasi-compact and quasi-separated over S such that \(\mathscr{A}(G)\) becomes locally free after a
+faithfully flat quasi-compact extension of the base S, and let \(\mathscr{E}\) be a quasi-coherent
+\(\mathscr{O}_S\)-Module. We suppose either that G is affine over S, or that G and \(\mathscr{E}\) are flat over S.
+Suppose given an action of G on \(\mathscr{E}\). Then \(\mathscr{E}\) is the inductive limit of an increasing
+filtered family of quasi-coherent sub-\(\mathscr{O}_S\)-Modules of finite type of \(\mathscr{E}\) stable under
+G.</p></div>
+</div>
+<p>This is an immediate consequence of (<a class="ref" href="#VIB.11.9">11.9</a>), for \(\mathscr{E}\) is the inductive limit of its
+quasi-coherent sub-Modules of finite type (EGA I 9.4.9, IV 1.7.7).</p>
+<div class="thm thm-remark remarque" id="VIB.11.10.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">11.10.1</span></div>
+  <div class="thm-body"><p>J.-P. Serre has remarked that in <a class="ref" href="#VIB.11.9">11.9</a> (hence also in <a class="ref" href="#VIB.11.10">11.10</a>)
+it suffices to assume that for every affine open subset U of S, there exists a faithfully
+flat morphism \(U'\to U\), with U' affine with ring A', such that \(\mathscr{E}\otimes_{\mathscr{O}_U}\mathscr{O}_{U'}\) is defined by
+a <em>projective</em> A'-module (not necessarily free). Moreover, when S is locally
+noetherian, regular and of dimension 1, this hypothesis can be replaced by the single
+hypothesis that G be flat over S (which implies that \(\mathscr{A}(G)\) is flat); on this subject see
+J.-P. Serre, <em>Groupes de Grothendieck des schémas en groupes réductifs déployés</em>, Pub.
+Math. IHES no. 39, p. 37-52.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIB.11.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">11.11</span></div>
+  <div class="thm-body"><p>Let G be an algebraic group over the field k. The following conditions
+are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>G is affine.</p></li>
+  <li><span class="item-label">(ii)</span> <p>G is quasi-affine.</p></li>
+  <li><span class="item-label">(iii)</span> <p>One can make G act faithfully on a quasi-affine k-scheme.</p></li>
+  <li><span class="item-label">(iv)</span> <p>One can make G act faithfully on a vector space over k (not necessarily
+of finite dimension).</p></li>
+  <li><span class="item-label">(v)</span> <p>G is isomorphic to a closed subgroup of a group \(\mathrm{GL}(n)_k\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><em>Proof.</em> We have (i)⇒(ii) trivially, and (ii)⇒(iii), for G acts faithfully
+on itself by left translations. We have (iii)⇒(iv), for if G acts on X quasi-compact
+and quasi-separated over k, it also acts on the vector space \(\Gamma(X,\mathscr{O}_X)\), thanks to the fact
+that the formation of \(f_*(\mathscr{O}_X)\) (\(f : X \to \mathrm{Spec}\,k\) the structural morphism) commutes with every
+base change \(S\to \mathrm{Spec}\,k\) (EGA IV 1.7.12); hence it acts on the affine envelope
+\(X' = \mathrm{Spec}(\Gamma(X,\mathscr{O}_X))\), and the canonical morphism \(X\to X'\) is evidently compatible
+with the action of G; this said, if X is quasi-affine, i.e. \(X\to X'\) is an open immersion,
+and if G acts faithfully on X, it acts faithfully on X', or what amounts to the same thing,
+on the vector space \(V = \Gamma(X,\mathscr{O}_X)\), which proves the implication (iii)⇒(iv).</p>
+<p>Suppose now (iv), i.e. that G acts faithfully on the vector space V. Then, by
+virtue of <a class="ref" href="#VIB.11.10">11.10</a>, V is the inductive limit of finite-dimensional vector subspaces \(V_i\),
+stable under the action of G. If \(K_i\) is the kernel of the induced action of G on \(V_i\), i.e. of
+\(G\to \underline{\mathrm{Aut}}(V_i)\), then \(K_i\) is a closed subscheme of G, and the hypothesis that G acts
+faithfully is expressed at once by the fact that the intersection of the \(K_i\) is the unit
+subgroup of G. As G is noetherian, it follows that one of the \(K_i\) is already reduced to the
+unit group, hence that \(G\to \underline{\mathrm{Aut}}_{V_i}\) is a monomorphism. It is therefore a closed immersion
+by virtue of <a class="ref" href="#VIB.1.4.2">1.4.2</a>, which proves that (iv)⇒(v). As (v)⇒(i) trivially,
+this proves <a class="ref" href="#VIB.11.11">11.11</a>.</p>
+<div class="thm thm-remark remarque" id="VIB.11.11.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">11.11.1</span></div>
+  <div class="thm-body"><p>M. Raynaud has pointed out to us that one can generalize <a class="ref" href="#VIB.11.11">11.11</a> to the case
+of a quasi-compact and quasi-separated group scheme G over a scheme S locally
+noetherian, regular, of dimension \(\leqslant 1\), assuming moreover G <em>flat</em> over S. One then has
+the equivalence of the following conditions:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>G is affine over S.</p></li>
+  <li><span class="item-label">(ii)</span> <p>G is quasi-affine over S.</p></li>
+  <li><span class="item-label">(iii)</span> <p>One can make G act faithfully on a quasi-affine S-scheme.</p></li>
+  <li><span class="item-label">(iv)</span> <p>One can make G act faithfully on a quasi-coherent Module flat over S.</p></li>
+  <li><span class="item-label">(v)</span> <p>(If G is of finite type over S and S is noetherian), G is isomorphic to a closed
+subgroup of an \(\underline{\mathrm{Aut}}(V)\), where V is a locally free Module of finite type over S.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-plain lemme" id="VIB.11.12">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">11.12</span></div>
+  <div class="thm-body"><p>Let k be a field, G a quasi-compact k-group. Set \(A = \mathscr{A}(G)\).
+Given \(x\in A\), there exists a finite type sub-k-algebra V of A such that \(x\in V\),
+\(\Delta(V)\subset V\otimes_k V\) and \(u(V)\subset V\), where u denotes the involution of A corresponding to the
+inverse map of G.</p></div>
+</div>
+<p>By <a class="ref" href="#VIB.11.3">11.3</a>, one can replace G by \(G_{\mathrm{af}}\), hence we may assume G affine.</p>
+<p>Let \((\varphi_i)\) be a basis of A. Then \(\Delta(x) = \sum\varphi_i\otimes a_i\) and \(\Delta(\varphi_i) = \sum\varphi_j\otimes b_{ji}\); axiom
+(HA 1) of (I, 2) shows that \(\sum\varphi_i\otimes\Delta(a_i) = \sum\Delta(\varphi_i)\otimes a_i\), whence \(\Delta(a_i) = \sum b_{ij}\otimes a_j\). Let
+then V be the sub-k-algebra of A generated by the \(b_{ij}\) and the \(u(b_{ij})\). It is clear that V is
+a k-algebra of finite type. Axiom (HA 1) also shows that \(\sum\Delta(\varphi_j)\otimes b_{ji} = \sum\varphi_j\otimes
+\Delta(b_{ji})\), and one deduces that \(\Delta(b_{ij}) = \sum b_{ik}\otimes b_{kj}\) and that \(\Delta(u(b_{ij})) = \sum u(b_{kj})\otimes u(b_{ik})\).
+Since \(\Delta\) is an algebra homomorphism, one deduces that \(\Delta(V)\subset V\otimes_k V\)
+and \(u(V)\subset V\). Finally, axiom (HA 2) of (I, 2) shows that \(a_i = \sum\eta(a_j)b_{ij}\) and that
+\(x = \sum\eta(\varphi_i)a_i\), so that \(x\in V\).</p>
+<div class="thm thm-plain proposition" id="VIB.11.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">11.13</span></div>
+  <div class="thm-body"><p>Let k be a field and G an affine k-group with algebra A. Then G
+is the projective limit of an increasing filtered system of affine k-groups of finite type,
+whose transition morphisms are faithfully flat.</p></div>
+</div>
+<p>As the set of finite type sub-k-algebras of A stable under \(\Delta\) and u is stable
+under generation, A is the inductive limit of an increasing filtered family \((B_i)_{i\in I}\) of
+finite type sub-k-algebras of A stable under \(\Delta\) and u. Then each algebra \(B_i\), equipped
+with the homomorphism \(B_i \to B_i\otimes_k B_i\) deduced from \(\Delta\) and with the restriction of u to \(B_i\), is equipped
+with a structure of involutive augmented associative hyperalgebra, hence (I, 2) is the
+k-algebra of an affine k-group \(G_i\), of finite type over k. Finally, since \(A = \varinjlim V_i\),
+\(G = \varprojlim G_i\) (EGA IV 8.2.3). The transition morphisms are faithfully flat
+by the following lemma:</p>
+<div class="thm thm-plain lemme" id="VIB.11.14">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">11.14</span></div>
+  <div class="thm-body"><p>Let k be a field, G and H two affine k-groups of finite type, \(u :
+G \to H\) a morphism of k-groups, and \(u^{\natural} : B \to A\) the corresponding homomorphism of
+k-algebras. For u to be faithfully flat, it is necessary and sufficient that \(u^{\natural}\) be injective.</p></div>
+</div>
+<p>The condition is evidently necessary (EGA IV 2.2.3 and \(0_{\mathrm{IV}}\) 6.6.1). Let us show
+that it is sufficient. Set \(K = \mathrm{Ker}\,u\). Then G/K is a k-group of finite type
+(<a class="ref" href="#VIA.2">VI<sub>A</sub> 2</a>), and u factors as \(G \xrightarrow{\ p\ } G/K \xrightarrow{\ v\ } H\), where p is faithfully flat (<a class="ref" href="#VIA.2">VI<sub>A</sub> 2</a>) and
+v is a monomorphism of k-groups of finite type, hence a closed immersion
+(<a class="ref" href="#VIB.1.4.2">1.4.2</a>). Since H is an affine scheme, and v is a closed immersion, G/K is an affine scheme (EGA I 4.2.3), and, if
+we denote by C the algebra of G/K, the homomorphism \(v^{\natural} : B \to C\) is surjective (loc. cit.). Now,
+since \(u^{\natural}\) is injective, and \(u^{\natural} = p^{\natural}\circ v^{\natural}\), \(v^{\natural}\) is also injective: it is an isomorphism,
+hence v is an isomorphism, and, since p is faithfully flat, the same holds for u.</p>
+<div class="thm thm-remark definition" id="VIB.11.15">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">11.15</span></div>
+  <div class="thm-body"><p>Given a field k, a k-vector space V, a k-group
+G acting on V, and a vector \(v\in V\), we say that v is <em>semi-invariant</em> under G if the
+vector subspace \(kv\) is stable under G.</p></div>
+</div>
+<p>Denote by A the algebra of G, and by \(\rho : V \to A\otimes_k V\) the linear map defining
+the action of G on V. Saying that v is semi-invariant under G amounts to saying that there exists
+\(\lambda\in A\) such that, for every \(w\in kv\), \(\rho(w) = \lambda\otimes w\). When \(v\neq 0\), the element \(\lambda\in A\) is
+well determined by this relation; it will be called the <em>weight</em> of the semi-invariant element \(v\).</p>
+<p>Saying that v is semi-invariant of invariant \(\lambda\) amounts to saying that \(\varphi(g,v) = \lambda(g)v\) for
+every \(g\in G(k)\), where \(\lambda : G \to \mathbb{G}_{m,k}\) is the morphism defined by \(\lambda\). One sees therefore that \(\lambda\)
+is a character of G, called the <em>character associated</em> to the semi-invariant element v.</p>
+<div class="thm thm-plain theoreme" id="VIB.11.16">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">11.16</span> (Chevalley)</div>
+  <div class="thm-body"><p>Let k be a field, G an affine algebraic k-group,
+H a closed group subscheme of G. Then there exists a finite number of linearly
+independent elements \(a_i\) of the algebra A of G, such that H is the largest closed group
+subscheme of G under which the \(a_i\) are semi-invariant; one may moreover
+assume that all the \(a_i\) have the same weight under H.</p></div>
+</div>
+<p>Recall that, since G is affine, so is H (I 4.2.3). Let A
+(resp. B) be the algebra of G (resp. H); by EGA I 4.2.3, there exists an ideal I of A
+such that B is isomorphic to A/I. Since G acts on itself by left
+translations, it also acts on A, this action being expressed by the diagonal map
+\(\Delta : A \to A\otimes_k A\) (I, 2 and 7.2). Since G is of finite type over k, A is of finite
+type over k, hence I admits a finite system of generators \((g_1,\ldots,g_r)\). It follows from
+(<a class="ref" href="#VIB.11.9">11.9</a>) that there exists a finite-dimensional vector subspace V of A stable under G
+and containing each of the \(g_i\). Then set \(W = V\cap I\); it is a vector space over
+k of finite dimension, whose dimension we shall denote by d. Since V contains all
+the \(g_i\), W generates the ideal I. Denote by \(p : A \to A/I = B\) the canonical map, and by
+\(q = p\otimes\mathrm{id}_A : A\otimes_k A \to (A/I)\otimes_k A\). Then the action of H on A is determined by
+\(q\circ\Delta : A \to B\otimes_k A\). Since H is a group subscheme of G, the diagonal map
+\(A/I \to (A/I)\otimes_k(A/I) = ((A/I)\otimes_k A)/((A/I)\otimes_k I)\) is deduced from \(q\circ\Delta\) by passage to the quotient, which shows
+that \((q\circ\Delta)(I) \subset (A/I)\otimes_k I\); in other words, I is stable under H. Since V is
+stable under G, hence under H, we see that W is stable under H.</p>
+<p>Set \(E = \bigwedge^d V\), let \((w_1,\ldots,w_d)\) be a basis of W over k, and let \((e_0,\ldots,e_n)\) be a
+basis of E over k containing \(e_0 = w_1\wedge\cdots\wedge w_d\). The action of G on V determines
+canonically an action of G on \(\bigwedge^d V\), which defines a linear map
+\(\rho : E \to A\otimes_k E\). Set \(\rho(e_i) = \sum a^j_i\otimes e_j\), and \(a_i = a^0_i\). Since W is stable under H, if
+we set \(\sigma = (p\otimes\mathrm{id}_E)\circ\rho : E \to (A/I)\otimes_k E\), it is clear that \(\sigma(e_0)\) is proportional to
+\(e_0\); in other words, for \(1\leqslant i\leqslant n\), we have \(a_i \in I\). Axiom (CM 1) of (I, 7.2) applied to
+\(\rho(e_0) = \sum a_i\otimes e_i\) shows that \(\sum\Delta(a_i)\otimes e_i = \sum a_i\otimes\rho(e_i) = \sum a_i\otimes a^j_i\otimes e_j\), from which one
+deduces that \(\Delta(a_i) = a_0\otimes a_i + \sum_{j\geqslant 1} a_j\otimes a^i_j\); hence, since for \(j\geqslant 1\), \(a_j\in I\), we see that
+\(q\circ\Delta(a_i) = p(a_0)\otimes a_i\), so that for \(1\leqslant i\leqslant n\), \(a_i\) is semi-invariant under H with weight
+\(p(a_0)\), independent of i. Extract from the system \((a_1,\ldots,a_n)\) a maximal system of
+linearly independent vectors, which we may assume is written \((a_1,\ldots,a_m)\).
+Then the \(a_i\), \(i=1,\ldots,m\), are linearly independent, semi-invariant under H, and
+of the same weight.</p>
+<p>Conversely, let H' be a closed group subscheme of G under which each
+of the \(a_i\) (\(1\leqslant i\leqslant m\)) is semi-invariant. Let us show that \(H^1 = H\). There exists likewise an
+ideal I' of A such that the algebra B' of H' is isomorphic to A/I'; denote by \(p' : A \to A/I'\)
+the canonical map, and by \(q' = p'\otimes\mathrm{id}_A\). By hypothesis, for \(1\leqslant i\leqslant m\), there exists
+\(\lambda_i \in B'\) such that \(q'\circ\Delta(a_i) = \sum p'(a_j)\otimes a^i_j = \lambda_i\otimes a_i\). Now axiom (CM 2) of (I,
+7.2) shows that \(e_i = \sum\eta(a^i_j)e_j\), hence that \(\eta(a^i_j) = \delta_{ij}\) (Kronecker symbol);
+the equality \(\sum p'(a_j)\otimes\eta(a^i_j) = \lambda_i\otimes\eta(a_i)\) thus reads \(p'(a_i) = 0\) for \(1\leqslant i\leqslant m\), for
+\(\eta(a_i) = \eta(a^0_i) = 0\) for \(1\leqslant i\leqslant m\); consequently, we have \(a_i \in I'\) for \(1\leqslant i\leqslant m\),
+so that \(a_i \in I'\) for \(1\leqslant i\leqslant n\). Hence, if we set \(\sigma' = (p'\otimes \mathrm{id}_E)\circ\Delta\), \(\sigma'(e_0) =
+\sum p'(a_i)\otimes e_i\) is proportional to \(e_0\), so that \(q'\circ\Delta(W) \subset (A/I')\otimes_k W\); in other words,
+W is stable under H'. Since W generates the ideal I, I is stable under H', hence
+\(q'\circ\Delta(I) \subset (A/I')\otimes_k I\), and \(q'\circ\Delta\) defines by passage to the quotient a linear map
+\(A/I \to (A/I')\otimes_k(A/I) = ((A/I')\otimes_k A)/((A/I')\otimes_k I)\), hence the restriction to \(H'\times_k H\) of the multiplication morphism
+of G factors through H, which implies that H' is a group subscheme of H, q.e.d.</p>
+<div class="thm thm-plain theoreme" id="VIB.11.17">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">11.17</span> (Chevalley)</div>
+  <div class="thm-body"><p>Let k be a field, G an affine k-group (not necessarily
+algebraic), and H a closed group subscheme of G normal in
+G; then the quotient sheaf (for the (fpqc) topology) G/H is representable by an
+affine k-group.</p></div>
+</div>
+<p><strong>First case</strong>: Suppose first G algebraic. By (VI<sub>A</sub> 2), the cokernel K
+of the injection \(H \to G\) exists, the canonical morphism \(p : G \to K\) is covering for the
+(fpqc) topology, and K represents the quotient sheaf G/H for the (fpqc) topology;
+it therefore remains to show that K is affine.</p>
+<p>Suppose first k algebraically closed, G reduced and connected and H reduced. By
+(<em>BIBLE</em> 4, cor. of th. 1), there exists a finite-dimensional linear representation
+\(\rho : G \to \mathrm{GL}(V)\) such that \((\mathrm{Ker}\,\rho)_{\mathrm{r\acute{e}d}} = H\). By <a class="ref" href="#VIB.11.11">11.11</a>, \(G/\mathrm{Ker}\,\rho\) is affine, hence \((G/H)/(\mathrm{Ker}\,\rho/H)\) is affine, hence also
+\(G/H\), the group \(\mathrm{Ker}\,\rho/H\) being finite.</p>
+<p>If k is algebraically closed, and G and H reduced, then \((G/H)/(G^0/H\cap G^0)\) is finite,
+as a quotient of \(G/G^0\), and \(G^0/H\cap G^0\) is affine, hence G/H is affine.</p>
+<p>In the case where k is algebraically closed, and G and H arbitrary, \((G\times_k H)_{\mathrm{r\acute{e}d}}\) is
+isomorphic to \((G_{\mathrm{r\acute{e}d}})\times_k(H_{\mathrm{r\acute{e}d}})\), hence \((G_{\mathrm{r\acute{e}d}})/(H_{\mathrm{r\acute{e}d}})\) is isomorphic to \((G/H)_{\mathrm{r\acute{e}d}}\).
+Since \((G_{\mathrm{r\acute{e}d}})/(H_{\mathrm{r\acute{e}d}})\) is affine, so is G/H
+(EGA I 5.1.10), for, since G/H is of finite type over k, its nilradical is nilpotent.</p>
+<p>In the case where k is arbitrary, \((G\otimes_k \overline{k})/(H\otimes_k \overline{k})\) is isomorphic to \((G/H)\otimes_k \overline{k}\)
+(<a class="ref" href="#VIB.9.2">9.2</a> v)); hence, since the first is affine, so is
+the second, hence G/H is affine.</p>
+<p><strong>Second case</strong>: General case. By (<a class="ref" href="#VIB.11.13">11.13</a>), the algebra A of G is the inductive limit
+of an increasing filtered family \((A_i)_{i\in I}\) of finite type subalgebras of A stable
+under the diagonal map and the involution. By (EGA I 4.2.3), H is affine, and if
+we denote by B the algebra of H, the homomorphism \(A\to B\) deduced from the injection \(H\to G\) is
+surjective. Set \(I = \mathrm{Ker}(A\to B)\), \(I_i = I\cap A_i\) and \(B_i = A_i/I_i\); since the structure
+of involutive augmented associative hyperalgebra of A passes to the quotient through
+I, one easily checks that that of \(A_i\) passes to the quotient through \(I_i\), so that
+\(B_i\) is the algebra of an affine k-group of finite type \(H_i\); it is clear that \(B = \varinjlim B_i\).
+By (EGA I 4.2.3), \(H_i\) is isomorphic to a closed group subscheme of \(G_i\).</p>
+<p>By (<a class="ref" href="#VIB.6.7">6.7</a>), the fact that H is normal in G is expressed by saying that a certain
+morphism \(H\times_k G \to G\) factors through the injection \(H\to G\); in other words, that
+the corresponding homomorphism \(A \to B\otimes_k A\) factors through the canonical
+homomorphism \(A \to B\); one easily checks that the homomorphism \(A_i \to B_i\otimes_k A_i\) defined
+in an analogous way factors through \(A_i \to B_i\), hence that \(H_i\) is normal in
+\(G_i\). By what was seen above, \(G_i\) being of finite type over k, \(G_i/H_i\) is
+representable by an affine k-group \(K_i\), whose algebra we shall denote by \(C_i\). Then set
+\(C = \varinjlim C_i\), and let \(K = \varprojlim K_i\) be the affine k-scheme with algebra C (EGA IV 8.2.3).</p>
+<p>Let us show that K represents G/H; for this, it suffices to check that \(H\times_k G
+\xrightarrow{\ \sim\ } G\times_k G\), and that the morphism \(G\to K\) is covering for the (fpqc) topology (IV, 4.3).
+Now for each i, we have \(H_i\times_k G_i \xrightarrow{\ \sim\ } G_i\times_{k_i} G_i\), hence the same holds for the morphism
+obtained by passing to the projective limit; finally, each of the morphisms \(G_i \to K_i\)
+is faithfully flat (<a class="ref" href="#VIB.9.2">9.2</a> (xi)), in other words \(C_i\) is faithfully flat over \(A_i\); since
+\(A = \varinjlim A_i\) and \(C = \varinjlim C_i\), one deduces that C is faithfully flat over A, so that
+\(G\to K\) is a faithfully flat morphism. Since this morphism is affine, it is
+quasi-compact, hence covering for the (fpqc) topology, q.e.d.</p>
+<nav class="pager"><span><a href="VIB-10.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIIA.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIB-11">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

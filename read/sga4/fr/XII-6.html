@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XII · 6. Premières réductions — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XII, 6. Premières réductions. Nous utilisons l&#x27;abréviation (f,F,g) pour désigner les données de 5.1 dans l&#x27;un quelconque des trois cas (i), (ii) ou (iii) de ce théorème.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/XII-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XII-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XII-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XII-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XII · 6. Premières réductions — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé XII, 6. Premières réductions. Nous utilisons l&#x27;abréviation (f,F,g) pour désigner les données de 5.1 dans l&#x27;un quelconque des trois cas (i), (ii) ou (iii) de ce théorème.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/XII-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XII · 6. Premières réductions — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/XII-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"M. Artin"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé XII</nav>
+<main>
+<h2 id="XII.6">6. Premières réductions</h2>
+<p>Nous utilisons l'abréviation \((f,F,g)\) pour désigner les données de
+5.1 dans l'un quelconque des trois cas (i), (ii) ou (iii) de ce théorème.</p>
+<div class="thm thm-plain lemma" id="XII.6.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>Pour que 5.1 soit vrai pour les données \((f,F,g)\), où \(f,F\) sont fixés,
+et \(g\) quelconque, il suffit que pour tout \(S\)-schéma \(\bar S\), localisé strict d'un schéma
+localement de type fini \(S'\) sur \(S\) en un point qui est fermé dans sa fibre, le
+théorème soit vrai pour \((\bar f, \bar F, \bar g)\), où \(\bar f, \bar F\) sont déduits de \(f, F\) par le changement
+de base \(\bar S \to S\), et où \(\bar g : \bar s \to \bar S\) est l'inclusion du point fermé de \(\bar S\).</p></div>
+</div>
+<p>Démonstration. On peut supposer évidemment \(S,S'\) affines, spectres d'anneaux
+\(A,A'\). Alors \(A'\) est la limite inductive de ses sous-\(A\)-algèbres de type fini
+\(A'_i\), et utilisant la théorie de passage à la limite (VII 5.11 et 5.14), on
+est ramené à prouver 5.1 pour les \((f, F, g_i)\) où \(g_i : \operatorname{Spec}(A'_i) = S'_i \to S\), ce
+qui nous ramène au cas où \(g\) est de type fini. Pour prouver que les homomor-
+phisme de changement de base sont des isomorphismes, il suffit de prouver
+qu'ils induisent des isomorphismes sur les fibres des faisceaux en jeu, et
+il suffit de regarder les fibres géométriques en des points \(s'\) de \(S'\) qui
+sont fermés dans leur fibre sur \(S\) (VIII 3.13). Soit \(\bar s'\) un point géométrique
+de \(S'\) correspondant à une clôture séparable de \(k(s')\) ; comme \(s'\) est algébrique
+sur le point correspondant \(s\) de \(S\), \(k(\bar s')\) est donc aussi une clôture séparable
+de \(k(s)\). Désignons par \(\bar s\) le préschéma \(\bar s'\), considéré comme étant au-dessus de
+\(S\), i.e. considéré comme point géométrique de \(S\), et considérons les localisés
+stricts \(\bar S\) et \(\bar S'\) de \(S\) en \(\bar s\) et en \(\bar s'\) respectivement, de sorte qu'on a un carré
+commutatif.
+\[
+\xymatrix{
+\bar s' \ar[r] \ar[d] &amp; \bar s \ar[d] \\
+\bar S' \ar[r] &amp; \bar S
+}
+\]
+où la première flèche horizontale est un isomorphisme. Compte tenu de VIII 5.2
+et 5.3, l'homomorphisme induit sur les fibres en \(\bar s\) par l'homomorphisme de
+changement de base relatif à \((f,F,g)\) s'identifie à l'homomorphisme
+\[
+H^i(\bar X, \bar F) \longrightarrow H^i(\bar X', \bar F')
+\]
+induit par \(\bar X' \to \bar X\), où \(\bar X\) et \(\bar X'\) désignent les schémas déduits de \(X\) par les
+changements de base \(\bar S \to S\) et \(\bar S' \to S\). Or le carré commutatif ci-dessus
+fournit de façon évidente un carré commutatif
+\[
+\xymatrix{
+H^i(\bar X_{\bar s}, \bar F) \ar[r] &amp; H^i(\bar X'_{\bar s}, \bar F') \\
+H^i(\bar X, \bar F) \ar[r] \ar[u] &amp; H^i(\bar X', \bar F') \ar[u]
+}
+\]
+où la première flèche horizontale est encore un isomorphisme, donc la deuxième
+flèche horizontale est un isomorphisme dès que les deux flèches verticales le
+sont. Or c'est ce qu'assure l'hypothèse de (6.1), cqfd.</p>
+<p>6.1.1 Ainsi, pour prouver 5.1 dans une situation \((F,f,-)\), on est ramené à
+étudier le cas particulier 5.5, avec \(S\) strictement local. Cela nous amène à
+étudier de façon générale la situation où on a un morphisme \(h : Y \to X\) de
+schémas, et où on se propose de donner les conditions générales moyennant
+lesquelles les homomorphismes correspondants
+\[
+H^i(X, F) \longrightarrow H^i(Y, h^*(F))
+\]
+sont bijectifs. Le présent numéro donnera quelques résultats auxiliaires
+faciles sur cette situation, que (pour la commodité de références ultérieures)
+nous énoncerons avec plus de généralité et de précision qu'il ne serait néces-
+saire pour la démonstration de 5.1.</p>
+<div class="thm thm-plain lemma" id="XII.6.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>Soient \(C,C'\) deux catégories abéliennes, \(T^\bullet = (T^i)\) et \(T'^\bullet = (T'^i)\)
+deux foncteurs cohomologiques de \(C\) dans \(C'\), \(\varphi = (\varphi^i)\) un homomorphisme de
+foncteurs cohomologiques de \(T^\bullet\) dans \(T'^\bullet\). On suppose \(T^\bullet\) et \(T'^\bullet\) nuls en degrés
+\(&lt; 0\), et \(T^i\) effaçable pour \(i &gt; 0\). Soit \(n\) un entier. Les conditions suivantes
+sont équivalentes :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> \(\varphi^i\) est un isomorphisme pour \(i \leq n\), un monomorphisme pour \(i = n + 1\).</li>
+<li><span class="item-label">b)</span> (Si \(n \geq -1\)). L'homomorphisme \(\varphi^i\) est un monomorphisme si \(i = 0\), et un
+épimorphisme si \(i \leq n\).</li>
+<li><span class="item-label">c)</span> (Si \(n \geq 0\)). L'homomorphisme \(\varphi^0\) est un isomorphisme, et les \(T'^i\) sont effa-
+çables pour \(0 &lt; i \leq n\).</li>
+</ol>
+<p>Si ces conditions sont remplies, et si \(A \in \operatorname{Ob}(C)\), alors
+\(\varphi^{n+1}(A) : T^{n+1}(A) \longrightarrow T'^{n+1}(A)\) est un épimorphisme (donc un isomorphisme)
+si et seulement si \(T'^{n+1}(A)\) est effaçable, i.e. s'il existe un monomorphisme
+\(A \to B\) tel que l'homomorphisme \(T'^{n+1}(A) \to T'^{n+1}(B)\) correspondant soit nul.
+Si \(C' = (\mathrm{Ab})\) (catégorie des groupes abéliens), et si \(\xi \in T'^{n+1}(A)\), alors \(\xi\)
+est dans l'image de \(T^{n+1}(A)\) si et seulement si \(\xi\) est effaçable, i.e. s'il
+existe un monomorphisme \(A \to B\) tel que l'image de \(\xi\) dans \(T'^{n+1}(B)\) soit nulle.</p></div>
+</div>
+<p>Démonstration. Evidemment a) implique b) et c). Comme les hypothèses faites
+sur \(T^\bullet\) impliquent que les \(T^i\) \((i &gt; 0)\) sont les satellites droits de \(T^0\), l'im-
+plication c) \(\Longrightarrow\) b) résulte de la caractérisation axiomatique des foncteurs
+satellites ; elle résulte également, par récurrence sur \(n\), de la dernière
+assertion de 6.2, qui se démontre par l'argument bien connu qu'on se dispense
+se répéter ici (cf. démonstration de 6.″ ci-dessous). L'implication b) \(\Longrightarrow\) c)
+est triviale si \(n = 1\), et si \(n \geq 0\) on procède par récurrence sur \(n\) : l'hypo-
+thèse de récurrence nous permet de supposer que \(\varphi^i\) est un isomorphisme pour
+\(i \leq n-1\), un monomorphisme pour \(i = n\), donc par l'hypothèse un isomorphisme
+aussi pour \(i = n\), et il reste à montrer que c'est un monomorphisme pour
+\(i = n+1\), utilisant que \(\varphi^n\) est un isomorphisme. Soit \(A \to B\) un monomorphisme
+qui efface \(T^{n+1}\), d'où une suite exacte \(0 \to A \to B \to C \to 0\) dans \(C\),
+et un homomorphisme de suites exactes dans \(C'\) :
+\[
+\xymatrix{
+T^n(B) \ar[r] \ar[d] &amp; T^n(C) \ar[r] \ar[d] &amp; T^{n+1}(A) \ar[r] \ar[d] &amp; T^{n+1}(B) \ar[d] \\
+T'^n(B) \ar[r] &amp; T'^n(C) \ar[r] &amp; T'^{n+1}(A) \ar[r] &amp; T'^{n+1}(B)
+}
+\]
+où les deux premières flèches verticales sont des isomorphismes d'après ce
+qu'on vient de voir, et \(T^{n+1}(A) \to T^{n+1}(B)\) est nul par construction. Alors
+le lemme des cinq implique que \(T^{n+1}(A) \to T'^{n+1}(A)\) est un monomorphisme, cqfd.</p>
+<div class="thm thm-plain corollary" id="XII.6.3">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body"><p>Supposons que \(T^\bullet, T'^\bullet\) proviennent de foncteurs cohomologiques
+(dénotés par les mêmes symboles) sur la catégorie dérivée droite [3] \(D^+(C)\),
+à valeur dans \(C'\) ; on ne suppose pas nécessairement les \(T^i\) \((i &gt; 0)\) effaçables.
+On suppose que \(K^\bullet \in D^+(C)\), \(H^i(K^\bullet) = 0\) pour \(i &lt; 0\) implique \(T^i(K^\bullet) = T'^i(K^\bullet) = 0\)
+pour \(i &lt; 0\). Soit \(K^\bullet \in \operatorname{Ob} D^+(C)\) un complexe borné à gauche dans \(C\) tel que
+\(H^i(K^\bullet) = 0\) pour \(i &lt; 0\).</p>
+<ol class="enumerate">
+<li><span class="item-label">(i)</span> Si la condition a) de 6.2 est satisfaite, alors l'homomorphisme
+\(\varphi^i(K^\bullet) = T^i(K^\bullet) \to T'^i(K^\bullet)\) est un isomorphisme pour \(i &lt; n\), un monomorphisme
+pour \(i = n+1\).</li>
+<li><span class="item-label">(ii)</span> Soit de plus \(L^\bullet \in \operatorname{Ob} D^+(C)\) tel que \(H^i(L^\bullet) = 0\) pour \(i &lt; 0\), et soit
+\(u : L^\bullet \to K^\bullet\) un homomorphisme dans \(D^+(C)\), induisant un homomorphisme injec-
+tif \(H^0(u) : H^0(L^\bullet) \to H^0(K^\bullet)\). Alors, pour que \(T^{n+1}(L^\bullet) \to T'^{n+1}(L^\bullet)\) soit
+surjectif, il faut et il suffit que l'image de \(T'^{n+1}(L^\bullet)\) dans \(T'^{n+1}(K^\bullet)\) soit
+contenue dans celle de \(T^{n+1}(K^\bullet)\). Si \(C' = (\mathrm{Ab})\), et si \(\xi \in T'^{n+1}(L^\bullet)\), alors \(\xi\)
+est dans l'image de \(T^{n+1}(L^\bullet)\) si et seulement si son image dans \(T'^{n+1}(K^\bullet)\) est
+dans celle de \(T^{n+1}(K^\bullet)\).</li>
+</ol></div>
+</div>
+<p>Rappelons que l'hypothèse que \(T^\bullet\) et \(T'^\bullet\) proviennent de foncteurs
+cohomologiques sur \(D^+(C)\) peut s'expliciter en disant qu'ils proviennent de
+foncteurs cohomologiques sur la catégorie abélienne des complexes bornés à
+gauche de \(C\), commutant aux translations des degrés, transformant des homomor-
+phismes de complexes homotopes à zéro en des homomorphismes nuls de \(C'\), et
+transformant tout homomorphisme \(u : K^\bullet \to L^\bullet\) de complexes qui est un quasi-
+isomorphisme (i.e. qui induit des isomorphismes \(H^i(K^\bullet) \to H^i(L^\bullet)\)) en un
+isomorphisme de \(C'\). Pratiquement, tous les foncteurs cohomologiques de \(C\) dans
+\(C'\) qu'on rencontre sont obtenus ainsi.</p>
+<p>Démonstration de 6.3. Prouvons d'abord (i). L'assertion est évidente si
+\(H^i(K^\bullet) = 0\) pour \(i \leq n+1\), car alors d'après les propriétés de degrés imposées
+à \(T^\bullet\), \(T'^\bullet\), on aura \(T^i(K^\bullet) = T'^i(K^\bullet) = 0\) pour \(i \leq n+1\). Soit d'autre part \(m\)
+un entier \(\geq 0\) tel que \(H^i(K^\bullet) = 0\) pour \(i &lt; m\) : il en existe, par exemple \(m = 0\)
+fait l'affaire. Nous procédons par récurrence descendante sur \(m\), l'assertion
+étant prouvée si \(m = n+2\). Nous supposons donc l'assertion prouvée pour les
+\(m' &gt; m\), et la prouvons pour \(m\). D'après l'hypothèse sur les degrés de \(K^\bullet\), \(K^\bullet\)
+est quasi-isomorphe à un complexe à degrés \(\geq m\), donc on peut le supposer
+à degrés \(\geq m\). Il s'ensuit une suite exacte de complexes
+\[
+0 \longrightarrow H^m [-m] \longrightarrow K^\bullet \longrightarrow K'^\bullet \longrightarrow 0 ,
+\]
+où \(H^m = H^m(K^\bullet)\), où le signe \([-m]\) indique translation de \(-m\) sur les degrés d'un
+complexe, et où \(K'^\bullet\) est défini comme conoyau. Donc les objets de cohomologie
+de \(K'^\bullet\) sont ceux de \(K^\bullet\) en degrés \(\geq m+1\), et nuls en degrés \(\leq m+1\) ; en particu-
+lier, on peut appliquer l'hypothèse de récurrence à \(K'^\bullet\). La suite exacte
+précédente donne lieu à un homomorphisme de suites exactes
+\[
+\xymatrix{
+T^{i-1}(K'^\bullet) \ar[r] \ar[d] &amp; T^{i-m}(H^m) \ar[r] \ar[d] &amp; T^i(K^\bullet) \ar[r] \ar[d] &amp; T^i(K'^\bullet) \ar[r] \ar[d] &amp; T^{i+1-m}(H^m) \ar[d] \\
+T'^{i-1}(K'^\bullet) \ar[r] &amp; T'^{i-m}(H^m) \ar[r] &amp; T'^i(K^\bullet) \ar[r] &amp; T'^i(K'^\bullet) \ar[r] &amp; T'^{i+1-m}(H^m)
+}
+\]
+Faisant alors \(i \leq n\) dans le diagramme précédent, et tenant compte de l'hypo-
+thèse de récurrence et de \(m \geq 0\), on trouve que les flèches verticales autours
+de la flèche verticale médiane sont des isomorphismes et a fortiori des épi-
+morphismes, et que la flèche verticale de droite est un monomorphisme, donc
+par le lemme des cinq la flèche verticale médiane est un épimorphisme. Faisant
+\(i \leq n+1\), on trouve de même que les flèches verticales autour de la médiane
+sont des monomorphismes, la flèche verticale de gauche étant un isomorphisme
+et a fortiori un épimorphisme, d'où on conclut par le lemme des cinq que la
+flèche verticale médiane est un monomorphisme, ce qui établit 6.3 (i).</p>
+<p>Pour établir la deuxième assertion 6.3 (ii), on utilise de même la
+suite exacte
+\[
+0 \longrightarrow L^\bullet \longrightarrow K^\bullet \longrightarrow K'^\bullet \longrightarrow 0 ,
+\]
+où \(K^\bullet\) est défini comme le mapping-cylinder de \(L^\bullet \to K^\bullet\), donc est encore à
+cohomologie à degrés positifs. La "chasse au diagramme" habituelle dans
+\[
+\xymatrix{
+T^n(K^\bullet) \ar[r] \ar[d] &amp; T^n(K'^\bullet) \ar[r] \ar[d] &amp; T^{n+1}(L^\bullet) \ar[r] \ar[d] &amp; T^{n+1}(K^\bullet) \ar[r] \ar[d] &amp; T^{n+1}(K'^\bullet) \ar[d] \\
+T'^n(K^\bullet) \ar[r] &amp; T'^n(K'^\bullet) \ar[r] &amp; T'^{n+1}(L^\bullet) \ar[r] &amp; T'^{n+1}(K^\bullet) \ar[r] &amp; T'^{n+1}(K'^\bullet)
+}
+\]
+donne alors la dernière assertion de 6.3, compte tenu du fait que (en vertu
+de la première partie déjà démontrée) les deux premières flèches verticales
+sont des isomorphismes, les deux dernières des monomorphismes. Cela achève
+la démonstration de 6.3.</p>
+<div class="thm thm-plain lemma" id="XII.6.4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body"><p>Le théorème (5.1) est vrai si \(f\) est fini.</p></div>
+</div>
+<p>Cela résulte aussitôt en effet de VIII 5.5 et 5.8.</p>
+<div class="thm thm-plain proposition" id="XII.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body"><p>Soit \(h : Y \to X\) un morphisme de schémas quasi-compacts et
+quasi-séparés. Dans (i) ci-dessous, \(I\) désigne un ensemble donné ayant au moins
+deux points, dans (ii) et (iii), \(\mathbb{L}\) désigne une partie non-vide de l'ensemble
+\(\mathbb{P}\) des nombres premiers, et dans (iii) \(n\) désigne un entier.</p>
+<p>(i) Les conditions suivantes sont équivalentes :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> Pour tout faisceau d'ensembles \(F\) sur \(X\), l'application canonique
+\[
+H^0(X,F) \longrightarrow H^0(Y,h^*(F))
+\]
+est injective (resp. bijective).</li>
+<li><span class="item-label">b)</span> Pour tout morphisme fini \(X' \to X\), désignant par \(h' : Y' \to X'\)
+le morphisme déduit de \(h\) par le changement de base \(X' \to X\), l'application
+canonique
+\[
+H^0(X', I_{X'}) \longrightarrow H^0(Y', I_{Y'})
+\]
+déduite de \(h'\) est injective (resp. bijective).</li>
+<li><span class="item-label">b')</span> Avec les notations de b), l'application \(U \mapsto h'^{-1}(U)\) de l'en-
+semble des parties de \(Y'\) à la fois ouvertes et fermées dans l'ensemble des
+parties de \(X'\) à la fois ouvertes et fermées est injective (resp. bijective).</li>
+<li><span class="item-label">b'')</span> (Si \(X\) localement noethérien). Avec les notations de b), l'ap-
+plication induite sur les ensembles de composantes connexes
+\[
+\pi_0(h') : \pi_0(Y') \longrightarrow \pi_0(X')
+\]
+est surjective (resp. bijective), ou encore : si \(X'\) est non-vide (resp. connexe
+non-vide) il en est de même de \(Y'\).</li>
+</ol>
+<p>De plus, si ces conditions sont satisfaites, alors pour tout faisceau
+en groupes \(F\) sur \(X\), le foncteur \(P \mapsto h^*(P)\) de la catégorie des torseurs
+(=fibrés principaux homogènes) sous \(F\) dans la catégorie des torseurs sous
+\(h^*(F)\) est fidèle (resp. pleinement fidèle), et a fortiori, dans le cas respé,
+l'application canonique
+\[
+H^1(X,F) \longrightarrow H^1(Y,h^*(F))
+\]
+est injective. Enfin, sous les mêmes hypothèses, le foncteur \(X' \mapsto Y' = X' \times_X Y\)
+de la catégorie des revêtements étales de \(X\) dans la catégorie des revêtements
+étales de \(Y\) est fidèle (resp. pleinement fidèle).</p>
+<p>(ii) Les conditions suivantes sont équivalentes :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> Pour tout faisceau \(F\) de groupes ind-\(\mathbb{L}\)-finis sur \(X\), l'application
+canonique
+\[
+H^i(X,F) \longrightarrow H^i(Y,h^*(F))
+\]
+est bijective pour \(i = 0,1\).</li>
+<li><span class="item-label">b)</span> Pour tout morphisme fini \(X' \to X\), désignant par \(h' : Y' \to X'\)
+le morphisme déduit de \(h\) par changement de base, et pour tout \(\mathbb{L}\)-groupe fini
+ordinaire \(G\), l'application canonique
+\[
+H^i(X', G_{X'}) \longrightarrow H^i(Y', G_{Y'})
+\]
+est bijective pour \(i = 0,1\).</li>
+<li><span class="item-label">b')</span> (Si \(\mathbb{L} = \mathbb{P}\)). Avec les notations de b), le foncteur image inverse
+par \(h'\) induit une équivalence de la catégorie des revêtements étales de \(X'\)
+avec la catégorie des revêtements étales de \(Y'\).</li>
+<li><span class="item-label">b'')</span> (Si \(X\) noethérien, \(\mathbb{L} = \mathbb{P}\)). Avec les notations de b), si \(X'\) est
+non-vide, il en est de même de \(Y'\), et si \(y'\) est un point géométrique de \(Y'\),
+\(x'\) son image dans \(X'\), l'application canonique
+\[
+\pi_i(Y',y') \longrightarrow \pi_i(X',x') , \quad \text{pour } i = 0,1 ,
+\]
+est bijective.</li>
+</ol>
+<p>(iii) Les conditions suivantes sont équivalentes :</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> Pour tout faisceau \(F\) de \(\mathbb{L}\)-torsion sur \(X\), l'homomorphisme
+\[
+H^i(X,F) \longrightarrow H^i(Y,h^*(F))
+\]
+est un isomorphisme si \(i \leq n\), un monomorphisme si \(i = n+1\).</li>
+<li><span class="item-label">a')</span> (Si \(n \geq -1\)). Pour tout \(F\) comme ci-dessus, l'homomorphisme envi-
+sagé est injectif si \(i = 0\), et surjectif si \(i \leq n\).</li>
+<li><span class="item-label">b)</span> (Si \(n \geq -1\)). Pour tout morphisme fini \(X' \to X\), désignant par
+\(h' : Y' \to X'\) le morphisme déduit de \(h\) par changement de base \(X' \to X\), et
+pour tout \(\ell \in \mathbb{L}\), \(\nu &gt; 0\), l'homomorphisme canonique
+\[
+H^i(X', (\mathbb{Z}/\ell^\nu \mathbb{Z})_{X'}) \longrightarrow H^i(Y', (\mathbb{Z}/\ell^\nu \mathbb{Z})_{Y'})
+\]
+est injectif pour \(i = 0\), surjectif pour \(i \leq n\).</li>
+</ol></div>
+</div>
+<p>De plus, on a le complément suivant à l'énoncé précédent :</p>
+<div class="thm thm-plain corollary" id="XII.6.6">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body"><p>(i) Supposons la condition non respée 6.5 (i) a) satisfaite,
+soit \(F\) un faisceau d'ensembles sur \(X\), et soit \(\xi \in H^0(Y,h^*(F))\). Supposons
+qu'il existe un monomorphisme de faisceaux d'ensembles \(F \to G\) tel que l'image
+de \(\xi\) dans \(H^0(Y,h^*(G))\) soit dans l'image de \(H^0(X,G)\). Alors \(\xi\) est dans l'image
+de \(H^0(X,F)\).</p>
+<p>(ii) Supposons la condition 6.5 (i) a) respée satisfaite, soit \(F\) un faisceau
+de groupes sur \(X\), et soit \(\xi \in H^1(Y,h^*(F))\). Supposons qu'il existe un monomor-
+phisme de faisceaux de groupes \(F \to G\) tel que l'image de \(\xi\) dans \(H^1(Y,h^*(G))\)
+soit dans l'image de \(H^1(X,G)\), alors \(\xi\) est dans l'image de \(H^1(X,F)\).</p>
+<p>(iii) Supposons la condition 6.5 (iii) a) satisfaite (pour une valeur donnée
+\(n\)), soit \(F\) un faisceau de \(\mathbb{L}\)-torsion sur \(X\) et soit \(\xi \in H^{n+1}(Y,h^*(F))\). Supposons
+qu'il existe un monomorphisme \(F \to G\) de faisceaux de \(\mathbb{L}\)-torsion, tel que
+l'image de \(\xi\) dans \(H^{n+1}(Y,h^*(G))\) soit dans l'image de \(H^{n+1}(X,G)\), alors \(\xi\)
+est dans l'image de \(H^{n+1}(X,F)\).</p></div>
+</div>
+<p>Démonstration de 6.5 et 6.6. Prouvons d'abord 6.6. Le cas de 6.6 (iii) est
+un cas particulier de la dernière assertion dans 6.3, appliqué au cas où \(C\)
+est la catégorie des faisceaux abéliens de \(\mathbb{L}\)-torsion sur \(X\), \(C'\) est la caté-
+gorie (Ab), et \(T^i(F) = H^i(X,F)\), \(T'^i(F) = H^i(Y,h^*(F))\) (noter que \(T'^\bullet\) est bien
+un foncteur cohomologique en \(F\), grâce au fait que le foncteur \(h^*\) est exact).
+Bien entendu, ici la considération des complexes comme dans 6.3 est inutile
+(elle nous sera commode plus loin (6.8)) et nous utilisons uniquement la
+dernière assertion de 6.3.</p>
+<p>Pour prouver (i), considérons la somme amalgamée \(H = G \amalg_F G\), limite
+inductive, dans la catégorie des faisceaux d'ensembles sur \(X\), du diagramme
+\[
+\xymatrix{
+F \ar[r] \ar[dr] &amp; G \\
+ &amp; G
+}
+\]
+Les propriétés d'exactitude habituelles du topos des faisceaux d'ensembles
+montrent, comme \(F \to G\) est un monomorphisme, que l'on a un diagramme <u>exact</u>
+de faisceaux d'ensembles sur \(X\)
+\[
+F \longrightarrow G \rightrightarrows H
+\]
+(ce que l'on peut exprimer en disant que dans un topos, tout monomorphisme
+est effectif, et prouver en se ramenant comme d'habitude à la catégorie des
+ensembles). Comme les foncteurs \(H^0\) et \(h^*\) sont exacts à gauche, on en conclut
+un homomorphisme de diagrammes exacts d'ensembles
+\[
+\xymatrix{
+H^0(X,F) \ar[r] \ar[d] &amp; H^0(X,G) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] \ar[d] &amp; H^0(X,H) \ar[d] \\
+H^0(Y,h^*(F)) \ar[r] &amp; H^0(Y,h^*(G)) \ar@&lt;0.5ex&gt;[r] \ar@&lt;-0.5ex&gt;[r] &amp; H^0(Y,h^*(H))
+}
+\]
+où les flèches verticales sont injectives. Une "chasse de diagramme" immédiate
+prouve alors l'assertion 6.6 (i).</p>
+<p>Pour prouver 6.6 (ii), nous allons d'abord prouver la deuxième asser-
+tion de 6.5 (i), savoir que moyennant la condition a) de 6.5 (i), pour tout
+faisceau de groupes \(F\) sur \(X\), le foncteur \(P \mapsto h^*(P)\), de la catégorie des
+torseurs sous \(F\) dans la catégorie des torseurs sous \(h^*(F)\), est fidèle (resp.
+pleinement fidèle), donc, dans le cas respé, induit une injection sur les \(H^1\).
+Pour ceci, si \(P\) et \(P'\) sont deux torseurs sous \(F\), désignons par \(\underline{\operatorname{Isom}}_F(P,P')\)
+le faisceau des \(F\)-isomorphismes de \(P\) sur \(P'\). Il est immédiat que la formation
+de ce faisceau commute à toute extension de la base, en particulier à l'ex-
+tension de la base par \(h\). (C'est là une assertion valable pour tout morphisme
+de sites). Utilisant l'hypothèse sur l'effet de \(h^*\) sur les \(H^0\) pour le faisceau
+\(\underline{\operatorname{Isom}}_F(P,P')\), on trouve que l'application \(\underline{\operatorname{Isom}}_F(P,P') \to \underline{\operatorname{Isom}}_F(h^*(P),h^*(P'))\)
+est injective (resp. bijective), ce qui signifie que le foncteur \(P \mapsto h^*(P)\)
+est fidèle (resp. pleinement fidèle). (NB dans la catégorie des torseurs
+sous un faisceau en groupes, tout homomorphisme est un isomorphisme). Notons
+d'autre part, que si \(F\) est un sous-faisceau en groupes d'un faisceau en
+groupes \(G\), alors la donnée d'un torseur \(P\) sous \(F\) revient à la donnée d'un
+torseur sous \(G\) (savoir celui déduit de \(P\) par extension \(F \to G\) du Groupe
+structural), <u>muni</u> d'une section de \(Q/F\) (qui s'interprète en effet comme une
+"restriction du Groupe structural" de \(G\) à \(F\)). Ceci posé, avec les notations
+de 6.6 (ii), comme l'image \(\eta\) de \(\xi\) dans \(H^1(Y,h^*(G))\) provient d'un élément
+de \(H^1(X,G)\), ce dernier est défini par un torseur \(Q\) sous \(G\), de sorte que \(\eta\)
+est la classe du torseur \(h^*(Q)\) sous \(h^*(G)\). Le fait que \(\eta\) provient d'un
+\(\xi \in H^1(Y,h^*(F))\) s'explicite alors en disant que \(\xi\) est la classe du \(h^*(F)\)-tor-
+seur défini par \(h^*(Q)\) et une section convenable de \(h^*(Q)/h^*(F)\). Comme le
+foncteur \(h^*\) est exact à droite, ce dernier faisceau n'est autre que \(h^*(Q/F)\),
+et comme \(h^*\) induit une bijection sur les \(H^0\) des faisceaux d'ensembles, il
+s'ensuit que la section envisagée de \(h^*(Q)/h^*(F)\) provient d'une section de
+\(Q/F\). Cette dernière définit alors un \(F\)-torseur par restriction du groupe
+structural, et la classe de ce torseur dans \(H^1(X,F)\) a évidemment \(\xi\) comme
+image dans \(H^1(Y,h^*(F))\). Cela prouve 6.6 (ii) et achève la démonstration de 6.6.</p>
+<p>Prouvons maintenant 6.5, en commençant par 6.5 (iii). Evidemment
+a) implique a'), et l'implication inverse est un cas particulier de 6.2 (appli-
+qué encore au cas où \(C\) est la catégorie des faisceaux de \(\mathbb{L}\)-torsion sur \(X\), et
+\(C'\) la catégorie des faisceaux de groupes abéliens), pourvu qu'on prouve l'effa-
+çabilité dans \(C\) des foncteurs \(H^i(X,F)\) pour \(i &gt; 0\). Cela n'offre en effet pas
+de difficulté, mais nous pouvons aussi nous dispenser de prouver ce résultat,
+en notant que \(F\) est limite inductive filtrante de ses sous-faisceaux \(F_i\)
+pour lesquels il existe un entier \(n &gt; 0\) annulant \(F_i\) (IX 1.1). Alors \(h^*(F)\)
+est limite inductive des \(h^*(F_i)\), et compte tenu de la commutation de la
+cohomologie à la limite inductive (VII 3.3), résultant des hypothèses de
+quasi-compacité et de quasi-séparation faites sur \(X\) et \(Y\) (qui n'avaient pas
+servi pour 6.6), on se ramène à prouver la condition a) pour les \(F_i\), ce
+qui nous ramène au cas où il existe un entier \(m &gt; 0\) tel que \(mF = 0\). On peut
+évidemment supposer que les diviseurs premiers de \(m\) sont \(\in \mathbb{L}\), et on peut
+alors prendre pour \(C\) la catégorie des faisceaux de \(\mathbb{Z}/m\mathbb{Z}\)-Modules sur \(X\). Or
+on sait que dans cette catégorie, les foncteurs \(H^i(X, - )\) pour \(i \geq 1\) sont
+effaçables ( ). Cela montre l'équivalence des conditions a) et a') de
+6.5 (iii). D'autre part, appliquant a) à l'image directe d'un faisceau de
+\(\mathbb{L}\)-torsion \(F'\) sur \(X'\), \(X'\) fini sur \(X\), qui est \(\mathbb{L}\)-torsion grâce à IX 1.2 (v),
+1.6 (iii), et utilisant 6.4 et VIII 5.5, on trouve que l'homomorphisme
+\[
+H^i(X',F') \longrightarrow H^i(Y',h'^*(F'))
+\]
+est un isomorphisme pour \(i \leq n\), un monomorphisme pour \(i = n+1\), d'où a fortiori
+la condition b). Reste à prouver que cette condition implique a'). Pour ceci,
+utilisons le fait (IX 2.7.2) que tout faisceau de \(\mathbb{L}\)-torsion \(F\) sur \(X\) est limite
+inductive filtrante de faisceaux de \(\mathbb{L}\)-torsion constructibles ; alors l'argument
+de passage à la limite déjà utilisé montre que dans a'), on peut se limiter
+au cas où \(F\) est constructible. En vertu de IX 2.14 il existe alors un nombre
+fini de morphismes finis \(p_i : X'_i \to X\), de faisceaux constants de \(\mathbb{L}\)-torsion
+\(G_{X'_i}\) sur les \(X'_i\), et un homomorphisme injectif
+\[
+F \longrightarrow \prod_i p_{i*}(G_{X'_i})
+\]
+Ceci dit, si \(n = -1\), i.e. lorsque la conclusion voulue se réduit à l'assertion
+d'injectivité pour \(H^0(X,F) \to H^0(Y,h^*(F))\), on voit aussitôt qu'on peut dans
+cette question remplacer \(F\) par un faisceau \(G\) tel qu'il existe un monomorphisme
+\(F \to G\), et par suite on peut remplacer \(F\) par le produit des \(p_{i*}(G_{X'_i})\).
+Compte tenu de 6.4, on est donc ramené à prouver l'assertion en remplaçant
+\(h : Y \to X\) par \(h' : Y' \to X'\), et \(F\) par un faisceau constant sur \(X'\) de valeur un
+groupe fini de \(\mathbb{L}\)-torsion ordinaire \(G\). Or \(G\) est isomorphe à une somme de
+groupes de la forme \(\mathbb{Z}/\ell^\nu \mathbb{Z}\), avec \(\ell \in \mathbb{L}\). On est donc bien réduit
+à vérifier b). Lorsque \(n \geq 0\), on procède de façon analogue. Par récurrence
+sur \(n\), on peut supposer la conclusion voulue (et par suite a)) prouvée pour
+l'entier \(n-1\) au lieu de \(n\). Utilisant alors 6.6 (iii), on voit qu'on peut
+encore remplacer \(F\) par un faisceau \(G\) tel qu'il existe un monomorphisme
+\(F \to G\), et on prendra encore pour \(G\) le faisceau \(p_*(G_{X'})\). Compte tenu de 6.4
+et de la nullité des \(R^i p_*\) \((i \geq 1)\) pour un morphisme fini (VIII 5.5), cela nous
+ramène encore à prouver la surjectivité pour \(H^n\) en remplaçant \(h : Y \to X\)
+par un \(h' : Y' \to X'\), et \(F\) par un faisceau constant sur \(X'\) de valeur un
+groupe fini de \(\mathbb{L}\)-torsion ordinaire. Comme l'injectivité est déjà acquise
+grâce à l'hypothèse de récurrence et l'implication a') \(\Longrightarrow\) a), on est encore
+ramené, par dévissage sur \(G\), au cas où \(G\) est de la forme \(\mathbb{Z}/\ell^\nu \mathbb{Z}\), c'est-à-dire
+au cas envisagé dans la condition b) de 6.5 (iii). Cela prouve le cas (iii)
+de 6.5.</p>
+<p>Les cas (i) et (ii) se démontrent exactement de la même façon, pour
+ce qui est de l'équivalence des conditions a) et b) dans 6.5 (i) resp. 6.5 (ii):
+on utilise IX 2.7.2 et la commutation du \(H^0\) et \(H^1\) aux limites inductives
+filtrantes de faisceaux (VII 5.14) pour se ramener au cas où \(F\) est cons-
+tructible, puis IX 2.14, 6.6 (i)(ii) et VIII 5.8 pour se ramener au cas parti-
+culier envisagé dans b). Par ailleurs, dans (i), l'équivalence des conditions
+b), b') et b'') est triviale et n'est mise que pour mémoire, ainsi que le fait
+qu'elles impliquent la fidélité (resp. la pleine fidélité) du foncteur
+\(X' \mapsto Y'\) de la catégorie des revêtements étales de \(X\) dans la catégorie des
+revêtements étales de \(Y\). Il en est de même de l'équivalence des conditions
+b), b') et b'') dans 6.5 (ii), qui ont été ajoutées pour faire bon poids. La
+démonstration de 6.5 est ainsi achevée.</p>
+<div class="thm thm-plain remark" id="XII.6.7">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p><sup class="footnote-ref"><a id="XII-fn5ref" href="#XII-fn5">(*)</a></sup> 1) Evidemment, les arguments démontrant 6.5 et 6.6 sont de
+nature très générale et essentiellement triviale et auraient intérêt à être
+dégagés en des lemmes abstraits de la même eau que 6.2 (les faisceaux \(p_*(G_{X'})\)
+jouant le rôle de cogénérateurs de la catégorie \(C\) dans laquelle on travaille).
+On laisse ce plaisant exercice au lecteur, et nous nous bornons à signaler que
+le même énoncé essentiellement pourrait être donné en regardant des foncteurs
+tels que \(R^i f_*\) au lieu des foncteurs \(H^i\). Les mêmes remarques s'appliquent à
+6.8, 6.11 ci-dessous.</p>
+<p>2) Lorsque \(X\) est noethérien, alors les arguments donnés montrent
+que dans l'énoncé des conditions b) et leurs variantes dans 6.5 (i) (ii) (iii),
+on peut se borner à prendre \(X'\) <u>intègre</u> ; lorsque \(X\) est universellement japonais,
+on peut même les prendre intègre et normaux ; c'est également possible sans
+la restriction japonaise sur \(X\), à condition de prendre des morphismes
+\(p : X' \to X\) <u>entiers</u> au lieu de morphismes finis. Nous ne nous servirons
+d'aucune de ces variantes dans la suite du séminaire.</p>
+<p>3) La démonstration de 6.6 n'utilise pas l'hypothèse de quasi-compa-
+cité et de quasi-séparation faite sur \(X\), et il en est de même pour le fait
+que dans (i) (ii) (iii) la condition a) implique les autres, ainsi que pour
+l'équivalence des conditions b), b'), b'') entre elles. Notons d'autre part
+que la forme b) des conditions 6.5 (i) montre que, pour \(\mathbb{L} = \emptyset\), ce sont des
+cas particuliers (lorsque \(X\) est quasi-compact quasi-séparé) de 6.5 (iii),
+pour \(n = -1\) resp. pour \(n = 0\). Cela reste d'ailleurs vrai (en se bornant aux
+conditions sous la forme a)) sans la restriction énoncée sur \(X\), comme on voit
+aisément grâce au fait que pour tout faisceau d'ensembles \(F\), et tout nombre
+premier \(\ell\), on peut trouver deux faisceaux abéliens de \(\ell\)-torsion \(G\) et \(H\), et
+un homomorphisme \(u : G \to H\) des faisceaux d'ensembles sous-jacents, tels
+que \(F\) soit isomorphe à l'image inverse de la section nulle (on prendra pour
+\(G\) le \(\mathbb{Z}/\ell\mathbb{Z}\)-Module libre engendré par \(F\), et pour \(H\) le faisceau constant \(\mathbb{Z}/\ell\mathbb{Z}\)
+sur \(X\)). Le même argument montre que (sans restriction de quasi-compacité et
+de quasi-séparation) 6.5 (ii) a) (où il suffit même de faire \(i = 0\)) implique
+la condition respée 6.5(i) a) ; cela permet par suite, compte tenu que cette
+dernière implique déjà l'injectivité de \(H^1(X,F) \to H^1(Y,h^*(F))\) pour tout
+faisceau en groupes \(F\) sur \(X\), de se borner dans l'énoncé de 6.5 (ii) a) d'exiger
+pour \(i = 1\) la <u>surjectivité</u> de \(H^1(X,F) \to H^1(Y,h^*(F))\). Malheureusement, le
+cas 6.5 (ii) ne peut être envisagé comme cas particulier de 6.5 (iii), ce
+qui nous oblige souvent de répéter dans le cas non commutatif un argument
+déjà fait pour l'essentiel dans le cas commutatif. Notons également que, sauf
+6.10, les résultats qui suivent sont énoncés de sorte qu'ils sont valables
+sans hypothèse de quasi-compacité et de quasi-séparation.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XII.6.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body"><p>(Lemme de descente). Avec les notations générales de 6.5,
+<b>suppos</b>ons donné de plus un morphisme \(p : \bar X \to X\), désignons par \(\bar h : \bar Y \to \bar X\)
+le morphisme déduit de \(h\) par le changement de base \(p\), et par \(p_Y : \bar Y \to Y\)
+le morphisme canonique. Nous supposons, ou bien que \(p\) est surjectif, ou bien
+que \(h\) est une immersion fermée et que \(X = p(\bar X) \cup h(Y)\).</p>
+<p>(i) Supposons que le morphisme \(\bar h : \bar Y \to \bar X\) satisfasse à la condition d'in-
+jectivité (resp. de bijectivité) de 6.5 (i) a). Dans le cas respé, supposons
+de plus que le morphisme de changement de base
+\[
+(*) \qquad h^*(p_*(\bar F)) \longrightarrow p_{Y*}(\bar h^*(\bar F))
+\]
+est injectif pour tout faisceau d'ensembles \(\bar F\) sur \(\bar X\). Alors le morphisme
+\(h : Y \to X\) satisfait également la condition d'injectivité (resp. de bijec-
+tivité) de 6.5 (i) a).</p>
+<p>(ii) Supposons que \(\bar h : \bar Y \to \bar X\) satisfasse la condition de 6.5 (ii) a), et
+que pour tout faisceau de ind-\(\mathbb{L}\)-groupes \(\bar F\) sur \(\bar X\), le morphisme de changement
+de base (*) soit bijectif. Alors \(h : Y \to X\) satisfait également la condition
+de 6.5 (ii) a).</p>
+<p>(iii) Supposons que \(\bar h : \bar Y \to \bar X\) satisfasse à la condition de 6.5 (iii) a),
+et que pour tout faisceau abélien \(\bar F\) de \(\mathbb{L}\)-torsion sur \(\bar X\), l'homomorphisme de
+changement de base
+\[
+h^*(R^i p_*(\bar F)) \longrightarrow R^i p_{Y*}(\bar h^*(\bar F))
+\]
+soit bijectif pour \(i \leq n-1\), injectif pour \(i = n\) (où \(n\) est un entier \(\geq 1\) donné).
+Alors le morphisme \(h : Y \to X\) satisfait également à la condition de 6.5
+(iii) a).</p></div>
+</div>
+<p>Démonstration de 6.8. Dans le cas où on ne suppose pas \(p\) surjectif, mais \(h\)
+une immersion fermée et \(X = p(\bar X) \cup h(Y)\), nous considérons le schéma somme
+\(\bar X'\) de \(\bar X\) et \(Y\), et le morphisme \(p' : \bar X' \to X\) déduit de \(p\) et \(h\). Alors \(p'\) est
+surjectif, de plus on vérifie trivialement, dans chacun des trois cas en-
+visagés (i) (ii) (iii), que les hypothèses faites sur le couple \((h,p)\) sont
+encore satisfaites pour le couple \((h,p')\). Cela nous ramène donc au cas où \(p\)
+est surjectif, dans lequel nous allons nous placer dans la suite. Dans ce cas
+pour tout faisceau \(F\) sur \(X\), l'homomorphisme canonique
+\[
+F \longrightarrow p_*(p^*(F))
+\]
+est injectif. Dans le cas (i), pour vérifier l'injectivité de
+\(H^0(X,F) \to H^0(Y,h^*(F))\), on est ramené aussitôt au cas où on remplace \(F\)
+par \(p_*(\bar F)\) (où on pose \(\bar F = p^*(F)\)). Or considérons le diagramme commutatif
+\[
+\xymatrix{
+H^0(X, p_*(\bar F)) \ar[r] \ar[dd]_{\wr} &amp; H^0(Y, h^*(p_*(\bar F))) \ar[d] \\
+ &amp; H^0(Y, p_{Y*}(\bar h^*(\bar F))) \ar[d]^{\wr} \\
+H^0(\bar X, \bar F) \ar[r] &amp; H^0(\bar Y, \bar h^*(\bar F)) ,
+}
+\]
+où la flèche verticale gauche et la deuxième flèche verticale droite sont
+les isomorphismes canoniques, la première flèche verticale droite provenant
+de l'homomorphisme de changement de base par \(h\). Par hypothèse la deuxième
+flèche horizontale est injective, ce qui implique aussitôt qu'il en est de
+même de la première, ce qui prouve l'assertion non respée de (i). Pour l'asser-
+tion respée, on suppose que la deuxième flèche horizontale est surjective,
+de plus l'homomorphisme de changement de base étant un monomorphisme par
+hypothèse, il en est de même de la première flèche verticale droite, donc du
+composé des deux flèches verticales droites. Il s'ensuit aussitôt que la
+première flèche horizontale est également surjective, ce qui achève de prouver
+(i). Pour prouver (ii), grâce à ce qui précède et 6.5 (i) on est ramené à
+prouver la surjectivité pour \(H^1(X,F) \to H^1(Y,h^*(F))\). Utilisant 6.6 (ii)
+on est encore ramené à la prouver pour \(F\) de la forme \(p_*(\bar F)\), où \(\bar F\) est un
+faisceau de ind-\(\mathbb{L}\)-groupes sur \(\bar X\) (IX 1.6 (ii)). Ecrivant les suites exactes
+pour les \(H^1\), (variantes de (3.2)) pour les morphismes \(p\) et \(p_Y\), on trouve
+un homomorphisme de suites exactes non commutatives :
+\[
+\xymatrix{
+H^1(X, p_*(\bar F)) \ar[r] \ar[d] &amp; H^1(\bar X, \bar F) \ar[r] \ar[d] &amp; H^0(X, R^1 p_*(\bar F)) \ar[d] \\
+H^1(Y, p_{Y*}(\bar h^*(\bar F))) \ar[r] &amp; H^1(\bar Y, \bar h^*(\bar F)) \ar[r] &amp; H^0(Y, R^1 p_{Y*}(\bar h^*(\bar F))) ,
+}
+\]
+où dans chaque ligne la première flèche est injective et identifie le premier
+terme à l'image inverse, par la deuxième flèche, du point marqué du troisième
+terme. Par hypothèse sur \(\bar h\), la flèche verticale médiane est bijective. D'autre
+part, les deux flèches verticales extrêmes se factorisent respectivement par
+\(H^1(Y,h^*(p_*(\bar F)))\) et \(H^0(Y,h^*(R^1 p_*(\bar F)))\), en composant les homomorphismes
+\(H^i(X,-) \to H^i(Y,-)\) (pour \(i = 1\) et \(i = 0\) respectivement) et les homomorphismes
+déduits en appliquant \(H^i(Y,-)\) (pour ces mêmes valeurs de \(i\)) à l'homomorphisme
+de changement de base \(h^*(p_*(\bar F)) \to p_{Y*}(\bar h^*(\bar F))\) resp. \(h^*(R^1 p_*(\bar F)) \to R^1 p_{Y*}(\bar h^*(\bar F))\).
+Comme la première de ces flèches est un isomorphisme par hypothèse, il s'ensuit
+que la première flèche verticale du diagramme ci-dessus s'identifie à l'homo-
+morphisme \(H^1(X,-) \to H^1(Y,-)\) que nous voulons étudier. Pour prouver sa bijec-
+tivité, il reste donc à prouver que la dernière flèche verticale du diagramme
+est injective. Or d'après ce qu'on vient de dire, elle est composée de deux
+applications, dont la première est un homomorphisme canonique
+\(H^0(X,-) \to H^0(Y,-)\), donc bijective, et la deuxième est injective, car
+déduite par le foncteur exact à gauche \(H^0(Y,-)\) d'un homomorphisme
+\(h^*(R^1 p_*(\bar F)) \to R^1 p_{Y*}(\bar h^*(\bar F))\) qui est un monomorphisme. Ce dernier fait
+résulte en effet aisément de l'hypothèse de bijectivité faite pour l'homo-
+morphisme de changement de base dans la dimension précédente \(0\), par exemple
+en utilisant la deuxième assertion de 6.5 (i) et le calcul habituel des
+fibres des images directes supérieures (VIII 5.3). Cela prouve 6.8 (ii).</p>
+<p>Reste à prouver 6.8 (iii). Pour ceci, il nous sera plus commode,
+au lieu d'utiliser directement l'injection \(F \to p_*(p^*(F))\) comme ci-dessus,
+d'utiliser l'homomorphisme
+\[
+F \longrightarrow Rp_*(\bar F)
+\]
+dans la catégorie dérivée droite \(D^+(C)\), où \(C\) désigne la catégorie des faisceaux
+abéliens sur \(X\). Rappelons que par définition, \(Rp_*(\bar F)\) est le complexe \(p_*(C(\bar F))\),
+où \(C(\bar F)\) est un complexe résolution injective de \(\bar F\) dans la catégorie des
+faisceaux abéliens sur \(\bar X\). Si \(K^\bullet\) est un complexe sur \(X\), nous désignons par
+\(H^i(X,K^\bullet)\) les groupes d'hypercohomologie de \(X\) à coefficients dans \(K^\bullet\), et on
+utilise les notations analogues sur \(Y\). En vertu de 6.3, on est ramené à prouver
+la surjectivité pour
+\[
+(1) \qquad H^n(X, Rp_*(\bar F)) \longrightarrow H^n(Y, h^* Rp_*(\bar F))
+\]
+Or par hypothèse, l'homomorphisme de changement de base
+\[
+(2) \qquad h^*(Rp_*(\bar F)) \longrightarrow Rp_{Y*}(\bar h^*(\bar F))
+\]
+induit un isomorphisme sur les faisceaux de cohomologie en degrés \(\leq n-1\), et
+un monomorphisme en degrés \(n\), ce qui peut s'exprimer en disant que le
+"mapping-cylinder" \(K^\bullet\) de l'homomorphisme précédent n'a des faisceaux de
+cohomologie non nuls qu'en degrés \(\geq n\). Donc \(H^i(Y,K^\bullet) = 0\) si \(i &lt; n\), ce qui
+implique, par la suite exacte de cohomologie, que les homomorphismes
+\[
+(3) \qquad H^i(Y, h^*(Rp_*(\bar F))) \longrightarrow H^i(Y, Rp_{Y*}(\bar h^*(\bar F)))
+\]
+induits par l'homomorphisme ci-dessus, sont des isomorphismes pour \(i \leq n-1\),
+un monomorphisme pour \(i = n\). Considérons le composé de (1) et (3)
+\[
+(4) \qquad H^n(X, Rp_*(\bar F)) \longrightarrow H^n(Y, h^*(Rp_*(\bar F))) \longrightarrow H^n(Y, Rp_{Y*}(\bar h^*(\bar F))) .
+\]
+Les termes extrêmes sont respectivement isomorphes, en vertu des définitions,
+à \(H^n(\bar X, \bar F)\) et \(H^n(\bar Y, \bar h^*(\bar F))\), et le composé de (4) n'est autre que l'homomorphisme
+déduit de \(\bar h\), qui est lui bijectif grâce à l'hypothèse faite sur \(\bar h\). Comme la
+deuxième flèche de (4) est injective d'après ce qu'on vient de voir, la
+première est également bijective, ce qui achève la démonstration de 6.8.</p>
+<p>D'ailleurs, on constate aussitôt que la démonstration précédente
+fournit le résultat suivant, légèrement plus précis et plus général :</p>
+<div class="thm thm-plain corollary" id="XII.6.9">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body"><p>Les notations sont celles de 6.8. On suppose de plus satis-
+faite pour \(h\) la condition non respée de 6.5 (i) (resp. la condition respée
+de 6.5 (i), resp. la condition de 6.5 (iii), avec \(n \geq -1\)), et que pour tout
+faisceau d'ensembles \(\bar F\) sur \(\bar X\), l'homomorphisme de changement de base
+\(h^*(p_*(\bar F)) \to p_{Y*}(\bar h^*(\bar F))\) est injectif (resp. bijectif, resp. que pour tout
+faisceau de \(\mathbb{L}\)-torsion \(\bar F\) sur \(\bar X\), l'homomorphisme de changement de base
+\(h^* R^i p_*(\bar F) \to R^i p_{Y*}(\bar h^*(\bar F))\) soit bijectif pour \(i \leq n\), injectif pour \(i = n+1\)).
+Soit \(F\) un faisceau d'ensembles (resp. de ind-\(\mathbb{L}\)-groupes, resp. un faisceau
+de \(\mathbb{L}\)-torsion) sur \(X\), et soit \(\xi \in H^{n+1}(Y,h^*(F))\) (où on prend \(n = -1\) dans le
+cas (i), \(n = 0\) dans le cas (ii)). Posons \(\bar F = p^*(F)\). Alors, pour que \(\xi\) soit
+dans l'image de \(H^{n+1}(X,F)\), il faut et il suffit que son image inverse dans
+\(H^{n+1}(\bar Y, p_Y^*(h^*(F))) = H^{n+1}(\bar Y, \bar h^*(\bar F))\) soit dans l'image de \(H^{n+1}(\bar X, \bar F)\).</p></div>
+</div>
+<p>Nous utiliserons cette forme précisée de 6.8 pour prouver le</p>
+<div class="thm thm-plain corollary" id="XII.6.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.10</span></div>
+  <div class="thm-body"><p>Les notations sont celles de 6.5. On suppose, pour simplifier,
+vérifiée la condition non respée de 6.5 (i).</p>
+<p>(i) Pour que la condition respée de 6.5 (i) soit satisfaite (resp. pour
+qu'on ait 6.5 (ii) a), resp. pour qu'on ait 6.5 (iii) a)), il faut et il
+suffit que la condition suivante soit satisfaite : Pour tout faisceau \(F\)
+d'ensembles (resp. de ind-\(\mathbb{L}\)-groupes, resp. de groupes abéliens de \(\mathbb{L}\)-torsion)
+sur \(X\), tout \(\xi \in H^0(Y,h^*(F))\) (resp. tout \(\xi \in H^i(Y,h^*(F))\) avec \(i = 0,1\), resp.
+tout \(\xi \in H^i(Y,h^*(F))\) avec \(i \leq n\)), et toute partie fermée non vide \(X'\) de \(X\),
+désignant par \(Y'\) son image inverse dans \(Y\), il existe un morphisme \(p : \bar X \to X\)
+satisfaisant les conditions suivantes :</p>
+<ol class="enumerate">
+<li><span class="item-label">1°)</span> L'image \(p(\bar X)\) est contenue dans \(X'\) et contient un ouvert non vide de \(X'\).</li>
+<li><span class="item-label">2°)</span> Pour tout faisceau d'ensembles \(\bar F\) sur \(\bar X\) (resp....) l'homomorphisme de
+changement de base \(h^*(p_*(\bar F)) \to p_{Y*}(\bar h^*(\bar F))\) est un isomorphisme (resp. pour
+tout faisceau de ind-\(\mathbb{L}\)-groupes \(\bar F\) sur \(X\), l'homomorphisme de changement de base
+\(h^*(R^i p_*(\bar F)) \to R^i p_{Y*}(\bar h^*(\bar F))\) pour \(i = 0,1\) est bijectif, resp. pour tout
+faisceau abélien de \(\mathbb{L}\)-torsion \(\bar F\) sur \(\bar X\), l'homomorphisme de changement de base
+est bijectif pour \(i \leq n\)).</li>
+<li><span class="item-label">3°)</span> L'image inverse de \(\xi\) dans \(H^i(\bar Y, p_Y^*(h^*(F))) = H^i(\bar Y, \bar h^*(p^*(F)))\) est contenue
+dans l'image de \(H^i(\bar X, p^*(F))\).</li>
+</ol>
+<p>(ii) Soit \(n \geq -1\), et supposons que pour tout faisceau d'ensembles \(F\) (resp.
+tout faisceau de ind-\(\mathbb{L}\)-groupes, resp. tout faisceau abélien de \(\mathbb{L}\)-torsion)
+\(F\) sur \(X\), l'homomorphisme \(H^i(X,F) \to H^i(Y,h^*(F))\) soit bijectif pour \(i \leq n\),
+injectif pour \(i = n+1\), (dans le premier cas, on suppose \(n = -1\), dans le
+deuxième, \(n = -1\) ou \(0\)). Soit \(\xi \in H^{n+1}(Y,h^*(F))\). Pour que \(\xi\) soit dans l'image
+de \(H^{n+1}(X,F)\), il faut et il suffit qu'il satisfasse à la condition énoncée
+dans (i) ci-dessus, avec \(i = n+1\).</p></div>
+</div>
+<p>Démonstration de 6.10. Utilisant 6.5 et une récurrence immédiate sur \(n\),
+on constate que 6.10 (i) est conséquence de 6.10 (ii), que nous allons main-
+tenant démontrer.</p>
+<p>Supposons que \(\xi\) ne soit pas dans l'image de \(H^n(X,F)\). Soit \(\Phi\) l'en-
+semble des parties fermées \(X'\) de \(X\) telles que l'image \(\xi\) dans \(H^n(Y', h^*(F)|Y')\)
+ne soit pas contenue dans celle de \(H^n(X', F|X')\). Par hypothèse, \(X \in \Phi\), donc \(\Phi\)
+n'est pas vide. Ordonnons \(\Phi\) par la relation \(\supset\), et montrons que \(\Phi\) est inductif.
+Pour ceci, il suffit de prouver que si \((X'_\lambda)\) est une famille totalement ordon-
+née d'éléments de \(\Phi\), et si \(X'\) est leur intersection, alors \(X' \in \Phi\). Or, munis-
+sant les \(X'_\lambda\) et \(X'\) de la structure induite réduite, on voit que les morphismes
+\(X'_\lambda \to X\) sont affines (puisque ce sont des immersions fermées), donc le
+système projectif des \(X'_\lambda\) satisfait aux conditions envisagées dans VII 5. De
+plus, on constate aussitôt que \(X'\) est la limite projective des \(X'_\lambda\). De même,
+\(Y'\) est la limite projective du système projectif des \(Y'_\lambda\), qui sont affines
+sur \(Y\). Utilisant VII 5.8, on trouve donc
+\[
+\varinjlim H^n(X'_\lambda, F|X'_\lambda) \xrightarrow{\sim} H^n(X', F|X') , \quad \varinjlim H^n(Y'_\lambda, h^*(F)|Y'_\lambda) \xrightarrow{\sim} H^n(Y', h^*(F)|Y') .
+\]
+De ceci, on conclut aussitôt que si on avait \((\xi|Y') \in \operatorname{Im} H^n(X', F|X')\), alors
+il existerait un indice \(\lambda\) tel que \((\xi|Y'_\lambda) \in \operatorname{Im} H^n(X'_\lambda, F|X'_\lambda)\), ce qui est absurde ;
+donc on a bien \(X' \in \Phi\). Donc \(\Phi\) est inductif, et contient par suite un élément
+minimal, soit \(X'\). Comme évidemment \(\emptyset \notin \Phi\), \(X'\) est non-vide. Appliquons à \(\xi\)
+et à \(X'\) l'hypothèse de 6.10, d'où un morphisme \(p : \bar X \to X\) satisfaisant aux
+conditions 1°) à 3°) énoncées dans 6.10. Notons qu'on peut supposer même
+\(p\) surjectif. En effet, soit \(U\) un ouvert non vide de \(X'\) contenu dans \(p(\bar X)\),
+et soit \(X'_1\) son complémentaire dans \(X'\), de sorte que par construction on a
+\(X'_1 \notin \Phi\). Utilisant cette relation, on voit tout de suite que, posant \(\bar X_1 = \bar X \amalg X'_1\)
+et désignant par \(p_1 : \bar X_1 \to X\) le morphisme défini par \(p\) et l'inclusion de \(X'_1\)
+dans \(X\), le morphisme \(p_1\) satisfait encore aux mêmes hypothèses que \(p\) ; de plus,
+il est surjectif. Nous supposons donc \(p\) surjectif, et appliquons maintenant
+6.9, en y remplaçant le morphisme \(h : Y \to X\) par le morphisme \(h' : Y' \to X'\)
+(\(X'\) étant muni, disons, de la structure induite réduite), et \(\xi\) par \(\xi|Y'\). On
+conclut alors de 6.9 que l'on a \((\xi|Y') \in \operatorname{Im} H^n(X', F|X')\), ce qui contredit
+la relation \(X' \in \Phi\) et achève la démonstration de 6.10.</p>
+<p>Nous utiliserons 6.10 pour ramener 5.5 au cas où \(f\) est un morphisme
+projectif ; mais pour ceci, dans le cas non noethérien, nous aurons besoin
+d'une variante non noethérienne du lemme de Chow, qui sera donnée au numéro
+suivant.</p>
+<div class="thm thm-plain proposition" id="XII.6.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.11</span></div>
+  <div class="thm-body"><p>(Lemme de transitivité). Les notations sont celles de 6.8,
+mais on ne fait aucune hypothèse de surjectivité relativement à \(p\). On suppose
+que \(h\) satisfait à la condition (i) a) (resp. (ii) a), resp. (iii) a) de 6.5.
+On suppose de plus, dans le cas (i), que pour tout faisceau d'ensembles \(\bar F\) sur
+\(\bar X\), l'homomorphisme de changement de base de 6.8 est un monomorphisme (resp.
+un isomorphisme) ; dans le cas (ii), que \(\bar X\) est noethérien et que pour tout
+faisceau \(\bar F\) de ind-\(\mathbb{L}\)-groupes, l'homomorphisme de changement de base
+\(h^*(R^i p_*(\bar F)) \to R^i p_{Y*}(\bar h^*(\bar F))\) est bijectif pour \(i = 0,1\) ; enfin, dans le
+cas (iii), que l'homomorphisme de changement de base est bijectif pour \(i \leq n\),
+injectif pour \(i = n+1\). Alors le morphisme \(\bar h : \bar Y \to \bar X\) satisfait également
+à la condition (i) (resp. (ii), resp. (iii)) de 6.5.</p></div>
+</div>
+<p>Démonstration de 6.11. Dans le cas (i), on considère le diagramme commutatif
+de la démonstration de 6.8 (i). Ici les hypothèses impliquent que la première
+flèche horizontale et la première flèche verticale de droite sont injectives
+(resp. bijectives), donc il en est de même de la deuxième flèche horizontale,
+ce qu'on voulait établir. Dans le cas (ii), on se donne un faisceau \(\bar F\) de
+ind-\(\mathbb{L}\)-groupes sur \(\bar X\), et il faut montrer que tout élément de \(H^1(\bar Y, \bar h^*(\bar F))\)
+provient d'un élément de \(H^1(\bar X, \bar F)\). En vertu de 6.6 (ii) appliqué à \(\bar h\),
+il suffit de trouver un monomorphisme \(\bar F \to \bar G\) de faisceaux en groupes sur \(\bar X\)
+qui <u>efface</u> \(H^1(\bar Y, \bar h^*(\bar F))\). Or considérons la deuxième ligne du diagramme utilisé
+dans la démonstration de 6.8 (ii). Il suffit successivement de trouver un
+monomorphisme \(\bar F \to \bar G\), avec \(\bar G\) un faisceau en groupes ind-\(\mathbb{L}\)-finis, qui efface
+le dernier terme \(H^0(Y, R^1 p_{Y*}(\bar h^*(\bar F)))\), puis un monomorphisme de faisceaux en
+groupes \(\bar G \to \bar H\) qui efface \(H^1(Y, p_{Y*}(\bar h^*(\bar F)))\). Or, comme on a remarqué dans la
+démonstration de 6.8 (i), les deux termes qu'il s'agit d'effacer sont isomor-
+phes respectivement, par les flèches verticales extrêmes du diagramme envisagé,
+à \(H^0(X, R^1 p_*(\bar F))\) et à \(H^1(X, p_*(\bar F))\), compte tenu de l'hypothèse sur les homomor-
+phismes de changement de base faites ici sur \(p,h\). D'ailleurs, les isomorphismes
+envisagés sont évidemment fonctoriels en \(\bar F\), de sorte qu'il suffit d'effacer
+les deux termes précédents. Or en vertu de 3.3 on peut effacer \(R^1 p_*(\bar F)\) (et à
+fortiori \(H^0(X, R^1 p_*(\bar F))\)) par un monomorphisme de \(\bar F\) dans un ind-\(\mathbb{L}\)-groupe \(\bar G\).
+Il reste à effacer \(H^1(X, p_*(\bar F))\), ce qui est possible grâce au fait que par
+le diagramme envisagé, ce dernier terme s'envoie dans \(H^1(\bar X, \bar F)\) par un mono-
+morphisme fonctoriel en \(\bar F\), et que \(H^1(\bar X, \bar F)\) est encore effaçable grâce à 3.3.</p>
+<p>Il reste à traiter le cas (iii), et pour celui-ci encore nous repre-
+nons à rebours la démonstration de 6.8 <sup class="footnote-ref"><a id="XII-fn6ref" href="#XII-fn6">(*)</a></sup>. Il faut prouver que l'homomorphisme
+\[
+H^i(\bar X, \bar F) \longrightarrow H^i(\bar Y, \bar h^*(\bar F))
+\]
+est un isomorphisme pour \(i \leq n\), et un monomorphisme pour \(i = n+1\). Or les
+homomorphismes précédents sont induits par un homomorphisme de complexes
+\[
+\mathbb{R}\Gamma_{\bar X}(\bar F) \longrightarrow \mathbb{R}\Gamma_{\bar Y}(\bar h^*(\bar F)) ,
+\]
+déduit d'une résolution injective \(C(\bar F)\) et d'un homomorphisme de \(\bar h^*(C(\bar F))\)
+(qui est une résolution de \(\bar h^*(\bar F)\)) dans une résolution injective de \(\bar h^*(\bar F)\).
+L'homomorphisme ci-dessus s'identifie également à l'homomorphisme composé
+\[
+\mathbb{R}\Gamma_X(Rp_*(\bar F)) \longrightarrow \mathbb{R}\Gamma_Y(h^*(Rp_*(\bar F))) \longrightarrow \mathbb{R}\Gamma_Y(Rp_{Y*}(\bar h^*(\bar F))) ,
+\]
+où le premier homomorphisme est l'homomorphisme \(h^*\) relatif à \(Rp_*(\bar F)\), et le
+deuxième est déduit des homomorphismes de changement de base
+\(h^*(Rp_*(\bar F)) \to Rp_{Y*}(\bar h^*(\bar F))\) en appliquant \(\mathbb{R}\Gamma_Y\). Le premier homomorphisme
+induit donc un isomorphisme sur les groupes de cohomologie des complexes
+envisagés, en vertu de l'hypothèse faite sur \(h\) et de 6.3 (i). Il en est
+de même pour le deuxième, en vertu de l'hypothèse que nous avons faite sur
+les homomorphismes de changement de base, en utilisant l'argument donné dans
+la démonstration de 6.8 (iii). Par suite, la même conclusion s'applique au
+composé des deux, ce qui achève de prouver 6.11.</p>
+<div class="thm thm-plain remark" id="XII.6.12">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">6.12</span></div>
+  <div class="thm-body"><p>L'argument donné pour 6.11 dans les cas (i) et (iii) donne
+encore un résultat plus précis : pour pouvoir conclure, pour un faisceau \(\bar F\)
+<u>donné</u> sur \(\bar X\), que \(H^i(\bar X, \bar F) \to H^i(\bar Y, \bar h^*(\bar F))\) est bijectif pour \(i \leq n\), injectif
+pour \(i = n+1\), il suffit de supposer</p>
+<p>1°) l'homomorphisme de changement de base \(h^*(R^i p_*(\bar F)) \to R^i p_{Y*}(\bar h^*(\bar F))\) est
+un isomorphisme pour \(i \leq n\), un monomorphisme pour \(i = n+1\), et</p>
+<p>2°) pour tout couple d'entiers \(i,j \geq 0\), l'homomorphisme
+\(H^i(X, R^j p_*(\bar F)) \to H^i(Y, h^*(R^j p_*(\bar F)))\) induit par \(h\) est un isomorphisme si
+\(i+j \leq n\), un monomorphisme si \(i+j = n+1\).</p>
+<p>Il est plausible qu'on a un résultat analogue dans le cas (ii),
+mais son énoncé devrait nécessairement faire intervenir de la 2-cohomologie
+non commutative. C'est pour éviter le recours à cette théorie que nous avons
+utilisé un argument différent dans 6.10 (ii), utilisant les propriétés d'effa-
+çabilité du \(H^1\) non commutatif, argument qui ne donne pas en revanche de résul-
+tat, comme ci-dessus, pour un \(\bar F\) fixé.</p></div>
+</div>
+<div class="thm thm-plain remark" id="XII.6.13">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">6.13</span></div>
+  <div class="thm-body"><p>Le cas le plus important où les conditions de 6.5 (i) (ii) (iii)
+sont remplies est celui envisagé dans 5.5, qui sera prouvé dans l'exposé
+suivant en utilisant les réductions faites dans le présent exposé. Un autre
+cas intéressant (où \(h\) n'est pas une immersion fermée comme dans 5.5 sera
+étudié dans XV. Signalons également le cas, assez voisin de 5.5, où \(X\) est le
+spectre d'un anneau noethérien, séparé et complet pour la topologie définie
+par un idéal \(J\), et où \(Y = \operatorname{Spec}(A/J)\) est le sous-schéma fermé de \(X\) défini par \(J\).
+On vérifie alors directement les conditions de 6.5 (ii) (avec \(\mathbb{L} = \mathbb{P}\)) sous la
+forme b'') (EGA IV 18.3.2) ; il est très plausible que les conditions de 6.5
+(iii) sont également vérifiées pour tout \(n\), i.e. que pour tout faisceau de
+torsion \(F\) sur \(X\), les homomorphismes \(H^n(X,F) \to H^n(Y,F|Y)\) soient bijectifs.
+On peut faire des conjectures considérablement plus générales, liées à une
+généralisation à des schémas non locaux de la construction de hensélisation.
+Tout d'abord, notons qu'on ne connait pas d'exemple, \(h\) étant une immersion
+fermée, où les conditions de 6.5 (ii) (iii) ne soient satisfaites (avec \(\mathbb{L} = \mathbb{P}\))
+lorsque la condition respée de 6.5 (i) l'est, c'est-à-dire lorsque le couple
+\((X,Y)\) est un <u>couple hensélien</u> dans la terminologie de (EGA IV 18.5.5) ;
+on peut donc conjecturer qu'un tel couple satisfait aux conditions de 6.5 (ii)
+(iii) (avec \(\mathbb{L} = \mathbb{P}\), tout \(n\)). D'autre part, on peut se demander sous quelles
+conditions la propriété suivante pour un couple \((X,Y)\) d'un schéma \(X\) quasi-
+complet et quasi-séparé et d'un sous-schéma fermé \(Y\) implique que le couple est
+hensélien :</p>
+<p>(*) Pour tout schéma \(X'\) étale sur \(X\), posant \(Y' = X' \times_X Y\), l'appli-
+cation canonique \(\Gamma(Y'/Y) \to \Gamma(X'/X)\) est bijective.</p>
+<p>(Cf. EGA IV 18.5.4 b)). Cette condition est évidemment plus faible à priori
+que la condition hensélienne 6.5 (i) ; elle est même strictement plus faible,
+car elle est vérifiée par exemple si \(X\) est un schéma projectif normal irré-
+ductible de dimension \(\geq 2\) sur un corps \(k\), et \(Y\) une section hyperplane de \(X\)
+(comme il résulte facilement de SGA 2 XII 2.1, où on fait \(S = \operatorname{Spec}(k)\)), mais
+évidemment le couple \((X,Y)\) n'est pas hensélien. Il est possible par contre que
+si \(X\) est affine, la condition (*) implique que \((X,Y)\) est un couple hensélien ;
+s'il en était ainsi, pour tout schéma affine \(X\) et tout partie fermée \(Y\) de \(X\),
+un procédé de localisation étale le long de \(Y\), analogue à celui de la hen-
+sélisation des anneaux locaux, devrait permettre de lui associer un couple
+hensélien \((X',Y)\), où \(X'\) est "proétale" sur \(X\). Une autre hypothèse sur \((X,Y)\)
+(suggérée par des résultats de Hironaka et Rossi sur la contractibilité de
+certaines sous-variétés de variétés algébriques), qui permettrait peut-être
+de déduire la propriété hensélienne de la propriété plus faible (*), est la
+suivante : l'immersion \(Y \to X\) est régulière de codimension 1, et le faisceau
+conormal \(\underline{N}_{Y/X} = \underline{J}/\underline{J}^2\) (où \(\underline{J}\) est l'idéal qui définit \(Y\) dans \(X\)) est un faisceau
+inversible <u>ample</u> sur \(Y\). (NB. Dans le cas du contre-exemple envisagé plus haut,
+ce faisceau conormal était un contraire anti-ample, i.e. son inverse étant
+ample).</p></div>
+</div>
+<section id="footnotes"><ol><li id="XII-fn5"><p>(*) Le rédacteur recommande d'omettre la lecture de ces remarques, ainsi que de (6.13), introduites subrepticement (en même temps que diverses autres modifications plus ou moins heureuses du texte original) par un collaborateur irrévérencieux. </p> <a class="backref" href="#XII-fn5ref">↩</a></li><li id="XII-fn6"><p>(*) On pourrait aussi, au lieu de 6.3, utiliser la suite spectrale de Leray pour \(p\), \(p_Y\). </p> <a class="backref" href="#XII-fn6ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XII-5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="XII-7.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XII-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 0. Generalities on abelian categories — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 0. Generalities on abelian categories. In this section we recall some lemmas, most of which are to be found in [11].">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/V-0.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/V-0.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/V-0.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/V-0.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 0. Generalities on abelian categories — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé V, 0. Generalities on abelian categories. In this section we recall some lemmas, most of which are to be found in [11].">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/V-0.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 0. Generalities on abelian categories — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/V-0.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J. L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/V-0.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé V</nav>
+<main>
+<h2 id="V.0">0. Generalities on abelian categories</h2>
+<p>In this section we recall some lemmas, most of which are to be found in [11].</p>
+<div class="thm thm-plain proposition" id="V.0.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">0.1</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{A}\) be an abelian category possessing a generator. The following conditions
+are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>The category \(\mathcal{A}\) satisfies axiom AB 5): small direct sums are
+representable, and if \((X_i)\), \(i \in I\), is a small increasing filtered family of subobjects of an object
+\(X\) of \(\mathcal{A}\) and \(Y\) is a subobject of \(X\), then
+\[
+\Bigl(\sup_i X_i\Bigr) \cap Y = \sup_i (X_i \cap Y).
+\]</p></li>
+  <li><span class="item-label">ii)</span> <p>Small pseudo-filtered inductive limits (I 2.7) are representable and
+commute with finite projective limits.</p></li>
+  </ol>
+  <p>Moreover, if the above conditions are satisfied, small filtered inductive limits are
+universal (I 2.6).</p>
+  </div>
+</div>
+<p><strong>Proof:</strong> It is clear that (ii) \(\Longrightarrow\) (i). To show that i) \(\Longrightarrow\) (ii), and to
+prove the additional assertion, it suffices to use the fact that \(\mathcal{A}\) is a full subcategory of a
+category of modules \(\mathcal{M}\) over a suitable ring, such that the inclusion functor \(u : \mathcal{A} \to \mathcal{M}\)
+has an exact left adjoint \(v\) [5]. The verification is then trivial.</p>
+<h3 id="V.0.1.1">0.1.1</h3>
+<p>It is known [11] that an abelian category \(\mathcal{A}\) possessing a generator and satisfying
+axiom AB 5) has enough injectives, i.e., every object embeds in an injective object. Moreover,
+by the result already cited [5], small products are representable in \(\mathcal{A}\) (axiom AB 3\(^*\))).</p>
+<div class="thm thm-plain proposition" id="V.0.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">0.2</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{A}\) and \(\mathcal{B}\) be two abelian categories and \(\mathcal{A} \underset{u}{\overset{v}{\leftrightarrows}} \mathcal{B}\)
+two adjoint functors (\(u\) is left adjoint to \(v\)). Consider the two properties:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>The functor \(u\) is exact.</p></li>
+  <li><span class="item-label">ii)</span> <p>The functor \(v\) carries injective objects of \(\mathcal{B}\) to injective objects of \(\mathcal{A}\).</p></li>
+  </ol>
+  <p>1) We always have the implication (i) \(\Longrightarrow\) (ii).</p>
+  <p>If, moreover, every nonzero object of \(\mathcal{B}\) is the source of a nonzero morphism into an
+injective object, then (ii) \(\Longleftrightarrow\) (i).</p>
+  <p>2) Suppose that:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>the category \(\mathcal{B}\) has enough injectives.</p></li>
+  <li><span class="item-label">b)</span> <p>one of the two equivalent conditions (i) and (ii) above is satisfied.</p></li>
+  <li><span class="item-label">c)</span> <p>the functor \(u\) is faithful.</p></li>
+  </ol>
+  <p>Then the category \(\mathcal{A}\) has enough injectives.</p>
+  </div>
+</div>
+<p><strong>Proof:</strong> The proof is left to the reader.</p>
+<div class="thm thm-remark remark" id="V.0.2.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">0.2.1</span></div>
+  <div class="thm-body"><p>The category of commutative groups has enough injectives.
+Applying lemma 0.2, we deduce that every category of unital modules over a ring with a unit
+element has enough injectives. Applying then the result of [5] (used in the proof of 0.1)
+and 0.2, we deduce that every abelian category possessing a generator and exact small filtered
+inductive limits has enough injectives; this gives a new proof of this
+fact.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="V.0.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">0.3</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{A}\), \(\mathcal{B}\), \(\mathcal{C}\) be three abelian categories and \(u : \mathcal{A} \to \mathcal{B}\),
+\(v : \mathcal{B} \to \mathcal{C}\) two additive left exact functors. Suppose that \(\mathcal{A}\) and \(\mathcal{B}\)
+have enough injective objects. The following two properties are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>There exists a spectral functor whose term \(E_2^{p,q}\) is:
+\[
+R^p v R^q u
+\]
+and which abuts to \(R^{p+q} vu\) (suitably filtered).</p></li>
+  <li><span class="item-label">ii)</span> <p>The functor \(u\) carries injective objects of \(\mathcal{A}\) to objects acyclic
+for the functor \(v\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof:</strong> (i) \(\Longrightarrow\) (ii) is trivial, since it suffices to apply the spectral functor
+to an injective object. The implication (ii) \(\Longrightarrow\) (i) is proved in [11].</p>
+<div class="thm thm-plain proposition" id="V.0.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">0.4</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{A}\) and \(\mathcal{B}\) be two abelian categories and \(u : \mathcal{A} \to \mathcal{B}\) an
+additive left exact functor. Let \(M\) be a subset of the set of objects of \(\mathcal{A}\) possessing
+the following properties:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Every object of \(\mathcal{A}\) embeds in an element of \(M\).</p></li>
+  <li><span class="item-label">2)</span> <p>If \(X \oplus Y\) belongs to \(M\), the object \(X\) belongs to \(M\).</p></li>
+  <li><span class="item-label">3)</span> <p>If
+\[
+0 \longrightarrow X' \longrightarrow X \longrightarrow X'' \longrightarrow 0
+\]
+is an exact sequence and if \(X'\) and \(X\) belong to \(M\), then \(X''\) belongs to \(M\) and the sequence
+\[
+0 \longrightarrow u(X') \longrightarrow u(X) \longrightarrow u(X'') \longrightarrow 0
+\]
+is exact. The zero objects belong to \(M\).</p></li>
+  </ol>
+  <p>Then every injective belongs to \(M\), and the objects of \(M\) are acyclic for \(u\), i.e., for every
+\(q \neq 0\) and every object \(X\) of \(M\), we have \(R^q u(X) = 0\). (In particular, resolutions by objects of \(M\)
+make it possible to compute the derived functors of \(u\).)</p>
+  </div>
+</div>
+<p>For the proof see [11] 3.3.1.</p>
+<div class="thm thm-plain proposition" id="V.0.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">0.5</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{U} \subset \mathcal{V}\) be two universes, \(\mathcal{A}\) (resp. \(\mathcal{B}\)) a
+\(\mathcal{U}\)-category (resp. \(\mathcal{V}\)-category) that is abelian, satisfies axiom AB 5) relative to \(\mathcal{U}\)
+(resp. to \(\mathcal{V}\)), and possesses a \(\mathcal{U}\)-small (resp. \(\mathcal{V}\)-small) generating family. Let
+\(\varepsilon : \mathcal{A} \to \mathcal{B}\) be an exact, fully faithful functor. The following conditions are
+equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>There exists a generating family \((X_i)_{i \in I}\) of \(\mathcal{A}\) such that the family
+\((\varepsilon(X_i))_{i \in I}\) is generating in \(\mathcal{B}\).</p></li>
+  <li><span class="item-label">1')</span> <p>Every object of \(\mathcal{B}\) is isomorphic to a quotient of an object of the type
+\(\bigoplus_{\alpha \in A} \varepsilon(Y_\alpha)\) where \(A \in \mathcal{V}\).</p></li>
+  </ol>
+  <p>Under these conditions, we have the following property:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">2)</span> <p>\(\varepsilon\) carries \(\mathcal{U}\)-small products to products (hence commutes
+with \(\mathcal{U}\)-small projective limits).</p></li>
+  </ol>
+  <p>Moreover, under the equivalent conditions 1) or 1'), the following conditions are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>For every object \(Y\) of \(\mathcal{A}\), every subobject of \(\varepsilon(Y)\) is isomorphic
+to the image under \(\varepsilon\) of a subobject of \(Y\).</p></li>
+  <li><span class="item-label">a')</span> <p>There exists a generating family \((X_i)_{i \in I}\) of \(\mathcal{A}\) such that the family
+\((\varepsilon(X_i))_{i \in I}\) is generating in \(\mathcal{B}\) and such that for every \(i \in I\), every subobject
+of \(\varepsilon(X_i)\) is isomorphic to the image under \(\varepsilon\) of a subobject of \(X_i\).</p></li>
+  <li><span class="item-label">b)</span> <p>Every object of \(\mathcal{B}\) is isomorphic to a subobject of an object of the type
+\(\prod_{\alpha \in A} \varepsilon(Y_\alpha)\) where \(A \in \mathcal{V}\).</p></li>
+  <li><span class="item-label">c)</span> <p>\(\varepsilon\) commutes with \(\mathcal{U}\)-small direct sums (hence commutes
+with \(\mathcal{U}\)-small inductive limits).</p></li>
+  </ol>
+  <p>Moreover, under conditions 1) and a') we have:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">d)</span> <p>\(\varepsilon\) carries injective objects to injective objects.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark remark" id="V.0.5.1">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">0.5.1</span></div>
+  <div class="thm-body"><p>When \(\mathcal{U} = \mathcal{V}\) in 0.5, conditions 1) and a') imply
+that \(\varepsilon\) is an equivalence of categories (since we then have b), 2), and a)).</p></div>
+</div>
+<h3 id="V.0.5.2">0.5.2.</h3>
+<p>We shall confine ourselves to giving indications of the proof. The implications
+1) \(\Longleftrightarrow\) 1'), 1) \(\Longrightarrow\) 2), are left to the reader. It is clear that a) \(\Longrightarrow\) a').
+Let us show that a') implies d). Let \(M\) be an injective in \(\mathcal{A}\). For every \(i \in I\) and every subobject
+\(Y \hookrightarrow X_i\) of \(X_i\), the homomorphism \(\operatorname{Hom}(X_i, M) \to \operatorname{Hom}(Y, M)\) is surjective.
+Hence, by virtue of a') and the full faithfulness of \(\varepsilon\), for every subobject \(U \hookrightarrow \varepsilon(X_i)\),
+the homomorphism \(\operatorname{Hom}(\varepsilon(X_i), \varepsilon(M)) \to \operatorname{Hom}(U, \varepsilon(M))\) is surjective.
+Since the \(\varepsilon(X_i)\) form a generating family of \(\mathcal{B}\), \(\varepsilon(M)\) is injective [11].
+Let us show that a') \(\Longrightarrow\) b). By enlarging the family of the \(X_i\) if necessary, we may assume that for every
+\(i \in I\), every quotient of \(X_i\) is isomorphic to some \(X_j\) for a suitable \(j\). Then let, for every
+\(i \in I\), \(X_i \hookrightarrow M_i\) be a monomorphism into an injective object. The family \((\varepsilon(X_i))_{i \in I}\)
+is stable under quotients, and for \(i \in I\), the morphism \(\varepsilon(X_i) \hookrightarrow \varepsilon(M_i)\) is, by d),
+a monomorphism into an injective object. One then verifies immediately that, since the family \(\varepsilon(X_i)\)
+is generating, the family \((\varepsilon(M_i))_{i \in I}\) is cogenerating, whence b). Let us show that b) \(\Longrightarrow\) c).
+Let \((Z_\alpha)_{\alpha \in A}\) be a \(\mathcal{U}\)-small family of objects of \(\mathcal{A}\) and let us show that the canonical
+morphism
+\[
+\bigoplus_{\alpha \in A} \varepsilon(Z_\alpha) \longrightarrow \varepsilon\Bigl(\bigoplus_{\alpha \in A} Z_\alpha\Bigr)
+\]
+is an isomorphism. Since the family of objects \(\varepsilon(Y)\) is cogenerating, it suffices to show that
+for every object \(Y\) of \(\mathcal{A}\), the homomorphism
+\[
+\operatorname{Hom}\Bigl(\varepsilon\bigl(\textstyle\bigoplus_\alpha Z_\alpha\bigr), \varepsilon(Y)\Bigr) \longrightarrow
+\operatorname{Hom}\Bigl(\textstyle\bigoplus_\alpha \varepsilon(Z_\alpha), \varepsilon(Y)\Bigr)
+\]
+is an isomorphism, which follows from the full faithfulness of \(\varepsilon\). It remains to show that c) \(\Longrightarrow\) a).
+Let \(Z\) be a subobject of \(\varepsilon(Y)\). By virtue of 1'), there exists a \(\mathcal{U}\)-small family \(Y_\alpha\)
+of objects of \(\mathcal{A}\) and an epimorphism from \(\bigoplus \varepsilon(Y_\alpha)\) onto \(Z\). Since \(\varepsilon\) commutes
+with \(\mathcal{U}\)-small direct sums, there is therefore an epimorphism \(\varepsilon(Y') \to Z\). Let us denote by
+\(u : \varepsilon(Y') \to Z \to \varepsilon(Y)\) the composite morphism. We have \(Z = \operatorname{Im}(u)\). Since \(\varepsilon\)
+is fully faithful, we have \(u = \varepsilon(v)\) and hence \(Z = \operatorname{Im}(\varepsilon(v)) = \varepsilon(\operatorname{Im}(v))\).</p>
+<div class="thm thm-remark exercise" id="V.0.5.2.ex">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">0.5.2.</span></div>
+  <div class="thm-body"><p>Let \(\operatorname{Sex}_{\mathcal{V}}(\mathcal{A})\) be the category of contravariant functors
+from \(\mathcal{A}\) to the category of commutative \(\mathcal{V}\)-groups which commute with \(\mathcal{U}\)-small
+inductive limits. Show that under conditions 1) and a') the canonical functor from \(\mathcal{B}\) to
+\(\operatorname{Sex}_{\mathcal{V}}(\mathcal{A})\) is an equivalence.</p></div>
+</div>
+<nav class="pager"><span><a href="V-intro.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-1.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#V-0">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

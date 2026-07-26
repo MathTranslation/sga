@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>2 · The Nielsen-Wecken method — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 2, The Nielsen-Wecken method. In this chapter, we prove two special cases of ( 4.10 ). The general case will be considered in the following chapter.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/II_5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/II_5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/II_5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/II_5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2 · The Nielsen-Wecken method — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 2, The Nielsen-Wecken method. In this chapter, we prove two special cases of ( 4.10 ). The general case will be considered in the following chapter.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/II_5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"2 · The Nielsen-Wecken method — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/II_5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/II_5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 2</nav>
+<main>
+<h2 id="II:5">5 The Nielsen-Wecken method</h2>
+<p>In this chapter, we prove two special cases of (<a class="ref" href="#II:4-10">4.10</a>). The
+general case will be considered in the following chapter.</p>
+<div class="thm thm-plain lemma_" id="II:5-1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">5.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-1"></span>
+The theorem (<a class="ref" href="#II:4-10">4.10</a>) is true for \(X_0\) of dimension \(0\).</p></div>
+</div>
+<p>In dimension \(0\), the formula (<a class="ref" href="#II:eq:4-10">4.10</a>) holds for every
+correspondence, and not only for the iterates of a Frobenius. It is
+a special case of the following statement (applied to \(X(\mathbb{F})\), \(K\) and
+to the \({F^*}^n\)).</p>
+<p>(*) Let \(X\) be a finite set, \(F:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), \(\mathscr{K}\in\operatorname{Ob}\mathsf{D}_\text{parf}(X,\Lambda)\)
+and \(F^*:F^* \mathscr{K}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{K}\). One has</p>
+<div class="displaymath" id="disp-II:5-1">
+\[
+\sum_{X^F} \operatorname{tr}\left(F^*,\mathscr{K}_x\right) = \operatorname{tr}\left(F^*,\Gamma(X,K)\right) \text{.}
+\]
+</div>
+<p>One has \(\Gamma(X,\mathscr{K})=\bigoplus_{x\in X} \mathscr{K}_x\), and the formula follows from the fact that
+for every morphism \(u:\bigoplus_{x\in X} \mathscr{K}_x\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \bigoplus_{x\in X} \mathscr{K}_x\), with
+matrix \(u_x^y\), one has \(\operatorname{tr}(u)=\sum_{x\in X} \operatorname{tr}\left(u_x^x\right)\).</p>
+<div class="thm thm-plain lemma_" id="II:5-2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">5.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-2"></span>
+Let \(\Lambda\) be a noetherian torsion ring, killed by a power of the
+prime number \(\ell\ne p\), \(X_0\) a projective, smooth and connected curve over
+\(\mathbb{F}_q\), \(j:U_0\hookrightarrow X_0\) a dense open of \(X_0\) and \(\mathscr{G}_0\) a
+locally constant sheaf of projective \(\Lambda\)-modules on \(U_0\). One has</p>
+<div class="displaymath" id="disp-II:5-2">
+\[
+\sum_{x\in U^F} \operatorname{tr}\left(F^*,\mathscr{G}_x\right) = \operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U,\mathscr{G})\right) \text{.}
+\]
+</div></div>
+</div>
+<p>More precisely, we shall deduce (<a class="ref" href="#II:5-2">5.2</a>) from the</p>
+<div class="thm thm-plain theorem_" id="II:5-3">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">5.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-3"></span>
+Let \(X\) be a nonsingular projective curve over an algebraically
+closed field \(k\), \(f\) an endomorphism of \(X\) with isolated fixed points, and \(v(f)\) the
+number of fixed points of \(f\), each counted with its multiplicity:
+\(v(f)\) is the intersection number of the graph of \(f\) with the diagonal of
+\(X\times X\). Then, for \(\ell\) prime to the characteristic exponent of \(k\),
+one has</p>
+<div class="displaymath" id="disp-II:5-3">
+\[
+v(f) = \sum (-1)^i \operatorname{tr}\left(f^*,\underline{\operatorname{H}}^i(X,\mathbb{Q}_\ell)\right) \text{.}
+\]
+</div></div>
+</div>
+<p>This theorem is due to Weil (<span class="cite">[<a class="cite-src" id="we48-cite-1" href="#we48">41</a>]</span>, n\(^\circ\) 43, 66 and 68) and
+Weil's proof is reproduced in Lang <span class="cite">[<a class="cite-src" id="la83-cite-1" href="#la83">26</a>]</span> (VI §3 combined
+with VII §2 th.3). One can also deduce it from the formalism of the cohomology
+class associated with a cycle (IV, <a class="ref" href="#IV:3-7">3.7</a>).</p>
+<div class="thm thm-plain corollary_" id="II:5-4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-4"></span>
+Let \(j:U\hookrightarrow X\) be a dense open of \(X\), such that \(f^{-1}(U)=U\). If
+the fixed points of \(f\) in \(X\setminus U\) are of multiplicity one, then the
+number \(v_U(f)\) of fixed points of \(f\) in \(U\) (each counted with its
+multiplicity) is</p>
+<div class="displaymath" id="disp-II:5-4">
+\[
+v_U(f) = \sum (-1)^i \operatorname{tr}\left(f^*,\underline{\operatorname{H}}_c^i(U,\mathbb{Q}_\ell)\right) \text{.}
+\]
+</div></div>
+</div>
+<p>Let \(F\) be the finite set \(X\setminus U\). The exact cohomology sequence
+defined by the short exact sequence
+\(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_! \mathbb{Q}_\ell\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathbb{Q}_\ell\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}{\mathbb{Q}_\ell}_F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\):</p>
+<div class="displaymath" id="disp-II:5-5">
+\[
+\xymatrix{
+  \ar[r]^-\partial 
+    &amp; \underline{\operatorname{H}}_c^i(U,\mathbb{Q}_\ell) \ar[r] 
+    &amp; \underline{\operatorname{H}}^i(X,\mathbb{Q}_\ell) \ar[r] 
+    &amp; \underline{\operatorname{H}}^i(F,\mathbb{Q}_\ell) \ar[r]^-\partial 
+    &amp; 
+}
+\]
+</div>
+<p>yields, with the sign convention of (<a class="ref" href="#II:3-1">3.1</a>).</p>
+<div class="displaymath" id="disp-II:5-6">
+\[
+\operatorname{tr}\left(f^*,\underline{\operatorname{H}}_c^\bullet(U,\mathbb{Q}_\ell)\right) 
+    = \operatorname{tr}\left(f^*,\underline{\operatorname{H}}^\bullet(X,\mathbb{Q}_\ell)\right) - \operatorname{tr}\left(f^*,\underline{\operatorname{H}}^\bullet(F,\mathbb{Q}_\ell)\right) 
+    = v(f) - \operatorname{tr}(f^*,\mathbb{Q}_\ell^F) \text{.}
+\]
+</div>
+<p>The trace of \(f^*\) on \(\mathbb{Q}_\ell^F\) is the number \(v_F(f)\) of fixed points of
+\(f\) in \(F\); the multiplicity-one hypothesis therefore ensures that</p>
+<div class="displaymath" id="disp-II:5-7">
+\[
+\operatorname{tr}\left(f^*,\underline{\operatorname{H}}_c^\bullet(U,\mathbb{Q}_\ell)\right) 
+    = v_F(f) - v_U(f) \text{,}
+\]
+</div>
+<p>as promised.</p>
+<p>The proof of (<a class="ref" href="#II:5-2">5.2</a>) uses several lemmas that we shall now
+develop, concerning a special case of the non-commutative traces
+(<a class="ref" href="#II:4-2">4.2</a>). <em>For brevity, we shall say projective for projective of
+finite type</em>.</p>
+<h3 id="II:5-5">5.5 </h3>
+<p>Let \(\Lambda\) be a ring, and \(H\) a finite group. The map
+\(\sum a_h \cdot a\mapsto \) class of \(a_e\), from the group algebra
+\(\Lambda[H]\) to \(\Lambda^\natural\), vanishes on the commutators \(ab-ba\) of
+\(\Lambda[H]\). It therefore factors through</p>
+<div class="displaymath" id="disp-II:5-8">
+\[
+\varepsilon : \Lambda[H]^\natural \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \Lambda^\natural \text{.}
+\]
+</div>
+<p>If \(F\) is an endomorphism of a projective \(\Lambda[H]\)-module \(P\), we set</p>
+<div class="displaymath" id="disp-II:5-9">
+\[
+\operatorname{tr}_\Lambda^H(F) = \varepsilon \operatorname{tr}_{\Lambda[H]} (F)
+\]
+</div>
+<p>where the trace (<a class="ref" href="#II:4-2">4.2</a>) appears on the right-hand side. To avoid
+ambiguities, we shall sometimes write this trace as \(\operatorname{tr}_\Lambda^H(F,P)\).</p>
+<div class="thm thm-plain proposition_" id="II:5-6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.6</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-6"></span>
+\(\operatorname{tr}_\Lambda(F) = |H|\operatorname{tr}_\Lambda^H(F)\).</p></div>
+</div>
+<p>The formal properties of traces reduce us to treating only the
+case where \(P=\Lambda[H]\). The endomorphism \(F\) is then right
+multiplication by an element \(\sum a_h\cdot h\) of \(\Lambda[H]\), and
+\(\operatorname{tr}_\Lambda(F) = |H| a_e\), \(\operatorname{tr}_\Lambda^H(F) = a_e\).</p>
+<h3 id="II:5-7">5.7 </h3>
+<p>Let \(A\) be a commutative ring and \(\Lambda\) an \(A\)-algebra. Multiplication
+by an element of \(A\) passes to the quotient to define an
+\(A\)-module structure on \(A^\natural\). If \(H\) is a finite group, \(P\) a projective \(A[H]\)-module
+and \(M\) a \(\Lambda[H]\)-module, projective as a \(\Lambda\)-module,
+it is known that the \(\Lambda\)-module \(P\otimes_A H\), equipped with the diagonal action of
+\(H\), is a projective \(\Lambda[H]\)-module. Indeed:</p>
+<ol class="enumerate">
+<li><p>It suffices to verify it for \(P=A[H]\).</p></li>
+<li><p>The \(\Lambda\)-module \(P\otimes_A M\), equipped with the action of \(H\) defined
+    by its action on the first factor, is clearly a
+    projective \(\Lambda[H]\)-module; denote it \((P\otimes_A M)'\).</p></li>
+<li><p>The map \(h\otimes m\mapsto h\otimes h^{-1} m\) induces an
+    isomorphism</p>
+<div class="equation" id="II:eq:5-7-1">
+\[
+\tag{5.7.1}
+      A[H]\otimes_A M \xrightarrow{\sim} (A[H]\otimes_A M)' \text{.}
+\]
+</div></li>
+</ol>
+<div class="thm thm-plain proposition_" id="II:5-8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.8</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-8"></span>
+With the preceding notations, if \(u\) is an endomorphism of \(F\) and
+\(v\) an endomorphism of \(M\), one has</p>
+<div class="displaymath" id="disp-II:5-10">
+\[
+\operatorname{tr}_\Lambda^H(u\otimes v) = \operatorname{tr}_A^H(u)\operatorname{tr}_\Lambda(v) \text{.}
+\]
+</div></div>
+</div>
+<p>We reduce to assuming that \(P=A[H]\); the endomorphism \(u\) is then
+right multiplication \(m_x\) by an element \(x=\sum a_h h\) of \(A[H]\).
+The isomorphism (<a class="ref" href="#II:eq:5-7-1">5.7.1</a>) transforms \(u\otimes v\) into
+\(\sum a_h m_h\otimes h^{-1} v\), of trace \(a_e\cdot\operatorname{tr}_\Lambda(v)\).</p>
+<h3 id="II:5-9">5.9 </h3>
+<p>Let \(G\) be a group extension of \(\mathbb{Z}\) by a finite group \(H\)</p>
+<div class="displaymath" id="disp-II:5-11">
+\[
+1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} H \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 1 \text{,}
+\]
+</div>
+<p>and \(G^+\) the inverse image of \(\mathbb{N}\). Let \(\Lambda\) be a ring, and \(P\) a
+\(\Lambda[G^+]\)-module, projective as a \(\Lambda[H]\)-module. If
+\(g\in G^+\), we denote by \(Z_g\) the centralizer of \(g\) in \(H\); multiplication
+by \(g\) is an endomorphism of \(P\), viewed as a \(\Lambda[Z_g]\)-module. Since \(P\) is
+\(\Lambda[Z_g]\)-projective, a trace \(\operatorname{tr}_\Lambda^{Z_g}(g)\) is defined.
+By <a class="ref" href="#II:5-6">5.6</a>, one has</p>
+<div class="equation" id="II:eq:5-9-1">
+\[
+\tag{5.9.1}
+  \operatorname{tr}_\Lambda(g) = |Z_g| \cdot \operatorname{tr}_\Lambda^{Z_g}(g) \text{.}
+\]
+</div>
+<p>Suppose that \(\Lambda\) is an algebra over a commutative ring \(A\). For
+\(P\) an \(A[G^+]\)-module, projective as an \(A[H]\)-module, and \(M\) a
+\(\Lambda[G^+]\)-module, projective as a \(\Lambda\)-module, the
+\(\Lambda[G^+]\)-module \(P\otimes_A M\) (diagonal action of \(G^+\)) is projective
+as a \(\Lambda[H]\)-module and, by <a class="ref" href="#II:5-8">5.8</a>, for every
+\(g\in G^+\), one has</p>
+<div class="equation" id="II:eq:5-9-2">
+\[
+\tag{5.9.2}
+  \operatorname{tr}_\Lambda^{Z_g}(g,P\otimes_A M) = \operatorname{tr}_A^{Z_g}(g,P) \cdot \operatorname{tr}_\Lambda(g,M) \text{.}
+\]
+</div>
+<h3 id="II:5-10">5.10 </h3>
+<p>Let \(P\) be a \(\Lambda[G^+]\)-module projective as a \(\Lambda[H]\)-module,
+and \(P_H\) the coinvariants of \(H\) in \(P\). It is a projective \(\Lambda\)-module.
+The action of \(g\in G^+\) passes to the quotient, and defines an endomorphism of
+\(P_H\) which depends only on the image of \(g\) in \(\mathbb{N}\). We denote by \(F\)
+the action of the elements \(g\in G^+\) of image \(1\).</p>
+<div class="thm thm-plain proposition_" id="II:5-11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="II:5-11"></span>
+\(\operatorname{tr}_\Lambda(F,P_H) = \sum_{g\mapsto 1}' \operatorname{tr}_\Lambda^{Z_g}(g,P)\), where
+\(\sum_{g\mapsto 1}'\) denotes a sum extended over the classes of
+\(H\)-conjugacy of elements of \(G^+\) of image \(1\) in \(\mathbb{N}\).</p></div>
+</div>
+<p>After multiplication by \(|H|\), this formula can be verified as follows:</p>
+<div class="displaymath" id="disp-II:5-12">
+\[
+|H|\cdot \operatorname{tr}_\Lambda(F,P_H) 
+    = \operatorname{tr}_\Lambda\left(\sum_{g\mapsto 1} g,P\right) 
+    = \sum_{g\mapsto 1}' \frac{|H|}{|Z_g|}\operatorname{tr}_\Lambda(g,P) 
+    = \sum_{g\mapsto 1}' |H|\cdot \operatorname{tr}_\Lambda^{Z_g}(g,P) \text{.}
+\]
+</div>
+<p>Let us choose an element \(g\in G^+\) of image \(1\) in \(\mathbb{N}\), and let
+\(\sigma\) be the automorphism of \(\Lambda[H]\) induced by the automorphism
+\(\operatorname{ad} g\) of \(H\). Giving a
+\(\Lambda[G^+]\)-module amounts to the same thing as giving a \(\Lambda[H]\)–module equipped with a
+\(\sigma\)-linear endomorphism \(\gamma\): one makes \(g^n h\) act by \(\gamma^n h\). In this
+language, formula <a class="ref" href="#II:5-11">5.11</a> takes the form: for \(P\) a
+projective \(\Lambda[H]\)-module and for \(\gamma\) a \(\sigma\)-linear endomorphism
+of \(P\), one has</p>
+<div class="displaymath" id="disp-II:5-13">
+\[
+\operatorname{tr}_\Lambda(\gamma,P_H) = \sum_h' \operatorname{tr}_\Lambda^{Z_g}(h\gamma,P)\text{,}
+\]
+</div>
+<p>where \(\sum'\) is a sum over the classes of \(\operatorname{ad}g\)-conjugacy
+in \(H\) (orbits of \(H\) acting on itself by the
+\(x\mapsto h x \operatorname{ad} g(h)^{-1}\)).</p>
+<p>In this form, the properties of traces reduce us at once to the
+case where \(P=\Lambda[H]\). The endomorphism \(Y\) then has the form
+\(x\mapsto \sigma(x) a\), with \(a=\sum a_h h\) in \(\Lambda[H]\). It suffices to
+treat the universal case where the \(a_h\) are indeterminates. In this
+case, \(\Lambda=\mathbb{Z}\langle a_h\rangle_{h\in H}\) (non-commutative polynomials) and
+\(\Lambda^\natural\) is torsion-free: one obtains <a class="ref" href="#II:5-11">5.11</a> by the argument
+at the beginning and division by \(|H|\). One can also compute directly.</p>
+<h3 id="II:5-11-1">5.11.1 Remark</h3>
+<p>Everything said above applies equally well to
+\(\mathbb{Z}/2\)-graded modules, or to complexes of modules (cf. <a class="ref" href="#II:4-2">4.2</a>, <a class="ref" href="#II:4-3">4.3</a>).</p>
+<h3 id="II:5-12">5.12 </h3>
+<p>Let us take up again the notations of <a class="ref" href="#II:5-2">5.2</a>, and let \(A=\mathbb{Z}/\ell^n\), with \(n\)
+large enough that \(\Lambda\) is an \(A\)-algebra. Let \(f:V_0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U_0\) be a
+finite étale connected covering of \(U_0\), Galois with Galois group
+\(H\), and such that the sheaf \(f^*\mathscr{G}_0\) is constant. We denote by \(M\) the constant
+value \(\underline{\operatorname{H}}^0(V_0,f^*\mathscr{G}_0)\); it is a \(\Lambda[H]\)-module, projective as
+a \(\Lambda\)-module.</p>
+<p>The sheaf \(f_* A\) on \(U_0\), equipped with the natural action of \(H\), is a
+locally free sheaf (of rank one) of \(A[H]\)-modules. The complex
+\(\mathsf{R}\Gamma_c(U,f_* A)\) is therefore an object of \(\mathsf{D}_\text{parf}\left(A[H]\right)\). It
+is equipped with a Frobenius endomorphism \(F^*\).</p>
+<p>For the natural action of \(H\) on \(f_* f^*\mathscr{G}_0\), the trace morphism
+\(f_* f^*\mathscr{G}_0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{G}_0\) factors through an isomorphism</p>
+<div class="displaymath" id="disp-II:5-14">
+\[
+\left(f_* f^*\mathscr{G}_0\right)_H \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{G}_0 \text{.}
+\]
+</div>
+<p>Moreover, one has \(f_* f^*\mathscr{G}_0=f_* A\otimes_A M\) (with diagonal action of
+\(H\)). The isomorphism</p>
+<div class="displaymath" id="disp-II:5-15">
+\[
+\xymatrix{
+  \mathscr{G}_0 
+    &amp; (f_* A\otimes_A M)_H = (f_* A\otimes_A M)\otimes_{\Lambda[H]} \Lambda \ar[l]_-\sim}
+\]
+</div>
+<p>is derived (<a class="ref" href="#II:4-12">4.12</a>) into an isomorphism</p>
+<div class="displaymath" id="disp-II:5-16">
+\[
+\mathsf{R}\Gamma_c(U,\mathscr{G}) \sim \left(\mathsf{R}\Gamma_c(U,f_* A)\otimes_A M\right)\otimes_{\Lambda[H]} \Lambda \text{.}
+\]
+</div>
+<p>The endomorphism \(F^*\) of the left-hand side is deduced from the endomorphism
+\(F^*\) of \(\mathsf{R}\Gamma_c(U,f_* A)\). The complex of \(\Lambda[H]\)-modules
+\(\mathsf{R}\Gamma_c(U,f_* A)\), equipped with \(F^*\), can be viewed as a complex of
+\(\Lambda[G^+]\)-modules, for \(G^+=H\times \mathbb{N}\). Formulas <a class="ref" href="#II:5-10">5.10</a>
+and (<a class="ref" href="#II:eq:5-9-2">5.9.2</a>), amplified by <a class="ref" href="#II:5-11-1">5.11.1</a>, therefore yield</p>
+<div class="displaymath" id="disp-II:5-17">
+\[
+\operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U,\mathscr{G})\right) = \sum_h' \operatorname{tr}_A^{Z_g}\left(h F^*,\mathsf{R}\Gamma_c(U,f_* A)\right)\cdot \operatorname{tr}_\Lambda(h,M)
+\]
+</div>
+<p>where \(\sum'\) is a sum over the conjugacy classes in \(H\). Moreover,</p>
+<div class="displaymath" id="disp-II:5-18">
+\[
+|Z_h|\cdot \operatorname{tr}_A^{Z_h}\left(h F^*,\mathsf{R}\Gamma_c(U,f_ A)\right) = \operatorname{tr}_A\left((F h^{-1})^*,\mathsf{R}\Gamma_c(V,A)\right) \text{.}
+\]
+</div>
+<p>This formula remains true for \(A=\mathbb{Z}/\ell^m\), with \(m\) larger and larger.
+Passing to the limit, one finds that
+\(\operatorname{tr}_A^{Z_g}\left(h F^*,\mathsf{R}\Gamma_c(U,f^* A)\right)\) equals</p>
+<div class="displaymath" id="disp-II:5-19">
+\[
+\frac{1}{|Z_h|} \sum (-1)^i \operatorname{tr}\left((F h^{-1})^*,\underline{\operatorname{H}}_c^i(V,\mathbb{Q}_\ell)\right)
+\]
+</div>
+<p>(an element of \(\mathbb{Z}_\ell\)), and</p>
+<div class="equation" id="II:eq:5-12-1">
+\[
+\tag{5.12.1}
+\operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U,\mathscr{G})\right) = \sum_h' \frac{1}{|Z_h|} \operatorname{tr}\left((F h^{-1})^*,\underline{\operatorname{H}}_c^i(V,\mathbb{Q}_\ell)\right)\cdot \operatorname{tr}_\Lambda(h,M) \text{.}
+\]
+</div>
+<h3 id="II:5-13">5.13 </h3>
+<p>It now remains to apply <a class="ref" href="#II:5-4">5.4</a> (note that if \(\overline{V}\) is the
+non-singular projective completion of \(V\), the fixed points of \(F h^{-1}\)
+all have multiplicity one). This can be done without any computation:</p>
+<ol class="enumerate">
+<li><p>If \(U^F=\varnothing\), \(\operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U,\mathscr{G})\right) = 0\).</p></li>
+</ol>
+<p>Indeed, \(F h^{-1}\) has no fixed point on \(V\); <a class="ref" href="#II:5-4">5.4</a> shows that
+\(\sum (-1)^i \operatorname{tr}\left((F h^{-1})^*,\underline{\operatorname{H}}_c^i(V,\mathbb{Q}_\ell)\right)=0\), and one
+applies (<a class="ref" href="#II:eq:5-12-1">5.12.1</a>).</p>
+<ol class="enumerate">
+<li><p>In the general case, let \(j:U'=U\setminus U^F\hookrightarrow U\).
+    The filtration  \(j_! j^* \mathscr{G}_0\subset \mathscr{G}_0\) of \(\mathscr{G}_0\) induces a
+    filtration of \(\mathsf{R}\Gamma_c(U,\mathscr{G})\) with successive quotients
+    \(\mathsf{R}\Gamma_c(U',\mathscr{G})\) and \(\mathsf{R}\Gamma_c(U^F,\mathscr{G})\). By (<a class="ref" href="#II:eq:4-4-1">4.4.1</a>)
+    and <a class="ref" href="#II:5-1">5.1</a>, one has</p>
+<div class="displaymath" id="disp-II:5-20">
+\[
+\operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U,\mathscr{G})\right) = \operatorname{tr}\left(F^*,\mathsf{R}\Gamma_c(U',\mathscr{G})\right) + \sum_{x\in U^F} \operatorname{tr}(F^*,\mathscr{G}_x) \text{,}
+\]
+</div>
+<p>and, since \({U'}^F=0\), the first term on the right-hand side is \(0\).</p></li>
+</ol>
+<nav class="pager"><span><a href="II_4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II_6.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#II:5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

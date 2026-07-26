@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 4. Local duality — SGA 5</title>
+<meta name="description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé I, 4. Local duality. The object of this section is to present the notion of &quot;biduality&quot; developed in the preceding sections in a form closer to geometric intuition.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga5/en/I-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga5/fr/I-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga5/en/I-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga5/fr/I-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 4. Local duality — SGA 5">
+<meta property="og:description" content="SGA 5 — ℓ-adic Cohomology and L-functions, Exposé I, 4. Local duality. The object of this section is to present the notion of &quot;biduality&quot; developed in the preceding sections in a form closer to geometric intuition.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga5/en/I-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 4. Local duality — SGA 5","url":"https://grothendiecksga.com/read/sga5/en/I-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 5 — ℓ-adic Cohomology and L-functions","url":"https://grothendiecksga.com/read/sga5/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck (rédaction de L. Illusie)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga5/fr/I-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 5</a> › Exposé I</nav>
+<main>
+<h2 id="I.4">4. Local duality</h2>
+<p>The object of this section is to present the notion of "biduality" developed
+in the preceding sections in a form closer to geometric
+intuition.</p>
+<p id="I.4.1"><strong>4.1.</strong> Let \(X\) be a prescheme,
+\(i:x\longrightarrow X\) a closed point with separably closed residue
+field, \(K_X\) a dualizing complex on \(X\) (1.7). We know (1.15) that
+\(K_{\{x\}}=R^!i(K_X)\) is a dualizing complex on \(x\), hence, by virtue
+of (2.1) and (3.4.4), isomorphic to \(A[r]\) for some \(r\in\mathbb{Z}\)
+(if \(A\) is local). We shall say that \(K_X\) is <u>normalized at \(x\)</u>
+if \(r=0\) and if we are given an isomorphism
+\[K_{\{x\}}\xrightarrow{\sim}A.\]</p>
+<p>For example, if \(X\) is smooth of relative dimension \(d\) over the
+spectrum of a separably closed field, the complex
+\((\mu_n)_X^{\otimes d}[2d]\) is, by virtue of the purity theorem
+(SGA A XVI 3, SGA 4<sup>1/2</sup> Cycle 2.3), canonically normalized at every
+closed point of \(X\).</p>
+<p id="I.4.2"><strong>4.2.</strong> Let \(X\) be a prescheme,
+\(i:Y\longrightarrow X\) a closed subprescheme, \(K_X\) a dualizing
+complex on \(X\). Then (1.15) \(K_Y=R^!i(K_X)\) is a dualizing complex
+on \(Y\), and we have the <u>complementary induction formula</u>
+(1.12. b) (ii)), for \(F\in\operatorname{ob}D_c^b(X)\),
+\[\tag{4.2.1}i^*D_X(F)\xrightarrow{\sim}D_YR^!i(F),\]
+where we have set
+\(D_X=R\underline{\operatorname{Hom}}(\ ,K_X)\),
+\(D_Y=R\underline{\operatorname{Hom}}(\ ,K_Y)\).</p>
+<p>Let us apply (4.2.1) in particular to the case where \(Y=\{x\}\) is a closed
+point of \(X\) with separably closed residue field, \(K_X\) being normalized
+at \(x\) (4.1). Taking into account the fact that \(A_{\{x\}}\) is injective, (4.2.1)
+then reads
+\[\tag{4.2.2}D_X(F)_x\xrightarrow{\sim}
+\operatorname{Hom}^{\bullet}(R^!i(F),A).\]
+Noting that \(R^!i(F)\) can also be written, by definition,
+\(R\Gamma_x(F)\), we thus have a perfect pairing in \(D(A)\):
+\[\tag{4.2.2}'D_X(F)_x\times R\Gamma_x(F)\longrightarrow A,\]
+giving rise to perfect pairings between finite groups:
+\[\tag{4.2.2}''
+\underline{H}^{\,i}(D_X(F))_x\times
+\underline{H}^{-i}_x(F)\longrightarrow A.\]</p>
+<p>For example, let \(X\) be a smooth prescheme of dimension \(d\) over a
+separably closed field, and let \(x\in X\) be a closed point. Then, for
+\(F\in\operatorname{ob}D_c^b(X)\), we have a canonical perfect duality
+between finite groups:
+\[\tag{4.2.2}'''
+\underline{\operatorname{Ext}}^{\,2d-i}
+(F,(\mu_n)_X^{\otimes d})_x
+\times\underline{H}^{\,i}_x(F)\longrightarrow A.\]</p>
+<p id="I.4.2.3"><u>Exercise 4.2.3.</u> Let \(X\) be a strictly local
+scheme (SGA A VIII 4.2), with closed point \(x\), and let
+\(i:x\longrightarrow X\) be the canonical morphism. Let \(K\) be a dualizing
+complex on \(X\), normalized at \(x\). Denote by
+\[Li_?:D^b(A)\longrightarrow D^-(X)\]
+the functor defined by
+\[Li_?(M)=M\mathbin{\overset{L}{\otimes}}_A K.\]
+(If \(K\) is of finite tor-dimension over \(A\), \(Li_?\) extends to a
+functor from \(D^+(A)\) to \(D(X)\)).</p>
+<p>Show that there exists, for \(L\in D^-(X)\) and \(M\in D^b(A)\), a
+canonical functorial isomorphism
+\[\tag{*}R\operatorname{Hom}(L,Li_?(M))
+\xrightarrow{\sim}R\operatorname{Hom}(R^!i(L),M),\]
+(we assume of course that \(R^!i:D^-(X)\longrightarrow D^-(A)\) is
+defined ...).</p>
+<p><u>Hint</u>: First define a "trace" morphism:
+\(R^!i\,Li_?(M)\longrightarrow M\), then, to check that (*) is an
+isomorphism, reduce, by dévissage, to the case where
+\(L\in\operatorname{ob}D_c^b(X)\) and \(M=A\), and apply (4.2.2). Note
+that, for \(M=A\), (*) reduces to the perfect pairing ("local duality"
+cf. [H] V 6.2):
+\[R\Gamma_x(L)\times R\operatorname{Hom}(L,K)\longrightarrow A,\]
+or
+\[\underline{H}^{\,i}_x(L)\times
+\operatorname{Ext}^{-i}(L,K)\longrightarrow A.\]</p>
+<p id="I.4.3"><strong>4.3.</strong> We are now going to generalize
+(4.2.2) to the case of a geometric point \(\bar{x}\) of \(X\) localized at a
+point \(x\) which is not necessarily closed. For this we shall need
+some preliminaries.</p>
+<div class="thm thm-plain lemma" id="I.4.3.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.3.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a prescheme, \(X'\) the strict
+  localization of \(X\) at a geometric point \(\bar{x}\),
+  \(f:X'\longrightarrow X\) the canonical arrow. Then, for
+  \(F\in\operatorname{ob}D_c^-(X)\), \(G\in\operatorname{ob}D^+(X)\),
+  the canonical functorial homomorphism (SGA VI I 3.7)
+  \[f^*R\underline{\operatorname{Hom}}(F,G)\longrightarrow
+  R\underline{\operatorname{Hom}}(f^*F,f^*G)\]
+  is an isomorphism.</p></div>
+</div>
+<p><u>Proof</u>: We reduce, as usual, to \(F\) and \(G\) concentrated
+in degree 0. The question being local in a neighborhood of \(x\), we may assume
+\(X\) affine. Then \(F\) admits (SGA A IX 2.7) a left resolution by
+sheaves of the type \(i_!(A_U)\), where \(i:U\longrightarrow X\) is étale
+of finite presentation, so, by dévissage, we are reduced to
+\(F=i_!(A_U)\). Let us form the cartesian square
+\[\xymatrix@C=4em@R=2.5em{
+U' \ar[r]^g \ar[d]_{i'} &amp; U \ar[d]^i \\
+X' \ar[r]_f &amp; X .
+}\]
+We have canonical isomorphisms, trivial special cases of duality
+(SGA A XVIII 3.1.10):
+\[R\underline{\operatorname{Hom}}(F,G)\simeq Ri_*i^*G,\]
+\[R\underline{\operatorname{Hom}}(f^*F,f^*G)
+\simeq Ri'_*g^*i^*G.\]
+Via these isomorphisms the canonical arrow
+\[f^*R\underline{\operatorname{Hom}}(F,G)\longrightarrow
+R\underline{\operatorname{Hom}}(f^*F,f^*G)\]
+is identified with the base change arrow (SGA A XVII)
+\[f^*Ri_*i^*(G)\longrightarrow Ri'_*g^*i^*(G).\]
+Now the latter is an isomorphism, as one sees at once by passage to
+the limit (SGA A VII 5.11).</p>
+<div class="thm thm-plain lemma" id="I.4.4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.4.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a prescheme, and let
+  \(K\in\operatorname{ob}D_c^+(X)\) be a complex satisfying conditions
+  (i) and (ii) of (1.7). For \(K\) to be dualizing, it is necessary and sufficient
+  that, for every strict localization \(f:\bar{X}(\bar{x})\longrightarrow X\),
+  \(f^*K\) be dualizing.</p></div>
+</div>
+<p><u>Proof</u>: Use the fact that every constructible sheaf on a
+strict localization \(\bar{X}(\bar{x})\) is induced by a constructible sheaf
+on an étale \(\bar{x}\)-pointed scheme over \(X\) (SGA A IX 2.7.4) and
+apply (4.3).</p>
+<p id="I.4.5"><strong>4.5.</strong> Let \(X\) be a prescheme, \(\bar{x}\)
+a geometric point of \(X\), \(f:X'=\bar{X}(\bar{x})\longrightarrow X\)
+the corresponding strict localization.</p>
+<p>Let \(Y\) be the integral closed subprescheme which is the closure of \(x\) in \(X\),
+denote by \(g:\bar{x}\longrightarrow Y\) and \(i:Y\longrightarrow X\) the
+canonical arrows, and form the cartesian square
+\[\xymatrix@C=4em@R=2.5em{
+\bar{x} \ar[r]^{i'} \ar[d]_g &amp; X' \ar[d]^f \\
+Y \ar[r]_i &amp; X .
+}\]
+(\(\bar{x}\) is at the same time the closed point of \(X'\) and the strict localization
+of \(Y\) at \(\bar{x}\)). We shall denote by
+\[R\Gamma_{\bar{x}}:D^+(X)\longrightarrow D^+(\bar{x})\]
+the functor defined by
+\[\tag{4.5.1}R\Gamma_{\bar{x}}=g^*R^!i.\]</p>
+<p>Using the well-known relation between the functors \(R^!i\) and
+\(Rj_*j^*\), where \(j:U\longrightarrow X\) is the open complement of
+\(Y\), and applying passage to the limit (SGA A VII 5.11), we find a
+canonical isomorphism
+\[\tag{4.5.2}R\Gamma_{\bar{x}}\xrightarrow{\sim}R^!i'f^*.\]</p>
+<p>When \(x\) is a closed point with separably closed residue field,
+the functor \(R\Gamma_{\bar{x}}\) coincides with the usual functor
+\(R\Gamma_x\) (SGA V 4.3), which justifies the notation.</p>
+<p>Let \(K_X\in\operatorname{ob}D^+(X)\), and set
+\(K_Y=R^!i(K_X)\), \(K_{X'}=f^*K_X\),
+\(K_{\bar{x}}=R\Gamma_{\bar{x}}(K_X)\) (warning:
+\(K_{\bar{x}}\) is not the stalk of \(K_X\) at \(\bar{x}\)!).
+Suppose that \(K_X\) is dualizing. Then, by virtue of (1.15) and (4.4),
+the same is true of \(K_{X'}\), \(K_Y\), \(K_{\bar{x}}\). Hence (2.1) we have
+\(K_{\bar{x}}\simeq A[d]\) for some \(d\in\mathbb{Z}\). We shall say that
+\(K_X\) is <u>normalized at \(\bar{x}\)</u> if \(d=0\) and if we have chosen
+an isomorphism \(K_{\bar{x}}\xrightarrow{\sim}A\). In the case where \(x\)
+is closed with separably closed residue field, we recover the notion
+introduced in (4.1).</p>
+<p>Let \(K_X\) be a dualizing complex, and set
+\(D_X=R\underline{\operatorname{Hom}}(\ ,K_X)\),
+\(D_Y=R\underline{\operatorname{Hom}}(\ ,K_Y)\), etc. Let
+\(F\in\operatorname{ob}D_c^b(X)\), and let us compute \((D_XF)_{\bar{x}}\). We have:
+\[\begin{aligned}
+(D_XF)_{\bar{x}}&amp;\simeq g^*i^*D_XF\\
+&amp;\xrightarrow{\sim}g^*D_YR^!iF
+&amp;&amp;\text{(by the complementary induction formula (4.2.1))}\\
+&amp;\xrightarrow{\sim}D_{\bar{x}}g^*R^!i(F)
+&amp;&amp;\text{(by (4.3)),}
+\end{aligned}\]
+that is
+\[\tag{4.5.3}(D_XF)_{\bar{x}}
+\xrightarrow{\sim}D_{\bar{x}}R\Gamma_{\bar{x}}(F).\]</p>
+<p>Of course, we could have made an analogous computation by passing through</p>
+<p>\(X'\) instead of \(Y\); we would then have obtained a canonical isomorphism
+\[(D_XF)_{\bar{x}}\xrightarrow{\sim}
+D_{\bar{x}}R^!i'f^*(F),\]
+compatible with (4.5.3) via the identification (4.5.2).</p>
+<p>If moreover \(K_X\) is normalized at \(\bar{x}\), we obtain
+perfect pairings generalizing (4.2.2)' and (4.2.2)'':
+\[\tag{4.5.3}'D_X(F)_{\bar{x}}\times
+R\Gamma_{\bar{x}}(F)\longrightarrow A,\]
+\[\tag{4.5.3}''
+\underline{H}^{\,i}(D_X(F))_{\bar{x}}\times
+\underline{H}^{-i}_{\bar{x}}(F)\longrightarrow A,\]
+(where we have set
+\(\underline{H}^{\,i}_{\bar{x}}=
+\underline{H}^{\,i}R\Gamma_{\bar{x}}\)).</p>
+<p>Conversely, let \(K_X\in\operatorname{ob}D^+(X)\) satisfy
+conditions (i) and (ii) of (1.7) and be such that
+\(K_{\bar{x}}=R\Gamma_{\bar{x}}(K_X)\) is dualizing for every geometric
+point \(\bar{x}\) of \(X\). Then, for every \(\bar{x}\), we can
+define (cf. 1.12 b) (ii)) a canonical arrow
+\[\tag{4.5.3}
+D_X(F)_{\bar{x}}\longrightarrow
+D_{\bar{x}}R\Gamma_{\bar{x}}(F)
+\quad\text{for }F\in\operatorname{ob}D_c^b(X).\]
+If the latter is an isomorphism for every \(\bar{x}\) and every \(F\), then
+\(K_X\) is dualizing. Indeed, we must check that the canonical arrow
+\[F\longrightarrow D_XD_X(F)\]
+is an isomorphism for every \(F\in\operatorname{ob}D_c^b(X)\). Now, at an
+arbitrary geometric point \(\bar{x}\), we have
+\[\begin{aligned}
+F_{\bar{x}}&amp;\xrightarrow{\sim}
+D_{\bar{x}}D_{\bar{x}}(F_{\bar{x}})
+&amp;&amp;\text{(puisque \(K_{\bar{x}}\) est dualisant)}\\
+&amp;\xrightarrow{\sim}
+D_{\bar{x}}R\Gamma_{\bar{x}}D_X(F)
+&amp;&amp;\text{(by (4.3) and the induction formula 1.12 b) (i))}\\
+&amp;\xrightarrow{\sim}
+D_XD_X(F)_{\bar{x}}
+&amp;&amp;\text{(by hypothesis),}
+\end{aligned}\]
+hence, subject to a compatibility check, \((F,K_X)\) is
+bidualizing, which proves our assertion. To summarize:</p>
+<div class="thm thm-plain proposition" id="I.4.5.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5.4.</span></div>
+  <div class="thm-body"><p>Let \(X\) be a prescheme, and
+  \(K_X\in\operatorname{ob}D^+(X)\) a complex satisfying conditions
+  (i) and (ii) of (1.7). For \(K_X\) to be dualizing, it is necessary and sufficient
+  that for every geometric point \(\bar{x}\) of \(X\) the complex
+  \(K_{\bar{x}}\) be dualizing and that the canonical arrow (4.5.3) be an
+  isomorphism for every \(F\in\operatorname{ob}D_c^b(X)\).</p></div>
+</div>
+<p id="I.4.5.5"><u>Remark 4.5.5.</u> The existence of dualizing complexes
+must be regarded, in a sense, as an important complement to the global
+duality theorem. Indeed, the latter expresses that we have, for a
+separated morphism of finite type \(f:X\longrightarrow Y\) (\(Y\) being
+quasi-compact), a canonical isomorphism
+\[D_YR_!f(F)\xrightarrow{\sim}Rf_*D_X(F)\]
+(with the notations of 1.12).</p>
+<p>Its exploitation for the computation of \(R_!f(F)\) (when
+\(F\in\operatorname{ob}D_c^b(X)\)) requires information about
+\(D_X(F)\). When \(K_X\) is dualizing, this is provided by
+the isomorphism (4.5.3), which allows, at least theoretically, a computation of the
+stalks of \(D_X(F)\) as "purely spatial" cohomology invariants.</p>
+<p id="I.4.5.6"><u>Exercise 4.5.6.</u> Let \(X\) be a prescheme equipped with a
+dualizing complex (1.7). The family of functors (cf. (4.5.3)'')
+\[\underline{H}^{\,i}_{\bar{x}}:D_c^b(X)\longrightarrow(A\text{-modules})\]
+(\(i\) running through \(\mathbb{Z}\) and \(\bar{x}\) through the set of geometric
+points of \(X\)) is "conservative", i.e. a morphism
+\(F\longrightarrow G\) in \(D_c^b(X)\) such that the
+\(\underline{H}^{\,i}_{\bar{x}}(F)\longrightarrow
+\underline{H}^{\,i}_{\bar{x}}(G)\) are isomorphisms, is an
+isomorphism.</p>
+<p id="I.4.6"><strong>4.6.</strong> Let \(X\) be a prescheme,
+\(j:Y\longrightarrow X\) a closed subprescheme,
+\(i:\bar{x}\longrightarrow Y\) a geometric point of \(Y\). Let on the other
+hand \(K_X\) be a dualizing complex on \(X\), normalized at \(\bar{x}\)
+(cf. (4.5)). We saw in (4.5) that, if \(Y\) is the closure of \(x\), we have,
+for \(F\in\operatorname{ob}D_c^b(X)\), a perfect pairing
+\[R^!j(F)_{\bar{x}}\times D_X(F)_{\bar{x}}\longrightarrow A.\]
+It is not difficult to define an analogous pairing in the general
+case. Let us introduce the factorization of \(i\) as
+\[\bar{x}\xrightarrow{i'}\{\bar{x}\}\xrightarrow{i''}Y.\]
+For \(F\in\operatorname{ob}D_c^b(X)\), we have canonical isomorphisms:
+\[\begin{aligned}
+R\Gamma_{\bar{x}}j^*D_X(F)
+&amp;\xrightarrow{\sim}R\Gamma_{\bar{x}}D_YR^!j(F)
+&amp;&amp;\text{(complementary induction formula (4.2.1))}\\
+&amp;\xrightarrow{\sim}i'^*R^!i''D_YR^!j(F)
+&amp;&amp;\text{(définition de \(R\Gamma_{\bar{x}}\) (4.5.1))}\\
+&amp;\xrightarrow{\sim}i'^*D_{\bar{x}}R^!i''R^!j(F)
+&amp;&amp;\text{(ordinary induction (1.12. b) (i))}\\
+&amp;\xrightarrow{\sim}D_{\bar{x}}i'^*R^!j(F)
+&amp;&amp;\text{(by 4.3),}
+\end{aligned}\]
+i.e. finally a canonical isomorphism
+\[\tag{4.6.1}R^!j(F)_{\bar{x}}\xrightarrow{\sim}
+D_{\bar{x}}R\Gamma_{\bar{x}}j^*D_X(F),\]
+whence perfect pairings
+\[\tag{4.6.1}'R^!j(F)_{\bar{x}}\times
+R\Gamma_{\bar{x}}j^*D_X(F)\longrightarrow A,\]
+\[\tag{4.6.1}''
+\underline{H}^{\,i}_Y(F)_{\bar{x}}\times
+\underline{H}^{-i}_{\bar{x}}(D_X(F)|Y)\longrightarrow A.\]</p>
+<p id="I.4.6.2"><u>Example 4.6.2.</u> Let \(X\) be a regular prescheme,
+\(\bar{x}\) a geometric point of \(X\),
+\(d=\dim(\mathcal{O}_{X,x})\). Set
+\(K_X=(\mu_n)_X^{\otimes d}[2d]\). If \(X\) satisfies condition (reg)
+(3.1.1) and the purity theorem (3.1.4), then \(K_X\) is canonically
+normalized at \(\bar{x}\). Hence, if \(K_X\) is dualizing, we have
+perfect pairings
+\[\underline{H}^{\,i}_Y(F)_{\bar{x}}\times
+\underline{H}^{\,2d-i}_{\bar{x}}(F'|Y)\longrightarrow A,\]
+for every closed subset \(Y\) containing \(x\) and every
+\(F\in\operatorname{ob}D_c^b(X)\), with
+\[F'=R\underline{\operatorname{Hom}}(F,(\mu_n)_X^{\otimes d}).\]</p>
+<p>To finish, let us give a strictly local variant of (4.6.1).</p>
+<p id="I.4.7"><strong>4.7.</strong> Let \(X\) be a noetherian strictly local
+scheme (SGA A VIII 4.2), with closed point \(x\). Let \(Y\) be a nonempty
+closed subset of \(X\), and consider the canonical immersions
+\[U=X-Y\xrightarrow{i}V=X-\{x\}\xrightarrow{j}X.\]
+Finally, let \(K_X\) be a dualizing complex normalized at \(x\) (4.1), whence
+"corresponding" dualizing complexes on \(U,V,Y,x\):
+\[K_V=j^*K_X,\qquad K_U=i^*K_V,\qquad K_Y=R\Gamma_Y(K_X).\]
+Let \(G\in\operatorname{ob}D_c^b(U)\), and set \(G'=D_U(G)\). We propose
+to define a natural pairing
+\[\tag{4.7.1}R\Gamma(U,G)\times
+R\Gamma(V,i_*G')[-1]\longrightarrow A,\]
+i.e. a functorial homomorphism</p>
+<p>\[\tag{4.7.1}'R\Gamma(U,G)\mathbin{\overset L\otimes_A}
+R\Gamma(V,i_!G')[-1]\longrightarrow A.\]
+(There is a difficulty here: \(A=\mathbf Z/\ell^\nu\mathbf Z\) is of
+infinite cohomological dimension if \(\nu\geq2\), and a priori one only knows how
+to define the tensor products
+\[\mathbin{\overset L\otimes}:D^-(A)\times D^-(A)\longrightarrow D^-(A)\]
+and
+\[\mathbin{\overset L\otimes}:D(A)\times D^b(A)_{\mathrm{torf}}
+\longrightarrow D(A).\]<sup><a id="I-fn7ref" href="#I-fn7">(*)</a></sup>
+We therefore leave to the reader the task of making suitable hypotheses
+ensuring that the two factors of \(\mathbin{\overset L\otimes}\)
+appearing in (4.7.1)' are in \(D^b(A)\), or that one of them is of
+finite tor-dimension.)</p>
+<p>By complementary duality (1.12 a) (ii), we have an isomorphism
+\[\tag{4.7.2}i_!(G')\xrightarrow{\sim}D_V(Ri_*G).\]
+On the other hand, by ordinary duality, we have
+\[\tag{4.7.3}R\operatorname{Hom}(A_U,G)\xrightarrow{\sim}
+R\operatorname{Hom}(A_V,Ri_*G).\]
+By definition of \(D_V\), we have a canonical homomorphism
+\[\tag{4.7.4}Ri_*G\mathbin{\overset L\otimes}D_V(Ri_*G)
+\longrightarrow K_V.\]
+We thus deduce from (4.7.2), (4.7.3) and (4.7.4) a homomorphism
+\[\tag{4.7.5}R\Gamma(U,G)\mathbin{\overset L\otimes}
+R\Gamma(V,i_!G')\longrightarrow R\operatorname{Hom}(A_V,K_V).\]
+Since \(K_V=j^*K_X\), we have by duality
+\[\tag{4.7.6}R\operatorname{Hom}(A_V,K_V)\xrightarrow{\sim}
+R\operatorname{Hom}(A_{V,X},K_X).\]
+Finally, the exact sequence
+\[\tag{4.7.7}0\longrightarrow A_{V,X}\longrightarrow A_X
+\longrightarrow A_x\longrightarrow0\]
+gives a homomorphism of degree \(+1\)
+\[\tag{4.7.8}R\operatorname{Hom}(A_{V,X},K_X)\longrightarrow
+R\operatorname{Hom}(A_x,K_X)\simeq A.\]
+Composing, we obtain (4.7.1)'.</p>
+<p>It remains to prove that this pairing is perfect. We are going to
+identify \(R\Gamma(V,i_!G')[-1]\) with
+\(D_A R\Gamma(U,G)\). Suppose first that \(G=(ji)^*F\), where
+\(F\in\operatorname{ob}D_c^b(X)\). Set \(F'=D_X(F)\) and
+\(F'_{U,X}=(ji)_!G'\). The exact sequence
+\[\tag{4.7.9}0\longrightarrow F'_{U,X}\longrightarrow F'
+\longrightarrow F'|Y\longrightarrow0\]
+gives rise to a distinguished triangle
+\[
+\begin{array}{c}
+R\Gamma_x(F'_{U,X})\\[-2mm]
+\swarrow^{+1}\qquad\searrow\\[-2mm]
+R\Gamma_x(F'|Y)\longleftarrow R\Gamma_x(F').
+\end{array}\tag{b}
+\]
+By definition,
+\[R\Gamma_x(F'_{U,X})=R\operatorname{Hom}(A_x,F'_{U,X}).\]
+Taking into account (4.7.7), and the fact that
+\((F'_{U,X})_x=R\Gamma(X,F'_{U,X})=0\), we have a canonical isomorphism
+\[R\operatorname{Hom}(A_{V,X},F'_{U,X})[1]\xrightarrow{\sim}
+R\Gamma_x(F'_{U,X}).\]
+But we have
+\[
+\begin{aligned}
+R\operatorname{Hom}(A_{V,X},F'_{U,X})
+ &amp;=R\operatorname{Hom}(j_!A_V,j_!i_!G')\\
+ &amp;\simeq R\operatorname{Hom}(A_V,i_!G')\quad
+ \text{by duality (SGA 3.1.10),}
+\end{aligned}
+\]
+whence finally a canonical isomorphism
+\[\tag{4.7.10}R\Gamma(V,i_!G')[-1]\xrightarrow{\sim}
+R\Gamma_x(F'_{U,X}).\]</p>
+<p>On the other hand we have the exact sequence
+\[\tag{4.7.11}0\longrightarrow A_{U,X}\longrightarrow A_X
+\longrightarrow A_Y\longrightarrow0,\]
+which gives rise to a distinguished triangle
+\[
+\begin{array}{c}
+R\Gamma(U,F|U)\\[-2mm]
+\swarrow^{+1}\qquad\nearrow\\[-2mm]
+R\Gamma_Y(F)\longrightarrow R\Gamma(X,F).
+\end{array}\tag{a}
+\]
+By virtue of (4.7.1)' and (4.7.10), we have a natural pairing
+\[\tag{4.7.12}R\Gamma(U,F|U)\times
+R\Gamma_x(F'_{U,X})\longrightarrow A.\]
+By virtue of (4.6.1)', we have a perfect pairing
+\[\tag{4.7.13}R\Gamma_Y(F)\times
+R\Gamma_x(F'|Y)\longrightarrow A.\]
+Finally, by the ordinary induction formula (1.12 b) (i), we have a
+perfect pairing
+\[\tag{4.7.14}R\Gamma(X,F)\times R\Gamma_x(F')\longrightarrow A.\]
+The reader who has the patience to find his way through this maze of
+"canonical arrows" will check that the pairings (4.7.12),
+(4.7.13), and (4.7.14) are "compatible" with the arrows of the triangles
+(a) and (b), and consequently that the pairings (4.7.12) and (4.7.1) are
+perfect.</p>
+<p>The pairing of the triangles (a) and (b) gives rise to two exact
+sequences "transposed of each other":
+\[
+\tag{4.7.15}
+\begin{aligned}
+\cdots&amp;\longrightarrow H_Y^i(X,F)\longrightarrow H^i(X,F)
+\longrightarrow H^i(U,F)\longrightarrow\cdots\\
+\cdots&amp;\longleftarrow H_x^{-i}(Y,F'|Y)\longleftarrow
+H_x^{-i}(X,F')\longleftarrow H^{-i-1}(V,F'_{U,V})
+\longleftarrow\cdots.
+\end{aligned}
+\]</p>
+<div class="theorem" id="I.4.7.16">
+<p><span class="theorem-title">Proposition 4.7.16.</span> Let \(X\) be a
+noetherian strictly local scheme, with closed point \(x\). Let \(Y\) be
+a nonempty closed subset of \(X\), \(U=X-Y\), \(V=X-x\),
+\(i:U\longrightarrow V\) and \(j:V\longrightarrow X\) the canonical
+inclusions. Let \(K_X\) be a dualizing complex on \(X\) normalized at
+\(x\) (whence associated dualizing complexes on \(V,U,Y\)).</p>
+
+<p>For \(G\in\operatorname{ob}D_c^b(U)\), we have a perfect pairing:
+\[\tag{*}R\Gamma(U,G)\times R\Gamma(V,i_!G')[-1]\longrightarrow A\]
+(where \(G'=D_U(G)\)).</p>
+
+<p>If \(G=F|U\), where \(F\in\operatorname{ob}D_c^b(X)\), we have a
+canonical isomorphism
+\[\tag{**}R\Gamma(V,i_!G')[-1]\xrightarrow{\sim}
+R\Gamma_x(F'_{U,X})\]
+(where \(F'=D_X(F)\) and
+\(F'_{U,X}=(ji)_!(F'|U)\simeq(ji)_!(G')\)), and a perfect pairing
+between the distinguished triangles
+\[
+\begin{array}{c}
+R\Gamma(U,F|U)\\[-2mm]
+\swarrow^{+1}\qquad\nearrow\\[-2mm]
+R\Gamma_Y(F)\longrightarrow R\Gamma(X,F)
+\end{array}
+\qquad\text{and}\qquad
+\begin{array}{c}
+R\Gamma_x(F'_{U,X})\\[-2mm]
+\nearrow^{+1}\qquad\searrow\\[-2mm]
+R\Gamma_x(F'|Y)\longleftarrow R\Gamma_x(F'),
+\end{array}
+\]
+compatible with the pairing (*) and the isomorphism (**), and giving
+rise to two exact sequences transposed of each other (4.7.15).</p>
+</div>
+<p id="I.4.7.17"><u>Remark 4.7.17.</u> In the particular case where
+\(Y=\{x\}\), the pairing (4.7.1) is defined under the sole hypothesis that
+\(K_X\) be normalized at \(x\) (and not necessarily dualizing),
+i.e. such that \(R\Gamma_x(K_X)\simeq A\), (the isomorphism being given);
+the isomorphism (4.7.2) (which used biduality) then reduces to
+the identity. Since the pairing (4.7.14) is in any case perfect, we
+therefore see that <u>local duality on \(X\)</u> (in the form
+(4.2.2)') <u>is equivalent to "global" duality on \(U=X-x\)</u>, i.e.
+to the fact that the pairing (4.7.1)
+\[R\Gamma(U,G)\times R\Gamma(U,G')[-1]\longrightarrow A\]
+is perfect, or again that the pairings
+\[H^i(U,G)\times H^{-i-1}(U,G')\longrightarrow A\]
+are perfect.</p>
+<p>Suppose that we have on \(X\) a dualizing complex \(K_X\)
+normalized at \(x\). If \(X\) is excellent and \(U\) regular of
+dimension \(d\) (\(x\) may thus be an isolated singularity), it
+should be possible to check that
+\(K_U=K_X|U\) is canonically isomorphic to
+\((\mu_n)_U^{\otimes d}[2d]\) (one checks it easily in any case if
+\(X\) is the strict localization of a prescheme locally of finite type over a
+field of char. 0). Then local duality on \(X\) implies that we have,
+for every locally constant constructible \(A_U\)-module \(G\), perfect
+pairings:
+\[H^i(U,G)\times H^{2d-i-1}(U,G^\circ)\longrightarrow A,\]
+(where
+\(G^\circ=\underline{\operatorname{Hom}}
+(G,(\mu_n)_U^{\otimes d})\)), which correspond formally to Poincaré
+duality on a scheme of dimension \(2d-1\).</p>
+<section id="footnotes"><ol><li id="I-fn7">(Added in 77) Inexact: it is
+easy, in fact, to extend
+\[
+\mathbin{\overset L\otimes}:D^-(A)\times D^-(A)\longrightarrow D^-(A)
+\]
+to
+\[
+\mathbin{\overset L\otimes}:D^-(A)\times D(A)\longrightarrow D(A).
+\] <a class="backref" href="#I-fn7ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga5.html#I-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé II · 6. Sheaves with values in a category — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 6. Sheaves with values in a category. Let C and D be two categories. A contravariant functor from C into D, F : C^\circ \to D, is called a presheaf on C with values in D .">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/II-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/II-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/II-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/II-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé II · 6. Sheaves with values in a category — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé II, 6. Sheaves with values in a category. Let C and D be two categories. A contravariant functor from C into D, F : C^\circ \to D, is called a presheaf on C with values in D .">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/II-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé II · 6. Sheaves with values in a category — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/II-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/II-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé II</nav>
+<main>
+<h2 id="II.6">6. Sheaves with values in a category</h2>
+<h3 id="II.6.0">6.0.</h3>
+<p>Let \(C\) and \(D\) be two categories. A contravariant functor from \(C\) into \(D\),
+\(F : C^\circ \to D\), is called a <em>presheaf on \(C\) with values in \(D\)</em>.</p>
+<div class="thm thm-remark definition" id="II.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>Let \(C\) be a site, \(D\) a category. A presheaf
+\(F : C^\circ \to D\) is called a <em>sheaf on \(C\) with values in \(D\)</em> (or, more briefly, a
+<em>sheaf with values in \(D\)</em>) if for every object \(S\) of \(D\), the presheaf of sets:
+\[
+X \mapsto \mathrm{Hom}_D(S, F(X)) , \qquad X \in \mathrm{ob}(C)
+\]
+is a sheaf. The full subcategory of \(\underline{\mathrm{Hom}}(C^\circ, D)\) formed of the sheaves on \(C\) with
+values in \(D\) will be denoted \(\underline{\mathrm{Hom}}^{\sim}(C^\circ, D)\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="II.6.2">
+  <div class="thm-head"><span class="thm-name">Remarks</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body">
+  <p>1) Condition 6.1 means that for every object \(X\) of \(C\), every covering sieve
+\(R\) of \(X\), and every object \(S\) of \(D\), one has an isomorphism (I 3.5 and 2.1):
+\[
+\mathrm{Hom}_D(S, F(X)) \xrightarrow{\ \sim\ } \varprojlim_{C/R} F(\,\cdot\,) .
+\]
+One thus recovers, when \(D\) is the category of \(\mathcal{U}\)-sets, the definition of sheaves
+of sets (loc. cit.).</p>
+  <p>2) Let \(D'\) be a \(\mathcal{U}\)-category and \(G : D \to D'\) a functor commuting with projective
+limits. The functor \(G\) transforms, by composition, the sheaves with values in \(D\) into
+sheaves with values in \(D'\).</p>
+  </div>
+</div>
+<h3 id="II.6.3.0">6.3.0.</h3>
+<p>Let \(\gamma\) be a species of algebraic structure defined by finite projective limits
+(I 2.9) and \(\mathcal{U}\text{-}\gamma\) the category of \(\gamma\)-sets that belong to \(\mathcal{U}\). Denote by
+\(\mathrm{esj} : \mathcal{U}\text{-}\gamma \to \mathcal{U}\text{-Ens}\) the "underlying set" functor. The functor \(\mathrm{esj}\) commutes with
+projective limits and, consequently, by the preceding remark, defines by composition
+functors:
+\[
+\mathrm{esj}^\wedge : \underline{\mathrm{Hom}}(C^\circ, \mathcal{U}\text{-}\gamma) \longrightarrow \widehat{C}
+\]
+\[
+\mathrm{esj}^\sim : \underline{\mathrm{Hom}}^{\sim}(C^\circ, \mathcal{U}\text{-}\gamma) \longrightarrow \widetilde{C} .
+\]
+The functor \(\mathrm{esj}^\sim\) is called the "underlying sheaf of sets" functor. In fact, it
+factors in a canonical way through the category \(\gamma\text{-}\widetilde{C}\) of \(\gamma\)-objects of \(\widetilde{C}\), and, still denoting
+by \(\widetilde{\mathrm{esj}}\) the functor
+\[
+\underline{\mathrm{Hom}}^{\sim}(C^\circ, \mathcal{U}\text{-}\gamma) \longrightarrow \gamma\text{-}\widetilde{C}
+\]
+obtained, one can state:</p>
+<div class="thm thm-plain proposition" id="II.6.3.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.3.1</span></div>
+  <div class="thm-body"><p>The functor \(\mathrm{esj}^\sim\) establishes an equivalence of categories
+between the category of sheaves on \(C\) with values in \(\mathcal{U}\text{-}\gamma\), that of the \(\gamma\)-objects of the
+category of sheaves of sets, and the category of \(\gamma\)-objects of the category of
+presheaves of sets whose underlying presheaf is a sheaf.</p></div>
+</div>
+<p>Proof. The proof uses essentially (I 3.2) and the fact that a finite projective limit
+of sheaves in the category of presheaves is a sheaf (4.1).</p>
+<h3 id="II.6.3.2">6.3.2.</h3>
+<p>The preceding proposition justifies the abuse of language which consists in identifying a
+sheaf with values in \(\mathcal{U}\text{-}\gamma\) and the corresponding \(\gamma\)-object in \(\widetilde{C}\). We shall from now on
+systematically make this abuse of language. We shall employ the classical terminology:
+<em>sheaves of groups</em>, <em>sheaves of commutative groups</em> (which we shall most
+often call <em>abelian sheaves</em>), <em>sheaves of rings</em>, <em>sheaves of \(A\)-modules</em>...</p>
+<h3 id="II.6.3.3">6.3.3.</h3>
+<p>We denote by
+\[
+\widetilde{C}_\gamma \quad (\text{resp. } \widehat{C}_\gamma)
+\]
+the category of \(\gamma\)-objects of \(\widetilde{C}\) (resp. of \(\widehat{C}\)). When \(\gamma\) is the species of structure
+"\(A\)-module", one also writes \(\widetilde{C}_A\), or simply \(\widetilde{C}_{ab}\) when \(A = \mathbb{Z}\).</p>
+<p>Suppose that \(C\) is a \(\mathcal{U}\)-site. The "associated sheaf" functor is left exact
+(4.1) and consequently:</p>
+<div class="thm thm-plain proposition" id="II.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body"><p>The inclusion functor \(i_\gamma : \widetilde{C}_\gamma \to \widehat{C}_\gamma\) admits a
+left adjoint \(a_\gamma\), left exact, i.e. one has an isomorphism:
+\[
+\mathrm{Hom}_{\widetilde{C}_\gamma}(a_\gamma\,,\ ) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\widehat{C}_\gamma}(\ ,\ i_\gamma) .
+\]
+Let \(X\) be an object of \(\widehat{C}_\gamma\). The underlying sheaf of sets of \(a_\gamma(X)\) is
+canonically isomorphic to the sheaf associated to the underlying presheaf of sets of \(X\).
+The morphism of underlying presheaves of sets of the adjunction morphism
+\(\mathrm{id} \to i_\gamma a_\gamma\) is identified with the adjunction morphism applied to the underlying presheaf of sets.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="II.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body"><p>Suppose that the functor \(\mathrm{esj} : \gamma\text{-}\mathcal{U} \to \mathcal{U}\text{-Ens}\)
+admits a left adjoint<sup class="footnote-ref"><a id="II-fn4ref" href="#II-fn4">(∗)</a></sup>:
+\[
+\mathrm{Hom}_{\mathcal{U}\text{-Ens}}(.\,, \mathrm{esj}(.)) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\gamma\text{-}\mathcal{U}}(\mathrm{Lib}(.),.) .
+\]
+The functor \(\mathrm{esj}^\sim : \widetilde{C}_\gamma \to \widetilde{C}\) (resp. \(\mathrm{esj}^\wedge : \widehat{C}_\gamma \to \widehat{C}\)) admits a left adjoint
+\(\mathrm{Lib}^\sim\) (resp. \(\mathrm{Lib}^\wedge\)) and one has a canonical isomorphism
+\[
+\mathrm{Lib}^\sim = a_\gamma \mathrm{Lib}^\wedge i .
+\]</p></div>
+</div>
+<p>Proof. The proof is formal and is left to the reader.</p>
+<div class="thm thm-plain corollaire" id="II.6.6">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body"><p>Let \((X_i)\), \(i \in I\), be a generating family of \(\widetilde{C}\) (4.9). Then
+the family \(\mathrm{Lib}^\sim(X_i)\) is a generating family of \(\widetilde{C}_\gamma\).</p></div>
+</div>
+<p>Proof. The proof is formal once one has remarked that the functor \(\mathrm{esj}^\sim\)
+commutes with projective limits and that it is conservative (\(\mathrm{esj}^\sim(u)\) is an
+isomorphism \(\Longleftrightarrow\) \(u\) is an isomorphism).</p>
+<div class="thm thm-plain proposition" id="II.6.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p>Let \(A\) be a \(\mathcal{U}\)-sheaf of rings, or else a small ring,
+\(\widetilde{C}_A\) (resp. \(\widehat{C}_A\)) the category of sheaves (resp. of presheaves) of unitary \(A\)-modules
+(6.3.3) on a \(\mathcal{U}\)-site \(C\). Then \(\widetilde{C}_A\) is an abelian \(\mathcal{U}\)-category satisfying the axioms
+(AB 5) ("existence of left exact filtered inductive limits") and (AB 3)*
+("existence of infinite products") of [TOHOKU]. It possesses a family of generators
+indexed by an element of \(\mathcal{U}\).</p></div>
+</div>
+<p>Proof. It is clear that the category \(\widehat{C}_A\) is an abelian category satisfying the
+axioms (AB 3), (AB 4), and (AB 5) (I 2.8 and I 3.3). One then deduces from 6.4 that the category \(\widetilde{C}_A\)
+is an additive category in which the kernels and cokernels are representable. More precisely,
+let \(i_A\) and \(a_A\) be the inclusion functors into presheaves and associated sheaves and
+\(u : X \to Y\) a morphism of \(\widetilde{C}_A\). The functor \(a_A\) is left exact and commutes with inductive
+limits. The functor \(i_A\) commutes with projective limits. Consequently the functor
+\(i_A a_A : \widehat{C}_A \to \widehat{C}_A\) is a left exact additive functor. One deduces canonical
+isomorphisms:
+\[
+(*) \qquad i_A(\mathrm{Ker}(u)) \xrightarrow{\ \sim\ } \mathrm{Ker}(i_A(u)) ,
+\]
+\[
+(**) \qquad \mathrm{coker}(u) \xrightarrow{\ \sim\ } a_A \mathrm{coker}(i_A(u)) .
+\]
+One consequently has a canonical isomorphism:
+\[
+(***) \qquad \mathrm{coim}(u) \xrightarrow{\ \sim\ } a_A \mathrm{coim}(i_A(u)) .
+\]
+Let us show that the canonical morphism \(\mathrm{coim}(u) \to \mathrm{im}(u)\) is an isomorphism. For this, it
+suffices to show, by (*), that the sequence:
+\[
+0 \to i_A(\mathrm{coim}(u)) \to i_A(Y) \to i_A(\mathrm{coker}(u))
+\]
+is exact. Using the isomorphisms (**) and (***) and remarking that \(a_A i_A(Y)\) is isomorphic
+to \(Y\), one sees that this sequence is isomorphic to the sequence:
+\[
+0 \to i_A a_A(\mathrm{coim}(i_A(u))) \to i_A a_A i_A(Y) \to i_A a_A(\mathrm{coker}(i_A(u))) ,
+\]
+which is none other than the transform by the functor \(i_A a_A\) of the sequence:
+\[
+0 \to \mathrm{coim}(i_A(u)) \to i_A(Y) \to \mathrm{coker}(i_A(u)) .
+\]
+Now, this sequence is exact and the functor \(i_A a_A\) is left exact. The category \(\widetilde{C}_A\) is therefore
+an abelian category. The functor \(a_A : \widehat{C}_A \to \widetilde{C}_A\) is left exact and commutes with
+arbitrary inductive limits. Consequently it is additive, exact and commutes with inductive
+limits. The category \(\widehat{C}_A\) satisfying the axiom (AB 5), the same holds for the category \(\widetilde{C}_A\).
+Finally it is clear that in the category \(\widetilde{C}_A\), the products indexed by an element of \(\mathcal{U}\) are
+representable and, consequently, that the axiom (AB 3)* is satisfied, which completes the proof
+of the first assertion.</p>
+<p>For every ring \(A\) an element of \(\mathcal{U}\), the functor:
+\[
+\mathrm{esj} : \mathcal{U}\text{-}A\text{-module} \longrightarrow \mathcal{U}\text{-Ens}
+\]
+admits a left adjoint \(X_A\) (free \(A\)-module generated). It therefore suffices to apply 4.10 and
+6.6 to complete the proof.</p>
+<div class="thm thm-remark notation" id="II.6.8">
+  <div class="thm-head"><span class="thm-name">Notation</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body"><p>Let \(H\) be a sheaf of sets. The sheaf of \(A\)-modules
+associated to the presheaf (cf. notation 6.5)
+\[
+X \mapsto \mathrm{Lib}_A H(X) \qquad X \in \mathrm{ob}\, C
+\]
+is denoted \(A_H\). When \(H = a(X)\) (sheaf associated to the presheaf represented by \(X\)) one writes
+sometimes simply \(A_X\) (by abuse of notation). The proof of 6.7 shows that the
+family of sheaves of \(A\)-modules \(A_X\), (\(X \in \mathrm{ob}(C)\)), is a generating family, indexed by
+an element of \(\mathcal{U}\), of the category of sheaves of \(A\)-modules.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="II.6.9">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.9</span></div>
+  <div class="thm-body"><p>By [TOHOKU], 6.7 shows that the category \(\widetilde{C}_A\), when \(A\)
+is an element of \(\mathcal{U}\), possesses enough injectives. One knows, moreover, that infinite products
+are not necessarily exact in \(\widetilde{C}_A\), and, consequently, that the category \(\widetilde{C}_A\)
+does not in general admit enough projectives [ROOS].</p></div>
+</div>
+<section id="footnotes"><ol><li id="II-fn4"><p>(∗) One proves that such an adjoint always exists [C.F.]: free group, free abelian group, free \(A\)-module... . </p> <a class="backref" href="#II-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="II-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="II-bibliographie.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#II-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

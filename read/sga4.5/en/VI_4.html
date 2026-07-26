@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>6 · Gauss sums and Jacobi sums — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 6, Gauss sums and Jacobi sums. Let k be a finite field of characteristic p, let \chi be a character of k^\times, and let \psi be a non-trivial character of the additive group of k. We shall take as the definition of the…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VI_4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VI_4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VI_4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VI_4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6 · Gauss sums and Jacobi sums — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 6, Gauss sums and Jacobi sums. Let k be a finite field of characteristic p, let \chi be a character of k^\times, and let \psi be a non-trivial character of the additive group of k. We shall take as the definition of the…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VI_4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"6 · Gauss sums and Jacobi sums — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VI_4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VI_4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 6</nav>
+<main>
+<h2 id="VI:4">4 Gauss sums and Jacobi sums</h2>
+<h3 id="VI:4-1">4.1 </h3>
+<p>Let \(k\) be a finite field of characteristic \(p\), let \(\chi\) be a character of
+\(k^\times\), and let \(\psi\) be a non-trivial character of the additive group of \(k\). We
+shall take as the definition of the Gauss sums:</p>
+<div class="equation" id="VI:eq:4-1-1">
+\[
+\tag{4.1.1}
+  \tau(\chi,\psi) = -\sum_{x\in k^\times} \psi(x) \chi^{-1}(x)
+\]
+</div>
+<p>(note the sign). Classically, \(\chi\) and \(\psi\) are complex-valued.
+We shall take them with values in \(E_\lambda^\times\) (cf. the proof of
+<a class="ref" href="#VI:1-15">1.15</a>). Let us regard \(-\tau(\chi,\psi)\) as a sum over the
+rational points of the scheme \(\mathbb{G}_m\) over \(k\). By section <a class="ref" href="#VI:1">1</a>,
+we have \(-\tau(\chi,\psi) = \operatorname{tr}(F^\ast,\underline{\operatorname{H}}_c^\ast(\mathbb{G}_m,\mathscr{F}(\psi \chi^{-1}))\).
+Moreover</p>
+<div class="thm thm-plain proposition_" id="VI:4-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-2"></span>
+The cohomology of \(\mathbb{G}_m\) with coefficients in \(\mathscr{F}(\psi\chi^{-1})\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i=0\) for \(i\ne 1\), and \(\dim \underline{\operatorname{H}}_c^1=1\).</p></li>
+<li><p>\(F^\ast\), acting on \(\underline{\operatorname{H}}_c^1\), is multiplication by
+    \(\tau(\chi,\psi)\).</p></li>
+<li><p>If \(\chi\) is non-trivial, we have \(\underline{\operatorname{H}}_c^\bullet \xrightarrow{\sim} \underline{\operatorname{H}}^\bullet\).</p></li>
+</ol></div>
+</div>
+<div class="proof" id="proof-VI:4-1">
+  <div class="proof-head"><span class="proof-name">Proof</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>For every \(n\) prime to \(p\), let \(K_n\) denote the \(\boldsymbol{\mu}_n\)-torsor on \(\mathbb{G}_m\)
+defined by the Kummer exact sequence
+\(0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \boldsymbol{\mu}_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{G}_m \xrightarrow{x^n} \mathbb{G}_m \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\). If \(k\) has \(q\)
+elements, we have over \(k\): \(\boldsymbol{\mu}_{q-1}=k^\times\), and the Lang torsor on
+\(\mathbb{G}_m/k\) is \(K_{q-1}\). Hence \(\mathscr{F}(\chi^{-1})=\chi(K_{q-1})\).
+Assertion <a class="ref" href="#VI:4-2">4.2</a>(ii) follows from (i,iii), which are themselves contained in
+the following geometric statement, where \(\mathscr{F}(\psi)\) denotes the sheaf
+on \(\mathbb{G}_m/\mathbb{F}\) deduced by extension of scalars from \(k\) to \(\mathbb{F}\) of
+\(\mathscr{F}(\psi)\) on \(\mathbb{G}_m/k\) (<a class="ref" href="#VI:1-8">1.8</a>.b).</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<div class="thm thm-plain proposition_" id="VI:4-3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-3"></span>
+Let \(\chi:\boldsymbol{\mu}_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\). The cohomology of \(\mathbb{G}_m\) with
+coefficients in \(\mathscr{F}(\psi)\otimes \chi(K_n)\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i=0\) for \(i\ne 1\), and \(\dim \underline{\operatorname{H}}_c^1{} = 1\).</p></li>
+<li><p>If \(\chi\) is non-trivial, we have \(\underline{\operatorname{H}}_c^\bullet{}\xrightarrow{\sim} \underline{\operatorname{H}}^\bullet{}\).</p></li>
+</ol></div>
+</div>
+<div class="proof" id="proof-VI:4-2">
+  <div class="proof-head"><span class="proof-name">Proof</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>The sheaf \(\mathscr{F}(\psi)\) is the restriction to \(\mathbb{G}_m\) of a locally
+constant sheaf on \(\mathbb{G}_a\), wildly ramified at infinity, with Swan
+conductor \(1\). The sheaf \(\chi(K_n)\) is constant if \(\chi=1\); if \(\chi\ne 1\), it
+is ramified at \(0\) and \(\infty\), tamely.</p>
+<p>The sheaf \(\mathscr{F}(\psi)\otimes\chi(K_n)\) is therefore ramified at \(\infty\);
+applying <a class="ref" href="#VI:1-18">1.18</a>(b,c), we find that
+\(\underline{\operatorname{H}}_c^i(\mathbb{G}_m,\mathscr{F}(\psi)\otimes \chi(K_n))=0\) for \(i\ne 1\). If \(\chi\ne 1\), it
+is ramified at \(0\) and \(\infty\) and (ii) follows from <a class="ref" href="#VI:1-19">1.19</a>.a.</p>
+<p>The Swan conductors are \(0\) at \(0\) and \(1\) at \(\infty\). By
+(<a class="ref" href="#VI:eq:3-2-1">3.2.1</a>), the Euler-Poincaré characteristic is therefore \(-1\) and
+this completes the proof.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<h3 id="VI:4-4">4.4 Remark</h3>
+<p>If \(\chi\) is non-trivial, <a class="ref" href="#VI:4-2">4.2</a>(iii) and Poincaré duality
+show that \(\underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\psi\chi^{-1}))\) and
+\(\underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\psi^{-1}\chi))\) are in duality (a duality with values
+in \(E_\lambda(-1)\)). We therefore have
+\(\tau(\chi,\psi)\cdot \tau(\chi^{-1},\psi^{-1}) = q\), i.e.
+\(|\tau(\chi,\psi)|=1\).</p>
+<h3 id="VI:4-5">4.5 </h3>
+<p>If \(k\) is an extension of degree \(N\) of \(\mathbb{F}_q\), we can also regard
+(<a class="ref" href="#VI:eq:4-1-1">4.1.1</a>) as a sum in \(N\) variables over \(\mathbb{F}_q\). More
+generally, let \(k\) be an étale algebra over \(\mathbb{F}_q\), of degree \(N\) over
+\(\mathbb{F}_q\). It is a product of fields \(k_i\), of degree \(N_i\), and we set</p>
+<div class="equation" id="VI:eq:4-5-1">
+\[
+\tag{4.5.1}
+  \varepsilon(k) = (-1)^{\sum (N_i+1)} \text{.}
+\]
+</div>
+<p>This is the signature of the permutation of \(S=\hom_{\mathbb{F}_q}(k,\mathbb{F})\) induced by the
+Frobenius substitution \(\varphi\in \operatorname{Gal}(\mathbb{F}/\mathbb{F}_q)\).</p>
+<p>Let \(\psi:\mathbb{F}_q\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\) be a non-trivial character, and
+\(\chi:k^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\). We set</p>
+<div class="equation" id="VI:eq:4-5-2">
+\[
+\tag{4.5.2}
+  \tau_{\mathbb{F}_q}(\chi,\psi) = (-1)^N \sum_{x\in k^\times} \psi \operatorname{tr}_{k/\mathbb{F}_q}(x) \cdot \chi^{-1}(x) \text{.}
+\]
+</div>
+<p>If \(\chi\) has coordinates \(\chi_i:k_i^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\), we
+have the trivial identity</p>
+<div class="equation" id="VI:eq:4-5-3">
+\[
+\tag{4.5.3}
+  \tau_{\mathbb{F}_q}(\chi,\psi) = \varepsilon(k) \prod \tau(\chi_i,\psi\circ \operatorname{tr}_{k_i/\mathbb{F}_q}) \text{.}
+\]
+</div>
+<p>After a few preliminaries, we shall give in <a class="ref" href="#VI:4-10">4.10</a> a
+cohomological interpretation of the sums (<a class="ref" href="#VI:eq:4-5-2">4.5.2</a>). In
+<a class="ref" href="#VI:4-12">4.12</a>, we shall interpret the Hasse-Davenport identity as a
+twisted form (cf. <a class="ref" href="#VI:1-12">1.12</a>) of the following special case of
+(<a class="ref" href="#VI:eq:4-5-3">4.5.3</a>): for \(k=\mathbb{F}_q^N\), and \(\chi\) a character of
+\(\mathbb{F}_q^\times\), we have
+\(\tau_{\mathbb{F}_q}(\chi\circ N_{k/\mathbb{F}_q},\psi)=\tau(\chi,\psi)^N\).</p>
+<h3 id="VI:4-6">4.6 </h3>
+<p>Recall that for \(M\) a projective module of finite type over a ring \(A\), the
+functor \(\operatorname{Spec}(B)\mapsto M\otimes_A B\), from affine schemes over \(\operatorname{Spec}(A)\)
+to \(\mathsf{Ens}\), is represented by the affine scheme \(\mathbb{V}(M^\vee)\)
+(notation of EGA), the spectrum of \(\operatorname{Sym}_A^\bullet(M^\vee)\). If
+\(M=A^n\), it is the standard affine space of dimension \(n\).</p>
+<p>Suppose that \(M\) is an \(A\)-algebra with unit, and set
+\(V=\mathbb{V}(M^\vee)\). By definition, for every extension \(B\) of \(A\), the set
+\(V(B)\) of points of \(V\) with coordinates in \(B\) is \(M\otimes_A B\). Since the
+functor \(B\mapsto M\otimes_A B\) takes values in rings with
+unit, \(V\) is a scheme of rings with unit over \(\operatorname{Spec}(A)\). The
+norm and trace morphisms: \(M\otimes_A B\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} B\) are functorial in \(B\); they
+therefore correspond to scheme morphisms \(N\) and \(T\) from \(V\) into
+\(\mathbb{G}_a\). We shall have to consider the following schemes deduced from \(V\):</p>
+<ol class="enumerate">
+<li><p>\(V^\ast\) is the open set of invertible elements of \(V\) (a group
+    scheme for \(\cdot\));</p></li>
+<li><p>\(W\) is the hyperplane with equation \(T=0\) and \(W^\ast=W\cap V^\ast\);</p></li>
+<li><p>\(P\) is the hyperplane at infinity \(V\setminus \{0\}/\mathbb{G}_m\) of the affine
+    space \(V\) over \(\operatorname{Spec}(A)\). If \(Q\) is the hyperplane at infinity of \(W\),
+    \(W^\ast/\mathbb{G}_m\) and \(V^\ast/\mathbb{G}_m\) are open subsets of the projective spaces
+    \(Q\) and \(P\) over \(\operatorname{Spec}(A)\).</p>
+<div class="equation" id="VI:eq:4-6-1">
+\[
+\tag{4.6.1}
+    \xymatrix{
+      W^\ast \ar@{^{(}-&gt;}[r] \ar[d]^-\pi 
+        &amp; V^\ast \ar[d]^-\pi \\
+      W^\ast/\mathbb{G}_m \ar@{^{(}-&gt;}[r] 
+        &amp; V^\ast/\mathbb{G}_m 
+    }\qquad\subset\qquad
+    \xymatrix{
+      W\setminus \{0\} \ar@{^{(}-&gt;}[r] \ar[d]^-\pi 
+        &amp; V\setminus \{0\} \ar[d]^-\pi \\
+      Q \ar@{^{(}-&gt;}[r] 
+        &amp; P .
+    }
+\]
+</div></li>
+</ol>
+<p>If \(M=A^I\), \(I\) a finite set, then \(V\simeq \mathbb{G}_a^I\), \(V^\ast=\mathbb{G}_m^I\),
+\(V^\ast/\mathbb{G}_m\) is the torus \(\mathbb{G}_m^I/(\mathbb{G}_m\text{ diagonal})\), \(N\) and \(T\)
+are written \(\prod x_i\) and \(\sum x_i\), and \(Q\) is therefore the projective
+hyperplane with equation \(\sum x_i=0\) in \(P\).</p>
+<p>The case of interest to us is that in which \(M\) is finite étale over \(A\). The
+foregoing description then holds locally on \(\operatorname{Spec}(A)\) (for the
+étale topology) and we may write \(V^\ast=\mathbb{G}_m^I\), for \(I\) a locally
+constant sheaf of finite sets on \(\operatorname{Spec}(A)\). If for example \(A\) is a
+field, with algebraic closure \(\overline{A}\), and \(M\) is a separable
+\(A\)-algebra, we set \(I=\hom_A(M,\overline{A})\), and, over \(\overline{A}\), we have
+\(V\sim \mathbb{G}_a^I\). Via this isomorphism, \(N\) and \(T\) are written \(\prod x_i\) and
+\(\sum x_i\).</p>
+<h3 id="VI:4-7">4.7 Kummer torsor</h3>
+<p>Let \(S\) be a scheme, \(n\) an integer invertible on \(S\) and \(G\) a commutative
+group scheme with connected fibres (written multiplicatively) over \(S\).
+The sequence</p>
+<div class="displaymath" id="disp-VI:4-3">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; G_n \ar[r] 
+    &amp; G \ar[r]^-{x^n} 
+    &amp; G \ar[r] 
+    &amp; 0 
+}
+\]
+</div>
+<p>is exact. It defines a \(G_n\)-torsor \(K_n(G)\) (or simply \(K_n\)) on
+\(G\). For \(\chi:G_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\) a homomorphism of the étale
+\(S\)-sheaf \(G_n\) into the constant sheaf \(E_\lambda^\times\), we denote by
+\(\mathscr{K}_n(\chi)\) the \(E_\lambda\)-sheaf \(\chi^{-1}(K_n)\).</p>
+<p>The torsors \(K_n\) form a projective system of torsors under the
+projective system of groups \(G_n\) (transition morphisms
+\(x\mapsto x^d:G_{n d}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G_n\)). This expresses the commutativity of the diagrams</p>
+<div class="displaymath" id="disp-VI:4-4">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; G_{n d} \ar[r] \ar[d]^-{x^d} 
+    &amp; G \ar[r]^-{x^{n d}} \ar[d]^-{x^d} 
+    &amp; G \ar[r] \ar@{=}[d] 
+    &amp; 0 \\
+  0 \ar[r] 
+    &amp; G_n \ar[r] 
+    &amp; G \ar[r]^-{x^n} 
+    &amp; G \ar[r] 
+    &amp; 0 . 
+}
+\]
+</div>
+<p>We therefore have \(\mathscr{K}_n(\chi) = \mathscr{K}_{n d}(\chi\circ x^d)\).</p>
+<h3 id="VI:4-8">4.8 </h3>
+<p>Let us apply the construction <a class="ref" href="#VI:4-6">4.6</a> for \(A=\mathbb{F}_q\), and \(M=k\) an étale
+algebra over \(\mathbb{F}_q\). In accordance with the general conventions, we shall denote
+with a subscript \(0\) the \(\mathbb{F}_q\)-schemes denoted \(V,V^\ast,\ldots\) in
+<a class="ref" href="#VI:4-6">4.6</a>. The same letters without subscript denote the schemes over
+\(\mathbb{F}\) deduced from them by extension of scalars.</p>
+<p>We set \(I=\hom(k,\mathbb{F})\), whence \(V\sim \mathbb{G}_a^I\) and \(T\) is written
+\((x_i)\mapsto \sum x_i\).</p>
+<div class="equation" id="VI:eq:4-8-1">
+\[
+\tag{4.8.1}
+  \mathscr{F}(\psi\circ \operatorname{tr}_{k/\mathbb{F}_q}) = T^\ast \mathscr{F}(\psi) = \bigotimes_i \mathrm{pr}_i^\ast \mathscr{F}(\psi) \text{.}
+\]
+</div>
+<p>Since \(V^\ast\sim \mathbb{G}+m^I\), a character \(\chi\) of \(V_n^\ast\sim \boldsymbol{\mu}_n^I\),
+with values in \(E_\lambda^\times\), is written as a family
+\((\chi_i)_{i\in I}\) of characters of \(\boldsymbol{\mu}_n\) indexed by \(I\). It is
+defined over \(\mathbb{F}_q\) if, for every \(\sigma\in \operatorname{Gal}(\mathbb{F}/\mathbb{F}_q)\), we have
+\(\chi_{\sigma_i} = \chi_i\circ \sigma^{-1}\). It then defines an
+\(E_\lambda\)-sheaf \(\mathscr{K}_n((\chi_i)_{i\in I})\) on \(V_0^\ast\). If the product
+of the \(\chi_i\) is trivial, \(\chi\) factors through a character of
+\((V_0^\ast/\mathbb{G}_m)_n\) and \(\mathscr{K}_n((\chi_i)_{i\in I})\) is the inverse image
+of a sheaf, denoted likewise, on \(V-0^\ast/\mathbb{G}_m\). This construction
+compares as follows with the Lang torsor.</p>
+<div class="thm thm-plain lemma_" id="VI:4-9">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-9"></span></p>
+<ol class="enumerate">
+<li><p>For \(n\) sufficiently divisible, we have a commutative diagram</p>
+<div class="displaymath" id="disp-VI:4-5">
+\[
+\xymatrix{
+      0 \ar[r] 
+        &amp; (V_0^\ast)_n \ar[r] \ar[d]^-\tau 
+        &amp; V_0^\ast \ar[r]^-{x^n} \ar[d]^-\tau 
+        &amp; V_0^\ast \ar[r] \ar@{=}[d] 
+        &amp; 0 \\
+      0 \ar[r] 
+        &amp; k^\times \ar[r] 
+        &amp; V_0^\ast \ar[r]^-{\mathfrak{L}} 
+        &amp; V_0^\ast \ar[r] 
+        &amp; 0 ; 
+    }
+\]
+</div>
+<p>if \(\chi\) is a character \(\chi:k^\times \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\), we have
+    \(\mathscr{F}(\chi) = \mathscr{K}_n(\chi\circ\tau)\).</p></li>
+<li><p>For \(n\) sufficiently divisible, \(\tau\) identifies \(k^\times\) with the coinvariants
+    of \(\operatorname{Gal}(\overline{\mathbb{F}}/F)\) acting on \(V_n^\ast\sim \boldsymbol{\mu}_n^I\).</p></li>
+<li><p>For \(k\) a field, \(N=[k:\mathbb{F}_q]\), \(\omega\in I\) an embedding of \(k\)
+    into \(\mathbb{F}\), and \(n=q^N-1\), the component of index \(\omega\) of
+    \(\chi\circ\tau\) is \(\chi\circ \omega^{-1}\).</p></li>
+<li><p>If \(\chi\) is non-trivial on each factor of \(k\), the
+    \((\chi\circ \tau)_i\) are all non-trivial.</p></li>
+</ol></div>
+</div>
+<p>It suffices to prove the lemma when \(k\) is a field, of degree \(N\) over
+\(\mathbb{F}_q\). In this case, \(n\) is "sufficiently divisible" if \(q^N-1\mid n\).
+Let us choose an embedding \(\omega\) of \(k\) into \(\mathbb{F}_q\); \(I\) then identifies
+with \(\mathbb{Z}/N\): to \(i\in \mathbb{Z}/N\) corresponds \(\omega_i=\omega^{q^i}\). Via
+the isomorphism \(V_0^\ast(\mathbb{F}) = {F^\times}^I\), we have</p>
+<ol class="enumerate">
+<li><p>\(x\in k^\times\) corresponds to \((\omega_i(x))\in {\mathbb{F}^\times}^I\);</p></li>
+<li><p>\(F((x_i)_{i\in \mathbb{Z}/N})=(x_{i-1}^q)_{i\in \mathbb{Z}/N}\).</p></li>
+</ol>
+<p>A character \(\chi=(\chi_i)\) of \(V_n^\ast\sim \boldsymbol{\mu}_n^I\) will be defined over
+\(\mathbb{F}_q\) if \(\chi_{-i} =\chi_0(x^{q^i})\) (\(i\in \mathbb{Z}\)). If \(q^N-1\mid n\), there are
+\(q^N-1\) such characters: \(\chi_0\) factors through \(\boldsymbol{\mu}_{q^N-1}\), and
+determines the \(\chi_i\). To prove (ii), it therefore suffices to verify (i)
+and (iii) (or its corollary (iv)) which ensures that \(\chi\mapsto \chi\circ \tau\)
+is injective.</p>
+<p>Let us prove (i) and (iii), for \(n=q^N-1\). Let us write additively the group of
+endomorphisms of \(V^\ast\sim \mathbb{G}_m^I\); in particular, let us denote by \(n\)
+the operator \(x\mapsto x^n\). If \(\alpha\) is the circular permutation
+operator \((x_i)\mapsto (x_{i-1})\), we have
+\(q^N-1=(q\alpha)^N-1 = (q\alpha-1)((q\alpha)^{N-1}+\cdots + 1)\). This
+determines \(\tau\): we have \(\tau((x_i)) = \prod_{0\leqslant j&lt;N} x_{i-j}^{q^j}\),
+and the induced map from \((V_0^\ast)_n\) into \(k^\times\) is written [a)
+above] \((x_i)\mapsto \prod x_{-i}^{q^i}\); (iii) results from this.</p>
+<div class="thm thm-plain proposition_" id="VI:4-10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-10"></span>
+The cohomology of \(V^\ast\) with coefficients in
+\(\mathscr{F}(\chi^{-1}\cdot \psi\operatorname{tr}_{k/\mathbb{F}_q})\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i = 0\) for \(i\ne N\), and \(\dim \underline{\operatorname{H}}_c^N=1\).</p></li>
+<li><p>On \(\underline{\operatorname{H}}_c^N\), \(F^\ast\) is multiplication by
+    \(\tau_{\mathbb{F}_q}(\chi,\psi)\).</p></li>
+<li><p>If \(\chi\) is non-trivial on each factor of \(k\), we have
+    \(\underline{\operatorname{H}}_c^\bullet \xrightarrow{\sim} \underline{\operatorname{H}}^\bullet\).</p></li>
+</ol></div>
+</div>
+<p>Let us apply <a class="ref" href="#VI:4-9">4.9</a>(i): over \(\mathbb{F}\), if \(\chi\circ \tau=(\chi_i)_{i\in I}\),
+we have \(\mathscr{F}(\chi) = \mathscr{K}_n((\chi_i)_{i\in I})\). Points (i) and (iii)
+therefore follow from the following more geometric statement (for (iii),
+apply <a class="ref" href="#VI:4-9">4.9</a>(iv)) and (ii) follows from it by the trace formula:</p>
+<div class="thm thm-plain proposition_" id="VI:4-11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.11</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-11"></span>
+Let \((\chi_i)_{i\in I}\) be a family of characters of \(\boldsymbol{\mu}_n(\mathbb{F})\). The
+cohomology of \(V^\ast\simeq \mathbb{G}_m^I\) with coefficients in
+\(\mathscr{K}_n((\chi_i)_{i\in I})\otimes \mathscr{F}(\psi\operatorname{tr}_{k/\mathbb{F}_q})\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i{}=0\) for \(i\ne N\), and \(\dim \underline{\operatorname{H}}_c^N{} = 1\).</p></li>
+<li><p>If the \(\chi_i\) are all non-trivial, we have
+    \(\underline{\operatorname{H}}_c^\bullet{}\xrightarrow{\sim} \underline{\operatorname{H}}^\bullet\).</p></li>
+</ol></div>
+</div>
+<p>We have \(V^\ast\sim \mathbb{G}_m^I\),
+\(\mathscr{K}((\chi_i)) = \bigotimes_i \mathrm{pr}_i^\ast \chi_i(K_n(\mathbb{G}_m))\) and
+\(\mathscr{F}(\psi\circ \operatorname{tr}_{\mathbb{F}_q/k})=T^\ast \mathscr{F}(\psi) = \bigotimes_i \mathrm{pr}_i^\ast \mathscr{F}(\psi)\).
+This allows us to apply the Künneth formula, and <a class="ref" href="#VI:4-11">4.11</a> follows from
+<a class="ref" href="#VI:4-3">4.3</a>.</p>
+<h3 id="VI:4-12">4.12 </h3>
+<p>From <a class="ref" href="#VI:2-4*">2.4</a>* and ([VI]Cycle, <a class="ref" href="#VI:1-3">1.3</a> example 2), we also
+deduce that the group of permutations \(\sigma\) of \(I\) such that
+\(\chi_i = \chi_{\sigma i}\) (\(i\in I\)) acts on \(\underline{\operatorname{H}}_c^N\) by multiplication by
+the signature \(\varepsilon(\sigma)\). We shall deduce from it a second proof
+of the Hasse-Davenport identity.</p>
+<p>If \(\chi\) is a character of \(\mathbb{F}_q^\times\), the fact that, over \(\mathbb{F}\), \(N\)
+is written \((x_i)\mapsto \prod x_i\) yields:
+\(\mathscr{F}(\chi\circ N)=N^\ast\mathscr{F}(\chi) = \bigotimes_i \mathrm{pr}_i^\ast\mathscr{F}(\psi)\)
+and the Künneth formula yields:</p>
+<div class="displaymath" id="disp-VI:4-6">
+\[
+\underline{\operatorname{H}}_c^\bullet(V^\ast,\mathscr{F}(\chi^{-1}\circ N,\psi\circ \operatorname{tr})) \sim \underline{\operatorname{H}}_c^\bullet(\mathbb{G}_m,\mathscr{F}(\chi^{-1}\psi))^{\otimes I} \text{,}
+\]
+</div>
+<p>where, on the right-hand side, the tensor product is taken in the sense of
+<a class="ref" href="#VI:2-4*">2.4</a>*. Since \(\underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\psi\chi^{-1}))\) is of dimension
+\(1\), its \(\otimes I\) tensor power, in the ordinary sense, depends only
+on the cardinality \(n\) of \(I\). Applying ([IV]Cycle, <a class="ref" href="#IV:1-3">1.3</a> example
+2), we obtain a canonical isomorphism</p>
+<div class="equation" id="VI:eq:4-12-1">
+\[
+\tag{4.12.1}
+  \underline{\operatorname{H}}_c^N\left(V,\mathscr{F}(\chi^{-1}\circ N)\otimes T^\ast \mathscr{F}(\psi)\right) \sim \underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\psi\chi^{-1})) \otimes_\mathbb{Z} \textstyle \bigwedge^N \mathbb{Z}^I \text{.}
+\]
+</div>
+<p>To compute the action of \(F^\ast\), the most convenient thing is to adopt the
+Galois point of view and to say that the isomorphism (<a class="ref" href="#VI:eq:4-12-1">4.12.1</a>), being
+canonical, is compatible with the action by transport of structure of
+\(\operatorname{Gal}(\mathbb{F}/\mathbb{F}_q)\). If \(\varepsilon(k)\) is the signature of the permutation
+\(\varphi\) of \(I\), we find that</p>
+<div class="displaymath" id="disp-VI:4-7">
+\begin{align*}
+\tau_{\mathbb{F}_q}(\chi\circ N_{k/\mathbb{F}_q},\psi) 
+    &amp;= \operatorname{tr}\left(\varphi^{-1},\underline{\operatorname{H}}_c^N\left(V^\ast,N^\ast\mathscr{F}(\chi^{-1})\otimes T^\ast \mathscr{F}(\psi)\right)\right) \\ 
+    &amp;= \varepsilon(k) \operatorname{tr}\left(\varphi^{-1},\underline{\operatorname{H}}_c^1(\mathbb{G}_m,\mathscr{F}(\chi^{-1}\psi))\right)^N \\
+    &amp;= \varepsilon(k) \tau(\chi,\psi)^N \text{,}
+\end{align*}
+</div>
+<p>that is</p>
+<div class="equation" id="VI:eq:4-12-2">
+\[
+\tag{4.12.2}
+  \tau_{\mathbb{F}_q}\left(\chi\circ N_{k/\mathbb{F}_q},\psi\right) = \varepsilon(k) \tau(\chi,\psi)^N \text{.}
+\]
+</div>
+<p>If \(k\) is a field, \(\varphi\) is a circular permutation of \(I\),
+\(\varepsilon(k) = (-1)^{N+1}\), and we recover the Hasse-Davenport identity:</p>
+<div class="displaymath" id="disp-VI:4-8">
+\[
+\tau\left(\chi\circ N_{k/\mathbb{F}_q},\psi\circ \operatorname{tr}_{k/\mathbb{F}_q}\right) = (-1)^{N+1} \tau_{\mathbb{F}_q}\left(\chi\circ N_{k/\mathbb{F}_q},\psi\right) = \tau(\chi,\psi)^N \text{.}
+\]
+</div>
+<div class="thm thm-plain lemma_" id="VI:4-13">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">4.13</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-13"></span>
+For \(\chi\circ \tau=(\chi_i)_{i\in I}\) as in <a class="ref" href="#VI:4-9">4.9</a>(i), the
+following conditions are equivalent</p>
+<ol class="enumerate">
+<li><p>\(\chi| \mathbb{F}_q^\times\) is trivial</p></li>
+<li><p>The product of the \(\chi_i\) is trivial</p></li>
+<li><p>\(\mathscr{F}(\chi) = \mathscr{K}_n((\chi_i))\) is the inverse image of a (unique)
+    sheaf on \(V^\ast/\mathbb{G}_m\).</p></li>
+<li><p>The inverse image of \(\mathscr{F}(\chi)\) on \(\mathbb{G}_m\) (mapped into
+    \(V^\ast\) via the structural morphism \(\mathbb{F}_q \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k\)) is trivial.</p></li>
+</ol></div>
+</div>
+<p>(i)\(\Rightarrow\)(ii). We regard \(\chi\) as a character of
+\(V^\ast/\mathbb{G}_m(\mathbb{F}_q)=k^\times/\mathbb{F}_q^\times\), and we take \(\mathscr{F}(\chi)\) on
+\(V^\ast/\mathbb{G}_m\).</p>
+<p>(ii)\(\Rightarrow\)(iii). Likewise, we regard \((\chi_i)\) as a character
+of \((V^\ast/\mathbb{G}_m)_n\). The uniqueness in (iii) follows from the fact that \(V^\ast\) is
+a bundle with connected fibres over \(V^\ast/\mathbb{G}_m\), and (iii)\(\Rightarrow\)(iv)
+is trivial.</p>
+<p>(iv)\(\Rightarrow\)(i), (ii). This inverse image is
+\(\mathscr{F}(\chi|\mathbb{F}_q^\times)\) and \(\mathscr{K}_n(\prod \chi_i)\).</p>
+<h3 id="VI:4-14">4.14 </h3>
+<p>Let \(k\) be an étale algebra over \(\mathbb{F}_q\), of
+dimension \(N+1\) and let \(\chi\) be a non-trivial character of \(k^\times\), trivial on
+\(\mathbb{F}_q^\times\). The Jacobi sum \(J(\chi)\) is defined by</p>
+<div class="equation" id="VI:eq:4-14-1">
+\[
+\tag{4.14.1}
+  J(\chi) = (-1)^{N-1} \sum_{\substack{x\in k^\times/\mathbb{F}_q^\times \\ \operatorname{tr}(x)=0}} \chi^{-1}(x) \text{.}
+\]
+</div>
+<p>Between Gauss sums and Jacobi sums we have the following identity.</p>
+<div class="thm thm-plain proposition_" id="VI:4-15">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.15</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-15"></span>
+For \(\chi\) as above and \(\psi\) a non-trivial additive character of
+\(\mathbb{F}_q\), we have</p>
+<div class="displaymath" id="disp-VI:4-9">
+\[
+q J(\chi) = \tau_{\mathbb{F}_q}(\chi,\psi) \text{.}
+\]
+</div></div>
+</div>
+<p>In the special case where \(k=\mathbb{F}_q^n\), this formula is rewritten by
+(<a class="ref" href="#VI:eq:4-5-3">4.5.3</a>)</p>
+<div class="equation" id="VI:eq:4-15-1">
+\[
+\tag{4.15.1}
+  q J(\chi) = \prod_i \tau(\chi_i,\psi) \text{,}
+\]
+</div>
+<p>or rather written in the form</p>
+<div class="displaymath" id="disp-VI:4-10">
+\begin{align*}
+\chi_0(-1) J(\chi) &amp;= (-1)^{N-1} \sum_{\substack{x_1,\dots,x_N\in \mathbb{F}_q^\times \\ \sum x_i = 1}} \prod_{i=1}^N \chi_i^{-1}(x_i) = \tau(\chi_0^{-1},\psi)^{-1} \prod_{i=1}^N \tau(\chi_i,\psi) \\
+  \chi_0^{-1} &amp;= \prod_{i=1}^N \chi_i
+\end{align*}
+</div>
+<div class="proof" id="proof-VI:4-11">
+  <div class="proof-head"><span class="proof-name">Proof of <a class="ref" href="#VI:4-15">4.15</a></span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><div class="displaymath" id="disp-VI:4-12">
+\[
+\tau_{\mathbb{F}_q}(\chi,\psi) = (-1)^{N+1} \sum_{x\in k^\times} \chi(x)^{-1} \psi \operatorname{tr}(x) = (-1)^{N+1} \sum_{x\in k^\times/\mathbb{F}_q^\times} \chi(x)^{-1} \sum_{\lambda\in \mathbb{F}_q^\times} \psi(\lambda \operatorname{tr} x) \text{.}
+\]
+</div>
+<p>The sum \(\sum_{\lambda\in \mathbb{F}_q^\times} \psi(\lambda \operatorname{tr} x)\) equals \(q-1\) if
+\(\operatorname{tr}(x)=0\), and \(-1\) if \(\operatorname{tr}(x)\ne 0\). Hence,</p>
+<div class="displaymath" id="disp-VI:4-13">
+\[
+\tau_{\mathbb{F}_q}(\chi,\psi) = (-1)^{N+1} \left(q\sum_{x\in k^\times/\mathbb{F}_q^\times} \chi(x)^{-1} - \sum_{x\in k^\times/\mathbb{F}_q^\times} \chi(x)^{-1}\right) \text{.}
+\]
+</div>
+<p>The second term on the right-hand side is zero, being the sum of the values of a
+character, and <a class="ref" href="#VI:4-15">4.15</a> follows.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<p>Proposition <a class="ref" href="#VI:4-15">4.15</a> is thus transposed into cohomology:</p>
+<div class="thm thm-plain proposition_" id="VI:4-16">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.16</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-16"></span>
+The cohomology of \(W^\ast/\mathbb{G}_m\) (<a class="ref" href="#VI:4-6">4.6</a>, <a class="ref" href="#VI:4-8">4.8</a>) with coefficients
+in \(\mathscr{F}(\chi^{-1})\) satisfies</p>
+<ol class="enumerate">
+<li><p>\(\underline{\operatorname{H}}_c^i=0\) for \(i\ne N-1\), and \(\dim \underline{\operatorname{H}}_c^{N-1}{}=1\).</p></li>
+<li><p>On \(\underline{\operatorname{H}}_c^{N-1}\), \(F^\ast\) is multiplication by \(J(\chi)\).</p></li>
+<li><p>\(\underline{\operatorname{H}}_c^{N-1}\) is canonically isomorphic to
+    \(\underline{\operatorname{H}}_c^{N+1}\left(V^\ast,\mathscr{F}(\chi^{-1},\psi\circ \operatorname{tr}_{k/\mathbb{F}_q})\right)(1)\).</p></li>
+</ol></div>
+</div>
+<p>Assertion (ii) follows from (i) and the trace formula; (i) and (iii)
+follow from <a class="ref" href="#VI:4-11">4.11</a> and the following more geometric statement.</p>
+<div class="thm thm-plain proposition_" id="VI:4-17">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.17</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-17"></span>
+Let \((\chi_i)_{i\in I}\) be a family of non-trivial characters of
+\(\boldsymbol{\mu}_n(\mathbb{F})\), with product \(1\). Then,
+\(\underline{\operatorname{H}}_c^{i-1}\left(W^\ast/\mathbb{G}_m,\mathscr{K}_m((\chi_i)_{i\in I})\right)\) is
+canonically isomorphic to
+
+\(\underline{\operatorname{H}}_c^{i+1}\left(V^\ast,\mathscr{K}_m((\chi_i)_{i\in I})\otimes \mathscr{F}(\psi\operatorname{tr}_{k/\mathbb{F}_q})\right)(1)\).</p></div>
+</div>
+<p>The first line of <a class="ref" href="#VI:4-15">4.15</a> becomes (\(\pi\) as in
+(<a class="ref" href="#VI:eq:4-6-1">4.6.1</a>)).</p>
+<div class="equation" id="VI:eq:4-17-1">
+\[
+\tag{4.17.1}
+  \mathsf{R}^i \pi_!\left(\mathscr{K}_n((\chi_i)_{i\in I})\otimes \mathscr{F}(\psi \operatorname{tr}_{k/\mathbb{F}_q})\right) = \mathscr{K}_n((\chi_i)_{i\in I}) \otimes \mathsf{R}^i \pi_! \mathscr{F}(\psi\operatorname{tr}_{k/\mathbb{F}_q})
+\]
+</div>
+<p>(on \(V^\ast/\mathbb{G}_m\)). Let us compute the sheaves
+\(\mathsf{R}^i\pi_! \mathscr{F}(\psi\operatorname{tr}_{k/\mathbb{F}_q}) = \mathsf{R}^i \pi_! T^\ast \mathscr{F}(\psi)\). Let
+\(v_0:\widetilde V_0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V_0\) be the blow-up of \(V_0\) at \(\{0\}\). In the
+diagram</p>
+<div class="equation" id="VI:eq:4-17-2">
+\[
+\tag{4.17.2}
+\xymatrix{
+  V_0\setminus \{0\} \ar@{^{(}-&gt;}[r] \ar[dr]_-\pi 
+    &amp; \widetilde V_0 \ar[r]^-{v_0} \ar[d]^-{\overline{\pi}} 
+    &amp; V_0 \\
+  &amp; P_0 
+}
+\]
+</div>
+<p>\(\pi\) is a fibration with fibre a punctured line, \(\widetilde V_0\)
+is the corresponding line bundle, and \(Z_0=v_0^{-1}(0)\) its \(0\)-section.
+The sheaf \(T^\ast\mathscr{F}(\psi)\) on \(V-0\setminus \{0\}\) extends to
+\((T v_0)^\ast \mathscr{F}(\psi)\) on \(\widetilde V_0\), and the restriction of this sheaf
+to \(Z_0\) is the constant sheaf \(E_\lambda\), because \(T_0 v_0\) is zero on
+\(Z_0\). The long exact sequence of cohomology with proper support is therefore
+written</p>
+<div class="equation" id="VI:eq:4-17-3">
+\[
+\tag{4.17.3}
+\xymatrix{
+  \ar[r] 
+    &amp; \mathsf{R}^i \pi_! T^\ast \mathscr{F}(\psi) \ar[r] 
+    &amp; \mathsf{R}^i \overline{\pi}_! (T v)^\ast \mathscr{F}(\psi) \ar[r] 
+    &amp; (E_\lambda\text{ for } i=0 \text{, } 0 \text{ otherwise}) \ar[r] 
+    &amp; 
+}
+\]
+</div>
+<p>The inverse image \(\overline{\pi}^{-1}(Q_0)\) is the blow-up \(\widetilde W_0\) of
+\(W_0\) at \(0\); \(T_0 V_0\) vanishes on \(\widetilde W_0\); we therefore have
+\((T v)^\ast \mathscr{F}(\psi)=E_\lambda\) on \(\pi^{-1}(Q_0)\) and, \(\overline{\pi}\) being a
+line bundle</p>
+<div class="equation" id="VI:eq:4-17-4">
+\[
+\tag{4.17.4}
+  \mathsf{R}^i \overline{\pi}_! (T v)^\ast \mathscr{F}(\psi)|Q = 
+    \begin{cases}
+      0 &amp; \text{for } i\ne 2 \\
+      E_\lambda(-1) &amp; \text{for } i=2 \text{.} 
+    \end{cases}
+\]
+</div>
+<p>If \(x\in P\), \(x\notin Q\), the line \(D=\pi^{-1}(x)\) is mapped
+isomorphically onto \(\mathbb{G}_a\) by \(T v\); we therefore have
+<a class="ref" href="#VI:2-7">2.7</a>*)</p>
+<div class="equation" id="VI:eq:4-17-5">
+\begin{align*}
+\notag 
+  \underline{\operatorname{H}}_c^\bullet(D,(T v)^\ast \mathscr{F}(\psi)) &amp;= \underline{\operatorname{H}}^\bullet(\mathbb{G}_a,\mathscr{F}(\psi)) = 0 &amp;&amp; \text{and} \\
+  \tag{4.17.5}
+  \mathsf{R}^i \overline{\pi}_! (T v)^\ast \mathscr{F}(\psi) 
+    &amp;= \begin{cases} 
+         0 &amp; \text{for } i\ne 2 \\
+         E_\lambda(-1)_Q &amp; \text{for } i=2 
+       \end{cases}
+\end{align*}
+</div>
+<p>Combining (<a class="ref" href="#VI:eq:4-17-3">4.17.3</a>) and (<a class="ref" href="#VI:eq:4-17-5">4.17.5</a>), we finally find</p>
+<div class="equation" id="VI:eq:4-17-6">
+\[
+\tag{4.17.6}
+  \mathsf{R}^i \pi_! T^\ast\mathscr{F}(\psi) = 
+    \begin{cases}
+      0 &amp; \text{for } i\ne 1,2 \\
+      E_\lambda &amp; \text{for } i=1 \\
+      E_\lambda(-1)_Q &amp; \text{for } i=2 \text{.} 
+    \end{cases}
+\]
+</div>
+<h3 id="VI:4-18">4.18 </h3>
+<p>Let us compute the cohomology with proper support of the sheaf
+\(\mathscr{K}_n((\chi_i))\otimes T^\ast \mathscr{F}(\psi)\) on \(V^\ast\) by means of the Leray
+spectral sequence of \(\pi:V^\ast\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V^\ast/\mathbb{G}_m\). Applying
+(<a class="ref" href="#VI:eq:4-17-1">4.17.1</a>) and (<a class="ref" href="#VI:eq:4-17-6">4.17.6</a>), we find as initial terms
+the \(E_2^{p,1} = \underline{\operatorname{H}}_c^p(V^\ast/\mathbb{G}_m,\mathscr{K}_n(\chi_i)) = 0\) (because \((\chi_i)\ne 0\))
+and the \(E_2^{p,2} = \underline{\operatorname{H}}_c^p(W^\ast/\mathbb{G}_m,\mathscr{K}(\chi_i))(-1)\).</p>
+<p>The spectral sequence reduces to an isomorphism, and <a class="ref" href="#VI:4-17">4.17</a>
+follows.</p>
+<h3 id="VI:4-19">4.19 </h3>
+<p>The sheaves \(\mathscr{K}_n((\chi_i)_{i\in I})\) make sense over any field,
+indeed over any base scheme. This will allow us to generalize
+<a class="ref" href="#VI:4-16">4.16</a>(i). With the notation of <a class="ref" href="#VI:4-6">4.6</a>, suppose \(M\) finite
+étale everywhere of rank \(N\) over \(A\), and let \(n\) be an integer invertible in \(A\).
+We denote by \(a\) the projection of \(W^\ast/\mathbb{G}_m\) onto \(\operatorname{Spec}(A)\). Let also \(\chi\)
+be a character (morphism of sheaves)
+\(\chi:(V^\ast/\mathbb{G}_m)_n \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} E_\lambda^\times\), and \(\mathscr{K}_n(\chi)\) the
+corresponding sheaf. Locally for the étale topology, we may regard \(\chi\)
+as a family of characters \((\chi_i)_{i\in I}\) of \(\boldsymbol{\mu}_n\), with trivial
+product.</p>
+<div class="thm thm-plain proposition_" id="VI:4-20">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.20</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VI:4-20"></span></p>
+<ol class="enumerate">
+<li><p>If \(\chi\) is (at every point) non-trivial, we have
+    \(\mathsf{R}^i a_! (\mathscr{K}_n(\chi)) = 0\) for \(i\ne N-1\), and
+    \(\mathsf{R}^{N-1} a_!(\mathscr{K}_n(\chi))\) is smooth, of rank \(1\).</p></li>
+<li><p>An automorphism \(\sigma\) of \(M\) that respects \(\chi\) acts on this
+    \(\mathsf{R}^{N-1} a_!\) by multiplication by the signature \(\varepsilon(\sigma)\)
+    of \(\sigma\), viewed as a permutation of \(I\).</p></li>
+<li><p>If the \(\chi_i\) are all non-trivial, we have \(\mathsf{R} a_! \xrightarrow{\sim} \mathsf{R} a_\ast\).</p></li>
+</ol></div>
+</div>
+<div class="proof" id="proof-VI:4-14">
+  <div class="proof-head"><span class="proof-name">Proof</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>The scheme \(W^\ast/\mathbb{G}_m\) is the complement of a relative normal crossings
+divisor in the scheme \(Q\), proper and smooth over \(\operatorname{Spec}(A)\), and
+\(\mathscr{K}_n(\chi)\) is locally constant on \(W^\ast/\mathbb{G}_m\), with tame
+ramification at infinity. It follows that the \(\mathsf{R}^i a_!\) and
+\(\mathsf{R}^i a_\ast\) are smooth, of formation compatible with every base
+change. A standard argument then reduces us to assuming that \(A\) is a
+finite field, and (i) follows from <a class="ref" href="#VI:4-17">4.17</a> and <a class="ref" href="#VI:4-11">4.11</a>(i). To
+prove (ii), we use the fact that the action of \(\sigma\) is compatible with
+the isomorphism <a class="ref" href="#VI:4-17">4.17</a>, and <a class="ref" href="#VI:4-12">4.12</a>. For (iii), we note that if the
+\(\chi_i\) are all non-trivial, then \(\mathscr{K}_n(\chi)\) on
+\(W^\ast/\mathbb{G}_m\subset Q\) is ramified along each divisor at infinity,
+and <a class="ref" href="#VI:1-19-1">1.19.1</a>.</p><span class="qed">C.Q.F.D.</span></div>
+</div>
+<nav class="pager"><span><a href="VI_3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VI_5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VI:4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

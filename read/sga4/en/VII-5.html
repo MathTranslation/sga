@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VII · 5. Cohomology of an inverse limit of schemes — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VII, 5. Cohomology of an inverse limit of schemes. Let I be an increasing filtered preordered set, \mathscr{X} = (X_i)_{i \in I} an inverse system of schemes, the transition morphisms…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/VII-5.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VII-5.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VII-5.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VII-5.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VII · 5. Cohomology of an inverse limit of schemes — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé VII, 5. Cohomology of an inverse limit of schemes. Let I be an increasing filtered preordered set, \mathscr{X} = (X_i)_{i \in I} an inverse system of schemes, the transition morphisms…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/VII-5.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VII · 5. Cohomology of an inverse limit of schemes — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/VII-5.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/VII-5.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé VII</nav>
+<main>
+<h2 id="VII.5">5. Cohomology of an inverse limit of schemes</h2>
+<h3 id="VII.5.1">5.1</h3>
+<p>Let \(I\) be an increasing filtered preordered set,
+\[
+\mathscr{X} = (X_i)_{i \in I}
+\]
+an inverse system of schemes, the transition morphisms
+\(u_i : X_i \to X_j\) \((i \geq j)\) being <u>affine</u>. Recall (EGA IV 8...) that under
+these conditions, the inverse limit
+\[
+X = \varprojlim X_i
+\]
+exists in the category of schemes (and even in the category of
+spaces ringed in local rings) and can be constructed as follows:
+one chooses \(i_0 \in I\), so that for \(i \geq i_0\), one has an \(X_{i_0}\)-isomorphism
+(EGA II 1.2 and 1.3)
+\[
+X_i = \operatorname{Spec} \mathcal{A}_i ,
+\]
+where \(\mathcal{A}_i\) is a quasi-coherent Algebra on \(X_{i_0}\), the \(\mathcal{A}_i\) \((i \geq i_0)\) thus
+forming a direct system of such Algebras. Setting
+\[
+\mathcal{A} = \varinjlim_i \mathcal{A}_i ,
+\]
+one may take
+\[
+X = \operatorname{Spec} \mathcal{A} .
+\]
+Moreover, denoting by esp \(S\) the topological space underlying a
+scheme \(S\), one shows (EGA IV 8...) that the canonical map
+\[
+\mathrm{esp}\, X \to \varprojlim \mathrm{esp}(X_i)
+\]
+is a <u>homeomorphism</u> and that the canonical homomorphism of sheaves
+of rings
+\[
+\varinjlim_i \gamma_i^{-1}(\mathcal{O}_{X_i}) \to \mathcal{O}_X
+\]
+is bijective, where \(\gamma_i : X \to X_i\) is the canonical continuous map.</p>
+<h3 id="VII.5.2">5.2</h3>
+<p>In pictorial terms, one may summarize the content of EGA IV 8,9 by
+saying that, <u>when \(X_{i_0}\) is quasi-compact and quasi-separated</u>, then "any
+datum of schematic nature on \(X\), of finite presentation over \(X\)", is
+equivalent to a datum of the same nature on one of the \(X_i\), "for \(i\) large
+enough". Thus, one proves (EGA IV 8...):</p>
+<p>a) if \(i_1 \in I\) and if \(X'_{i_1}\), \(X''_{i_1}\) are two schemes of finite presentation
+over \(X_{i_1}\), then setting, for every \(i \geq i_1\),
+\[
+X'_i = X'_{i_1} \times_{X_{i_1}} X_i , \qquad X' = X'_{i_1} \times_{X_{i_1}} X ,
+\]
+and defining likewise \(X''_i\), \(X''\), the canonical map
+\[
+\varinjlim_{i \geq i_1} \mathrm{Hom}_{X_i}(X'_i, X''_i) \to \mathrm{Hom}_X(X', X'')
+\]
+is bijective.</p>
+<p>b) For every scheme \(X'\) of finite presentation over \(X\), there exist an
+index \(i_1 \in I\), a scheme \(X'_{i_1}\) of finite presentation over \(X_{i_1}\), and
+an \(X\)-isomorphism
+\[
+X' \simeq X'_{i_1} \times_{X_{i_1}} X .
+\]</p>
+<h3 id="VII.5.3">5.3</h3>
+<p>One may express the preceding result, and the results of
+analogous nature contained in EGA IV 8, in the language of \(\varinjlim\) of
+fibered categories introduced in VI. For this, let us consider the category
+\(\mathscr{F}\) of morphisms \(f : T \to S\) of finite presentation of schemes, and the
+"target functor"
+\[
+\pi : \mathscr{F} \to (\mathrm{Sch}) ,
+\]
+which is evidently a <u>fibering functor</u>, the fiber categories being moreover
+equivalent to \(\mathcal{U}\)-small categories. Let us consider
+the inverse image of the fibered category \(\mathscr{F}/(\mathrm{Sch})\) by the functor</p>
+<p>
+
+\[
+i \mapsto X_i : \mathrm{cat}(I) \to (\mathrm{Sch})
+\]
+</p>
+<p>(where \(\mathrm{cat}(I)\) is the category associated with \(I\), with \(\mathrm{Hom}(i,j) \neq \varnothing\) if and
+only if \(i \geq j\)), whence a fibered category
+\[
+\pi_{\mathscr{X}} : \mathscr{F}_{\mathscr{X}} \to \mathrm{cat}(I) ,
+\]
+whose fiber at each \(i \in I\) is canonically isomorphic to the full subcategory
+\(\mathscr{F}_{X_i}\) of \((\mathrm{Sch})_{/X_i}\) consisting of the schemes of finite presentation
+over \(X_i\), the base-change morphism \(\mathscr{F}_i \to \mathscr{F}_j\) relative to
+\(j \geq i\) being none other than \(X'_i \mapsto X'_j = X'_i \times_{X_i} X_j\). This being posed, associating
+with every \(X'_i\) of finite presentation over \(X_i\) its inverse image over \(X\)
+\[
+\varphi(X'_i) = X'_i \times_{X_i} X ,
+\]
+one finds a natural functor
+\[
+\varphi : \mathscr{F}_{\mathscr{X}} \to \mathscr{F}_X ,
+\]
+which evidently transforms a cartesian morphism of \(\mathscr{F}_{\mathscr{X}}\) into an isomorphism,
+hence by definition factors uniquely through a canonical functor
+\[
+(*) \qquad \psi : \varinjlim_{\mathscr{F}_{\mathscr{X}}/\mathrm{cat}\, I} \mathscr{F}_{\mathscr{X}} \to \mathscr{F}_X .
+\]
+Taking into account the description of the left-hand side, the result
+of EGA IV 8 recalled above may then be stated by saying that (*)
+is an <u>equivalence of categories</u>.</p>
+<h3 id="VII.5.4">5.4</h3>
+<p>Statement a) of 5.2 above can be made precise in various
+ways, by introducing some set \((\mathcal{M})\) of morphisms of schemes,
+stable under base change, and by stating that for a given \(X_{i_1}\)-morphism
+\(u_{i_1} : X'_{i_1} \to X''_{i_1}\), the corresponding morphism \(u' : X' \to X''\)
+is \(\in (\mathcal{M})\) if and only if there exists \(i \geq i_1\) such that the \(X_i\)-morphism
+\(u_i : X'_i \to X''_i\) is \(\in (\mathcal{M})\). The statement thus obtained is true, for example,
+when \((\mathcal{M})\) is one of the following sets of arrows: proper
+morphisms (respectively projective, resp. quasi-projective, resp. affine,
+resp. quasi-affine, resp. finite, resp. quasi-finite, resp. radicial,
+resp. surjective, resp. flat, resp. smooth, resp. étale, resp. unramified).
+The reader will find the corresponding statements in EGA IV
+par. 8 (for the first 9), par. 11 (for the flat case), par. 17 (for the
+last three cases).</p>
+<h3 id="VII.5.5">5.5</h3>
+<p>Let us then replace \(\mathscr{F} \to (\mathrm{Sch})\) by the fibered subcategory \(\mathscr{G}\)
+consisting of the <u>étale morphisms</u> of finite presentation, whose fiber
+category \(\mathscr{G}_S\), for every scheme \(S\), is none other than the category of
+schemes étale of finite presentation over \(S\), and let us likewise form the
+fibered category \(\mathscr{G}_{\mathscr{X}}\) over \(\mathrm{cat}(I)\), whose fiber category at every
+\(i \in I\) is the category \(\mathscr{G}_{X_i}\). By virtue of 3.2 (ii), the étale topoi
+\(\widetilde{X}_{i,\text{ét}}\), \(\widetilde{X}_{\text{ét}}\) are also canonically equivalent to \(\widetilde{\mathscr{G}}_{X_i}\), \(\widetilde{\mathscr{G}}_X\), (where each
+\(\mathscr{G}_S\) is equipped with the topology induced by \(S_{\text{ét}}\)). Moreover, by 3.2 (i),
+each \(\mathscr{G}_{X_i}\) is a site of finite type, moreover equivalent to a site
+\(\mathcal{U}\)-small. Taking into account the topologies on the \(\mathscr{G}_{X_i}\), \(\mathscr{G}\) becomes a <u>fibered
+site</u> over \(\mathrm{cat}(I)\). This being posed, one may state the</p>
+<div class="thm thm-plain lemma" id="VII.5.6">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">5.6</span></div>
+  <div class="thm-body"><p>The canonical functor
+\[
+\varinjlim_{\mathscr{G}_{\mathscr{X}}/\mathrm{cat}(I)} \mathscr{G}_{\mathscr{X}} \to \mathscr{G}_X
+\]
+defines an equivalence, respecting the topologies, from the site \(\varinjlim\)
+of the restricted étale sites (3.2) of the \(X_i\) to the restricted étale
+site of \(X = \varprojlim_i X_i\).</p></div>
+</div>
+<p>The fact that one obtains an equivalence of categories is one
+of the statements recalled in 5.4 (the one where \((\mathcal{M})\) is the set of morphisms
+étale in (Sch)). The assertion concerning the topologies is obtained
+likewise by taking \((\mathcal{M})\) = set of surjective morphisms in (Sch).</p>
+<p>The preceding result allows us to apply the results of
+to the present situation. One finds in particular</p>
+<div class="thm thm-plain theorem" id="VII.5.7">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">5.7</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{X} = (X_i)_{i \in I}\) be an inverse system of schemes,
+with \(I\) an increasing filtered preordered set. Suppose that the transition morphisms
+\(u_{ij} : X_j \to X_i\) are affine (so that the scheme
+\(X = \varprojlim X_i\) is defined (5.1)), and that the \(X_i\) are quasi-compact and
+quasi-separated. Consider the fibered site \(\mathscr{G}\) over \(\mathrm{cat}(I)\) made explicit in
+5.5, whose fiber \(\mathscr{G}_i\) at \(i \in I\) is canonically isomorphic to the
+"restricted étale site" of \(X_i\) (consisting of the schemes étale of finite
+presentation over \(X_i\)). Let \(F\) be an abelian sheaf on \(\mathscr{G}\) (i.e.
+(3) a functor \(\mathscr{G}^\circ \to (\mathrm{Ab})\) whose restriction \(F_i\) to each \(\mathscr{G}_i\)
+is a sheaf, i.e. a sheaf on \(X_i\)). Let \(F_\infty = \varinjlim_i u_i^*(F_i)\) be the
+sheaf induced on \(X\), where \(u_i : X \to X_i\) is the canonical morphism. Then
+the canonical homomorphisms
+\[
+\varinjlim_i H^n(X_i,F_i) \to H^n(X,F_\infty)
+\]
+are isomorphisms.</p></div>
+</div>
+<p>Taking 5.6 into account, this follows from the conjunction of VI 7.3
+and VI 8.5.2. One will mainly apply 5.7 in the following
+particular case, also made explicit in</p>
+<div class="thm thm-plain corollary" id="VII.5.8">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.8</span></div>
+  <div class="thm-body"><p>With the preceding hypotheses and notation for
+\((X_i)_{i \in I}\), \(X\), \(u_{ij}\), \(u_i\), let \(i_0 \in I\), and let \(F_{i_0}\) be an abelian sheaf
+on \(X_{i_0}\). For every \(i \geq i_0\), let \(F_i = u_{i,i_0}^*(F_{i_0})\), and moreover let
+\(F_\infty = u_{i_0}^*(F_{i_0})\). Under these conditions, the canonical homomorphisms
+\[
+\varinjlim_i H^n(X_i,F_i) \to H^n(X,F_\infty)
+\]
+are isomorphisms.</p></div>
+</div>
+<p>Here, however, is a sometimes useful case which comes under 5.7 and not
+5.8:</p>
+<div class="thm thm-plain corollary" id="VII.5.9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.9</span></div>
+  <div class="thm-body"><p>With the hypotheses and notation of 5.7 for
+\((X_i)_{i \in I}\), \(X\), \(u_{ij}\), \(u_i\), let \(G_{i_0}\) be a commutative group scheme locally
+of finite presentation over \(X_{i_0}\) (where \(i_0 \in I\) is given). For every
+\(i \geq i_0\), let \(G_i = G_{i_0} \times_{X_{i_0}} X_i\), and likewise let \(G_\infty = G_{i_0} \times_{X_{i_0}} X\). Then the
+canonical homomorphisms
+\[
+\varinjlim_i H^n(X_i,G_i) \to H^n(X,G_\infty)
+\]
+are isomorphisms.</p></div>
+</div>
+<p>Indeed, we know that \(G_{i_0}\) defines a sheaf on \((\mathrm{Sch})_{/X_{i_0}}\)
+(cf. 2 (a)), and supposing that \(i_0\) is a least object for \(I\) (which
+is permissible), whence a canonical functor \(\mathscr{G} \to (\mathrm{Sch})_{/X_{i_0}}\), one finds
+by composition a contravariant functor \(F\) on \(\mathscr{G}\), whose restriction to
+\(\mathscr{G}_i\) is canonically isomorphic to the sheaf on \(X_i\) defined by \(G_i\).
+In particular \(F\) is a sheaf on \(\mathscr{G}\), and we may apply
+5.7 to it. The hypothesis that \(G_{i_0}\) is locally of finite presentation over \(X_{i_0}\)
+serves to ensure that the sheaf \(F_\infty\) of 5.7 is isomorphic, via the homomorphism
+natural \(F_\infty \to \mathrm{faisc}(G_\infty)\), to the sheaf \(\mathrm{faisc}(G_\infty)\) defined by
+\(G_\infty\) (as indeed follows at once from EGA IV 8.8.2 (i), by looking at
+the values of the sheaves considered on the objects of the restricted étale site
+of \(G_\infty\) and applying 5.6). This completes the proof of 5.9.</p>
+<div class="thm thm-plain corollary" id="VII.5.10">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.10</span></div>
+  <div class="thm-body"><p>With the hypotheses and notation of 5.7 for \((X_i)_{i \in I}\),
+\(X\), \(u_{ij}\), \(u_i\), let \(F\) be a sheaf of commutative groups on \(X\); then the
+canonical homomorphisms
+\[
+\varinjlim_i H^n(X_i,u_{i*}(F)) \to H^n(X,F)
+\]
+are isomorphisms.</p></div>
+</div>
+<p>The statements 5.7 to 5.10 generalize to corresponding statements
+for the \(\operatorname{Ext}^i\) of sheaves of Modules, thanks to VI 8.7.9, which
+we refrain from repeating in the present particular case. We
+shall, on the other hand, make explicit, for later reference, the variants
+of 5.8 and 5.9 in terms of the functors \(R^n f_*\).</p>
+<div class="thm thm-plain corollary" id="VII.5.11">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.11</span></div>
+  <div class="thm-body"><p>Let \(I\) be an increasing filtered preordered set,
+\((X_i)_{i \in I}\) and \((Y_i)_{i \in I}\) two inverse systems of schemes, with affine morphisms
+of transition, \(X = \varprojlim_i X_i\), \(Y = \varprojlim_i Y_i\), \((f_i)_{i \in I}\) an inverse system
+of quasi-compact and quasi-separated morphisms \(f_i : X_i \to Y_i\),
+\(i_0 \in I\), \(F_{i_0}\) a sheaf on \(X_{i_0}\). For every \(i \geq i_0\), let \(F_i\) be the
+sheaf on \(X_i\) inverse image of \(F_{i_0}\). Likewise let \(f: X \to Y\) be deduced from
+\((f_i)\) and \(F\) the sheaf on \(X\) inverse image of \(F_{i_0}\). Under these conditions,
+the canonical homomorphism
+\[
+\varinjlim_i u_i^*(R^n f_{i*}(F_i)) \to R^n f_*(F)
+\]
+is an isomorphism (where \(u_i : X \to X_i\) is the canonical morphism).</p></div>
+</div>
+<p>One may suppose that \(i_0\) is a least object of \(I\), and,
+the question being local on \(Y_{i_0}\), that \(Y_{i_0}\) is affine, so that
+the \(Y_i\) and the \(X_i\) are quasi-compact and quasi-separated. One is then
+under the conditions of application of VI 8.7.3 (where one reduces to
+5.8, taking into account the computation of the \(R^n f_*\) as sheaves associated with
+presheaves. One proves likewise:</p>
+<div class="thm thm-plain corollary" id="VII.5.12">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.12</span></div>
+  <div class="thm-body"><p>Same statement as 5.11, except that now \(F_{i_0}\)
+denotes a commutative group scheme locally of finite presentation
+over \(X_{i_0}\), and \(F_i,F\) its inverse images (in the sense of base change
+for schemes).</p></div>
+</div>
+<p>One will take care that 5.9 (resp. 5.12) is not a particular case
+of 5.8 (resp. 5.11), cf. 2 a) remark 2.1.</p>
+<div class="thm thm-plain corollary" id="VII.5.13">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5.13</span></div>
+  <div class="thm-body"><p>With the notation of 5.11, let \(F\) be a sheaf of
+abelian groups on \(X\). Then the canonical homomorphisms
+\[
+\varinjlim_i v_i^*(R^n f_{i*}(u_{i*}(F))) \to R^n f_*(F)
+\]
+are isomorphisms, (where \(u_i : X \to X_i\) and \(v_i : Y \to Y_i\) are the
+canonical homomorphisms).</p></div>
+</div>
+<p>The proof is essentially the same as before.</p>
+<h3 id="VII.5.14">Remarks 5.14</h3>
+<p>a) The preceding passage-to-the-limit results are
+valid for \(H^0\) resp. the \(f_*\), for sheaves <u>of sets</u> (instead
+of abelian sheaves), and for \(H^1\) resp. the \(R^1 f_*\) for
+sheaves of groups (not necessarily commutative), - where the non-commutative \(H^1\) and
+\(R^1 f_*\) are defined as usual in terms of torsors (or principal
+homogeneous bundles) (cf. thesis of Giraud<sup class="footnote-ref"><a id="VII-fn8ref" href="#VII-fn8">(∗)</a></sup>). This can be verified directly
+in the general context of . It is certainly
+possible (and doubtless useful) to give also a variant
+for the non-commutative \(H^2\) of "bands", studied by Giraud.</p>
+<p>b) The passage-to-the-limit results for fibered sites
+developed in VI assumed only that the base category
+was a filtered category, without its being necessary
+to suppose that it is associated with a filtered preordered set.
+The case of an arbitrary filtered index category is likewise the
+natural framework for the statements developed in the present n°. If we have
+placed ourselves in too restrictive a framework, this was in order to be able to give
+correct references to EGA IV, where it is unfortunately assumed
+in the questions of passage to the limit (starting from par. 8) that the
+index category is defined in terms of a filtered preordered set.
+We shall however admit in the sequel that all the results of
+EGA IV used are valid for arbitrary filtered index categories,
+(the proofs given in loc. cit. being valid, essentially
+without change, in this more general case). Accordingly, we shall likewise use
+without further comment the results of the present n° in the case where \(I\)
+is replaced by an arbitrary filtered index category.</p>
+<section id="footnotes"><ol><li id="VII-fn8"><p>(∗) cited p.7, footnote (∗). </p> <a class="backref" href="#VII-fn8ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VII-4.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VII-5">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

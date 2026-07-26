@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XXI · 1. La matrice de Hasse-Witt d’une intersection complète — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XXI, 1. La matrice de Hasse-Witt d’une intersection complète. Définition 1.0. Un schéma propre sur un corps k d’exposant caractéristique p s’appelle spécial si l’opération additive…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/21-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/21-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/21-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/21-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XXI · 1. La matrice de Hasse-Witt d’une intersection complète — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé XXI, 1. La matrice de Hasse-Witt d’une intersection complète. Définition 1.0. Un schéma propre sur un corps k d’exposant caractéristique p s’appelle spécial si l’opération additive…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/21-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XXI · 1. La matrice de Hasse-Witt d’une intersection complète — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/21-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"N. Katz avec un Appendice par P. Deligne (§ 5)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XXI</nav>
+<main>
+<h2 id="21.1">1. <u>La matrice de Hasse-Witt d’une intersection complète</u></h2>
+<p id="21.1.0"><u>Définition 1.0.</u> <u>Un schéma propre sur un corps \(k\)
+d’exposant caractéristique \(p\) s’appelle spécial si l’opération additive
+\(p\)-linéaire</u></p>
+<p>
+
+\[
+\tag{1.0.1}
+\mathcal F_p:\mathcal O_X\longrightarrow\mathcal O_X,\qquad g\longmapsto g^p
+\]
+
+</p>
+<p><u>induit une opération</u></p>
+<p>
+
+\[
+\tag{1.0.2}
+\mathcal F_p:H^{\dim X}(X,\mathcal O_X)\longrightarrow H^{\dim X}(X,\mathcal O_X)
+\]
+
+</p>
+<p><u>qui est nilpotente (ou, ce qui revient au même, posant
+\(M=\dim_k(H^{\dim X}(X,\mathcal O_X))\), si l’opération \(p^M\)-linéaire</u></p>
+<p>
+
+\[
+\tag{1.0.3}
+\mathcal F_p^M=\mathcal F_{p^M}:\mathcal O_X\longrightarrow\mathcal O_X,
+\qquad g\longmapsto g^{p^M}
+\]
+
+</p>
+<p><u>tue \(H^{\dim X}(X,\mathcal O_X)\).</u></p>
+<p>Rappelons [2] que pour tout \(i\in\mathbb Z\), l’homomorphisme</p>
+<p>
+
+\[
+H^i(X,\mathcal O_X)\xrightarrow{\ \mathcal F_p\ }H^i(X,\mathcal O_X)
+\]
+
+</p>
+<p>induit par (1.0.1) s’appelle classiquement <u>l’homomorphisme de Hasse-Witt</u>
+dans \(H^i(X,\mathcal O_X)\). On notera que si \(p=1\), dire que \(X\) est
+non-spécial signifie simplement que \(H^{\dim X}(X,\mathcal O_X)\ne0\).</p>
+<div class="thm theorem" id="21.1.1"><div class="thm-head"><u>Théorème 1.1.</u></div><div class="thm-body">
+<p><u>Fixons un exposant caractéristique \(p\), une dimension \(n\geq1\), un entier
+\(r\geq1\) et un multidegré \((d_1,\ldots,d_r)\). Si on a</u></p>
+
+\[
+\tag{1.1.0}
+\sum_{i=1}^r d_i\geq(n+r)+1
+\]
+
+<p><u>alors, parmi toutes les intersections complètes (de dimension \(n\)) dans
+\(\mathbb P^{n+r}\) de multidegré \((d_1,\ldots,d_r)\) en caractéristique \(p\),
+un élément « assez général » est non-spécial (1.0).</u></p>
+</div></div>
+<p><u>Démonstration.</u> Désignons par</p>
+<p>
+
+\[
+\tag{1.1.1}
+f:X_U\longrightarrow U
+\]
+
+</p>
+<p>la « famille universelle » des intersections complètes dans \(\mathbb P^{n+r}\) de</p>
+<p>multidegré \((d_1,\ldots,d_r)\) en caractéristique \(p\) (muni des équations de
+définition), de sorte que \(U\) est un ouvert dans un produit de \(r\) espaces
+projectifs sur \(\mathbb F_p\), d’une dimension impressionnante.</p>
+<p>On sait que le \(\mathcal O_U\)-module</p>
+<p>
+
+\[
+\tag{1.1.2}
+R^nf_*\mathcal O_{X_U}
+\]
+
+</p>
+<p>est localement libre, et sa formation commute à tout changement de base
+(XI 1.5 (i)) et, par l’hypothèse (1.1.0), que son rang \(M\) est non nul
+(XI 2.5). Cela donne le théorème si \(p=1\), pour toute intersection complète
+vérifiante (1.1.0).</p>
+<p>Supposons \(p\geq2\). L’opération de Hasse-Witt itérée</p>
+<p>
+
+\[
+\tag{1.1.3}
+\mathcal F_p^M=\mathcal F_{p^M}:R^nf_*\mathcal O_{X_U}
+\longrightarrow R^nf_*\mathcal O_{X_U}
+\]
+
+</p>
+<p>étant \(p^M\)-linéaire sur \(\mathcal O_U\), et \(R^nf_*\mathcal O_{X_U}\)
+étant localement libre, l’action (1.1.3) s’exprime localement sur \(U\) par une
+matrice \(H\) de type \((M,M)\) à valeurs dans \(\mathcal O_U\), de sorte que</p>
+<p id="21.1.1.4"><strong>(1.1.4)</strong>
+\(\{u\in U\mid X_u\text{ est non-spéciale}\}\) est ouvert dans \(U\)</p>
+<p>(car c’est l’ensemble des \(u\) tels que \(H(u)\ne0\)), et, \(U\) étant
+irréductible, il suffit de trouver une valeur de \(u\) telle que \(X_u\) soit non
+spéciale, ce qu’on va faire sur un corps fini.</p>
+<div class="thm proposition" id="21.1.1.5"><div class="thm-head"><u>Proposition 1.1.5.</u></div><div class="thm-body">
+<p><u>Soit \(X\) une intersection complète sur \(\mathbb F_q\). Si \(X\) n’a pas des
+points \(\mathbb F_q\)-rationnels, alors \(X\) est non spéciale.</u></p>
+</div></div>
+<p><u>Démonstration.</u> En effet, il suffit évidemment de prouver que pour \(X\)
+une intersection complète, on a l’implication</p>
+<p>
+\[
+\tag{1.1.5.1}X\text{ spéciale}\Longrightarrow \operatorname{card}(X(\mathbb F_q))\equiv1\pmod p.
+\]
+</p>
+<p>Or, d’après la formule de la trace (prouvée dans l’exposé suivant
+XXII, 3.2), on a</p>
+<p>
+\[
+\operatorname{card}(X(\mathbb F_q))=\sum_{i\geq0}(-1)^i
+\operatorname{tr}(\mathfrak F_q,H^i(X,\mathcal O_X)).
+\]
+</p>
+<p>Compte tenu de ce que \(H^i(X,\mathcal O_X)=0\) si \(i\ne0,n=\dim(X)\)
+et \(H^0(X,\mathcal O_X)\simeq\mathbb F_q\) (XI, 1.5 (iii)), ceci se récrit</p>
+<p>
+\[
+\operatorname{card}(X(\mathbb F_q))=1+(-1)^n
+\operatorname{tr}(\mathfrak F_q,H^n(X,\mathcal O_X)).
+\]
+</p>
+<p>Si \(X\) est spéciale, alors par définition l’opération de \(\mathfrak F_q\) sur
+\(H^n(X,\mathcal O_X)\) est nilpotente, donc a une trace nulle, d’où l’implication
+(1.1.5.1) et la proposition.</p>
+<div class="thm proposition" id="21.1.2"><div class="thm-head"><u>Proposition 1.2.</u></div><div class="thm-body">
+<p><u>Quelle que soit la puissance \(q\) de \(p\), si</u></p>
+\[
+\sum_{i=1}^r d_i\geq n+r+1,
+\]
+<p><u>il existe une intersection complète dans \(\mathbb P_{\mathbb F_q}^{n+r}\) de multidegré
+\((d_1,\ldots,d_r)\) qui est sans point \(\mathbb F_q\)-rationnel.</u></p>
+</div></div>
+<p><u>Démonstration.</u> Commençons par le cas \(r=1\). Pour tout \(d\geq n+2\), il faut trouver une
+forme homogène de degré \(d\)</p>
+<p>
+\[
+\tag{1.2.1}H(X_1,\ldots,X_{n+2})\in\mathbb F_q[X_1,\ldots,X_{n+2}]
+\]
+</p>
+<p>telle que</p>
+<p>
+\[
+\tag{1.2.2}(\alpha_1,\ldots,\alpha_{n+2})\in(\mathbb F_q)^{n+2},\quad
+H(\alpha_1,\ldots,\alpha_{n+2})=0\Longrightarrow
+\alpha_1=\cdots=\alpha_{n+2}=0.
+\]
+</p>
+<p>Pour ceci, posons \(E=\mathbb F_{q^d}\), et soient \(\beta_1,\ldots,\beta_{n+2}\) des éléments de \(E\) qui
+sont linéairement indépendants sur \(\mathbb F_q\). On prend</p>
+<p>
+\[
+\tag{1.2.3}H(X_1,\ldots,X_{n+2})=N_{E/\mathbb F_q}
+\left(\sum_{i=1}^{n+2}\beta_iX_i\right).
+\]
+</p>
+<p>Dans le cas général, compte tenu de ce que</p>
+<p>
+\[
+\tag{1.2.4}\sum_i^r d_i\geq n+r+1,
+\]
+</p>
+<p>on peut trouver \(r\) entiers</p>
+<p>
+\[
+\tag{1.2.5}1\leq a_1&lt;a_2&lt;\cdots&lt;a_r=n+r+1
+\]
+</p>
+<p>vérifiant</p>
+<p>
+\[
+\tag{1.2.6}\begin{cases}
+d_1\geq a_1,\\
+d_2\geq a_2-a_1,\\
+\phantom{d_2\geq a_2-a_1,}\\[-10pt]
+d_r\geq a_r-a_{r-1}.
+\end{cases}
+\]
+
+</p>
+<p>On prend, pour \(i=1,\ldots,r\), une forme homogène de degré \(d_i\)</p>
+<p>
+\[
+H_i(X_{a_{i-1}+1},\ldots,X_{a_i})\in
+\mathbb F_q[X_{a_{i-1}+1},\ldots,X_{a_i}]
+\]
+</p>
+<p>en \(a_i-a_{i-1}\) variables qui a la propriété (1.2.2). L’intersection complète
+voulue est celle définie par les formes homogènes</p>
+<p>
+\[
+H_1(X_1,\ldots,X_{a_1}),\ldots,
+H_r(X_{a_{r-1}},\ldots,X_{a_r}).
+\]
+
+</p>
+<div class="thm theorem" id="21.1.3"><div class="thm-head"><u>Théorème 1.3.</u></div><div class="thm-body">
+<p><u>Soit \(X\) une intersection complète, irréductible, de dimension
+\(n\geq1\) sur un corps \(k\) d’exposant caractéristique \(p\). Pour tout entier
+\(d\geq1+n\), une section assez générale de \(X\) par une hypersurface de
+degré \(d\) est non-spéciale (1.0).</u></p>
+</div></div>
+<p><u>Démonstration.</u> Les sections \(X.H_u\) de \(X\) (par des hypersurfaces) de
+degré \(d\) sont (paramétrisées par) les droites dans \(H^0(X,\mathcal O_X(d))\), i.e. par</p>
+<p>
+\[
+\tag{1.3.1}\mathbb P(H^0(X,\mathcal O_X(d)))=U
+\]
+</p>
+<p>et au-dessus de \(U\), nous avons la « section universelle de \(X\) par une
+hypersurface de degré \(d\) »</p>
+<p>
+\[
+\tag{1.3.2}f:X.H_u\longrightarrow U,
+\]
+</p>
+<p>soit \(U'\) l’ouvert des \(u\in U\) tels que \(\dim(X_u)=n-1\). Nous savons par
+(XI 1.5 (i) et 2.5) que le \(\mathcal O_{U'}\)-module</p>
+<p>
+\[
+\tag{1.3.3}R^{n-1}f_*(\mathcal O_{X.H_u})\bigm|U'
+\]
+
+</p>
+<p>est un faisceau localement libre dont la formation commute à tout
+changement de base, et est de rang \(M\geq1\). Cela donne le théorème
+si \(p=1\), pour toute section par une hypersurface de degré \(\geq1+n\).
+On suppose donc que \(p&gt;0\) ; l’opération \(\mathfrak F_p^n\) s’exprime encore localement
+en termes d’une matrice \(M\times M\) à valeurs dans \(\mathcal O_{U'}\), de sorte que</p>
+<p>
+\[
+\tag{1.3.4}\{u\in U'\mid X.H_u\text{ est non-spéciale}\}\text{ est ouvert dans }U'.
+\]
+</p>
+<p>Il suffit donc de démontrer que l’ensemble (1.3.4) est <u>non-vide</u>.</p>
+<p>Traitons d’abord le cas</p>
+<p>
+\[
+\tag{1.3.5}k=\mathbb F_q.
+\]
+</p>
+<p>Quitte à remplacer \(\mathbb F_q\) par une extension finie, on peut supposer</p>
+<p>
+\[
+\tag{1.3.6}\operatorname{card}(X(\mathbb F_q))&gt;0
+\]
+</p>
+<p>et</p>
+<p>
+\[
+\tag{1.3.7}\text{il existe des coordonnées homogènes }X_1,\ldots,X_{n+r+1}
+\text{ dans l’espace ambiant }\mathbb P_k^{n+r},\text{ telles que }X\text{ ne}
+\text{ rencontre pas la variété linéaire }X_1=\cdots=X_{n+1}=0.
+\]
+</p>
+<p>On prend alors une forme homogène de degré \(d\)</p>
+<p>
+\[
+\tag{1.3.8}H(X_1,\ldots,X_{n+1})\in\mathbb F_q[X_1,\ldots,X_{n+1}]
+\]
+</p>
+<p>qui a la propriété (1.2.2) (ceci est possible car \(d\geq1+n\)). On prend
+pour \(H\) l’hypersurface dans \(\mathbb P^{n+r}\) d’équation \(H(X_1,\ldots,X_{n+1})=0\). Alors</p>
+<p>l’intersection \(X.H\) est sans point \(\mathbb F_q\)-rationnel par construction, ce
+qui montre à la fois, grâce à (1.3.6), que \(X\not\subset H\), donc \(X.H\) est de
+dimension \(n-1\) (\(X\) étant irréductible) i.e. \(H\in U'\), et que \(X.H\) est
+non-spécial (1.5).</p>
+<p>Passons au cas général. Regardant les équations qui définissent
+\(X\), on voit qu’on peut supposer que \(k\) est de type fini sur \(\mathbb F_p\), et qu’il
+existe un sous-anneau \(B\) de \(k\), de type fini (comme anneau) sur \(\mathbb F_p\) dont
+le corps des fractions est \(k\), tel que</p>
+<p>
+\[
+\tag{1.3.9}X\subset\mathbb P_k^{n+r}\text{ est la fibre générique d’une intersection complète relative }
+\widetilde X\subset\mathbb P_B^{n+r}\text{ qui est, fibre par fibre, de même multidegré que }X,
+\text{ et géométriquement irréductible.}
+\]
+</p>
+<p>Désignons par</p>
+<p>
+\[
+\tag{1.3.10}\rho:\widetilde X\longrightarrow S=\operatorname{Spec}(B)
+\]
+</p>
+<p>la projection, par</p>
+<p>
+\[
+\tag{1.3.11}E,\text{ le }\mathcal O_S\text{-module localement libre }\rho_*\mathcal O_{\widetilde X}(d),
+\]
+</p>
+<p>et par</p>
+<p>
+\[
+\tag{1.3.12}\pi:T=\mathbb P^{\vee}(E)\longrightarrow S
+\]
+</p>
+<p>le fibré associé des droites dans \(E\). Notons que la fibre générique de
+(1.3.12) n’est autre que \(U=\mathbb P(H^0(X,\mathcal O_X(d)))\). Au-dessus de \(T\) nous avons
+la section universelle de \(\widetilde X\subset\mathbb P_B^{n+r}\) par des hypersurfaces de degré \(d\), notée</p>
+<p>
+\[
+\tag{1.3.13}\alpha:\widetilde X.H_T\longrightarrow T.
+\]
+</p>
+<p>Ces constructions s’insèrent dans le diagramme à carrés cartésiens</p>
+<p>
+\[
+\tag{1.3.14}
+\xymatrix{
+\widetilde X.H_T &amp; \widetilde X.H_U=(\widetilde X.H_T)\times_U T \ar[l] \\
+T \ar[u]^{\alpha} &amp; U=T\times_S\operatorname{Sp}(k) \ar[l]\ar[u] \\
+S \ar[u]^{\pi} &amp; \operatorname{Sp}(k)\ar[l]\ar[u]
+}
+\]
+</p>
+<p>et nous avons encore que le \(\mathcal O_T\)-module</p>
+<p>
+\[
+\tag{1.3.15}R^{n-1}\alpha_*(\mathcal O_{\widetilde X.H_T})
+\]
+</p>
+<p>au-dessus de l’ouvert \(T'\subset T\) formé des \(t\) tels que
+\(\dim\alpha^{-1}(t)=n-1\), est localement libre, et sa formation y commute à
+tout changement de base. Compte tenu de ce que les schémas \(T\) et \(U\) ont
+le même point générique, pour démontrer que (1.3.4) est non vide, il suffit de
+vérifier que l’ouvert de \(T'\)</p>
+<p>
+\[
+\tag{1.3.16}\{t\in T'\mid \widetilde X_{\pi(t)}.H_t\text{ est non-spéciale}\}
+\]
+</p>
+<p>est non vide. Or, le cas (1.3.5) déjà traité démontre que pour <u>tout point</u></p>
+<p><u>fermé</u> \(s\in S\), la fibre \(\pi^{-1}(s)\) a une intersection non vide
+avec l’ouvert (1.3.16), Q.E.D.</p>
+<p>Des raisonnements tout à fait semblables permettent de démontrer :</p>
+<div class="thm theorem" id="21.1.4"><div class="thm-head"><u>Théorème 1.4.</u></div><div class="thm-body">
+<p><u>Soit \(X\subset\mathbb P^N\) un schéma projectif de Cohen-Macaulay,
+équidimensionnel, de dimension \(n\geq1\), sur un corps \(k\), alors il existe
+un entier \(d_0\) tel que pour \(d\geq d_0\), désignant par
+\(X.H\mathrel{\mathop{\longrightarrow}^{i}}X\) l’inclusion d’une section par une
+hypersurface générale de degré \(d\), l’action de</u></p>
+\[
+\tag{1.4.0}\mathfrak F_p\text{ sur }H^{n-1}(X.H,\mathcal O_{X.H})/
+i^*H^{n-1}(X,\mathcal O_X)
+\]
+<p><u>soit non nilpotente.</u></p>
+</div></div>
+<p><u>Démonstration.</u> On se ramène, tout comme ci-dessus, au cas
+\(k=\mathbb F_q\), et au problème de trouver un <u>seul</u> \(H\) (pour un degré
+donné assez grand et tel que \(\dim(H^{n-1}(X.H,\mathcal O_{X.H}))\) soit
+indépendant de \(H\) ; cf. 1.4.4) qui rend vrai (1.4.0). Quitte à faire agrandir
+\(q\), on peut supposer que les composantes irréductibles \(X_i\) de \(X\) sont
+géométriquement irréductibles, satisfont</p>
+<p>
+\[
+\tag{1.4.1}\operatorname{Card}X_i(\mathbb F_q)\geq2,
+\]
+</p>
+<p>et qu’on ait</p>
+<p>
+\[
+\tag{1.4.2}\text{il y a des coordonnées projectives }X_0,\ldots,X_N
+\text{ telles que }X\text{ ne coupe pas la variété linéaire }X_0=\cdots=X_n=0.
+\]
+</p>
+<p>Par un théorème d’évanescence de Serre, ([1] ou SGA 2 XII 1.4), il existe
+un entier \(d_1\) tel que pour tout entier \(d\geq d_1\), on ait :</p>
+<p>
+\[
+\tag{1.4.3}H^i(X,\mathcal O_X(-d))=0\quad\text{si }i\neq n=\dim X.
+\]
+</p>
+<p>Désignant par \(H\) une hypersurface de degré \(d\geq d_1\), on a (par 1.4.3) :</p>
+<p>
+\[
+\tag{1.4.4}
+\begin{aligned}
+H^i(X,\mathcal O_X)&amp;\xrightarrow{\sim}H^i(X.H,\mathcal O_{X.H})
+&amp;&amp;\text{si }i\leq n-2,\\
+H^{n-1}(X,\mathcal O_X)&amp;\xhookrightarrow{\ \ }
+H^{n-1}(X.H,\mathcal O_{X.H})&amp;&amp;\text{injectif}.
+\end{aligned}
+\]
+</p>
+<p>Nous allons démontrer le théorème en prenant \(d_0=\max(1+N,d_1)\). Pour
+tout entier \(d\geq d_0\), il faut trouver une hypersurface \(H\) de degré
+\(d\), définie sur \(\mathbb F_q\), qui ne contienne aucun \(X_i\), et telle que</p>
+<p>
+\[
+\tag{1.4.5}\operatorname{trace}\bigl(\mathfrak F_q\text{ sur }
+H^{n-1}(X.H,\mathcal O_{X.H})/H^{n-1}(X,\mathcal O_X)\bigr)\neq0.
+\]
+</p>
+<p>D’après la formule de la trace (XX, 3.2.1), on a</p>
+<p>
+\[
+\tag{1.4.6}\operatorname{card}(X.H(\mathbb F_q))\bmod p
+=\sum_{i=0}^{n-1}(-1)^i\operatorname{tr}(\mathfrak F_q\text{ sur }
+H^i(X.H,\mathcal O_{X.H}))
+\]
+\[
+\mathrel{\mathop=^{(1.4.4)}}
+\sum_{i=0}^{n-1}(-1)^i\operatorname{tr}(\mathfrak F_q\text{ sur }
+H^i(X,\mathcal O_X))+(-1)^{n-1}\operatorname{tr}\left(\mathfrak F_q\text{ sur }
+\frac{H^{n-1}(X.H,\mathcal O_{X.H})}{H^{n-1}(X,\mathcal O_X)}\right).
+\]
+</p>
+<p>Désignons par \(a\in\mathbb Z/p\mathbb Z\), la quantité</p>
+<p>
+\[
+\sum_{i=0}^{n-1}(-1)^i\operatorname{tr}(\mathfrak F_q\text{ sur }H^i(X,\mathcal O_X)).
+\]
+
+</p>
+<p>Il suffit alors, pour tout \(d\geq d_0\), de trouver une \(H\) défini sur
+\(\mathbb F_q\), de degré \(d\), qui ne contient pas \(X\), et tel que</p>
+<p>
+\[
+\tag{1.4.7}\operatorname{Card}(X.H(\mathbb F_q))\neq a\pmod p.
+\]
+</p>
+<p>Il y a lieu de distinguer deux cas. Si \(a\neq0\), il suffit de prendre un
+\(H\) sur \(\mathbb F_q\) tel que \((X.H)(\mathbb F_q)\) soit vide, tout comme
+dans (1.3.8). Un tel \(H\) vérifie (1.4.7), et ne contient aucun \(X_i\) (par
+hypothèse on sait que \(\operatorname{card}(X_i(\mathbb F_q))\geq2\)).</p>
+<p>Si \(a=0\), il suffira de trouver un \(H\) tel que
+\(\operatorname{Card}(X.H)(\mathbb F_q)=1\) ; (1.4.7) sera vérifié, et
+\(X_i\not\subset H\), car \(\operatorname{Card}(X_i)(\mathbb F_q)\geq2\). Pour
+ceci, on choisit des coordonnées projectives \(X_0,\ldots,X_N\) telles que
+\((1,0,\ldots,0)\) soit un point de \(X\). On prend \(H\) d’équation
+\(H(X_1,\ldots,X_N)=0\), où \(H\) est une forme homogène telle que (cf. (1.2.2))</p>
+<p>
+\[
+\tag{1.4.8}\alpha_1,\ldots,\alpha_N\in\mathbb F_q,\quad
+H(\alpha_1,\ldots,\alpha_N)=0\Longrightarrow\alpha_1=\cdots=\alpha_N=0.
+\]
+</p>
+<p>Alors, l’hypersurface définie par \(H\) dans \(\mathbb P^N\) n’a que le point
+\((1,0,\ldots,0)\) comme point à valeurs dans \(\mathbb F_q\), donc a fortiori,
+\(X.H\) n’a que ce point comme \(\mathbb F_q\)-point. cqfd.</p>
+<nav class="pager"><span><a href="21-0.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="21-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#21-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

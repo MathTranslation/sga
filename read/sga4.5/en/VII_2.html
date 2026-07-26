@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>7 · Generic theorems — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 7, Generic theorems. In this section, we prove 1.9 and the theorem of generic local acyclicity 2.13 . To prove 1.9 , one reduces at once to assuming S integral. Let \eta be its generic point.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VII_2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VII_2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VII_2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7 · Generic theorems — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 7, Generic theorems. In this section, we prove 1.9 and the theorem of generic local acyclicity 2.13 . To prove 1.9 , one reduces at once to assuming S integral. Let \eta be its generic point.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VII_2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"7 · Generic theorems — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VII_2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VII_2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 7</nav>
+<main>
+<h2 id="VII:2">2 Generic theorems</h2>
+<p>In this section, we prove <a class="ref" href="#VII:1-9">1.9</a> and the theorem
+of generic local acyclicity <a class="ref" href="#VII:2-13">2.13</a>. To prove <a class="ref" href="#VII:1-9">1.9</a>,
+one reduces at once to assuming \(S\) integral. Let \(\eta\) be its
+generic point.</p>
+<h3 id="VII:2-1">2.1 </h3>
+<p>We shall begin by proving <a class="ref" href="#VII:1-9">1.9</a> under the following
+additional hypotheses: \(X\) is smooth over \(S\), purely of relative dimension
+\(n\), \(A=\mathbb{Z}/m\), \(\mathscr{F}\) is locally constant and \(Y=S\). Let
+\(\mathscr{F}'=\operatorname{Hom}(\mathscr{F},\mathbb{Z}/m)\). We shall show that if the \(\mathsf{R}^i f_! \mathscr{F}'\) are
+locally constant, the conclusions of <a class="ref" href="#VII:1-9">1.9</a> hold for \(U=S\).
+Let us recall that if \(\mathscr{L}\) is a locally constant constructible sheaf, the
+\(\operatorname{Ext}^i(\mathscr{L},\mathscr{G})\) are computed fibre by fibre, and are constructible if \(\mathscr{G}\)
+is. Let us also recall that \(\mathbb{Z}/m\) is an injective \(\mathbb{Z}/m\)-module, and is the
+dualizing module, so that \(\mathscr{F}=\mathsf{R}\underline{\operatorname{Hom}}(\mathscr{F}',\mathbb{Z}/m)\). Poincaré
+duality</p>
+<div class="displaymath" id="disp-VII:2-1">
+\[
+\mathsf{R} f_\ast \mathsf{R}\underline{\operatorname{Hom}}(K,\mathsf{R} f^! L) = \mathsf{R}\underline{\operatorname{Hom}}(\mathsf{R} f_! K,L) \text{,}
+\]
+</div>
+<p>for \(K=\mathscr{F}'\), \(L=\mathbb{Z}/m\), \(\mathsf{R} f^! L = \mathbb{Z}/m[2n](n)\), thus yields</p>
+<div class="displaymath" id="disp-VII:2-2">
+\[
+\mathsf{R}^{2n-i} f_\ast \mathscr{F} = \operatorname{Hom}(\mathsf{R}^i f_! \mathscr{F}',\mathbb{Z}/m)(-n) \text{.}
+\]
+</div>
+<p>The sheaf on the right-hand side is locally constant, of formation compatible
+with every base change – whence the assertion.</p>
+<h3 id="VII:2-2">2.2 </h3>
+<p>Let us prove <a class="ref" href="#VII:1-9">1.9</a> under the additional hypotheses: \(X\) is smooth over
+\(S\), \(\mathscr{F}\) is locally constant and \(Y=S\).</p>
+<ol class="enumerate">
+<li><p>Decomposing \(X\) into connected components, we reduce to assuming
+    that it is purely of a relative dimension \(n\) over \(S\).</p></li>
+<li><p>Decomposing \(A\) into a product, we reduce to assuming that
+    \(\ell^m A=0\), with \(\ell\) a prime invertible on \(S\); we then filter \(\mathscr{F}\)
+    by the \(\ell^k \mathscr{F}\) in order to reduce, by the corresponding spectral
+    sequence, to the case where \(\ell\mathscr{F}=0\). We can then replace \(A\) by
+    \(A/\ell A\) and assume that \(\ell A=0\).</p></li>
+<li><p>Replacing \(S\) by a suitable \(U\), we may assume that there exists a
+    finite étale Galois covering \(X_1/X\), with Galois group \(G\), such
+    that the inverse image \(\mathscr{F}_1\) of \(\mathscr{F}\) on \(X_1\) is a constant sheaf,
+    of constant value \(F\). Denoting by \(f_1\) the projection of \(X_1\) onto
+    \(S\), we then have</p>
+<div class="displaymath" id="disp-VII:2-3">
+\[
+\mathsf{R}^i {f_1}_\ast \mathscr{F}_1 = (\mathsf{R}^i {f_1}_\ast \mathbb{Z}/\ell)\otimes_{\mathbb{Z}/\ell} F \text{.}
+\]
+</div>
+<p>We also have the Hochschild-Serre spectral sequence (or: the Leray spectral
+    sequence for the covering \(X_1/X\))</p>
+<div class="displaymath" id="disp-VII:2-4">
+\[
+\underline{\underline{\operatorname{H}}}^p(G,\mathsf{R}^q {f_1}_\ast \mathscr{F}_1) \Rightarrow \mathsf{R}^{p+q} f_\ast \mathscr{F} \text{.}
+\]
+</div>
+<p>By <a class="ref" href="#VII:2-1">2.1</a>, we may assume, up to shrinking \(U\), that
+    the \(\mathsf{R}^i {f_1}_\ast \mathbb{Z}/\ell\) are locally constant, of formation
+    compatible with every base change. The same property then holds
+    for the \(\mathsf{R}^i f_\ast \mathscr{F}\). Finally, if \(\overline{\eta}\) is a
+    geometric point localized at the generic point \(\eta\) of \(S\), the
+    \(\mathsf{R}^i f_\ast\mathscr{F}\) are almost all zero, since the
+    \((\mathsf{R}^i f_\ast \mathscr{F})_{\overline{\eta}} = \underline{\operatorname{H}}^i(X_{\overline{\eta}},\mathscr{F})\) are.</p></li>
+</ol>
+<h3 id="VII:2-3">2.3 </h3>
+<p>Let us prove by induction on \(n\) that</p>
+<div class="equation" id="VII:eq:2-3-1">
+\[
+\tag{*n}
+  \begin{array}{c}
+    \text{The conclusions of 1.9 are true when } \dim{X_\eta}\leqslant n \\
+    \text{and } f \text{ is an open embedding with dense image.}
+  \end{array}
+\]
+</div>
+<p>For \(n=0\), up to shrinking \(S\), we have \(X=Y\): \((\ast_0)\) is obvious.
+Suppose (\(\ast_{n-1})\), and let us prove (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>). In
+(\(\ast_{n-1}\)), we may replace “open embedding” by “embedding”
+as one sees by factoring into an open embedding and a closed embedding.</p>
+<div class="thm thm-plain lemma_" id="VII:2-4">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-4"></span>
+Up to shrinking \(S\), the conclusions of <a class="ref" href="#VII:1-9">1.9</a> hold
+above \(Y'\subset Y\), the complement \(Y_1\) of \(Y'\) being finite over \(S\).</p></div>
+</div>
+<p>The assertion is local on \(Y\), which we may assume affine: \(Y\subset \mathbb{A}_S^n\).
+The induction hypothesis (\(\ast_{n-1}\)) applies to</p>
+<div class="displaymath" id="disp-VII:2-5">
+\[
+\xymatrix{
+  X \ar[r]^-f \ar[dr] 
+    &amp; Y \ar[d]^-{\mathrm{pr}_i} \\
+  &amp; \mathbb{A}_S^1 
+}
+\]
+</div>
+<p>There thus exists, for each \(i\), a dense open \(U_i\) of \(\mathbb{A}_S^1\) such that the
+conclusions of <a class="ref" href="#VII:1-9">1.9</a> hold above \(\mathrm{pr}_i^{-1}(U_i)\); they hold
+above the union of the \(\mathrm{pr}_i^{-1}(U_i)\), and <a class="ref" href="#VII:2-4">2.4</a> follows.</p>
+<h3 id="VII:2-6">2.6 </h3>
+<p>Let us prove (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>) for \(X\) smooth over \(S\) and \(\mathscr{F}\) locally
+constant on \(X\). The problem being local on \(Y\), we may assume \(Y\)
+affine, then projective (replace \(Y\) by its closure in a projective
+space). Let \(i:Y_1\hookrightarrow Y\) and \(j:Y' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) be those guaranteed by
+<a class="ref" href="#VII:2-4">2.4</a>.</p>
+<div class="displaymath" id="disp-VII:2-6">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r] \ar[dr]_-a 
+    &amp; Y \ar[d]^-b 
+    &amp; Y_1 \ar[l]_-i \ar[dl]^-{b_1}\\
+  &amp; S 
+}
+\]
+</div>
+<p>up to shrinking \(S\), we know that \(j^\ast \mathsf{R} f_\ast \mathscr{F}\) is
+constructible, of formation compatible with every base change in \(S\); we
+also know that \(\mathsf{R} a_\ast \mathscr{F} = \mathsf{R} b_\ast \mathsf{R} f_\ast \mathscr{F}\) is constructible,
+of formation compatible with every base change.</p>
+<p>Let us apply \(\mathsf{R} b_\ast\) to the triangle defined by the exact sequence</p>
+<div class="equation" id="VII:eq:2-6-1">
+\[
+\tag{1}
+\xymatrix{
+  0 \ar[r] 
+    &amp; j_! j^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; i_! i^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; 0 : 
+}
+\]
+</div>
+<p>we obtain a triangle</p>
+<div class="equation" id="VII:eq:2-6-2">
+\[
+\tag{2}
+\xymatrix{
+  \ar[r] 
+    &amp; \mathsf{R} b_\ast j_! j^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} a_\ast \mathscr{F} \ar[r] 
+    &amp; (b_1)_\ast i^\ast \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; 
+}
+\]
+</div>
+<p>in which the first two terms are constructible, of formation
+compatible with every base change in \(S\) (for the first, by the
+finiteness theorem for the proper morphism \(b\)). The same therefore holds for
+the third. Since \(b_1\) is finite, we deduce that
+\(i^\ast \mathsf{R} f_\ast \mathscr{F}\) is constructible, of formation compatible with every
+base change in \(S\), and similarly for \(\mathsf{R} f_\ast \mathscr{F}\) by
+(<a class="ref" href="#VII:eq:2-6-1">1</a>).</p>
+<h3 id="VII:2-7">2.7 </h3>
+<p>Let us prove (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>) in general. We begin by reducing to the case
+where in \(X\) there exists a dense open \(V\) smooth over \(S\). For \(S\) the spectrum of a
+perfect field, it suffices to replace \(X\) by \(X_\text{red}\) (and \(Y\) by
+\(Y_\text{red}\)). In general, one must shrink \(S\), make a finite radicial and
+surjective base change \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\), and replace \(X\) and \(Y\) by
+\(X_\text{red}\) and \(Y_\text{red}\). The étale topology being insensitive to
+finite radicial surjective morphisms, this is harmless. Up to
+shrinking \(V\), we may assume \(\mathscr{F}\) locally constant on \(V\)</p>
+<div class="displaymath" id="disp-VII:2-7">
+\[
+\xymatrix{
+  V \ar@{^{(}-&gt;}[r]^i 
+    &amp; X \ar@{^{(}-&gt;}[r]^-f 
+    &amp; Y . 
+}
+\]
+</div>
+<p>Let us define \(\Delta\) by the triangle</p>
+<div class="equation" id="VII:eq:2-7-1">
+\[
+\tag{1}
+\xymatrix{
+  \ar[r] 
+    &amp; \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} j_\ast j^\ast \mathscr{F} \ar[r] 
+    &amp; \Delta \ar[r] 
+    &amp; . 
+}
+\]
+</div>
+<p>The cohomology sheaves of \(\Delta\) are supported in \(X\setminus V\),
+and \(\dim(X\setminus V)_\eta &lt; n\). The induction hypothesis thus allows one to
+assume that \(\mathsf{R} f_\ast \Delta\) is constructible. Let us apply \(\mathsf{R} f_\ast\) to the
+triangle (<a class="ref" href="#VII:eq:2-7-1">1</a>); we find a triangle</p>
+<div class="displaymath" id="disp-VII:2-8">
+\[
+\xymatrix{
+  \ar[r] 
+    &amp; \mathsf{R} f_\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R}(f j)_\ast j^\ast \mathscr{F} \ar[r] 
+    &amp; \mathsf{R} f_\ast \Delta \ar[r] 
+    &amp; 
+}
+\]
+</div>
+<p>in which two of the vertices are constructible, of formation compatible with
+every base change in \(S\). The third is therefore so as well.</p>
+<h3 id="VII:2-8">2.8 </h3>
+<p>Let us prove <a class="ref" href="#VII:1-9">1.9</a>. The problem is local on \(Y\), which we may assume
+affine. Taking an affine covering of \(X\) and invoking the Leray spectral
+sequence, we reduce to having \(X\) affine as well. All this in order to
+ensure that we can factor \(f\) as an open embedding followed by a
+proper morphism: \(f=g j\), whence \(\mathsf{R} f_\ast = \mathsf{R} g_\ast \mathsf{R} j_\ast\). The
+open embedding is amenable to an (<a class="ref" href="#VII:eq:2-3-1">\(\ast _n\)</a>), the proper morphism
+to the finiteness theorem.</p>
+<p>The following corollaries are proved as in section 1.</p>
+<div class="thm thm-plain corollary_" id="VII:2-9">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.9</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-9"></span>
+Under the hypotheses of the theorem, for \(K\) in \(\mathsf{D}_c^b(X,A)\) or
+\(\mathsf{D}_c^b(Y,A)\) respectively, there exists a non-empty open \(U\) of \(S\)
+above which \(\mathsf{R} f_\ast K\), \(\mathsf{R} f_! K\), \(f^\ast K\), \(\mathsf{R} f^! K\) lie
+in \(\mathsf{D}_c^b(Y,A)\) or \(\mathsf{D}_c^b(X,A)\), and of formation compatible with every
+base change \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\subset S\).</p></div>
+</div>
+<div class="thm thm-plain corollary_" id="VII:2-10">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.10</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-10"></span>
+Let \(X\) be as in the theorem, and suppose \(A\) commutative. Then, if
+\(\mathscr{F}\) and \(\mathscr{G}\) are constructible sheaves of \(A\)-modules on \(X\),
+above a dense open \(U\) of \(S\), the \(\operatorname{Ext}_A^i(\mathscr{F},\mathscr{G})\) are again
+constructible, of formation compatible with every base change
+\(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} U\subset S\).</p></div>
+</div>
+<h3 id="VII:2-11">2.11 </h3>
+<p>If \(x\) is a geometric point of a scheme \(X\), we shall denote by \(X_x\)
+the strict henselization of \(X\) at \(x\). For \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) and \(t\) a point
+geometric of \(S\), we shall denote by \(X_t\) the geometric fibre of \(X\) at
+\(t\). Finally, for \(x\) a geometric point of \(X\), and \(t\) a geometric
+point of \(S_{f(x)}\), \((X_x)_t\) is the fibre at \(t\) of
+\(X_x \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S_{f(x)}\).</p>
+<div class="thm thm-plain definition_" id="VII:2-12">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.12</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-12"></span>
+Let \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) and \(K\in \operatorname{Ob}\mathsf{D}^+(X,A)\). One says that \(f\) is <em>locally
+acyclic at \(x\), rel. \(K\)</em>, if for every geometric point \(t\) of
+\(S_{f(x)}\) one has \(K_x=\mathsf{R}\Gamma(X_x,K)\xrightarrow{\sim} \mathsf{R}\Gamma(X_{x,t},K)\). One says that \(f\)
+is <em>locally acyclic, rel. \(K\)</em>, if this is true for every \(x\), and
+<em>universally locally acyclic, rel. \(K\)</em>, if it remains true
+after every base change \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\).</p></div>
+</div>
+<div class="thm thm-plain theorem_" id="VII:2-13">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">2.13</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-13"></span>
+Let \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) be a morphism of finite type and \(\mathscr{F}\) constructible on \(X\). There
+exists a dense open \(U\) of \(S\) above which \(f\) is universally
+locally acyclic, rel. \(\mathscr{F}\).</p></div>
+</div>
+<p>We shall admit the following result, proved in the appendix.</p>
+<div class="thm thm-plain lemma_" id="VII:2-14">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.14</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-14"></span>
+Let \(X\xrightarrow f S_1 \xrightarrow g S_2\). If \(g\) is smooth, and \(f\)
+universally locally acyclic rel. \(K\), then \(g f\) is so too.</p></div>
+</div>
+<p>We reduce to assuming \(S\) integral, with generic point \(\eta\), and
+we proceed by induction on \(\dim{X_\eta}\). We begin by deducing from the
+induction hypothesis that</p>
+<div class="equation" id="VII:eq:2-14-1">
+\[
+\tag{A}
+  \begin{array}{c}
+    \text{Up to shrinking } S \text{, there exists } T\subset X \text{, finite over } S \text{, such that } f \\
+    \text{is universally locally acyclic outside } T \text{.} 
+  \end{array}
+\]
+</div>
+<p>This question being local, we localize on \(X\) and factor \(f\) as
+\(X\xrightarrow u \mathbb{A}_S^1 \xrightarrow S\). The induction hypothesis
+applies to \(u\) and we conclude by <a class="ref" href="#VII:2-14">2.14</a> and the usual arguments.</p>
+<p>To prove the theorem, we may assume \(X\) proper, since the
+problem is local. We shrink \(S\) so that the \(\mathsf{R}^i f_\ast \mathscr{F}\)
+are locally constant and that (<a class="ref" href="#VII:eq:2-14-1">A</a>) is applicable, and we
+use the following lemma.</p>
+<div class="thm thm-plain lemma_" id="VII:2-15">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">2.15</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-15"></span>
+Let \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) be proper, and \(\mathscr{F}\) constructible. Suppose that the
+\(\mathsf{R}^i f_\ast \mathscr{F}\) are locally constant and that, outside \(T\subset X\)
+finite over \(S\), \(f\) is locally acyclic rel. \(\mathscr{F}\). Then \(f\) is
+locally acyclic rel. \(\mathscr{F}\).</p></div>
+</div>
+<p>Let \(s\) be a geometric point of \(S\), \(S_s\) the strict localization of \(S\)
+at \(s\) and \(t\) a geometric point of \(S_s\). Let \(X_{(s)}\) be the inverse
+image of \(X\) over \(S_s\), \(\overline{j}:X_t \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{(s)}\) and
+\(i:X_s \hookrightarrow X_{(s)}\). Denoting again by \(\mathscr{F}\) the inverse image of
+\(\mathscr{F}\) over \(X_{(s)}\) or \(X_t\), we must prove that
+\(i^\ast \mathscr{F} \xrightarrow{\sim} i^\ast \mathsf{R} \overline{j}_\ast \mathscr{F}\). Let \(\Delta\) be the mapping cylinder
+of this map. Its cohomology sheaves are supported in \(T_s\).
+To prove that \(\Delta=0\), it therefore suffices to prove that
+\(\mathsf{R}\Gamma(X_s,\Delta)=0\). This is the mapping cylinder of
+\((\mathsf{R} f_\ast \mathscr{F})_s = \mathsf{R}\Gamma(X_s,\mathscr{F}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma(X_s,i^\ast \mathsf{R}\overline{j}_\ast \mathscr{F}) = \mathsf{R}\Gamma(X_{(s)},\mathsf{R}\overline{j}_\ast \mathscr{F}) = \mathsf{R}\Gamma(X_t,\mathscr{F}) = (\mathsf{R} f_\ast \mathscr{F})_t\).
+This specialization morphism is by hypothesis an isomorphism, and
+\(\Delta=0\).</p>
+<div class="thm thm-plain corollary_" id="VII:2-16">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2.16</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VII:2-16"></span>
+For \(S\) the spectrum of a field, every \(S\)-scheme \(X\) is universally
+locally acyclic, rel. \(K\), whatever \(K\in\operatorname{Ob}\mathsf{D}^+(X,A)\) may be.</p></div>
+</div>
+<p>This follows from <a class="ref" href="#VII:2-13">2.13</a> by passage to the limit (possible, since the \(U\) of
+<a class="ref" href="#VII:2-13">2.13</a> is always equal to \(S\).</p>
+<nav class="pager"><span><a href="VII_1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VII_3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VII:2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

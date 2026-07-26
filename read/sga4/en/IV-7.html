@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 7. Examples of fibre functors and points of topoi — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 7. Examples of fibre functors and points of topoi. Let x be a point of X. Regard the punctual set \{x\} as a topological space, and consider the inclusion i_x : \{x\} \to X . By…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/IV-7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 7. Examples of fibre functors and points of topoi — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé IV, 7. Examples of fibre functors and points of topoi. Let x be a point of X. Regard the punctual set \{x\} as a topological space, and consider the inclusion i_x : \{x\} \to X . By…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/IV-7.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 7. Examples of fibre functors and points of topoi — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/IV-7.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/IV-7.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.7">7. Examples of fibre functors and points of topoi</h2>
+<h3 id="IV.7.1">7.1. The case of Top(X) for a topological space X</h3>
+<p>Let \(x\) be a point of \(X\). Regard the punctual set \(\{x\}\) as a topological space, and
+consider the inclusion
+\[
+i_x : \{x\} \to X .
+\]
+By virtue of 4.1.1 it defines a morphism of topoi (defined up to unique isomorphism)
+\[
+(7.1.1) \qquad \mathrm{Top}(i_x) : \mathrm{Top}(\{x\}) \to \mathrm{Top}(X) .
+\]
+On the other hand, we can identify \(P\) with \(\mathrm{Top}(\{x\})\) (2.2), and we thus find a point \(p_x\) of \(\mathrm{Top}(X)\):
+\[
+(7.1.2) \qquad p_x : P \to \mathrm{Top}(X) ,
+\]
+defined by \(x\) up to unique isomorphism. The associated fibre functor is given by the well-known
+formula [TF], which moreover follows immediately from I 5.1:
+\[
+(7.1.3) \qquad p_x^*(F) = F_x = F_{p_x} = \varinjlim_{U \ni x} F(U) ,
+\]
+the limit being taken over the open neighbourhoods \(U\) of \(x\) in \(X\).</p>
+<p>Since we know that \(\mathrm{Top}(X)\) is isomorphic to \(\mathrm{Top}(X_{\mathrm{sob}})\) (4.2.1), we see more generally that
+every point of \(X_{\mathrm{sob}}\), i.e. every irreducible closed subset \(Z\) of \(X\), defines a point of \(\mathrm{Top}(X)\), or equivalently
+a fibre functor on \(\mathrm{Top}(X)\), which we shall still denote \(F \mapsto F_Z\). Returning to its definition by formula
+(7.1.3) on \(X_{\mathrm{sob}}\), we find
+\[
+(7.1.4) \qquad F_Z = \varinjlim_{U \cap Z \neq \varnothing} F(U) ,
+\]
+
+the inductive limit being taken over the open sets \(U\) of \(X\) that meet \(Z\).</p>
+<h4 id="IV.7.1.5">7.1.5.</h4>
+<p>It is well known that the fibre functors \(F \mapsto F_x\) (\(x \in X\)) already form a conservative
+family. This is particularly evident from the interpretation of sheaves on \(X\) in terms of étale spaces,
+the fibre of \(F\) at \(x\) then being none other than its fibre in the sense of fibre bundles over \(X\). Note that
+the index set of the conservative family of fibre functors in question is \(X\), hence \(\mathcal{U}\)-small.</p>
+<h4 id="IV.7.1.6">7.1.6.</h4>
+<p>By virtue of 4.2.3, the category \(\underline{\mathrm{Point}}(\mathrm{Top}(X))\) is equivalent to the category associated with
+the set \(X_{\mathrm{sob}}\) ordered by the specialization relation. In other words: every fibre functor on
+\(\mathrm{Top}(X)\) is isomorphic to a fibre functor \(F \mapsto F_Z\), where \(Z\) is a uniquely determined element of
+\(X_{\mathrm{sob}}\), i.e. a uniquely determined irreducible closed subset of \(X\); moreover, if \(Z,Z' \in X_{\mathrm{sob}}\),
+then the set \(\mathrm{Hom}(F_Z,F_{Z'})\) is empty or reduced to a single point, the latter case occurring if and
+only if \(Z\) is a specialization of \(Z'\) in \(X_{\mathrm{sob}}\), i.e. if and only if \(Z \subset Z'\) as a subset of
+\(X\). When \(X\) itself is sober, one may in these statements replace \(X_{\mathrm{sob}}\) by \(X\) itself.</p>
+<p>Note that the group of automorphisms of a fibre functor of \(\mathrm{Top}(X)\) (opposite to the group
+of automorphisms of the corresponding point of \(\mathrm{Top}(X)\)) is always reduced to the trivial group (more
+generally, 4.2.3 tells us the same thing for the group of automorphisms of any morphism of
+topoi associated with topological spaces). This is a phenomenon very special to the particular case under
+consideration: see example 7.2, as well as VIII 7. In the case of topoi associated with "moduli
+problems" (cf. for example [10]), the automorphism groups of the fibre functors moreover have a
+remarkable interpretation, as the automorphism groups of the algebraic structures (over algebraically
+closed fields) that one proposes to classify.</p>
+<h4 id="IV.7.1.7">7.1.7.</h4>
+<p>We have just seen how one can reconstruct a sober space \(X\) (or the sober space \(X_{\mathrm{sob}}\)
+associated with an arbitrary topological space), at least as a set ordered by the specialization
+relation, by means of the topos \(\mathrm{Top}(X)\) (which it even suffices to know up to equivalence), as
+the set of isomorphism classes of "points" of \(\mathrm{Top}(X)\). According to what was said in 2.1, one
+also reconstructs the topology of \(X\), i.e. the family of its open sets, as follows: for every
+subobject \(U\) of the final object \(e_E\) of \(E\), let \(\mathrm{Pt}(U)\) be the set of \(x \in X\) such that \(U_x \neq \varnothing\) (which
+can moreover be identified, by virtue of (6.7.2), with the set of isomorphism classes of points of the induced topos
+\(E_{/U}\)). Then \(U \mapsto \mathrm{Pt}(U)\) is an isomorphism of ordered sets from the set of subobjects of \(e_E\)
+onto the set of open sets of \(X\).</p>
+<h4 id="IV.7.1.8">7.1.8.</h4>
+<p>The determination 7.1.6 of the category of points of the topos \(\mathrm{Top}(X)\) defined by a topological
+space \(X\) leads us to adopt the following terminology for points \(p,p'\) of an arbitrary topos \(E\): we
+say that \(p\) is a <u>specialization</u> of \(p'\), or that \(p'\) is a <u>generization</u> of \(p\), when there exists a morphism
+from \(p'\) to \(p\) (in the sense of the category \(\underline{\mathrm{Point}}(E)\) of 6.1). These relations are again transitive, but
+one easily finds, thanks to 6.8.6, examples where \(p\) and \(p'\) are each a specialization of the other, without \(p\)
+and \(p'\) being isomorphic (nor, a fortiori, equal). The category of generizations of a point \(p\) of the topos \(E\), by
+which we mean the category \(\underline{\mathrm{Point}}(E)_{/p}\), plays, in certain respects, a role analogous to that of passing to the
+localization of a scheme at a point. This role will be made precise in Chap. VI, with the construction of the localized topos of
+\(E\) at the point \(p\), whose category of points is canonically equivalent to the category of generizations
+of \(p\).</p>
+<div class="thm thm-remark exercise" id="IV.7.1.9">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.1.9</span></div>
+  <div class="thm-body">
+  <p>Let \(E\) be a \(\mathcal{U}\)-topos. Prove that \(E\) is equivalent to a topos of the form \(\mathrm{Top}(X)\), where \(X\)
+is a topological space \(\in \mathcal{U}\), if and only if it satisfies the following two conditions:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>The family of subobjects of the final object \(e_E\) is generating for the topos \(E\).</p></li>
+  <li><span class="item-label">b)</span> <p>\(E\) has enough points (6.5). (This condition is not superfluous:
+cf. 7.4.)</p></li>
+  </ol>
+  <p>Compare with 7.8 c).</p>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.1.10">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.1.10</span></div>
+  <div class="thm-body">
+  <p>Let \(X\) be a topological space equipped with a group of operators \(G\) (\(X,G \in \mathcal{U}\)) and let
+\(E = \mathrm{Top}(X,G)\) (2.3).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Show that for every object \((X',G)\) of \(E\), the induced topos \(E_{/(X',G)}\) is
+canonically equivalent to the topos \(\mathrm{Top}(X',G)\) (compare 5.7).</p></li>
+  <li><span class="item-label">b)</span> <p>When \(G\) acts properly and freely on \(X'\) (Bourbaki, Top. Gén.
+Chap. III § 4), show that the morphism of spaces with operators \((X',G) \to (X'/G,e)\) induces (4.1.2) an
+equivalence of topoi
+\[
+\mathrm{Top}(X',G) \to \mathrm{Top}(X'/G) .
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>Deduce from b) that there exists an object \(Z\) of \(E\) such that the induced topos \(E_{/Z}\) is
+equivalent to \(\mathrm{Top}(X)\), the localization functor \(E \to E_{/Z}\) being isomorphic to the functor "forgetting the
+operations of \(G\)". (Model the argument on 5.8.3.)</p></li>
+  <li><span class="item-label">d)</span> <p>Deduce from c) that every fibre functor on \(E\) is induced, via the functor "forgetting
+the operations of \(G\)", by a fibre functor on \(\mathrm{Top}(X)\), hence definable by a point of \(X_{\mathrm{sob}}\).</p></li>
+  <li><span class="item-label">e)</span> <p>Determine the structure of the category \(\underline{\mathrm{Point}}(E)\) (up to equivalence) in terms
+of the space with operators \((X_{\mathrm{sob}},G)\). Deduce in particular that two points of \(X_{\mathrm{sob}}\) define
+isomorphic fibre functors on \(E\) if and only if they are conjugate under the action of \(G\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.1.11">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.1.11</span></div>
+  <div class="thm-body"><p>Let \(X \in \mathcal{U}\) be a topological space. Prove that the \(\mathcal{V}\)-topos \(\mathrm{TOP}(X)\) (2.5) has
+enough points. More precisely, for every object \(X'\) of \(\mathrm{TOP}(X)\), and every \(x' \in X'\), define a
+fibre functor \(F \mapsto F_{X',x'}\) on \(\mathrm{TOP}(X)\), depending only on the "germ" of space \((X',x')\) above
+\(X\), and prove that this family of fibre functors is conservative (and indexed by a \(\mathcal{V}\)-small
+index set). Show, using a suitable filtered projective system \((X'_i,x'_i)_{i \in I}\), with \(I\) not
+\(\mathcal{U}\)-small, that one does not obtain in this way all the fibre functors of the \(\mathcal{V}\)-topos \(\mathrm{TOP}(X)\). Show that
+the set of isomorphism classes of such fibre functors is not of cardinal \(\in \mathcal{V}\).</p></div>
+</div>
+<h3 id="IV.7.2">7.2. Points of a classifying topos \(B_G\)</h3>
+<p>Let \(E\) be a \(\mathcal{U}\)-topos, \(G\) a Group of \(E\), whence a classifying topos \(B_G\) (2.4). If \(e\) is the
+punctual Group, the morphisms \(e \to G \to e\) define (4.5) morphisms of topoi (taking into account that
+\(B_e \approx E\))
+\[
+(7.2.1) \qquad E \to B_G \to E ,
+\]
+whose composite is isomorphic to \(\mathrm{id}_E\), whence, passing to the categories of points, functors
+\[
+(7.2.2) \qquad \underline{\mathrm{Point}}(E) \to \underline{\mathrm{Point}}(B_G) \to \underline{\mathrm{Point}}(E) ,
+\]
+whose composite is isomorphic to the identity. Let us use the fact that the first morphism of topoi (7.2.1)
+is identified with a localization morphism relative to the object \(E_G = G\) of \(B_G\) (5.8), from which it follows,
+by virtue of 6.7.2, that the first functor of (7.2.2) is identified with the natural "inclusion" functor
+\[
+(7.2.3) \qquad \underline{\mathrm{Point}}(B_G)_{/\widehat{E}_G} \to \underline{\mathrm{Point}}(B_G) ,
+\]
+where \(\widehat{E}_G\) denotes the presheaf \(p' \mapsto (E_G)_{p'}\) on \(\underline{\mathrm{Point}}(B_G)\). Since \(E_G\) obviously covers the
+final object of \(B_G\), its fibres \((E_G)_p\) are nonempty, from which it follows that (7.2.3) is essentially surjective, which
+means that <u>every fibre functor on \(B_G\) is induced</u> (up to isomorphism) <u>by a fibre functor of \(E\),
+via the functor "forgetting the operations of \(G\)"</u> \(B_G \to E\). We conclude, in particular, that <u>if \(E\) has
+enough points</u> (resp. <u>a small conservative family of points</u>) so does \(B_G\).</p>
+<div class="thm thm-remark remark" id="IV.7.2.4">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">7.2.4</span></div>
+  <div class="thm-body"><p>One can go further and determine (up to equivalence) the structure of the
+category \(C' = \underline{\mathrm{Point}}(B_G)\) in terms of the category \(C = \underline{\mathrm{Point}}(E)\) and the presheaf in groups
+\[
+\widehat{G} : p \mapsto G_p : C^\circ \to (\mathrm{Groupes})
+\]
+on it. Let us indeed define a new category \(C_1\), having the same objects as \(C\), and such that for
+two objects \(p,q\) of \(C\), we have
+\[
+\mathrm{Hom}_{C_1}(p,q) = \mathrm{Hom}_C(p,q) \times \widehat{G}(p) ,
+\]
+the composition of arrows in \(C_1\) being induced by that of \(C\), and by the group law of the presheaf
+\(\widehat{G}\). Giving a functor \(\varphi_1 : C_1 \to D\) into an arbitrary category \(D\) is then equivalent to
+giving a functor \(\varphi : C \to D\), equipped with an action of the presheaf \(\widehat{G}\) on it (i.e. the datum,
+for every \(p \in \operatorname{ob} C\), of an action of \(\widehat{G}(p)\) on \(\varphi(p)\), satisfying an obvious functoriality
+condition for variable \(p\)). Using this observation, we define a canonical functor
+\[
+(7.2.4.1) \qquad \varphi_1 : C_1 \to C' ,
+\]
+corresponding to the functor \(\varphi : C \to C'\) of (7.2.2), associating to every point \(p\) of \(E\) the point \(\varphi(p)\) induced on
+\(B_G\), with the natural actions of \(\widehat{G}(p) = G_p\) on it, arising from the actions of \(G_p\) on the
+\(X_p\) as \(X\) ranges over \(B_G\). We leave it to the reader to prove that (7.2.4.1) is an equivalence of
+categories, using the structure (7.2.3) of the first functor of (7.2.2), and noting that the natural
+inclusion functor \(C \to C_1\) admits an analogous structure, relative to the inverse image \(P_1\) of the
+presheaf \(P' = \widehat{E}_G\) on \(C'\).</p></div>
+</div>
+<h4 id="IV.7.2.5">7.2.5.</h4>
+<p>We conclude, in particular, that <u>the isomorphism classes of points of \(B_G\) correspond
+exactly to the isomorphism classes of points of \(E\)</u>: every point of the classifying topos \(B_G\) is induced, <u>up to
+non-unique isomorphism, by a point of \(E\)</u>. In particular, when \(E\) is the punctual topos \(P\), so
+that \(G\) is an ordinary group, then the category \(\underline{\mathrm{Point}}(B_G)\) is a connected groupoid with fundamental
+group \(G\): every fibre functor on \(B_G\) is isomorphic (in a non-canonical way) <u>to the functor \(\omega\) "forgetting
+the operations of \(G\)"</u>, and the monoid of endomorphisms of this last functor is the group \(G\) (so every
+endomorphism of \(\omega\) is an automorphism).</p>
+<div class="thm thm-remark exercise" id="IV.7.2.6">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.2.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \((\mathrm{Tors})\) be the category of pairs \((\Gamma,P) \in \mathcal{U}\), with \(\Gamma\) a group and \(P\)
+a right torsor under \(\Gamma\). The functor \((\Gamma,P) \mapsto \Gamma\)
+\[
+(7.2.6.1) \qquad (\mathrm{Tors}) \to (\mathrm{Groupes})
+\]
+is a cofibring functor. With the notation of 7.2.4, consider the functor
+\[
+\widehat{G} : C^\circ \to (\mathrm{Groupes}) ,
+\]
+and let \(D'\) be the cofibred category over \(C^\circ\) inverse image of the cofibred category (7.2.6.1), \(D\) the
+corresponding fibred category over \(C\), having the same fibre categories as \(D'\), so that for \(p \in \operatorname{ob} C\), one has
+\[
+D_p = \text{category of } G_p\text{-torsors on the right} .
+\]
+Construct canonical functors
+\[
+(7.2.6.2) \qquad D \to C' = \underline{\mathrm{Point}}(B_G) , \qquad C' \to D ,
+\]
+quasi-inverse to each other. In particular, conclude that the category of points of \(B_G\) over a given
+point \(p\) of \(E\) is canonically equivalent to the category of right torsors under the group
+\(G_p\).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(\underline{G} = (G_i)_{i \in I}\) be a strict projective system of Groups of the \(\mathcal{U}\)-topos \(E\)
+(\(I \in \mathcal{U}\) a filtering preordered set), whence a classifying topos \(B_{\underline{G}}\), by mimicking the definition of
+2.7.1. Determine the category of points of \(B_{\underline{G}}\), by mimicking a). (NB. One replaces the categories
+\((\mathrm{Tors})\) and \((\mathrm{Groupes})\) by the categories of projective systems indexed by \(I\) of these categories.)
+Conclude that if \(I\) admits a countable cofinal subset, then every fibre functor on \(B_{\underline{G}}\) is isomorphic
+to a functor induced by a fibre functor of \(E\) (via the functor "forgetting the operations of \(G\)"), the latter
+being determined up to non-unique isomorphism.</p></li>
+  <li><span class="item-label">c)</span> <p>Taking for \(E\) the punctual topos, so that \(\underline{G}\) is an ordinary pro-group,
+show that the conclusion of b) is also valid if \(I\) is arbitrary, but on the other hand \(\underline{G}\) is profinite
+(i.e. the \(G_i\) are finite): every fibre functor is isomorphic to the functor "forgetting the operations of \(G\)".</p></li>
+  <li><span class="item-label">d)</span> <p>Still taking the case where \(E\) is the punctual topos, give an example of a
+fibre functor on \(B_{\underline{G}}\), for a suitable projective system \(\underline{G} = (G_i)_{i \in I}\), that is not isomorphic to the
+functor "forgetting the operations of \(G\)".</p></li>
+  <li><span class="item-label">e)</span> <p>Consider \(\underline{G} = (G_i)\) as a Group of the topos \(\widehat{I}\), and let \(T\) be a gerbe on
+\(I\) with band \(\underline{G}\) [3]. Show how one can "twist" the classifying topos \(B_{\underline{G}}\) by means of the gerbe \(T\), to
+obtain a topos \(B_{\underline{G}}^T\), inductive limit of subcategories \(B^T(i)\) equivalent (non-canonically) to the
+classifying topoi \(B_{G_i}\). Show that the topos \(B_{\underline{G}}^T\) admits a fibre functor if and only if the gerbe \(T\)
+is "neutral", by establishing
+
+an equivalence of categories between the category of fibre functors of \(B_{\underline{G}}^T\) and the category of sections
+of \(T\) over \(I\). Conclude, if the \(G_i\) are commutative, so that the classification of gerbes on \(I\) with band
+\(\underline{G}\) is given by \(\varprojlim_I^{(2)} G_i = H^2(I,\underline{G})\) (loc. cit.), an example of a topos (not "empty" (2.2)) of the
+form \(B_{\underline{G}}^T\) that has no points. (Take an example where \(\varprojlim_I^{(2)} G_i \neq 0\).)</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="IV.7.3">7.3. Points of the topoi \(\widehat{C}\); examples of \(\mathcal{U}\)-topoi \(\widehat{C}\) whose category of points is not equivalent to a small category</h3>
+<p>Let \(E\) be a \(\mathcal{U}\)-topos, \((\varphi_i)_{i \in I}\) a filtering family of fibre functors on \(E\). It follows
+from the exactness properties of the functors \(\varinjlim\) (I and ) that the functor \(\varphi = \varinjlim \varphi_i\) is also a
+fibre functor: <u>every filtering inductive limit of fibre functors is a fibre functor</u>. Consequently, the
+category \(\underline{\mathrm{Fib}}(E)\) admits filtering \(\mathcal{U}\)-inductive limits (and the inclusion functor
+\(\underline{\mathrm{Fib}}(E) \to \underline{\mathrm{Hom}}(E,(\mathcal{U}\text{-Ens}))\) commutes with them); in other words, the category \(\underline{\mathrm{Point}}(E)\) admits
+\(\mathcal{U}\)-filtering projective limits. This fact was already used in exercise 7.1.10 to give an example of
+"large" categories of fibre functors.</p>
+<p>One can construct notably simpler examples, with topoi of the form \(E = \widehat{C}\),
+\(C \in \mathcal{U}\), using (6.8.6.1). This immediately gives us examples where \(\underline{\mathrm{Fib}}(C)\) is not equivalent to
+a category \(\in \mathcal{U}\), i.e. where the cardinal of the set of isomorphism classes of objects of this
+\(\mathcal{U}\)-category is not \(\in \mathcal{U}\). This means that the category \(\mathrm{Pro}\text{-}(C)\) is not equivalent to a
+category \(\in \mathcal{U}\). It suffices for example to take for \(D = C^\circ\) the category of finite sets of the
+form \([0,n]\), where \(n \ge 0\) is an integer, in which case \(\mathrm{Ind}(D) \approx \mathrm{Pro}(C)^\circ\) is equivalent to the category
+of nonempty sets. The topos \(E\) is in this case the well-known category of <u>cosimplicial
+sets</u>. One could also take for \(C\) the category of nonempty finite sets; one finds that
+the category of points on the topos \(\widehat{C}\) of simplicial sets is equivalent to the category of
+profinite sets, or again to the category of totally disconnected compact spaces.</p>
+<h3 id="IV.7.4">7.4. Nonempty topoi without points</h3>
+<p>The following example is due to P. Deligne. (For another example, cf. 7.2.6 d).) One takes a
+compact space \(K\) equipped with a measure \(\mu\), and the ordered set \(U\) of measurable subsets of \(K\) up to a set
+of measure zero. One makes \(U\) into a category \(\underline{U}\) such that \(\operatorname{ob} \underline{U} = U\), the morphisms of \(\underline{U}\) being the
+"inclusion morphisms" between elements of \(U\). One makes \(\underline{U}\) into a site by taking the pretopology for
+which \(\mathrm{Cov}(E)\) (for \(E \in U\)) consists of the <u>countable</u> families of elements \(E_i\) of \(E\) bounded above by \(E\),
+such that \(E\) is the union of the \(E_i\) up to a set of measure zero. One deduces from this a Topos
+\(\mathrm{Top}(\mu) = \underline{U}^{\sim}\), admitting the set of subobjects of the final object as generating family (which
+topos seems to have escaped the attention of probabilists). This topos is an "empty topos" (2.2) if and
+only if \(\mu = 0\). On the other hand, the category of points of this topos is equivalent to the discrete category
+defined by the set of points \(x \in K\) such that \(\mu(\{x\}) \neq 0\) (proof left to the reader). It is therefore
+empty if \(K\) admits no such points, for example if \(K\) is the unit segment of the line, with the measure
+induced by Lebesgue measure.</p>
+<div class="thm thm-remark exercise" id="IV.7.5">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.5</span> (Karoubian categories and morphisms of topoi)<sup class="footnote-ref"><a id="IV-fn16ref" href="#IV-fn16">(∗)</a></sup></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(C\) be a category, \(X\) an object of \(C\), \(p\) an endomorphism of \(X\). One says
+that \(p\) is a <u>projector</u> if \(p^2 = p\). Prove that if \(p\) is a projector, for \(\mathrm{Ker}(\mathrm{id}_X,p)\) to be
+representable it is necessary and sufficient that \(\mathrm{Coker}(\mathrm{id}_X,p)\) be so, and that the two objects of \(C\) thus obtained are
+canonically isomorphic. One then says that the projector \(p\) <u>admits an image</u>, and
+\(\mathrm{Ker}(\mathrm{id}_X,p) \approx \mathrm{Coker}(\mathrm{id}_X,p)\) is called the <u>image of the projector</u> \(p\); one identifies it according to the context with
+a subobject or a quotient object of \(C\). An object isomorphic to some \(\mathrm{Im}\, p\), for a suitable projector
+\(p\) in \(X\), is called a <u>direct factor of the object</u> \(X\) <u>of</u> \(C\). One says that \(C\) is a <u>category with direct
+factors</u>, or a <u>Karoubian category</u>, if every projector in an object of \(C\) admits an image. If
+\(F : C \to C'\) is a functor that commutes with kernels or with cokernels, then \(F\) transforms a projector
+admitting an image into a projector admitting an image.</p></li>
+  <li><span class="item-label">b)</span> <p>Show that for every category \(C\), one can find a functor
+\(\varphi : C \to \mathrm{kar}(C)\) from \(C\) into a Karoubian category (determined up to equivalence), such that for every
+Karoubian category \(C'\), the functor
+\[
+f \mapsto f \circ \varphi : \underline{\mathrm{Hom}}(\mathrm{kar}(C),C') \to \underline{\mathrm{Hom}}(C,C')
+\]
+is an equivalence of categories; one calls \(C'\) the <u>Karoubi envelope</u> of the category \(C\). (Hint:
+take for \(\operatorname{ob} \mathrm{kar}(C)\) the set of pairs \((X,p)\), with \(X \in \operatorname{ob} C\) and \(p\) a projector in \(X\), and for
+\(\mathrm{Hom}((X,p),(Y,q))\) the subset of \(\mathrm{Hom}(X,Y)\) consisting of the \(f : X \to Y\) such that \(f = qfp\).) Show that \(\varphi\) is
+fully faithful.</p></li>
+  <li><span class="item-label">c)</span> <p>Let \(F : E \to E'\) be a functor from one category into another. Show that if \(F\)
+commutes with a certain type of inductive or projective limits, the same holds for every direct factor of
+\(F\). In particular, if \(E\) and \(E'\) are \(\mathcal{U}\)-topoi and if \(F\) is an inverse image functor for a morphism
+of topoi \(E' \to E\), then the same holds for every direct factor of \(F\); consequently, the category
+\(\underline{\mathrm{Homtop}}(E',E)\) is Karoubian, and in particular the category \(\underline{\mathrm{Point}}(E)\) is Karoubian.</p></li>
+  <li><span class="item-label">d)</span> <p>Show that for every \(\mathcal{U}\)-category \(C\), the category \(\mathrm{Ind}(C)\) is
+Karoubian (where \(\mathrm{Ind}(C)\) is formed with the inductive systems of \(C\) indexed by a filtering preordered
+set \(I \in \mathcal{U}\)). (If \(C \in \mathcal{U}\), use for example the fact (7.3) that \(\mathrm{Ind}(C)\) is equivalent to the category
+\(\underline{\mathrm{Fib}}(\widehat{C^\circ}) = \underline{\mathrm{Point}}(\widehat{C^\circ})^\circ\).) Conclude another construction of \(\mathrm{kar}(C)\) as the full subcategory
+of \(\mathrm{Ind}(C)\) consisting of the images in \(\mathrm{Ind}(C)\) of the projectors of objects \(X\) of \(C\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.6">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.6</span> (Essential morphisms of topoi, essential points)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(f : E \to F\) be a morphism of topoi. Show that the following conditions
+are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>\(f_!\) exists, i.e. \(f^*\) admits a left adjoint.</p></li>
+  <li><span class="item-label">ii)</span> <p>\(f^*\) commutes with \(\mathcal{U}\)-projective limits.</p></li>
+  <li><span class="item-label">ii')</span> <p>\(f^*\) commutes with \(\mathcal{U}\)-products.</p></li>
+  </ol>
+  <p>One then says that \(f\) is an <u>essential morphism</u> from the topos \(E\) into the topos \(F\). Show that if \(f\)
+satisfies these conditions, the same holds for every direct factor of \(f\). (Use 1.8 and 7.5 c).)</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(E\) be a topos. One calls an <u>essential point</u> of the topos \(E\) any point \(p : P \to E\)
+of \(E\) such that \(p_!\) exists. Show that if \(E = \mathrm{Top}(X)\), \(X\) a topological space, and if \(p\) is the point of \(E\) defined
+by an \(x \in X\), then \(p\) is essential if and only if \(x\) admits a smallest open neighbourhood \(U\) (which
+means, if the points of \(X\) are closed, that \(x\) is an <u>isolated point</u> of \(X\)). For a morphism of topoi
+\(f : E \to F\) to be essential (a)), it is necessary that \(f\) transform essential points into essential points, and this
+condition is also sufficient when \(E\) admits sufficiently many essential points (i.e. if the family of
+these points is conservative) (cf. d)).</p></li>
+  <li><span class="item-label">c)</span> <p>For a point \(p\) of the topos \(E\) to be essential, it is necessary and sufficient that the fibre
+functor associated with it be representable by an object \(X\) of \(E\). For the covariant functor \(\varphi : E \to (\mathrm{Ens})\)
+represented by a given object \(X\) of \(E\) to be a fibre functor (i.e. to define a point, necessarily
+essential, of \(E\)), it is necessary and sufficient that \(X\) be connected nonempty (4.3.5), and projective (i.e. that the functor \(\varphi\)
+transform epimorphisms into epimorphisms). (Hint: show first that for \(\varphi\) to commute with
+sums, it is necessary and sufficient that \(X\) be connected nonempty, then use the criterion 4.9.4.) Conclude an
+equivalence between the category \(\underline{\mathrm{Pointess}}(E)\) and the full subcategory \(P\) of \(E\) consisting of the connected
+nonempty projective objects.</p></li>
+  <li><span class="item-label">d)</span> <p>Show that the topology of \(P\) induced by that of \(E\) is the chaotic topology.
+Conclude the equivalence of the following conditions on \(E\) (due to J.E ROOS [12 c], prop. 1]): (i) The family
+of essential points of \(E\) is conservative; (ii) The full subcategory \(P\) of \(E\) consisting of the connected-nonempty
+projective objects is generating; (iii) \(E\) is equivalent to a topos of the form \(\widehat{C}\), where \(C\) is
+a category equivalent to a category \(\in \mathcal{U}\) (or, if one prefers, \(C \in \mathcal{U}\)). (Use c) and the fact that if \(P\)
+is generating, the natural functor \(E \to P^{\sim}\) is an equivalence of categories.)</p></li>
+  <li><span class="item-label">e)</span> <p>The category of essential points of a topos \(E\) is Karoubian (cf. (7.5 c)).
+Let \(C\) be a category equivalent to a category \(\in \mathcal{U}\). Prove that the canonical fully faithful functor (4.6.2)
+\[
+C \to \underline{\mathrm{Point}}(\widehat{C})
+\]
+factors through a functor
+\[
+C \to \underline{\mathrm{Pointess}}(\widehat{C}) ,
+\]
+which makes \(\underline{\mathrm{Pointess}}(\widehat{C})\) a <u>Karoubi envelope</u> (7.5 b)) <u>of</u> \(C\). In particular, this functor is an
+equivalence of categories if and only if the category \(C\) is Karoubian. (Hint: using c), prove
+that every isolated point of \(\widehat{C}\) is isomorphic to a direct factor of an \(X \in \operatorname{ob} C\).)</p></li>
+  <li><span class="item-label">f)</span> <p>Let \(C\) and \(C'\) be two categories equivalent to categories \(\in \mathcal{U}\). Prove that
+the canonical fully faithful functor (4.6.2)
+\[
+\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Homtop}}(\widehat{C},\widehat{C}')
+\]
+takes its values in the full subcategory \(\underline{\mathrm{Homtopess}}(\widehat{C},\widehat{C}')\) of essential morphisms <u>of topoi</u>
+(a)), and that the induced functor
+\[
+\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Homtopess}}(\widehat{C},\widehat{C}')
+\]
+is an equivalence of categories if and only if \(C\) is empty or \(C'\) is Karoubian. (Use g)
+below.)</p></li>
+  <li><span class="item-label">g)</span> <p>Let \(C\) be a category equivalent to a category \(\in \mathcal{U}\), and \(E\) a topos. Define
+an equivalence between the category \(\underline{\mathrm{Homtopess}}(\widehat{C},E)\) of essential morphisms of topoi \(\widehat{C} \to E\), and
+the category \(\underline{\mathrm{Hom}}(C,\underline{\mathrm{Pointess}}(E))\). (Use b) and the fact that \(\widehat{C}\) has sufficiently many essential
+points).</p></li>
+  <li><span class="item-label">h)</span> <p>Let \(C\) be a finite category. Prove that every point of \(\widehat{C}\) is essential, and that
+\(\underline{\mathrm{Point}}(\widehat{C})\) is equivalent to a finite category. (Note that the Karoubi envelope of \(C\) is finite, and
+using 6.8.6.1, reduce to proving that if \(C\) is a finite Karoubian category, then the canonical
+functor \(C \to \mathrm{Pro}(C)\) is an equivalence of categories). Using b), conclude that every morphism of
+topoi \(\widehat{C} \to \widehat{C}\) is essential, and \(\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Hom}}(\widehat{C},\widehat{C}')\) is an equivalence if and only if
+\(C\) is empty or \(C'\) Karoubian.</p></li>
+  <li><span class="item-label">i)</span> <p>Let \(X\) be a topological space, \(f : \mathrm{Top}(X) \to P\) the morphism of topoi deduced from
+the continuous map of \(X\) into the one-point space. Show that \(f\) is essential if and only if the space
+\(X\) is <u>locally connected</u>, i.e. satisfies the following condition: for every \(x \in X\) and every open neighbourhood \(U\)
+of \(x\), the connected component of \(x\) in \(U\) is a neighbourhood of \(x\), or again: for every open \(U\) of \(X\),
+the connected components of \(U\) are open. (cf. 8.7 b) for a generalization).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.7">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.7</span> (Unusual points of a classifying topos)<sup class="footnote-ref"><a id="IV-fn17ref" href="#IV-fn17">(∗)</a></sup></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(G\) be a monoid. For \(G\) to contain an element \(g\) such that \(g \neq e\),
+\(g^2 = g\), it is necessary and sufficient that the classifying topos \(B_G\) admit an essential point that is not isomorphic
+to the trivial point (corresponding to the fibre functor "forgetting the operations of \(G\)"). (Use 7.6 e)).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(G\) be the additive monoid of integers \(\ge 0\). Show that every essential point of the
+classifying topos \(B_G\) is isomorphic to the trivial point. Construct a point of \(B_G\) that is not isomorphic to the
+trivial point. Show that the category \(\underline{\mathrm{Point}}(B_G)\) is not equivalent to a category \(\in \mathcal{U}\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.8">
+  <div class="thm-head"><span class="thm-name">Exercise</span> <span class="thm-num">7.8</span> (Topology on Point(E), and topoi associated with ordered sets)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Let \(E\) be a topos. Denote by \(\underline{\mathrm{Point}}'E\) the set of classes, up to
+isomorphism, of points of \(E\). For every open \(U\) of \(E\), let \(U'\) be the set of classes of points \(p\)
+of \(E\) such that \(U_p \neq \varnothing\). Show that \(U \mapsto U'\) is an increasing map from the ordered set
+\(\mathrm{Ouv}(E)\) of opens of \(E\) into the set of subsets of \(X = \underline{\mathrm{Point}}(E)\), and that this map commutes
+with finite Infs and arbitrary Sups. Conclude that the set of subsets of \(X\) of the form \(U'\) defines on
+\(X\) a topology (called the <u>canonical topology on the set of classes of points of the topos</u> \(E\)). Show that
+if \(E\) has sufficiently many points, the map \(U \mapsto U'\) is an isomorphism of the ordered set
+\(\mathrm{Ouv}(E)\) with the ordered set \(\mathrm{Ouv}(X)\).</p></li>
+  <li><span class="item-label">b)</span> <p>Let \(\mathcal{O} \in \mathcal{U}\) be an ordered set admitting finite Infs and arbitrary
+Sups, which therefore defines a category \(\mathrm{cat}(\mathcal{O})\) having finite products and arbitrary sums.
+We will say that a family of morphisms \(U_i \to U\) with the same target \(U\) is covering if \(U\) is the Sup of the \(U_i\).
+Assuming that in \(\mathrm{cat}(\mathcal{O})\) the sums are universal, i.e. that in \(\mathcal{O}\) arbitrary Sups commute
+with Infs, one thus defines on \(\mathrm{cat}(\mathcal{O})\) a topology which makes it a site, whence a topos \(\mathrm{cat}(\mathcal{O})^{\sim}\), also
+denoted simply \(\mathcal{O}^{\sim}\). Show that \(\mathcal{O}\) is canonically isomorphic to \(\mathrm{Ouv}(\mathcal{O}^{\sim})\).</p>
+  <p>Show that the category \(\underline{\mathrm{Homtop}}(E,\mathcal{O}^{\sim})\) is equivalent to the category associated with the
+ordered set of morphisms of ordered sets \(\mathcal{O} \to \mathrm{Ouv}(E)\) that commute with finite Infs and arbitrary
+Sups. (Use the criterion 4.9.4.) If \(\mathcal{O}'\) is an ordered set satisfying the same conditions
+as \(\mathcal{O}\), conclude that \(\underline{\mathrm{Homtop}}(\mathcal{O}^{\sim},\mathcal{O}'^{\sim})\) is equivalent to the category associated with the
+ordered set of all morphisms of ordered sets \(\mathcal{O} \to \mathcal{O}'\) that commute with finite Infs and arbitrary
+Sups.</p></li>
+  <li><span class="item-label">c)</span> <p>Show that for the topos \(E\) to be equivalent to a topos of the form
+\(\mathcal{O}^{\sim}\), with \(\mathcal{O}\) as in b), it is necessary and sufficient that the family of opens of \(E\) be generating in
+\(E\). For it to be equivalent to a \(\mathrm{Top}(X)\) for \(X \in \mathcal{U}\), it is necessary and sufficient that it satisfy the
+preceding condition and that it have sufficiently many points. Assuming the first condition realized, express the
+second in terms of the structure of the ordered set \(\mathcal{O} = \mathrm{Ouv}(E)\), using the last assertion
+of b).</p></li>
+  <li><span class="item-label">d)</span> <p>Define a canonical morphism of topoi
+\[
+E \to \mathrm{Ouv}(E)^{\sim} ,
+\]
+which is universal (up to equivalence) for the morphisms of \(E\) into topoi generated by their
+opens (cf. c)).</p></li>
+  <li><span class="item-label">e)</span> <p>Let \(X'\) be a <u>small</u> subset of \(X = \underline{\mathrm{Point}}(E)\), which one equips with the
+topology induced by that of \(X\). Define a canonical morphism of topoi
+\[
+\mathrm{Ouv}(E)^{\sim} \to \mathrm{Top}(X') ,
+\]
+which is an equivalence when the family \(X'\) of points of \(E\) is conservative. Conclude then a
+canonical morphism of topoi
+\[
+E \to \mathrm{Top}(X') .
+\]
+Give a universal characterization (up to equivalence) of this morphism of topoi for the morphisms
+of the topos \(E\) into topoi of the form \(\mathrm{Top}(Y)\). (Note in this connection that, up to equivalence, \(\mathrm{Top}(X')\) does
+not depend on the small conservative family of fibre functors chosen, or what amounts to the same (4.2),
+that \(X'_{\mathrm{sob}}\) does not depend up to homeomorphism on the choice of such a family).</p></li>
+  <li><span class="item-label">f)</span> <p>Suppose that the category \(\underline{\mathrm{Point}}(E)\) is not equivalent to a small
+category (cf. 7.3), and that \(E\) admits a small conservative family of fibre functors. Show that if
+such a family is taken large enough, the subset \(X'\) of \(\underline{\mathrm{Point}}(E)\) that it defines is not a sober topological
+space for the induced topology.</p></li>
+  <li><span class="item-label">g)</span> <p>For the relations with exercise 7.6, cf. 8.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn16"><p>(∗) Compare I 8.7.8. </p> <a class="backref" href="#IV-fn16ref">↩</a></li><li id="IV-fn17"><p>(∗) cf. also 7.2.6 d). </p> <a class="backref" href="#IV-fn17ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-6.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="IV-8.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-7">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

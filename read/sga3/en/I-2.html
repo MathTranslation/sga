@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 2. Algebraic structures — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé I, 2. Algebraic structures. Given a species of algebraic structure in the category of sets, we propose to extend it to the category \mathscr{C}. Let us first treat an example: the case of groups.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/I-2.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/I-2.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/I-2.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/I-2.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 2. Algebraic structures — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé I, 2. Algebraic structures. Given a species of algebraic structure in the category of sets, we propose to extend it to the category \mathscr{C}. Let us first treat an example: the case of groups.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/I-2.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 2. Algebraic structures — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/I-2.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"M. Demazure","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/I-2.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé I</nav>
+<main>
+<h2 id="I.2">2. Algebraic structures</h2>
+<p>Given a species of algebraic structure in the category of sets,
+we propose to extend it to the category \(\mathscr{C}\). Let us first treat an example: the
+case of groups.</p>
+<h3 id="I.2.1">2.1. Group structures.</h3>
+<p>We keep the notation of the preceding section.</p>
+<div class="thm thm-remark definition" id="I.2.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1.1</span></div>
+  <div class="thm-body"><p>Let \(G \in \mathrm{Ob}(\widehat{\mathscr{C}})\). A structure of \(\widehat{\mathscr{C}}\)-group on G is the
+datum, for every \(S \in \mathrm{Ob}(\mathscr{C})\), of a group structure on the set \(G(S)\), in such a
+way that for every arrow \(f : S' \to S''\) of \(\mathscr{C}\), the map \(G(f) : G(S'') \to G(S')\)
+is a group homomorphism. If G and H are two \(\widehat{\mathscr{C}}\)-groups, a morphism of \(\widehat{\mathscr{C}}\)-groups from G to H is any morphism \(u \in \mathrm{Hom}(G,H)\) such that for every
+\(S \in \mathrm{Ob}(\mathscr{C})\) the map of sets \(u(S) : G(S) \to H(S)\) is a group
+homomorphism.
+We denote by \(\mathrm{Hom}_{\widehat{\mathscr{C}}\text{-Gr.}}(G,H)\) the set of morphisms of \(\widehat{\mathscr{C}}\)-groups from G to H,
+and by \((\widehat{\mathscr{C}}\text{-Gr.})\) the category of \(\widehat{\mathscr{C}}\)-groups.</p></div>
+</div>
+<p><em>Examples.</em> — Let \(E \in \mathrm{Ob}(\widehat{\mathscr{C}})\); the object \(\underline{\mathrm{Aut}}(E)\) is equipped in an obvious way with a
+structure of \(\widehat{\mathscr{C}}\)-group. The final object \(\underline{e}\) has a unique \(\widehat{\mathscr{C}}\)-group structure, which
+makes it a final object of \((\widehat{\mathscr{C}}\text{-Gr.})\).
+For every \(S \in \mathrm{Ob}(\mathscr{C})\), let \(e_G(S)\) be the identity element of \(G(S)\). The family of the \(e_G(S)\)
+defines an element \(e_G \in \Gamma(G) = \mathrm{Hom}(\underline{e}, G)\), which is in fact a morphism of \(\widehat{\mathscr{C}}\)-groups \(\underline{e} \to G\) and which is called the <em>identity section</em> of G.
+Note that giving a \(\widehat{\mathscr{C}}\)-group structure on G amounts to giving
+a composition law on G, that is, a \(\widehat{\mathscr{C}}\)-morphism
+\[
+\pi_G : G \times G \longrightarrow G
+\]
+such that for every \(S \in \mathrm{Ob}(\mathscr{C})\), \(\pi_G(S)\) equips \(G(S)\) with a group structure.
+In the same way, \(u : G \to H\) is a morphism of \(\widehat{\mathscr{C}}\)-groups if and only
+if the following diagram is commutative:
+\[
+\xymatrix{
+G\times G \ar[r]^-{\pi_G} \ar[d]_-{(u,u)} &amp; G \ar[d]^-{u} \\
+H\times H \ar[r]_-{\pi_H} &amp; H
+}
+\]</p>
+<p>A subobject H of G such that, for every \(S \in \mathrm{Ob}(\mathscr{C})\), \(H(S)\) is a subgroup of
+\(G(S)\) obviously has a \(\widehat{\mathscr{C}}\)-group structure induced by that of G: it is the
+only one for which the monomorphism \(H \to G\) is a morphism of \(\widehat{\mathscr{C}}\)-groups. The
+\(\widehat{\mathscr{C}}\)-group H equipped with this structure is called a <em>sub-\(\widehat{\mathscr{C}}\)-group</em> of G.
+If G and H are two \(\widehat{\mathscr{C}}\)-groups, the product \(G \times H\) is equipped with an obvious
+\(\widehat{\mathscr{C}}\)-group structure: for every \(S \in \mathrm{Ob}(\mathscr{C})\), we equip \(G(S) \times H(S)\) with the product group structure
+of the given group structures on \(G(S)\) and \(H(S)\). The \(\widehat{\mathscr{C}}\)-group
+\(G \times H\) equipped with this structure will be called the product \(\widehat{\mathscr{C}}\)-group of G and H (it is,
+moreover, the product in the category of \(\widehat{\mathscr{C}}\)-groups).</p>
+<p>If G is a \(\widehat{\mathscr{C}}\)-group, then for every \(S \in \mathrm{Ob}(\mathscr{C})\), \(G_S\) is a \(\widehat{\mathscr{C}_{/S}}\)-group. If G and
+H are two \(\widehat{\mathscr{C}}\)-groups, one defines the object \(\underline{\mathrm{Hom}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G,H)\) of \(\mathscr{C}\) by:
+\[
+\underline{\mathrm{Hom}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G,H)(S) = \mathrm{Hom}_{\widehat{\mathscr{C}_{/S}}\text{-Gr.}}(G_S, H_S)
+\]
+(<em>Nota</em>: \(\underline{\mathrm{Hom}}_{\widehat{\mathscr{C}}\text{-Gr.}}\) is not in general a \(\widehat{\mathscr{C}}\)-group, nor a fortiori the object \(\underline{\mathrm{Hom}}\) in
+the category \((\widehat{\mathscr{C}}\text{-Gr.})\)).
+One defines in the same way the objects
+\[
+\underline{\mathrm{Isom}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G,H) \ , \qquad \underline{\mathrm{End}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G) \ , \qquad \underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G).
+\]</p>
+<div class="thm thm-remark definition" id="I.2.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.1.2</span></div>
+  <div class="thm-body"><p>Let \(G \in \mathrm{Ob}(\mathscr{C})\). A structure of \(\mathscr{C}\)-group on G is a
+structure of \(\widehat{\mathscr{C}}\)-group on \(h_G \in \mathrm{Ob}(\widehat{\mathscr{C}})\). A morphism from the \(\mathscr{C}\)-group G to
+the \(\mathscr{C}\)-group H is an element \(u \in \mathrm{Hom}(G,H) \simeq \mathrm{Hom}(h_G, h_H)\) which defines a morphism
+of \(\widehat{\mathscr{C}}\)-groups from \(h_G\) to \(h_H\).
+We denote by \((\mathscr{C}\text{-Gr.})\) the category of \(\mathscr{C}\)-groups. Note that there is in \((\mathrm{Cat})\) a
+cartesian square
+\[
+\xymatrix{
+(\mathscr{C}\text{-Gr.}) \ar[r] \ar[d] &amp; (\widehat{\mathscr{C}}\text{-Gr.}) \ar[d] \\
+\mathscr{C} \ar[r]_-{h} &amp; \widehat{\mathscr{C}}
+}
+\]</p></div>
+</div>
+<p>All the preceding definitions and constructions therefore carry over immediately to
+\((\mathscr{C}\text{-Gr.})\) whenever the functors they involve (products, objects \(\underline{\mathrm{Hom}}\),
+...) are representable. They also apply to the categories \(\mathscr{C}_{/S}\). In that case, we
+will write \(\underline{\mathrm{Hom}}_{S\text{-Gr.}}\) for \(\underline{\mathrm{Hom}}_{\widehat{\mathscr{C}_{/S}}\text{-Gr.}}\), etc.</p>
+<h3 id="I.2.2">2.2.</h3>
+<p>More generally, if (T) is a species of structure on n base sets
+defined by finite projective limits (for example, by commutativities of
+diagrams built from cartesian products: structures of monoid, group,
+set with operators, module over a ring, Lie algebra over a ring, ...),
+the preceding construction makes it possible to define the notion of "structure of species (T) on
+n objects \(F_1, \ldots, F_n\) of \(\widehat{\mathscr{C}}\)": such a structure will be the datum, for each S of \(\mathscr{C}\),
+of a structure of species (T) on the sets \(F_1(S), \ldots, F_n(S)\) in such a way that
+for every arrow \(S' \to S''\) of \(\mathscr{C}\), the family of maps \((F_i(S'')) \to (F_i(S'))\) is a
+poly-homomorphism for the species of structure (T). One defines similarly
+the morphisms of the species of structure (T), whence a category \((\widehat{\mathscr{C}} \times \widehat{\mathscr{C}} \cdots \times \widehat{\mathscr{C}})^{(T)}\). The
+fully faithful functor \((h \times h \times \cdots \times h)\) then makes it possible to define, by inverse image,
+the category \((\mathscr{C} \times \mathscr{C} \cdots \times \mathscr{C})^{(T)}\), and then, since it commutes with projective limits, to
+transport to it all the functorial properties, notions and notations introduced in
+\(\widehat{\mathscr{C}}\). Suppose now that fibred products exist in \(\mathscr{C}\), and let (T) be a
+species of algebraic structure defined by the datum of certain morphisms between
+cartesian products satisfying axioms consisting of certain commutativities
+of diagrams built from the preceding arrows. A structure of species (T)
+on a family of objects of \(\mathscr{C}\) will therefore be defined by certain morphisms between cartesian
+products satisfying certain commutation conditions. It follows that if \(\mathscr{C}\)
+and \(\mathscr{C}'\) are two categories having products and \(f : \mathscr{C} \to \mathscr{C}'\) is a functor
+commuting with products, then for every family of objects \((F_i)\) of \(\mathscr{C}\) equipped with a
+structure of species (T), the family \((f(F_i))\) of objects of \(\mathscr{C}'\) will thereby itself be equipped
+with a structure of species (T). Every \(\mathscr{C}\)-group will be transformed into a \(\mathscr{C}'\)-group, every
+pair (\(\mathscr{C}\)-ring, \(\mathscr{C}\)-module over that \(\mathscr{C}\)-ring) into an analogous pair in \(\mathscr{C}'\)...
+Let in particular \(\mathscr{C}\) be a category satisfying the conditions stated in <a class="ref" href="#I.1.8">1.8</a>;
+the functor \(E \mapsto E_S\) defined loc. cit. commutes with projective limits; it therefore
+transforms groups into S-groups (i.e. \(\mathscr{C}_{/S}\) groups), rings into S-rings...</p>
+<div class="thm thm-remark remarque" id="I.2.2.rem">
+  <div class="thm-head"><span class="thm-name">Remark</span></div>
+  <div class="thm-body"><p>It is worth noting that the preceding construction process, applied to the category \(\widehat{\mathscr{C}}\), does recover the notions already defined there; in other
+words, it amounts to the same thing to give, on an object of \(\widehat{\mathscr{C}}\), a structure of species (T)
+when this object is considered as a functor on \(\mathscr{C}\), or to give a structure
+of species (T) on the representable functor on \(\widehat{\mathscr{C}}\) defined by this object.</p></div>
+</div>
+<p>We will treat two more particular cases of the preceding construction: the
+case of structures with a group of operators and the case of modules.</p>
+<h3 id="I.2.3">2.3. Structures with groups of operators.</h3>
+<div class="thm thm-remark definition" id="I.2.3.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.1</span></div>
+  <div class="thm-body"><p>Let \(E \in \mathrm{Ob}(\widehat{\mathscr{C}})\) and \(G \in \mathrm{Ob}(\widehat{\mathscr{C}}\text{-Gr.})\). A structure of object with
+\(\widehat{\mathscr{C}}\)-group of operators G (or of G-object) on E is the datum on \(E(S)\), for every
+\(S \in \mathrm{Ob}(\mathscr{C})\), of a structure of set with group of operators \(G(S)\), in such a way
+that, for every arrow \(S' \to S''\) of \(\mathscr{C}\), the map of sets \(E(S'') \to E(S')\) is
+compatible with the homomorphism of operators \(G(S'') \to G(S')\).
+As usual, it amounts to the same thing to give a morphism
+\[
+\mu : G \times E \longrightarrow E
+\]
+which for every S equips \(E(S)\) with a structure of set with operators \(G(S)\). But
+\(\underline{\mathrm{Hom}}(G \times E, E) \simeq \underline{\mathrm{Hom}}(G, \underline{\mathrm{End}}(E))\), so \(\mu\) defines a morphism \(G \to \underline{\mathrm{End}}(E)\),
+and it is immediate that the latter maps G into \(\underline{\mathrm{Aut}}(E)\) and that it is a morphism
+of \(\widehat{\mathscr{C}}\)-groups. Consequently: <em>giving on E a structure of object with \(\widehat{\mathscr{C}}\)-group
+of operators G is equivalent to giving a morphism of \(\widehat{\mathscr{C}}\)-groups</em>
+\[
+\rho : G \longrightarrow \underline{\mathrm{Aut}}(E).
+\]</p></div>
+</div>
+<p>In particular, every element \(g \in G(S)\) defines an automorphism \(\rho(g)\) of the functor \(E_S\),
+that is, an automorphism of \(E \times h_S\) commuting with the projection \(E \times h_S \to h_S\),
+and in particular an automorphism of the set \(E(S')\) for every \(S' \to S\).</p>
+<div class="thm thm-remark definition" id="I.2.3.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.2</span></div>
+  <div class="thm-body"><p>We denote by \(E^G\) the subobject of E defined as follows:
+\[
+E^G(S) = \{x \in E(S) \mid x_{S'} \text{ invariant under } G(S') \text{ for every } S' \to S\},
+\]
+where \(x_{S'}\) denotes the image of \(x\) under \(E(S) \to E(S')\).
+Then \(E^G\) ("subobject of invariants of G") is the largest subobject of E on
+which G operates trivially.</p></div>
+</div>
+<p></p>
+<div class="thm thm-remark definition" id="I.2.3.3">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.3</span></div>
+  <div class="thm-body"><p>Let F be a subobject of E. We denote by \(\underline{\mathrm{Norm}}_G F\) and \(\underline{\mathrm{Centr}}_G F\) the
+sub-\(\widehat{\mathscr{C}}\)-groups of G defined by
+\[
+(\underline{\mathrm{Norm}}_G F)(S) = \{g \in G(S) \mid \rho(g)F_S \subset F_S\}
+= \{g \in G(S) \mid \rho(g)F(S') \subset F(S'), \text{ for every } S' \to S\},
+\]
+\[
+(\underline{\mathrm{Centr}}_G F)(S) = \{g \in G(S) \mid \rho(g)|_{F_S} = \text{identity}\}
+= \{g \in G(S) \mid \rho(g)|_{F(S')} = \text{identity}, \text{ for every } S' \to S\},
+\]
+where the vertical bar after \(\rho(g)\) denotes restriction.</p></div>
+</div>
+<div class="thm thm-remark definition" id="I.2.3.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.4</span></div>
+  <div class="thm-body"><p>If G is a \(\mathscr{C}\)-group and E an object of \(\widehat{\mathscr{C}}\) (resp. E an object of \(\mathscr{C}\)),
+a structure of G-object on E (resp. on E) is a structure of \(h_G\)-object on E
+(resp. \(h_E\)).
+In view of this definition, all the notions and notations defined above carry over
+to \(\mathscr{C}\), when they involve only representable functors: for example, if
+\(\underline{\mathrm{Norm}}_{h_G}(E)\) is representable, then there is one and only one subobject of G which
+represents it, and which is then a sub-\(\mathscr{C}\)-group of G; we denote it by \(\mathrm{Norm}_G(E)\) ...</p></div>
+</div>
+<div class="thm thm-remark definition" id="I.2.3.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.5</span></div>
+  <div class="thm-body"><p>a) We say that the \(\widehat{\mathscr{C}}\)-group G <em>operates</em> on the \(\widehat{\mathscr{C}}\)-group H if H is
+equipped with a G-group structure such that, for every \(g \in G(S)\), the automorphism of
+\(H(S)\) defined by g is a group automorphism.
+It amounts to the same thing to say that for every \(g \in G(S)\), the automorphism \(\rho(g)\) of \(H_S\)
+is an automorphism of \(\widehat{\mathscr{C}_{/S}}\)-groups, or again that the morphism of \(\widehat{\mathscr{C}}\)-groups
+\(G \to \underline{\mathrm{Aut}}(H)\) maps G into \(\underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-Gr.}}(H)\).</p>
+<p>b) In the above situation, there is on the product \(H \times G\) a unique
+\(\widehat{\mathscr{C}}\)-group structure such that, for every S, \(H(S) \times G(S)\) is the semi-direct product of the
+groups \(H(S)\) and \(G(S)\) relative to the given operation of \(G(S)\) on \(H(S)\). We will denote
+this \(\widehat{\mathscr{C}}\)-group by \(H \cdot G\) and call it the <em>semi-direct product</em> of H by G. By
+definition we thus have
+\[
+(H \cdot G)(S) = H(S) \cdot G(S).
+\]
+Let G be a \(\widehat{\mathscr{C}}\)-group. For every arrow \(S' \to S\) of \(\mathscr{C}\) and every \(g \in G(S)\), let \(\mathrm{Int}(g)\)
+be the automorphism of \(G(S')\) defined by \(\mathrm{Int}(g)h = ghg^{-1}\). This definition extends to
+that of a morphism of \(\widehat{\mathscr{C}}\)-groups
+\[
+\mathrm{Int} : G \longrightarrow \underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-Gr.}}(G) \subset \underline{\mathrm{Aut}}(G).
+\]
+Definition <a class="ref" href="#I.2.3.3">2.3.3</a> therefore applies, and we have sub-\(\widehat{\mathscr{C}}\)-groups of G
+\[
+\underline{\mathrm{Norm}}_G(E) \qquad \text{and} \qquad \underline{\mathrm{Centr}}_G(E)
+\]
+for every subobject E of G.</p></div>
+</div>
+<div class="thm thm-remark definition" id="I.2.3.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">2.3.6</span></div>
+  <div class="thm-body"><p>We call the <em>centre</em> of G, and denote by \(\underline{\mathrm{Centr}}(G)\), the sub-\(\widehat{\mathscr{C}}\)-group
+\(\underline{\mathrm{Centr}}_G(G)\) of G. We say that G is <em>commutative</em> if \(\underline{\mathrm{Centr}}(G) = G\) or, what amounts to the
+same thing, if \(G(S)\) is commutative for every S. We say that the sub-\(\widehat{\mathscr{C}}\)-group H of
+G is <em>normal</em> in G if \(\underline{\mathrm{Norm}}_G(H) = G\), or, what amounts to the same thing, if \(H(S)\) is
+normal in \(G(S)\) for every S.
+Many definitions and propositions of elementary group theory
+carry over easily; let us simply point out the following one, which will be useful to us:</p></div>
+</div>
+<div class="thm thm-plain proposition" id="I.2.3.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3.7</span></div>
+  <div class="thm-body"><p>Let \(f : W \to G\) be a morphism of \(\widehat{\mathscr{C}}\)-groups. Set \(H(S) = \mathrm{Ker}\, f(S)\). Let \(u : G \to W\) be a morphism of \(\widehat{\mathscr{C}}\)-groups which is a section of \(f\)
+(and which is then necessarily a monomorphism). Then W is identified with the semi-direct
+product of H by G for the operation of G on H defined by \((g,h) \mapsto \mathrm{Int}(u(g))h\)
+for \(g \in G(S)\), \(h \in H(S)\), \(S \in \mathrm{Ob}(\mathscr{C})\).</p></div>
+</div>
+<p>All these definitions and propositions carry over as usual to \(\mathscr{C}\).
+In particular, one defines the semi-direct product of two \(\mathscr{C}\)-groups H and G (G operating
+on H) when the cartesian product \(H \times G\) exists, and we have the analogue of Proposition
+<a class="ref" href="#I.2.3.7">2.3.7</a> in the following form:</p>
+<div class="thm thm-plain proposition" id="I.2.3.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">2.3.8</span></div>
+  <div class="thm-body"><p>Let \(H \xrightarrow{\ i\ } W \xrightarrow{\ f\ } G\) be a sequence of morphisms of \(\mathscr{C}\)-groups such
+that, for every \(S \in \mathrm{Ob}(\mathscr{C})\), \((H(S), i(S))\) is a kernel of \(f(S) : W(S) \to G(S)\). Let
+\(u : G \to W\) be a morphism of \(\mathscr{C}\)-groups which is a section of \(f\). Then W is identified
+with the semi-direct product of H by G for the operation of G on H defined by: for
+\(g \in G(S)\) and \(h \in H(S)\), we have
+\[
+\mathrm{Int}(u(g))\, i(h) = i({}^{g}h).
+\]</p></div>
+</div>
+<nav class="pager"><span><a href="I-1.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-3.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#I-2">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 7. Exemples de foncteurs fibres et de points de topos — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 7. Exemples de foncteurs fibres et de points de topos. Soit x un point de X. Regardons l&#x27;ensemble ponctuel \{x\} comme un espace topologique, et considérons l&#x27;inclusion i_x :…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 7. Exemples de foncteurs fibres et de points de topos — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 7. Exemples de foncteurs fibres et de points de topos. Soit x un point de X. Regardons l&#x27;ensemble ponctuel \{x\} comme un espace topologique, et considérons l&#x27;inclusion i_x :…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IV-7.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 7. Exemples de foncteurs fibres et de points de topos — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IV-7.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.7">7. Exemples de foncteurs fibres et de points de topos</h2>
+<h3 id="IV.7.1">7.1. Cas de Top(X) pour un espace topologique X</h3>
+<p>Soit \(x\) un point de \(X\). Regardons l'ensemble ponctuel \(\{x\}\) comme un espace topologique, et
+considérons l'inclusion
+\[
+i_x : \{x\} \to X .
+\]
+En vertu de 4.1.1 il définit un morphisme de topos (défini à isomorphisme unique près)
+\[
+(7.1.1) \qquad \mathrm{Top}(i_x) : \mathrm{Top}(\{x\}) \to \mathrm{Top}(X) .
+\]
+D'autre part, on peut identifier \(P\) à \(\mathrm{Top}(\{x\})\) (2.2), et on trouve ainsi un point \(p_x\) de \(\mathrm{Top}(X)\) :
+\[
+(7.1.2) \qquad p_x : P \to \mathrm{Top}(X) ,
+\]
+défini par \(x\) à isomorphisme unique près. Le foncteur fibre associé est donné par la formule bien connue
+[TF], résultant d'ailleurs immédiatement de I 5.1 :
+\[
+(7.1.3) \qquad p_x^*(F) = F_x = F_{p_x} = \varinjlim_{U \ni x} F(U) ,
+\]
+la limite étant prise suivant les voisinages ouverts \(U\) de \(x\) dans \(X\).</p>
+<p>Comme on sait que \(\mathrm{Top}(X)\) est isomorphe à \(\mathrm{Top}(X_{\mathrm{sob}})\) (4.2.1), on voit plus généralement que
+tout point de \(X_{\mathrm{sob}}\), i.e. toute partie fermée irréductible \(Z\) de \(X\), définit un point de \(\mathrm{Top}(X)\), ou encore
+un foncteur fibre sur \(\mathrm{Top}(X)\), qu'on notera encore \(F \mapsto F_Z\). Revenant à sa définition par la formule
+(7.1.3) sur \(X_{\mathrm{sob}}\), on trouve
+\[
+(7.1.4) \qquad F_Z = \varinjlim_{U \cap Z \neq \varnothing} F(U) ,
+\]
+
+la limite inductive étant prise suivant les ouverts \(U\) de \(X\) qui rencontrent \(Z\).</p>
+<h4 id="IV.7.1.5">7.1.5.</h4>
+<p>Il est bien connu que les foncteurs fibres \(F \mapsto F_x\) (\(x \in X\)) forment déjà une famille
+conservative. C'est particulièrement évident sur l'interprétation des faisceaux sur \(X\) en termes d'espaces
+étalés, la fibre de \(F\) en \(x\) n'étant alors autre que sa fibre au sens des espaces fibrés sur \(X\). On notera que
+l'ensemble d'indices de la famille conservative de foncteurs fibres envisagée est \(X\), donc \(\mathcal{U}\)-petite.</p>
+<h4 id="IV.7.1.6">7.1.6.</h4>
+<p>En vertu de 4.2.3, la catégorie \(\underline{\mathrm{Point}}(\mathrm{Top}(X))\) est équivalente à la catégorie associée à
+l'ensemble \(X_{\mathrm{sob}}\) ordonné par la relation de spécialisation. En d'autres termes : tout foncteur fibre sur
+\(\mathrm{Top}(X)\) est isomorphe à un foncteur fibre \(F \mapsto F_Z\), où \(Z\) est un élément uniquement déterminé de
+\(X_{\mathrm{sob}}\), i.e. une partie fermée irréductible uniquement déterminée de \(X\) ; d'autre part, si \(Z,Z' \in X_{\mathrm{sob}}\),
+alors l'ensemble \(\mathrm{Hom}(F_Z,F_{Z'})\) est vide ou réduit à un point, ce dernier cas se présentant si et
+seulement si \(Z\) est une spécialisation de \(Z'\) dans \(X_{\mathrm{sob}}\), i.e. si et seulement si \(Z \subset Z'\) comme partie de
+\(X\). Lorsque \(X\) lui-même est sobre, on peut dans ces énoncés remplacer \(X_{\mathrm{sob}}\) par \(X\) lui-même.</p>
+<p>On notera que le groupe des automorphismes d'un foncteur fibre de \(\mathrm{Top}(X)\) (opposé au groupe
+des automorphismes du point correspondant de \(\mathrm{Top}(X)\)) est toujours réduit au groupe unité (plus
+généralement, 4.2.3 nous apprend la même chose pour le groupe des automorphismes de tout morphisme de
+topos associés à des espaces topologiques). C'est là un phénomène très spécial au cas particulier envisagé :
+voir l'exemple 7.2, ainsi que VIII 7. Dans le cas des topos associés à des "problèmes de modules" (cf. par
+exemple [10]), les groupes d'automorphismes des foncteurs fibres ont d'ailleurs une interprétation
+remarquable, comme les groupes d'automorphismes des structures algébriques (sur des corps
+algébriquement clos) qu'on se propose de classifier.</p>
+<h4 id="IV.7.1.7">7.1.7.</h4>
+<p>On vient de voir comment on peut réconstituer un espace sobre \(X\) (ou l'espace sobre \(X_{\mathrm{sob}}\)
+associé à un espace topologique quelconque), du moins en tant qu'ensemble ordonné par la relation de
+spécialisation, à l'aide du topos \(\mathrm{Top}(X)\) (qu'il suffit même de connaître à équivalence près), comme
+l'ensemble des classes d'isomorphie de "points" de \(\mathrm{Top}(X)\). D'après ce qui a été dit dans 2.1, on
+reconstitue également la topologie de \(X\), i.e. la famille de ses ouverts, de la façon suivante : pour tout
+sous-objet \(U\) de l'objet final \(e_E\) de \(E\), soit \(\mathrm{Pt}(U)\) l'ensemble des \(x \in X\) tels que \(U_x \neq \varnothing\) (qui
+s'identifie d'ailleurs, en vertu de (6.7.2), à l'ensemble des classes d'isomorphie de points du topos induit
+\(E_{/U}\)). Alors \(U \mapsto \mathrm{Pt}(U)\) est un isomorphisme d'ensembles ordonnés de l'ensemble des sous-objets de \(e_E\)
+sur l'ensemble des ouverts de \(X\).</p>
+<h4 id="IV.7.1.8">7.1.8.</h4>
+<p>La détermination 7.1.6 de la catégorie des points du topos \(\mathrm{Top}(X)\) défini par un espace
+topologique \(X\) conduit à adopter la terminologie suivante pour les points \(p,p'\) d'un topos quelconque \(E\) : on
+dit que \(p\) est une <u>spécialisation</u> de \(p'\), ou que \(p'\) est une <u>générisation</u> de \(p\), lorsqu'il existe un morphisme
+de \(p'\) dans \(p\) (au sens de la catégorie \(\underline{\mathrm{Point}}(E)\) de 6.1). Ces relations sont encore transitives, mais on
+trouve facilement grâce à 6.8.6 des exemples où \(p\) et \(p'\) sont chacun spécialisation de l'autre, sans que \(p\)
+et \(p'\) soient isomorphes (ni a fortiori égaux). La catégorie des générisations d'un point \(p\) du topos \(E\), par
+quoi on entend la catégorie \(\underline{\mathrm{Point}}(E)_{/p}\), joue à certains égards un rôle analogue à celui du passage au
+localisé d'un schéma en un point. Ce rôle sera précisé au Chap. VI avec la construction du topos localisé de
+\(E\) en le point \(p\), dont la catégorie des points est canoniquement équivalente à la catégorie des générisations
+de \(p\).</p>
+<div class="thm thm-remark exercise" id="IV.7.1.9">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.1.9</span></div>
+  <div class="thm-body">
+  <p>Soit \(E\) un \(\mathcal{U}\)-topos. Prouver que \(E\) est équivalent à un topos de la forme \(\mathrm{Top}(X)\), où \(X\)
+est un espace topologique \(\in \mathcal{U}\), si et seulement s'il satisfait aux deux conditions suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>La famille des sous-objets de l'objet final \(e_E\) est génératrice pour le topos \(E\).</p></li>
+  <li><span class="item-label">b)</span> <p>\(E\) a suffisamment de points (6.5). (Cette condition n'est pas superflue :
+cf. 7.4.)</p></li>
+  </ol>
+  <p>Comparer avec 7.8 c).</p>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.1.10">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.1.10</span></div>
+  <div class="thm-body">
+  <p>Soient \(X\) un espace topologique muni d'un groupe d'opérateurs \(G\) (\(X,G \in \mathcal{U}\)) et soit
+\(E = \mathrm{Top}(X,G)\) (2.3).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Montrer que pour tout objet \((X',G)\) de \(E\), le topos induit \(E_{/(X',G)}\) est
+canoniquement équivalent au topos \(\mathrm{Top}(X',G)\) (comparer 5.7).</p></li>
+  <li><span class="item-label">b)</span> <p>Lorsque \(G\) opère proprement et librement sur \(X'\) (Bourbaki, Top. Gen.
+Chap. III § 4), montrer que le morphisme d'espaces à opérateurs \((X',G) \to (X'/G,e)\) induit (4.1.2) une
+équivalence de topos
+\[
+\mathrm{Top}(X',G) \to \mathrm{Top}(X'/G) .
+\]</p></li>
+  <li><span class="item-label">c)</span> <p>Conclure de b) qu'il existe un objet \(Z\) de \(E\) tel que le topos induit \(E_{/Z}\) soit
+équivalent à \(\mathrm{Top}(X)\), le foncteur de localisation \(E \to E_{/Z}\) étant isomorphe au foncteur "oubli des
+opérations de \(G\)". (Calquer le raisonnement de 5.8.3.)</p></li>
+  <li><span class="item-label">d)</span> <p>Conclure de c) que tout foncteur fibre sur \(E\) est induit, via le foncteur "oubli
+des opérations de \(G\)", par un foncteur fibre sur \(\mathrm{Top}(X)\), donc définissable par un point de \(X_{\mathrm{sob}}\).</p></li>
+  <li><span class="item-label">e)</span> <p>Déterminer la structure de la catégorie \(\underline{\mathrm{Point}}(E)\) (à équivalence près) en termes
+de l'espace à opérateurs \((X_{\mathrm{sob}},G)\). En conclure en particulier que deux points de \(X_{\mathrm{sob}}\) définissent des
+foncteurs fibres sur \(E\) isomorphes si et seulement si ils sont conjugués sous l'action de \(G\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.1.11">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.1.11</span></div>
+  <div class="thm-body"><p>Soit \(X \in \mathcal{U}\) un espace topologique. Prouver que le \(\mathcal{V}\)-topos \(\mathrm{TOP}(X)\) (2.5) a
+suffisamment de points. Plus précisément, pour tout objet \(X'\) de \(\mathrm{TOP}(X)\), et tout \(x' \in X'\), définir un
+foncteur fibre \(F \mapsto F_{X',x'}\) sur \(\mathrm{TOP}(X)\), ne dépendant que du "germe" d'espace \((X',x')\) au-dessus de
+\(X\), et prouver que cette famille de foncteurs fibres est conservative (et indexée par un ensemble d'indices
+\(\mathcal{V}\)-petit). Montrer, en utilisant un système projectif filtrant convenable \((X'_i,x'_i)_{i \in I}\), avec \(I\) non
+\(\mathcal{U}\)-petit, que l'on n'obtient pas de cette façon tous les foncteurs fibres du \(\mathcal{V}\)-topos \(\mathrm{TOP}(X)\). Montrer que
+l'ensemble des classes d'isomorphie de tels foncteurs fibres n'est pas de cardinal \(\in \mathcal{V}\).</p></div>
+</div>
+<h3 id="IV.7.2">7.2. Points d'un topos classifiant \(B_G\)</h3>
+<p>Soient \(E\) un \(\mathcal{U}\)-topos, \(G\) un Groupe de \(E\), d'où un topos classifiant \(B_G\) (2.4). Si \(e\) est le
+Groupe ponctuel, les morphismes \(e \to G \to e\) définissent (4.5) des morphismes de topos (compte tenu que
+\(B_e \approx E\))
+\[
+(7.2.1) \qquad E \to B_G \to E ,
+\]
+dont le composé est isomorphe à \(\mathrm{id}_E\), d'où par passage aux catégories de points des foncteurs
+\[
+(7.2.2) \qquad \underline{\mathrm{Point}}(E) \to \underline{\mathrm{Point}}(B_G) \to \underline{\mathrm{Point}}(E) ,
+\]
+dont le composé est isomorphe à l'identité. Utilisons le fait que le premier morphisme de topos (7.2.1)
+s'identifie à un morphisme de localisation relativement à l'objet \(E_G = G\) de \(B_G\) (5.8), d'où résulte en
+vertu de 6.7.2 que le premier foncteur (7.2.2) s'identifie au foncteur naturel "d'inclusion"
+\[
+(7.2.3) \qquad \underline{\mathrm{Point}}(B_G)_{/\widehat{E}_G} \to \underline{\mathrm{Point}}(B_G) ,
+\]
+où \(\widehat{E}_G\) désigne le préfaisceau \(p' \mapsto (E_G)_{p'}\) sur \(\underline{\mathrm{Point}}(B_G)\). Comme \(E_G\) couvre évidemment l'objet
+final de \(B_G\), ses fibres \((E_G)_p\) sont non vides, d'où résulte que (7.2.3) est essentiellement surjectif, ce
+qui signifie que <u>tout foncteur fibre sur \(B_G\) est induit</u> (à isomorphisme près) <u>par un foncteur fibre de \(E\),
+via le foncteur "oubli des opérations de \(G\)"</u> \(B_G \to E\). On en conclut en particulier que <u>si \(E\) a
+suffisamment de points</u> (resp. <u>une petite famille conservative de points</u>) il en est de même de \(B_G\).</p>
+<div class="thm thm-remark remark" id="IV.7.2.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">7.2.4</span></div>
+  <div class="thm-body"><p>On peut aller plus loin et déterminer (à équivalence près) la structure de la
+catégorie \(C' = \underline{\mathrm{Point}}(B_G)\) en termes de la catégorie \(C = \underline{\mathrm{Point}}(E)\) et du préfaisceau en groupes
+\[
+\widehat{G} : p \mapsto G_p : C^\circ \to (\mathrm{Groupes})
+\]
+sur celle-ci. Définissons en effet une nouvelle catégorie \(C_1\), ayant mêmes objets que \(C\), et telle que pour
+deux objets \(p,q\) de \(C\), on ait
+\[
+\mathrm{Hom}_{C_1}(p,q) = \mathrm{Hom}_C(p,q) \times \widehat{G}(p) ,
+\]
+la composition des flèches dans \(C_1\) étant induite par celle de \(C\), et par la loi de groupe du préfaisceau
+\(\widehat{G}\). La donnée d'un foncteur \(\varphi_1 : C_1 \to D\) dans une catégorie quelconque \(D\) équivaut alors à la
+donnée d'un foncteur \(\varphi : C \to D\), muni d'une opération du préfaisceau \(\widehat{G}\) sur ce dernier (i.e. la donnée,
+pour tout \(p \in \operatorname{ob} C\), d'une opération de \(\widehat{G}(p)\) sur \(\varphi(p)\), satisfaisant à une condition de fonctorialité
+évidente pour \(p\) variable). Utilisant cette observation, on définit un foncteur canonique
+\[
+(7.2.4.1) \qquad \varphi_1 : C_1 \to C' ,
+\]
+correspondant au foncteur \(\varphi : C \to C'\) de (7.2.2), associant à tout point \(p\) de \(E\) le point \(\varphi(p)\) induit sur
+\(B_G\), avec les opérations naturelles de \(\widehat{G}(p) = G_p\) sur ce dernier, provenant des opérations de \(G_p\) sur les
+\(X_p\) lorsque \(X\) parcourt \(B_G\). On laisse au lecteur le soin de prouver que (7.2.4.1) est une équivalence de
+catégories, en utilisant la structure (7.2.3) du premier foncteur de (7.2.2), et en notant que le foncteur
+naturel d'inclusion \(C \to C_1\) admet une structure analogue, relativement à l'image inverse \(P_1\) du
+préfaisceau \(P' = \widehat{E}_G\) sur \(C'\).</p></div>
+</div>
+<h4 id="IV.7.2.5">7.2.5.</h4>
+<p>On conclut en particulier que les <u>classes d'isomorphie de points de \(B_G\) correspondent
+exactement aux classes d'isomorphie de points de \(E\)</u> : tout point du topos classifiant \(B_G\) est induit, <u>à
+isomorphisme non unique près, par un point de \(E\)</u>. En particulier, lorsque \(E\) est le topos ponctuel \(P\), donc
+que \(G\) est un groupe ordinaire, alors la catégorie \(\underline{\mathrm{Point}}(B_G)\) est un groupoïde connexe à groupe
+fondamental \(G\) : tout foncteur fibre sur \(B_G\) est isomorphe (de façon non canonique) <u>au foncteur \(\omega\) "oubli
+des opérations de \(G\)"</u>, et le monoïde des endomorphismes de ce dernier foncteur est le groupe \(G\) (donc tout
+endomorphisme de \(\omega\) est un automorphisme).</p>
+<div class="thm thm-remark exercise" id="IV.7.2.6">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.2.6</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \((\mathrm{Tors})\) la catégorie des couples \((\Gamma,P) \in \mathcal{U}\), avec \(\Gamma\) un groupe et \(P\)
+un torseur à droite sous \(\Gamma\). Le foncteur \((\Gamma,P) \mapsto \Gamma\)
+\[
+(7.2.6.1) \qquad (\mathrm{Tors}) \to (\mathrm{Groupes})
+\]
+est un foncteur cofibrant. Avec les notations de 7.2.4, considérons le foncteur
+\[
+\widehat{G} : C^\circ \to (\mathrm{Groupes}) ,
+\]
+et soit \(D'\) la catégorie cofibrée sur \(C^\circ\) image inverse de la catégorie cofibrée (7.2.6.1), \(D\) la catégorie
+fibrée correspondante sur \(C\), ayant même catégories fibres que \(D'\), de sorte que pour \(p \in \operatorname{ob} C\), on ait
+\[
+D_p = \text{catégorie des } G_p\text{-torseurs à droite} .
+\]
+Construire des foncteurs canoniques
+\[
+(7.2.6.2) \qquad D \to C' = \underline{\mathrm{Point}}(B_G) , \qquad C' \to D ,
+\]
+quasi-inverses l'un de l'autre. En particulier, en conclure que la catégorie des points de \(B_G\) au-dessus d'un
+point donné \(p\) de \(E\) est canoniquement équivalente à la catégorie des torseurs à droite sous le groupe
+\(G_p\).</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(\underline{G} = (G_i)_{i \in I}\) un système projectif strict de Groupes du \(\mathcal{U}\)-topos \(E\)
+(\(I \in \mathcal{U}\) un ensemble préordonné filtrant), d'où un topos classifiant \(B_{\underline{G}}\), en calquant la définition de
+2.7.1. Déterminer la catégorie des points de \(B_{\underline{G}}\), en calquant a). (NB. On remplacera les catégories
+\((\mathrm{Tors})\) et \((\mathrm{Groupes})\) par les catégories de systèmes projectifs indexés par \(I\) de ces catégories.) En
+conclure que si \(I\) admet un ensemble cofinal dénombrable, alors tout foncteur fibre sur \(B_{\underline{G}}\) est isomorphe
+à un foncteur induit par un foncteur fibre de \(E\) (via le foncteur "oubli des opérations de \(G\)"), ce dernier
+étant déterminé à isomorphisme non unique près.</p></li>
+  <li><span class="item-label">c)</span> <p>Prenant pour \(E\) le topos ponctuel, de sorte que \(\underline{G}\) est un pro-groupe ordinaire,
+montrer que la conclusion de b) est également valable si \(I\) est quelconque, mais en revanche \(\underline{G}\) est profini
+(i.e. les \(G_i\) sont finis) : tout foncteur fibre est isomorphe au foncteur "oubli des opérations de \(G\)".</p></li>
+  <li><span class="item-label">d)</span> <p>Prenant toujours le cas où \(E\) est le topos ponctuel, donner un exemple d'un
+foncteur fibre sur \(B_{\underline{G}}\), pour un système projectif convenable \(\underline{G} = (G_i)_{i \in I}\), qui n'est pas isomorphe au
+foncteur "oubli des opérations de \(G\)".</p></li>
+  <li><span class="item-label">e)</span> <p>Considérons \(\underline{G} = (G_i)\) comme un Groupe du topos \(\widehat{I}\), et soit \(T\) une gerbe sur
+\(I\) de lien \(\underline{G}\) [3]. Montrer comment on peut "tordre" le topos classifiant \(B_{\underline{G}}\) à l'aide de la gerbe \(T\), pour
+obtenir un topos \(B_{\underline{G}}^T\), limite inductive de sous-catégories \(B^T(i)\) équivalentes (non canoniquement) aux
+topos classifiants \(B_{G_i}\). Montrer que le topos \(B_{\underline{G}}^T\) admet un foncteur fibre si et seulement si la gerbe \(T\)
+est "neutre", en établissant
+
+une équivalence de catégories entre la catégorie des foncteurs fibres de \(B_{\underline{G}}^T\) et la catégorie des sections
+de \(T\) sur \(I\). En conclure, si les \(G_i\) sont commutatifs, de sorte que la classification des gerbes sur \(I\) de lien
+\(\underline{G}\) se fait par \(\varprojlim_I^{(2)} G_i = H^2(I,\underline{G})\) (loc. cit.), un exemple d'un topos (non "vide" (2.2)) de la
+forme \(B_{\underline{G}}^T\) qui n'a pas de points. (Prendre un exemple où \(\varprojlim_I^{(2)} G_i \neq 0\).)</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="IV.7.3">7.3. Points des topos \(\widehat{C}\) ; exemples de \(\mathcal{U}\)-topos \(\widehat{C}\) dont la catégorie des points ne soit pas équivalente à une petite catégorie</h3>
+<p>Soient \(E\) un \(\mathcal{U}\)-topos, \((\varphi_i)_{i \in I}\) une famille filtrante de foncteurs fibres sur \(E\). Il résulte
+des propriétés d'exactitude des foncteurs \(\varinjlim\) (I et ) que le foncteur \(\varphi = \varinjlim \varphi_i\) est également un
+foncteur fibre : <u>toute limite inductive filtrante de foncteurs fibres est un foncteur fibre</u>. Par suite, la
+catégorie \(\underline{\mathrm{Fib}}(E)\) admet des \(\mathcal{U}\)-limites inductives filtrantes (et le foncteur d'inclusion
+\(\underline{\mathrm{Fib}}(E) \to \underline{\mathrm{Hom}}(E,(\mathcal{U}\text{-Ens}))\) y commute) ; en d'autres termes, la catégorie \(\underline{\mathrm{Point}}(E)\) admet des
+\(\mathcal{U}\)-limites projectives filtrantes. Ce fait a déjà été utilisé dans exercice 7.1.10 pour donner un exemple de
+"grosses" catégories de foncteurs fibres.</p>
+<p>On peut construire des exemples nettement plus simples, avec des topos de la forme \(E = \widehat{C}\),
+\(C \in \mathcal{U}\), en utilisant (6.8.6.1). Ceci nous donne aussitôt des exemples où \(\underline{\mathrm{Fib}}(C)\) n'est pas équivalente à
+une catégorie \(\in \mathcal{U}\) i.e. où le cardinal de l'ensemble des classes d'isomorphie d'objets de cette
+\(\mathcal{U}\)-catégorie n'est pas \(\in \mathcal{U}\). Ceci signifie que la catégorie \(\mathrm{Pro}\text{-}(C)\) n'est pas équivalente à une
+catégorie \(\in \mathcal{U}\). Il suffit par exemple de prendre pour \(D = C^\circ\) la catégorie des ensembles finis de la
+forme \([0,n]\), où \(n \ge 0\) est un entier, auquel cas \(\mathrm{Ind}(D) \approx \mathrm{Pro}(C)^\circ\) est équivalente à la catégorie
+des ensembles non vides. Le topos \(E\) est dans ce cas la catégorie bien connue des <u>ensembles
+cosimpliciaux</u>. On pourrait aussi prendre pour \(C\) la catégorie des ensembles finis non vides, on trouve que
+la catégorie des points sur le topos \(\widehat{C}\) des ensembles simpliciaux est équivalente à la catégorie des
+ensembles profinis, ou encore à la catégorie des espaces compacts totalement discontinus.</p>
+<h3 id="IV.7.4">7.4. Topos non vides sans points</h3>
+<p>L'exemple suivant est dû à P. Deligne. (Pour un autre exemple, cf. 7.2.6 d).) On prend un
+espace compact \(K\) muni d'une mesure \(\mu\), et l'ensemble ordonné \(U\) des parties mesurables de \(K\) à ensemble
+de mesure nulle près. On fait de \(U\) une catégorie \(\underline{U}\) telle que \(\operatorname{ob} \underline{U} = U\), les morphismes de \(\underline{U}\) étant les
+"morphismes d'inclusion" entre éléments de \(U\). On fait de \(\underline{U}\) un site en prenant la prétopologie pour
+laquelle \(\mathrm{Cov}(E)\) (pour \(E \in U\)) est formé des familles <u>dénombrables</u> d'éléments \(E_i\) de \(E\) majorés par \(E\),
+telles que \(E\) soit la réunion des \(E_i\) à ensemble de mesure nulle près. On en déduit un Topos
+\(\mathrm{Top}(\mu) = \underline{U}^{\sim}\), admettant l'ensemble des sous-objets de l'objet final comme famille génératrice (lequel
+topos semble avoir échappé à l'attention des probabilistes). Ce topos est un "topos vide" (2.2) si et
+seulement si \(\mu = 0\). D'autre part, la catégorie des points de ce topos est équivalent à la catégorie discrète
+définie par l'ensemble des points \(x \in K\) tels que \(\mu(\{x\}) \neq 0\) (démonstration au lecteur). Elle est donc
+vide si \(K\) n'admet pas de tels points, par exemple si \(K\) est le segment unité de la droite, avec la mesure
+induite par la mesure de Lebesgue.</p>
+<div class="thm thm-remark exercise" id="IV.7.5">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.5</span> (catégories Karoubiennes et morphismes de topos)<sup class="footnote-ref"><a id="IV-fn16ref" href="#IV-fn16">(∗)</a></sup></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soient \(C\) une catégorie, \(X\) un objet de \(C\), \(p\) un endomorphisme de \(X\). On dit
+que \(p\) est un <u>projecteur</u> si \(p^2 = p\). Prouver que si \(p\) est un projecteur, pour que \(\mathrm{Ker}(\mathrm{id}_X,p)\) soit
+représentable, il faut et il suffit que \(\mathrm{Coker}(\mathrm{id}_X,p)\) le soit, et que les deux objets de \(C\) ainsi obtenus sont
+canoniquement isomorphes. On dira alors que le projecteur \(p\) <u>admet une image</u>, et
+\(\mathrm{Ker}(\mathrm{id}_X,p) \approx \mathrm{Coker}(\mathrm{id}_X,p)\) est appelé l'<u>image du projecteur</u> \(p\) ; on l'identifie suivant le contexte à
+un sous-objet ou à un objet quotient de \(C\). Un objet isomorphe à un \(\mathrm{Im}\, p\), pour un projecteur convenable
+\(p\) dans \(X\), est appelé un <u>facteur direct de l'objet</u> \(X\) <u>de</u> \(C\). On dit que \(C\) est une <u>catégorie avec facteurs
+directs</u>, ou une <u>catégorie Karoubienne</u>, si tout projecteur dans un objet de \(C\) admet une image. Si
+\(F : C \to C'\) est un foncteur qui commute aux noyaux ou aux conoyaux, alors \(F\) transforme un projecteur
+admettant une image en un projecteur admettant une image.</p></li>
+  <li><span class="item-label">b)</span> <p>Montrer que pour toute catégorie \(C\), on peut trouver un foncteur
+\(\varphi : C \to \mathrm{kar}(C)\) de \(C\) dans une catégorie karoubienne (déterminée à équivalence près), tel que pour toute
+catégorie karoubienne \(C'\), le foncteur
+\[
+f \mapsto f \circ \varphi : \underline{\mathrm{Hom}}(\mathrm{kar}(C),C') \to \underline{\mathrm{Hom}}(C,C')
+\]
+soit une équivalence de catégories ; on appelera \(C'\) l'<u>enveloppe de Karoubi</u> de la catégorie \(C\). (Hint :
+prendre pour \(\operatorname{ob} \mathrm{kar}(C)\) l'ensemble des couples \((X,p)\), avec \(X \in \operatorname{ob} C\) et \(p\) un projecteur dans \(X\), et pour
+\(\mathrm{Hom}((X,p),(Y,q))\) la partie de \(\mathrm{Hom}(X,Y)\) formée des \(f : X \to Y\) tels que \(f = qfp\).) Montrer que \(\varphi\) est
+pleinement fidèle.</p></li>
+  <li><span class="item-label">c)</span> <p>Soit \(F : E \to E'\) un foncteur d'une catégorie dans une autre. Montrer que si \(F\)
+commute à un certain type de limites inductives ou projectives, il en est de même de tout facteur direct de
+\(F\). En particulier, si \(E\) et \(E'\) sont des \(\mathcal{U}\)-topos et si \(F\) est un foncteur image inverse pour un morphisme
+de topos \(E' \to E\), alors il en est de même de tout facteur direct de \(F\) ; par suite, la catégorie
+\(\underline{\mathrm{Homtop}}(E',E)\) est karoubienne, et en particulier la catégorie \(\underline{\mathrm{Point}}(E)\) est karoubienne.</p></li>
+  <li><span class="item-label">d)</span> <p>Montrer que pour toute \(\mathcal{U}\)-catégorie \(C\), la catégorie \(\mathrm{Ind}(C)\) est
+karoubienne (où \(\mathrm{Ind}(C)\) est formée avec les systèmes inductifs de \(C\) indexés par un ensemble préordonné
+filtrant \(I \in \mathcal{U}\)). (Si \(C \in \mathcal{U}\), utiliser par exemple le fait (7.3) que \(\mathrm{Ind}(C)\) est équivalente à la catégorie
+\(\underline{\mathrm{Fib}}(\widehat{C^\circ}) = \underline{\mathrm{Point}}(\widehat{C^\circ})^\circ\).) En conclure une autre construction de \(\mathrm{kar}(C)\) comme sous-catégorie
+pleine de \(\mathrm{Ind}(C)\) formée des images dans \(\mathrm{Ind}(C)\) des projecteurs d'objets \(X\) de \(C\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.6">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.6</span> (Morphismes essentiels de topos, points essentiels)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(f : E \to F\) un morphisme de topos. Montrer que les conditions suivantes
+sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>\(f_!\) existe, i.e. \(f^*\) admet un adjoint à gauche.</p></li>
+  <li><span class="item-label">ii)</span> <p>\(f^*\) commute aux \(\mathcal{U}\)-limites projectives.</p></li>
+  <li><span class="item-label">ii')</span> <p>\(f^*\) commute aux \(\mathcal{U}\)-produits.</p></li>
+  </ol>
+  <p>On dira alors que \(f\) est un <u>morphisme essentiel</u> du topos \(E\) dans le topos \(F\). Montrer que si \(f\)
+satisfait à ces conditions, il en est de même de tout facteur direct de \(f\). (Utiliser 1.8 et 7.5 c).)</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(E\) un topos. On appelle <u>point essentiel</u> du topos \(E\) tout point \(p : P \to E\)
+de \(E\) tel que \(p_!\) existe. Montrer que si \(E = \mathrm{Top}(X)\), \(X\) espace topologique, et si \(p\) est le point de \(E\) défini
+par un \(x \in X\), alors \(p\) est essentiel si et seulement si \(x\) admet un plus petit voisinage ouvert \(U\) (ce qui
+signifie, si les points de \(X\) sont fermés, que \(x\) est un <u>point isolé</u> de \(X\)). Pour qu'un morphisme de topos
+\(f : E \to F\) soit essentiel (a)), il faut que \(f\) transforme points essentiels en points essentiels, et cette
+condition est également suffisante lorsque \(E\) admet suffisamment de points essentiels (i.e. si la famille de
+ces points est conservative ) (cf. d)).</p></li>
+  <li><span class="item-label">c)</span> <p>Pour qu'un point \(p\) du topos \(E\) soit essentiel, il faut et il suffit que le foncteur
+fibre associé soit représentable par un objet \(X\) de \(E\). Pour que le foncteur covariant \(\varphi : E \to (\mathrm{Ens})\)
+représenté par un objet donné \(X\) de \(E\) soit un foncteur fibre (i.e. définisse un point, nécessairement
+essentiel, de \(E\)), il faut et il suffit que \(X\) soit connexe non vide (4.3.5), et projectif (i.e. que le foncteur \(\varphi\)
+transforme épimorphismes en épimorphismes). (Hint : montrer d'abord que pour que \(\varphi\) commute aux
+sommes, il faut et il suffit que \(X\) soit connexe non vide, puis utiliser le critère 4.9.4.) En conclure une
+équivalence entre la catégorie \(\underline{\mathrm{Pointess}}(E)\) et la sous-catégorie pleine \(P\) de \(E\) formée des objets connexes
+non vides projectifs.</p></li>
+  <li><span class="item-label">d)</span> <p>Montrer que la topologie de \(P\) induite par celle de \(E\) est la topologie chaotique.
+En conclure l'équivalence des conditions suivantes sur \(E\) (due à J.E ROOS [12 c], prop. 1]) : (i) La famille
+des points essentiels de \(E\) est conservative ; (ii) La sous-catégorie pleine \(P\) de \(E\) formée des objets
+connexes-non vides projectifs est génératrice ; (iii) \(E\) est équivalent à un topos de la forme \(\widehat{C}\), où \(C\) est
+une catégorie équivalente à une catégorie \(\in \mathcal{U}\) (ou, si on préfère, \(C \in \mathcal{U}\)). (Utiliser c) et le fait que si \(P\)
+est génératrice, le foncteur naturel \(E \to P^{\sim}\) est une équivalence de catégories.)</p></li>
+  <li><span class="item-label">e)</span> <p>La catégorie des points essentiels d'un topos \(E\) est karoubienne (cf. (7.5 c)).
+Soit \(C\) une catégorie équivalente à une catégorie \(\in \mathcal{U}\). Prouver que le foncteur pleinement fidèle
+canonique (4.6.2)
+\[
+C \to \underline{\mathrm{Point}}(\widehat{C})
+\]
+se factorise par un foncteur
+\[
+C \to \underline{\mathrm{Pointess}}(\widehat{C}) ,
+\]
+qui fait de \(\underline{\mathrm{Pointess}}(\widehat{C})\) une <u>enveloppe de Karoubi</u> (7.5 b)) <u>de</u> \(C\). En particulier, ce foncteur est une
+équivalence de catégories si et seulement si la catégorie \(C\) est karoubienne. (Hint : utilisant c), prouver
+que tout point isolé de \(\widehat{C}\) est isomorphe à un facteur direct d'un \(X \in \operatorname{ob} C\).)</p></li>
+  <li><span class="item-label">f)</span> <p>Soient \(C\) et \(C'\) deux catégories équivalentes à des catégories \(\in \mathcal{U}\). Prouver que
+le foncteur pleinement fidèle canonique (4.6.2)
+\[
+\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Homtop}}(\widehat{C},\widehat{C}')
+\]
+prend ses valeurs dans la sous-catégorie pleine \(\underline{\mathrm{Homtopess}}(\widehat{C},\widehat{C}')\) des morphismes essentiels <u>de topos</u>
+(a)), et que le foncteur induit
+\[
+\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Homtopess}}(\widehat{C},\widehat{C}')
+\]
+est une équivalence de catégories si et seulement si \(C\) est vide ou \(C'\) est karoubienne. (Utiliser g)
+ci-dessous.)</p></li>
+  <li><span class="item-label">g)</span> <p>Soient \(C\) une catégorie équivalente à une catégorie \(\in \mathcal{U}\), et \(E\) un topos. Définir
+une équivalence entre la catégorie \(\underline{\mathrm{Homtopess}}(\widehat{C},E)\) des morphismes essentiels de topos \(\widehat{C} \to E\), et
+la catégorie \(\underline{\mathrm{Hom}}(C,\underline{\mathrm{Pointess}}(E))\). (Utiliser b) et le fait que \(\widehat{C}\) a suffisamment de points
+essentiels).</p></li>
+  <li><span class="item-label">h)</span> <p>Soit \(C\) une catégorie finie. Prouver que tout point de \(\widehat{C}\) est essentiel, et que
+\(\underline{\mathrm{Point}}(\widehat{C})\) est équivalente à une catégorie finie. (Noter que l'enveloppe de Karoubi de \(C\) est finie, et
+utilisant 6.8.6.1, se ramener à prouver que si \(C\) est une catégorie karoubienne finie, alors le foncteur
+canonique \(C \to \mathrm{Pro}(C)\) est une équivalence de catégories). Utilisant b), en conclure que tout morphisme de
+topos \(\widehat{C} \to \widehat{C}\) est essentiel, et \(\underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Hom}}(\widehat{C},\widehat{C}')\) est une équivalence si et seulement si
+\(C\) est vide ou \(C'\) karoubienne.</p></li>
+  <li><span class="item-label">i)</span> <p>Soit \(X\) un espace topologique, \(f : \mathrm{Top}(X) \to P\) le morphisme de topos déduit de
+l'application continue de \(X\) dans l'espace ponctuel. Montrer que \(f\) est essentiel si et seulement si l'espace
+\(X\) est <u>localement connexe</u>, i.e. satisfait la condition suivante : pour tout \(x \in X\) et tout voisinage ouvert \(U\)
+de \(x\), la composante connexe de \(x\) dans \(U\) est un voisinage de \(x\), ou encore : pour tout ouvert \(U\) de \(X\),
+les composantes connexes de \(U\) sont ouvertes. (cf. 8.7 b) pour généralisation).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.7">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.7</span> (Points inhabituels d'un topos classifiant)<sup class="footnote-ref"><a id="IV-fn17ref" href="#IV-fn17">(∗)</a></sup></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(G\) un monoïde. Pour que \(G\) contienne un élément \(g\) tel que \(g \neq e\),
+\(g^2 = g\), il faut et il suffit que le topos classifiant \(B_G\) admette un point essentiel qui n'est pas isomorphe
+au point banal (correspondant au foncteur fibre "oubli des opérations de \(G\)"). (Utiliser 7.6 e)).</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(G\) le monoïde additif des entiers \(\ge 0\). Montrer que tout point essentiel du
+topos classifiant \(B_G\) est isomorphe au point banal. Construire un point de \(B_G\) qui n'est pas isomorphe au
+point banal. Montrer que la catégorie \(\underline{\mathrm{Point}}(B_G)\) n'est pas équivalente à une catégorie \(\in \mathcal{U}\).</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.7.8">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.8</span> (Topologie sur Point(E), et topos associés aux ensembles ordonnés)</div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(E\) un topos. Désignons par \(\underline{\mathrm{Point}}'E\) l'ensemble des classes, à
+isomorphisme près, de points de \(E\). Pour tout ouvert \(U\) de \(E\), soit \(U'\) l'ensemble des classes de points \(p\)
+de \(E\) tels que \(U_p \neq \varnothing\). Montrer que \(U \mapsto U'\) est une application croissante de l'ensemble ordonné
+\(\mathrm{Ouv}(E)\) des ouverts de \(E\) dans l'ensemble des parties de \(X = \underline{\mathrm{Point}}(E)\), et que cette application commute
+aux Inf finis aux Sup quelconques. En conclure que l'ensemble des parties de \(X\) de la forme \(U'\) définit sur
+\(X\) une topologie (dite <u>topologie canonique sur l'ensemble des classes de points du topos</u> \(E\)). Montrer que
+si \(E\) a suffisamment de points, l'application \(U \mapsto U'\) est un isomorphisme de l'ensemble ordonné
+\(\mathrm{Ouv}(E)\) avec l'ensemble ordonné \(\mathrm{Ouv}(X)\).</p></li>
+  <li><span class="item-label">b)</span> <p>Soit \(\mathcal{O} \in \mathcal{U}\) un ensemble ordonné admettant des Inf finis et des Sup
+quelconques, qui définit donc une catégorie \(\mathrm{cat}(\mathcal{O})\) ayant des produits finis et des sommes quelconques.
+Nous dirons qu'une famille de morphismes \(U_i \to U\) de même but \(U\) est couvrante si \(U\) est le Sup des \(U_i\).
+Supposant que dans \(\mathrm{cat}(\mathcal{O})\) les sommes sont universelles i.e. que dans \(\mathcal{O}\) les Sup quelconques commutent
+aux Inf, on définit ainsi sur \(\mathrm{cat}(\mathcal{O})\) une topologie qui en fait un site, d'où un topos \(\mathrm{cat}(\mathcal{O})^{\sim}\), noté
+aussi simplement \(\mathcal{O}^{\sim}\). Montrer que \(\mathcal{O}\) est canoniquement isomorphe à \(\mathrm{Ouv}(\mathcal{O}^{\sim})\).</p>
+  <p>Montrer que la catégorie \(\underline{\mathrm{Homtop}}(E,\mathcal{O}^{\sim})\) est équivalente à la catégorie associée à l'ensemble
+ordonné des morphismes d'ensembles ordonnés \(\mathcal{O} \to \mathrm{Ouv}(E)\) qui commutent aux Inf finis et aux Sup
+quelconques. (Utiliser le critère 4.9.4.) Si \(\mathcal{O}'\) est un ensemble ordonné satisfaisant aux mêmes conditions
+que \(\mathcal{O}\), conclure que \(\underline{\mathrm{Homtop}}(\mathcal{O}^{\sim},\mathcal{O}'^{\sim})\) est équivalente à la catégorie associée à l'ensemble
+ordonné de tous les morphismes d'ensembles ordonnés \(\mathcal{O} \to \mathcal{O}'\) qui commutent aux Inf finis et aux Sup
+quelconques.</p></li>
+  <li><span class="item-label">c)</span> <p>Montrer que pour que le topos \(E\) soit équivalent à un topos de la forme
+\(\mathcal{O}^{\sim}\), avec \(\mathcal{O}\) comme dans b), il faut et il suffit que la famille des ouverts de \(E\) soit génératrice dans
+\(E\). Pour qu'il soit équivalent à un \(\mathrm{Top}(X)\) pour \(X \in \mathcal{U}\), il faut et il suffit qu'il satisfasse à la condition
+précédente et qu'il ait suffisamment de points. Supposant réalisée la première condition, exprimer la
+seconde en termes de la structure de l'ensemble ordonné \(\mathcal{O} = \mathrm{Ouv}(E)\), en utilisant la dernière assertion
+de b).</p></li>
+  <li><span class="item-label">d)</span> <p>Définir un morphisme de topos canonique
+\[
+E \to \mathrm{Ouv}(E)^{\sim} ,
+\]
+qui soit universel (à équivalence près) pour les morphismes de \(E\) dans des topos engendrés par leurs
+ouverts (cf. c)).</p></li>
+  <li><span class="item-label">e)</span> <p>Soit \(X'\) un <u>petit</u> sous-ensemble de \(X = \underline{\mathrm{Point}}(E)\), qu'on munit de la
+topologie induit par celle de \(X\). Définir un morphisme canonique de topos
+\[
+\mathrm{Ouv}(E)^{\sim} \to \mathrm{Top}(X') ,
+\]
+qui est une équivalence lorsque la famille \(X'\) de points de \(E\) est conservative. En conclure alors un
+morphisme canonique de topos
+\[
+E \to \mathrm{Top}(X') .
+\]
+Donner une caractérisation universelle (à équivalence près) de ce morphisme de topos pour les morphismes
+du topos \(E\) dans des topos de la forme \(\mathrm{Top}(Y)\). (Noter à ce propos qu'à équivalence près, \(\mathrm{Top}(X')\) ne
+dépend pas de la petite famille conservative de foncteurs fibres choisie, ou ce qui revient au même (4.2),
+que \(X'_{\mathrm{sob}}\) ne dépend pas à homéomorphisme près du choix d'une telle famille).</p></li>
+  <li><span class="item-label">f)</span> <p>Supposons que la catégorie \(\underline{\mathrm{Point}}(E)\) ne soit pas équivalente à une petite
+catégorie (cf. 7.3), et que \(E\) admette une petite famille conservative de foncteurs fibres. Montrer que si
+une telle famille est prise assez grande, la partie \(X'\) de \(\underline{\mathrm{Point}}(E)\) qu'elle définit n'est pas un espace
+topologique sobre pour la topologie induite.</p></li>
+  <li><span class="item-label">g)</span> <p>Pour les relations avec l'exercice 7.6, cf. 8.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn16"><p>(∗) Comparer I 8.7.8. </p> <a class="backref" href="#IV-fn16ref">↩</a></li><li id="IV-fn17"><p>(∗) cf. aussi 7.2.6 d). </p> <a class="backref" href="#IV-fn17ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-6.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV-8.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-7">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

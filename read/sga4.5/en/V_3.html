@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>5 · Poincaré duality for curves — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 5, Poincaré duality for curves. In this section, we prove the compatibility ([I]Arcata 6.2.2.3 ).">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/V_3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/V_3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/V_3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/V_3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5 · Poincaré duality for curves — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 5, Poincaré duality for curves. In this section, we prove the compatibility ([I]Arcata 6.2.2.3 ).">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/V_3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"5 · Poincaré duality for curves — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/V_3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/V_3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 5</nav>
+<main>
+<h2 id="V:3">3 Poincaré duality for curves</h2>
+<p>In this section, we prove the compatibility ([I]Arcata
+<a class="ref" href="#I:eq:6-2-3-3">6.2.2.3</a>).</p>
+<h3 id="V:3-1">3.1 </h3>
+<p>The notations are those of ([I]Arcata <a class="ref" href="#I:6-2-3">6.2.3</a>): \(\overline{X}\) is
+a projective, smooth, and connected curve over an algebraically closed field \(k\),
+\(D\) is a reduced divisor on \(\overline{X}\), \(0\) a point of
+\(X=\overline{X}\setminus D\)</p>
+<div class="displaymath" id="disp-V:3-1">
+\[
+\xymatrix{
+  X \ar@{^{(}-&gt;}[r]^-j 
+    &amp; \overline{X} 
+    &amp; D , \ar[l]_-i}
+\]
+</div>
+<p>and \(\operatorname{Pic}_D(\overline{X})=\underline{\operatorname{H}}^1(\overline{X},_D\mathbb{G}_m)\) where \(_D\mathbb{G}_m\) is the sheaf of
+sections of \(\mathbb{G}_m\) congruent to \(1\mod D\). We recall that
+\(\underline{\operatorname{H}}^1(X,\boldsymbol{\mu}_n) = \operatorname{Pic}_D^0(\overline{X})_n\), and that \(x\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{O}(x)\) defines a
+canonical map \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}_D(\overline{X})\). We set
+\(f_0(x)=f(x)-f(0):X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Pic}_D^0(\overline{X})\).</p>
+<p>Let us again denote by \(j\) the inclusion of \(X\times X\) in \(X\times \overline{X}\). The
+diagonal \(\Delta\) of \(X\times X\) is closed in \(X\times \overline{X}\); it
+defines a class in
+\(\underline{\operatorname{H}}_\Delta^2(X\times X,\boldsymbol{\mu}_n)=\underline{\operatorname{H}}_\Delta^2(X\times \overline{X},j_!\boldsymbol{\mu}_n)\). We denote by
+\(c\) its image in \(\underline{\operatorname{H}}^2(X\times \overline{X},j_!\boldsymbol{\mu}_n)\).</p>
+<p>The Künneth formula ensures that</p>
+<div class="displaymath" id="disp-V:3-2">
+\[
+\underline{\operatorname{H}}^\bullet(X\times \overline{X},j_!\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^\bullet(X,\mathbb{Z}/n)\otimes \underline{\operatorname{H}}^\bullet(\overline{X},j_!\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^\bullet(X,\mathbb{Z}/n)\otimes \underline{\operatorname{H}}_c^\bullet(X,\boldsymbol{\mu}_n) \text{.}
+\]
+</div>
+<p>We propose to compute the \((1,1)\)-component of \(c\),</p>
+<div class="displaymath" id="disp-V:3-3">
+\[
+c^{1,1} \in \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)) = \underline{\operatorname{H}}^1\left(X,\operatorname{Pic}_D^0(\overline{X})_n\right) \text{.}
+\]
+</div>
+<p>The exact sequence</p>
+<div class="displaymath" id="disp-V:3-4">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X})_n \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r]^n 
+    &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r] 
+    &amp; 0 
+}
+\]
+</div>
+<p>makes \(\operatorname{Pic}_D^0(\overline{X})\) a \(\operatorname{Pic}_D^0(\overline{X})_n\)-torsor over
+\(\operatorname{Pic}_D^0(\overline{X})\). Let us denote by \(u\) the class, in
+\(\underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n))=\underline{\operatorname{H}}^1(X,\operatorname{Pic}_D^0(\overline{X})_n)\), of its inverse
+image under \(f_0\).</p>
+<div class="thm thm-plain proposition_" id="V:3-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="V:3-2"></span>
+With the preceding notations, \(c^{1,1}=-u\).</p></div>
+</div>
+<p>Let \(e\) be the difference of the images in \(\underline{\operatorname{H}}^2(X\times \overline{X},j_!\boldsymbol{\mu}_n)\) of the
+cohomology classes of \(\Delta\) and \(X\times\{0\}\) being of Künneth
+type \((0,2)\), we have \(c^{1,1}=e^{1,1}\). Consider the Leray spectral sequence
+for \(\mathrm{pr}_1:X\times \overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) and the sheaf \(j_!\boldsymbol{\mu}_n\):</p>
+<div class="displaymath" id="disp-V:3-5">
+\[
+E_2^{pq} = \underline{\operatorname{H}}^p(X,\mathsf{R}^q {\mathrm{pr}_1}_\ast j_!\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^p(X,\underline{\operatorname{H}}_c^q(X,\boldsymbol{\mu}_n)) \Rightarrow \underline{\operatorname{H}}^{p+q}(X\times \overline{X},j_!\boldsymbol{\mu}_n) \text{.}
+\]
+</div>
+<p>It degenerates: it is the tensor product of \(\underline{\operatorname{H}}^\bullet(X)\) with the
+(trivial) Leray spectral sequence for \(\overline{X}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Spec}(k)\) and the sheaf
+\(j_!\boldsymbol{\mu}_n\). The divisor \(\Delta-X\times\{0\}\) is fibre by fibre of degree
+\(0\), so that the image of \(e\) in \(E^{02}\) is zero. We may thus speak
+of its image \(\overline{e}\) in \(E^{1,1}\), and we must show that
+\(\overline{e} = -u\).</p>
+<p>Let \(\mathscr{G}\) on \(X\times\overline{X}\) be the subsheaf of \(\mathbb{G}_m\) formed by the local
+sections whose restriction to the subscheme \(X\times D\) is \(1\). We again have
+an exact sequence</p>
+<div class="equation" id="V:eq:3-2-1">
+\[
+\tag{3.2.1}
+\xymatrix{
+  0 \ar[r] 
+    &amp; j_!\boldsymbol{\mu}_n \ar[r] 
+    &amp; \mathscr{G} \ar[r] 
+    &amp; \mathscr{G} \ar[r] 
+    &amp; 0 
+}
+\]
+</div>
+<p>and \(e\) is the image under \(\partial\) of the class \(e_1\in \underline{\operatorname{H}}^1(X\times\overline{X},\mathscr{G})\)
+of the invertible sheaf \(\mathscr{O}(\Delta-X\times\{0\})\) trivialized by \(1\) on
+\(X\times D\).</p>
+<p>The direct image under \(\mathsf{R}\mathrm{pr}_{1\ast}\) of the distinguished triangle defined by
+(<a class="ref" href="#V:eq:2-2-1">2.2.1</a>) is a distinguished triangle</p>
+<div class="equation" id="V:eq:3-2-2">
+\[
+\tag{3.2.2}
+\xymatrix{
+  &amp; \ar[r]^-\partial 
+    &amp; \mathsf{R} \mathrm{pr}_{1\ast} j_!\boldsymbol{\mu}_n \ar[r] 
+    &amp; \mathsf{R} \mathrm{pr}_{2\ast}\mathscr{G} \ar[r] 
+    &amp; \mathsf{R} \mathrm{pr}_{2\ast}\mathscr{G} \ar[r]^-\partial 
+    &amp; 
+}
+\]
+</div>
+<p>and the diagram</p>
+<div class="displaymath" id="disp-V:3-6">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^1(X\times \overline{X},\mathscr{G}) \ar[r]^-\partial \ar@{=}[d]^-{(1)} 
+    &amp; \underline{\operatorname{H}}^2(X\times \overline{X},j_!\boldsymbol{\mu}_n) \ar@{=}[d] \\
+  \underline{\operatorname{H}}^1(X,\mathsf{R}\mathrm{pr}_{1\ast} \mathscr{G}) \ar[r]^-\partial 
+    &amp; \underline{\operatorname{H}}^2(X,\mathsf{R}\mathrm{pr}_{1\ast} j_!\boldsymbol{\mu}_n) 
+}
+\]
+</div>
+<p>is commutative: our problem becomes that of identifying the image in
+\(E^{11}=\underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n))\) (the image in \(E^{02}\) being zero) of
+the image under
+\(\partial_{\text{(3.2.2)}}:\underline{\operatorname{H}}^1(X,\mathsf{R}\mathrm{pr}_{1\ast}\mathscr{G}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^2(X,\mathsf{R}\mathrm{pr}_{1\ast} j_!\boldsymbol{\mu}_n)\)
+of the class, again denoted \(e_1\), which corresponds to \(e_1\) by
+(1).</p>
+<p>The sheaf \(\mathsf{R}^1\mathrm{pr}_{1\ast}\mathscr{G}\) is defined by the group scheme
+over \(X\) that is the inverse image of the algebraic group \(\operatorname{Pic}_D(\overline{X})\) over
+\(\operatorname{Spec}(k)\), and the image of \(e_1\) in
+\(\underline{\operatorname{H}}^0(X,\mathsf{R}^1\mathrm{pr}_\ast\mathscr{G}) = \hom(X,\operatorname{Pic}_D(\overline{X}))\) is \(f_0\).</p>
+<p>Let us represent the triangle (<a class="ref" href="#V:eq:3-2-2">3.2.2</a>) as defined by a short
+exact sequence of complexes of sheaves.</p>
+<div class="displaymath" id="disp-V:3-7">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \mathscr{A} \ar[r] 
+    &amp; \mathscr{B} \ar[r] 
+    &amp; \mathscr{C} \ar[r] 
+    &amp; 0 .
+}
+\]
+</div>
+<p>Let \(\mathscr{B}'\) be the subsheaf of</p>
+<div class="displaymath" id="disp-V:3-8">
+\[
+\tau_{\leqslant 1} \mathscr{B} : \cdots \mathscr{B}^0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \ker(d) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0 \cdots
+\]
+</div>
+<p>obtained by replacing \({\mathscr{B}'}^1=\ker(d)\) by the inverse image, under
+\(\ker(d)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\underline{\operatorname{H}}}^1(\mathscr{B}) = \operatorname{Pic}_D(\overline{X})\) over \(X\), of
+\(\operatorname{Pic}_D^0(\overline{X})\) over \(X\). Let \(\mathscr{A}'=\mathscr{A}\cap \mathscr{B}'\) and \(\mathscr{C}'\) be the image of
+\(\mathscr{B}'\). We have \(\mathscr{A}'=\tau_{\leqslant 1}(\mathscr{A})\), and \(\mathscr{C}'\) is deduced from \(\mathscr{C}\)
+as \(\mathscr{B}'\) from \(\mathscr{B}\), whence a commutative diagram of short exact sequences</p>
+<div class="equation" id="V:eq:3-2-3">
+\[
+\tag{3.2.3}
+\xymatrix{
+  0 \ar[r] 
+    &amp; \mathscr{A} \ar[r] 
+    &amp; \mathscr{B} \ar[r] 
+    &amp; \mathscr{C} \ar[r] 
+    &amp; 0 \\
+  0 \ar[r] 
+    &amp; \tau_{\leqslant 1} \mathscr{A} \ar[r] \ar[u] \ar[d] 
+    &amp; \mathscr{B}' \ar[r] \ar[u] \ar[d] 
+    &amp; \mathscr{C}' \ar[r] \ar[u] \ar[d] 
+    &amp; 0 \\
+  0 \ar[r] 
+    &amp; \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)[1] \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X})[1] \ar[r] 
+    &amp; \operatorname{Pic}_D^0(\overline{X})[1] \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<p>where the last row must be viewed as an exact sequence of complexes
+of sheaves concentrated in degree \(1\) on \(X\).</p>
+<ol class="enumerate">
+<li><p>\(e\in \mathsf{H}^2(X,\mathscr{A})\) comes from
+    \(\widetilde e\in \mathsf{H}^2(X,\tau_{\leqslant 1}\mathscr{A})\) (since its image in
+    \(E^{02}\) is zero). We seek the image \(\overline{e}\) of \(\widetilde e\) in
+    \(\mathsf{H}^2(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)[-1]) = \underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n))\).</p></li>
+<li><p>\(e_1\in \mathsf{H}^1(X,\mathscr{C})\) comes from \(\widetilde e_1\in \mathsf{H}^1(X,\mathscr{C}')\),
+    since its image \(f_0\) in \(\underline{\operatorname{H}}^0(X,\operatorname{Pic}_D(\overline{X}))\) lies in
+    \(\underline{\operatorname{H}}^0(X,\operatorname{Pic}_D^0(\overline{X}))\). We may take
+    \(\widetilde e=\partial \widetilde e_1\).</p></li>
+<li><p>We thus have \(\overline{e} = \partial f_0\), where \(\partial \) is defined by
+    (<a class="ref" href="#V:eq:3-2-2">3.2.2</a>), and where we use the usual isomorphisms
+    \(\mathsf{H}^2(X,\mathscr{F}[-1]) = \underline{\operatorname{H}}^1(X,\mathscr{F})\). These isomorphisms anticommute with
+    \(\partial\), so that \(\overline{e}=-\partial f_0\), for \(\partial\) defined
+    by the exact sequence</p>
+<div class="displaymath" id="disp-V:3-9">
+\[
+\xymatrix{
+      0 \ar[r] 
+        &amp; \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) \ar[r] 
+        &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r] 
+        &amp; \operatorname{Pic}_D^0(\overline{X}) \ar[r] 
+        &amp; 0 
+    }
+\]
+</div>
+<p>We conclude by ([IV]Cycles, <a class="ref" href="#IV:1-1-1">1.1.1</a>).</p></li>
+</ol>
+<h3 id="V:3-3">3.3 </h3>
+<p>For every homomorphism \(\varphi:\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n\), let
+\(\varphi(u)\in \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\) be the image of \(u\) under
+\(\varphi:\underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\). If
+\(x\in \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)\), the cup-product \(\varphi(u)\smallsmile x\) is in
+\(\underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n)\). We propose to prove that</p>
+<div class="thm thm-plain proposition_" id="V:3-4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="V:3-4"></span>
+\(\operatorname{tr}(\varphi(u)\smallsmile x) = \varphi(x)\).</p></div>
+</div>
+<p>This identity is deduced, by applying \(\varphi\), from</p>
+<div class="equation" id="V:eq:3-4-1">
+\[
+\tag{3.4.1}
+  \operatorname{tr}(u\smallsmile x) = x
+\]
+</div>
+<p>where \(\operatorname{tr}\) is this time the map</p>
+<div class="displaymath" id="disp-V:3-10">
+\[
+\xymatrix{
+  \operatorname{tr}:\underline{\operatorname{H}}_c^2(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)\otimes\boldsymbol{\mu}_n) \ar[r] 
+    &amp; \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) ,
+}
+\]
+</div>
+<p>so that \(x\mapsto \operatorname{tr}(u\smallsmile x)\) is the composite map</p>
+<div class="equation" id="V:eq:3-4-2">
+\[
+\tag{3.4.2}
+\begin{aligned}
+&amp;\xymatrix{
+  \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) \ar[r]^-{u\otimes x} 
+    &amp; \underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)) \otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) 
+    &amp; \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) \otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) \ar[l]_-\sim} \\ &amp;\xymatrix{
+    \ar[r]^-{(1)} 
+      &amp; \underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) \otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) \ar[r]^-{\operatorname{tr}\otimes\operatorname{id}} 
+      &amp; \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n)
+}
+\end{aligned}
+\]
+</div>
+<p>where (1) is given by
+\(a\otimes b\otimes c\mapsto (a\smallsmile c)\otimes b\).</p>
+<p>Let us express this morphism in terms of the trace morphism
+\(\operatorname{tr}:\underline{\operatorname{H}}_c^3(X\times X,\boldsymbol{\mu}_n^{\otimes 2}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n)\) relative to the
+second projection. For \(x\in \underline{\operatorname{H}}_c^3\), \(\operatorname{tr}(x)\) is computed as follows: of its
+Künneth components, we keep only the one of type \((2,1)\), and we apply
+\(\operatorname{tr}:\underline{\operatorname{H}}_c^2(X,\boldsymbol{\mu}_n) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathbb{Z}/n\).</p>
+<p>Let us denote by \(u'\) the image of \(u\) under the map</p>
+<div class="displaymath" id="disp-V:3-11">
+\begin{align*}
+&amp;\xymatrix{
+  \underline{\operatorname{H}}^1(X,\underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n))
+    &amp; \underline{\operatorname{H}}^1(X,\mathbb{Z}/n) \otimes \underline{\operatorname{H}}_c^1(X,\boldsymbol{\mu}_n) = \underline{\operatorname{H}}^1(X,\mathbb{Z}/n)\otimes \underline{\operatorname{H}}^1(\overline{X},j_!\boldsymbol{\mu}_n) \ar[l]_-\sim} \\
+&amp;\xymatrix{
+  \ar[r]
+    &amp; \underline{\operatorname{H}}^2(X\times \overline{X},\mathbb{Z}/n\boxtimes j_!\boldsymbol{\mu}_n) .
+}
+\end{align*}
+</div>
+<p>In view of the relation between Künneth and cup-product, we have</p>
+<div class="displaymath" id="disp-V:3-12">
+\[
+\operatorname{tr}(u\smallsmile x) = -\operatorname{tr}(u'\smallsmile \mathrm{pr}_1^\ast x) \text{.}
+\]
+</div>
+<p>The second cup-product is that of ([IV]Cycle <a class="ref" href="#IV:1-2-4">1.2.4</a>):</p>
+<div class="displaymath" id="disp-V:3-13">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^2(X\times \overline{X},\mathbb{Z}/n\boxtimes j_!\boldsymbol{\mu}_n) \otimes \underline{\operatorname{H}}^1(\overline{X}\times \overline{X},j_!\boldsymbol{\mu}_n\boxtimes \mathbb{Z}/n) \ar[r] 
+    &amp; \underline{\operatorname{H}}^3(\overline{X}\times \overline{X},j_!\boldsymbol{\mu}_n \boxtimes j_!\boldsymbol{\mu}_n) .
+}
+\]
+</div>
+<p>The sign – comes from the permutation of two symbols of degree \(1\) in
+(1). Since \(c\smallsmile\mathrm{pr}_1^\ast x\) and
+\(c^{1,1}\smallsmile \mathrm{pr}_1^\ast\) have the same \((2,1)\)-Künneth component,
+and since \(u'=c^{1,1}\), we have</p>
+<div class="displaymath" id="disp-V:3-14">
+\[
+\operatorname{tr}(u\smallsmile x) = \operatorname{tr}(c\smallsmile \mathrm{pr}_1^\ast x) \text{.}
+\]
+</div>
+<p>The cup-product on the right can this time be interpreted as the
+cup-product ([IV]Cycle <a class="ref" href="#IV:1-2-5">1.2.5</a>) of
+\(\operatorname{cl}(\Delta)\in \underline{\operatorname{H}}_\Delta^2(X\times X,\boldsymbol{\mu}_n)\) with
+\(\mathrm{pr}_1^\ast x\in \underline{\operatorname{H}}_c^1(\Delta,\boldsymbol{\mu}_n)\). On \(\Delta\), we have
+\(\mathrm{pr}_1=\mathrm{pr}_2\), whence</p>
+<div class="displaymath" id="disp-V:3-15">
+\[
+\operatorname{tr}(c\smallsmile \mathrm{pr}_1^\ast x) = \operatorname{tr}(\operatorname{cl}(\Delta)\smallsmile \mathrm{pr}_1^\ast x) = \operatorname{tr}(\operatorname{cl}(\Delta)\smallsmile \mathrm{pr}_2^\ast x) = \operatorname{tr}(\operatorname{cl}(\Delta))\smallsmile x = x \text{.}
+\]
+</div>
+<nav class="pager"><span><a href="V_2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V_4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#V:3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

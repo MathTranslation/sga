@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VI · 7. Topos et sites fibrés — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 7. Topos et sites fibrés. Définition 7.1.1 Soit \mathcal{U} un univers. Un \mathcal{U}-topos fibré sur une catégorie I est une catégorie fibrée sur I (6.1) p : F \to I dont les…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/VI-7.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/VI-7.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/VI-7.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/VI-7.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VI · 7. Topos et sites fibrés — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé VI, 7. Topos et sites fibrés. Définition 7.1.1 Soit \mathcal{U} un univers. Un \mathcal{U}-topos fibré sur une catégorie I est une catégorie fibrée sur I (6.1) p : F \to I dont les…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/VI-7.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VI · 7. Topos et sites fibrés — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/VI-7.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé VI</nav>
+<main>
+<h2 id="VI.7">7. Topos et sites fibrés</h2>
+<h3 id="VI.7.1">7.1. Topos fibrés</h3>
+<div class="thm thm-remark definition" id="VI.7.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">7.1.1</span></div>
+  <div class="thm-body"><p>Soit \(\mathcal{U}\) un univers. Un <u>\(\mathcal{U}\)-topos fibré sur une catégorie</u> \(I\) est
+une catégorie fibrée sur \(I\) (6.1)
+\[
+p : F \to I
+\]
+dont les fibres sont des \(\mathcal{U}\)-topos, et dont les foncteurs images inverses<sup class="footnote-ref"><a id="VI-fn3ref" href="#VI-fn3">(∗)</a></sup> relatifs
+aux morphismes \(f : i \to j\) de \(I\) sont des foncteurs \(f^* : F_j \to F_i\) <u>images
+inverses de morphismes de topos</u> \(f_\cdot : F_i \to F_j\) (IV 3.1.2).</p></div>
+</div>
+<h3 id="VI.7.2.1">7.2.1</h3>
+<p>Il revient au même de dire qu'un \(\mathcal{U}\)-topos fibré sur une catégorie \(I\) est une
+catégorie fibrée \(p : F \to I\) dont les fibres sont des \(\mathcal{U}\)-topos et dont les fonc-</p>
+<p>teurs images inverses sont exacts et commutent aux limites inductives (IV 1.6).</p>
+<h3 id="VI.7.1.3">7.1.3</h3>
+<p>Choisissons pour tout morphisme \(f : i \to j\) de \(I\) un foncteur image inverse
+\(f^* : F_j \to F_i\). On a alors, pour tout couple \(i \xrightarrow{f} j \xrightarrow{g} k\) de
+morphismes composables de \(I\), un isomorphisme canonique \(c_{f,g} : f^* g^* \to (gf)^*\)
+(6.1.2.1) et les \(c_{f,g}\) possèdent la propriété de cocycle 6.1.2.2. Choisissons de
+plus, pour tout \(f : i \to j\) un foncteur adjoint à droite \(f_* : F_i \to F_j\) au
+foncteur \(f^* : F_j \to F_i\). Le foncteur \(f_* : F_i \to F_j\) est défini à isomorphisme
+canonique près par sa propriété d'être adjoint à droite à \(f^*\). On en déduit, par les
+résultats généraux sur les foncteurs adjoints, des isomorphismes canoniques ;
+\[
+\text{(7.1.3.1)} \qquad c'_{g,f} : g_* f_* \to (gf)_* ,
+\]
+qui possèdent une propriété de cocycle analogue à la propriété 6.2.2.2 et qu'on laisse
+au lecteur le soin d'expliciter. En appliquant alors les résultats de 6.1.3, on obtient
+une catégorie fibrée sur \(I^\circ\) :
+\[
+\text{(7.1.3.2)} \qquad p' : F' \to I^\circ .
+\]
+On vérifie facilement que la catégorie fibrée \(p' : F' \to I^\circ\) ne dépend pas à
+\(I^\circ\)-isomorphisme unique près des différents choix utilisés pour la construire<sup class="footnote-ref"><a id="VI-fn4ref" href="#VI-fn4">(∗)</a></sup>.
+La fibre en tout objet \(i\) de \(I^\circ\) de la catégorie fibrée \(p' : F' \to I^\circ\) est canoniquement
+isomorphe au \(\mathcal{U}\)-topos \(F_i\) et est identifiée à ce dernier. Les foncteurs
+images inverses de la catégorie fibrée \(p' : F' \to I^\circ\) sont des foncteurs <u>images
+directes</u> par des morphismes de topos.</p>
+<h3 id="VI.7.1.4">7.1.4</h3>
+<p>Soit \(p : F \to I\) un \(\mathcal{U}\)-topos fibré. Choisissons pour chaque \(f : i \to j\)
+un morphisme de topos (IV 3.1.2) \(f_\cdot : F_i \to F_j\) tel que le foncteur image inverse
+\(f^*\) (par \(f_\cdot\)) soit l'image inverse pour la structure fibrée (6.1). On obtient alors
+des cocycles \(c_{f,g}\) reliant ces morphismes de topos (7.1.3.1 et 7.1.3.2). La collection
+des morphismes \(f_\cdot\), \(f \in \mathrm{Fl}(I)\), et des cocycles \(c_{f,g}\) est appelée un <u>biscindage</u>
+du topos fibré \(F \to I\). Le choix d'un biscindage permet d'associer au topos fibré
+\(F \to I\) un pseudo-foncteur \(i \mapsto F_i\) de la catégorie \(I\) dans la 2-catégorie
+des \(\mathcal{U}\)-topos. On peut alors lui associer de manière essentiellement unique (cf. [5]) un
+\(\mathcal{U}\)-topos fibré \(F \to I\) muni d'un biscindage tel que le pseudo-foncteur correspondant
+soit canoniquement isomorphe à \(i \mapsto F_i\). Dans la pratique on notera le plus
+souvent un \(\mathcal{U}\)-topos fibré \(F \to I\) par la notation \((F_i)_{i \in I}\) en supposant implicitement
+qu'on a choisi un biscindage. On notera cependant que les constructions qu'on
+effectue sur les topos fibrés (telles que le topos total associé (7.4), la limite projective
+(8.1)) ne dépendent que des topos fibrés et non pas des biscindages éventuellement
+choisis.</p>
+<div class="thm thm-remark definition" id="VI.7.1.5">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">7.1.5</span></div>
+  <div class="thm-body"><p>Soient \(p : F \to I\) et \(q : G \to I\) deux \(\mathcal{U}\)-topos fibrés sur
+\(I\). Un <u>morphisme</u> \(m\) <u>de topos fibrés de</u> \((F,p)\) <u>dans</u> \((G,q)\) consiste en la donnée
+d'un \(I\)-foncteur \(m^* : G \to F\) (6.1.4) et en la donnée pour tout \(i\) objet de \(I\) d'un
+adjoint à droite \(m_{i*} : F_i \to G_i\) au foncteur \(m_i^* : G_i \to F_i\) obtenu en restreignant
+aux fibres en \(i\) le foncteur \(m^*\). Cette donnée doit être de plus soumise à la
+condition suivante : Pour tout objet \(i\) de \(I\) le couple de foncteurs adjoints
+\((m_i^*, m_{i*})\) est un morphisme du topos \(F_i\) dans le topos \(G_i\).</p></div>
+</div>
+<h3 id="VI.7.1.6">7.1.6</h3>
+<p>Soient \(m : (F,p) \to (G,q)\) un morphisme de \(\mathcal{U}\)-topos fibrés sur \(I\) et
+\(p' : F' \to I^\circ\), \(q' : G' \to I^\circ\) les catégories fibrées associées par le procédé
+7.1.3 aux topos fibrés \((F,p)\) et \((G,q)\) respectivement. Choisissons des biscindages de
+\(F\) et \(G\) (7.1.4), notés dans les deux cas \((f:i \to j) \mapsto f_\cdot : (f^*,f_*)\), de \(F_i\)
+dans \(F_j\) et de \(G_i\) dans \(G_j\) respectivement. Comme \(f^* : G \to F\) est un \(I\)-foncteur,
+on a, pour tout morphisme \(f : i \to j\), un morphisme de foncteurs (morphisme de
+transition)
+\[
+\text{(7.1.6.1)} \qquad b_f : f^* m_j^* \to m_i^* f^* ,
+\]
+et pour tout couple \(i \xrightarrow{f} j \xrightarrow{g} k\) de morphismes composables, on a
+\[
+\text{(7.1.6.2)} \qquad m_i^*(c_{f,g})\, b_f\, f^*(b_g) = b_{gf}\, c_{f,g} .
+\]
+En passant aux foncteurs adjoints, on obtient des morphismes
+\[
+\text{(7.1.6.3)} \qquad b'_f : f_* m_{i*} \to m_{j*} f_* ,
+\]
+qui satisfont à des relations analogues aux relations (7.1.6.2). Comme les foncteurs
+\(f_*\) sont des foncteurs images inverses des catégories fibrées \((F',p')\) et \((G',q')\)
+(7.1.3), on peut construire un \(I^\circ\)-foncteur :
+\[
+\text{(7.1.6.4)} \qquad m_* : F' \to G' ,
+\]
+dont les restrictions aux fibres sont les foncteurs \(m_{i*}\) et dont les isomorphismes
+de transition sont les \(b'_f\). On vérifie avec un peu de patience que le foncteur \(m_*\)
+ainsi construit ne dépend pas du choix des morphismes de topos \(f_\cdot\).<sup class="footnote-ref"><a id="VI-fn5ref" href="#VI-fn5">(∗)</a></sup></p>
+<h3 id="VI.7.1.7">7.1.7</h3>
+<p>On note \(\mathrm{Homtop}_I(F,G)\) l'ensemble des morphismes de topos fibrés entre le
+topos fibré \((F,p)\) et le topos fibré \((G,q)\). L'ensemble \(\mathrm{Homtop}_I(F,G)\) est l'ensemble
+des objets d'une catégorie notée \(\underline{\mathrm{Homtop}}_I(F,G)\) : Si \(m\) et \(n\) sont deux morphismes
+de topos fibrés, un morphisme de \(m\) dans \(n\) est un \(I\)-morphisme du foncteur \(n^*\)
+dans le foncteur \(m^*\). On en déduit d'ailleurs par adjonction un \(I^\circ\)-morphisme du
+foncteur \(m_*\) dans le foncteur \(n_*\) (7.1.6). On a donc en définitive deux foncteurs :
+\[
+\text{(7.1.7.1)} \qquad \underline{\mathrm{Homtop}}_I(F,G) \to \underline{\mathrm{Hom}}_I(G,F)^\circ
+\]
+\[
+\text{(7.1.7.2)} \qquad \underline{\mathrm{Homtop}}_I(F,G) \to \underline{\mathrm{Hom}}_{I^\circ}(F',G')
+\]
+qui associent à tout morphisme \((m^*, (m_{i*})_{i \in \mathrm{Ob}\,I})\), d'une part le foncteur \(m^* \in\)
+\(\underline{\mathrm{Hom}}_I(G,F)\), et d'autre part le foncteur \(m_* \in \underline{\mathrm{Hom}}_{I^\circ}(F',G')\) obtenu en recollant les
+\(m_{i*}\) comme en (7.1.6). Le foncteur \(m^* : G \to F\) (7.1.7.1) est appelé le <u>foncteur
+image inverse</u> par le morphisme de topos fibré \(m : F \to G\) ; le foncteur
+\(m_* : F' \to G'\) (7.1.7.2) est appelé le <u>foncteur image directe</u> par le morphisme de
+topos fibré \(m : F \to G\). Il résulte immédiatement des définitions que les foncteurs
+\(m \mapsto m^*\) et \(m \mapsto m_*\) sont <u>pleinement fidèles</u> et que leurs images essentielles
+sont, d'une part, l'ensemble des \(I\)-foncteurs de \(G\) dans \(F\) qui, fibre par fibre,
+sont exacts et commutent aux limites inductives et, d'autre part, l'ensemble
+des \(I^\circ\)-foncteurs de \(F'\) dans \(G'\) qui, fibre par fibre, possèdent un foncteur adjoint
+à gauche exact. Ceci justifie les abus de langage consistant à définir un morphisme de
+topos fibrés par son image directe ou son image inverse. En fait un tel morphisme de
+topos fibrés n'est alors défini qu'à isomorphisme unique près.</p>
+<p>On note \(\underline{\mathrm{Homtop}}_{\mathrm{Cart}/I}(F,G)\) la sous-catégorie pleine de \(\underline{\mathrm{Homtop}}_I(F,G)\)
+engendrée par les morphismes \(m\) tels que \(m_*\) (ou ce qui est équivalent \(m^*\)) soit
+un foncteur cartésien (6.1.4). De tels morphismes sont appelés des <u>morphismes cartésiens</u>.
+On a donc des foncteurs pleinement fidèles, induits par 7.1.7.1 et 7.1.7.2
+\[
+\text{(7.1.7.3)} \qquad \underline{\mathrm{Homtop}}_{\mathrm{Cart}/I}(F,G) \to \underline{\mathrm{Hom}}_{\mathrm{cart}/I}(G,F)^\circ
+\]
+\[
+\text{(7.1.7.4)} \qquad \underline{\mathrm{Homtop}}_{\mathrm{Cart}/I}(F,G) \to \underline{\mathrm{Hom}}_{\mathrm{cart}/I^\circ}(F',G') .
+\]</p>
+<h3 id="VI.7.1.8">7.1.8</h3>
+<p>Soient \(p : F \to I\), \(q : G \to I\), \(r : H \to I\) trois \(\mathcal{U}\)-topos fibrés
+sur \(I\) et \(m : F \to G\), \(n : G \to H\) deux morphismes de \(\mathcal{U}\)-topos fibrés. On définit
+comme en IV 3.3 le composé des deux morphismes \(m\) et \(n\), qu'on note
+\(nm : F \to H\), et si \(\mathcal{V}\) est un univers tel que \(\mathcal{U} \in \mathcal{V}\), on définit une catégorie
+\((\mathcal{V}\text{-}\mathcal{U}\text{-}\mathrm{Top}_{/I})\) dont les objets sont les \(\mathcal{U}\)-topos fibrés sur \(I\) à catégories fibres éléments
+de \(\mathcal{V}\), et dont les morphismes sont les morphismes de \(\mathcal{U}\)-topos fibrés sur \(I\).
+De plus, comme en IV 3.3.2, l'application de composition
+\[
+\mathrm{Homtop}_{/I}(F,G) \times \mathrm{Homtop}_{/I}(G,H) \to \mathrm{Homtop}_{/I}(F,H)
+\]
+est l'application induite sur les objets par un "foncteur de composition de morphismes" :
+\[
+\underline{\mathrm{Homtop}}_{/I}(F,G) \times \underline{\mathrm{Homtop}}_{/I}(G,H) \to \underline{\mathrm{Homtop}}_{/I}(F,H)
+\]
+et les considérations de IV 3.3 et IV 3.4 s'étendent sans changement au cas des \(\mathcal{U}\)-topos
+fibrés. Le lecteur aura d'ailleurs remarqué que lorsque \(I\) est une catégorie ponctuelle
+(un objet, un morphisme identique) un \(\mathcal{U}\)-topos fibré sur \(I\) "n'est autre" qu'un
+\(\mathcal{U}\)-topos, et un morphisme de \(\mathcal{U}\)-topos fibrés "n'est autre" qu'un morphisme de \(\mathcal{U}\)-topos
+et les constructions précédentes se réduisent à celles de IV 3.</p>
+<h3 id="VI.7.1.9">7.1.9</h3>
+<p>Soient \(p : F \to I\) un \(\mathcal{U}\)-topos fibré et \(\varphi : J \to I\) un foncteur. La
+catégorie fibrée \(p_J : F_J \to J\) déduite de \((F,p)\) par le changement de base
+\(\varphi : J \to I\) est un \(\mathcal{U}\)-topos fibré sur \(J\). Soient \(p' : F' \to I^\circ\) et
+\((p_J)' : (F_J)' \to J^\circ\) les catégories fibrées déduites respectivement de \((F,p)\) et
+\((F_J,p_J)\) par la construction de 7.1.3. On vérifie immédiatement que la catégorie
+\(((F_J)', (p_J)')\) est canoniquement isomorphe à la catégorie \((p')_J : (F')_J \to J^\circ\)
+déduite de \(p' : F' \to I^\circ\) par le changement de base \(\varphi^\circ : J^\circ \to I^\circ\). Ces deux
+catégories fibrées sur \(J^\circ\) seront par la suite identifiées et notées \(p'_J : F'_J \to J^\circ\).
+L'opération de changement de base est fonctorielle, et même 2-fonctorielle, par rapport
+à son argument : pour tout couple \(p : F \to I\) et \(G \to I\) de \(\mathcal{U}\)-topos fibrés sur
+\(I\), on a deux diagrammes commutatifs de catégories et foncteurs :
+\[
+\text{(7.1.9.1)} \qquad
+\xymatrix{
+\underline{\mathrm{Homtop}}_I(F,G) \ar[r] \ar[d] &amp; \underline{\mathrm{Hom}}_I(G,F)^\circ \ar[d] \\
+\underline{\mathrm{Homtop}}_J(F_J,G_J) \ar[r] &amp; \underline{\mathrm{Hom}}_J(G_J,F_J)^\circ
+}
+\]
+\[
+\text{(7.1.9.2)} \qquad
+\xymatrix{
+\underline{\mathrm{Homtop}}_I(F,G) \ar[r] \ar[d] &amp; \underline{\mathrm{Hom}}_{I^\circ}(F',G') \ar[d] \\
+\underline{\mathrm{Homtop}}_J(F_J,G_J) \ar[r] &amp; \underline{\mathrm{Hom}}_{J^\circ}(F'_{J^\circ},G'_{J^\circ})
+}
+\]
+où les foncteurs verticaux sont des foncteurs changement de base et où les foncteurs
+horizontaux sont respectivement dans (7.1.9.1) les foncteurs "morphisme \(\mapsto\) image
+inverse" (7.1.7.1), et dans (7.1.9.2) les foncteurs "morphisme \(\mapsto\) image directe"
+(7.1.7.2).</p>
+<h3 id="VI.7.2">7.2. Sites fibrés</h3>
+<h3 id="VI.7.2.1">7.2.1</h3>
+<p>Un <u>\(\mathcal{U}\)-site fibré</u> \(C\) sur une catégorie \(I\) est une catégorie fibrée
+\(p : C \to I\) dont les fibres sont munies de topologies faisant de celles-ci des
+\(\mathcal{U}\)-sites (IV 3.0.2) telles que pour tout morphisme \(f : i \to j\) de \(I\), le foncteur
+image inverse \(f^* : C_j \to C_i\) soit un morphisme du site \(C_i\) dans le site \(C_j\)
+(IV 4.9.1).</p>
+<h3 id="VI.7.2.2">7.2.2</h3>
+<p>Soient \(p : C \to I\) et \(q : D \to I\) deux \(\mathcal{U}\)-sites fibrés sur \(I\). Un
+<u>morphisme de \(\mathcal{U}\)-sites fibrés de</u> \(C\) <u>dans</u> \(D\) est un \(I\)-foncteur (6.0.) \(m : D \to C\)
+tel que pour tout objet \(i\) de \(I\), le foncteur \(m_i : D_i \to C_i\) soit un morphisme
+du site \(C_i\) dans le site \(D_i\). On désigne par \(\mathrm{Morsite}_I(C,D)\) l'ensemble des morphismes
+de sites fibrés de \(C\) dans \(D\). <u>Un foncteur continu du site fibré</u> \(D\) <u>dans le
+site fibré</u> \(C\) est un \(I\)-foncteur de \(D\) dans \(C\) qui induit sur les fibres des foncteurs
+continus (III 1). On note \(\mathrm{Cont}_I(D,C)\) l'ensemble des foncteurs continus du
+site fibré \(D\) dans le site fibré \(C\). On désigne par \(\underline{\mathrm{Morsite}}_I(C,D)\) la sous-catégorie
+pleine de \(\underline{\mathrm{Hom}}_I(D,C)^\circ\) définie par l'ensemble d'objets \(\mathrm{Morsite}_I(C,D) \subset \mathrm{Hom}_I(D,C)\).
+On désigne de même par \(\underline{\mathrm{Cont}}_I(D,C)\), la sous-catégorie pleine de \(\underline{\mathrm{Hom}}_I(D,C)\) définie
+par le sous-ensemble d'objets \(\mathrm{Cont}_I(D,C) \subset \mathrm{Hom}_I(D,C)\). On a donc deux foncteurs pleinement
+fidèles et injectifs sur les objets
+\[
+\text{(7.2.2.1)} \qquad \underline{\mathrm{Morsite}}_I(C,D) \to \underline{\mathrm{Cont}}_I(D,C)^\circ \to \underline{\mathrm{Hom}}_I(D,C)^\circ
+\]
+On définit, de même qu'en 7.1.7, les morphismes <u>cartésiens</u> du site fibré \(C\) dans le
+site fibré \(D\). On a un diagramme de sous-catégories pleines
+\[
+\text{(7.2.2.2)} \qquad
+\xymatrix{
+\underline{\mathrm{Morsite}}_{\mathrm{Cart}/I}(C,D) \ar[r] \ar[d] &amp; \underline{\mathrm{Hom}}_{\mathrm{Cart}/I}(D,C)^\circ \ar[d] \\
+\underline{\mathrm{Morsite}}_I(C,D) \ar[r] &amp; \underline{\mathrm{Hom}}_I(D,C)^\circ
+}
+\]</p>
+<h3 id="VI.7.2.3">7.2.3</h3>
+<p>Les morphismes de \(\mathcal{U}\)-sites fibrés se composent. Ceci permet de définir la
+catégorie \((\mathcal{V}\text{-}\mathcal{U}\text{-}\mathrm{Site}/I)\) dont les objets sont les \(\mathcal{U}\)-sites dont les fibres appartiennent
+à un univers \(\mathcal{V}\) (dont \(\mathcal{U}\) est un élément). La catégorie \(\mathcal{V}\text{-}\mathcal{U}\)-site est d'ailleurs munie
+d'une structure de 2-catégorie et en particulier la composition des morphismes de \(\mathcal{U}\)-sites
+fibrés est fonctorielle par rapport aux morphismes entre morphismes. Pour tout
+foncteur \(\varphi : J \to I\) et tout site fibré \(p : C \to I\), la catégorie
+\(p_J : C_J \to J\) déduite de \((C,p)\) par le changement de base \(\varphi : J \to I\), est
+munie canoniquement d'une structure de \(\mathcal{U}\)-site fibré sur \(J\). L'opération de changement
+de base est 2-fonctorielle.</p>
+<h3 id="VI.7.2.4">7.2.4</h3>
+<p>Soit \(p : C \to I\) une catégorie fibrée dont les fibres sont munies de
+topologies faisant de celles-ci des \(\mathcal{U}\)-sites. Supposons que les limites projectives
+soient représentables dans les catégories fibrées. Pour que \(p : C \to I\) soit un
+\(\mathcal{U}\)-site fibré il suffit que les foncteurs images inverses soient exacts à gauche et
+transforment familles couvrantes en familles couvrantes, et cette condition est aussi
+suffisante lorsque les topologies des fibres sont moins fines que la topologie canonique
+(IV 4.9.2). Tous les sites fibrés utilisés dans ce séminaire seront du type
+décrit ci-dessus. De même, soient \(p : C \to I\) et \(q : D \to I\) deux sites fibrés
+tels que les limites projectives finies dans les catégories fibres soient représentables.
+Un foncteur cartésien \(m : D \to C\) qui induit sur les catégories fibres des
+foncteurs exacts à gauche et qui transforme les familles couvrantes des catégories
+fibres en familles couvrantes est un morphisme de sites fibrés de \(C\) dans \(D\), la
+réciproque étant vraie si les topologies fibres de \(C\) sont moins fines que la topologie
+canonique (IV 4.9.2). Tous les morphismes de sites fibrés utilisés dans ce
+séminaire seront du type décrit ci-dessus.</p>
+<h3 id="VI.7.2.5">7.2.5</h3>
+<p>Un \(\mathcal{U}\)-topos fibré \(p : F \to I\) est un \(\mathcal{U}\)-site fibré lorsqu'on munit les fibres
+de la topologie canonique, ce que nous ferons toujours par la suite. Soit \(m : F \to G\)
+un morphisme de \(\mathcal{U}\)-topos fibrés. Le foncteur image inverse \(m^* : G \to F\) (7.1.7)
+est un morphisme du \(\mathcal{U}\)-site fibré \(F\) dans le \(\mathcal{U}\)-site fibré \(G\). On a donc un foncteur
+\((\mathcal{V}\text{-}\mathcal{U}\text{-}\mathrm{Top}_{/I}) \to (\mathcal{V}\text{-}\mathcal{U}\text{-}\mathrm{Site}_{/I})\), foncteur qui n'est pas fidèle en général. Mais ce
+foncteur se prolonge en fait naturellement en un 2-foncteur qui induit, pour deux
+\(\mathcal{U}\)-topos fibrés \(F\) et \(G\) sur \(I\), un foncteur :
+\[
+\text{(7.2.5.1)} \qquad \underline{\mathrm{Homtop}}_I(F,G) \to \underline{\mathrm{Morsite}}_I(F,G)
+\]
+qui est une <u>équivalence de catégories</u>, ainsi qu'il résulte immédiatement des définitions.
+D'ailleurs le foncteur (7.2.5.1) composé avec l'inclusion canonique
+\(\underline{\mathrm{Morsite}}_I(F,G) \to \underline{\mathrm{Hom}}_I(G,F)^\circ\) n'est autre que le foncteur (7.1.7.1) qui, à un morphisme
+de topos fibrés, associe son image inverse.</p>
+<h3 id="VI.7.2.6">7.2.6</h3>
+<p>Soit \(p : C \to I\) un \(\mathcal{U}\)-site fibré. Choisissons pour tout morphisme
+\(f : i \to j\) de \(I\) un foncteur changement de base \(f^* : C_j \to C_i\). En passant
+aux catégories de \(\mathcal{U}\)-faisceaux, le foncteur \(f^*\) se prolonge en un foncteur
+\(\mathrm{Top}(f)^* : \widetilde{C}_j \to \widetilde{C}_i\), où \(\mathrm{Top}(f) : \widetilde{C}_i \to \widetilde{C}_j\) est un morphisme de topos (IV 4.9.1.1),
+rendant commutatif à isomorphisme près le diagramme :
+\[
+\text{(7.2.6.1)} \qquad
+\xymatrix{
+C_j \ar[r]^-{f^*} \ar[d]_-{\varepsilon_j} &amp; C_i \ar[d]^-{\varepsilon_i} \\
+\widetilde{C}_j \ar[r]_-{\mathrm{Top}(f)^*} &amp; \widetilde{C}_i
+}
+\]
+Soient</p>
+<p>
+
+\[
+\text{(7.2.6.2)} \qquad c_{f,g} : f^* g^* \to (gf)^*
+\]
+</p>
+<p>les isomorphismes canoniques (6.1.2.1) et
+\[
+\text{(7.2.6.3)} \qquad b_f : \mathrm{Top}(f)^* \varepsilon_j \to \varepsilon_i f^*
+\]
+les isomorphismes qui "rendent commutatifs" les diagrammes (7.2.6.1). En utilisant le
+fait que les foncteurs \(\mathrm{Top}(f)^*\) commutent aux limites inductives, on vérifie immédiatement
+que pour tout couple de morphismes composables : \(i \xrightarrow{f} j \xrightarrow{g} k\),
+il existe un et un seul isomorphisme :
+\[
+\text{(7.2.6.4)} \qquad \mathrm{Top}(c_{f,g}) : \mathrm{Top}(f)^* \mathrm{Top}(g)^* \to \mathrm{Top}(gf)^*
+\]
+tel qu'on ait
+\[
+\text{(7.2.6.5)} \qquad \varepsilon_i(c_{f,g})\, b_f\, \mathrm{Top}(f)^*(b_g) = b_{gf}\, \mathrm{Top}(c_{f,g}) .
+\]
+De plus, les isomorphismes (7.2.6.4) satisfont automatiquement la condition de cocycles
+de 6.2.2.2. On peut donc construire une catégorie fibrée
+\[
+\text{(7.2.6.6)} \qquad \widetilde{p} : C^{\sim/I} \to I
+\]
+dont les fibres sont canoniquement isomorphes aux \(\mathcal{U}\)-topos \(\widetilde{C}_i\) (6.1.3), et un foncteur
+cartésien
+\[
+\text{(7.2.6.7)} \qquad \varepsilon_{C/I} : C \to C^{\sim/I}
+\]
+qui induit sur les fibres les foncteurs \(\varepsilon_i : C_i \to \widetilde{C}_i\). Il résulte immédiatement
+des définitions que \(\widetilde{p} : C^{\sim/I} \to I\) est un \(\mathcal{U}\)-topos fibré sur \(I\), que \(\varepsilon_{C/I}\) est
+un morphisme cartésien de \(\mathcal{U}\)-sites fibrés de \(C^{\sim/I}\) dans \(C\), et que le \(\mathcal{U}\)-topos fibré
+\(C^{\sim/I} \to I\) et le foncteur cartésien \(\varepsilon_{C/I}\) ne dépendent pas, à isomorphisme canonique
+près, des différents choix utilisés pour les construire (choix des foncteurs
+changement de base \(f^*\) et choix des prolongements \(\mathrm{Top}(f)^*\)). Le \(\mathcal{U}\)-topos fibré \(C^{\sim/I}\)
+est appelé le <u>\(\mathcal{U}\)-topos fibré associé</u> au \(\mathcal{U}\)-site fibré.</p>
+<h3 id="VI.7.2.6.8">7.2.6.8</h3>
+<p>On vérifie que la formation du \(\mathcal{U}\)-topos fibré associé à un site fibré
+"commute" aux opérations de changement de catégorie base.</p>
+<div class="thm thm-plain proposition" id="VI.7.2.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.2.7</span></div>
+  <div class="thm-body">
+  <p>Soient \(E\) un \(\mathcal{U}\)-topos fibré sur \(I\) et \(C\) un \(\mathcal{U}\)-site fibré sur
+\(I\). Le foncteur \(m \mapsto m^* \varepsilon_{C/I}\), associant à tout morphisme de topos fibrés
+\(m : E \to C^{\sim/I}\) le composé avec \(\varepsilon_{C/I}\) du foncteur image inverse associé
+\(m^* : C^{\sim/I} \to E\), induit une équivalence de catégories préservant les objets
+cartésiens
+\[
+\underline{\mathrm{Homtop}}_I(E,C^{\sim/I}) \xrightarrow{\ \sim\ } \underline{\mathrm{Morsite}}_I(E,C) .
+\]
+Lorsque dans les catégories fibres de \(C\) les limites projectives finies sont représentables,
+le foncteur pleinement fidèle correspondant
+\[
+\underline{\mathrm{Homtop}}_I(E,C^{\sim/I}) \to \underline{\mathrm{Hom}}_I(C,E)^\circ
+\]
+a comme image essentielle l'ensemble des \(I\)-foncteurs \(g : C \to E\) qui sont exacts
+à gauche fibre par fibre et qui transforment les familles couvrantes des catégories
+fibres en familles épimorphiques des catégories fibres correspondantes.</p>
+  </div>
+</div>
+<p>Cette proposition ne fait que généraliser au contexte fibré la proposition
+IV 4.9.4, et la démonstration donnée en IV 4.9.4 se généralise immédiatement.</p>
+<h3 id="VI.7.3">7.3. Exemple</h3>
+<div class="thm thm-remark example" id="VI.7.3.1">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">7.3.1</span> (le topos fibré des morphismes d'un topos)</div>
+  <div class="thm-body">
+  <p>Soient \(E\) un \(\mathcal{U}\)-topos, \(\mathrm{Fl}(E)\) la catégorie des morphismes de \(E\) et
+\(p : \mathrm{Fl}(E) \to E\) le foncteur qui associe à un morphisme son but. La catégorie
+\((\mathrm{Fl}(E),p)\) est un \(\mathcal{U}\)-topos fibré sur \(E\). (7.1.1 et IV 5.1). La fibre en tout objet \(X\)
+de \(E\) est le topos \(E_{/X}\). Le foncteur image inverse \(f^* : E_{/Y} \to E_{/X}\) par un morphisme
+\(f : X \to Y\) est le foncteur produit fibré. A tout foncteur \(\varphi : I \to E\),
+on peut donc associer le \(\mathcal{U}\)-topos fibré sur \(I\)
+\[
+\text{(7.3.1.1)} \qquad p_I : \mathrm{Fl}(E)_I \to I ,
+\]
+obtenu par le changement de base \(\varphi : I \to E\), dont la fibre en tout objet \(i\) de
+\(I\) est \(E_{/\varphi(i)}\) (7.1.9). Si \(\mathcal{V}\) est un univers dont \(E\) est un élément, on a, avec les
+notations de 7.1.8, une application
+\[
+\text{(7.3.1.2)} \qquad \mathrm{Hom}(I,E) \to \mathrm{ob}(\mathcal{V}\text{-}\mathcal{U}\text{-}\mathrm{top}_{/I}) ,
+\]
+qui associe à tout foncteur \(\varphi \in \mathrm{Hom}(I,E)\) le \(\mathcal{U}\)-topos fibré sur \(I\) déduit de \((\mathrm{Fl}(E),p)\)
+par le changement de base \(\varphi : I \to E\). Soient \(\varphi_1\) et \(\varphi_2\) deux foncteurs de \(I\)
+dans \(E\) et \(m : \varphi_1 \to \varphi_2\) un morphisme de foncteurs. Notons \(p_1 : \mathrm{Fl}(E)_1 \to I\)
+et \(p_2 : \mathrm{Fl}(E)_2 \to I\) les \(\mathcal{U}\)-topos fibrés sur \(I\) déduits de \(p : \mathrm{Fl}(E) \to E\) par
+les changements de base \(\varphi_1 : I \to E\) et \(\varphi_2 : I \to E\) respectivement. Choisissons,
+pour tout objet \(i\) de \(I\), un morphisme de topos (IV 5.5.2)
+\[
+\text{(7.3.1.3)} \qquad \mathrm{loc}(m(i)) : E_{/\varphi_1(i)} \to E_{/\varphi_2(i)}
+\]
+On vérifie alors facilement qu'il existe un et un seul<sup class="footnote-ref"><a id="VI-fn6ref" href="#VI-fn6">(∗)</a></sup> morphisme cartésien de
+topos fibrés sur \(I\) :
+\[
+\text{(7.3.1.4)} \qquad \mathrm{loc}(m) : \mathrm{Fl}(E)_1 \to \mathrm{Fl}(E)_2 ,
+\]
+qui induise sur les topos fibrés les morphismes \(\mathrm{loc}(m(i))\). Le morphisme
+\(\mathrm{loc}(m) : \mathrm{Fl}(E)_1 \to \mathrm{Fl}(E)_2\) est déterminé à isomorphisme canonique près par le morphisme
+de foncteurs \(m : \varphi_1 \to \varphi_2\). Si \(n : \varphi_2 \to \varphi_3\) est un morphisme de foncteurs,
+on a un isomorphisme
+\[
+\text{(7.3.1.5)} \qquad c(m,n) : \mathrm{loc}(n)\mathrm{loc}(m) \simeq \mathrm{loc}(nm) ,
+\]
+et les isomorphismes \(c(m,n)\) possèdent une propriété de cocycle analogue à 6.1.2.2.</p>
+  </div>
+</div>
+<div class="thm thm-remark example" id="VI.7.3.2">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">7.3.2</span> (Le site fibré des morphismes d'un site)</div>
+  <div class="thm-body">
+  <p>Soient \(C\) un \(\mathcal{U}\)-site où <u>les produits fibrés sont représentables</u>, \(\mathrm{Fl}(C)\) la
+catégorie des morphismes de \(C\) et \(p : \mathrm{Fl}(C) \to C\) le foncteur qui associe à un
+morphisme son but. La catégorie fibrée \((\mathrm{Fl}(C),p)\) est un \(\mathcal{U}\)-site fibré sur \(C\) lorsqu'on
+munit les catégories fibres des topologies induites (II 5.2). Soient
+\(\varepsilon_C : C \to \widetilde{C}\) le foncteur canonique de \(C\) dans la catégorie des \(\mathcal{U}\)-faisceaux sur
+\(C\). En notant \(\mathrm{Fl}(\varepsilon_C)\) l'extension naturelle de ce dernier foncteur aux catégories de
+morphismes, on a un diagramme commutatif de catégories et foncteurs :
+\[
+\text{(7.3.2.1)} \qquad
+\xymatrix{
+\mathrm{Fl}(C) \ar[r]^-{\mathrm{Fl}(\varepsilon_C)} \ar[d]_-{p} &amp; \mathrm{Fl}(\widetilde{C}) \ar[d]^-{p} \\
+C \ar[r]_-{\varepsilon_C} &amp; \widetilde{C}
+}
+\]
+d'où un foncteur cartésien entre catégories fibrées sur \(C\) :
+\[
+\text{(7.3.2.2)} \qquad
+\xymatrix{
+\mathrm{Fl}(C) \ar[rr] \ar[dr]_-{p} &amp; &amp; \mathrm{Fl}(\widetilde{C})_C \ar[dl]^-{p_{/C}} \\
+&amp; C &amp;
+}
+\]
+où \(p_{/C} : \mathrm{Fl}(\widetilde{C})_C \to C\) est déduite de \(\mathrm{Fl}(\widetilde{C}) \to \widetilde{C}\) par le changement de base
+\(\varepsilon_C : C \to \widetilde{C}\). Le foncteur \(\mathrm{Fl}(C) \to \mathrm{Fl}(\widetilde{C})_C\) de 7.3.2.2 est un morphisme du
+site fibré \(\mathrm{Fl}(\widetilde{C})_C\) dans le site fibré \(\mathrm{Fl}(C)\) (7.2.2), d'où par 7.2.7 un morphisme
+de topos fibrés sur \(C\) :
+\[
+\text{(7.3.2.3)} \qquad \mathrm{can} : \mathrm{Fl}(\widetilde{C})_C \to \mathrm{Fl}(C)^{\sim/C} ,
+\]
+où \(\mathrm{Fl}(C)^{\sim/C}\) est le topos fibré sur \(C\) associé au site fibré \(\mathrm{Fl}(C) \to C\) (7.2.6).
+Il résulte de la définition du topos fibré associé (7.2.6) et de II 5.5 que le morphisme
+\(\mathrm{can}\) de 7.3.2.3 est une \(C\)-équivalence de \(\mathcal{U}\)-topos fibrés sur \(C\), i.e. il
+existe un morphisme \(\theta : \mathrm{Fl}(C)^{\sim/C} \to \mathrm{Fl}(\widetilde{C})_C\) de \(\mathcal{U}\)-topos fibrés sur \(C\) tel que les
+composés \(\theta \circ \mathrm{can}\) et \(\mathrm{can} \circ \theta\) soient \(C\)-isomorphes à l'identité.</p>
+  <p>Soit \(\varphi : I \to C\) un foncteur. On en déduit par changement de base un
+site fibré sur \(I\) :
+\[
+\text{(7.3.2.4)} \qquad p_I : \mathrm{Fl}(C)_I \to I
+\]
+et comme la formation du topos fibré associé commute au changement de base (7.2.6), on
+a une \(I\)-équivalence de \(\mathcal{U}\)-topos fibrés
+\[
+\text{(7.3.2.5)} \qquad \mathrm{can}_I : \mathrm{Fl}(\widetilde{C})_I \to \mathrm{Fl}(C)^{\sim/I}
+\]
+où \(\mathrm{Fl}(\widetilde{C})_I \to I\) est le \(\mathcal{U}\)-topos fibré obtenu par le changement de base
+\(\varepsilon_C \circ \varphi : I \to \widetilde{C}\).</p>
+  <p>Soient enfin \(\varphi_1 : I \to C\) et \(\varphi_2 : I \to C\) deux foncteurs et
+\(m : \varphi_1 \to \varphi_2\) un morphisme de foncteurs. Notons \(\mathrm{Fl}(C)_1\) et \(\mathrm{Fl}(C)_2\) les sites
+fibrés sur \(I\) déduits de \(p : \mathrm{Fl}(C) \to C\) par les changements de base \(\varphi_1\) et \(\varphi_2\)
+respectivement. On construit comme en 7.3.1 un morphisme de sites fibrés sur \(I\) :
+\[
+\text{(7.3.2.6)} \qquad \mathrm{loc}(m) : \mathrm{Fl}(C)_1 \to \mathrm{Fl}(C)_2 .
+\]
+Notons \(\mathrm{Fl}(\widetilde{C})_1 \to I\) et \(\mathrm{Fl}(\widetilde{C})_2 \to I\) les \(\mathcal{U}\)-topos fibrés sur \(I\) obtenus par
+les changements de base \(\varepsilon_C \circ \varphi_1\) et \(\varepsilon_C \circ \varphi_2\) respectivement. On a un diagramme
+commutatif à isomorphisme près de morphismes sur \(I\) :
+\[
+\text{(7.3.2.7)} \qquad
+\xymatrix{
+\mathrm{Fl}(\widetilde{C})_1 \ar[r]^-{\mathrm{loc}(\varepsilon_C * m)} \ar[d] &amp; \mathrm{Fl}(\widetilde{C})_2 \ar[d] \\
+\mathrm{Fl}(C)_1 \ar[r]_-{\mathrm{loc}(m)} &amp; \mathrm{Fl}(C)_2
+}
+\]
+où les morphismes verticaux se déduisent par changement de base des morphismes de
+7.3.2.2.</p>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="VI.7.3.3">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.3.3</span> (Petit site et gros site fibrés)</div>
+  <div class="thm-body">
+  <p>Cet exercice est une suite à l'exercice IV 4.10.6 dont on utilise les hypo­thèses
+et les notations. On note \(\underline{M}\) la sous-catégorie pleine de \(\mathrm{Fl}(S)\) définie par
+les morphismes de \(\underline{M}\), et \(p : \underline{M} \to S\) le foncteur qui associe à un morphisme son
+but.</p>
+  <ol class="enumerate">
+  <li><span class="item-label">6°)</span> <p>Montrer que \((\underline{M},p)\) est un site fibré sur \(S\) et que, lorsque dans \(S\)
+les produits fibrés sont représentables, le foncteur d'inclusion \(\underline{M} \to \mathrm{Fl}(S)\) est
+un morphisme cartésien du site fibré \(\mathrm{Fl}(S) \to S\) dans le site fibré \(\underline{M} \to S\).</p></li>
+  <li><span class="item-label">7°)</span> <p>Soit \(\underline{M}^{\sim/S} \to S\) le topos fibré associé à \(\underline{M} \to S\). Montrer qu'on
+a avec les notations de 7.3.2, un morphisme canonique \(g : \mathrm{Fl}(\widetilde{S})_{/S} \to \underline{M}^{\sim/S}\) de
+topos fibrés sur \(S\) qui induit sur chaque fibre en \(X \in \mathrm{ob}(S)\) le morphisme
+\((\mathrm{Prol}_X,\mathrm{Res}_X)\) (IV 4.10.6 4°)). Montrer que, bien que pour tout \(X \in \mathrm{ob}(S)\) le morphisme
+\(g_X : \widetilde{S}_{/X} \to S(X)^\sim\) admette une section (loc. cit.), le morphisme \(g\) n'admet pas
+en général de section.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.7.4">7.4. La topologie totale d'un topos ou d'un site fibré</h3>
+<div class="thm thm-remark definition" id="VI.7.4.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">7.4.1</span></div>
+  <div class="thm-body"><p>Soit \(p : C \to I\) un \(\mathcal{U}\)-site fibré et pour tout \(i \in \mathrm{ob}(I)\), notons
+\(\alpha_{i!} : C_i \to C\) le foncteur d'inclusion de la catégorie fibre \(C_i\) dans \(C\). On
+appelle <u>topologie totale sur</u> \(C\) la topologie la moins fine sur \(C\) qui rende continu
+les foncteurs \(\alpha_{i!}\) pour \(i \in \mathrm{ob}(I)\) (III 3.6). On appelle <u>site total</u> la catégorie \(C\)
+munie de la topologie totale.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VI.7.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.4.2</span></div>
+  <div class="thm-body">
+  <p>Soient \(p : C \to I\) un \(\mathcal{U}\)-site fibré, \(T\) la topologie totale
+sur \(C\) et pour tout \(i \in \mathrm{ob}(I)\), \(T_i\) la topologie de la fibre \(C_i\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Soit \(X\) un objet de \(C\) au-dessus d'un objet \(i\) de \(I\). Une famille
+\((X_\beta \to X)_{\beta \in B}\) est couvrante pour \(T\) si et seulement si elle est raffinée par
+une famille couvrante pour \(T_i\) \((Y_\gamma \to X)_{\gamma \in \Gamma}\) de \(C_i\).</p></li>
+  <li><span class="item-label">2)</span> <p>La topologie \(T\) induit sur les catégories \(C_i\), les topologies \(T_i\).</p></li>
+  <li><span class="item-label">3)</span> <p>Pour tout \(i \in \mathrm{ob}(I)\), le foncteur \(\alpha_{i!} : C_i \to C\) est cocontinu.</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="VI.7.4.2.1">7.4.2.1</h3>
+<p>La propriété 3) résulte de 1) et de III 2.1. Démontrons 1). Soit, pour tout
+objet \(X\) de \(C\), \(J(X)\) l'ensemble des cribles de \(C/X\) décrits dans 1). On vérifie
+que les \(J(X)\) possèdent les propriétés T 1), T 2) et T 3) de II 1.1, et qu'ils
+définissent par suite une topologie \(T'\) sur \(C\). La topologie \(T'\) est la moins fine
+des topologies sur \(C\) pour lesquelles les familles couvrantes pour les topologies
+\(T_i\) sont couvrantes. La topologie \(T'\) est donc moins fine que \(T\) (III 1.6). Pour montrer
+que \(T' = T\), il suffit donc de montrer que pour tout objet \(i\) de \(I\), le foncteur
+\(\alpha_{i!} : C_i \to C\) est continu lorsqu'on munit \(C\) de la topologie \(T'\) ; ou
+encore, il suffit de montrer que la topologie induite par \(T'\) sur la catégorie \(C_i\)
+est la topologie \(T_i\), ce qui démontrera en même temps la propriété 2). Soit \(T'_i\) la
+topologie sur \(C_i\) induite par \(T'\), et \(u : R \hookrightarrow X\) un crible couvrant pour \(T'_i\).
+D'après III 3.2 le morphisme \(\alpha_{i!}(u) : \alpha_{i!}(R) \to \alpha_{i!}(X)\) est bicouvrant et en particulier
+couvrant, ce qui revient à dire, d'après la définition de \(T'\), que le crible
+\(R \hookrightarrow X\) est couvrant pour \(T_i\). La topologie \(T'_i\) est donc moins fine que \(T_i\),
+et pour démontrer que \(T'_i\) est plus fine que \(T_i\), il suffit, par définition de la
+topologie induite (III 3.1), de montrer que le foncteur \(\alpha_{i!} : C_i \to C\) est continu
+lorsqu'on munit les catégories \(C_i\) et \(C\) des topologies \(T_i\) et \(T'\) respectivement.
+En résumé, pour démontrer les propriétés 1) et 2), il suffit, via III 1.2 et 1.5, de
+démontrer le lemme suivant :</p>
+<div class="thm thm-plain lemma" id="VI.7.4.2.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">7.4.2.2</span></div>
+  <div class="thm-body">
+  <p>Avec les hypothèses et notations de 7.4.2 et 7.4.2.1, soient \(X\) un
+objet de \(C\) au-dessus de \(i\) et \(R \xrightarrow{u} X\) un morphisme de \(\widehat{C}_i\). Les propriétés
+suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>Le morphisme \(R \to X\) est bicouvrant pour \(T_i\).</p></li>
+  <li><span class="item-label">ii)</span> <p>Le morphisme \(\alpha_{i!}(u) : \alpha_{i!}(R) \to \alpha_{i!}(X)\) est bicouvrant pour \(T'\).</p></li>
+  </ol>
+  </div>
+</div>
+<p>i) \(\Longrightarrow\) ii) : Il est clair que si \(R \xrightarrow{u} X\) est bicouvrant pour \(T_i\),
+le morphisme \(\alpha_{i!}(u)\) est couvrant pour \(T'\). Il reste à montrer qu'il est bicouvrant
+(II 5.2). Soit \(Y\) un objet de \(C\) au-dessus d'un objet \(j\) de \(I\), \(m\) et \(n\),
+\(n : Y \rightrightarrows \alpha_{i!}(R)\) deux morphismes de \(\widehat{C}\) tels que \(\alpha_{i!}(u)m = \alpha_{i!}(u)n\), et posons
+\(f = p(\alpha_{i!}(u)m)\). Comme le foncteur \(\alpha_{i!}\) commute aux limites inductives (I 5.4.3)),
+on a (I 3.4) :
+\[
+\mathrm{Hom}_{\widehat{C}}(Y,\alpha_{i!}(R)) \simeq \varinjlim_{C_i/R} \mathrm{Hom}_{\widehat{C}}(Y, \alpha_{i!}(\,\cdot\,)) .
+\]
+Comme pour tout objet \(Z\) de \(C_i\), on a avec les notations de 6.1.1 :
+\[
+\mathrm{Hom}_{\widehat{C}}(Y,Z) \simeq \coprod_{w \in \mathrm{Hom}(j,i)} \mathrm{Hom}_w(Y,Z) ,
+\]
+on en déduit
+\[
+\varinjlim_{C_i/R} \mathrm{Hom}(Y,\alpha_{i!}(\,\cdot\,)) \simeq \coprod_{w \in \mathrm{Hom}(j,i)} \varinjlim_{C_i/R} \mathrm{Hom}_w(Y,\alpha_{i!}(\,\cdot\,)) .
+\]
+Mais pour tout \(w \in \mathrm{Hom}(j,i)\), on a un foncteur image inverse \(w^* : C_i \to C_j\), et
+on a \(\mathrm{Hom}_w(Y,\alpha_{i!}(\,\cdot\,)) \simeq \mathrm{Hom}_{C_j}(Y,w^*(\,\cdot\,))\). D'où en notant encore \(w^* : \widehat{C}_i \to \widehat{C}_j\) le
+prolongement de \(w^*\) aux préfaisceaux (qu'on devrait noter d'après I 5.4 \((w^*)_!\)) et
+en remarquant que le foncteur \(w^* : \widehat{C}_i \to \widehat{C}_j\) commute aux limites inductives (I 5.4.3)),
+on obtient un isomorphisme :
+\[
+\mathrm{Hom}_{\widehat{C}}(Y,\alpha_{i!}(R)) = \coprod_{w \in \mathrm{Hom}(j,i)} \mathrm{Hom}_{\widehat{C}_j}(Y,w^*(R)) .
+\]
+Dans cet isomorphisme, les morphismes \(m\) et \(n : Y \rightrightarrows \alpha_{i!}(R)\) correspondent à
+deux morphismes \(m'\) et \(n' : Y \rightrightarrows f^*(R)\) tels que \(f^*(u)m' = f^*(u)n'\). Comme le
+foncteur image inverse est un morphisme de topos, il est en particulier continu et par
+suite \(f^*(u)\) est bicouvrant (III 3.2). Il existe donc une famille couvrante de \(C_j\)
+\((Y_\delta \xrightarrow{v_\delta} Y)_\delta\) telle que pour tout \(\delta\) on ait \(m' v_\delta = n' v_\delta\). On en déduit que
+\(m v_\delta = n v_\delta\) pour tout \(\delta\), et par suite que \(\alpha_{i!}(u)\) est bicouvrant pour \(T'\).</p>
+<p>ii) \(\Longrightarrow\) i) : Supposons que \(\alpha_{i!}(R) \xrightarrow{\alpha_{i!}(u)} \alpha_{i!}(X)\) soit bicouvrant.
+Le foncteur \(\alpha_{i!} : C_i \to C\) est cocontinu (III 2.1). Par suite \(\alpha_i^* \alpha_{i!}(u)\) est
+bicouvrant (III 2.3.2) et (II 5.3 ii)). Le foncteur \(\alpha_{i!} : C_i \to C\) possède la propriété
+(PPF) de I 5.14. Par suite on a un diagramme cartésien des \(\widehat{C}_i\) (I 5.14 3)) :
+\[
+\xymatrix{
+R \ar[r] \ar[d]_-{u} &amp; \alpha_i^* \alpha_{i!}(R) \ar[d]^-{\alpha_i^* \alpha_{i!}(u)} \\
+X \ar[r] &amp; \alpha_i^* \alpha_{i!}(X)
+}
+\]
+Par suite, \(u\) est bicouvrant (II 5.2).</p>
+<h3 id="VI.7.4.3">Remarque 7.4.3</h3>
+<ol class="enumerate">
+<li><span class="item-label">1)</span> <p>La proprosition 7.4.2 peut s'énoncer et se démontrer dans un cadre un peu
+plus général que celui des sites fibrés, mais apparamment sans intérêt : au lieu d'un
+site fibré \(p : C \to I\), on considère une catégorie fibrée \(p : C \to I\) dont les
+fibres sont munies de topologies et dont les foncteurs images inverses sont continus
+pour ces topologies (alors que dans le cas des sites fibrés on exige de plus que ces
+foncteurs images inverses soient des morphismes de sites (IV 4.9)).</p></li>
+<li><span class="item-label">2)</span> <p>On peut démontrer que la topologie totale d'un site fibré est la topologie
+la plus fine rendant cocontinus les foncteurs \(\alpha_{i!} : C_i \to C\) (III 2).</p></li>
+<li><span class="item-label">3)</span> <p>Soit \(p : C \to I\) un \(\mathcal{U}\)-site fibré au-dessus d'une catégorie équivalent
+à une catégorie \(\mathcal{U}\)-petite. Alors le site total \(C\) est un \(\mathcal{U}\)-site (II 3.0.2). En effet,
+si pour tout objet \(i\) de \(I\) \((X_\beta)_{\beta \in B_i}\) est une petite famille topologiquement génératrice
+de \(C_i\), la famille \((X_\beta)_{\beta \in \coprod B_i}\) est topologiquement génératrice pour \(C\) et
+est \(\mathcal{U}\)-petite. On appelle <u>Topos total</u> et on note \(\mathrm{Top}(C)\) le topos des faisceaux sur le
+site total.</p></li>
+<li><span class="item-label">4)</span> <p>Soit \(p : C \to I\) un \(\mathcal{U}\)-site fibré sur une petite catégorie. Comme le
+foncteur \(\alpha_{i!} : C_i \to C\) est cocontinu, il donne naissance à un morphisme de topos
+\(\alpha_i = (\alpha_i^*, \alpha_{i*})\) de \(\widehat{C}_i\) dans \(\mathrm{Top}(C)\) (IV 4.7). Comme de plus le foncteur \(\alpha_{i!} :\)
+\(C_i \to C\) est continu, le foncteur \(\alpha_i^* : \mathrm{Top}(C) \to \widehat{C}_i\) admet un adjoint à gauche
+noté encore \(\alpha_{i!} : \widehat{C}_i \to \mathrm{Top}(C)\) qui prolonge le foncteur \(\alpha_{i!} : C_i \to C\)
+(III 1.2 iv)).</p></li>
+</ol>
+<div class="thm thm-plain proposition" id="VI.7.4.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.4.4</span></div>
+  <div class="thm-body">
+  <p>Soit \(p : C \to I\) un \(\mathcal{U}\)-site fibré sur une petite catégorie \(I\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Un préfaisceau \(F\) sur \(C\) est un faisceau pour la topologie totale si
+et seulement si pour tout objet \(i\) de \(I\), le préfaisceau \(F \circ \alpha_{i!} = F|C_i\) est un
+faisceau sur \(C_i\).</p></li>
+  <li><span class="item-label">2)</span> <p>Un foncteur \(m\) de \(C\) dans un site \(D\) est un foncteur continu du site
+total \(C\) dans le site \(D\) si et seulement si pour tout objet \(i\) de \(I\) le foncteur
+\(m|C_i = m \circ \alpha_{i!} : C_i \to D\) est continu.</p></li>
+  </ol>
+  </div>
+</div>
+<p>Si \(F\) est un faisceau pour la topologie totale, le préfaisceau \(F \circ \alpha_{i!}\)
+est un faisceau sur \(C_i\) car \(\alpha_{i!} : C_i \to C\) est continu. Supposons que pour tout
+\(i\), \(F \circ \alpha_{i!}\) soit un faisceau sur \(C_i\). Soit \(X\) un objet de \(C\) au-dessus d'un objet
+\(i\) de \(I\). Pour tout crible couvrant \(R\) de \(C_i/X\), on a \(F(X) \simeq F \circ \alpha_{i!}(R)\) et par
+suite \(F(X) \simeq F(\alpha_{i!}(R))\). Soit \(R' \hookrightarrow X\) le crible de \(C/X\) image du morphisme canonique
+\(\alpha_{i!}(R) \to X\). Le morphisme \(\alpha_{i!}(R) \to R'\) est un épimorphisme de préfaisceaux et par
+suite \(F(R') \to F(\alpha_{i!}(R))\) est injectif. Comme \(F(R') \to F(\alpha_{i!}(R))\) est aussi surjective,
+l'application \(F(R') \to F(\alpha_{i!}(R))\) est bijective, et par suite l'application
+\(F(X) \to F(R')\) est bijective. Comme les cribles couvrants \(R' \hookrightarrow X\) qu'on obtient
+ainsi sont cofinaux dans l'ensemble des cribles couvrants \(X\) (7.4.2. 1)), le préfaisceau
+\(F\) est un faisceau, car en revenant à la construction du faisceau associé (II 3) on
+constate que \(F\) est isomorphe à son faisceau associé (II 3.3). La deuxième assertion
+se déduit immédiatement de la première et de la définition de la continuité (III 1.1).</p>
+<h3 id="VI.7.4.5">7.4.5</h3>
+<p>Soient \(p : C \to I\) un \(\mathcal{U}\)-site fibré sur une catégorie \(I\) équivalente à une
+petite catégorie et
+\[
+f : i \to j
+\]
+une flèche de la catégorie d'indices \(I\). En notant encore \(f : \widehat{C}_i \to \widehat{C}_j\) le morphisme
+de topos déterminé par la structure de site fibré, on a (avec les notations de
+7.4.3 4)) un diagramme de morphismes de \(\mathcal{U}\)-topos
+\[
+\text{(7.4.5.1)} \qquad
+\xymatrix{
+\widehat{C}_i \ar[r]^-{\alpha_i} \ar[d]_-{f} &amp; \mathrm{Top}(C) \\
+\widehat{C}_j \ar[ur]_-{\alpha_j} &amp;
+}
+\]
+où \(\mathrm{Top}(C)\) est le topos total (7.4.3.3). Le diagramme (7.4.5.1) <u>n'est pas commutatif
+en général</u>. Nous allons définir un morphisme canonique de morphismes de topos :
+\[
+\text{(7.4.5.2)} \qquad \rho_f : \alpha_i \to \alpha_j \circ f .
+\]
+Il suffit de définir un tel morphisme au niveau des images inverses, i.e. de définir
+un morphisme de foncteurs :
+\[
+\text{(7.4.5.3)} \qquad \beta_f^* : f^* \circ \alpha_j^* \to \alpha_i^* ,
+\]
+où encore, en utilisant l'adjonction entre les foncteurs \(f^*\) et \(f_*\), il suffit de
+définir un morphisme de foncteurs :
+\[
+\text{(7.4.5.4)} \qquad \gamma_f : \alpha_j^* \to f_* \alpha_i^* .
+\]
+Soient donc \(Y\) un objet de \(C_j\) et \(F\) un faisceau sur le site total \(C\). On a, par
+définition, \(\alpha_j^* F(Y) = F(\alpha_{j!}(Y))\) et \(f_* \alpha_i^* F(Y) = F(\alpha_{i!}(f^*(Y)))\), où dans le deuxième
+membre \(f^* : C_j \to C_i\) désigne le foncteur image inverse pour la structure fibrée.
+Mais, par définition de ce foncteur image inverse, on a un morphisme cartésien canonique :
+\[
+\text{(7.4.5.5)} \qquad m_Y : \alpha_{i!} f^* \to \alpha_{j!} ;
+\]
+d'où, en appliquant le foncteur \(F\), une application fonctorielle en \(Y\) :
+\[
+\text{(7.4.5.6)} \qquad \gamma_f(F)(Y) = F(m_Y) : \alpha_j^* F(Y) \to f_* \alpha_i^* F(Y) ,
+\]
+application définissant un morphisme de faisceaux sur \(C_j\) :
+\[
+\text{(7.4.5.7)} \qquad \gamma_f(F) : \alpha_j^* F \to f_* \alpha_i^* F ;
+\]
+d'où le morphisme de foncteurs \(\gamma_f\) de (7.4.5.4).</p>
+<p>Soient alors \(f : i \to j\) et \(g : j \to k\) deux morphismes composables
+de \(I\). On a un isomorphisme canonique
+\[
+c'_{g,f} : g_* f_* \to (gf)_*
+\]
+et on vérifie immédiatement la formule de compatibilité :
+\[
+\text{(7.4.5.8)} \qquad c'_{g,f} \circ g_*(\gamma_f) \circ \gamma_g = \gamma_{gf} .
+\]</p>
+<h3 id="VI.7.4.6">7.4.6</h3>
+<p>Introduisons alors le \(\mathcal{U}\)-topos fibré \(p^{\sim/I} : C^{\sim/I} \to I\) associé à
+\(p : C \to I\) (7.2.6) et la catégorie fibrée sur \(I^\circ\) correspondante
+\((p^{\sim/I})' : (C^{\sim/I})' \to I^\circ\) (7.1.3.2). Les considérations précédentes permettent
+d'associer à tout objet \(F\) de \(\mathrm{Top}(C)\) une famille \(F_i = (\alpha_i^* F)_{i \in \mathrm{ob}(I)}\) d'objets
+des \(\widehat{C}_i\) et une famille de morphismes
+\[
+\gamma_f F : F_j \to f_* F_i , \quad f \in \mathrm{Fl}(I) , \quad f : i \to j ,
+\]
+cette famille de morphismes étant soumise aux conditions de compatibilités de (7.4.5.8).
+On a donc associé à \(F\) un \(I^\circ\)-foncteur de la catégorie \(I^\circ\) dans la catégorie \((C^{\sim/I})'\)
+i.e. un objet \(\theta_C(F)\) de la catégorie \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\). Comme cette construction
+est fonctorielle en \(F\), on a en définitive un foncteur :
+\[
+\text{(7.4.6.1)} \qquad \theta_C : \mathrm{Top}(C) \to \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})') .
+\]</p>
+<div class="thm thm-plain proposition" id="VI.7.4.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.4.7</span></div>
+  <div class="thm-body"><p>Soit \(C \to I\) un \(\mathcal{U}\)-site fibré avec \(I\) équivalente à une petite
+catégorie. Le foncteur \(\theta_C\) (7.4.6.1) est une équivalence de catégories.</p></div>
+</div>
+<p>Nous nous contenterons de décrire un foncteur quasi-inverse à \(\theta_C\). Soit
+\(\sigma \in \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\) i.e. un \(I^\circ\)-foncteur \(i \mapsto \sigma(i)\) de \(I^\circ\) dans \((C^{\sim/I})'\).
+Pour tout objet \(X\) de \(C\) au-dessus de \(p(X) = i \in \mathrm{ob}(I)\), on dispose d'un faisceau
+\(\sigma(p(X)) \in \mathrm{ob}\, \widehat{C}_i\) ; d'où un ensemble \(\sigma(p(X))(X)\). Soit \(m : X \to Y\) un morphisme de
+\(C\) au-dessus du morphisme \(f : i \to j\) de \(I\). Le morphisme \(m\) se factorise d'une
+manière unique en un morphisme \(m' : X \to f^*Y\) de \(C_i\) et le morphisme cartésien
+canonique \(f^*(Y) \to Y\). De même le morphisme \(\sigma(f)\) se factorise de manière unique
+en un morphisme \(\gamma_f(\sigma) : \sigma(p(Y)) \to f_* \sigma(p(X))\) et le morphisme \(I^\circ\)-cartésien cano­nique
+\(f_* \sigma(p(X)) \to \sigma(p(X))\). On a donc une application de \(\sigma(p(Y))(Y)\) dans
+\(\sigma(p(X))(X)\), obtenue en composant les applications :
+\[
+\sigma(p(Y))(Y) \xrightarrow{\gamma_f(\sigma)(Y)} f_* \sigma(p(X))(Y) = \sigma(p(X))(f^*Y) \xrightarrow{\sigma(p(X))(m')} \sigma(p(X))(X) .
+\]
+On a donc associé à tout objet \(X\) de \(C\) un ensemble \(\sigma(p(X))(X)\) et à tout morphisme
+\(m : X \to Y\) une application \(\sigma(p(Y))(Y) \to \sigma(p(X))(X)\). On vérifie qu'on a bien
+déterminé ainsi un préfaisceau sur \(C\), préfaisceau qui ne dépend pas du choix des
+foncteurs images inverses utilisés pour le construire. Il résulte de 7.4.4 que le
+préfaisceau \(X \mapsto \sigma(p(X))(X)\) est un faisceau sur le site total \(C\), et il est clair
+que ce faisceau dépend fonctoriellement de l'objet \(\sigma\) de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\). Il est
+aussi clair, en revenant à la définition du foncteur \(\theta_C\), que le foncteur de
+\(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\) dans \(\mathrm{Top}(C)\) qu'on vient de construire est un foncteur quasi-inverse
+de \(\theta_C\).</p>
+<h3 id="VI.7.4.8">Remarque 7.4.8</h3>
+<p>Il résulte en particulier de 7.4.7 que la catégorie \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\)
+est un \(\mathcal{U}\)-topos. Ce dernier fait peut se voir directement. On voit immédiatement, en
+utilisant I 9.21.10, que les conditions a), b) et c) de IV 1.1.2 sont satisfaites, et
+l'existence d'une petite catégorie génératrice résulte de I 9.25.</p>
+<h3 id="VI.7.4.9">7.4.9</h3>
+<p>Soient \(p : C \to I\) et \(q : D \to I\) deux \(\mathcal{U}\)-sites fibrés sur une petite
+catégorie et soit \(m\) un morphisme du site fibré \(C\) dans le site fibré \(D\) (7.2.2).
+Notons \(m^{\sim/I} : C^{\sim/I} \to D^{\sim/I}\) le morphisme correspondant entre les \(\mathcal{U}\)-topos fibrés
+associés. Le morphisme de topos fibrés \(m^{\sim/I}\) est défini à isomorphisme canonique
+près (7.2.7). Il lui correspond un foncteur image directe \(m^{\sim/I}_* : (C^{\sim/I})' \to (D^{\sim/I})'\)
+(7.1.7) qui fournit, en passant aux sections sur \(I^\circ\), un foncteur :
+\[
+\text{(7.4.9.1)} \qquad \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,m^{\sim/I}_*) : \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})') \to \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(D^{\sim/I})') .
+\]
+Par ailleurs, le foncteur \(m\) est un foncteur continu entre les sites totaux
+(7.4.4) et par suite fournit, par composition, un foncteur \(m_* : \mathrm{Top}(C) \to \mathrm{Top}(D)\).</p>
+<p>En résumé, on a un diagramme de foncteurs :
+\[
+\text{(7.4.9.2)} \qquad
+\xymatrix@C=5em{
+\mathrm{Top}(C) \ar[r]^-{\theta_C} \ar[d]_-{m_*} &amp; \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})') \ar[d]^-{\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,m^{\sim/I}_*)} \\
+\mathrm{Top}(D) \ar[r]_-{\theta_D} &amp; \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(D^{\sim/I})')
+}
+\]</p>
+<div class="thm thm-plain proposition" id="VI.7.4.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">7.4.10</span></div>
+  <div class="thm-body"><p>Le diagramme 7.4.9.2 est commutatif à isomorphisme près. Lorsque
+\(m\) est cartésien, \(m_*\) est un morphisme du site total \(C\) dans le site total \(D\).</p></div>
+</div>
+<p>Nous laissons au lecteur le soin de vérifier la commutativité à isomorphisme
+près du diagramme (7.4.9.2). Pour montrer que \(m_*\) est un morphisme entre les sites
+totaux, il suffit, compte tenu de 7.4.7, de montrer que le foncteur adjoint à gauche
+au foncteur \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,m^{\sim/I}_*)\) est exact à gauche. Nous allons tout d'abord décrire le
+foncteur adjoint à gauche à \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,m^{\sim/I}_*)\). Notons \((m^{\sim/I})^* : D^{\sim/I} \to C^{\sim/I}\) le
+foncteur image inverse du morphisme \(m^{\sim/I}\) (7.2.7), et pour tout objet \(i\) de \(I\),
+notons \(m_i^* : \widetilde{D}_i \to \widetilde{C}_i\) le foncteur induit par \((m^{\sim/I})^*\) sur les fibres en \(i\).
+Choisissons pour tout morphisme \(f : i \to j\) de \(I\) des morphismes de topos, notés
+dans les deux cas \((f^*,f_*) : \widetilde{C}_i \to \widetilde{C}_j\) et \((f^*,f_*) : \widetilde{D}_i \to \widetilde{D}_j\). Comme \((m^{\sim/I})^*\)
+est un \(I^\circ\)-foncteur cartésien, on a, pour tout \(f : i \to j\), un isomorphisme cano­nique
+\[
+\text{(7.4.10.1)} \qquad m_i^* f^* \to f^* m_j^* ,
+\]
+et comme les foncteurs \(f^*\) et \(f_*\) sont adjoints, on a des morphismes canoniques
+(morphismes d'adjonction)
+\[
+\text{(7.4.10.2)} \qquad \varphi : \mathrm{id} \to f_* f^* , \qquad \psi : f^* f_* \to \mathrm{id} .
+\]
+Considérons alors la suite de morphismes fonctoriels :
+\[
+\text{(7.4.10.3)} \qquad m_j^* f_* \xrightarrow{(1)} f_* f^* m_j^* f_* \xrightarrow{(2)} f_* m_i^* f^* f_* \xrightarrow{(3)} f_* m_i^* ,
+\]
+où le morphisme (1) est déduit de \(\varphi\), le morphisme (2) est déduit de l'isomorphisme
+(7.4.10.1) et le morphisme (3) est déduit de \(\psi\). En composant les différents
+morphismes de la suite (7.4.10.3), on obtient un morphisme fonctoriel :
+\[
+\text{(7.4.10.4)} \qquad \mathrm{can}_f : m_j^* f_* \to f_* m_i^* .
+\]
+Soit alors \(\tau\) un objet de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(D^{\sim/I})')\). On a donc, pour tout objet \(i\) de \(I\)
+un objet \(\tau(i)\) de \(\widetilde{D}_i\) et pour tout morphisme \(f : i \to j\), un morphisme
+\[
+\text{(7.4.10.5)} \qquad \gamma_f(\tau) : \tau(j) \to f_* \tau(i) ,
+\]
+où la famille des \(\gamma_f(\tau)\) possède une propriété de compatibilité analogue à (7.4.5.8).
+Posons alors \(\sigma(i) = m_i^*(\tau(i))\) et notons
+\[
+\text{(7.4.10.6)} \qquad \gamma_f(\sigma) : \sigma(j) \to f_* \sigma(i)
+\]
+le morphisme composé \(m_j^* \tau(j) \xrightarrow{m_j^* \gamma_f(\tau)} m_j^* f_* \tau(i) \xrightarrow{\mathrm{can}_f(\tau(i))} f_* m_i^* \tau(i)\).
+On vérifie que les \(\gamma_f(\sigma)\) possèdent la propriété de compatibilité de (7.4.5.8) et
+par suite qu'on a défini ainsi un objet de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\). Un "adjoint functor
+chasing" montre alors que le foncteur de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(D^{\sim/I})')\) dans \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\)
+qu'on vient de construire est adjoint à gauche au foncteur \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,m^{\sim/I}_*)\). Reste à
+montrer que cet adjoint à gauche commute aux limites projectives finies, ce qui résulte
+immédiatement du fait que dans les catégories de sections les limites projectives se
+calculent fibre par fibre et que tous les foncteurs utilisés pour construire cet
+adjoint à gauche commutent aux limites projectives finies.</p>
+<div class="thm thm-plain corollary" id="VI.7.4.11">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">7.4.11</span></div>
+  <div class="thm-body"><p>Soient \(p : C \to I\) un \(\mathcal{U}\)-site fibré sur une petite catégorie,
+\(p^{\sim/I} : C^{\sim/I} \to I\) le \(\mathcal{U}\)-topos fibré associé (7.2.6), \(\varepsilon_I : C \to C^{\sim/I}\) le morphisme
+canonique du \(\mathcal{U}\)-site fibré \(C^{\sim/I}\) dans le \(\mathcal{U}\)-site fibré \(C\). Le morphisme \(\varepsilon_I\) induit
+une équivalence \(\mathrm{Top}(\varepsilon_I) : \mathrm{Top}(C) \to \mathrm{Top}(C^{\sim/I})\) entre les topos totaux correspondants.</p></div>
+</div>
+<p>Résulte de la commutativité du diagramme (7.4.9.2) et du fait que le morphisme
+\(\varepsilon_I\) fournit une équivalence entre les \(\mathcal{U}\)-topos fibrés associés.</p>
+<h3 id="VI.7.4.11.1">Remarque 7.4.11.1</h3>
+<p>Il résulte de 7.4.11 que dans les questions concernant le topos
+total on peut remplacer les sites fibrés par les topos fibrés correspondants.</p>
+<div class="thm thm-plain lemma" id="VI.7.4.12">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">7.4.12</span></div>
+  <div class="thm-body"><p>Soient \(p : C \to I\) un site fibré sur une petite catégorie \(I\) et
+\(i\) un objet final de \(I\) (I 10). Le foncteur \(\alpha_{i!} : C_i \to \mathrm{Top}(C)\) (7.4.3.4) est
+exact et pleinement fidèle. Les couples de foncteurs \(\beta_i = (\alpha_{i!}, \alpha_i^*) : \mathrm{Top}(C) \to \widetilde{C}_i\)
+et \(\alpha_i = (\alpha_i^*, \alpha_{i*}) : \widetilde{C}_i \to \mathrm{Top}(C)\) sont des morphismes de topos. Le morphisme
+composé \(\beta_i \alpha_i : \widetilde{C}_i \to \widetilde{C}_i\) est isomorphe au morphisme identique.</p></div>
+</div>
+<p>Pour tout objet \(j\) de \(I\), notons \(f_j : j \to i\) l'unique morphisme de
+\(j\) dans \(i\). En utilisant l'équivalence \(\theta_C : \mathrm{Top}(C) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\) (7.4.7)
+on voit que pour tout objet \(X\) de \(C_i\), \(\alpha_{i!}(X)\) est la section \(j \mapsto f_j^*(X)\) et
+que pour toute section \(j \mapsto \sigma(j) \in \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,(C^{\sim/I})')\), \(\alpha_i^*(j \mapsto \sigma(j))\) est
+l'objet \(\sigma(i)\). Par suite \(\alpha_i^* \alpha_{i!}\) est isomorphe à l'identité. Donc \(\alpha_{i!}\) est pleinement
+fidèle. Comme les foncteurs \(f_j^*\) sont exacts à gauche, le foncteur \(\alpha_{i!}\) est
+exact à gauche. Donc \(\beta_i\) est un morphisme de topos, et comme \(\alpha_i^* \alpha_{i!}\) est isomorphe
+à l'identité, le morphisme \(\beta_i \alpha_i\) est isomorphe au morphisme identique.</p>
+<div class="thm thm-plain theorem" id="VI.7.4.13.1">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">7.4.13.1</span></div>
+  <div class="thm-body"><p>Soient \(p : C \to I\) et \(q : D \to I\) deux \(\mathcal{U}\)-sites fibrés sur
+une petite catégorie \(I\) et \(m : D \to C\) un \(I\)-foncteur. Pour que \(m\) soit un morphisme
+du site fibré \(C\) dans le site fibré \(D\) (7.2.2), il suffit que \(m\) soit un morphisme
+du site total \(C\) dans le site total \(D\).</p></div>
+</div>
+<h3 id="VI.7.4.13.2">7.4.13.2</h3>
+<p>Il faut montrer que si un \(I\)-foncteur \(m : D \to C\) est un morphisme du
+site total \(C\) dans le site total \(D\), le foncteur \(m\) est un morphisme du site fibré
+\(C\) dans le site fibré \(D\), i.e. pour tout objet \(i\) de \(I\), le foncteur
+\(m_i : D_i \to C_i\) induit par \(m\) sur les fibres en \(i\) est un morphisme du site \(C_i\)
+dans le site \(D_i\). La démonstration de cette dernière assertion occupe les alinéas
+7.4.13.3 à 7.4.13.7.</p>
+<h3 id="VI.7.4.13.3">7.4.13.3</h3>
+<p>Montrons que pour tout objet \(i\) de \(I\), le foncteur \(m_i : D_i \to C_i\)
+est continu. En effet on a un diagramme commutatif :
+\[
+\xymatrix{
+D_i \ar[r]^-{m_i} \ar[d]_-{\alpha_{i!}} &amp; C_i \ar[d]^-{\alpha_{i!}} \\
+D \ar[r]_-{m} &amp; C
+}
+\]
+et il suffit de montrer que pour tout crible couvrant \(R \hookrightarrow X\) de \(C_i/X\), le morphisme
+\(m_i(R) \to m_i(X)\) est bicouvrant (III 1.2 et 1.5). Mais, en vertu de la commutativité
+du diagramme de la page 133 et du fait que les foncteurs \(\alpha_{i!}\) et \(m\) sont
+continus, le morphisme \(\alpha_{i!}m_i(R) \to \alpha_{i!}m_i(X)\) est bicouvrant. L'assertion résulte
+donc de 7.4.2.2.</p>
+<h3 id="VI.7.4.13.4">7.4.13.4. Réduction au cas où \(C\) et \(D\) sont des \(\mathcal{U}\)-topos fibrés</h3>
+<p>Comme les foncteurs \(m_i\) sont continus, ils admettent des prolongements naturels aux
+catégories de faisceaux que nous noterons \(m_i^* : \widetilde{D}_i \to \widetilde{C}_i\) (III 1.2 iv)). Soient
+\(D^{\sim/I}\) et \(C^{\sim/I}\) les \(\mathcal{U}\)-topos fibrés associés aux sites fibrés \(D\) et \(C\) respectivement,
+et pour tout morphisme \(f\) de \(I\), notons \(f^*\) les foncteurs images inverses pour
+les quatre catégories fibrées \(C\), \(D\), \(C^{\sim/I}\) et \(D^{\sim/I}\). Comme le foncteur \(m\) est
+un \(I\)-foncteur, on a pour tout \(f : i \to j\) un morphisme canonique
+\[
+f^* m_j \to m_i f^* .
+\]
+Comme les foncteurs \(f^*\), \(m_i\) et \(m_j\) sont continus, on en déduit, en passant aux caté­gories
+de faisceaux, des isomorphismes canoniques
+\[
+f^* m_j^* \to m_i^* f^* .
+\]
+Ces isomorphismes possèdent des propriétés de compatibilité, permettant de construire
+un foncteur cartésien \(m^* : D^{\sim/I} \to C^{\sim/I}\) qui induit sur les topos fibres les foncteurs
+\(m_i^*\). De plus, le diagramme
+\[
+\xymatrix{
+D \ar[r]^-{m} \ar[d]_-{\varepsilon_I} &amp; C \ar[d]^-{\varepsilon_I} \\
+D^{\sim/I} \ar[r]_-{m^*} &amp; C^{\sim/I}
+}
+\]
+est commutatif à isomorphisme près. Comme les foncteurs \(\varepsilon_I\) induisent des équivalences
+sur les topos totaux (7.4.11) et comme \(m\) est un morphisme entre les sites totaux,
+le foncteur \(m^* : D^{\sim/I} \to C^{\sim/I}\) est un morphisme entre les sites totaux. On
+est donc ramené à démontrer l'assertion de 7.4.13.2 lorsque \(D\) et \(C\) sont des \(\mathcal{U}\)-topos
+fibrés, ce que nous supposerons désormais.</p>
+<h3 id="VI.7.4.13.5">7.4.13.5</h3>
+<p>Pour tout objet \(i\) de \(I\), le foncteur \(m_i : D_i \to C_i\) transforme
+l'objet final de \(D_i\) en l'objet final de \(C_i\). Notons \(m : \widetilde{D} \to \widetilde{C}\) le prolongement
+naturel de \(m\) aux topos totaux (III 1.2). Utilisant les équivalences
+\(\theta_D : \widetilde{D} \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,D')\) (7.4.7), on vérifie immédiatement que \(m\) associe à toute
+section \(\sigma \in \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,D')\) la section \((i \mapsto m_i \sigma(i)) \in \underline{\mathrm{Hom}}_{I^\circ}(I^\circ,C')\). Comme \(m\)
+est un morphisme de sites, le foncteur \(m\) est exact à gauche et en particulier transforme
+l'objet final de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,D')\) en l'objet final de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,C')\). Pour tout
+objet \(i\) de \(I\), notons \(e_i\) un objet final de \(D_i\). Un objet final de \(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,D')\)
+est la section \(i \mapsto e_i\). Donc la section \(i \mapsto m_i(e_i)\) est un objet final de
+\(\underline{\mathrm{Hom}}_{I^\circ}(I^\circ,C')\) et par suite, pour tout objet \(i\) de \(I\), \(m_i(e_i)\) est un objet final de
+\(C_i\).</p>
+<h3 id="VI.7.4.13.6">7.4.13.6. Réduction au cas où \(i\) est un objet final de \(I\)</h3>
+<p>Soit \(i\) un objet de \(I\). Le foncteur \(\alpha_{i!} : D_i \to D\) se factorise en
+\[
+D_i \xrightarrow{\ \bar{\alpha}_{i!}\ } D_{/e_i} \xrightarrow{\ \mathrm{loc}(e_i)\ } D ,
+\]
+où \(\bar{\alpha}_i\) est le foncteur évident et \(\mathrm{loc}(e_i)\) le foncteur d'oubli. Notons
+\(m/i : D_{/e_i} \to C_{/m(e_i)}\) le foncteur qui associe à tout objet \(u : X \to e_i\) de
+\(D_{/e_i}\), l'objet \(m(u) : m(X) \to m(e_i)\) de \(C_{/m(e_i)}\). On a un diagramme commutatif :
+\[
+\xymatrix{
+D_i \ar[r]^-{m_i} \ar[d]_-{\bar{\alpha}_{i!}} &amp; C_i \ar[d]^-{\bar{\alpha}_{i!}} \\
+D_{/e_i} \ar[r]_-{m/i} &amp; C_{/m(e_i)}
+}
+\]
+Comme \(e_i\) et \(m(e_i)\) sont des objets finaux de \(D_i\) et \(C_i\) respectivement (7.4.13.5),
+les catégories \(D_{/e_i}\) et \(C_{/m(e_i)}\) sont des \(\mathcal{U}\)-topos fibrés sur \(I/i\) et le foncteur
+\(m_{/i}\) est un \(I_{/i}\)-foncteur. Comme la propriété pour un foncteur d'être un morphisme
+de sites se localise (IV 4.9), le foncteur \(m_{/i}\) est un morphisme du site total
+\(C_{/m(e_i)}\) dans le site total \(D_{/(e_i)}\). On est donc ramené à démontrer que \(m_i\)
+est un morphisme de topos lorsque \(i\) est un objet final de \(I\), ce que nous supposerons
+désormais.</p>
+<h3 id="VI.7.4.13.7">7.4.13.7. Fin de la démonstration</h3>
+<p>Notons \(\alpha_{i!} : D_i \to \widetilde{D}\), \(m^\sim : \widetilde{D} \to \widetilde{C}\),
+\(\alpha_{i!} : C_i \to \widetilde{C}\), les prolongements naturels aux catégories de faisceaux des foncteurs
+\(\alpha_{i!}\) et \(m\). On a un diagramme commutatif à isomorphisme près :
+\[
+\xymatrix{
+D_i \ar[r]^-{m_i} \ar[d]_-{\alpha_{i!}} &amp; C_i \ar[d]^-{\alpha_{i!}} \\
+\widetilde{D} \ar[r]_-{m^\sim} &amp; \widetilde{C}
+}
+\]
+Comme \(i\) est un objet final, le foncteur \(\alpha_i^* \alpha_{i!} : C_i \to C_i\) est isomorphe à
+l'identité (7.4.12) et par suite \(m_i\) est isomorphe à \(\alpha_i^* m^\sim \alpha_{i!}\). De plus les fonc­teurs
+\(\alpha_i^*\), \(m^\sim\) et \(\alpha_i^*\) sont exacts à gauche (7.4.12). Par suite \(m_i\) est exact à
+gauche et est donc un morphisme du site \(C_i\) dans le site \(D_i\).</p>
+<div class="thm thm-remark exercise" id="VI.7.4.14">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.4.14</span></div>
+  <div class="thm-body"><p>Soient \(X = (X_i)_{i \in I}\) un topos fibré sur \(I\) et \(T\) un topos. Mon­trer
+que les catégories \(\underline{\mathrm{Homtop}}(X_i,T)\) sont les fibres d'une catégorie fibrée qu'on
+notera \(\underline{\mathrm{Homtop}}_I(X,T \times I)\). Montrer que la catégorie des sections sur \(I\) de
+\(\underline{\mathrm{Homtop}}_I(X,T \times I)\) est canoniquement équivalente à \(\underline{\mathrm{Homtop}}(\mathrm{Top}(X),T)\) où \(\mathrm{Top}(X)\) est le
+topos total de \(X\).</p></div>
+</div>
+<div class="thm thm-remark exercise" id="VI.7.4.15">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">7.4.15</span></div>
+  <div class="thm-body"><p>Soit \(X = (X_i)_{i \in I}\) un topos fibré sur \(I\). Définir un morphisme
+cartésien \(m\) de \(X\) dans le topos fibré constant de fibre \((\mathrm{Ens})\). Montrer que le
+topos total du topos fibré constant de fibre \((\mathrm{Ens})\) est canoniquement équivalent à
+\(\widehat{I}\). En déduire un morphisme de topos
+\[
+\mathrm{Top}(m) : \mathrm{Top}(X) \to \widehat{I} .
+\]
+Soit \(F = (F_i)_{i \in I}\) (où \(F_i = F|X_i\)) un objet de \(\mathrm{Top}(X)\) (7.4.7). Montrer que
+\[
+\mathrm{Top}(m)(F) = (i \mapsto \Gamma(X_i,F_i)) .
+\]
+Déduire de 7.4.12 que si \(F\) est abélien injectif, \(F_i\) est abélien injectif pour tout
+\(i \in \mathrm{ob}\, I\). En déduire que
+\[
+R^q \mathrm{Top}(m)(F) = (i \mapsto H^q(X_i,F_i)) .
+\]
+Montrer que la suite spectrale de Cartan-Leray du morphisme \(m\) (V 5) est :
+\[
+H^{p+q}(\mathrm{Top}(X),F) \Longleftarrow \varprojlim^{(p)}_I H^q(X_i,F|X_i) .
+\]</p></div>
+</div>
+<section id="footnotes"><ol><li id="VI-fn3"><p>(∗) pour la structure fibrée (6.1.2). </p> <a class="backref" href="#VI-fn3ref">↩</a></li><li id="VI-fn4"><p>(∗) Le rédacteur présente ses excuses pour le caractère non intrinsèque de cette construction. </p> <a class="backref" href="#VI-fn4ref">↩</a></li><li id="VI-fn5"><p>(∗) voir note du bas de la page 112. </p> <a class="backref" href="#VI-fn5ref">↩</a></li><li id="VI-fn6"><p>(∗) l'unicité provient de ce qu'on exige, avec les notations de (IV 5.5.3), la formule : \((gf)_1 = g_1 f_1\). </p> <a class="backref" href="#VI-fn6ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VI-6.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="VI-8.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#VI-7">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé I · 1. \mathcal{U}-categories. Presheaves of sets — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 1. \mathcal{U}-categories. Presheaves of sets. In the remainder of the seminar, and unless expressly stated otherwise, the universes considered will possess an element of infinite…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/I-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/I-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/I-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/I-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé I · 1. \mathcal{U}-categories. Presheaves of sets — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé I, 1. \mathcal{U}-categories. Presheaves of sets. In the remainder of the seminar, and unless expressly stated otherwise, the universes considered will possess an element of infinite…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/I-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé I · 1. \\mathcal{U}-categories. Presheaves of sets — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/I-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier (avec un appendice de N. Bourbaki)","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/I-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé I</nav>
+<main>
+<h2 id="I.1">1. \(\mathcal{U}\)-categories. Presheaves of sets</h2>
+<h3 id="I.1.0">1.0.</h3>
+<p>In the remainder of the seminar, and unless expressly stated otherwise, the universes considered will possess an element of infinite cardinal. Let \(\mathcal{U}\) be a universe. A set is said to be <em>\(\mathcal{U}\)-small</em> (or, when no confusion results, <em>small</em>) if it is <em>isomorphic</em> to an element of \(\mathcal{U}\). We also use the terminology: small group, small ring, small category... We will often assume, without explicit mention, that the schemes, topological spaces, index sets... with which we work are \(\in \mathcal{U}\), or at least have a cardinal \(\in \mathcal{U}\); however, many categories with which we will work will not be \(\in \mathcal{U}\).</p>
+<div class="thm thm-remark definition" id="I.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>Let \(\mathcal{U}\) be a universe and \(C\) a category. We say that \(C\) is a
+<em>\(\mathcal{U}\)-category</em> if for every pair \((x,y)\) of objects of \(C\), the set \(\mathrm{Hom}_C(x,y)\) is
+\(\mathcal{U}\)-small.</p></div>
+</div>
+<h3 id="I.1.1.1">1.1.1.</h3>
+<p>Let \(C\) and \(D\) be two categories and \(\mathrm{Fonct}(C,D)\) the category of functors from
+\(C\) to \(D\). One verifies immediately the following assertions:</p>
+<p>a) If \(C\) and \(D\) are elements of a universe \(\mathcal{U}\) (resp. \(\mathcal{U}\)-small), the category \(\mathrm{Fonct}(C,D)\)
+is an element of \(\mathcal{U}\) (resp. is \(\mathcal{U}\)-small).</p>
+<p>b) If \(C\) is \(\mathcal{U}\)-small and if \(D\) is a \(\mathcal{U}\)-category, then \(\mathrm{Fonct}(C,D)\) is a
+\(\mathcal{U}\)-category.</p>
+<div class="thm thm-remark remarque" id="I.1.1.2">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">1.1.2</span></div>
+  <div class="thm-body">
+  <p>Let \(D\) be a category possessing the following properties:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(C1)</span> <p>The set \(\mathrm{ob}(D)\) is contained in the universe \(\mathcal{U}\).</p></li>
+  <li><span class="item-label">(C2)</span> <p>For every pair \((x,y)\) of objects of \(D\), the set \(\mathrm{Hom}_D(x,y)\) is an element of \(\mathcal{U}\).</p></li>
+  </ol>
+  <p>(The usual categories constructed from a universe \(\mathcal{U}\) possess these two
+properties: \(\mathcal{U}\)-Ens, \(\mathcal{U}\)-Ab, ... ). Let \(C\) be a category belonging to \(\mathcal{U}\). Then the
+category \(\mathrm{Fonct}(C,D)\) does not in general possess the properties (C1) and (C2). For example,
+the category \(\mathrm{Fonct}(C, \mathcal{U}\text{-Ens})\) possesses neither of the properties (C1) and (C2). This is what
+justifies the definition adopted for \(\mathcal{U}\)-category, in preference to the more restrictive notion
+given by the conditions (C1) and (C2) above.</p>
+  </div>
+</div>
+<div class="thm thm-remark definition" id="I.1.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p>Let \(C\) be a category. We call <em>category of presheaves
+of sets on \(C\) relative to the universe \(\mathcal{U}\)</em> (or, when no confusion results,
+<em>category of presheaves on \(C\)</em>) the category of contravariant functors on \(C\) with
+values in the category of \(\mathcal{U}\)-sets.</p></div>
+</div>
+<p>We denote by \(\widehat{C}_{\mathcal{U}}\) (or more simply, when no confusion results, by
+\(\widehat{C}\)) the category of presheaves of sets on \(C\) relative to the universe \(\mathcal{U}\). The objects
+of \(\widehat{C}_{\mathcal{U}}\) are called <em>\(\mathcal{U}\)-presheaves</em> (or more simply presheaves) on \(C\). When
+\(C\) is \(\mathcal{U}\)-small, the category \(\widehat{C}_{\mathcal{U}}\) is a \(\mathcal{U}\)-category. When \(C\) is a \(\mathcal{U}\)-category,
+\(\widehat{C}_{\mathcal{U}}\) is not necessarily a \(\mathcal{U}\)-category.</p>
+<div class="thm thm-remark definition" id="I.1.3">
+  <div class="thm-head"><span class="thm-name">Construction-definition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body">
+  <p>Let \(x\) be an object of a \(\mathcal{U}\)-category \(C\). We call <em>\(\mathcal{U}\)-functor
+represented by \(x\)</em> the functor \(h_{\mathcal{U}}(x) : C^\circ \to \mathcal{U}\text{-Ens}\) whose construction
+follows<sup class="footnote-ref"><a id="I-fn2ref" href="#I-fn2">∗</a></sup>. Let \(y\) be an object of \(C\).</p>
+  <p>a) If \(\mathrm{Hom}_C(y,x)\) is an element of \(\mathcal{U}\), then:
+  \[
+  h_{\mathcal{U}}(x)(y) = \mathrm{Hom}_C(y,x)
+  \]</p>
+  <p>b) Suppose that \(\mathrm{Hom}_C(y,x)\) is not an element of \(\mathcal{U}\), and let \(R(Z,x,y)\) be the
+relation: "The set \(Z\) is the target of an isomorphism \(\mathrm{Hom}_C(y,x) \xrightarrow{\ \sim\ } Z\)". One then sets:
+  \[
+  h_{\mathcal{U}}(x)(y) = \tau_Z\, R(Z) .
+  \]
+  (By virtue of the axiom (\(\mathcal{U}\)B), \(h_{\mathcal{U}}(x)(y)\) is an element of \(\mathcal{U}\)). Let \(R'(u,x,y)\) be the
+relation: "\(u\) is a bijection \(u : \mathrm{Hom}_C(y,x) \xrightarrow{\ \sim\ } h_{\mathcal{U}}(x)(y)\)".</p>
+  <p>One then sets:
+  \[
+  \varphi(y,x) = \tau_u\, R'(u) .
+  \]</p>
+  <p>One will note that, in cases (a) and (b), one has a canonical isomorphism:
+  \[
+  \varphi(y,x) : \mathrm{Hom}_C(y,x) \xrightarrow{\ \sim\ } h_{\mathcal{U}}(x)(y) .
+  \]
+  (In case a) \(\varphi(y,x)\) is the identity). Now let \(u : y \to y'\) be an arrow of \(C\). The
+morphism \(u\) defines, by the composition of morphisms, a map:
+  \[
+  \mathrm{Hom}_C(u,x) : \mathrm{Hom}_C(y',x) \to \mathrm{Hom}_C(y,x) .
+  \]</p>
+  <p>One then sets
+  \[
+  h_{\mathcal{U}}(x)(u) = \varphi(y,x)\, \mathrm{Hom}_C(u,x)\, \varphi(y',x)^{-1} .
+  \]</p>
+  <p>One verifies immediately that \(h_{\mathcal{U}}(x)\), thus defined, is a functor \(C^\circ \to \mathcal{U}\text{-Ens}\).</p>
+  </div>
+</div>
+<h3 id="I.1.3.1">1.3.1.</h3>
+<p>Similarly, one defines, with the help of the isomorphisms \(\varphi\), for every morphism
+\(y : x \to x'\) a morphism of functors:
+\[
+h_{\mathcal{U}}(y) : h_{\mathcal{U}}(x) \to h_{\mathcal{U}}(x')
+\]
+and one verifies immediately that one has thus defined a functor
+\[
+h_{\mathcal{U}} : C \to \widehat{C}_{\mathcal{U}} .
+\]</p>
+<h3 id="I.1.3.2">1.3.2.</h3>
+<p>Now let \(\mathcal{V}\) be a universe such that \(\mathcal{U} \subset \mathcal{V}\). One then has a
+canonical fully faithful functor:
+\[
+\mathcal{U}\text{-Ens} \hookrightarrow \mathcal{V}\text{-Ens}
+\]
+whence a fully faithful functor:
+\[
+\widehat{C}_{\mathcal{U}} \hookrightarrow \widehat{C}_{\mathcal{V}} .
+\]</p>
+<p>and the diagram:
+\[
+\xymatrix{
+C \ar[rr]^-{h_{\mathcal{U}}} \ar[dr]_-{h_{\mathcal{V}}} &amp; &amp; \widehat{C}_{\mathcal{U}} \ar[d] \\
+&amp; &amp; \widehat{C}_{\mathcal{V}}
+}
+\]
+is commutative up to canonical isomorphism. When \(C\) is an element of \(\mathcal{U}\), this
+canonical isomorphism is the identity.</p>
+<h3 id="I.1.3.3">1.3.3.</h3>
+<p>In practice, the universe \(\mathcal{U}\) is fixed once and for all and is not
+mentioned. One then uses the notations \(\widehat{C}\) (for the category of \(\mathcal{U}\)-presheaves
+of sets) and
+\[
+h : C \to \widehat{C} .
+\]
+For every object \(x\) of \(C\), the presheaf \(h(x)\) is called the <em>presheaf represented by \(x\)</em>
+and we will always identify the value at \(y \in \mathrm{ob}(C)\) of the presheaf \(h(x)\) with
+\(\mathrm{Hom}_C(y,x)\).</p>
+<div class="thm thm-plain proposition" id="I.1.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body"><p>Let \(C\) be a \(\mathcal{U}\)-category, \(F\) a presheaf on \(C\) and \(X\) an object
+of \(C\). There exists an isomorphism, functorial in \(X\) and in \(F\):
+\[
+i : \mathrm{Hom}_{\widehat{C}}(h(X),F) \xleftarrow{\ \sim\ } F(X) ,
+\]
+the map \(i\) being none other, when \(F\) is of the form \(h(Y)\), than the map:
+\[
+h : \mathrm{Hom}(h(X),h(Y)) \longleftarrow \mathrm{Hom}(X,Y) .
+\]
+In particular the functor \(h\) is fully faithful.</p></div>
+</div>
+<h3 id="I.1.4.1">1.4.1.</h3>
+<p>This proposition justifies the usual abuses of language identifying an object of \(C\) with
+the corresponding contravariant functor. A presheaf isomorphic to an object that is the image under
+\(h\) (or, using the abuse of language noted above, isomorphic to an object of \(C\)) is
+called a <em>representable presheaf</em>.</p>
+<h3 id="I.1.4.2">1.4.2.</h3>
+<p>Let \(\mathcal{V}\) be a universe containing a universe \(\mathcal{U}\). The category of \(\mathcal{U}\)-presheaves
+is a <em>full</em> subcategory of the category of \(\mathcal{V}\)-presheaves, and consequently a
+\(\mathcal{U}\)-presheaf is representable if and only if its image in the category of
+\(\mathcal{V}\)-presheaves is a representable \(\mathcal{V}\)-presheaf.</p>
+<section id="footnotes"><ol><li id="I-fn2"><p>(∗) \(C^\circ\) will always denote the category opposite to \(C\). </p> <a class="backref" href="#I-fn2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="I-0.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="I-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#I-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

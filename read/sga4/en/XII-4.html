@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XII · 4. The base change morphism — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XII, 4. The base change morphism. Let \xymatrix{ X \ar[d]_{f} &amp; X&#x27; \ar[l]_{g&#x27;} \ar[d]^{f&#x27;} \\ S &amp; S&#x27; \ar[l]_{g} } be a cartesian square of morphisms of schemes. From it one deduces a…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/XII-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/XII-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/XII-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/XII-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XII · 4. The base change morphism — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé XII, 4. The base change morphism. Let \xymatrix{ X \ar[d]_{f} &amp; X&#x27; \ar[l]_{g&#x27;} \ar[d]^{f&#x27;} \\ S &amp; S&#x27; \ar[l]_{g} } be a cartesian square of morphisms of schemes. From it one deduces a…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/XII-4.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XII · 4. The base change morphism — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/XII-4.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"M. Artin","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/XII-4.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé XII</nav>
+<main>
+<h2 id="XII.4">4. The base change morphism</h2>
+<p>Let
+\[
+\xymatrix{
+X \ar[d]_{f} &amp; X' \ar[l]_{g'} \ar[d]^{f'} \\
+S &amp; S' \ar[l]_{g}
+}
+\]
+be a cartesian square of morphisms of schemes. From it one deduces a morphism of
+functors \(\varphi = \varphi_g\)
+\[
+(4.1) \qquad g^* f_* \xrightarrow{\ \varphi\ } f'_* g'^*
+\]
+in the following way: to give such a morphism is equivalent to giving a mor-
+phism of functors
+\[
+(4.1\ \mathrm{adj}) \qquad f_* \longrightarrow g_* f'_* g'^* ,
+\]
+because \(g_*\) and \(g^*\) are adjoint. For this morphism we take the morphism
+\[
+f_* \xrightarrow{\ (\mathrm{id} \to g'_* g'^*)\ } f_* g'_* g'^* = g_* f'_* g'^* ,
+\]
+taking into account that
+\[
+g_* f'_* = (gf')_* = (fg')_* = f_* g'_* .
+\]
+Note that there is another candidate for (4.1). Indeed, to give
+such a morphism is equivalent to giving
+\[
+f'^* g^* f_* \longrightarrow g'^*
+\]
+and one can take
+\[
+f'^* g^* f_* \simeq g'^* f^* f_* \xrightarrow{\ (f^* f_* \to \mathrm{id})\ } g'^* .
+\]</p>
+<p>I do not know whether these two choices always coincide <sup class="footnote-ref"><a id="XII-fn2ref" href="#XII-fn2">(*)</a></sup>, and in any case
+we shall use only the first. We call it the <u>base change
+morphism</u>.</p>
+<p>By restricting (4.1) to abelian sheaves (resp. sheaves of groups)
+one deduces a morphism \(\varphi^q = \varphi^q_g\) for each \(q \geq 0\) (resp. for \(q = 0, 1\)):
+\[
+(4.2) \qquad g^*(R^q f_*) \xrightarrow{\ \varphi^q\ } (R^q f'_*) g'^* .
+\]
+Indeed, this amounts to the same thing as giving
+\[
+(4.2\ \mathrm{adj}) \qquad (R^q f_*) \longrightarrow g_*(R^q f'_*) g'^* ,
+\]
+and one has "obvious" morphisms
+\[
+(R^q f_*) \xrightarrow{\ a\ } (R^q f_*) g'_* g'^* \xrightarrow{\ b\ } R^q (f g')_* g'^* =
+= R^q (gf')_* g'^* \xrightarrow{\ c\ } g^*(R^q f'_*) g'^* .
+\]</p>
+<div class="thm thm-plain remark" id="XII.4.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body"><p>Suppose that \(g\) (hence \(g'\)) is a closed immersion. Then the
+morphisms \(b\) and \(c\) above are isomorphisms (VIII 5.7). It follows that
+(4.2) is essentially none other than the morphism \(a\) above, which is
+defined by applying \(R^q f_*\) to the canonical morphism \(F \to g'_* g'^* F\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="XII.4.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body"><p>(Composition of base change morphisms).</p>
+<p>(i) Let
+\[
+\xymatrix{
+X \ar[d]_{f} &amp; X' \ar[l]_{g'} \ar[d]^{f'} &amp; X'' \ar[l]_{h'} \ar[d]^{f''} \\
+S &amp; S' \ar[l]_{g} &amp; S'' \ar[l]_{h}
+}
+\]
+be a cartesian diagram of morphisms of schemes. Then the following diagram
+is commutative:
+\[
+\xymatrix{
+(gh)^* f_* \ar[rr]^{gh} \ar[d]_{\wr} &amp; &amp; f''_* (g'h')^* \ar[d]^{\wr} \\
+h^* g^* f_* \ar[r]^{h^*_* g} &amp; h^* f'_* g'^* \ar[r]^{h^*_* g'^*} &amp; f''_* h'^* g'^*
+}
+\]
+and the diagram with \(f_*, f'_*, f''_*\) replaced by \(R^q f_*, R^q f'_*, R^q f''_*\) is also commutative,
+in the natural domains of definition of the functors in question (cf. n° 3).</p>
+<p>(ii) Let
+\[
+\xymatrix{
+Y \ar[d]_{e} &amp; Y' \ar[l]_{g''} \ar[d]^{e'} \\
+X \ar[d]_{f} &amp; X' \ar[l]_{g'} \ar[d]^{f'} \\
+S &amp; S' \ar[l]_{g}
+}
+\]
+be a cartesian diagram of morphisms of schemes. Then the following diagram
+is commutative:
+\[
+\xymatrix{
+g^*(fe)_* \ar[rr] \ar@{=}[d] &amp; &amp; (f'e')_* g''^* \ar@{=}[d] \\
+g^* f_* e_* \ar[r] &amp; f'_* g'^* e_* \ar[r] &amp; f'_* e'_* g''^* ,
+}
+\]
+where the three horizontal arrows come from the base change homomorphisms
+for \(fe\), \(f\) and \(e\) respectively.</p></div>
+</div>
+<p>In the abelian case, the base change morphisms for \(fe\)
+are induced by a morphism of spectral sequences</p>
+<p>
+
+\[
+\xymatrix{
+E_2^{p,q} = g^*(R^p f_*)(R^q e_*) F \ar@{=&gt;}[r] \ar[d]_{\varphi} &amp; g^* R^{p+q}(fe)_* F \ar[d]^{\varphi} \\
+(R^p f'_*)(R^q e'_*) g''^* F \ar@{=&gt;}[r] &amp; R^{p+q}(f'e')_* g'^* F
+}
+\]
+
+</p>
+<p>which, for the initial terms, is induced by the base change morphisms
+for \(e\) and \(f\); and for a sheaf of groups, one has a morphism of
+exact sequences
+\[
+\xymatrix{
+0 \ar[r] &amp; g^*(R^1 f_*) e_* F \ar[r] \ar[d]_{\varphi} &amp; g^* R^1(fe)_* F \ar[r] \ar[d]_{\varphi} &amp; g^* f_*(R^1 e_*) F \ar[d]_{\varphi} \\
+0 \ar[r] &amp; (R^1 f'_*) e'_* g''^* F \ar[r] &amp; R^1(f'e')_* g''^* F \ar[r] &amp; f'_*(R^1 e'_*) g''^* F
+}
+\]
+We leave the proof to the reader.</p>
+<section id="footnotes"><ol><li id="XII-fn2"><p>(*) Mr. DELIGNE has resolved this perplexity in the affirmative, in a substantially more general context, cf. Exp. XVII. </p> <a class="backref" href="#XII-fn2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="XII-3.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XII-5.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#XII-4">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

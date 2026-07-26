@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VIB · 6. Subfunctors and group subschemes(*) — SGA 3</title>
+<meta name="description" content="SGA 3 — Group Schemes, Exposé VIB, 6. Subfunctors and group subschemes(*). (*) On this same theme, see also the results of XI 6, whose natural place would be in the present exposé VI B . There one will find in particular representability criteria…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/en/VIB-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/VIB-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/VIB-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/VIB-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VIB · 6. Subfunctors and group subschemes(*) — SGA 3">
+<meta property="og:description" content="SGA 3 — Group Schemes, Exposé VIB, 6. Subfunctors and group subschemes(*). (*) On this same theme, see also the results of XI 6, whose natural place would be in the present exposé VI B . There one will find in particular representability criteria…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/en/VIB-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VIB · 6. Subfunctors and group subschemes(*) — SGA 3","url":"https://grothendiecksga.com/read/sga3/en/VIB-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/read/sga3/en/","author":"A. Grothendieck et al."},"author":"J.-E. Bertin","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga3/fr/VIB-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 3</a> › Exposé VIB</nav>
+<main>
+<h2 id="VIB.6">6. Subfunctors and group subschemes<sup>(*)</sup></h2>
+<p><small><sup>(*)</sup> On this same theme, see also the results of XI 6, whose natural place would be in
+the present exposé VI<sub>B</sub>. There one will find in particular representability criteria for certain
+group subfunctors of a given group scheme.</small></p>
+<div class="thm thm-remark definition" id="VIB.6.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.1</span></div>
+  <div class="thm-body"><p>(i) Let X be an S-functor (that is, a functor from \((\mathrm{Sch}_{/S})^{\circ}\)
+to \((\mathrm{Ens})\)), G an S-group functor, u and v two S-morphisms from X to G.
+We call the <em>transporter of u into v</em>, denoted \(\underline{\mathrm{Transp}}(u,v)\), the S-subfunctor T of
+G defined by \(T(S') = \{g\in G(S') \mid (\mathrm{int}\,g)\circ u_{S'} = v_{S'}\}\).</p>
+  <p>(ii) Let G be an S-group functor, X and Y two S-subfunctors of G; we
+call the <em>transporter of X into Y</em> (resp. <em>strict transporter of X into Y</em>), denoted
+\(\underline{\mathrm{Transp}}(X,Y)\) (resp. \(\underline{\mathrm{Transpstr}}_G(X,Y)\)), the S-subfunctor T of G defined by \(T(S') =
+\{g\in G(S') \mid (\mathrm{int}\,g)(X_{S'}) \subset Y_{S'}\}\) (resp. \((\mathrm{int}\,g)(X_{S'}) = Y_{S'}\)). Note that we have
+\[
+\underline{\mathrm{Transpstr}}_G(X,Y) = \underline{\mathrm{Transp}}_G(X,Y)\cap c(\underline{\mathrm{Transp}}_G(Y,X)),
+\]
+where c denotes the inverse map of G.</p>
+  <p>(iii) Let G be an S-group functor, X an S-functor, u an S-morphism from
+X to G; we call the <em>centralizer of u</em> the S-group subfunctor \(\underline{\mathrm{Centr}}(u) =
+\underline{\mathrm{Transp}}(u,u)\) of G.</p>
+  <p>(iv) Let G be an S-group functor, H an S-subfunctor of G, i the canonical
+S-morphism \(H\to G\); we call the <em>centralizer</em> (resp. <em>normalizer of H
+in</em> G) the S-group subfunctor of G \(\underline{\mathrm{Centr}}_G H = \underline{\mathrm{Centr}}_G(i) = \underline{\mathrm{Transp}}(i,i)\)
+(resp. \(\underline{\mathrm{Norm}}_G H = \underline{\mathrm{Transpstr}}_G(H,H)\)). Finally, we call the <em>center</em> of G the S-group
+functor \(\underline{\mathrm{Centr}}\,G = \underline{\mathrm{Centr}}_G G\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIB.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2</span></div>
+  <div class="thm-body"><p>Let G be an S-group. Consider, for a subfunctor T of the functor
+G, the following property:</p>
+  <p>(+<sub>f</sub>) for every \(s\in S\), \(T_s\) is representable by a <em>closed</em> subscheme of \(G_s\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>Let X be an S-scheme and u and v two S-morphisms from X to G. Then
+\(\underline{\mathrm{Transp}}(u,v)\) satisfies condition (+<sub>f</sub>).</p></li>
+  <li><span class="item-label">(ii)</span> <p>Let \(u : X \to G\) and \(v : Y \to G\) be two monomorphisms of schemes;</p>
+  <p>(1) if, for every \(s\in S\), \(v_s\) is a closed immersion, then \(\underline{\mathrm{Transp}}_G(X,Y)\)
+satisfies condition (+<sub>f</sub>);</p>
+  <p>(2) if, for every \(s\in S\), \(u_s\) and \(v_s\) are closed immersions, then
+\(\underline{\mathrm{Transpstr}}_G(X,Y)\) satisfies condition (+<sub>f</sub>).</p></li>
+  <li><span class="item-label">(iii)</span> <p>Let \(u : H \to G\) be a monomorphism; then \(\underline{\mathrm{Centr}}_G H\) satisfies condition (+<sub>f</sub>);
+if, moreover, for every \(s\in S\), \(u_s\) is a closed immersion, then \(\underline{\mathrm{Norm}}_G H\) satisfies
+condition (+<sub>f</sub>).</p></li>
+  <li><span class="item-label">(iv)</span> <p>Let \(u : X \to G\) be a morphism; then \(\underline{\mathrm{Centr}}(u)\) satisfies condition (+<sub>f</sub>).</p></li>
+  </ol>
+  </div>
+</div>
+<p>It suffices to prove (i) and (ii); assertion (i) follows from VIII 6.5 b)<sup>(*)</sup> applied to the
+S-morphisms \(q_1, q_2 : G \rightrightarrows \underline{\mathrm{Hom}}_S(X,G)\) defined by \(q_1(g) = (\mathrm{int}\,g)\circ u\) and \(q_2(g) = v\),
+taking into account that for every \(s\in S\), \(G_s\) is separated (<a class="ref" href="#VIA.2">VI<sub>A</sub> 2</a>). Assertion (ii) follows
+from VIII 6.5 e).</p>
+<p><small><sup>(*)</sup> The reader will observe that the developments of (VIII no. 6 and of XI no. 6) do not depend on the
+earlier sections of those exposés, nor on exposés VI and VII, and could have come as early as the present
+exposé, where their natural place was.</small></p>
+<div class="thm thm-remark remarque" id="VIB.6.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.3</span></div>
+  <div class="thm-body"><p>Let k be an algebraically closed field, G a k-group and H a
+group subscheme of G; suppose G and H of finite type over k and reduced; then
+\(\underline{\mathrm{Norm}}_G H\) (resp. \(\underline{\mathrm{Centr}}_G H\)) is representable by a group subscheme of G, whose
+associated reduced subscheme is none other than the normalizer (resp. the centralizer)
+of H in G in the sense of Bible.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIB.6.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.4</span></div>
+  <div class="thm-body"><p>Let G be an S-group, and \(u : X \to G\) a monomorphism of S-schemes.
+Set \(T = \underline{\mathrm{Transp}}_G(X,X)\). The following conditions are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>T is a group subfunctor of G.</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(T = \underline{\mathrm{Transpstr}}_G(X,X) = \underline{\mathrm{Norm}}_G X\).</p></li>
+  </ol>
+  <p>These conditions are satisfied in each of the two following cases:</p>
+  <p>a) X is of finite presentation over S.</p>
+  <p>b) T is representable by a scheme of finite presentation over S.</p></div>
+</div>
+<p>The equivalence of conditions (i) and (ii) follows from the fact that, for every
+morphism \(S'\to S\) and all \(t,t'\in T(S')\), we have \(t\cdot t'\in T(S')\), and from the fact that
+\(\underline{\mathrm{Transpstr}}_G(X,X) = T\cap c(T)\) (cf. <a class="ref" href="#VIB.6.1">6.1</a> (ii)).</p>
+<p>Let us consider case a). Let \(t\in T(S)\); then \(\mathrm{int}(t)\) is a monomorphism from X
+to X, hence an S-automorphism of X (EGA IV<sub>4</sub>, 17.9.6), so that t belongs
+to \(\underline{\mathrm{Transpstr}}_G(X,X)\), whence a).</p>
+<p>In case b), it is clear that \(\mu(T\times_S T)\subset T\), and the assertion follows from the following
+lemma:</p>
+<div class="thm thm-plain lemme" id="VIB.6.4.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.4.2</span></div>
+  <div class="thm-body"><p>Let G be an S-scheme of finite presentation, equipped with an associative law
+(in the sense of EGA 0<sub>III</sub> 8.2.5). Suppose that for every S-scheme S' and every \(g\in G(S')\),
+the right and left translations by g in the set \(G(S')\) are injective, and
+that \(G(S)\neq\varnothing\). Then G is an S-group.</p></div>
+</div>
+<p>It suffices to show that, for every S-scheme S', the set \(G(S')\) is a
+group; now, from the hypothesis it follows at once that the right and left translations
+by any element \(g\in G(S')\) in \(G_{S'}\) are S-monomorphisms from \(G_{S'}\) to \(G_{S'}\).
+They are therefore S-automorphisms, since G is of finite presentation over S (EGA
+IV<sub>4</sub>, 17.9.6), so that the right and left translations by g in the set
+\(G(S')\) are bijective, and we are reduced to the following lemma:</p>
+<div class="thm thm-plain lemme" id="VIB.6.4.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.4.3</span></div>
+  <div class="thm-body"><p>Let G be a nonempty set equipped with an associative law such that the
+right and left translations are bijective. Then G is a group.</p></div>
+</div>
+<p>The proof is left to the reader.</p>
+<div class="thm thm-remark definition" id="VIB.6.5">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.5</span></div>
+  <div class="thm-body"><p>Let G be an S-group and let \(u : H \to G\) be a monomorphism.
+We call the <em>connected centralizer of H in G</em>, denoted \(\underline{\mathrm{Centr}}^0_G H\), the identity
+component of the functor \(\underline{\mathrm{Centr}}_G H\) (cf. <a class="ref" href="#VIB.3.1">3.1</a> and <a class="ref" href="#VIB.6.2">6.2</a> (iv)). When for every \(s\in S\), \(u_s\) is
+a closed immersion (which is the case when H is an S-group scheme, G and
+H are locally of finite type over S and u is a quasi-compact S-morphism of groups
+(<a class="ref" href="#VIB.1.4.2">1.4.2</a>)), we call the <em>connected normalizer of H in</em> G, denoted \(\underline{\mathrm{Norm}}^0_G H\),
+the identity component of the functor \(\underline{\mathrm{Norm}}_G H\). Given a morphism \(u : X \to G\),
+one defines likewise the functor \(\underline{\mathrm{Centr}}^0(u)\).</p></div>
+</div>
+<div class="thm thm-plain proposition" id="VIB.6.5.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5.1</span></div>
+  <div class="thm-body"><p>Let G be an S-group locally of finite presentation and quasi-separated
+over S, H a smooth S-group with connected fibers and \(u : H \to G\) a monomorphism.
+
+Let N be the normalizer of H in G (cf. <a class="ref" href="#I">I</a> or <a class="ref" href="#VIB.6.1">6.1</a>). We shall see (XI 6.11)<sup>(*)</sup> that N is
+representable by a closed group subscheme of G, of finite presentation over
+G. This being so, the following conditions are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">(i)</span> <p>The canonical morphism \(H\to N\) is an open immersion.</p></li>
+  <li><span class="item-label">(ii)</span> <p>\(N^0 = H\) (cf. <a class="ref" href="#VIB.3.10">3.10</a>).</p></li>
+  <li><span class="item-label">(iii)</span> <p>For every \(s\in S\), we have: \(H_s = (N_s)^0\).</p></li>
+  </ol>
+  </div>
+</div>
+<p><small><sup>(*)</sup> See the note (*) on the preceding page.</small></p>
+<p>Condition (i) implies (ii) by lemma <a class="ref" href="#VIB.3.10.1">3.10.1</a>, since \(H^0 = H\). On the other
+hand, it is clear that (ii) implies (iii), for \(H_s = (N^0)_s = (N_s)^0\).</p>
+<p>Let us finally show that (iii) implies (i). Since \(H_s = (N^0)_s\) for every \(s\in S\),
+\(H_s \to N_s\) is an open immersion. Moreover, H and N are locally of finite presentation
+over S, and H is flat over S, hence (EGA IV<sub>4</sub>, 17.9.5) \(H\to N\) is an open
+immersion.</p>
+<div class="thm thm-remark definition" id="VIB.6.6">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.6</span></div>
+  <div class="thm-body"><p>Let G be an S-group functor, H an S-group subfunctor;
+we say that H is <em>normal</em> (resp. <em>central</em>, resp. <em>characteristic</em>) in G if \(\underline{\mathrm{Norm}}_G H = G\)
+(resp. if \(\underline{\mathrm{Centr}}_G H = G\), resp. if, for every S-scheme T and every automorphism
+\(a\in \mathrm{Aut}_{T\text{-gr.}}(G_T)\), we have: \(a(H_T)\subset H_T\)); in other words, if, for every S-scheme
+T, the subgroup H(T) of G(T) is normal in G(T) (resp. central in G(T),
+resp. invariant under every automorphism of \(G_T\)).</p></div>
+</div>
+<p>If H is central (resp. characteristic), it is normal.</p>
+<div class="thm thm-remark remarque" id="VIB.6.7">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">6.7</span></div>
+  <div class="thm-body"><p>Let G and H be two S-groups and \(u : H \to G\) a monomorphism.
+For H to be normal (resp. central, resp. characteristic) in G, it is necessary and
+sufficient that the morphism
+\[
+\mu\circ\bigl(c\circ\mathrm{pr}_2,\ \mu\circ(u\times\mathrm{id}_G)\bigr) : H\underset{S}{\times} G \longrightarrow G
+\]
+(defined by \((h,g)\mapsto g^{-1}\cdot h\) for all \(g\in G(S')\) and \(h\in H(S')\)) factor
+through u (resp. be equal to \(u\circ\mathrm{pr}_1\), resp. that for every S-scheme T and every T-group
+automorphism \(a\) of \(G\times_S T\), \(a\circ u(T)\) factor through \(u(T)\)).</p></div>
+</div>
+<div class="thm thm-plain exemple" id="VIB.6.8">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">6.8</span></div>
+  <div class="thm-body"><p>Let G be an S-group functor. Then \(\underline{\mathrm{Centr}}\,G\) is characteristic and
+central. If, for every \(s\in S\), \(G_s\) is representable, \(G^0\) is characteristic. This follows
+from the definitions and from <a class="ref" href="#VIB.3.3">3.3</a>.</p></div>
+</div>
+<nav class="pager"><span><a href="VIB-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIB-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#VIB-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

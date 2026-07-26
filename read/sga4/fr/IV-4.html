@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IV · 4. Exemples de morphismes de topos — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 4. Exemples de morphismes de topos. Nous reprenons ici les exemples de 2, en utilisant la notion de morphisme de topos. Les commentaires de 2.0 s&#x27;appliquent également au présent…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IV-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IV-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IV-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IV-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IV · 4. Exemples de morphismes de topos — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IV, 4. Exemples de morphismes de topos. Nous reprenons ici les exemples de 2, en utilisant la notion de morphisme de topos. Les commentaires de 2.0 s&#x27;appliquent également au présent…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IV-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IV · 4. Exemples de morphismes de topos — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IV-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck et J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IV</nav>
+<main>
+<h2 id="IV.4">4. Exemples de morphismes de topos</h2>
+<p>Nous reprenons ici les exemples de 2, en utilisant la notion de morphisme de topos. Les
+commentaires de 2.0 s'appliquent également au présent numéro. L'univers \(\mathcal{U}\) sera généralement
+sous-entendu.</p>
+<h3 id="IV.4.1">4.1. Le topos Top(X) pour un espace topologique X variable</h3>
+<h4 id="IV.4.1.1">4.1.1.</h4>
+<p>Soit une application continue
+\[
+f : X \to Y
+\]
+d'espaces topologiques, on va lui associer canoniquement un morphisme de topos
+\[
+\mathrm{Top}(f) \ \text{ou} \ f : \mathrm{Top}(X) \to \mathrm{Top}(Y) ,
+\]
+avec les notations de 2.1. Lorsqu'on définit \(\mathrm{Top}(X)\) comme \(\mathrm{Ouv}(X)^{\sim}\), la description la plus commode
+de \(\mathrm{Top}(f)\) est par le foncteur image directe de faisceaux
+\[
+f_* : \mathrm{Top}(X) \to \mathrm{Top}(Y) ,
+\]
+défini par la formule
+\[
+f_*(F) = F \circ f^{-1} ,
+\]
+où
+\[
+f^{-1} : \mathrm{Ouv}(Y) \to \mathrm{Ouv}(X)
+\]
+est le foncteur évident \(U \mapsto f^{-1}(U)\). On a déjà noté que ce foncteur est continu et exact à gauche,
+donc définit bien un foncteur \(f_*\) ci-dessus, admettant un adjoint à droite \(f^*\) qui est exact à gauche
+(III 1.9.1). Bien entendu, en toute rigueur, le morphisme de Topos \(\mathrm{Top}(f)\) dépend du choix de l'adjoint à
+droite \(f^*\) de \(f_*\), donc n'est défini qu'à isomorphisme canonique près. On se dispensera par la suite de
+signaler expressément des phénomènes de ce genre.</p>
+<p>Lorsqu'on adopte le point de vue "espaces étalés" pour définir \(\mathrm{Top}(X)\), c'est le foncteur image
+inverse
+\[
+f^* : \mathrm{Top}(Y) \to \mathrm{Top}(X)
+\]
+qui est le plus commode pour définir le morphisme de Topos \(\mathrm{Top}(f)\), en posant simplement
+\[
+f^*(Y') = X \times_Y Y'
+\]
+pour tout espace étalé \(Y'\) sur \(Y\) ; il est évident que le produit fibré est bien un espace étalé sur \(X\), et
+que le foncteur \(f^*\) ainsi obtenu est exact à gauche et commute aux \(\varinjlim\) quelconques, et définit par
+suite un morphisme de topos \(\mathrm{Top}(f)\). Pour la compatibilité des deux définitions obtenues, nous renvoyons
+à [TF].</p>
+<p>Lorsqu'on a deux applications continues composables
+\[
+X \xrightarrow{\ f\ } Y \xrightarrow{\ g\ } Z ,
+\]
+on trouve un isomorphisme canonique
+\[
+\mathrm{Top}(gf) \xrightarrow{\ \sim\ } \mathrm{Top}(g)\mathrm{Top}(f)
+\]
+de morphismes de topos. Ces <u>isomorphismes de transitivité</u>, pour trois applications continues
+composables \(f,g,h\) satisfont à une relation de compatibilité que nous nous dispensons d'écrire ici, et qui
+n'est autre que celle envisagée dans SGA 1 VI 7.4 B) (pour \(\mathscr{E} = (\mathrm{Esp})^\circ\)). On peut l'exprimer en
+disant que pour \(X\) variable dans la catégorie \((\mathrm{Esp})\),
+\[
+X \mapsto \mathrm{Top}(X)
+\]
+est un "pseudo-foncteur"
+\[
+(4.1.1.1) \qquad (\mathcal{U}\text{-esp}) \to (\mathcal{V}\text{-}\mathcal{U}\text{-top}) ,
+\]
+ou aussi, dans la terminologie des 2-catégories, qu'on a un foncteur <u>non strict</u> de 2-catégories [9]. En
+pratique, on se permettra le plus souvent l'abus de langage consistant à identifier \(\mathrm{Top}(gf)\) et
+\(\mathrm{Top}(g)\mathrm{Top}(f)\), c'est-à-dire de raisonner comme si (4.1.1.1) était un vrai foncteur de catégories
+ordinaires. On se permettra les abus de langage analogues dans les autres exemples qui seront traités
+ci-dessous.</p>
+<h4 id="IV.4.1.2">4.1.2.</h4>
+<p>Les considérations précédentes s'étendent immédiatement au cas des topos associés aux
+espaces topologiques à groupes d'opérateurs (2.3). Si \(f = (f^{\mathrm{es}}, f^{\mathrm{gr}})\),
+\[
+f : (X,G) \to (Y,H)
+\]
+est un morphisme d'espaces à opérateurs (où
+\[
+f^{\mathrm{es}} : X \to Y \ \text{et} \ f^{\mathrm{gr}} : G \to H
+\]
+sont respectivement des applications continues et des morphismes de groupes, compatibles dans un sens
+évident), on lui associe un morphisme de topos
+\[
+\mathrm{Top}(f) \ \text{ou} \ f : \mathrm{Top}(X,G) \to \mathrm{Top}(Y,H) ,
+\]
+dont la définition est laissée au lecteur. Lorsque les groupes \(G\) et \(H\) sont les groupes unité, on retrouve
+la définition de 4.1.1 ; lorsque par contre ce sont les espaces \(X\) et \(Y\) qui sont réduits à un point, on
+trouve comme foncteur image inverse \(f^*\) le foncteur "restriction du groupe d'opérateurs"
+\[
+f^* : B_H \to B_G ,
+\]
+associant à tout \(H\)-ensemble le \(G\)-ensemble qu'il définit grâce à \(f : G \to H\). On retrouvera cet exemple
+sous d'autres formes encore dans 4.5 et 4.6.1.</p>
+<h4 id="IV.4.1.3">4.1.3.</h4>
+<p>Etant donné une application continue \(f : X \to Y\) d'espaces topologiques, on lui associe
+également un morphisme sur les "gros topos" correspondants (2.5)
+\[
+\mathrm{TOP}(f) \ \text{ou} \ f : \mathrm{TOP}(X) \to \mathrm{TOP}(Y) ,
+\]
+défini le plus commodément par le foncteur image inverse
+\[
+f^* : \mathrm{TOP}(Y) \to \mathrm{TOP}(X) ,
+\]
+qui n'est autre que le <u>foncteur restriction</u>. Ce morphisme \(\mathrm{TOP}(f)\) est un cas particulier du morphisme
+dit "d'inclusion" pour un topos induit, qui sera étudié dans 5. On voit ainsi que, sous les mêmes réserves
+que dans 4.1.1, le topos \(\mathrm{TOP}(X)\) peut être considéré comme un foncteur en \(X\), pour \(X\) variable dans
+\((\mathrm{Esp})\).</p>
+<h3 id="IV.4.2">4.2. Propriétés de fidélité de \(X \mapsto \mathrm{Top}(X)\)</h3>
+<p>Nous nous proposons de préciser dans quelle mesure un espace topologique \(X\) peut se
+réconstituer en termes du topos \(\mathrm{Top}(X)\), et dans ce but il convient de décrire, pour deux espaces \(X\) et
+\(Y\), la catégorie des morphismes de \(\mathrm{Top}(X)\) dans \(\mathrm{Top}(Y)\) (3.2), de façon à pouvoir préciser les
+propriétés de fidélité du "foncteur" \(X \mapsto \mathrm{Top}(X)\). Nous nous bornons à énoncer les résultats auxquels
+on parvient, en renvoyant le lecteur à [9] pour des détails. Le lecteur qui voudra faire l'exercice de
+vérification lui-même pourra consulter l'exer. 7.8.</p>
+<h4 id="IV.4.2.1">4.2.1.</h4>
+<p>Rappelons qu'un espace topologique \(X\) est dit <u>sobre</u> si toute partie fermée irréductible de
+\(X\) a exactement un point générique. Signalons que presque tous les espaces utilisés en pratique sont
+sobres ; il en est en particulier ainsi d'un espace séparé, plus généralement d'un espace dont tous les
+points sont fermés, ou de l'espace sous-jacent à un schéma. Si \(X\) est un espace topologique, on lui associe
+(loc. cit. ou EGA \(0_{\mathrm{I}}\), réédition) un espace topologique sobre \(X_{\mathrm{sob}}\) et une application continue
+\[
+(4.2.1.1) \qquad \varphi : X \to X_{\mathrm{sob}}
+\]
+qui soit <u>universelle</u> pour les applications continues de \(X\) dans des espaces sobres ; en d'autres termes, on
+construit un foncteur adjoint à gauche \(X \mapsto X_{\mathrm{sob}}\) du foncteur d'inclusion \((\mathrm{Esp}_{\mathrm{sob}}) \to (\mathrm{Esp})\) de la
+catégorie des espaces sobres dans celle des espaces topologiques "quelconques" (les guillemets rappelant
+qu'il y a un univers !). La construction explicite se fait en prenant comme points de \(X_{\mathrm{sob}}\) les parties
+fermées irréductibles de \(X\), comme ouverts les ensembles de la forme \(U'\), où \(U\) est un ouvert de \(X\) et où
+\(U' \subset X_{\mathrm{sob}}\) désigne l'ensemble des parties fermées irréductibles de \(X\) qui rencontrent \(U\). L'application
+(4.2.1.1) est obtenue en associant à tout \(x \in X\) l'adhérence de \(\{x\}\). L'espace \(X\) est sobre si et seulement
+si l'application précédente est bijective, donc un homéomorphisme.</p>
+<p>On constate que le foncteur
+\[
+\varphi^{-1} : \mathrm{Ouv}(X_{\mathrm{sob}}) \to \mathrm{Ouv}(X)
+\]
+induit par \(\varphi\) est un isomorphisme, ce qui implique que le morphisme de topos
+\[
+\mathrm{Top}(\varphi) : \mathrm{Top}(X) \to \mathrm{Top}(X_{\mathrm{sob}})
+\]
+défini par \(\varphi\) est également un isomorphisme. Ceci explique à priori pourquoi \(X_{\mathrm{sob}}\) doit s'introduire
+nécessairement dans la question de réconstituer \(X\) à partir de \(\mathrm{Top}(X)\) : comme ce dernier ne dépend que
+de \(X_{\mathrm{sob}}\) à isomorphisme près, la question ne pourra avoir une réponse affirmative que si \(X\) est sobre.
+Nous préciserons plus bas (7.1) comment \(X_{\mathrm{sob}}\) peut effectivement se réconstituer en termes de
+\(\mathrm{Top}(X)\), en interprétant ses points comme des "points" du topos \(\mathrm{Top}(X)\) (ou encore comme des foncteurs
+fibres).</p>
+<h4 id="IV.4.2.2">4.2.2.</h4>
+<p>Sur tout espace topologique, il y a lieu d'introduire la relation d'ordre \(\le\) pour laquelle on a
+\[
+x \le y \iff \overline{\{x\}} \subset \overline{\{y\}} \quad \text{i.e.} \quad x \in \overline{\{y\}}
+\]
+(qu'on exprime encore en disant que \(x\) est une <u>spécialisation</u> de \(y\), ou que \(y\) est une <u>générisation</u> de
+\(x\)). Pour un espace de la forme \(X_{\mathrm{sob}}\), ce n'est autre que la relation d'inclusion entre parties fermées
+irréductibles de \(X\).</p>
+<p>Ceci posé, il y a lieu d'introduire, sur l'ensemble des applications d'un espace \(X\) dans un
+autre \(Y\), la relation d'ordre dite de "spécialisation", déduite de celle de \(Y\), savoir
+\[
+f \le g \iff f(x) \le g(x) \quad \text{pour tout } x \in X .
+\]
+Avec ces conventions, on a le résultat suivant :</p>
+<div class="thm thm-plain proposition" id="IV.4.2.3">
+  <div class="thm-head"><span class="thm-num">4.2.3</span></div>
+  <div class="thm-body"><p>Soient \(X\), \(Y\) deux espaces topologiques, <u>avec \(Y\) sobre</u>, et soient \(f\) et \(g\)
+deux applications continues de \(X\) dans \(Y\). Alors il y a au plus un morphisme de \(\mathrm{Top}(f)\) dans \(\mathrm{Top}(g)\),
+et pour qu'il y en ait un, il faut et il suffit que \(g\) soit une spécialisation de \(f\). Enfin, tout morphisme de
+topos \(\mathrm{Top}(X) \to \mathrm{Top}(Y)\) est isomorphe à un morphisme de la forme \(\mathrm{Top}(f)\), où \(f : X \to Y\) est une
+application continue (uniquement déterminée grâce à la première assertion).</p></div>
+</div>
+<p>Si on définit la catégorie \(\mathrm{cat}(I)\) associé à un ensemble ordonné \(I\) en déclarant que pour
+\(i \ge j\), il y a exactement une flèche de \(i\) dans \(j\), on peut résumer le résultat précédent en disant qu'on a
+une équivalence de catégories canonique
+\[
+\mathrm{cat}(\mathrm{Hom}_{(\mathrm{esp})}(X,Y)) \xrightarrow{\ \sim\ } \underline{\mathrm{Homtop}}(\mathrm{Top}(X),\mathrm{Top}(Y))
+\]
+(où le deuxième membre est défini dans 3.2).</p>
+<p>On conclut formellement de ces résultats :</p>
+<div class="thm thm-plain corollary" id="IV.4.2.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.2.4</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Soit \(f : X \to Y\) une application continue. Alors
+\(\mathrm{Top}(f) : \mathrm{Top}(X) \to \mathrm{Top}(Y)\) est une équivalence de topos si et seulement si
+\(f_{\mathrm{sob}} : X_{\mathrm{sob}} \to Y_{\mathrm{sob}}\) est un homéomorphisme (donc, lorsque \(X\) et \(Y\) sont sobres, si et seulement
+si \(f\) est un homéomorphisme).</p></li>
+  <li><span class="item-label">b)</span> <p>Soient \(X\) et \(Y\) des espaces topologiques. Pour que \(\mathrm{Top}(X)\) et
+\(\mathrm{Top}(Y)\) soient équivalents, il faut et il suffit que \(X_{\mathrm{sob}}\) et \(Y_{\mathrm{sob}}\) soient homéomorphes (donc, si \(X\)
+et \(Y\) sont sobres, il faut et il suffit que \(X\) et \(Y\) soient homéomorphes).</p></li>
+  </ol>
+  </div>
+</div>
+<h3 id="IV.4.3">4.3. Morphismes dans le topos final : objets constants d'un topos, foncteurs sections</h3>
+<p>Désignons par \(P\) (initiale de "point") le topos final type, i.e. \(P = (\mathrm{Ens})\) (2.2). Soit \(E\) un
+topos quelconque, on va voir qu'<u>à isomorphisme unique près, il existe un unique morphisme de topos</u>
+\[
+(4.3.1) \qquad f : E \to P
+\]
+plus précisément, que <u>la catégorie \(\underline{\mathrm{Homtop}}(E,P)\) est équivalente à la catégorie ponctuelle</u> : pour deux
+objets de cette catégorie, il existe donc une unique flèche de l'un dans l'autre, et c'est un isomorphisme.
+(Cela justifie dans une certaine mesure l'appellation "topos final"). Pour ceci, rappelons (3.2.1) que
+\(\underline{\mathrm{Homtop}}(E,P)\) est équivalente à la sous-catégorie pleine de \(\underline{\mathrm{Hom}}(P,E)^\circ\) formée des foncteurs
+\[
+f^* : P = (\mathrm{Ens}) \to E
+\]
+qui commutent aux \(\varinjlim\) et sont exacts à gauche. Soit \(e\) un ensemble ponctuel, alors tout ensemble \(X\)
+s'écrit canoniquement comme "somme de \(X\) copies de \(e\)", d'où résulte que la catégorie des foncteurs
+\(g : (\mathrm{Ens}) \to E\) qui commutent aux \(\varinjlim\) est équivalente à la catégorie \(E\), en associant à tout \(g\) l'objet
+\(g(e)\) de \(E\). On réconstitue \(g\) en termes de \(T = g(e)\), à isomorphisme unique près, par \(g(I) = T \times I\), où
+on pose \(T \times I = \coprod_{i \in I} T_i\), avec \(T_i = T\) pour tout \(i \in I\). Que le foncteur en \(I\) ainsi défini par \(T\)
+commute bien aux \(\varinjlim\) résulte du fait qu'il est manifestement adjoint à droite du foncteur
+\(X \mapsto \mathrm{Hom}(T,X)\) de \(E\) dans \((\mathrm{Ens})\). Ceci dit, pour que \(g\) soit exact à gauche, il est évidemment
+nécessaire que \(g(e) = T\) soit un objet final de \(E\) (puisque \(e\) est un objet final de \((\mathrm{Ens})\)), et il résulte
+facilement du fait que dans \(E\) "les sommes sont universelles" (1.1.2 b)) que cette condition est aussi
+suffisante. On trouve donc que la catégorie des foncteurs \(f^*\) images inverses est équivalente à la
+catégorie des objets finaux de \(E\), qui est évidemment elle-même équivalente à la catégorie finale.</p>
+<p>D'après ce qui précède, on voit que le choix d'un morphisme (4.3.1) équivaut essentiellement à
+celui d'un objet final de \(E\), soit \(e_E\). En termes de celui-ci, on a alors des isomorphismes canoniques de
+foncteurs
+\[
+(4.3.2) \qquad f^*(I) \xrightarrow{\ \sim\ } e_E \times I = \text{somme de } I \text{ copies de } e_E \qquad \text{pour } I \in \operatorname{ob}(\mathrm{Ens}),
+\]
+et
+\[
+(4.3.3) \qquad f_*(X) = \mathrm{Hom}(e_E,X) \qquad \text{pour } X \in \operatorname{Ob} E .
+\]</p>
+<h4 id="IV.4.3.4">4.3.4.</h4>
+<p>Les deux foncteurs précédents joueront par la suite un rôle important. Pour un ensemble \(I\),
+on appelle <u>objet constant de valeur \(I\)</u> dans \(E\) (ou, lorsque \(E\) est réalisé comme une catégorie \(\widetilde{C}\) en
+termes d'un site \(C\), <u>faisceau constant de valeur \(I\) sur \(C\)</u>), l'objet \(f^*(I) = e_E \times I\) de (4.3.2). On le
+notera aussi souvent \(I_E\), où \(I_C\) lorsque \(E\) est défini par le site \(C\). Le fait que \(I \mapsto I_E\) soit le
+foncteur image inverse d'un morphisme de topos en précise les propriétés d'exactitude, qui impliquent en
+particulier que ce foncteur respecte toutes les espèces de structure algébriques habituelles, transformant
+un groupe en un objet groupe de \(E\) etc (3.1.2). Lorsqu'on a par exemple un Groupe \(G\) de \(E\), on dira que
+c'est un <u>Groupe constant</u> (ou, le cas échéant, un <u>faisceau en groupes constant</u>) s'il est isomorphe à un
+groupe de la forme \(G_{oE}\), où \(G_o\) est un groupe ordinaire. Même terminologie pour toute autre espèce de
+structure "algébrique", au sens précisé (plus ou moins) dans 3.1.2.</p>
+<h4 id="IV.4.3.5">4.3.5.</h4>
+<p>On fera attention que le foncteur \(I \mapsto I_E\) n'est pas nécessairement pleinement fidèle (ni
+même fidèle : prendre pour \(E\) le "topos vide" (2.2)), donc un objet constant de \(E\) ne détermine pas en
+général à isomorphisme unique près l'ensemble \(I\) qui lui donne naissance. On dit que \(E\) est
+<u>0-acyclique</u>, ou <u>connexe-non vide</u>, si le foncteur \(I \mapsto I_E\) est pleinement fidèle. Il revient au même,
+d'après les propriétés générales des foncteurs adjoints, de dire que le morphisme d'adjonction
+\[
+I \to f_*(f^*(I)) = f_*(I_E) = \mathrm{Hom}(e_E, I_E)
+\]
+est un isomorphisme (de sorte que le foncteur (4.3.3) permet de récupérer la "valeur" d'un objet constant
+de \(E\)). On vérifie facilement qu'il faut et il suffit pour cela que \(e_E\) ne soit pas l'objet initial \(\varnothing_E\) de
+\(E\), i.e. que \(E\) ne soit pas un "topos vide" (ce qui exprime la <u>fidélité</u> du foncteur \(I \mapsto I_E\)<sup class="footnote-ref"><a id="IV-fn11ref" href="#IV-fn11">(∗)</a></sup>), <u>et</u>
+que \(e_E\) soit un objet <u>connexe</u> de \(E\), i.e. ne soit pas somme de deux objets de \(E\) qui ne soient pas
+"vides" (i.e. qui ne soient pas des objets initiaux de \(E\)).</p>
+<h4 id="IV.4.3.6">4.3.6.</h4>
+<p>Le foncteur (4.3.3) est aussi souvent appelé <u>foncteur sections</u> et noté \(\Gamma_E\) ou \(\Gamma(E,-)\) ou
+simplement \(\Gamma\) :
+\[
+(4.3.6.1) \qquad \mathrm{Hom}(e_E,X) = \Gamma_E(X) = \Gamma(E,X) = \Gamma(X) .
+\]
+C'est un foncteur commutant aux limites projectives quelconques, mais pas exact à droite en général, dont
+les foncteurs dérivés (sur les objets groupes abéliens) seront étudiés dans le prochain exposé.</p>
+<h3 id="IV.4.4">4.4. Morphismes du "topos vide"</h3>
+<p>Soit \(\varnothing_{\mathrm{top}}\) un topos vide, qui correspond donc à une catégorie de faisceaux \(\widetilde{\varnothing}\)
+équivalente à la catégorie finale (2.2). Soit \(E\) un topos. La catégorie des foncteurs de \(E\) dans \(\widetilde{\varnothing}\) est
+évidemment équivalente à la catégorie ponctuelle, et tout tel foncteur commute aux limites inductives et
+projectives (sans aucun mérite d'ailleurs), donc peut être considéré comme un foncteur image inverse \(f\)
+pour un morphisme de topos \(\varnothing_{\mathrm{top}} \to E\). Il en résulte que la <u>catégorie \(\underline{\mathrm{Homtop}}(\varnothing_{\mathrm{top}},E)\) est
+équivalente à la catégorie ponctuelle</u>, et en particulier qu'<u>il existe à isomorphisme unique près un et un
+seul morphisme de topos</u>
+\[
+(4.4.1) \qquad \varnothing_{\mathrm{top}} \to E .
+\]
+Ceci justifie dans une certaine mesure la terminologie "topos initial" introduite dans 2.2.</p>
+<p>On peut aussi déterminer les morphismes de topos
+\[
+(4.4.2) \qquad E \to \varnothing_{\mathrm{top}} ;
+\]
+on vérifie aussitôt qu'il existe un tel morphisme si et seulement si l'objet initial de \(E\) est aussi un objet
+final, i.e. si et seulement si \(E\) lui-même est un "topos vide", et que dans ce cas la catégorie
+\(\underline{\mathrm{Homtop}}(E,\varnothing_{\mathrm{top}})\) est encore équivalente à la catégorie ponctuelle. L'unique morphisme (4.4.2)
+(modulo isomorphie) est alors une équivalence de topos.</p>
+<h3 id="IV.4.5">4.5. Le topos classifiant \(B_G\) pour G Groupe variable</h3>
+<h4 id="IV.4.5.1">4.5.1.</h4>
+<p>Soient \(E\) un topos, et
+\[
+f : G \to H
+\]
+un morphisme de Groupes dans \(E\). On en déduit un foncteur "restriction du Groupe d'opérateurs"
+\[
+f^* : B_H \to B_G ,
+\]
+où les notations sont celles de 2.4. Il est trivial que ce foncteur commute aux limites inductives et aux
+limites projectives, a fortiori il peut être interprété comme un foncteur image inverse associé à un
+morphisme de topos
+\[
+B_f \ \text{ou} \ f : B_G \to B_H .
+\]
+On explicite aisément le foncteur image directe correspondant
+\[
+f_* : B_G \to B_H
+\]
+par la formule
+\[
+f_*(X) = \underline{\mathrm{Hom}}_G(H_s,X) ,
+\]
+où \(X\) est un objet de \(X\) avec \(G\) opérant à gauche, où \(H_s\) est \(H\) regardé comme muni des opérations à
+gauche par \(G\) déduites de \(F\), et où \(\underline{\mathrm{Hom}}_G\) désigne le sous-objet qu'on devine de l'objet
+\(\underline{\mathrm{Hom}}\) défini plus bas (10. ) ; on fait opérer \(H\) à gauche sur \(\underline{\mathrm{Hom}}_G(H_s,X)\) grâce aux opérations
+droites de \(H\) sur \(H_s\) par translations à droite.</p>
+<p>Comme le foncteur image inverse \(f^*\) commute aux \(\varinjlim\) quelconques (et non seulement aux
+\(\varinjlim\) finies), il est lui-même l'adjoint à gauche d'un foncteur
+\[
+f_! : B_G \to B_H ,
+\]
+de sorte qu'on a une suite de trois foncteurs adjoints comme dans 3.1.3 :
+\[
+f_! , \qquad f^* , \qquad f_* .
+\]
+On explicite aisément \(f_!\) par la formule
+\[
+f_!(X) = H \times^G X ,
+\]
+où le deuxième membre désigne le "produit contracté", déduit des opérations de \(G\) sur \(X\) (à gauche) et sur
+\(H\) (à droite via translations à droite et \(f\)), défini comme le quotient de \(H \times X\) par \(G\) opérant par la
+formule
+\[
+g.(h,x) = (hg^{-1},gx) .
+\]
+Le foncteur \(f_!\), étant un adjoint à gauche, commute évidemment aux limites inductives, mais il n'est pas
+en général exact à gauche (i.e. il ne peut être considéré à son tour comme un foncteur image inverse par
+un morphisme de topos \(B_H \to B_G\)). En fait, on vérifie facilement qu'il ne peut être exact à gauche que
+si \(f : G \to H\) est un isomorphisme. De même, le foncteur \(f_*\), qui commute aux limites projectives, n'est
+pas en général exact à droite, et a fortiori n'admet pas en général d'adjoint à droite. Tout au moins
+lorsque \(E\) est le topos ponctuel i.e. que \(G\) et \(H\) sont des groupes ordinaires, \(f_*\) n'est exact à droite que
+si \(f\) est un isomorphisme.</p>
+<p>Lorsqu'on a un deuxième morphisme de groupes \(g : H \to K\), on trouve comme dans 4.1.1 une
+transitivité à isomorphisme canonique près, de sorte que, sous la réserve habituelle, on peut considérer
+que le topos classifiant \(B_G\) dépend <u>fonctoriellement</u> du Groupe \(G\). On laisse au lecteur le soin de
+généraliser comportement fonctoriel pour le cas où on fait varier simultanément \(G\) et le topos \(E\).</p>
+<h4 id="IV.4.5.2">4.5.2. Le topos \(B_{\underline{G}}\) pour un pro-groupe variable \(\underline{G}\)</h4>
+<p>On laisse au lecteur le soin de préciser le caractère covariant du topos \(B_{\underline{G}}\) (2.7) par rapport
+à \(\underline{G}\), en calquant l'exposé que nous en donnons dans 4.5.1. On fera attention cependant que dans le cas
+d'un morphisme \(f : \underline{G} \to \underline{H}\) de pro-groupes qui ne sont pas essentiellement constants, le morphisme de
+topos correspondant \(B_{\underline{G}} \to B_{\underline{H}}\) ne permet pas en général la définition d'un foncteur \(f_!\) (dont
+l'adjoint à droite soit le foncteur \(f^*\) de restriction du pro-groupe d'opérateurs). Supposant, pour
+simplifier l'énoncé, que \(\underline{G}\) et \(\underline{H}\) soient définis par des groupes profinis \(G\) et \(H\), on voit facilement que
+\(f_!\) existe si et seulement si l'image du morphisme envisagé \(f : G \to H\) est d'indice fini dans \(H\), et dans
+ce cas \(f_!\) est donné par la même formule que dans 4.5.</p>
+<h3 id="IV.4.6">4.6. Le topos \(\widehat{C}\) pour C catégorie variable</h3>
+<h4 id="IV.4.6.1">4.6.1.</h4>
+<p>Soit
+\[
+f : C \to C'
+\]
+un foncteur d'une catégorie \(C \in \mathcal{U}\) dans une autre \(C'\), d'où un foncteur
+\[
+f^* : \widehat{C}' \to \widehat{C} , \qquad f^*(F) = F \circ f .
+\]
+Il est trivial que ce foncteur commute aux limites projectives et aux limites inductives, a fortiori il peut
+être considéré comme le foncteur image inverse pour un morphisme de topos
+\[
+\widehat{f} \ \text{ou} \ f : \widehat{C} \to \widehat{C}' .
+\]
+Le foncteur image directe correspondant
+\[
+f_* : \widehat{C} \to \widehat{C}'
+\]
+n'est autre que le foncteur également noté \(f_*\) dans I 5.1. De plus (comme il était à prévoir du fait que
+\(f^*\) commute également aux \(\varprojlim\) quelconques) \(f_*\) admet aussi un adjoint à gauche
+\[
+f_! : \widehat{C} \to \widehat{C}'
+\]
+(qui était noté aussi \(f_!\) dans I 5.1 ). On obtient donc une suite de trois foncteurs adjoints
+\[
+f_! , \qquad f^* , \qquad f_* ,
+\]
+le premier étant d'ailleurs un prolongement de \(f : C \to C'\) aux catégories de préfaisceaux (pour le
+plongement habituel de \(C\), \(C'\) dans les catégories \(\widehat{C}\), \(\widehat{C}'\)). On fera attention que le foncteur \(f_!\)
+n'est pas en général exact à gauche, ni \(f_*\) exact à droite, ce qui lève donc toute ambiguité sur la
+
+direction de la variance du topos \(\widehat{C}\) associé à la catégorie variable \(C\) : ce topos est un foncteur
+<u>covariant</u> en \(C\), sous la réserve habituelle provenant des isomorphismes de transitivité (cf. 4.1.1).
+Lorsque l'ensemble des objets de \(C\) et de \(C'\) est réduit à un élément, de sorte que \(C\) et \(C'\) s'identifient à
+des monoïdes \(G\), \(G'\), les topos correspondants sont les topos classifiants \(B_{G^\circ}\) et \(B_{G'^\circ}\), et on
+retrouve la variance de ceux-ci pour \(G\) variable rencontrée déjà à d'autres points de vue dans 4.1.2 et 4.5
+(où la restriction à des groupes au lieu de monoïdes n'avait rien d'essentiel).</p>
+<h4 id="IV.4.6.2">4.6.2.</h4>
+<p>On peut préciser la dépendance 2-fonctorielle du topos \(\widehat{C}\) par rapport à \(C\), en introduisant
+pour deux catégories \(C\), \(C' \in \mathcal{U}\) un foncteur canonique
+\[
+(4.6.2.1) \qquad \underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Homtop}}(\widehat{C},\widehat{C}').
+\]
+Il reste à définir ce foncteur sur les flèches, et pour ceci on note que \(f \mapsto f^*\) permet d'identifier (à
+équivalence de catégories près) le deuxième membre à une sous-catégorie pleine de \(\underline{\mathrm{Hom}}(\widehat{C}',\widehat{C})^\circ\)
+(3.2.1). Or si \(f,g : C \to C'\) sont deux foncteurs, tout morphisme \(u : f \to g\) de foncteurs définit un
+morphisme \(F \circ g \to F \circ f\) de foncteurs en \(F \in \operatorname{ob} \widehat{C}'\) (\(F\) étant un <u>contrafoncteur</u>), qui est donc un
+morphisme \(g^* \to f^*\) et définit par suite un morphisme \(\widehat{f} \to \widehat{g}\) comme annoncé.</p>
+<p>Lorsque \(C\) est la catégorie ponctuelle, \(\widehat{C}\) est le topos ponctuel (2.2) noté \(P\), et (4.6.2.1)
+s'interprète comme un foncteur naturel
+\[
+(4.6.2.2) \qquad C' \to \underline{\mathrm{Homtop}}(P,\widehat{C}') \overset{\mathrm{dfn}}{=} \underline{\mathrm{Points}}(\widehat{C}')
+\]
+de \(C'\) dans la "catégorie des points" de \(\widehat{C}'\), qui sera étudiée dans 6. Ce foncteur n'est pas nécessairement
+une équivalence de catégories (7.3.3), a fortiori (4.6.2.1) n'est pas nécessairement une équivalence de
+catégories.</p>
+<p>Par contre, le foncteur (4.6.2.1) est toujours <u>pleinement fidèle</u>. Pour voir ceci, notons que si
+\(f,g : E \to E'\) sont deux morphismes de topos tels que \(f_!\) et \(g_!\) soient définis (3.1.3), il résulte de la
+théorie des foncteurs adjoints qu'on a des isomorphismes canoniques
+\[
+\mathrm{Hom}(f_!,g_!) \xrightarrow{\ \sim\ } \mathrm{Hom}(g^*,f^*) \xrightarrow{\ \sim\ } \mathrm{Hom}(f_*,g_*) \overset{\mathrm{dfn}}{=} \mathrm{Hom}(f,g) .
+\]
+Appliquant ceci à des foncteurs de la forme \(\widehat{f}\), \(\widehat{g}\) associés à \(f,g : C \to C'\), on trouve le résultat
+annoncé, compte tenu que l'application naturelle de prolongement \(\mathrm{Hom}(f,g) \to \mathrm{Hom}(f_!,g_!)\) est bijective
+(I 7.8).</p>
+<h4 id="IV.4.6.3">4.6.3.</h4>
+<p>On peut se demander quand le foncteur (4.6.2.1) est une équivalence de catégories, i.e. quand
+il est essentiellement surjectif, ce qui est un cas particulier de la question de déterminer tous les
+morphismes de topos \(\widehat{C} \to \widehat{C}'\). Plus généralement, si \(C\) est une catégorie \(\in \mathcal{U}\) et \(E\) un topos, on peut
+se proposer de déterminer les morphismes de topos
+\[
+f : \widehat{C} \to E .
+\]
+La catégorie de ces morphismes est équivalente à la catégorie opposée de celle des foncteurs
+\(f^* : E \to \widehat{C}\) commutant aux limites inductives quelconques et aux limites projectives finies. Interprétant
+les foncteurs \(E \to \widehat{C}\) comme des foncteurs \(E \times C^\circ \to (\mathcal{U}\text{-Ens}) = (\mathrm{Ens})\), ou encore comme des
+foncteurs \(F : C^\circ \to \underline{\mathrm{Hom}}(E, (\mathrm{Ens}))\), la propriété d'exactitude envisagée s'exprime par la condition que
+pour tout objet \(X\) de \(C\), le foncteur \(F(X) : E \to (\mathrm{Ens})\) commute aux limites inductives quelconques et aux
+limites projectives finies, (ou, comme nous dirons dans 6, \(F(X)\) est un "<u>foncteur fibre</u>" sur \(E\)). Il revient
+au même de dire que \(F(X)\) est le foncteur image inverse pour un morphisme de topos \(P \to E\), de sorte
+qu'on trouve finalement une équivalence de catégories canonique
+\[
+(4.6.3.1) \qquad \underline{\mathrm{Homtop}}(\widehat{C},E) \xrightarrow{\ \sim\ } \underline{\mathrm{Hom}}(C, \underline{\mathrm{Points}}(E)) ,
+\]
+où on désigne pour abréger par
+\[
+\underline{\mathrm{Points}}(E) = \underline{\mathrm{Homtop}}(P,E)
+\]
+la catégorie des points du topos \(E\).</p>
+<p>Lorsque \(E\) est de la forme \(\widehat{C}'\), on voit aussitôt à partir des définitions que le composé de
+(4.6.2.1) et de l'équivalence précédente (4.6.3.1) est le foncteur
+\[
+(4.6.3.2) \qquad \underline{\mathrm{Hom}}(C,C') \to \underline{\mathrm{Hom}}(C,\underline{\mathrm{Points}}(\widehat{C}'))
+\]
+défini par \(F \mapsto i \circ F\), où \(i : C' \to \underline{\mathrm{Points}}(\widehat{C}')\) est le plongement canonique (4.6.2.2). Il s'ensuit
+aussitôt que <u>pour que (4.6.2.1) soit une équivalence, il faut et il suffit que \(C\) soit vide ou que (4.6.2.2)
+soit essentiellement surjectif</u> (donc une équivalence de catégories). Cette dernière condition sur \(C'\) est
+satisfaite dans certains cas intéressants, et notamment lorsque \(C'\) est la catégorie à un seul objet définie
+par un groupe \(G\) (7.2.5).</p>
+<div class="thm thm-remark remark" id="IV.4.6.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.6.4</span></div>
+  <div class="thm-body"><p>Le fait d'avoir associé un topos \(\widehat{C}\) à une catégorie arbitraire \(C\) suggère
+qu'une catégorie \(C\) admet des invariants de nature topologique (groupes de cohomologie, d'homotopie etc),
+tout comme un topos. Les groupes de cohomologie de \(\widehat{C}\) à coefficients dans un objet groupe abélien \(F\)
+(au sens général étudié dans V) ne sont autres que les valeurs des foncteurs dérivés \(\varprojlim^{(n)}\) du
+foncteur \(\varprojlim\), déjà familiers aux topologues. J.L. Verdier et (indépendamment) D.G. Quillen ont
+vérifiés que lorsqu'on se borne aux coefficients constants, ou plus généralement localement constants, ces
+groupes de cohomologie s'identifient aux groupes de cohomologie de l'ensemble sémi-simplicial \(\mathrm{Nerf}(C)\)
+canoniquement associé à \(C\) [5, n° 212, prop. 4.1] et que de plus, à isomorphie près dans la "catégorie
+homotopique" de [2], tout ensemble semi-simplical peut être obtenu à l'aide d'une catégorie \(C\). Moyennant
+une notion convenable de type d'homotopie pour des topos, que nous ne précisons pas ici, on peut dire que
+les types d'homotopie semi-simpliciaux des topologues ne sont autres que les types d'homotopie des topos
+de la forme spéciale \(\widehat{C}\), plus généralement des topos \(E\) où tout objet admette un recouvrement qui
+raffine tous les autres (2.6)<sup class="footnote-ref"><a id="IV-fn12ref" href="#IV-fn12">(∗)</a></sup>. En l'absence de cette condition sur \(E\), on peut tout au mieux exprimer son
+type d'homotopie par un <u>système projectif</u> convenable d'ensembles semi-simpliciaux [1].</p></div>
+</div>
+<h3 id="IV.4.7">4.7. Le topos \(\widetilde{C}\) pour un site C variable (foncteurs cocontinus)</h3>
+<p>Soit
+\[
+f : C \to C'
+\]
+un foncteur cocontinu (III 2.1) entre sites \(\in \mathcal{U}\), i.e. un foncteur tel que le foncteur \(\widehat{f}_*\) ou
+\(f_* : F \mapsto F \circ f\) de \(\widehat{C}\) dans \(\widehat{C}'\) (4.6.1) applique \(\widetilde{C}\) dans \(\widetilde{C}'\), c'est-à-dire induise un foncteur
+\[
+(4.7.1) \qquad \widetilde{f}_* : \widetilde{C} \to \widetilde{C}'
+\]
+rendant commutatif le diagramme de foncteurs
+\[
+(4.7.2) \qquad
+\xymatrix{
+\widetilde{C} \ar[r]^-{\widetilde{f}_*} \ar[d]_-{i} &amp; \widetilde{C}' \ar[d]^-{i'} \\
+\widehat{C} \ar[r]_-{\widehat{f}_*} &amp; \widehat{C}'
+}
+\]
+où \(i\), \(i'\) sont les foncteurs d'inclusion. On a vu alors (III 2.3 ) que le foncteur \(\widetilde{f}_*\) admet un adjoint à
+gauche \(\widetilde{f}^*\), et que ce dernier est exact à gauche. En d'autres termes, \(\widetilde{f}_*\) est le foncteur image directe
+associé à un morphisme de topos
+\[
+\widetilde{f} \ \text{ou} \ f : \widetilde{C} \to \widetilde{C}' ,
+\]
+le foncteur image inverse correspondant étant bien entendu \(\widetilde{f}^*\). Prenant les adjoints à gauche des
+foncteurs en jeu, le diagramme commutatif (4.7.2) donne d'ailleurs un diagramme commutatif à
+isomorphisme près
+\[
+(4.7.3) \qquad
+\xymatrix{
+\widetilde{C} &amp; \widetilde{C}' \ar[l]_-{\widetilde{f}^*} \\
+\widehat{C} \ar[u]^-{a} &amp; \widehat{C}' \ar[l]^-{\widehat{f}^*} \ar[u]_-{a'}
+}
+\]
+où \(a\) et \(a'\) sont les foncteurs "faisceaux associés", diagramme qui redonne aussitôt la formule (III 2.3 )
+\[
+\widetilde{f}^* = a \, \widehat{f}^* i' .
+\]</p>
+<p>La propriété de transitivité pour les morphismes de topos \(\widehat{f} : \widehat{C} \to \widehat{C}'\) implique la même
+propriété pour les morphismes de topos \(\widetilde{f} : \widetilde{C} \to \widetilde{C}'\) associés à des foncteurs cocontinus, de sorte
+qu'on peut dire que <u>le topos \(\widetilde{C}\) varie fonctoriellement en \(C\) de façon covariante</u>, quand on prend comme
+"morphismes" de sites les foncteurs cocontinus.</p>
+<p>Dans tous les cas rencontrés jusqu'à présent, le foncteur cocontinu \(f\) utilisé est également
+continu, c'est-à-dire (III 1.1 ) se "prolonge" en un foncteur
+\[
+\widetilde{f}_! : \widetilde{C} \to \widetilde{C}'
+\]
+commutant aux limites inductives, et qui est adjoint à gauche de \(\widetilde{f}^*\), de sorte qu'on a une suite de trois
+foncteurs adjoints
+\[
+\widetilde{f}_! , \qquad \widetilde{f}^* , \qquad \widetilde{f}_* .
+\]
+On fera attention que le foncteur \(\widetilde{f}_!\) n'est pas en général exact à gauche, ni \(\widetilde{f}_*\) exact à droite, ce qui
+lève toute ambiguité sur la direction de la variance du topos \(\widetilde{C}\), pour \(C\) variable par des foncteurs dont
+on suppose seulement qu'ils sont cocontinus, ou même continus et cocontinus.</p>
+<div class="thm thm-remark remark" id="IV.4.7.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.7.4</span></div>
+  <div class="thm-body"><p>Etant donné un morphisme de topos
+\[
+F : E \to E' ,
+\]
+pour qu'il existe un foncteur \(F_!\) adjoint à gauche de \(F^*\), il faut et il suffit qu'on puisse "réaliser" (à
+équivalence près) \(E\) et \(E'\) sous la forme \(\widetilde{C}\) et \(\widetilde{C}'\), pour deux sites \(C, C' \in \mathcal{U}\), et qu'on puisse
+trouver un foncteur <u>continu et cocontinu</u> \(f : C \to C'\) tel que \(F\) s'identifie à \(\widetilde{f}\). C'est évidemment
+suffisant, et pour la nécessité, il suffit de prendre pour \(C\) et \(C'\) des petites sous-catégories pleines
+génératrices de \(E\) et \(E'\) respectivement, telles que
+\[
+F_!(\operatorname{ob} C) \subset \operatorname{ob} C' ,
+\]
+munies des topologies induites par celles de \(E\) et de \(E'\), et de prendre pour \(f\) le foncteur induit par \(F_!\)
+(cf. 1.2.1). Rappelons (1.8) que l'existence de \(F_!\) signifie aussi que \(F^*\) commute aux limites projectives,
+ou, ce qui revient ici au même puisque ce foncteur est exact à gauche, qu'il commute aux produits.</p></div>
+</div>
+<h4 id="IV.4.7.5">4.7.5.</h4>
+<p>Si on se demande quels sont les morphismes de topos \(F : E \to E'\) qui peuvent se réaliser par
+un foncteur cocontinu (pas nécessairement continu) de sites, on voit de même que la réponse est la
+suivante : l'ensemble des objets \(X\) de \(E\) tels que le foncteur \(X' \mapsto \mathrm{Hom}(X,F^*(X'))\) de \(E'\) dans
+\((\mathrm{Ens})\) commute aux limites projectives (ou, ce qui revient au même, aux produits) doit être une <u>famille
+génératrice de \(E\)</u>.</p>
+<h3 id="IV.4.8">4.8. Le morphisme de topos \(\widetilde{C} \to \widehat{C}\) pour un site C.</h3>
+<p>Soit \(C\) un petit site, auquel sont donc associés les deux topos \(\widetilde{C}\) et \(\widehat{C}\) (le deuxième ne
+dépendant pas de la topologie mise sur \(C\)). On a défini dans II 3.4 le foncteur "faisceau associé"
+\[
+a : \widehat{C} \to \widetilde{C} ,
+\]
+et établi qu'il est exact à gauche et commute aux limites inductives. C'est donc le foncteur image inverse
+associé à un morphisme de topos
+\[
+p : \widetilde{C} \to \widehat{C} , \qquad p^* = a ,
+\]
+le foncteur image directe correspondant étant l'inclusion canonique
+\[
+i = p_* : \widetilde{C} \to \widehat{C} .
+\]
+Il est bien connu que ce dernier foncteur n'est pas en général exact à droite (ses foncteurs dérivés sur les
+objets abéliens donnent naissance aux préfaisceaux de cohomologie \(\mathscr{H}^n(F)\) de V 2), et que \(a\) ne
+commute pas en général aux \(\varprojlim\) quelconques, ce qui lève toute ambiguité sur la direction du
+morphisme "naturel" de topos entre \(\widehat{C}\) et \(\widetilde{C}\).</p>
+<p>Lorsqu'on a un foncteur cocontinu
+\[
+f : C \to C'
+\]
+de sites, on en déduit un diagramme de morphismes de topos
+\[
+\xymatrix{
+\widetilde{C} \ar[r]^-{\widetilde{f}} \ar[d]_-{p} &amp; \widetilde{C}' \ar[d]^-{p'} \\
+\widehat{C} \ar[r]_-{\widehat{f}} &amp; \widehat{C}'
+}
+\]
+qui est commutatif à isomorphisme canonique près : c'est en effet ce qu'exprime la commutativité du
+diagramme de foncteurs (4.7.2). On peut donc dire que le morphisme de topos \(p : \widetilde{C} \to \widehat{C}\) est fonctoriel
+en \(C\), quand on varie \(C\) par des foncteurs <u>cocontinus</u> entre sites.</p>
+<h3 id="IV.4.9">4.9. Effet d'un foncteur continu de sites. Morphismes de sites</h3>
+<h4 id="IV.4.9.1">4.9.1.</h4>
+<p>Si
+\[
+f : C \to C'
+\]
+est un foncteur continu de \(C\) dans \(C'\), i.e. tel que le foncteur \(\widehat{f}^* : \widehat{C}' \to \widehat{C}\) applique \(\widetilde{C}'\) dans \(\widetilde{C}\),
+donc induise un foncteur
+\[
+f_s : \widetilde{C}' \to \widetilde{C} ,
+\]
+on a vu (III 1.2 ) que ce dernier admet un adjoint à gauche
+\[
+f^s : \widetilde{C} \to \widetilde{C}' ,
+\]
+qui "prolonge" d'ailleurs \(f\) dans un sens évident. On fera attention qu'en général \(f^s\) n'est pas exact à
+droite (même si \(f\) est de plus cocontinu), ni \(f_s\) ne commute aux limites inductives, de sorte que la
+donnée de \(f\) ne permet pas, sans autre hypothèse, de décrire un morphisme de topos dans un sens ou dans
+l'autre entre \(\widetilde{C}\) et \(\widetilde{C}'\). Le cas où \(f\) est cocontinu, i.e. où \(f_s\) commute aux limites inductives et
+
+peut donc être regardé comme un foncteur image inverse pour un morphisme de topos \(\widetilde{f} : \widetilde{C} \to \widetilde{C}'\), a
+été examiné dans 4.7. Nous allons examiner le cas où le foncteur \(f^s\) est exact à gauche, donc peut être
+considéré comme un foncteur image inverse pour un morphisme de topos <u>en sens inverse</u> :
+\[
+(4.9.1.1) \qquad \mathrm{Top}(f) = g : \widetilde{C}' \to \widetilde{C} .
+\]
+On fera attention qu'<u>on a pris garde de ne pas noter ce morphisme par la lettre \(\widetilde{f}\) ou \(f\), pour éviter des
+confusions avec la situation de 4.7, suivant en cela les recommandations générales de 3.1.3</u>. On dit
+parfois que le foncteur \(f : C \to C'\) est un <u>morphisme de sites de \(C'\) dans \(C\)</u> (attention, <u>pas de \(C\) dans
+\(C'\)</u>) s'il est continu et si le foncteur \(f^s\) est exact à gauche, en d'autres termes s'il existe un morphisme
+de topos (4.9.1.1) tel que le foncteur image inverse correspondant
+\[
+g^* : \widetilde{C} \to \widetilde{C}'
+\]
+<u>prolonge</u> le foncteur \(f\), i.e. rende commutatif à isomorphisme près le diagramme de foncteurs
+\[
+\xymatrix{
+C \ar[r]^-{f} \ar[d]_-{\varepsilon} &amp; C' \ar[d]^-{\varepsilon'} \\
+\widetilde{C} \ar[r]_-{g^*} &amp; \widetilde{C}'
+}
+\]
+où \(\varepsilon\), \(\varepsilon'\) sont les foncteurs canoniques de II 4.4.0.</p>
+<h4 id="IV.4.9.2">4.9.2.</h4>
+<p>Pratiquement, on reconnaît qu'un foncteur continu \(f : C \to C'\) est un morphisme de sites de
+\(C'\) dans \(C\), par le fait que dans \(C\) les limites projectives finies sont représentables, et que \(f\) y commute
+(III 1.3 5)). Moyennant la condition indiquée sur \(C\) (presque toujours vérifiée en pratique), et supposant
+de plus que la topologie de \(C'\) est moins fine que la topologie canonique (presque toujours vérifiée
+également), la condition suffisante précédente (\(f\) exact à gauche) pour que \(f\) soit un morphisme de sites de
+\(C'\) dans \(C\) est d'ailleurs aussi nécessaire.</p>
+<h4 id="IV.4.9.3">4.9.3.</h4>
+<p>Dans l'esprit de ce qui précède, si \(C\) et \(C'\) sont deux \(\mathcal{U}\)-sites, il y a lieu de définir la
+catégorie des morphismes de sites \(\underline{\mathrm{Morsite}}(C',C)\) de \(C\) dans \(C'\) comme la sous-catégorie pleine de la
+catégorie <u>opposée</u> \(\underline{\mathrm{Hom}}(C,C')^\circ\) de la catégorie des foncteurs de \(C\) dans \(C'\), formée des foncteurs qui
+veulent bien être des morphismes de sites (de \(C'\) dans \(C\)). De cette façon, on obtient un foncteur
+canonique (défini à isomorphisme unique près)
+\[
+\underline{\mathrm{Morsite}}(C',C) \to \underline{\mathrm{Homtop}}(\widetilde{C}',\widetilde{C}) .
+\]</p>
+<div class="thm thm-plain proposition" id="IV.4.9.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.9.4</span></div>
+  <div class="thm-body"><p>Soient \(E\) un \(\mathcal{U}\)-topos, \(C\) un \(\mathcal{U}\)-site, alors le foncteur
+\(f \mapsto f^*|C = f^* \circ \varepsilon_C\), associant à tout morphisme de topos \(f : E \to \widetilde{C}\) la "restriction" à \(C\) du
+foncteur image inverse associé \(f^* : \widetilde{C} \to E\), induit une équivalence de catégories
+\[
+\underline{\mathrm{Homtop}}(E,\widetilde{C}) \xrightarrow{\ \sim\ } \underline{\mathrm{Morsite}}(E,C) \ (\hookrightarrow \underline{\mathrm{Hom}}(C,E)^\circ) .
+\]
+Lorsque dans \(C\) les \(\varprojlim\) finies sont représentables, le foncteur pleinement fidèle correspondant
+\[
+\underline{\mathrm{Homtop}}(E,\widetilde{C}) \to \underline{\mathrm{Hom}}(C,E)^\circ
+\]
+a comme image essentielle l'ensemble des foncteurs \(g : C \to E\) qui sont exacts à gauche et continus, ou
+encore qui sont exacts à gauche et transforment famille couvrante en famille couvrante.</p></div>
+</div>
+<p>La dernière assertion résulte de la première grâce à 4.9.2. D'autre part, on déduit de III 1.2 iv)
+et de IV 1.2 iii) que le foncteur \(G \to G \circ \varepsilon\) induit une équivalence de la catégorie des foncteurs
+<u>continus</u> de \(\widetilde{C}\) dans \(E\), et la catégorie des foncteurs <u>continus</u> de \(C\) dans \(E\), un foncteur quasi-inverse
+étant obtenu par \(g \to g^s\) dans les notations de loc. cit. D'autre part, par définition même, \(g\) est un
+morphisme de sites si et seulement si \(g^s\) est le foncteur image inverse associé à un morphisme de topos
+\(E \to \widetilde{C}\), d'où la conclusion grâce à 3.2.1, le "ou encore" provenant de III 1.6.</p>
+<p>On retiendra surtout de 4.9.4 que (lorsque dans \(C\) les \(\varprojlim\) finies sont représentables) "il
+revient au même" de se donner un morphisme de topos \(f : E \to \widetilde{C}\), ou un foncteur \(g : C \to E\) qui est
+exact à gauche et transforme familles couvrantes en familles couvrantes.</p>
+<h4 id="IV.4.9.5">4.9.5.</h4>
+<p>Utilisant les développements 4.9.1 et 4.9.3, on voit comme d'habitude que pour un \(\mathcal{U}\)-site \(C\)
+variable, via la notion de morphisme de sites et de morphisme de morphismes de sites qu'on vient
+d'expliciter, le topos \(\widetilde{C}\) dépend fonctoriellement (ou plus exactement, 2-fonctoriellement) du site \(C\). On
+notera que grâce à la terminologie introduite, \(\widetilde{C}\) dépend de façon <u>covariante</u> du site \(C\).</p>
+<h4 id="IV.4.9.6">4.9.6.</h4>
+<p>Il est immédiat que (contrairement à ce qui se passe pour la notion de foncteur cocontinu,
+cf. 4.7.4) <u>tout</u> morphisme de topos \(F : E \to E'\) peut se réaliser à l'aide d'un morphisme de sites
+\(f : C \to C'\) (i.e. d'un foncteur continu \(f : C' \to C\) tel que...) : il suffit de choisir dans \(E\) et \(E'\) des petites
+sous-catégories pleines génératrices \(C\) et \(C'\) respectivement, munies des topologies induites par celles de
+\(E\) et de \(E'\), telles que l'on ait
+\[
+F^*(\operatorname{ob} C') \subset \operatorname{ob} C ,
+\]
+et de prendre pour \(f\) le foncteur induit par \(F^*\). C'est ce qui explique que la plupart des morphismes de
+topos qu'on rencontre en pratique sont effectivement décrits à l'aide de morphismes de sites (plutôt qu'à
+l'aide de foncteurs cocontinus comme en 4.7).</p>
+<h3 id="IV.4.10">4.10. Relations entre le petit et le gros topos associés à un espace topologique X</h3>
+<p>On reprend les notations de 2.5. En particulier, \(\mathcal{V}\) est un univers tel que \(\mathcal{U} \in \mathcal{V}\). Nous nous
+écartons de la convention de 2.1, en désignant par \(\mathrm{Top}(X)\) le topos des \(\mathcal{V}\)-faisceaux (et non pas des
+\(\mathcal{U}\)-faisceaux) sur \(X\). Ainsi, nous raisonnerons avec les \(\mathcal{V}\)-topos et non des \(\mathcal{U}\)-topos. (NB il serait
+possible de garder les \(\mathcal{U}\)-topos, en adoptant la convention appropriée pour la définition \(\mathrm{TOP}(X)\), de
+sorte que celui-ci soit un \(\mathcal{U}\)-topos, cf. 2.5). Ceci posé, nous allons définir DEUX morphismes de topos
+\[
+(4.10.1) \qquad
+\begin{cases}
+f : \mathrm{Top}(X) \to \mathrm{TOP}(X) \\
+g : \mathrm{TOP}(X) \to \mathrm{Top}(X) , \quad gf \simeq \mathrm{id}_{\mathrm{Top}(X)} ,
+\end{cases}
+\]
+donnant lieu à une suite de trois foncteurs adjoints
+\[
+(4.10.1.1) \qquad g^* = f_! , \qquad g_* = f^* , \qquad g^! = f_* ,
+\]
+les notations étant celles de 3.1.3. Nous allons définir successivement les deux premiers foncteurs de cette
+suite, le troisième étant défini alors comme adjoint à droite du deuxième.</p>
+<h4 id="IV.4.10.2">4.10.2.</h4>
+<p>Le foncteur
+\[
+g_* = f^* : \mathrm{TOP}(X) \to \mathrm{Top}(X)
+\]
+est défini simplement comme le <u>foncteur restriction</u> de \((\mathrm{Esp})_{/X}\) au site \(\mathrm{Ouv}(X)\) des ouverts de \(X\), qui
+transforme bien faisceaux en faisceaux, comme il résulte immédiatement de la définition. Désignant par des
+lettres soulignées des faisceaux sur le gros site de \(X\), on désigne, pour un tel faisceau \(\underline{F}\), par \(\underline{F}_X\) sa
+restriction au site \(\mathrm{Ouv}(X)\), d'où un foncteur
+\[
+(4.10.2.1) \qquad \mathrm{Restr} : \underline{F} \mapsto \underline{F}_X : \mathrm{TOP}(X) \to \mathrm{Top}(X) .
+\]
+Il est évident que ce foncteur commute aux \(\mathcal{V}\)-limites projectives, puisque celles-ci se calculent argument
+par argument (on pourrait aussi invoquer l'existence de l'adjoint à gauche, construit dans 4.10.4
+ci-dessous.) Je dis qu'il commute également aux \(\mathcal{V}\)-limites inductives. Pour s'en convaincre, on va donner
+une interprétation fort commode des "gros" faisceaux sur \(X\), i.e. des objets de \(\mathrm{TOP}(X)\), en termes de
+faisceaux ordinaires (NB il s'agit de \(\mathcal{V}\)-faisceaux) sur les espaces topologiques \(X'\) au-dessus de \(X\).</p>
+<h4 id="IV.4.10.3">4.10.3.</h4>
+<p>Pour un gros faisceaux \(\underline{F}\) sur \(X\), et pour tout espace \(X'\) sur \(X\) (sous-entendu :
+\(X' \in \mathcal{U}\)), on définit de façon évidente, comme dans 4.10.2, le "petit" faisceau \(\underline{F}_{X'}\), restriction de \(\underline{F}\)
+à \(X'\). Si
+\[
+u : X'' \to X'
+\]
+est un morphisme de \((\mathrm{Esp})_{/X}\), on définit alors de façon évidente un morphisme
+\(u_*(\underline{F}_{X''}) \to \underline{F}_{X'}\), ou ce qui revient au même, un "<u>morphisme de transition</u>"
+\[
+(4.10.3.1) \qquad \varphi_u : u^*(\underline{F}_{X'}) \to \underline{F}_{X''} .
+\]
+Ces morphismes, pour \(u\) variable, satisfont à une condition de transitivité évidente pour un composé
+\[
+X''' \xrightarrow{\ u\ } X'' \xrightarrow{\ v\ } X'
+\]
+de morphismes dans \((\mathrm{Esp})_{/X}\), qu'on laisse au lecteur le soin d'expliciter. On obtient de cette façon un
+foncteur naturel, qui va de la catégorie \(\mathrm{TOP}(X)\) des gros faisceaux sur \(X\), dans la catégorie des systèmes
+\[
+(\underline{F}_{X'}) \ (X' \in \operatorname{ob} (\mathrm{Esp})_{/X}) , \qquad (\varphi_u) \ (u \in \mathrm{Fl}\,(\mathrm{Esp})_{/X}) ,
+\]
+satisfaisant à la condition de transitivité envisagée, et tels de plus que pour tout morphisme \(u : X'' \to X'\)
+qui est une <u>immersion ouverte</u> (ou, plus généralement, un étalement), le morphisme de transition \(\varphi_u\)
+soit un isomorphisme. Comme les foncteurs \(u^* : \mathrm{Top}(X') \to \mathrm{Top}(X'')\) utilisés pour la description des \(\varphi_u\)
+commutent aux \(\mathcal{V}\)-limites inductives, il en résulte aussitôt que dans la description précédente des objets de
+\(\mathrm{TOP}(X)\) en termes de "petits" faisceaux \(\underline{F}_{X'}\), les \(\mathcal{V}\)-limites inductives se calculent argument par
+argument, i.e. les foncteurs de la forme \(\underline{F} \mapsto \underline{F}_{X'}\), commutent aux \(\mathcal{V}\)-limites inductives.</p>
+<p>En particulier, il en est ainsi du foncteur \(\underline{F} \mapsto \underline{F}_X\) envisagé dans 4.10.2. Il admet donc bien
+un adjoint à droite (1.5). Il reste à en construire un adjoint à gauche (dont l'existence résulte d'ailleurs a
+priori de 1.8), et de vérifier que ce dernier est exact à gauche. Cela achèvera la définition des morphismes
+de topos annoncés (4.10.1) en termes des foncteurs (4.10.1.1).</p>
+<h4 id="IV.4.10.4">4.10.4.</h4>
+<p>Le foncteur
+\[
+g^* = f_! : \mathrm{Top}(X) \to \mathrm{TOP}(X)
+\]
+s'obtient en associant à tout petit faisceau \(F\) sur \(X\) le système de ses images inverses \((F_{X'})\),
+\(X' \in \operatorname{ob} (\mathrm{Esp})_{/X}\), par les morphismes structuraux \(X' \to X\), le morphisme de transition \(\varphi_u\) pour un
+\(u : X'' \to X'\) étant l'isomorphisme de transitivité pour les images inverses de faisceaux (4.1.1). On voit
+aussitôt qu'on obtient ainsi un foncteur
+\[
+\mathrm{Prol} : \mathrm{Top}(X) \to \mathrm{TOP}(X) ,
+\]
+pleinement fidèle, dont l'image essentielle est formée des gros faisceaux \(\underline{F}\) sur \(X\) pour lesquels tous les
+morphismes de transitivité \(\varphi_u\) de 4.10.3 sont des isomorphismes. Nous laissons au lecteur le soin de
+définir un isomorphisme d'adjonction entre ce foncteur de prolongement canonique et le foncteur
+restriction de 4.10.2, prouvant que ce dernier est adjoint à droite du premier. C'est immédiat en termes de
+la description 4.10.3 de la catégorie \(\mathrm{TOP}(X)\).</p>
+<div class="thm thm-remark remark" id="IV.4.10.5">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">4.10.5</span></div>
+  <div class="thm-body">
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>La construction 4.10.4 montre en même temps que \(g^* = f_!\) est pleinement
+fidèle (ou, ce qui revient au même, que \(g_* = f^*\) est un foncteur de passage à une catégorie de fractions,
+ou enfin que \(g^! = f_*\) est pleinement fidèle). Les gros faisceaux sur \(X\) qui appartiennent à l'image
+essentielle du foncteur \(g^* = f_! = \mathrm{Prol}\) méritent le nom de <u>gros faisceaux étales</u> sur \(X\), puisqu'ils
+forment une catégorie équivalente à celle des faisceaux ordinaires sur \(X\), ou encore à celle des espaces
+étalés sur \(X\). On voit d'ailleurs facilement que si \(X'\) est un espace topologique au-dessus de \(X\), alors le
+gros faisceau sur \(X\) qu'il représente est étale au sens précédent si et seulement si \(X'\) est un espace étalé
+sur \(X\).</p></li>
+  <li><span class="item-label">b)</span> <p>On peut encore exprimer la pleine fidélité de \(f_*\) en écrivant que le morphisme
+d'adjonction \(f^* f_* \to \mathrm{id}_{\mathrm{Top}(X)}\) est un isomorphisme, i.e. que \(g_* f_* \simeq \mathrm{id}\), i.e. que \(gf \simeq \mathrm{id}\).
+Ainsi \(g\) fait de \(\mathrm{TOP}(X)\) un <u>topos sur \(\mathrm{Top}(X)\)</u>, admettant une "section" \(f\) sur \(\mathrm{Top}(X)\).</p></li>
+  <li><span class="item-label">c)</span> <p>Le fait que le foncteur \(g^* = f_!\) soit pleinement fidèle, exact et qu'il commute
+aux \(\mathcal{V}\)-limites inductives justifie partiellement le point de vue fort commode (dû à J. GIRAUD) suivant
+lequel il est inoffensif, dans pratiquement toutes les questions de théorie des faisceaux sur \(X\), de
+remplacer les faisceaux habituels ou "petits" faisceaux par les "gros" faisceaux associés. Il en est en
+particulier ainsi des questions cohomologiques, puisque \(g_*\) étant exact, les foncteurs \(R^i g_*\) (V ) sont
+nuls pour \(i &gt; 0\), donc (V ) que pour tout <u>gros</u> faisceau \(\underline{F}\) sur \(X\) on a des isomorphismes canoniques
+\[
+H^i(\mathrm{TOP}(X),\underline{F}) \xrightarrow{\ \sim\ } H^i(\mathrm{Top}(X),\underline{F}_X) = H^i(X,\underline{F}_X) .
+\]
+Appliquant ceci à un faisceau de la forme \(\mathrm{Prol}(F)\), où \(F\) est un petit faisceau sur \(X\), on en conclut
+(puisque \(\mathrm{Prol}(F)_X \simeq F\) canoniquement) un isomorphisme canonique
+\[
+H^i(X,F) = H^i(\mathrm{TOP}(X), \mathrm{Prol}(F)) .
+\]
+Ainsi, <u>les invariants cohomologiques de \(X\), calculés via le petit ou le gros topos de \(X\), sont
+essentiellement identiques</u>. Le même résultat est d'ailleurs valable en cohomologie non commutative.</p></li>
+  </ol>
+  </div>
+</div>
+<div class="thm thm-remark exercise" id="IV.4.10.6">
+  <div class="thm-head"><span class="thm-name">Exercice</span> <span class="thm-num">4.10.6</span></div>
+  <div class="thm-body">
+  <p>Soient \(S\) un \(\mathcal{U}\)-site dont la topologie est moins fine que la topologie canonique, \(\underline{M}\) une
+partie de \(\mathrm{Fl}\, S\) satisfaisant les conditions suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">a)</span> <p>Les morphismes de \(\underline{M}\) sont quarrables (I 10.3), et \(\underline{M}\) est stable par
+changement de base.</p></li>
+  <li><span class="item-label">b)</span> <p>\(\underline{M}\) contient les flèches identiques et est stable par composition.</p></li>
+  <li><span class="item-label">c)</span> <p>Une flèche \(u : X \to Y\) telle qu'il existe une famille couvrante \(Y_i \to Y\), avec
+les \(X \times_Y Y_i \to Y_i\) dans \(\underline{M}\), est elle-même élément de \(\underline{M}\).</p></li>
+  <li><span class="item-label">d)</span> <p>Pour tout \(X \in \operatorname{ob} S\), toute famille couvrante de \(X\) est raffinée par une
+famille couvrante \((f_i : X_i \to X)\), avec les \(f_i \in \underline{M}\).</p></li>
+  </ol>
+  <p>Pour tout \(X \in \operatorname{ob} S\), considérons le site \(S(X)\) ("<u>petit site de \(X\)</u>") dont la catégorie
+sous-jacente est la sous-catégorie pleine de \(S_{/X}\) formée des objets dont le morphisme structural est dans
+\(\underline{M}\), munie de la topologie induite (III 3.1) par celle de \(S\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1°)</span> <p>Pour toute flèche \(u : X \to Y\) de \(S\), montrer que le changement de base par
+\(u\) de \(S(Y)\) dans \(S(X)\) est un foncteur continu, d'où un foncteur commutant aux limites inductives (III)
+\[
+S(u)^* : S(Y)^{\sim} \to S(X)^{\sim} .
+\]</p></li>
+  <li><span class="item-label">2°)</span> <p>Définir une équivalence entre le topos \(S^{\sim}\) et la catégorie des systèmes
+\[
+(F_X) \ (X \in \operatorname{ob} S) , \qquad (\varphi_u) \ (u \in \mathrm{Fl}\, S)
+\]
+formés d'objets \(F_X \in \operatorname{ob} S(X)^{\sim}\), et pour toute flèche \(u : X \to Y\) dans \(S\), d'un morphisme
+\(\varphi_u : S(u)^*(F_Y) \to F_X\), ces systèmes étant soumis à une condition de transitivité pour un composé
+\(v \circ u\) de flèches de \(S\), et à la condition que \(u \in \underline{M}\) implique que \(\varphi_u\) soit un isomorphisme.</p></li>
+  <li><span class="item-label">3°)</span> <p>Définir des foncteurs "restrictions" et "prolongement"
+\[
+\mathrm{Res}_X : (S_{/X})^{\sim} \to S(X)^{\sim} , \qquad \mathrm{Prol}_X : S(X)^{\sim} \to (S_{/X})^{\sim}
+\]
+Montrer que \(\mathrm{Res}_X\) commute aux petites limites inductives et projectives et que \(\mathrm{Prol}_X\) est <u>pleinement
+fidèle</u>, son image essentielle étant formée des faisceaux \(F\) tels que \(\varphi_u\) soit un isomorphisme pour toute
+flèche \(u\) de \(S_{/X}\).</p></li>
+  <li><span class="item-label">4°)</span> <p>Définir un morphisme d'adjonction faisant de \(\mathrm{Res}_X\) l'adjoint à droite de
+\(\mathrm{Prol}_X\). En conclure qu'il existe un morphisme de topos
+\[
+f : S(X)^{\sim} \to (S_{/X})^{\sim}
+\]
+faisant de \(S(X)^{\sim}\) un sous-topos de \((S_{/X})^{\sim}\) et tel que
+\[
+f_! = \mathrm{Prol}_X , \qquad f^* = \mathrm{Res}_X .
+\]
+Montrer que \(\mathrm{Prol}_X\) transforme faisceaux abéliens en faisceaux abéliens.</p></li>
+  <li><span class="item-label">5°)</span> <p>Montrer que si \(S(X)\) admet des produits fibrés, \(\mathrm{Prol}_X\) est exact. En
+déduire qu'il existe alors un morphisme de topos \(g : (S_{/X})^{\sim} \to S(X)^{\sim}\) qui soit une rétraction à
+gauche de \(f\), i.e. tel que
+\[
+g^* = \mathrm{Prol}_X , \qquad g_* = \mathrm{Res}_X .
+\]
+(Pour un exemple où \(S(X)\) n'admet pas de produits fibrés, prendre pour \(S\) la catégorie des schémas munie
+de la topologie étale, pour \(\underline{M}\) les morphismes lisses, pour \(X\) un schéma noethérien de dimension
+\(&gt; 0\)).</p></li>
+  <li><span class="item-label">6°)</span> <p>Montrer que pour tout faisceau abélien \(F\) de \((S_{/X})^{\sim}\) on a un
+isomorphisme
+\[
+H^q(X,F) \simeq H^q(X,\mathrm{Res}_X F) \qquad \forall q .
+\]
+Montrer, en utilisant par exemple les hyperrecouvrements, que pour tout faisceau abélien \(G\) de \(S(X)^{\sim}\)
+on a un isomorphisme
+\[
+H^q(X,G) \simeq H^q(X,\mathrm{Prol}_X G) \qquad \forall q .
+\]</p></li>
+  <li><span class="item-label">7°)</span> <p>Acheter une médaille en chocolat pour le rédacteur.</p></li>
+  </ol>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="IV-fn11"><p>(∗) ou encore le fait que ce foncteur est conservatif (I 6.3). </p> <a class="backref" href="#IV-fn11ref">↩</a></li><li id="IV-fn12"><p>(∗) et, plus généralement encore, des topos qui sont "localement \(\infty\)-connexes" en un sens évident que nous laissons au lecteur le soin de préciser. </p> <a class="backref" href="#IV-fn12ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IV-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV-5.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IV-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

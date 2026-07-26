@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 1. Foncteurs continus — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé III, 1. Foncteurs continus. Définition 1.1 Soient C et C&#x27; deux \mathcal{U}-sites et u : C \to C&#x27; un foncteur entre les catégories sous-jacentes. On dit que u est continu si pour…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/III-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 1. Foncteurs continus — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé III, 1. Foncteurs continus. Définition 1.1 Soient C et C&#x27; deux \mathcal{U}-sites et u : C \to C&#x27; un foncteur entre les catégories sous-jacentes. On dit que u est continu si pour…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 1. Foncteurs continus — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/III-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"J.L. Verdier"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé III</nav>
+<main>
+<h2 id="III.1">1. Foncteurs continus</h2>
+<div class="thm thm-remark definition" id="III.1.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>Soient \(C\) et \(C'\) deux \(\mathcal{U}\)-sites et \(u : C \to C'\) un foncteur
+entre les catégories sous-jacentes. On dit que \(u\) est <em>continu</em> si pour tout faisceau d'ensembles
+\(F\) sur \(C'\), le préfaisceau \(X \mapsto F \circ u(X)\) sur \(C\) est un faisceau.</p></div>
+</div>
+<p>Cette notion de continuité dépend a priori de l'univers \(\mathcal{U}\) pour lequel les deux sites
+sont des \(\mathcal{U}\)-sites. La proposition 1.5 montre qu'elle n'en dépend pas.</p>
+<h3 id="III.1.1.1">1.1.1.</h3>
+<p>Désignons par \(i : \widetilde{C} \to \widehat{C}\) (resp. \(i' : \widetilde{C}' \to \widehat{C}'\)) le foncteur
+d'inclusion canonique des faisceaux dans les préfaisceaux. D'après la définition 1.1, le foncteur \(u\) est
+continu si et seulement s'il existe un foncteur \(u_s : \widetilde{C}' \to \widetilde{C}\) tel que l'on ait l'égalité \(i u_s = u^* i'\)
+(avec \(u^* F = F \circ u\) (I 5.0)).</p>
+<div class="thm thm-plain proposition" id="III.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) un petit site, \(C'\) un \(\mathcal{U}\)-site et \(u : C \to C'\)
+un foncteur entre les catégories sous-jacentes. Les propriétés suivantes sont équivalentes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>Le foncteur \(u\) est continu.</p></li>
+  <li><span class="item-label">ii)</span> <p>Pour tout objet \(X\) de \(C\) et tout crible \(R \hookrightarrow X\) couvrant \(X\), le morphisme
+\(u_! R \to u(X)\) est bicouvrant dans \(\widehat{C}'\) (II 5.2 et I 5.1).<sup class="footnote-ref"><a id="III-fn1ref" href="#III-fn1">(∗)</a></sup></p></li>
+  <li><span class="item-label">iii)</span> <p>Pour toute famille bicouvrante \(H_i \to K\), \(i \in I\), de \(\widehat{C}\), la famille des
+\(u_! H_i \to u_! K\), \(i \in I\), est bicouvrante dans \(\widehat{C}'\).</p></li>
+  <li><span class="item-label">iv)</span> <p>Il existe un foncteur \(u^s : \widetilde{C} \to \widetilde{C}'\), commutant aux limites inductives
+et « prolongeant \(u\) », i.e. tel que le diagramme de foncteurs canoniques
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{\varepsilon_C} &amp; C' \ar[d]^-{\varepsilon_{C'}} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+soit commutatif à isomorphisme près.</p></li>
+  </ol>
+  <p>De plus, lorsque \(C\) n'est plus nécessairement un petit site, mais un \(\mathcal{U}\)-site, on a
+toujours i) \(\Longleftrightarrow\) iv) et le foncteur \(u^s\) de iv) est nécessairement un adjoint à gauche du
+foncteur \(u_s : \widetilde{C}' \to \widetilde{C}\), et est par suite déterminé à isomorphisme unique près.</p>
+  </div>
+</div>
+<p><strong>Preuve :</strong> La démonstration de i) \(\Longleftrightarrow\) iv) lorsque \(C\) est un \(\mathcal{U}\)-site
+sera faite en 4.2. Supposons \(C\) petit. Il est clair que iii) \(\Longrightarrow\) ii).</p>
+<p>i) \(\Longrightarrow\) iii) : Soit \(H_i \to K\), \(i \in I\), une famille bicouvrante de \(\widehat{C}\). Pour
+tout faisceau \(F\) sur \(C'\), le préfaisceau \(u^* F\) (I 5.0) est un faisceau sur \(C\).
+Donc (II 5.3) l'application canonique
+\[
+\mathrm{Hom}(K, u^* F) \longrightarrow \prod_i \mathrm{Hom}(H_i, u^* F) ,
+\]
+est bijective. Par adjonction (I 5.1), on en déduit que l'application
+canonique
+\[
+\mathrm{Hom}(u_! K, F) \longrightarrow \prod_i \mathrm{Hom}(u_! H_i, F)
+\]
+est bijective. Par suite (II 5.3) la famille \(u_! H_i \to u_! K\), \(i \in I\), est
+bicouvrante.</p>
+<p>ii) \(\Longrightarrow\) i) : Soient \(X\) un objet de \(C\), \(R \hookrightarrow X\) un crible couvrant, \(F\) un
+faisceau sur \(C'\). D'après (II 5.3), l'application
+\[
+\mathrm{Hom}(u_! X, F) \longrightarrow \mathrm{Hom}(u_! R, F)
+\]
+est bijective. Par adjonction (I 5.1), on en déduit que l'application
+\[
+\mathrm{Hom}(X, u^* F) \longrightarrow \mathrm{Hom}(R, u^* F)
+\]
+est bijective. Par suite \(u^* F\) est un faisceau.</p>
+<p>i) \(\Longrightarrow\) iv) : Utilisons les notations habituelle \(a\) et \(i\) (resp. \(a'\) et \(i'\))
+pour les foncteurs « faisceau associé » et « inclusion dans les préfaisceaux ».
+Pour tout faisceau \(G\) sur \(C\), posons \(u^s G = a' u_! i G\). Pour tout faisceau \(F\)
+sur \(C'\), on a la suite d'isomorphismes naturels :
+\[
+\mathrm{Hom}(G, u_s F) \simeq \mathrm{Hom}(iG, i u_s F) \simeq \mathrm{Hom}(iG, u^* i'F) \simeq \mathrm{Hom}(u_! iG, i'F) \simeq \mathrm{Hom}(a' u_! iG, F) .
+\]
+(Le premier isomorphisme provient de ce que \(i\) est pleinement fidèle ;
+le deuxième isomorphisme provient de la définition de \(u_s\) ; les troisième
+et quatrième isomorphisme s'obtiennent par adjonction). Par suite \(u^s\)
+est adjoint à gauche à \(u_s\). En particulier \(u^s\) commute aux limites induc-
+tives. Pour tout préfaisceau \(K\) sur \(C\) et tout faisceau \(F\) sur \(C'\), on a
+la suite d'isomorphismes naturels :
+\[
+\mathrm{Hom}(u^s a K, F) \simeq \mathrm{Hom}(a K, u_s F) \simeq \mathrm{Hom}(K, i u_s F) \simeq \mathrm{Hom}(K, u^* i'F) \simeq \mathrm{Hom}(u_! K, i'F) \simeq \mathrm{Hom}(a' u_! K, F)
+\]
+(le troisième isomorphisme provient de la définition de \(u_s\) ; les autres s'obtien-
+nent par adjonction) ; d'où un isomorphisme fonctoriel \(u^s a K \simeq a' u_! K\).
+En particulier, en utilisant cet isomorphisme lorsque \(K\) est représentable,
+on obtient, compte tenu de I 5.4 3), un diagramme commutatif à isomor-
+phisme près :
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{\varepsilon_C} &amp; C' \ar[d]^-{\varepsilon_{C'}} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]</p>
+<p>iv) \(\Longrightarrow\) ii) : Soit \(h : C \to \widehat{C}\) (resp. \(h' : C' \to \widehat{C}'\)) le foncteur qui
+associe à un objet le préfaisceau qu'il représente. Considérons le
+diagramme :
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{h} &amp; C' \ar[d]^-{h'} \\
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' .
+}
+\]</p>
+<p>Le carré du haut est commutatif (I 5.4 3)) et on a \(a h = \varepsilon_C\), \(a' h' = \varepsilon_{C'}\).
+Pour tout objet \(K\) de \(\widehat{C}\), on a un isomorphisme canonique (I 3.4) :
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} h(X) \xrightarrow{\ \sim\ } K .
+\]
+Comme les foncteurs \(u_!\), \(u^s\), \(a\) et \(a'\) commutent aux limites inductives,
+on en déduit des isomorphismes :
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} u^s a h(X) \xrightarrow{\ \sim\ } u^s a K ,
+\]
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} a' u_! h(X) \xrightarrow{\ \sim\ } a' u_! K .
+\]
+On a \(u_! h = h' u\) et, par hypothèse, on a un isomorphisme \(a' h' u \simeq u^s a h\), d'où
+un isomorphisme :
+\[
+u^s a K \simeq a' u_! K ,
+\]
+dont on vérifie immédiatement qu'il est fonctoriel en \(K\). Le diagramme
+\[
+\xymatrix{
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' ,
+}
+\]
+est donc commutatif à isomorphisme près. Comme \(a i\) est isomorphe au foncteur
+identique, on a un isomorphisme \(u^s \simeq a' u_! i\), d'où l'unicité de \(u^s\). Soit
+\(v : H \to K\) un morphisme bicouvrant de \(\widehat{C}\). Alors \(a(v)\) est un isomorphisme
+(II 5.3) et par suite \(a' u_!(v)\) (isomorphe à \(u^s a(v)\)) est un isomorphisme.
+Donc \(u_!(v)\) est transformé par \(a'\) en un isomorphisme, et par suite \(u_!(v)\)
+est bicouvrant (II 5.3), d'où ii).</p>
+<p>L'assertion supplémentaire, dans le cas \(C\) petit, a été prouvée en
+cours de démonstration, cqfd.</p>
+<h3 id="III.1.2.1">1.2.1.</h3>
+<p>Le foncteur \(u^s : \widetilde{C} \to \widetilde{C}'\) de 1.2 iv) pourra s'interpréter
+souvent comme un foncteur « image réciproque » par un « morphisme de topos »
+\(\widetilde{C}' \to \widetilde{C}\), cf. IV 4.9. Ses propriétés sont résumées dans la proposition
+suivante :</p>
+<div class="thm thm-plain proposition" id="III.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body">
+  <p>Soit \(u : C \to C'\) un foncteur continu entre un petit
+site \(C\) et un \(\mathcal{U}\)-site \(C'\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Le foncteur \(u^s\) est adjoint à gauche au foncteur \(u_s\).</p></li>
+  <li><span class="item-label">2)</span> <p>On a un isomorphisme canonique \(u^s \simeq a' u_! i\).</p></li>
+  <li><span class="item-label">3)</span> <p>On a un isomorphisme canonique \(u^s a \simeq a' u_!\).</p></li>
+  <li><span class="item-label">4)</span> <p>Le foncteur \(u^s\) commute aux limites inductives.</p></li>
+  <li><span class="item-label">5)</span> <p>Lorsque le foncteur \(u_!\) est exact à gauche (cf. I 5.4 4)), le foncteur
+\(u^s\) l'est aussi. Plus généralement le foncteur \(u^s\) commute aux types de
+limites projectives finies auxquels le foncteur \(u_!\) commute.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Preuve :</strong> Les assertions 1), 2), 3), 4) ont été prouvées en cours de
+démonstration de 1.2. L'assertion 5) résulte de l'isomorphisme 2), compte
+tenu de ce que \(i\) commute aux limites projectives et de ce que \(a'\) commute
+aux limites projectives finies (II 4.1).</p>
+<div class="thm thm-remark remarque" id="III.1.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body">
+  <p>En combinant I 5.4 3) et 1.3 3) on obtient un diagramme :
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{h} &amp; C' \ar[d]^-{h'} \\
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' ,
+}
+\]
+où le carré du haut est commutatif et le carré du bas commutatif à
+isomorphisme près. Mais les foncteurs \(a\), \(a'\), \(u_!\), \(u^s\) ne sont définis qu'à
+isomorphisme près. Le lecteur pourra vérifier qu'on peut choisir les
+foncteurs \(a\), \(a'\) et \(u^s\) de façon que :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>Les foncteurs composés \(a h\) et \(a' h'\) soient injectifs sur les
+ensembles d'objets ;</p></li>
+  <li><span class="item-label">2)</span> <p>le diagramme
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{a h} &amp; C' \ar[d]^-{a' h'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+soit commutatif.</p></li>
+  </ol>
+  <p>Plus précisément, on peut choisir les foncteurs \(a\) et \(a'\) de façon
+à remplir la condition 1). Les foncteurs \(a\) et \(a'\) étant choisis, on peut
+choisir le foncteur \(u^s\) de façon à remplir la condition 2).</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5</span></div>
+  <div class="thm-body">
+  <p>Soient \(\mathcal{U} \subset \mathcal{V}\) deux univers, \(C\) et \(C'\) deux \(\mathcal{U}\)-sites,
+\(u : C \to C'\) un foncteur entre les catégories sous-jacentes. Alors \(u\) est continu rela-
+tivement à \(\mathcal{U}\) si et seulement s'il est continu relativement à \(\mathcal{V}\). De plus,
+lorsque \(u\) est continu, désignons par \(u^s_{\mathcal{U}}\) (resp. \(u^s_{\mathcal{V}}\)) le foncteur entre
+catégories de \(\mathcal{U}\)-faisceaux (resp. \(\mathcal{V}\)-faisceaux) introduit en 1.2 iv). Alors
+le diagramme
+\[
+(1.5.1) \qquad
+\xymatrix{
+\widetilde{C}_{\mathcal{U}} \ar[r]^-{u^s_{\mathcal{U}}} \ar[d] &amp; \widetilde{C}'_{\mathcal{U}} \ar[d] \\
+\widetilde{C}_{\mathcal{V}} \ar[r]_-{u^s_{\mathcal{V}}} &amp; \widetilde{C}'_{\mathcal{V}} ,
+}
+\]
+où les foncteurs verticaux sont les foncteurs d'inclusion canoniques,
+est commutatif à isomorphisme canonique près.</p>
+  </div>
+</div>
+<p><strong>Preuve.</strong> Nous ne ferons la démonstration que dans le cas où \(C\) est \(\mathcal{U}\)-petit.
+Le cas général sera démontré en 4.3. Il est clair que si le foncteur \(u^*\)
+transforme tout \(\mathcal{V}\)-faisceau sur \(C'\) en \(\mathcal{V}\)-faisceau sur \(C\), il transforme tout
+\(\mathcal{U}\)-faisceau sur \(C'\) en \(\mathcal{U}\)-faisceau sur \(C\). Supposons que \(u^*\) transforme tout
+\(\mathcal{U}\)-faisceau sur \(C'\) en \(\mathcal{U}\)-faisceau sur \(C\). Notons \(\widehat{C}_{\mathcal{U}} \hookrightarrow \widehat{C}_{\mathcal{V}}\) (resp. \(\widehat{C}'_{\mathcal{U}} \hookrightarrow \widehat{C}'_{\mathcal{V}}\))
+les catégories de \(\mathcal{U}\)-préfaisceaux et \(\mathcal{V}\)-préfaisceaux, \(u_{\mathcal{U}!}\) et \(u_{\mathcal{V}!}\) les
+foncteurs « image réciproque » pour les \(\mathcal{U}\)-préfaisceaux et les \(\mathcal{V}\)-préfaisceaux
+respectivement. On a un diagramme commutatif (cf. la construction explicite
+de \(u_!\) dans I 5.1) :
+\[
+(*) \qquad
+\xymatrix{
+\widehat{C}_{\mathcal{U}} \ar[r]^-{u_{\mathcal{U}!}} \ar[d] &amp; \widehat{C}'_{\mathcal{U}} \ar[d] \\
+\widehat{C}_{\mathcal{V}} \ar[r]_-{u_{\mathcal{V}!}} &amp; \widehat{C}'_{\mathcal{V}} .
+}
+\]
+Les foncteurs d'inclusion des \(\mathcal{U}\)-préfaisceaux dans les \(\mathcal{V}\)-préfaisceaux
+sont pleinement fidèles et commutent aux limites projectives. Il résulte
+alors de (II 5.1 i)) qu'un morphisme bicouvrant de \(\mathcal{U}\)-préfaisceaux est
+un morphisme bicouvrant de \(\mathcal{V}\)-préfaisceaux. Soit alors \(R \hookrightarrow X\) un crible
+couvrant un objet \(X\) de \(C\). D'après 1.2 ii), le morphisme \(u_{\mathcal{U}!} R \to u_{\mathcal{U}!} X\)
+est bicouvrant. Utilisant la commutativité de (*) et ce qui précède,
+on en déduit que le morphisme \(u_{\mathcal{V}!} R \to u_{\mathcal{V}!} X\) est bicouvrant. Par suite
+(1.2), le foncteur \(u^*\) transforme les \(\mathcal{V}\)-faisceaux sur \(C'\) en \(\mathcal{V}\)-faisceaux
+sur \(C\). La commutativité de 1.5.1 résulte alors de la commutativité de (*),
+de II 3.6 et de 1.3 2).</p>
+<div class="thm thm-plain proposition" id="III.1.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.6</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) et \(C'\) deux \(\mathcal{U}\)-sites, \(u : C \to C'\) un foncteur
+entre les catégories sous-jacentes. Considérons les conditions :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>\(u\) est continu (cf. 1.1 et 1.2).</p></li>
+  <li><span class="item-label">ii)</span> <p>Pour toute famille couvrante \((X_i \to X)\), \(i \in I\), de \(C\), la famille
+\((u X_i \to u X)\), \(i \in I\), de \(C'\), est couvrante.</p></li>
+  </ol>
+  <p>On a l'implication i) \(\Longrightarrow\) ii).</p>
+  <p>Supposons que la topologie de \(C\) puisse être définie par une prétopologie
+\(T\) (II 1.3) et que le foncteur \(u\) commute aux produits fibrés.<sup class="footnote-ref"><a id="III-fn2ref" href="#III-fn2">(∗)</a></sup> Alors les
+conditions i) et ii) sont équivalentes et sont équivalentes à la con-
+dition suivante :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">iii)</span> <p>Le foncteur \(u\) transforme les familles couvrantes de \(T\) en familles
+couvrantes de \(C'\).</p></li>
+  </ol>
+  <p>En particulier, supposons que dans \(C\) les produits fibrés soient
+représentables et que le foncteur \(u\) commute aux produits fibrés. Alors
+les conditions i) et ii) sont équivalentes.</p>
+  </div>
+</div>
+<p><strong>Preuve.</strong> Montrons que i) \(\Longrightarrow\) ii). Soit \(X_i \to X\), \(i \in I\), une famille couvrante
+de \(C\). Pour tout faisceau \(F\) sur \(C'\), \(u^* F\) est un faisceau. Par suite, l'ap-
+plication
+\[
+\mathrm{Hom}(X, u^* F) \longrightarrow \prod_i \mathrm{Hom}(X_i, u^* F)
+\]
+est injective (II 5.1). D'où une application injective
+\[
+\mathrm{Hom}(u_! X, F) \longrightarrow \prod_i \mathrm{Hom}(u_! X_i, F) .
+\]
+Donc la famille \(u_! X_i \to u_! X\), \(i \in I\), est couvrante dans \(C'\) (II 5.1).</p>
+<p>Toute famille couvrante de la prétopologie \(T\) est une famille
+couvrante de \(C\), d'où ii) \(\Longrightarrow\) iii). Montrons que iii) \(\Longrightarrow\) i). Soit \(X\) un
+objet de \(C\) et \(X_i \to X\), \(i \in I\), une famille couvrante de \(\mathrm{Cov}(X)\) (II 1.3).
+Les morphismes \(X_i \to X\) sont quarrables et le foncteur \(u\) commute aux
+produits fibrés. Par suite, les produits fibrés \(u(X_i) \times_{u(X)} u(X_j)\) sont
+représentables et canoniquement isomorphes à \(u(X_i \times_X X_j)\). Soit \(F\) un
+faisceau sur \(C'\). Alors le diagramme d'ensembles :
+\[
+F(u(X)) \longrightarrow \prod_i F(u(X_i)) \rightrightarrows \prod_{i,j} F(u(X_i \times_X X_j))
+\]
+est exact (II 2.1, I 3.5 et I 2.12). Par suite le diagramme
+d'ensembles
+\[
+u^* F(X) \longrightarrow \prod_i u^* F(X_i) \rightrightarrows \prod_{i,j} u^* F(X_i \times_X X_j)
+\]
+est exact. Donc \(u^* F\) est un faisceau (II 2.4), d'où i). La dernière asser-
+tion de 1.6 résulte de ce qui précède et du fait que, lorsque les produits
+fibrés sont représentables dans \(C\), toutes les familles couvrantes de \(C\)<sup class="footnote-ref"><a id="III-fn3ref" href="#III-fn3">(1)</a></sup>
+définissent sur \(C\) une prétopologie dont la topologie associée est la
+topologie de \(C\).</p>
+<div class="thm thm-plain proposition" id="III.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) un petit site, \(C'\) un \(\mathcal{U}\)-site et \(u : C \to C'\)
+un foncteur continu. Soit \(\gamma\) une structure algébrique définie par limites
+projectives finies, telle que dans la catégorie des \(\gamma\)-objets de \(\mathcal{U}\text{-Ens}\)
+les \(\mathcal{U}\)-limites inductives soient représentables.<sup class="footnote-ref"><a id="III-fn4ref" href="#III-fn4">(2)</a></sup> On utilise les
+notations de la proposition II 6.4. Le foncteur \(u_s\) commute aux limites
+projectives et par suite définit un foncteur \(u_s^\gamma : \widetilde{C}'_\gamma \to \widetilde{C}_\gamma\). Le
+foncteur \(u_s^\gamma\) admet un adjoint à gauche \(u^s_\gamma\) qui possède les propriétés
+suivantes :</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>On a un isomorphisme canonique \(u^s_\gamma \xrightarrow{\ \sim\ } a'_\gamma u_{\gamma !} i_\gamma\), et \(u^s_\gamma\) commute
+aux limites projectives finies auxquelles \(u_{\gamma !}\) commute.</p></li>
+  <li><span class="item-label">2)</span> <p>On a un isomorphisme canonique \(u^s_\gamma a_\gamma \xrightarrow{\ \sim\ } a'_\gamma u_{\gamma !}\).</p></li>
+  <li><span class="item-label">3)</span> <p>Le foncteur \(u^s_\gamma\) commute aux limites inductives.</p></li>
+  <li><span class="item-label">4)</span> <p>Si \(u^s\) est exact à gauche, le diagramme (notation de II 6.3.0)
+\[
+\xymatrix{
+\widetilde{C}_\gamma \ar[r]^-{u^s_\gamma} \ar[d]_-{\mathrm{esj}^\sim} &amp; \widetilde{C}'_\gamma \ar[d]^-{\mathrm{esj}'^\sim} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+est commutatif à isomorphisme près et le foncteur \(u^s_\gamma\) est exact.</p></li>
+  <li><span class="item-label">5)</span> <p>Supposons que le foncteur \(\mathrm{esj}^\sim\) (resp. \(\mathrm{esj}'^\sim\)) possède un adjoint à
+gauche \(\mathrm{Lib}^\sim\) (resp. \(\mathrm{Lib}'^\sim\)) (II 6.5). On a un isomorphisme canonique :
+\[
+u^s_\gamma \mathrm{Lib}^\sim \xrightarrow{\ \sim\ } \mathrm{Lib}'^\sim u^s .
+\]</p></li>
+  </ol>
+  <p>De plus, lorsque \(C\) n'est pas nécessairement un petit site mais
+un \(\mathcal{U}\)-site, le foncteur \(u_s^\gamma\) admet un adjoint à gauche \(u^s_\gamma\). Enfin si \(\mathcal{V}\) est
+un univers contenant \(\mathcal{U}\) et si \(u^s_{\gamma, \mathcal{U}}\) (resp. \(u^s_{\gamma, \mathcal{V}}\)) désigne l'adjoint à
+gauche de \(u_s\) relativement à l'univers \(\mathcal{U}\) (resp. \(\mathcal{V}\)), le diagramme suivant,
+analogue au diagramme 1.5.1 :
+\[
+(1.7.1) \qquad
+\xymatrix{
+\widetilde{C}_{\gamma, \mathcal{U}} \ar[r]^-{u^s_{\gamma, \mathcal{U}}} \ar[d] &amp; \widetilde{C}'_{\gamma, \mathcal{U}} \ar[d] \\
+\widetilde{C}_{\gamma, \mathcal{V}} \ar[r]_-{u^s_{\gamma, \mathcal{V}}} &amp; \widetilde{C}'_{\gamma, \mathcal{V}}
+}
+\]
+est commutatif à isomorphisme canonique près.</p>
+  </div>
+</div>
+<p><strong>Preuve.</strong> La démonstration, dans le cas où \(C\) est un petit site, est laissée
+au lecteur. Elle sera complétée en 4.3 dans le cas où \(C\) est un \(\mathcal{U}\)-site.</p>
+<div class="thm thm-remark notation" id="III.1.8">
+  <div class="thm-head"><span class="thm-name">Notation</span> <span class="thm-num">1.8</span></div>
+  <div class="thm-body">
+  <p>Nous emploierons dorénavant la notation \(u_s\) pour désigner
+le foncteur \(u_s^\gamma\). Cette notation ne risque pas d'apporter de confusion,
+car le foncteur \(u_s\) (défini sur les faisceaux d'ensembles) commute aux
+limites projectives finies.</p>
+  <p>De même, lorsque \(u^s\) est exact à gauche, nous emploierons la
+notation \(u^s\) pour désigner le foncteur \(u^s_\gamma\). Cet abus de notation est jus-
+tifié par 1.7 4).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.1">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">1.9.1</span></div>
+  <div class="thm-body">
+  <p>Soit \(X\) un petit espace topologique. Désignons par \(\mathrm{Ouv}(X)\)
+la catégorie des ouverts de \(X\) (les objets de \(\mathrm{Ouv}(X)\) sont les sous-ensembles
+ouverts de \(X\), les morphismes de \(\mathrm{Ouv}(X)\) sont les inclusions) munie de la
+topologie canonique. Une famille \((U_i \subset U)\), \(i \in I\), est couvrante si et seu-
+lement si les ouverts \(U_i\) recouvrent \(U\) (II 2.6). Les faisceaux d'ensem-
+bles sur \(\mathrm{Ouv}(X)\) sont donc les faisceaux d'ensembles au sens de [TF].
+Soit \(f : X \to Y\) une application continue. On en déduit un foncteur
+\(f^{-1} : \mathrm{Ouv}(Y) \to \mathrm{Ouv}(X)\) : pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est l'image
+réciproque de \(U\) par l'application \(f\). Le foncteur \(f^{-1}\) est un foncteur
+continu (1.6). Le foncteur \(f^{-1}_s : \mathrm{Ouv}(X)^{\sim} \to \mathrm{Ouv}(Y)^{\sim}\) est le foncteur
+image directe pour les faisceaux, au sens de [TF]. Le foncteur
+\((f^{-1})^s : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\) est le foncteur image réciproque pour les
+faisceaux au sens de [TF]. Le foncteur \((f^{-1})^s\) commute aux limites
+projectives finies, grâce à 1.3 5).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.2">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">1.9.2</span></div>
+  <div class="thm-body">
+  <p>Soient \(X\) un espace topologique et \(Y \hookrightarrow X\) un ouvert de \(X\).
+Tout ouvert de \(Y\) est un ouvert de \(X\), d'où un foncteur \(\varphi : \mathrm{Ouv}(Y) \to \mathrm{Ouv}(X)\).
+Le foncteur \(\varphi\) est continu (1.6). Le foncteur \(\varphi_s : \mathrm{Ouv}(X)^{\sim} \to \mathrm{Ouv}(Y)^{\sim}\) est
+le foncteur « restriction à \(Y\) ». Le foncteur \(\varphi^s_{\mathrm{ab}} : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\)
+(II 6.3.3, I 1.7) est le foncteur « prolongement par zéro en dehors de \(Y\) » introduit
+dans [TF]. Le foncteur \(\varphi^s : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\) (1.3) est analogue au
+foncteur « prolongement par zéro » ; pour tout faisceau \(H\) sur \(Y\) et tout
+point \(y \in Y\), la fibre en \(y\) de \(\varphi^s H\) est canoniquement isomorphe à la fibre
+en \(y\) de \(H\) ; pour tout point \(x \in X\), \(x \notin Y\), la fibre en \(x\) de \(\varphi^s H\) est vide.
+Le foncteur \(\varphi^s\) est appelé le foncteur « prolongement par le vide en
+dehors de \(Y\) ». Le foncteur \(\varphi^s\) commute aux produits fibrés et aux produits
+finis sur un ensemble d'indices non vide, mais il ne transforme pas
+l'objet final de \(\mathrm{Ouv}(Y)^{\sim}\) en l'objet final de \(\mathrm{Ouv}(X)^{\sim}\).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.3">
+  <div class="thm-head"><span class="thm-name">Exemple</span> <span class="thm-num">1.9.3</span></div>
+  <div class="thm-body">
+  <p>Soient \(C\) et \(C'\) deux petits sites, \(u : C \to C'\) un foncteur
+entre les catégories sous-jacentes qui transforme toute famille couvrante
+de \(C\) en famille couvrante de \(C'\). Le foncteur \(u\) n'est pas continu en général
+(cf. cependant 1.6). Voici un contre-exemple. Soit \(S\) un ensemble de
+cardinal infini de l'univers \(\mathcal{U}\), et \(C\) la sous-catégorie pleine de la catégorie
+des ensembles, dont les objets sont les sous-ensembles finis, non-vides,
+de \(S\). On munit \(C\) de la topologie canonique. On remarquera que les familles
+couvrantes de \(C\) sont les familles surjectives d'applications et que les
+familles couvrantes ne sont pas vides. On remarquera de plus qu'il n'y a,
+à isomorphisme près, que deux faisceaux constants sur \(C\) : le faisceau
+de valeur l'ensemble vide et le faisceau de valeur l'ensemble à un élément.
+Posons \(C = C'\) et soit \(u : C \to C'\) un foncteur constant. Le foncteur \(u\)
+transforme les familles couvrantes de \(C\) en familles couvrantes de \(C'\). Le
+foncteur \(u\) n'est pas continu. En effet, comme les préfaisceaux représen-
+tables de \(C'\) sont des faisceaux, pour tout objet \(X\) de \(C'\), il existe un
+faisceau \(F\) sur \(C'\) tel que le cardinal de l'ensemble \(F(X)\) soit \(\geq 2\), et
+par suite le préfaisceau \(u^* F\) n'est pas un faisceau.</p>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="III-fn1"><p>(∗) « Couvrant » au lieu de « bicouvrant » ne suffisait pas nécessairement, cf. exemple 1.9.3 ci-dessous. </p> <a class="backref" href="#III-fn1ref">↩</a></li><li id="III-fn2"><p>(∗) En fait, il suffit que \(u\) commute aux produits fibrés intervenant dans les changements de base pour des morphismes provenant de famille couvrantes pour \(T\). </p> <a class="backref" href="#III-fn2ref">↩</a></li><li id="III-fn3"><p>(1) indexées par les ensembles appartenant à un univers convenable. </p> <a class="backref" href="#III-fn3ref">↩</a></li><li id="III-fn4"><p>(2) On peut montrer en fait que cette condition est toujours satisfaite. </p> <a class="backref" href="#III-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="III.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="III-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#III-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

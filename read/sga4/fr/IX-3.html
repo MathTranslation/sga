@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé IX · 3. Théories de Kummer et d&#x27;Artin-Schreier — SGA 4</title>
+<meta name="description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 3. Théories de Kummer et d&#x27;Artin-Schreier. On va noter (\mathbb{G}_m)_X le faisceau représenté par le groupe multipli- catif \operatorname{Spec} \mathcal{O}_X[t, t^{-1}] sur X.…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/fr/IX-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/IX-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/IX-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/IX-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé IX · 3. Théories de Kummer et d&#x27;Artin-Schreier — SGA 4">
+<meta property="og:description" content="SGA 4 — Théorie des topos et cohomologie étale des schémas, Exposé IX, 3. Théories de Kummer et d&#x27;Artin-Schreier. On va noter (\mathbb{G}_m)_X le faisceau représenté par le groupe multipli- catif \operatorname{Spec} \mathcal{O}_X[t, t^{-1}] sur X.…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/fr/IX-3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé IX · 3. Théories de Kummer et d'Artin-Schreier — SGA 4","url":"https://grothendiecksga.com/read/sga4/fr/IX-3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4 — Théorie des topos et cohomologie étale des schémas","url":"https://grothendiecksga.com/read/sga4/fr/","author":"A. Grothendieck et al."},"author":"M. Artin"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4</a> › Exposé IX</nav>
+<main>
+<h2 id="IX.3">3. Théories de Kummer et d'Artin-Schreier</h2>
+<h3 id="IX.3.0">3.0</h3>
+<p>On va noter \((\mathbb{G}_m)_X\) le faisceau représenté par le groupe multipli-
+catif \(\operatorname{Spec} \mathcal{O}_X[t, t^{-1}]\) sur \(X\). Donc pour \(U \longrightarrow X\) étale, les sections de
+\((\mathbb{G}_m)_X\) sur \(U\) sont les éléments inversibles \(\Gamma(U, \mathcal{O}^*_U)\) de \(\Gamma(U, \mathcal{O}_U)\).
+Soit \(n \in \mathbb{N}\). Le noyau de la puissance \(n\)-ième dans \((\mathbb{G}_m)_X\) est le
+"faisceau des racines \(n\)-ièmes de l'unité", noté \((\mu_n)_X\). On a donc une
+suite exacte
+\[
+(3.1) \qquad 0 \longrightarrow (\mu_n)_X \longrightarrow (\mathbb{G}_m)_X \xrightarrow{\ n\ } (\mathbb{G}_m)_X .
+\]</p>
+<p>Si \(n\) est inversible sur \(X\) (c'est-à-dire, si \(n\) est premier à chaque carac-
+téristique résiduelle de \(X\)), la puissance \(n\)-ième est un morphisme surjectif
+<u>pour les faisceaux</u> :</p>
+<div class="thm thm-plain theorem" id="IX.3.2">
+  <div class="thm-head"><span class="thm-name">Théorie de Kummer</span> <span class="thm-num">3.2</span></div>
+  <div class="thm-body"><p>On a la suite exacte
+  \[
+  0 \longrightarrow (\mu_n)_X \longrightarrow (\mathbb{G}_m)_X \xrightarrow{\ n\ } (\mathbb{G}_m)_X \longrightarrow 0
+  \]
+  si \(n \in \mathbb{N}\) est inversible sur \(X\).</p></div>
+</div>
+<p>En effet, soit \(u \in (\mathbb{G}_m)_X(U)\), \(U \longrightarrow X\) étale.
+Il faut trouver un recouvrement étale \(\{ U_i \longrightarrow U \}\) de \(U\) tel que \(u\)
+induise une puissance \(n\)-ième sur chaque \(U_i\). Puisque \(n\) est inversible sur
+\(U\), l'équation
+\[
+T^n - u = 0
+\]
+est "séparable" sur \(U\), i.e.,
+\[
+U' = \operatorname{Spec} \mathcal{O}_U[T]/(T^n - u)
+\]
+est étale au-dessus de \(U\). Comme \(U' \longrightarrow U\) est surjectif, il est couvrant
+et \(u\) induit une puissance \(n\)-ième sur \(U'\), on a fini.</p>
+<p>Signalons que lorsque \(n\) est inversible sur \(X\), \((\mu_n)_X\) est un
+faisceau localement constant, en fait localement isomorphe au faisceau
+\((\mathbb{Z}/n\mathbb{Z})_X\), et est constant dans des cas importants. La théorie de Kummer
+donne donc des renseignements sur la cohomologie de \(X\) à valeurs dans cer-
+tains faisceaux constants. En fait, on a par définition
+\[
+H^0(X, (\mathbb{G}_m)_X) = \Gamma(X, \mathcal{O}^*_X) ,
+\]
+et pour la dimension \(1\) on a le</p>
+<div class="thm thm-plain theorem" id="IX.3.3">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">3.3</span></div>
+  <div class="thm-body"><p>("théorème 90 de Hilbert") : On a un isomorphisme
+  \[
+  H^1(X, (\mathbb{G}_m)_X) \xrightarrow{\sim} \operatorname{Pic} X ,
+  \]
+  où \(\operatorname{Pic} X\) est le groupe des classes de faisceaux inversibles sur \(X\).</p></div>
+</div>
+<p>Démonstration. Cela veut dire que le morphisme canonique
+\[
+H^1(X_{\text{zar}}, (\mathbb{G}_m)_X) \longrightarrow H^1(X_{\text{ét}}, (\mathbb{G}_m)_X)
+\]
+est bijectif, ce qui revient au même que de dire que
+\[
+R^1 \varepsilon_*(\mathbb{G}_m)_X = 0
+\]
+où \(\varepsilon_*\) est l'image directe pour le morphisme de sites évident
+\(\varepsilon : X_{\text{ét}} \longrightarrow X_{\text{zar}}\) (VIII 4). On est donc réduit au cas où \(X\) est affine.
+Comme on peut calculer \(H^1\) par Čech (V 2.5) et comme il suffit pour un \(X\)
+quasi-compact de prendre des recouvrements quasi-compacts, c'est une consé-
+quence immédiate de la théorie de descente pour les faisceaux (cf. FGA 190, ou
+SGA VIII 1).</p>
+<h3 id="IX.3.3.1">3.3.1</h3>
+<p>Supposons \(X\) noethérien et sans composante immergée et soient
+\(x_j\) les points maximaux de \(X\). Soit \(R_j\) l'anneau artinien local de
+\(X\) en \(x_j\), et \(i_j : \operatorname{Spec} R_j \longrightarrow X\) le morphisme d'inclusion.</p>
+<p>On a une injection canonique
+\[
+(\mathbb{G}_m)_X \longrightarrow \prod_j i_{j*}(\mathbb{G}_m)_{\operatorname{Spec} R_j}
+\]
+de faisceaux sur \(X_{\text{ét}}\) (resp. \(X_{\text{zar}}\)). Le conoyau \(D\) est appelé le <u>faisceau</u>
+<u>des diviseurs de Cartier</u> sur \(X_{\text{ét}}\) (resp. \(X_{\text{zar}}\))<sup class="footnote-ref"><a id="IX-fn6ref" href="#IX-fn6">(∗)</a></sup>.</p>
+<div class="thm thm-plain corollary" id="IX.3.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">3.4</span></div>
+  <div class="thm-body"><p>Soit \(X\) <u>noethérien et sans composante immergée, soit</u>
+  \(\varepsilon : X_{\text{ét}} \longrightarrow X_{\text{zar}}\) <u>le morphisme de sites canonique, et soit</u> \(D\) <u>le faisceau</u>
+  <u>des diviseurs de Cartier sur</u> \(X_{\text{ét}}\). <u>Alors</u> \(\varepsilon_* D\) <u>est le faisceau</u> \(D_{\text{zar}}\) <u>des</u>
+  <u>diviseurs de Cartier sur</u> \(X_{\text{zar}}\), <u>et on a en particulier</u> :
+  \[
+  H^0(X_{\text{ét}}, D) \approx H^0(X_{\text{zar}}, D_{\text{zar}}) .
+  \]</p></div>
+</div>
+<p>Démonstration. Si l'on applique \(\varepsilon_*\) à la suite exacte
+\[
+0 \longrightarrow (\mathbb{G}_m)_X \longrightarrow \prod_j i_{j*}(\mathbb{G}_m)_{\operatorname{Spec} R_j} \longrightarrow D \longrightarrow 0 ,
+\]
+on trouve une suite exacte puisque \(R^1 \varepsilon_*(\mathbb{G}_m)_X = 0\) (3.3), d'où la
+première assertion.</p>
+<p>Dans le cas où \(X\) admet une caractéristique \(p \neq 0\), le résultat
+suivant remplacera parfois 3.2 pour l'étude des coefficients de \(p\)-torsion :</p>
+<div class="thm thm-plain theorem" id="IX.3.5">
+  <div class="thm-head"><span class="thm-name">Théorie d'Artin-Schreier</span> <span class="thm-num">3.5</span></div>
+  <div class="thm-body"><p>On a la suite exacte
+  \[
+  0 \longrightarrow (\mathbb{Z}/p\mathbb{Z})_X \longrightarrow \mathcal{O}_X \xrightarrow{\ \wp\ } \mathcal{O}_X \longrightarrow 0 ,
+  \]
+  si \(X\) est de caractéristique \(p &gt; 0\), <u>où</u> \(\wp\) <u>est le morphisme de groupes</u>
+  <u>additifs défini par</u> \(\wp(f) = f^p - f\).</p></div>
+</div>
+<p>Le noyau de \(\wp\) est le faisceau des sections de \(\mathcal{O}_X\) qui sont
+localement dans le corps premier, donc est un faisceau constant. Le morphisme
+\(\wp\) est surjectif pour la topologie étale parce que l'équation \(T^p - T - a\)
+(\(a \in \Gamma(U, \mathcal{O}_U)\)) est toujours "séparable" en caractéristique \(p\), i.e. définit
+un revêtement étale de \(U\). Pour appliquer cette suite exacte on utilisera
+bien entendu (VII 4.2).</p>
+<div class="thm proposition" id="IX.3.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">3.6</span></div>
+  <div class="thm-body">
+  <p>(i) <u>Soit</u> \(X\) <u>un schéma et</u> \(i : x \longrightarrow X\) <u>l'inclusion d'un point.</u>
+  <u>Alors</u>
+  \[
+  H^1(X, i_*(\mathbb{Z})_x) = 0
+  \]
+  <u>où</u> \((\mathbb{Z})_x\) <u>est le "faisceau constant"</u> (cf. 2.0) <u>de valeur</u> \(\mathbb{Z}\).</p>
+
+  <p>(ii) <u>Si</u> \(X\) <u>est irréductible et si pour chaque point géométrique</u> \(\bar{x}\) <u>de</u>
+  \(X\) <u>le localisé strict</u> \(X_{\bar{x}}\) <u>de</u> \(X\) <u>en</u> \(\bar{x}\) <u>est irréductible</u> (<u>on devrait dire</u>
+  "\(X\) <u>est géométriquement unibranche</u>" cf. EGA IV 18.8.14) <u>alors on a</u>
+  \[
+  H^1(X, \mathbb{Z}_X) = 0 .
+  \]</p>
+  </div>
+</div>
+<p>Démonstration. (i) De la suite spectrale de Leray
+\[
+E_2^{pq} = H^p(X, R^q i_*(\mathbb{Z})_x) \Longrightarrow H^{p+q}(x, (\mathbb{Z})_x)
+\]
+on déduit une injection \(H^1(X, i_*(\mathbb{Z})_x) \longrightarrow H^1(x, (\mathbb{Z})_x)\).
+Or puisque \(x = \operatorname{Spec} k(x)\) est le spectre d'un corps, il est bien connu que
+\(H^1(x, (\mathbb{Z})_x) = 0\) (cela résulte du fait que \(H^q(x, F)\) (\(q &gt; 0\)) est de torsion en
+tout cas (cf. VII 2.2 et CG), et des suites exactes
+\(0 \longrightarrow \mathbb{Z} \xrightarrow{\ n\ } \mathbb{Z} \longrightarrow \mathbb{Z}/n \longrightarrow 0\)), d'où le résultat.</p>
+<p>(ii) Soit \(i : x \to X\) l'inclusion du point générique de \(X\). On voit
+immédiatement que sous les conditions de (ii) le morphisme canonique
+\((\mathbb{Z})_X \longrightarrow i_*(\mathbb{Z})_x\) est bijectif (la réciproque étant d'ailleurs vraie
+également!), et (ii) est ainsi réduit à (i).</p>
+<div class="thm thm-plain remark" id="IX.3.7">
+  <div class="thm-head"><span class="thm-name">Remarques</span> <span class="thm-num">3.7</span></div>
+  <div class="thm-body"><p>Dans 3.6 (i) et (ii) on peut remplacer \(\mathbb{Z}\) par n'importe
+  quel groupe abélien sans torsion. D'autre part, (ii) devient faux si on y
+  abandonne l'hypothèse que \(X\) est géométriquement unibranche, comme on voit
+  par exemple en prenant pour \(X\) une courbe algébrique sur un corps \(K\),
+  admettant un point double ordinaire (faire le calcul de \(H^1(X, \mathbb{Z})\) dans ce cas!)</p></div>
+</div>
+<section id="footnotes"><ol><li id="IX-fn6"><p>(∗) Dans EGA IV 21, on dit simplement "diviseurs" au lieu de "diviseurs de Cartier". </p> <a class="backref" href="#IX-fn6ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="IX-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IX-4.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#IX-3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

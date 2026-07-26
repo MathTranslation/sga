@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 4. Extensions infinitésimales de sous-groupes fermés — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé III, 4. Extensions infinitésimales de sous-groupes fermés. Enonçons d&#x27;abord un résultat valable dans une catégorie abélienne quelconque.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/III-4.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/III-4.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/III-4.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/III-4.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 4. Extensions infinitésimales de sous-groupes fermés — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé III, 4. Extensions infinitésimales de sous-groupes fermés. Enonçons d&#x27;abord un résultat valable dans une catégorie abélienne quelconque.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/III-4.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 4. Extensions infinitésimales de sous-groupes fermés — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/III-4.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé III</nav>
+<main>
+<h2 id="III.4">4. Extensions infinitésimales de sous-groupes fermés</h2>
+<p>Enonçons d'abord un résultat valable dans une catégorie abélienne quelconque.</p>
+<div class="thm thm-plain lemme" id="III.4.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.1</span></div>
+  <div class="thm-body">
+  <p>Soient
+  \[
+  0 \longrightarrow A' \xrightarrow{\ i\ } A \xrightarrow{\ p\ } A'' \longrightarrow 0
+  \]
+  une suite exacte, \(\phi : A' \to Q\) un morphisme et \(\pi : A'' \to P\) un épimorphisme de noyau C. Soit E l'ensemble (à isomorphisme près) des quadruplets \((\mathrm{B},f,g,h)\) tels que la suite
+  \[
+  0 \longrightarrow Q \xrightarrow{\ f\ } \mathrm{B} \xrightarrow{\ g\ } P \longrightarrow 0
+  \]
+  soit exacte et le diagramme ci-dessous commutatif :
+  \[
+  \xymatrix{
+  0 \ar[r] &amp; A' \ar[r]^-{i} \ar[d]_-{\phi} &amp; A \ar[r]^-{p} \ar[d]^-{h} &amp; A'' \ar[r] \ar[d]^-{\pi} &amp; 0 \\
+  0 \ar[r] &amp; Q \ar[r]_-{f} &amp; \mathrm{B} \ar[r]_-{g} &amp; P \ar[r] &amp; 0
+  }
+  \]</p>
+  <p>(i) Pour que E soit non vide, il faut et il suffit que l'image dans \(\mathrm{Ext}^1(\mathrm{C},Q)\) de l'élément A de \(\mathrm{Ext}^1(A'',A')\) soit nulle.</p>
+  <p>(ii) Sous ces conditions, E est un ensemble principal homogène sous le groupe abélien \(\mathrm{Hom}(\mathrm{C},Q)\).</p>
+  <p>Introduisons la somme amalgamée \(\mathrm{B}' = A\coprod_{A'}Q\). On a alors un diagramme commutatif où les lignes sont exactes :
+  \[
+  \xymatrix{
+  0 \ar[r] &amp; A' \ar[r]^-{i} \ar[d]_-{\phi} &amp; A \ar[r]^-{p} \ar[d] &amp; A'' \ar[r] \ar[d]^-{=} &amp; 0 \\
+  0 \ar[r] &amp; Q \ar[r]_-{j} &amp; \mathrm{B}' \ar[r] &amp; A'' \ar[r] &amp; 0
+  }
+  \]
+  et il est clair que la catégorie des solutions du problème posé est canoniquement isomorphe à la catégorie des solutions du problème correspondant pour la suite
+  \[
+  0 \longrightarrow Q \longrightarrow \mathrm{B}' \longrightarrow A'' \longrightarrow 0
+  \]
+  et les morphismes \(\mathrm{id}_Q\) et \(\pi : A'' \to P\). On est donc ramené à démontrer le lemme dans le cas où \(A' \to Q\) est un isomorphisme. En ce cas, l'ensemble E est évidemment en correspondance biunivoque avec l'ensemble des sous-objets N de A tels que \(A \to A''\) induise un isomorphisme de N avec le noyau C de \(A'' \to P\), c'est-à-dire l'ensemble des morphismes \(\mathrm{C} \to A\) relevant le morphisme canonique \(\mathrm{C}\to A''\) ; ce qui donne le résultat cherché.</p>
+  </div>
+</div>
+<p>On déduit immédiatement de (ii) :</p>
+<div class="thm thm-plain proposition" id="III.4.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.2</span></div>
+  <div class="thm-body">
+  <p>Soient \((\mathrm{X},\mathscr{O}_{\mathrm X})\) un espace annelé, \(\mathscr{J}\) un idéal de carré nul de \(\mathscr{O}_{\mathrm X}\), \(\mathscr{F}\) un \(\mathscr{O}_{\mathrm X}\)-module. Notons \(\mathscr{F}_0 = \mathscr{F}/\mathscr{J}\mathscr{F}\) et soit \(\mathscr{G}_0\) un module quotient de \(\mathscr{F}_0\). Donnons-nous un morphisme de \(\mathscr{O}_{\mathrm X}/\mathscr{J}\)-modules
+  \[
+  f : \mathscr{J}\otimes_{\mathscr{O}_{\mathrm X}/\mathscr{J}}\mathscr{G}_0 \longrightarrow \mathscr{Q}.
+  \]</p>
+  <p>Soit \(\mathscr{E}\) le faisceau sur X défini comme suit : pour chaque ouvert U de X, \(\mathscr{E}(\mathrm U)\) est l'ensemble des modules quotients \(\mathscr{G}\) de \(\mathscr{F}|_{\mathrm U}\), tels que \(\mathscr{G}/(\mathscr{J}|_{\mathrm U})\mathscr{G} = \mathscr{G}_0|_{\mathrm U}\) et qu'il existe un isomorphisme (évidemment unique)
+  \[
+  (\mathscr{J}|_{\mathrm U})\mathscr{G} \simeq \mathscr{Q}|_{\mathrm U}
+  \]
+  rendant commutatif le diagramme
+  \[
+  \xymatrix{
+  (\mathscr{J}|_{\mathrm U}) \otimes (\mathscr{G}_0|_{\mathrm U}) \ar[r]^-{f|_{\mathrm U}} \ar[d]_-{\mathrm{can.}} &amp; \mathscr{Q}|_{\mathrm U} \\
+  (\mathscr{J}|_{\mathrm U})\mathscr{G} \ar[ur]_-{\simeq} &amp;
+  }
+  \]</p>
+  <p>Alors \(\mathscr{E}\) est un faisceau formellement principal homogène sous le faisceau en groupes commutatifs
+  \[
+  \mathscr{A} = \mathscr{H}om_{\mathscr{O}_{\mathrm X}/\mathscr{J}}(\mathscr{H}_0,\mathscr{Q}),
+  \]
+  où on a posé \(\mathscr{G}_0 = \mathscr{F}_0/\mathscr{H}_0\).</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.4.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.3</span></div>
+  <div class="thm-body">
+  <p>(TDTE IV 5.1) Soient S un schéma, \(S_0\) un sous-schéma fermé défini par l'idéal \(J\) quasi-cohérent de carré nul, X un S-schéma, \(\mathscr{F}\) un \(\mathscr{O}_{\mathrm X}\)-module quasi-cohérent, \(X_0 = X\times_S S_0\), \(\mathscr{F}_0 = \mathscr{F}\otimes_{\mathscr{O}_S}\mathscr{O}_{S_0}\). Soit \(\mathscr{G}_0 = \mathscr{F}_0/\mathscr{H}_0\) un module quotient quasi-cohérent de \(\mathscr{F}_0\), plat sur \(S_0\). Pour tout ouvert U de X, soit \(\mathbf{E}(\mathrm U)\) l'ensemble des modules-quotients \(\mathscr{G}\) du \(\mathscr{O}_{\mathrm U}\)-module \(\mathscr{F}|_{\mathrm U}\), plats sur S et tels que \(\mathscr{G}\otimes_{\mathscr{O}_S}\mathscr{O}_{S_0} \simeq \mathscr{G}_0|_{\mathrm U}\), (qui sont nécessairement quasi-cohérents comme extension de deux modules quasi-cohérents, cf. EGA III, 1.4.17). Alors les \(\mathbf{E}(\mathrm U)\) forment un faisceau \(\mathbf{E}\) sur X, qui est formellement principal homogène sous le faisceau en groupes commutatifs
+  \[
+  \mathscr{A} = \mathscr{H}om_{\mathscr{O}_{X_0}}(\mathscr{H}_0, \mathscr{G}_0\otimes_{\mathscr{O}_{S_0}}J).
+  \]</p>
+  </div>
+</div>
+<p>Suivant le critère fondamental de platitude (voir par exemple SGA 1 IV, 5.1), \(\mathscr{G}\) est plat sur S si et seulement si \(\mathscr{G}_0\) est plat sur \(S_0\) et le morphisme canonique \(J\otimes_{\mathscr{O}_{S_0}}\mathscr{G}_0 \to J\mathscr{G}\) est un isomorphisme. Il n'y a donc qu'à appliquer la proposition précédente, en prenant pour \(f\) le morphisme identique de \(J\otimes_{\mathscr{O}_{S_0}}\mathscr{G}_0 = J\mathscr{O}_{\mathrm X}\otimes_{\mathscr{O}_{\mathrm X}}\mathscr{G}_0\).</p>
+<p>Prenant maintenant \(\mathscr{F} = \mathscr{O}_{\mathrm X}\) et raisonnant comme d'habitude, on en déduit :</p>
+<div class="thm thm-plain corollaire" id="III.4.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.4</span></div>
+  <div class="thm-body">
+  <p>Soient S, \(S_0\), \(J\), X, \(X_0\) comme ci-dessus. Soit \(Y_0\) un sous-schéma fermé de \(X_0\), plat sur \(S_0\). Soit E l'ensemble des sous-schémas fermés Y de X, plats sur S, tels que \(Y\times_S S_0 = Y_0\).</p>
+  <p>(i) L'ensemble E est vide ou principal homogène sous
+  \[
+  \mathrm{Hom}_{\mathscr{O}_{X_0}}(\mathscr{I}_{Y_0}, \mathscr{O}_{Y_0}\otimes_{\mathscr{O}_{S_0}}J)
+  \]
+  où \(\mathscr{I}_{Y_0}\) est l'Idéal définissant \(Y_0\) dans \(X_0\).</p>
+  <p>(ii) Pour que E soit non vide, il faut et il suffit que les deux conditions suivantes soient vérifiées :</p>
+  <p>(a) Il existe localement sur X une solution du problème.</p>
+  <p>(b) Une certaine obstruction est nulle, qui se trouve dans
+  \[
+  \mathrm{H}^1(X_0, \mathscr{H}om_{\mathscr{O}_{X_0}}(\mathscr{I}_{Y_0}, \mathscr{O}_{Y_0}\otimes_{\mathscr{O}_{S_0}}J)).
+  \]</p>
+  </div>
+</div>
+<p>Effectuons maintenant un certain nombre de transformations. Comme \(J\) est de carré nul, on peut aussi écrire
+\[
+\mathscr{A}_0 = \mathscr{H}om_{\mathscr{O}_{X_0}}(\mathscr{I}_{Y_0}, \mathscr{O}_{Y_0}\otimes_{\mathscr{O}_{S_0}}J) = \mathscr{H}om_{\mathscr{O}_{X_0}}(\mathscr{I}_{Y_0}/\mathscr{I}_{Y_0}^2, \mathscr{O}_{Y_0}\otimes_{\mathscr{O}_{S_0}}J).
+\]
+Comme \(\mathscr{I}_{Y_0}/\mathscr{I}_{Y_0}^2\) est annulé par \(\mathscr{I}_{Y_0}\), on peut le considérer comme un faisceau sur \(Y_0\), que l'on note \(\mathscr{N}_{Y_0/X_0}\), le faisceau conormal à \(Y_0\) dans \(X_0\). En posant
+\[
+\mathscr{A}' = \mathscr{H}om_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y_0/X_0}, \mathscr{O}_{Y_0}\otimes_{\mathscr{O}_{S_0}}J),
+\]
+on aura \(\mathrm{H}^i(X_0,\mathscr{A}) = \mathrm{H}^i(Y_0,\mathscr{A}')\), \(i\geqslant 0\).</p>
+<p>Introduisant maintenant deux idéaux \(I\) et \(J\), et raisonnant comme dans <a class="ref" href="#III.0.2">0.2</a>, et supprimant à la manière habituelle l'hypothèse « Y fermé », on obtient</p>
+<div class="thm thm-plain proposition" id="III.4.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.5</span></div>
+  <div class="thm-body">
+  <p>Soient S un schéma, \(S_0\) et \(S_J\) les sous-schémas fermés définis par les idéaux quasi-cohérents \(I\) et \(J\), tels que \(I\supset J\) et \(I\cdot J = 0\). Soit X un S-schéma et \(Y_J\) un sous-schéma de \(X_J\), plat sur \(S_J\). Soit \(\mathscr{A}_0\) le \(\mathscr{O}_{Y_0}\)-module défini par
+  \[
+  \mathscr{A}_0 = \mathscr{H}om_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y_J/X_J}\otimes_{\mathscr{O}_{Y_J}}\mathscr{O}_{Y_0}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0}).
+  \]</p>
+  <p>(i) Pour qu'il existe un sous-schéma Y de X, se réduisant suivant \(Y_J\), plat sur S, il faut et il suffit que les conditions suivantes soient satisfaites :</p>
+  <p>(a) Un tel Y existe localement sur X.</p>
+  <p>(b) Une certaine obstruction dans \(\mathrm{R}^1\Gamma(Y_0,\mathscr{A}_0)\) est nulle.</p>
+  <p>(ii) Sous ces conditions, l'ensemble des Y répondant aux conditions exigées est principal homogène sous le groupe commutatif \(\Gamma(Y_0,\mathscr{A}_0)\).</p>
+  </div>
+</div>
+<div class="thm thm-remark remarque" id="III.4.6">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.6</span></div>
+  <div class="thm-body"><p>Si X est plat sur S et si \(Y_J\) est localement intersection complète dans \(X_J\), alors la condition (a) est toujours satisfaite et tout Y S-plat relevant \(Y_J\) est alors localement intersection complète dans X. Si de plus \(Y_0\) est affine, la condition (b) est également satisfaite.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="III.4.7">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.7</span></div>
+  <div class="thm-body"><p>Il résulte de <a class="ref" href="#III.4.5">4.5</a> (ii) la donnée pour tout couple \((Y,Y')\) de sous-schémas fermés de X, plats sur S et se réduisant suivant \(Y_J\), d'une <em>déviation</em>
+  \[
+  d(Y,Y') \in \mathrm{H}^0(Y_0,\mathscr{A}_0) = \mathrm{Hom}_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y_J/X_J}\otimes_{\mathscr{O}_{Y_J}}\mathscr{O}_{Y_0}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0}).
+  \]</p></div>
+</div>
+<div class="thm thm-plain proposition" id="III.4.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.8</span></div>
+  <div class="thm-body">
+  <p>Soient S, \(I\), \(J\) et X comme dans <a class="ref" href="#III.4.5">4.5</a>, \(I\) étant nilpotent. Soit Y un sous-schéma de X.</p>
+  <p>(i) Soient T un S-schéma et \(f : \mathrm{T}\to X\) un S-morphisme tel que \(f_J : \mathrm{T}_J \to X_J\) se factorise par \(Y_J\). On peut alors définir une obstruction
+  \[
+  c(X,Y,f) \in \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{\mathrm T})
+  \]
+  dont la nullité est nécessaire et suffisante à l'existence d'une factorisation de \(f\) par Y.</p>
+  <p>(ii) Supposons en particulier Y plat sur S et soit \(Y'\) un sous-schéma de X, plat sur S, tel que \(Y'_J = Y_J\). Considérons le morphisme canonique
+  \[
+  u : \mathrm{Hom}_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y_J/X_J}\otimes_{\mathscr{O}_{Y_J}}\mathscr{O}_{Y_0}, J\mathscr{O}_{Y}) \xrightarrow{\ \sim\ } \mathrm{Hom}_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}, J\mathscr{O}_{Y}).
+  \]
+  Si on note \(i' : Y' \to X\) l'immersion canonique, on a
+  \[
+  c(X,Y,i') = u(d(Y,Y')),
+  \]
+  où \(d(Y,Y')\) est la déviation de <a class="ref" href="#III.4.7">4.7</a>.</p>
+  <p>(iii) Considérons le morphisme canonique (SGA 1 II, formule 4.3)
+  \[
+  \mathscr{N}_{Y/X} \xrightarrow{\ \mathrm D\ } \Omega^1_{X/S}\otimes_{\mathscr{O}_{\mathrm X}}\mathscr{O}_Y
+  \]
+  Il induit pour tout \(f_0 : \mathrm T_0 \to X_0\) se factorisant par \(Y_0\), un morphisme :
+  \[
+  v_{f_0} : \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*(\Omega^1_{X_0/S_0}), J\mathscr{O}_{\mathrm T}) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{\mathrm T}),
+  \]
+  (Le premier membre n'est autre que \(\mathrm{Hom}_{X^+}(\mathrm T,\mathrm{L}_X)\), cf. <a class="ref" href="#III.0.2">0.2</a>). Soit \(a \in \mathrm{Hom}_{X^+}(\mathrm T,\mathrm{L}_X)\) ; considérons le morphisme composé
+  \[
+  g : \mathrm T \xrightarrow{\ a\times f\ } \mathrm{L}_X\underset{X^+}{\times}X \longrightarrow X,
+  \]
+  où \(f : \mathrm T \to X\) est un morphisme de l'espèce étudiée en (i). Alors
+  \[
+  c(X,Y,g) - c(X,Y,f) = v_{f_0}(a).
+  \]</p>
+  </div>
+</div>
+<p>Nous allons démontrer la partie (i) de la proposition, laissant au lecteur le soin de (ne pas) vérifier les assertions (ii) et (iii) ; cette vérification se fait par réduction au cas affine, puis par comparaison des définitions explicites.</p>
+<p>Démontrons donc (i). Comme T, \(\mathrm T_J\) et \(\mathrm T_0\) d'une part, X, \(X_J\) et \(X_0\) d'autre part, ont même espace topologique sous-jacent, les applications continues sous-jacentes à \(f\), \(f_J\) et \(f_0\) sont les mêmes. Notons \(f(\mathscr{O}_{\mathrm T}) = f_0(\mathscr{O}_{\mathrm T})\) l'image directe (ensembliste) du faisceau d'anneaux \(\mathscr{O}_{\mathrm T}\) par l'application continue précédente. Le morphisme \(f : \mathrm T \to X\) définit un morphisme de faisceaux d'anneaux \(\mathscr{O}_{\mathrm X}\to f(\mathscr{O}_{\mathrm T})\).</p>
+<p>Comme d'habitude, on peut se restreindre au cas où Y est fermé, donc défini par un faisceau d'idéaux \(\mathscr{I}_Y\). Pour que \(f\) se factorise par Y, il faut et il suffit que l'application composée \(\mathscr{I}_Y \to \mathscr{O}_{\mathrm X} \to f(\mathscr{O}_{\mathrm T})\) soit nulle. Comme \(f_J\) se factorise par \(Y_J\), l'application composée \(\mathscr{I}_{Y_J} \to \mathscr{O}_{X_J} \to f(\mathscr{O}_{T_J})\) est nulle. Considérons le diagramme commutatif où la première ligne est exacte
+\[
+\xymatrix{
+0 \ar[r] &amp; f(J\mathscr{O}_{\mathrm T}) \ar[r] &amp; f(\mathscr{O}_{\mathrm T}) \ar[r] &amp; f(\mathscr{O}_{T_J}) \\
+&amp; \mathscr{O}_{\mathrm X} \ar[u] \ar[r] &amp; \mathscr{O}_{X_J} \ar[u] \\
+&amp; \mathscr{I}_Y \ar[u] \ar[ur]^-{h} \ar[r] &amp; \mathscr{I}_{Y_J} \ar[u]
+}
+\]
+il se complète par un morphisme
+\[
+h : \mathscr{I}_Y \longrightarrow f(J\mathscr{O}_{\mathrm T}).
+\]
+Mais, comme \(J^2=0\) et \(IJ=0\), on a une factorisation
+\[
+\xymatrix{
+\mathscr{I}_Y \ar[rr]^-{h} \ar[dr]_-{\mathrm{surj.}} &amp; &amp; f(J\mathscr{O}_{\mathrm T}) = f^0(J\mathscr{O}_{\mathrm T}) \\
+&amp; \mathscr{I}_Y/\mathscr{I}_Y^2\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0} \ar[ur]_-{h'} &amp;
+}
+\]
+Par définition de l'image directe, \(h'\) définit un morphisme
+\[
+f_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}) \longrightarrow J\mathscr{O}_{\mathrm T}
+\]
+qui est l'obstruction \(c(X,Y,f)\) cherchée.</p>
+<div class="thm thm-remark remarque" id="III.4.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.9</span></div>
+  <div class="thm-body"><p>Cette obstruction se calcule localement sur T. Si on suppose T affine, soit \(\mathrm T = \mathrm{Spec}\,\mathrm C\), et de même \(X = \mathrm{Spec}\,\mathrm B\), \(Y = \mathrm{Spec}\,\mathrm B/\mathrm I_Y\), \(S = \mathrm{Spec}\,A\), \(S_J = \mathrm{Spec}\,A/J\), \(S_0 = \mathrm{Spec}\,A/I\), elle se calcule par le diagramme commutatif suivant :
+  \[
+  \xymatrix{
+  \mathrm I_Y \ar[r] \ar[d] &amp; \mathrm B \ar[r]^-{f} &amp; \mathrm C \ar[d]^-{c} \\
+  \mathrm I_Y/\mathrm I_Y^2 \ar[r] &amp; \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \ar[r]_-{c} &amp; J\mathrm C
+  }
+  \]
+  L'obstruction \(c\) est donc définie comme l'unique morphisme de \(\mathrm C_0\)-modules
+  \[
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \longrightarrow J\mathrm C
+  \]
+  tel que, avec les notations évidentes, on ait \(c(\overline x\otimes 1) = f(x)\), pour tout \(x\in \mathrm I_Y\).</p></div>
+</div>
+<div class="thm thm-remark remarque" id="III.4.10">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.10</span></div>
+  <div class="thm-body"><p>Si \(Y_0\) est localement intersection complète dans \(X_0\) (ce qui implique que Y l'est dans X), on a \(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0} = \mathscr{N}_{Y_0/X_0}\). Plus précisément, on a de toutes façons un morphisme surjectif de \(\mathscr{O}_{Y_0}\)-Modules
+  \[
+  \mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0} \xrightarrow{\ \mathrm{surj.}\ } \mathscr{N}_{Y_0/X_0}
+  \]
+  qui est également injectif si Y est localement intersection complète dans X (comme il résulte aussitôt du fait que Y et \(\mathscr{N}_{Y/X}\) sont plats sur S). Dans le cas « affine » de la remarque précédente, ceci se traduit par un morphisme
+  \[
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm B_0 \xrightarrow{\ \mathrm{surj.}\ } \mathrm I_{Y_0}/\mathrm I_{Y_0}^2,
+  \]
+  donc un morphisme
+  \[
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \xrightarrow{\ \mathrm{surj.}\ } \mathrm I_{Y_0}/\mathrm I_{Y_0}^2\otimes_{\mathrm B_0}\mathrm C_0
+  \]
+  qui est bijectif si Y est localement intersection complète dans X.</p></div>
+</div>
+<h3 id="III.4.11">4.11.</h3>
+<p>Nous nous proposons maintenant d'étudier la situation suivante : on a comme en <a class="ref" href="#III.4.8">4.8</a> S, \(S_J\) et \(S_0\), on a deux S-schémas X et \(X'\), un sous-schéma Y (resp. \(Y'\)) de X (resp. \(X'\)), un S-schéma T, des morphismes \(f : \mathrm T \to X'\) et \(g : X' \to X\).
+\[
+\xymatrix{
+&amp; Y' \ar@{^{(}-&gt;}[d]^-{i'} &amp; &amp; Y \ar@{^{(}-&gt;}[d]^-{i} \\
+\mathrm T \ar[r]_-{f} &amp; X' \ar[rr]_-{g} &amp; &amp; X
+}
+\]
+On suppose que par réduction modulo \(J\), ce diagramme se complète en un diagramme commutatif
+\[
+\xymatrix{
+&amp; Y'_J \ar@{--&gt;}[rr] \ar@{^{(}-&gt;}[d]^-{i'_J} &amp; &amp; Y_J \ar@{^{(}-&gt;}[d]^-{i_J} \\
+\mathrm T_J \ar[r]_-{f_J} &amp; X'_J \ar[rr]_-{g_J} &amp; &amp; X_J
+}
+\]
+On a donc par 4.8 des obstructions :
+\[
+c(X,Y,g\circ i) \in \mathrm{Hom}_{\mathscr{O}_{Y_0'}}(i_0'^*g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{Y'}),
+\]
+\[
+c(X',Y',f) \in \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*(\mathscr{N}_{Y'/X'}\otimes_{\mathscr{O}_{Y'}}\mathscr{O}_{Y_0'}), J\mathscr{O}_{\mathrm T}),
+\]
+\[
+c(X,Y,g\circ f) \in \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{\mathrm T}),
+\]
+dont on cherche à calculer les relations.</p>
+<div class="thm thm-plain lemme" id="III.4.12">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.12</span></div>
+  <div class="thm-body">
+  <p>(i) Supposons \(Y'\) plat sur \(S'\). On a alors un morphisme naturel
+  \[
+  b_{f_0} : \mathrm{Hom}_{\mathscr{O}_{Y_0'}}(i_0'^*g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{Y'}) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{\mathrm T}).
+  \]</p>
+  <p>(ii) Supposons de plus \(Y_0'\) localement intersection complète dans \(X_0'\). On a alors un morphisme naturel
+  \[
+  a_{g_0} : \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*(\mathscr{N}_{Y'/X'}\otimes_{\mathscr{O}_{Y'}}\mathscr{O}_{Y_0'}), J\mathscr{O}_{\mathrm T}) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{T_0}}(f_0^*g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}), J\mathscr{O}_{\mathrm T}).
+  \]</p>
+  <p>Pour construire \(b_{f_0}\), il suffit d'exhiber un \(\mathscr{O}_{T_0}\)-morphisme
+  \[
+  f_0^*(J\mathscr{O}_{Y'}) \longrightarrow J\mathscr{O}_{\mathrm T}\, ;
+  \]
+  on a de toute façon un diagramme
+  \[
+  \xymatrix{
+  f_0^*(J\mathscr{O}_{Y'}) \ar@{--&gt;}[r] &amp; J\mathscr{O}_{\mathrm T} \\
+  f^*(J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0'}) \ar[u] \ar[r]_-{\sim} &amp; J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{T_0} \ar[u]
+  }
+  \]
+  Si \(Y'\) est plat sur \(S'\), la première flèche verticale est un isomorphisme, et on complète le carré immédiatement.</p>
+  <p>De la même manière, on construira \(a_{g_0}\) en exhibant un \(\mathscr{O}_{Y_0'}\)-morphisme
+  \[
+  g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}) \longrightarrow \mathscr{N}_{Y'/X'}\otimes_{\mathscr{O}_{Y'}}\mathscr{O}_{Y_0'}\, ;
+  \]
+  or on a de toutes façons un diagramme
+  \[
+  \xymatrix{
+  g_0^*(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0}) \ar@{--&gt;}[r] \ar[d] &amp; \mathscr{N}_{Y'/X'}\otimes_{\mathscr{O}_{Y'}}\mathscr{O}_{Y_0'} \\
+  g_0^*(\mathscr{N}_{Y_0/X_0}) \ar[r] &amp; \mathscr{N}_{Y_0'/X_0'} \ar[u]
+  }
+  \]
+  si \(Y_0'\) est localement intersection complète dans \(X_0'\), la deuxième flèche verticale est un isomorphisme et on complète le diagramme.</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.4.13">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.13</span></div>
+  <div class="thm-body">
+  <p>Supposons \(Y'\) plat sur S et \(Y_0'\) localement intersection complète dans \(X_0'\). On a alors la formule :
+  \[
+  c(X,Y,g\circ f) = a_{g_0}(c(X',Y',f)) + b_{f_0}(c(X,Y,g\circ i')).
+  \]</p>
+  <p>Comme la définition des différentes obstructions et des morphismes \(a_{g_0}\) et \(b_{f_0}\) est locale, on voit facilement qu'il suffit de vérifier la formule donnée lorsque les différents schémas en cause sont affines. Notons donc \(S = \mathrm{Spec}\,\Lambda\), \(S_J = \mathrm{Spec}\,\Lambda/J\), \(S_0 = \mathrm{Spec}\,\Lambda/I\), \(\mathrm T = \mathrm{Spec}\,\mathrm C\), \(X = \mathrm{Spec}\,A\), \(Y = \mathrm{Spec}\,A/\mathrm I_Y = \mathrm{Spec}\,\mathrm B\), \(X' = \mathrm{Spec}\,A'\), \(Y' = \mathrm{Spec}\,A'/\mathrm I_{Y'} = \mathrm{Spec}\,\mathrm B'\).</p>
+  <p>On a donc un diagramme d'anneaux et d'idéaux
+  \[
+  \xymatrix{
+  &amp; \mathrm B' \ar[d]^-{\pi'} &amp; \mathrm B \ar[d]^-{\pi} \\
+  \mathrm C &amp; A' \ar[l]^-{f} &amp; A \ar[l]_-{g} \\
+  &amp; \mathrm I_{Y'} \ar[u] &amp; \mathrm I_Y \ar[u]
+  }
+  \]</p>
+  <p>Étudions les différents termes de la formule à démontrer. D'abord \(c = c(X,Y,g\circ f)\). On a vu que c'est l'unique \(\mathrm C_0\)-morphisme \(\mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \to J\mathrm C\) tel que \(c(\overline x\otimes 1) = f(g(x))\), pour tout \(x\in \mathrm I_Y\). Soit donc \(x\in \mathrm I_Y\) ; posons \(x' = g(x) \in \mathrm I_{Y'} + JA'\). Écrivons \(x' = y' + \sum \lambda_i a_i'\), \(y'\in \mathrm I_{Y'}\), \(\lambda_i\in J\), \(a_i'\in A'\). On a donc
+  \[
+  c(X,Y,g\circ f)(\overline x\otimes 1) = f(x') = f(y') + \sum \lambda_i f(a_i').
+  \]</p>
+  <p>Considérons maintenant \(a_{g_0}(c(X',Y',f))\). D'après les définitions posées, il est défini par le diagramme
+  \[
+  \xymatrix{
+  \mathrm I_{Y'} \ar@{^{(}-&gt;}[r] \ar[d] &amp; A' \ar[r]^-{f} &amp; \mathrm C \\
+  \mathrm I_{Y'}/\mathrm I_{Y'}^2\otimes_{B'}\mathrm C_0 \ar[r]^-{\sim} &amp; \mathrm I_{Y_0'}/\mathrm I_{Y_0'}^2\otimes_{B_0'}\mathrm C_0 \ar[d]^-{g_0} \ar[u] &amp; \\
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \ar[r] \ar[uu] \ar[d]_-{a_{g_0}(c(X',Y',f))} &amp; \mathrm I_{Y_0}/\mathrm I_{Y_0}^2\otimes_{B_0}\mathrm C_0 \ar[r] &amp; J\mathrm C \ar[uu] \\
+  J\mathrm C &amp; &amp;
+  }
+  \]
+  On a donc \(a_{g_0}(c(X',Y',f))(\overline x\otimes 1) = f(u)\), où \(u\) est un élément de \(\mathrm I_{Y'}\) relevant \(g_0(x_0) = (g(x))_0 = y_0'\). On prend donc \(u = y'\) et on trouve
+  \[
+  a_{g_0}(c(X',Y',f))(\overline x\otimes 1) = f(y').
+  \]</p>
+  <p>Considérons enfin \(b_{f_0}(c(X,Y,g\circ i'))\). Il est défini par le diagramme
+  \[
+  \xymatrix{
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}B_0' \ar[r]^-{\overline g} \ar[d] &amp; J\mathrm B' \ar[d] \\
+  \mathrm I_Y/\mathrm I_Y^2\otimes_{\mathrm B}\mathrm C_0 \ar[r] \ar[dr]_-{b_{f_0}(c(X,Y,g\circ i'))} &amp; J\mathrm B'\otimes_{B_0'}\mathrm C_0 \ar[d] &amp; J\otimes_{\Lambda_0}\mathrm C_0 \ar[l]_-{\sim} \\
+  &amp; J\mathrm C &amp;
+  }
+  \]
+  On a donc aussitôt
+  \[
+  b_{f_0}(c(X,Y,g\circ i'))(\overline x\otimes 1) = f(\overline g(x)) = \sum \lambda_i f(a_i').
+  \]</p>
+  <p>La comparaison des trois résultats explicites donne la formule cherchée.</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.14">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.14</span></div>
+  <div class="thm-body">
+  <p>Soit Y et \(Y'\) deux sous-schémas plats de X se réduisant suivant \(Y_J\), supposons \(Y_0\) localement intersection complète dans \(X_0\). Si \(\mathrm T \xrightarrow{\ f\ } X\) est un S-morphisme tel que \(f_J\) se factorise par \(Y_J \to X_J\), on a la formule
+  \[
+  c(X,Y',f) - c(X,Y,f) = f^*(d(Y',Y))
+  \]
+  où \(f^*\) est le morphisme naturel
+  \[
+  \mathrm{Hom}_{\mathscr{O}_{Y_0}}(\mathscr{N}_{Y_0/X_0}, J\mathscr{O}_{Y}) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{T_0}}(\mathscr{N}_{Y_0/X_0}, J\mathscr{O}_{\mathrm T}).
+  \]</p>
+  <p>En effet, il suffit d'appliquer la formule précédente au diagramme
+  \[
+  \xymatrix{
+  &amp; Y' \ar@{^{(}-&gt;}[d]^-{i'} &amp; &amp; Y \ar@{^{(}-&gt;}[d]^-{i} \\
+  \mathrm T \ar[r]_-{f} &amp; X \ar[rr]_-{\mathrm{id}} &amp; &amp; X
+  }
+  \]
+  et d'utiliser la relation \(c(X,Y,i') = d(Y,Y')\) (cf. 4.8 (ii)).</p>
+  </div>
+</div>
+<div class="thm thm-remark remarque" id="III.4.14.nota">
+  <div class="thm-head"><span class="thm-name">Nota</span></div>
+  <div class="thm-body"><p>En faisant dans la formule précédente \(f = i'\), on retrouve la relation donnée dans 4.8 (ii).</p></div>
+</div>
+<h3 id="III.4.15">4.15.</h3>
+<p>Nous allons maintenant considérer le cas où X est un S-groupe <em>lisse</em> sur S. Notons d'abord que tout sous-S-groupe Y <em>plat</em> sur S est <em>localement intersection complète</em> dans X. Esquissons la démonstration de ce fait. En vertu de résultats généraux (cf. en particulier SGA 1 IV 5.7), comme X et Y sont plats, on est ramené à vérifier l'assertion sur les fibres géométriques de S, donc lorsque S est le spectre d'un corps algébriquement clos. On remarque ensuite que l'on a affaire à des groupes, donc qu'il suffit de vérifier l'assertion à l'origine. Enfin, pour vérifier que Y est à l'origine intersection complète dans X, on peut se contenter de le faire pour les groupes formels \(\widehat X\) et \(\widehat Y\) correspondants à X et Y. Comme X est lisse, l'hyperalgèbre de \(\widehat X\) est une algèbre de polynômes et on conclut à l'aide du théorème de structure de DIEUDONNÉ qui montre que l'hyperalgèbre de \(\widehat Y\) s'obtient en « tronquant » celle de X, donc est intersection complète dans celle-ci (cf. Exp. VII). Bien entendu, lorsque Y est également lisse sur S, il suffit d'invoquer simplement SGA 1 II 4.15.</p>
+<p>Donnons-nous maintenant un sous-\(S_J\)-groupe \(Y_J\) de \(X_J\), plat et localement de présentation finie sur \(S_J\). Nous savons d'abord que \(Y_J\) est localement intersection complète dans X, donc (4.6) tout S-schéma Y relevant \(Y_J\) est localement intersection complète dans X et qu'un tel Y existe si en plus \(Y_0\) est affine.</p>
+<h3 id="III.4.16">4.16.</h3>
+<p>De plus, on a \(\mathscr{N}_{Y/X}\otimes_{\mathscr{O}_Y}\mathscr{O}_{Y_0} = \mathscr{N}_{Y_J/X_J}\otimes_{\mathscr{O}_{Y_J}}\mathscr{O}_{Y_0} = \mathscr{N}_{Y_0/X_0}\). Comme \(Y_0\) et \(X_0\) sont des \(S_0\)-groupes, on voit aisément que si l'on note \(\mathfrak{n}_{Y_0/X_0}\) l'image réciproque de \(\mathscr{N}_{Y_0/X_0}\) par la section unité de \(Y_0\) (c'est un \(\mathscr{O}_{S_0}\)-Module quasi-cohérent), on a aussi
+\[
+\mathscr{N}_{Y_0/X_0} = \mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0}.
+\]</p>
+<p>Les déviations et obstructions de 4.7 et 4.8 sont donc des éléments respectivement des groupes
+\[
+\mathrm{Hom}_{\mathscr{O}_{Y_0}}(\mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0})
+\]
+et
+\[
+\mathrm{Hom}_{\mathscr{O}_{T_0}}(\mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{T_0}, J\mathscr{O}_{\mathrm T}).
+\]
+Considérons le foncteur en groupes commutatifs N au-dessus de \(S_0\) défini par
+\[
+\mathrm{Hom}_{S_0}(\mathrm Z,\mathrm N) = \mathrm{Hom}_{\mathscr{O}_{\mathrm Z}}(\mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm Z}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm Z}), \qquad \mathrm Z\in \mathrm{Ob}\,(\mathbf{Sch})_{/S_0}.
+\]
+On sait que l'ensemble des sous-S-schémas de X, plats sur S, relevant \(Y_J\), est vide ou principal homogène sous \(\mathrm{Hom}_{S_0}(Y_0,\mathrm N) = \mathrm C^1(Y_0,\mathrm N)\).</p>
+<div class="thm thm-plain lemme" id="III.4.17">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.17</span></div>
+  <div class="thm-body">
+  <p>Sous les hypothèses précédentes, considérons pour chaque Y relevant \(Y_J\) l'obstruction
+  \[
+  \mathrm{D}Y \in \mathrm{Hom}_{S_0}(Y_0\times_{S_0}Y_0, \mathrm N) = \mathrm C^2(Y_0,\mathrm N)
+  \]
+  définie par \(\mathrm D Y = c(X,Y,\pi\circ(i,i))\) :
+  \[
+  \xymatrix{
+  Y\underset{S}{\times}Y \ar[d]_-{(i,i)} &amp; &amp; Y \ar@{^{(}-&gt;}[d]^-{i} \\
+  X\underset{S}{\times}X \ar[rr]_-{\pi} &amp; &amp; X
+  }
+  \]</p>
+  <p>(i) Pour que Y soit un sous-S-groupe de X, il faut et il suffit que \(\mathrm D Y = 0\).</p>
+  <p>(ii) Si on fait opérer \(Y_0\) sur N par fonctorialité à partir des automorphismes intérieurs de \(Y_0\), alors \(\mathrm D Y \in \mathrm Z^2(Y_0,\mathrm N)\).</p>
+  <p>(iii) Si Y et \(Y'\) sont deux sous-schémas de X, plats sur S, relevant \(Y_J\) (de sorte qu'est définie la déviation \(d(Y,Y')\in \mathrm C^1(Y_0,\mathrm N)\)), on a \(\mathrm D Y - \mathrm D Y' = \partial d(Y,Y')\).</p>
+  <p>Démontrons successivement ces diverses assertions.</p>
+  </div>
+</div>
+<h3 id="III.4.18">4.18.</h3>
+<p>Démonstration de 4.17 (i). Si \(\mathrm D Y = 0\), alors il existe un diagramme commutatif
+\[
+\xymatrix{
+Y\underset{S}{\times}Y \ar[r] \ar[d] &amp; Y \ar[d] \\
+X\underset{S}{\times}X \ar[r] &amp; X
+}
+\]
+donc Y est stable par la loi de groupe de X. Pour que ce soit un sous-groupe de X, il faut et il suffit que ce soit un groupe pour la loi induite ; or celle-ci est associative, se réduit modulo \(J\) suivant la loi induite sur \(X_J\) qui est une loi de groupe. Comme Y est plat, on conclut par <a class="ref" href="#III.3.3">3.3</a>.</p>
+<h3 id="III.4.19">4.19.</h3>
+<p>Démonstration de 4.17 (ii). Celle-ci se fait en comparant les deux valeurs de \(u = c(X,Y,\pi_3\circ(i,i,i))\) calculées dans les deux diagrammes suivants \(\mathrm D_j\), \(j=1,2\) :
+\[
+(\mathrm D_j)\qquad
+\xymatrix{
+Y\times_S Y\times_S Y \ar[d]_-{(i,i,i)} &amp; Y\times_S Y \ar[d]^-{(i,i)} &amp; Y \ar[d]^-{i} \\
+X\times_S X\times_S X \ar[r]_-{f_j} &amp; X\times_S X \ar[r]_-{\pi} &amp; X
+}
+\]
+où \(f_1=(1,\pi)\), \(f_2=(\pi,1)\), \(\pi\circ f_j = \pi_3 : X\times X\times X \to X\).</p>
+<p>On applique chaque fois 4.13. On a donc
+\[
+u = a_{1,\pi_0}((0,\mathrm D Y)) + b_{f_{1_0}}(\mathrm D Y) = a_{2,\pi_0}((\mathrm D Y,0)) + b_{f_{2_0}}(\mathrm D Y).
+\]
+La première chose que l'on remarque, c'est que \(b_{f_{j_0}}\) n'est autre que \(\mathrm{Hom}_{S_0}(f_{j_0},\mathrm N)\), c'est-à-dire le morphisme déduit de \(f_{j_0}\) par fonctorialité. L'identité ci-dessus devient donc, en notant \(a_{j,\pi_0}=a_j\) :
+\[
+a_j : \mathrm{Hom}_{\mathscr{O}_{Y_0^3}}(f_{j_0}^*(\mathscr{N}_{Y_0\times Y_0/X_0\times X_0}), J\otimes\mathscr{O}_{Y_0^3}) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{Y_0^3}}(\pi_3^*(\mathscr{N}_{Y_0/X_0}), J\otimes\mathscr{O}_{Y_0^3}),
+\]
+\[
+-a_1((0,\mathrm D Y)) + \mathrm{Hom}((\pi,1),\mathrm N)(\mathrm D Y) - \mathrm{Hom}((1,\pi),\mathrm N)(\mathrm D Y) + a_2((\mathrm D Y,0)) = 0.
+\]
+On reconnaît les deux termes du milieu : ce sont les parties « \(\mathrm D Y(xy,z)\) » et « \(\mathrm D Y(x,yz)\) » de la formule du 2-cobord. Il ne reste plus donc qu'à identifier les deux autres termes.</p>
+<p>Il nous faut d'abord calculer l'application \(a_j\). Or elle provient, par image réciproque par \(f_{j_0}\), du morphisme de \(\mathscr{O}_{Y_0^2}\)-modules
+\[
+\mathrm P : \mathfrak{n}_{Y_0/X_0}\otimes\mathscr{O}_{Y_0^2} \longrightarrow (\mathfrak{n}_{Y_0/X_0}\oplus\mathfrak{n}_{Y_0/X_0})\otimes\mathscr{O}_{Y_0^2}
+\]
+induit par le produit dans \(Y_0\). Or ce morphisme se décrit de la manière suivante : considérons le fibré vectoriel \(\mathbf V(\mathfrak{n}_{Y_0/X_0}) = \mathrm V\). P donne par dualité un morphisme
+\[
+\mathbf V(\mathrm P) : \mathrm V\underset{S_0}{\times}\mathrm V\underset{S_0}{\times}Y_0\underset{S_0}{\times}Y_0 \longrightarrow \mathrm V\underset{S_0}{\times}Y_0\underset{S_0}{\times}Y_0
+\]
+qui s'exprime ensemblistement par
+\[
+\mathbf V(\mathrm P)(u,v,a,b) = (u+\mathrm{Ad}(a)v,\,a,\,b).
+\]</p>
+<p>Ceci se démontre exactement comme le fait correspondant sur les Algèbres de Lie, c'est-à-dire sur le Module \(\omega^1_{Y_0/S_0}\). On remarque d'abord que V est muni par fonctorialité en \(Y_0\) d'une structure de groupe dans la catégorie des fibrés vectoriels sur \(S_0\) ; en vertu du lemme déjà utilisé pour les Algèbres de Lie (exposé II, 3.10), cette structure coïncide avec la structure de groupe sous-jacente à sa structure de \(\mathscr{O}_S\)-module. On voit ensuite que \(\mathbf V(\mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{Y_0}) = \mathbf V(\mathscr{N}_{Y_0/X_0})\) est lui aussi muni d'une structure de \(S_0\)-groupe qui n'est autre que le produit semi-direct de celle de V par celle de \(Y_0\). Il ne reste plus qu'à identifier les opérations de \(Y_0\) sur V pour établir la formule cherchée.</p>
+<p>Calculons maintenant les deux termes restants. Considérons d'abord \(a_1((0,\mathrm D Y))\). On le calcule par le diagramme
+\[
+\xymatrix{
+\mathfrak{n}\otimes\mathscr{O}_{Y_0^2} \ar[r]^-{\mathrm P} \ar[d]_-{f_{1_0}^*} &amp; (\mathfrak{n}+\mathfrak{n})\otimes\mathscr{O}_{Y_0^2} \ar[d]^-{f_{1_0}^*} \\
+\mathfrak{n}\otimes\mathscr{O}_{Y_0^3} \ar[dr]_-{a_1((0,\mathrm D Y))} &amp; (\mathfrak{n}+\mathfrak{n})\otimes\mathscr{O}_{Y_0^3} \ar[d]^-{(0,\mathrm D Y)} \\
+&amp; J\otimes\mathscr{O}_{Y_0^3}
+}
+\]</p>
+<p>Considérant maintenant les fibrés vectoriels définis par ces différents modules comme autant de schémas sur \(S_0\) et prenant les points à valeurs dans n'importe quoi, on a, en notant \((u,x,y,z)\) un point de \(\mathbf V(J)\times Y_0^3\) : pour le point \((u,x,y,z)\), l'image par \(\mathbf V(\mathrm P)\) sur la composante \((0+\mathrm D Y_{y,z}(u),x,y,z)\) donne \((0+\mathrm D Y_{y,z}(u),x,yz)\) d'une part, et par l'action adjointe \((\mathrm{Ad}(x)\,\mathrm D Y_{y,z}(u),x,yz)\) d'autre part, ces deux expressions coïncidant par construction du morphisme \(a_1\).</p>
+<p>On a donc obtenu \(a_1((0,\mathrm D Y))(x,y,z) = \mathrm{Ad}(x)\,\mathrm D Y(y,z)\), ce qui est bien le premier terme du cobord. On aurait de même \(a_2((\mathrm D Y,0))(x,y,z) = \mathrm D Y(x,y)\), d'où
+\[
+0 = -\mathrm{Ad}(x)\,\mathrm D Y(y,z) + \mathrm D Y(xy,z) - \mathrm D Y(x,yz) + \mathrm D Y(x,y) = \partial\mathrm D Y(x,y,z).
+\]</p>
+<h3 id="III.4.20">4.20.</h3>
+<p>Démonstration de 4.17 (iii). On considère le diagramme
+\[
+\xymatrix{
+Y'\times Y' \ar[d] &amp; Y\times Y \ar[d] &amp; Y \ar[d] &amp; Y' \ar[d] \\
+X\times X \ar[r] &amp; X\times X \ar[r] &amp; X \ar[r] &amp; X
+}
+\]
+qui permet de calculer \(\mathrm D Y'\) à l'aide de \(\mathrm D Y\) et de \(d(Y,Y')\). Le calcul se fait exactement comme précédemment ; nous en laissons les détails au lecteur. On trouve
+\[
+\mathrm D Y'(x,y) = d(Y',Y)(xy) + \mathrm D Y(x,y) - d(Y',Y)(x) - \mathrm{Ad}(x)\,d(Y',Y)(y)
+\]
+c'est-à-dire
+\[
+\mathrm D Y'(x,y) - \mathrm D Y(x,y) = -\mathrm{Ad}(x)\,d(Y',Y)(y) + d(Y',Y)(xy) - d(Y',Y)(x) = \partial d(Y',Y)(x,y).
+\]</p>
+<div class="thm thm-plain theoreme" id="III.4.21">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">4.21</span></div>
+  <div class="thm-body">
+  <p>Soient S un schéma, \(I\) et \(J\) deux idéaux nilpotents sur S tels que \(I\supset J\), \(I\cdot J=0\). Soient X un S-groupe lisse sur S et \(Y_J\) un sous-\(S_J\)-groupe de \(X_J\), plat et localement de présentation finie sur \(S_J\). Considérons le \(S_0\)-foncteur en groupes commutatifs \(\mathrm N_0\) défini par
+  \[
+  \mathrm{Hom}_{S_0}(\mathrm T,\mathrm N_0) = \mathrm{Hom}_{\mathscr{O}_{\mathrm T}}(\mathfrak{n}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm T}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm T}), \qquad \mathrm T\in \mathrm{Ob}\,(\mathbf{Sch})_{/S_0},
+  \]
+  sur lequel \(Y_0\) opère par l'intermédiaire des automorphismes intérieurs de \(X_0\).</p>
+  <p>(i) Pour qu'il existe un sous-S-groupe de X, plat sur S, qui se réduise suivant \(Y_J\), il faut et il suffit que les deux conditions suivantes soient vérifiées :</p>
+  <p>\((\mathrm i_1)\) Il existe un sous-schéma Y de X, plat sur S, relevant \(Y_J\) (condition automatiquement vérifiée si \(Y_0\) est affine, cf. 4.6).</p>
+  <p>\((\mathrm i_2)\) Une certaine obstruction canonique, élément de \(\mathrm H^2(Y_0,\mathrm N_0)\), est nulle.</p>
+  <p>(ii) Si les conditions de (i) sont satisfaites, l'ensemble des sous-S-groupes Y de X, plats sur S et se réduisant suivant \(Y_J\) est un ensemble principal homogène sous le groupe \(\mathrm Z^1(Y_0,\mathrm N_0)\).</p>
+  <p>En effet, la condition \((\mathrm i_1)\) est nécessaire. Supposons-la vérifiée et soit Y plat relevant \(Y_J\). Il nous faut chercher un \(Y'\) relevant aussi \(Y_J\) tel que \(\partial\mathrm D Y' = 0\) (4.17 (i)). Mais cela revient à chercher un \(d(Y,Y')\in \mathrm C^1(Y_0,\mathrm N_0)\) tel que \(\mathrm D Y = \partial d(Y,Y')\) (4.17 (iii)).</p>
+  <p>Soit \(c\in \mathrm H^2(Y_0,\mathrm N_0)\) la classe image de \(\mathrm D Y\) qui est un cocycle par 4.17 (ii). Elle ne dépend pas du choix de Y d'après 4.17 (iii), et sa nullité est nécessaire et suffisante à l'existence d'un \(d(Y,Y')\) vérifiant l'équation précédente. Ceci démontre (i). Si on a maintenant choisi Y tel que \(\mathrm D Y = 0\), l'équation à résoudre s'écrit \(\partial d(Y,Y') = 0\), ce qui démontre (ii).</p>
+  </div>
+</div>
+<div class="thm thm-remark remarque" id="III.4.22">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">4.22</span></div>
+  <div class="thm-body"><p>Notons que \(\mathfrak{n}_{Y_0/X_0}\) est de présentation finie sur \(S_0\). Donc le foncteur \(\mathrm N_0\) s'écrit sur la catégorie des schémas S-plats
+  \[
+  \mathrm N_0 = \mathbf W(\mathscr{H}om_{\mathscr{O}_{S_0}}(\mathfrak{n}_{Y_0/X_0}, J)).
+  \]
+  Il en résulte des isomorphismes :
+  \[
+  \mathrm H^2(Y_0,\mathrm N_0) \simeq \mathrm H^2(Y_0, \mathscr{H}om_{\mathscr{O}_{S_0}}(\mathfrak{n}_{Y_0/X_0}, J)),
+  \]
+  \[
+  \mathrm Z^1(Y_0,\mathrm N_0) \simeq \mathrm Z^1(Y_0, \mathscr{H}om_{\mathscr{O}_{S_0}}(\mathfrak{n}_{Y_0/X_0}, J)).
+  \]</p></div>
+</div>
+<h3 id="III.4.23">4.23.</h3>
+<p>Toujours sous les hypothèses de 4.21, nous allons maintenant étudier comment l'ensemble des Y relevant \(Y_J\), se comporte vis-à-vis de la conjugaison par des sections de X. Si \(x\) est une section de X sur S induisant la section unité de \(X_J\), l'automorphisme intérieur \(\mathrm{Int}(x)\) défini par \(x\) transforme sous-groupes plats de X relevant \(Y_J\) en sous-groupes plats de X relevant \(Y_J\). Or, sous les conditions de 4.21 (ii), l'ensemble de ces sous-groupes est principal homogène sous \(\mathrm Z^1(Y_0,\mathrm N_0)\) ; nous allons voir qu'il existe alors un sous-groupe de \(\mathrm Z^1(Y_0,\mathrm N_0)\) tels que deux sous-groupes de X, plats sur S, et relevant \(Y_J\) soient conjugués (par des \(x\in X(S)\) induisant l'unité de \(X(S_J)\)) si et seulement si leur « différence » dans \(\mathrm Z^1(Y_0,\mathrm N_0)\) est un élément de ce sous-groupe. Dans les meilleurs cas, nous montrerons que ce dernier n'est autre que \(\mathrm B^1(Y_0,\mathrm N_0)\), donc que l'ensemble des sous-groupes de X, plats sur S, relevant \(Y_J\), modulo conjugaison par les \(x\in X(S)\) induisant l'unité de \(X(S_J)\), est vide ou principal homogène sous \(\mathrm H^1(Y_0,\mathrm N_0)\) (proposition 4.36).</p>
+<h3 id="III.4.24">4.24.</h3>
+<p>Soit Y un sous-groupe plat de X, se réduisant suivant \(Y_J\). Rappelons que nous avons introduit en 0.5 le foncteur \(\mathrm L_{0X}\) (resp. \(\mathrm L_{0Y}\)) défini par l'identité par rapport au \(S_0\)-schéma variable T :
+\[
+\mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0X}) = \mathrm{Hom}_{\mathscr{O}_{\mathrm T}}(\omega^1_{X_0/S_0}\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm T}, J\otimes_{\mathscr{O}_{S_0}}\mathscr{O}_{\mathrm T})
+\]
+(resp. de même en remplaçant X par Y), ainsi que le foncteur \(\mathrm L'_X = \prod_{S_0/S}\mathrm L_{0X}\).</p>
+<p>Or on a :</p>
+<div class="thm thm-plain lemme" id="III.4.25">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.25</span></div>
+  <div class="thm-body">
+  <p>Il existe une suite exacte canonique de \(Y_0\)-modules
+  \[
+  (+) \qquad \mathfrak{n}_{Y_0/X_0} \xrightarrow{\ d\ } \omega^1_{X_0/S_0}\longrightarrow \omega^1_{Y_0/S_0}\longrightarrow 0,
+  \]
+  possédant les propriétés suivantes :</p>
+  <p>(i) Par image réciproque sur Y, \(d\) donne le morphisme D de 4.8 (iii).</p>
+  <p>(ii) Si \(X_0\) et \(Y_0\) sont lisses sur \(S_0\), alors \(d\) est injectif. Comme les deux \(\omega^1\) sont alors localement libres de type fini, il en est de même de \(\mathfrak{n}_{Y_0/X_0}\) et la suite est localement scindée.</p>
+  <p>D'après SGA 1 II, formule (4.3), il existe une suite exacte canonique de \(\mathscr{O}_{Y_0}\)-modules
+  \[
+  \mathscr{N}_{Y_0/X_0} \xrightarrow{\ \mathrm D\ } \Omega^1_{X_0/S_0}\otimes_{\mathscr{O}_{X_0}}\mathscr{O}_{Y_0} \longrightarrow \Omega^1_{Y_0/S_0}\longrightarrow 0.
+  \]
+  Comme cette suite est invariante par les translations de \(Y_0\), elle provient d'une suite (+) sur \(S_0\) par image réciproque par la projection de \(Y_0\) sur \(S_0\). Faisant maintenant agir les automorphismes intérieurs de \(Y_0\), on voit que (+) est une suite exacte de \(Y_0\)-modules. Comme (+) devient exacte par tensorisation avec \(\mathscr{O}_{Y_0}\), elle est déjà exacte (\(Y_0\) est fidèlement plat sur \(S_0\)). Pour la même raison \(d\) est injectif si et seulement si D l'est. Le reste résulte de SGA 1 II 4.10.</p>
+  </div>
+</div>
+<h3 id="III.4.26">4.26.</h3>
+<p>Pour tout \(S_0\)-schéma T, (+) donne par fonctorialité une suite exacte de groupes abéliens
+\[
+0 \longrightarrow \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0Y}) \longrightarrow \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0X}) \xrightarrow{\ d_{\mathrm T}\ } \mathrm{Hom}_{S_0}(\mathrm T,\mathrm N_0).
+\]
+En particulier, prenant pour T les puissances cartésiennes de \(Y_0\), on en déduit une suite exacte de complexes de groupes abéliens :
+\[
+0 \longrightarrow \mathrm C^*(Y_0,\mathrm L_{0Y}) \longrightarrow \mathrm C^*(Y_0,\mathrm L_{0X}) \xrightarrow{\ d^*\ } \mathrm C^*(Y_0,\mathrm N_0),
+\]
+et en particulier, un diagramme commutatif
+\[
+\xymatrix{
+0 \ar[r] &amp; \mathrm C^0(Y_0,\mathrm L_{0Y}) \ar[r] \ar[d]_-{\partial} &amp; \mathrm C^0(Y_0,\mathrm L_{0X}) \ar[r]^-{d^0} \ar[d]_-{\partial} &amp; \mathrm C^0(Y_0,\mathrm N_0) \ar[d]^-{\partial} \\
+0 \ar[r] &amp; \mathrm C^1(Y_0,\mathrm L_{0Y}) \ar[r] &amp; \mathrm C^1(Y_0,\mathrm L_{0X}) \ar[r]_-{d^1} &amp; \mathrm C^1(Y_0,\mathrm N_0)
+}
+\]</p>
+<p>Remarquons que \(\mathrm C^0(Y_0,\mathrm L_{0Y})\) (resp. \(\mathrm C^0(Y_0,\mathrm L_{0X})\)) n'est autre que \(\mathrm{Hom}_{S_0}(S_0,\mathrm L_{0Y})\) (resp. \(\cdots\)) c'est-à-dire le groupe des sections de Y (resp. X) sur S induisant la section unité de \(X_J\). Notons aussi que \(d^1\) n'est autre que le morphisme \(v_{i_{Y_0}}\) de 4.8 (iii), où \(i_{Y_0} : Y_0 \to X_0\) est l'immersion canonique.</p>
+<div class="thm thm-plain lemme" id="III.4.27">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">4.27</span></div>
+  <div class="thm-body">
+  <p>Sous les conditions de 4.21 pour S, \(I\), \(J\) et X, soit Y un sous-groupe de X, plat sur S et relevant \(Y_J\). Soit \(x \in \mathrm C^0(Y_0,\mathrm L_{0X})\) une section de X sur S induisant la section unité de \(X_J\). Alors \(d(Y,\mathrm{Int}(x)Y) \in \mathrm C^1(Y_0,\mathrm N_0)\) est donné par la formule
+  \[
+  d(\mathrm{Int}(x)Y,Y) = \partial\,d^0 x = d^1\partial x.
+  \]</p>
+  <p>En effet, posons \(Y' = \mathrm{Int}(x)Y\). Par la formule
+  \[
+  xyx^{-1} = xyx^{-1}y^{-1}y = (x-\mathrm{Ad}(y)x)y = -(\partial x)(y)\cdot y,
+  \]
+  on voit que \(Y'\) peut se décrire comme l'image de Y par le morphisme composé (cf. 4.8 (iii)) :
+  \[
+  Y \xrightarrow{\ (-\partial x,\,i_Y)\ } \mathrm L'_X\underset{S}{\times}X \longrightarrow X.
+  \]</p>
+  <p>Si \(i_Y\) désigne l'immersion canonique de Y dans X, on a par 4.8 (iii), et le résultat précédent :
+  \[
+  c(X,Y',\mathrm{Int}(x)\circ i_Y) - c(X,Y',i_Y) = -d^1\partial x.
+  \]
+  Mais \(\mathrm{Int}(x)\circ i_Y\) se factorise par \(Y'\) par définition et le premier terme est nul ; par 4.8 (ii), on a \(c(X,Y',i_Y) = d(Y',Y)\). Cela entraîne \(d(Y',Y) = d^1\partial x\).</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.28">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.28</span></div>
+  <div class="thm-body"><p>Pour que deux sous-groupes Y et \(Y'\) de G, plats sur S et relevant \(Y_J\), soient conjugués par une section de X sur S induisant la section unité de \(X_J\), il faut et il suffit que \(d(Y,Y')\in \partial\,d^0\,\mathrm C^0(Y_0,\mathrm L_{0X})\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.29">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.29</span></div>
+  <div class="thm-body"><p>Si \(d^0\) est surjectif, Y et \(Y'\) comme ci-dessus sont conjugués par une section de X sur S induisant la section unité de \(X_J\) si et seulement si \(d(Y,Y')\in \mathrm B^1(Y_0,\mathrm N_0)\).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.30">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.30</span></div>
+  <div class="thm-body">
+  <p>Soit Y comme dans 4.27 ; l'ensemble des conjugués de Y par des sections de X sur S induisant la section unité de \(X_J\) est isomorphe à :
+  \[
+  d^1\partial\,\mathrm C^0(Y_0,\mathrm L_{0X}) = \mathrm C^0(Y_0,\mathrm L_{0X})\big/\mathrm{Ker}\,d^1\partial.
+  \]</p>
+  <p>Remarquons maintenant que \(\mathrm C^0(Y_0,\mathrm L_{0X})/\mathrm{Ker}\,d^1\partial\) se calcule uniquement à l'aide du carré de gauche du diagramme commutatif de 4.26. Il en résulte en particulier que l'on peut aussi le calculer dans tout diagramme du même type ayant le même carré de gauche. Considérons en particulier le foncteur \(\mathrm L_{0X}/\mathrm L_{0Y}\) au-dessus de \(S_0\) défini par
+  \[
+  \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0X}/\mathrm L_{0Y}) = \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0X})/\mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0Y}).
+  \]
+  On a un diagramme commutatif
+  \[
+  \xymatrix{
+  0 \ar[r] &amp; \mathrm C^0(\mathrm L_{0Y}) \ar[r] \ar[d]_-{\partial} &amp; \mathrm C^0(\mathrm L_{0X}) \ar[r] \ar[d]_-{\partial} &amp; \mathrm C^0(\mathrm L_{0X}/\mathrm L_{0Y}) \ar[r] \ar[d]^-{\partial} &amp; 0 \\
+  0 \ar[r] &amp; \mathrm C^1(\mathrm L_{0Y}) \ar[r] &amp; \mathrm C^1(\mathrm L_{0X}) \ar[r] &amp; \mathrm C^1(\mathrm L_{0X}/\mathrm L_{0Y}) \ar[r] &amp; 0
+  }
+  \]
+  d'où par la remarque précédente :</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.31">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.31</span></div>
+  <div class="thm-body"><p>Soit Y comme en 4.27 ; l'ensemble des conjugués de Y par des sections de X sur S induisant la section unité de \(X_J\) est isomorphe à
+  \[
+  \mathrm E = \partial\,\mathrm C^0(\mathrm L_{0X}/\mathrm L_{0Y}) = \mathrm C^0(\mathrm L_{0X}/\mathrm L_{0Y})\big/\mathrm H^0(Y_0,\mathrm L_{0X}/\mathrm L_{0Y}).
+  \]</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.32">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.32</span></div>
+  <div class="thm-body">
+  <p>Supposons de plus \(S_0\) affine et \(\mathscr{L}ie(Y_0/S_0)\) localement libre. Si on note \(\mathscr{F}_0 = [\mathscr{L}ie(X_0/S_0)/\mathscr{L}ie(Y_0/S_0)]\otimes_{\mathscr{O}_{S_0}}J\), on a \(\mathrm E = \Gamma(S_0,\mathscr{F}_0)/\mathrm H^0(Y_0,\mathscr{F}_0)\).</p>
+  <p>En effet, on a pour tout T au-dessus de \(S_0\) une suite exacte
+  \[
+  0 \longrightarrow \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0Y}) \longrightarrow \mathrm{Hom}_{S_0}(\mathrm T,\mathrm L_{0X}) \longrightarrow \mathbf W(\mathscr{F}_0)(\mathrm T).
+  \]
+  Par le raisonnement qui nous a servi à prouver 4.31, nous pouvons calculer E comme l'image de \(\mathrm C^0(Y_0,\mathrm L_{0X})\) dans \(\mathrm C^1(Y_0,\mathbf W(\mathscr{F}))\). Mais comme \(S_0\) est affine, \(\mathrm C^0(Y_0,\mathrm L_{0X}) \to \mathrm C^0(Y_0,\mathbf W(\mathscr{F}))\) est surjectif et on trouve bien le résultat annoncé.</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.33">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.33</span></div>
+  <div class="thm-body">
+  <p>Soient S, \(I\), \(J\) et X comme en 4.21. Supposons S affine. Soit Y un sous-groupe diagonalisable de X. L'ensemble des sous-groupes de X, conjugués de Y par une section de X sur S induisant la section unité de \(X_J\), est isomorphe à
+  \[
+  \mathrm E = \Gamma\Bigl(S_0, \mathscr{L}ie(X_0/S_0)/\mathscr{L}ie(X_0/S_0)^{\mathrm{ad}(Y_0)}\Bigr)\otimes_{\Gamma(S_0,\mathscr{O}_{S_0})} \Gamma(S_0,J).
+  \]</p>
+  <p>En effet, on écrit par I 4.7.3, (cf. 2.13)
+  \[
+  \mathscr{L}ie(X_0/S_0) = \mathscr{L}ie(X_0/S_0)^{\mathrm{ad}(Y_0)} \oplus \mathscr{R}.
+  \]
+  Comme \(Y_0\) est commutatif on a \(\mathscr{L}ie(Y_0/S_0) \subset \mathscr{L}ie(X_0/S_0)^{\mathrm{ad}(Y_0)}\), donc
+  \[
+  \mathscr{F}_0 = \Bigl(\mathscr{L}ie(X_0/S_0)^{\mathrm{ad}(Y_0)}\big/\mathscr{L}ie(Y_0/S_0)\Bigr)\otimes J \oplus \mathscr{R}\otimes J,
+  \]
+  \[
+  \mathscr{F}_0^{\mathrm{ad}(Y_0)} = \Bigl(\mathscr{L}ie(X_0/S_0)^{\mathrm{ad}(Y_0)}\big/\mathscr{L}ie(Y_0/S_0)\Bigr)\otimes J.
+  \]</p>
+  <p>Par 4.32, on a donc \(\mathrm E \simeq \Gamma(S_0,\mathscr{R}\otimes J)\). Retournant à la définition de \(\mathscr{R}\), on a terminé.</p>
+  </div>
+</div>
+<div class="thm thm-plain corollaire" id="III.4.34">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.34</span></div>
+  <div class="thm-body">
+  <p>Soient S, \(I\), \(J\) et X comme en 4.21. Supposons S affine. Soit Y un sous-groupe diagonalisable de X. Si \(x\in X(S)\) induit la section unité de \(X_J\) et normalise Y, alors il centralise Y.</p>
+  <p>Cela résulte immédiatement de la comparaison du corollaire précédent et de 2.14. En effet, 4.33 montre que les éléments de \(\mathrm C^0(Y_0,\mathrm L_{0X})\) qui respectent globalement Y sont les éléments de \(\mathrm H^0(Y_0,\mathrm L_{0X})\), et on a vu en 2.14 que ce sont ceux-là même qui agissent trivialement sur l'immersion canonique \(Y \to X\).</p>
+  </div>
+</div>
+<h3 id="III.4.35">4.35.</h3>
+<p>Revenons à la situation générale de 4.21 et supposons \(Y_J\) lisse sur \(S_J\). Alors (SGA 1 II 4.10), tout sous-schéma Y de X relevant \(Y_J\) et plat sera lisse sur S. De plus, par 4.25 (ii), on a un isomorphisme de \(Y_0\)-modules :
+\[
+\mathfrak{n}^{\vee}_{Y_0/X_0} = \mathscr{L}ie(X_0/S_0)/\mathscr{L}ie(Y_0/S_0).
+\]</p>
+<div class="thm thm-plain proposition" id="III.4.36">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">4.36</span></div>
+  <div class="thm-body">
+  <p>Sous les hypothèses de 4.21, supposons de plus \(Y_J\) lisse sur \(S_J\) et \(S_0\) affine. L'ensemble des sous-S-groupes Y de X plats (ou lisses) sur S, se réduisant suivant \(Y_J\), modulo conjugaison par des sections de X sur S induisant la section unité de \(X_J\), est soit vide, soit un ensemble principal homogène sous le groupe
+  \[
+  \mathrm H^1\bigl(Y_0,[\mathscr{L}ie(X_0/S_0)/\mathscr{L}ie(Y_0/S_0)]\otimes_{\mathscr{O}_{S_0}}J\bigr).
+  \]</p>
+  <p>Il nous suffit de vérifier que le corollaire 4.29 s'applique, c'est-à-dire que
+  \[
+  d^0 : \mathrm{Hom}_{\mathscr{O}_{S_0}}(\omega^1_{X_0/S_0}, J) \longrightarrow \mathrm{Hom}_{\mathscr{O}_{S_0}}(\mathfrak{n}_{Y_0/X_0}, J)
+  \]
+  est surjectif. Or cela résulte de ce que la suite (+) de 4.25 (ii) est scindée, \(S_0\) étant affine.</p>
+  </div>
+</div>
+<p>Énonçons enfin un corollaire commun à 4.21 et 4.36, qui sera, en fait, la seule forme sous laquelle nous utiliserons par la suite les résultats généraux de ce numéro.</p>
+<div class="thm thm-plain corollaire" id="III.4.37">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">4.37</span></div>
+  <div class="thm-body">
+  <p>Soient S un schéma et \(S_0\) le sous-schéma fermé défini par un idéal nilpotent \(I\). Soient X un S-groupe lisse sur S, et \(Y_0\) un sous-\(S_0\)-groupe de \(X_0\), plat sur \(S_0\).</p>
+  <p>(i) Si \(S_0\) est affine, \(Y_0\) lisse sur \(S_0\), et si
+  \[
+  \mathrm H^1\bigl(Y_0,[\mathscr{L}ie(X_0/S_0)/\mathscr{L}ie(Y_0/S_0)]\otimes_{\mathscr{O}_{S_0}}I^{n+1}/I^{n+2}\bigr) = 0
+  \]
+  pour tout \(n\geqslant 0\), deux sous-S-groupes de X, plats (ou lisses) sur S, se réduisant suivant \(Y_0\), sont conjugués par une section de X sur S induisant la section unité de \(X_0\).</p>
+  <p>(ii) Si \(Y_0\) est affine et de présentation finie et si
+  \[
+  \mathrm H^2\bigl(Y_0,\mathfrak{n}^{\vee}_{Y_0/X_0}\otimes_{\mathscr{O}_{S_0}}I^{n+1}/I^{n+2}\bigr) = 0
+  \]
+  pour tout \(n\geqslant 0\), il existe un sous-S-groupe de X, plat sur S, se réduisant suivant \(Y_0\).</p>
+  </div>
+</div>
+<h3 id="III.4.38">4.38.</h3>
+<p>Il nous reste à relier les trois constructions que nous avons faites dans cet exposé. Pour éviter des complications inessentielles, nous nous placerons dans la situation suivante : \(S_0\) est le spectre d'un corps \(k\), S est le spectre des nombres duaux \(\mathrm D(k)\), X est un S-groupe lisse sur S, Y un sous-S-groupe, affine et lisse sur S. On a une suite exacte de \(k\)-espaces vectoriels :
+\[
+0 \longrightarrow \mathscr{L}ie\,Y_0 \xrightarrow{\ i\ } \mathscr{L}ie\,X_0 \xrightarrow{\ d\ } \mathfrak{n}^{\vee}_{Y_0/X_0} \longrightarrow 0,
+\]
+donnant naissance à une suite exacte de cohomologie (où on écrit \(\mathrm H^i(\ )\) pour \(\mathrm H^i(Y_0,\ )\)) :
+\[
+0 \to \mathrm H^0(Y_0,\mathscr{L}ie\,Y_0) \xrightarrow{i^0} \mathrm H^0(Y_0,\mathscr{L}ie\,X_0) \xrightarrow{d^0} \mathrm H^0(Y_0,\mathscr{L}ie\,X_0/\mathscr{L}ie\,Y_0)
+\]
+\[
+\xrightarrow{\partial^0} \mathrm H^1(Y_0,\mathscr{L}ie\,Y_0) \xrightarrow{i^1} \mathrm H^1(Y_0,\mathscr{L}ie\,X_0) \xrightarrow{d^1} \mathrm H^1(Y_0,\mathfrak{n}^{\vee}_{Y_0/X_0}) \xrightarrow{\partial^1} \mathrm H^2(Y_0,\mathscr{L}ie\,Y_0).
+\]</p>
+<p>Or ces divers groupes ont tous une signification géométrique.</p>
+<p>a) \(\mathrm H^0(Y_0,\mathscr{L}ie\,Y_0) = \mathscr{L}ie\,\underline{\mathrm{Centr}}(Y)_0\) par (Exp. II 5.2.3).</p>
+<p>b) \(\mathrm H^0(Y_0,\mathscr{L}ie\,X_0) = \mathscr{L}ie\,\underline{\mathrm{Centr}}_X(Y)_0\), (id.).</p>
+<p>c) \(\mathrm H^0(Y_0,\mathscr{L}ie\,X_0/\mathscr{L}ie\,Y_0) = \mathscr{L}ie\,\underline{\mathrm{Norm}}_X(Y)_0/\mathscr{L}ie\,Y_0\), (id.).</p>
+<p>d) \(\mathrm H^1(Y_0,\mathscr{L}ie\,Y_0) = \mathscr{L}ie\,\underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)_0/\mathrm{Im}(\mathscr{L}ie\,Y_0)\), où \(\mathrm{Im}(\mathscr{L}ie\,Y_0)\) désigne l'image de \(\mathscr{L}ie\,Y_0\) par \(\mathscr{L}ie(\mathrm{Int})_0\) déduit de
+\[
+\mathrm{Int} : Y_0 \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)\, ;
+\]
+cela résulte aussitôt de 2.1 et II 4.2.</p>
+<p>e) \(\mathrm H^1(\mathscr{L}ie\,X_0)\) = groupe des déviations entre homomorphismes \(Y \to X\) prolongeant l'immersion canonique \(i_0 : Y_0 \to X_0\), modulo les déviations obtenues par l'action des automorphismes intérieurs de X définis par des éléments de X(S) donnant l'unité de \(X(S_0)\) (c'est-à-dire des éléments de \(\mathscr{L}ie\,X_0\)). (cf. 2.1 et 1.2.2).</p>
+<p>f) \(\mathrm H^1(\mathfrak{n}^{\vee}_{Y_0/X_0})\) = groupe des déviations entre sous-groupes \(Y'\) de X, plats sur S, prolongeant \(Y_0\), modulo les déviations obtenues par l'action des automorphismes intérieurs de X construits comme précédemment. (cf. démonstration de 4.21).</p>
+<p>g) \(\mathrm H^2(\mathscr{L}ie\,Y_0)\) = groupe des déviations entre structures de groupe sur Y prolongeant celle de \(Y_0\), modulo les S-automorphismes de Y induisant l'identité sur \(Y_0\) (cf. 3.5).</p>
+<p>Nous proposons maintenant de montrer comment on peut expliciter les 6 morphismes de la suite exacte précédente dans l'interprétation géométrique que nous venons de donner.</p>
+<p>1) \(i^0\) et \(d^0\) ne sont autres que les morphismes obtenus par passage à l'Algèbre de Lie (puis par passage au quotient pour \(d^0\)), à partir des monomorphismes canoniques :
+\[
+\underline{\mathrm{Centr}}(Y) \longrightarrow \underline{\mathrm{Centr}}_X(Y) \longrightarrow \underline{\mathrm{Norm}}_X(Y).
+\]
+C'est en effet ce qu'il résulte immédiatement de la définition des identifications (a), (b), et (c).</p>
+<p>2) On construit \(\partial^0\) ainsi. Soit \(\overline x \in \mathscr{L}ie\,\underline{\mathrm{Norm}}_X(Y)_0/\mathscr{L}ie\,Y_0\). Relevons-le en un \(x\in \mathscr{L}ie\,\underline{\mathrm{Norm}}_X(Y)_0 \subset \underline{\mathrm{Norm}}_X(Y)\). Alors \(\mathrm{Int}(x)\) définit un automorphisme de Y induisant l'identité sur \(Y_0\), donc un élément de \(\mathscr{L}ie\,\underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)_0\). Notons \(\overline{\mathrm{Int}(x)}\) l'image de cet élément dans \(\mathscr{L}ie\,\underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)_0/\mathrm{Im}(\mathscr{L}ie\,Y_0)\). Alors on a :
+\[
+\partial^0(x) = -\overline{\mathrm{Int}(x)} = \overline{\mathrm{Int}(x^{-1})}.
+\]</p>
+<p>En effet, calculons l'élément de \(\mathscr{L}ie\,\underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)_0\) défini par \(\mathrm{Int}(x)\). Il correspondra par définition à un élément \(a\) de \(\mathrm Z^1(Y_0,\mathscr{L}ie\,Y_0)\) tel que
+\[
+xyx^{-1} = a(y_0)y, \qquad y\in Y(S'),\ S'\longrightarrow S.
+\]
+Mais ceci s'écrit aussi \(a(y_0) = xyx^{-1}y^{-1} = x - \mathrm{ad}(y)x = -\partial x(y_0)\).</p>
+<p>3) Soit \(\overline u\) un élément de \(\mathrm H^1(Y_0,\mathscr{L}ie\,Y_0)\), image canonique d'un
+\[
+u \in \mathscr{L}ie\,\underline{\mathrm{Aut}}_{S\text{-gr.}}(Y)_0 \subset \mathrm{Aut}_{S\text{-gr.}}(Y).
+\]
+Alors, si \(i : Y \to X\) est l'immersion canonique, on a :
+\[
+i^1(\overline u) = d(i,u\circ i).
+\]</p>
+<p>En effet, \(d(i,u\circ i)\) est défini comme l'image d'un élément \(d\in \mathrm Z^1(Y_0,\mathscr{L}ie\,X_0)\) tel que
+\[
+iu(y) = d(y_0)i(y).
+\]
+Or \(\overline u\) est défini comme l'image de l'élément \(v\in \mathrm Z^1(Y_0,\mathscr{L}ie\,Y_0)\), tel que
+\[
+u(y) = v(y_0)y.
+\]
+On peut donc choisir \(d(y_0) = iv(y_0)\), ce qui démontre la relation annoncée.</p>
+<p>4) Soit \(\overline d(i,i')\) l'image de la déviation \(d(i,i')\) dans \(\mathrm H^1(Y_0,\mathscr{L}ie\,X_0)\), où \(i' : Y \to X\) est un homomorphisme de groupes relevant \(i_0\). Soit \(\overline d(Y,i'(Y))\) l'image de la déviation \(d(Y,i'(Y))\) dans \(\mathrm H^1(Y_0,\mathfrak{n}^{\vee}_{Y_0/X_0})\). Alors
+\[
+d^1(\overline d(i,i')) = \overline d(Y,i'(Y)).
+\]
+Cela résulte sans difficultés de 4.8 (ii) et (iii), en raisonnant comme dans la démonstration de 4.27.</p>
+<p>5) Soit enfin \(Y'\) un sous-groupe de X, plat sur S et relevant \(Y_0\). On a supposé que \(Y_0\) est <em>affine</em>. Alors on sait que Y et \(Y'\) sont isomorphes comme S-schémas étendant \(Y_0\) (3.6), donc qu'il existe un isomorphisme de S-schémas
+\[
+f : Y \longrightarrow Y'
+\]
+induisant l'identité sur \(Y_0\). Transportons par \(f\) la structure de groupe de \(Y'\) et soit \(Y_1\) le groupe obtenu (qui a donc Y comme schéma sous-jacent). Alors
+\[
+\partial^1\overline d(Y,Y') = \overline d(Y,Y_1).
+\]</p>
+<p>En effet, \(d(Y,Y_1)\) est défini comme l'image d'un \(b\in \mathrm Z^2(Y_0,\mathscr{L}ie\,Y_0)\) tel que
+\[
+f^{-1}(f(y)f(y')) = b(y_0,y_0')\,yy'.
+\]
+D'un autre côté, \(d(Y,Y')\) est défini comme l'image dans \(\mathrm H^1(Y_0,\mathscr{L}ie\,X_0/\mathscr{L}ie\,Y_0)\) d'un \(a\in \mathrm Z^1(Y_0,\mathscr{L}ie\,X_0)\) tel que \(f(y) = a(y_0)y\). Calculant \(b\), on trouve aussitôt :
+\[
+b(y_0,y_0') = a(y_0y_0')^{-1}\,a(y_0)\,y\,a(y_0')\,y'\,(yy')^{-1} = \partial a(y_0,y_0').
+\]</p>
+<nav class="pager"><span><a href="III-3.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#III-4">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

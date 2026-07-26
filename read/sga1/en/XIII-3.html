@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XIII · Cohomological properness and generic local acyclicity — SGA 1</title>
+<meta name="description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XIII, Cohomological properness and generic local acyclicity. Theorem 1 Let S be an irreducible scheme with generic point s, let X and Y be two S-schemes of finite presentation, and f\colon X…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga1/en/XIII-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga1/fr/XIII-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga1/en/XIII-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga1/fr/XIII-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XIII · Cohomological properness and generic local acyclicity — SGA 1">
+<meta property="og:description" content="SGA 1 — Étale Coverings and the Fundamental Group, Exposé XIII, Cohomological properness and generic local acyclicity. Theorem 1 Let S be an irreducible scheme with generic point s, let X and Y be two S-schemes of finite presentation, and f\colon X…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga1/en/XIII-3.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XIII · Cohomological properness and generic local acyclicity — SGA 1","url":"https://grothendiecksga.com/read/sga1/en/XIII-3.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 1 — Étale Coverings and the Fundamental Group","url":"https://grothendiecksga.com/read/sga1/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga1/fr/XIII-3.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 1</a> › Exposé XIII</nav>
+<main>
+<h2 id="XIII.3">3 Cohomological properness and generic local acyclicity</h2>
+<div class="thm thm-plain theoreme" id="XIII.3.1">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.1"></span>
+Let \(S\) be an irreducible scheme with generic
+point \(s\), let \(X\) and \(Y\) be two \(S\)-schemes of
+finite presentation, and \(f\colon X \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) an \(S\)-morphism. For every
+\(S\)-scheme \(S'\), we denote by \(Y'\), \(X'\), etc. the inverse image of \(Y\),
+\(X\), etc. under the morphism \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\). We have the following
+properties:</p>
+<ol class="enumerate">
+<li><span class="item-label">1)</span> <p><span class="upshape"> a)</span> One can find a non-empty open \(S'\) of \(S\) such that, for
+every finite constant sheaf of sets \(F'\) on \(X'\), \(f'_*F'\) is
+constructible, and \((F',f')\) is cohomologically proper
+relatively to \(S'\) in dimension \(\leqslant 0\).</p>
+<p><span class="upshape"> b)</span> Let \(F\) be a constructible sheaf of sets on \(X\). Then
+one can find a non-empty open \(S'\) of \(S\) (depending on \(F\))
+such that \(f'_*F'\) is constructible and \((F',f')\) is
+cohomologically proper relatively to \(S'\) in dimension \(\leqslant 0\).</p></li>
+<li><span class="item-label">2)</span> <p>Suppose that the schemes of finite type of dimension \(\leqslant
+\dim X_s\) over an algebraic closure \(\overline{k}\) of \(\mathit{k}(s)\)
+are strongly desingularizable <span class="upshape">(SGA 5 I 3.1.5)</span>. Then we have in
+addition the following properties:</p>
+<p><span class="upshape"> a)</span> One can find a non-empty open \(S'\) of \(S\) such that, for
+every finite constant sheaf of groups \(F'\) on \(X'\), of order prime
+to the residue characteristics of \(S\), if \(\Phi'\) is the
+stack of torsors under \(F'\), \(f'_*\Phi'\) is \(1\)-constructible, and
+\((F',f')\) is cohomologically proper relatively to \(S'\) in
+dimension \(\leqslant 1\).</p>
+<p><span class="upshape"> b)</span> Let \(\mathbb{L}\) be the set of prime numbers distinct from the
+residue characteristics of \(S\) and \(\Phi\) an
+ind-\(\mathbb{L}\)-stack that is \(1\)-constructible on \(X\) (<a class="ref" href="#XIII.0">0</a>), such that,
+for every scheme \(X_1\) étale over \(X\) and for every pair
+of objects \(x, x_1\) of \(\Phi_{X_1}\), the sheaf \(\operatorname{\mathbf{Hom}}
+_{X_1}(x,x_1)\) is constructible. Suppose moreover \(S\) locally
+Noetherian. Then one can find a non-empty open \(S'\) of \(S\)
+such that \(f'_*\Phi'\) is \(1\)-constructible, that, for every pair
+of objects \(y, y_1\) of a fibre \((f'_*\Phi')_{Y_1}\),
+\(\operatorname{\mathbf{Hom}}_{Y_1}(y,y_1)\) is constructible,
+and that \((\Phi',f')\) is cohomologically proper relatively to \(S'\) in dimension \(\leqslant 1\).</p></li>
+</ol></div>
+</div>
+<h3 id="sub-XIII-3-1">Proof</h3>
+<p>We may assume \(S\) affine; by SGA 4 VIII 1.1, we may
+assume \(S\) integral; finally, by passage to the limit, we may
+assume that \(S\) is the spectrum of an algebra of finite type over \(\mathbf{Z}\); in particular \(S\) is then Noetherian. Since the question
+is local on \(Y\), we may assume \(Y\) affine. Moreover it suffices,
+in order to prove the theorem, to do so after
+a finite extension \(S'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\), where \(S'\) is an integral scheme
+and where \(S'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) is a composite of étale morphisms and of
+surjective radicial finite morphisms.</p>
+<h3 id="sub-XIII-3-2">1) Case of constant sheaves of sets</h3>
+<p>1) 1. Reduction to the case where \(X\) is normal over \(S\). Let
+\(X_{1\overline{s}}\) be the normalization of \((X_{\overline{s}})_{\mathrm{r\acute{e}d}}\);
+after possibly restricting \(S\) to a non-empty open and making
+a radicial extension of \(S\), we may assume that
+\(X_{1\overline{s}}\) comes from a scheme \(X_1\) normal over \(S\), and
+that the morphism \(X_{1\overline{s}}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_{\overline{s}}\) comes from a
+surjective finite morphism \(p\colon X_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) (EGA IV 8.8.2 and
+9.6.1). Suppose the theorem proved for
+\(fp\). After possibly restricting \(S\) to an open, we may assume
+that, for every constant sheaf of sets \(F\) on \(X\), \((p^*F,fp)\)
+is cohomologically proper relatively to \(S\) in dimension \(\leqslant
+0\) and that \(f_*p_*(p^*F)\) is
+constructible. By <a class="ref" href="#XIII.1.9">9</a>, \((p_*p^*F,f)\) is then
+cohomologically proper relatively to \(S\) in dimension \(\leqslant
+0\). The morphism</p>
+<div class="displaymath" id="disp-XIII-3-3">
+\[
+F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} p_* p^* F=G
+\]
+</div>
+<p>is a monomorphism. It already follows from this, \(f_*F\) being
+a subsheaf of \(f_*G\), that \(f_*F\) is constructible (SGA 4
+IX 2.9 (ii)) and that \((F,f)\) is cohomologically proper relatively
+to \(S\) in dimension \(\leqslant -1\).</p>
+<p>Let \(X_2=X_1 \times_{X} X_1\), \(q \colon X_2 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) the canonical
+morphism. By <a class="ref" href="#XIII.1.11">11</a> 1),
+we have an exact sequence</p>
+<div class="displaymath" id="disp-XIII-3-4">
+\[
+\xymatrix@C=.5cm{{F}\ar[r]&amp;{G}\ar@&lt;2pt&gt;[r]\ar@&lt;-2pt&gt;[r]&amp;{q_*q^*F}}.
+\]
+</div>
+<p>By what we have just proved, applied to
+\(fq\) instead of \(f\), we may assume, after possibly restricting \(S\)
+to a non-empty open, that, for every constant sheaf of sets
+\(F\) on \(X\), \((q^*F,fq)\) is cohomologically proper relatively
+to \(S\) in dimension \(\leqslant -1\), hence that \((q_*q^*F,f)\) is
+cohomologically proper relatively to \(S\) in dimension \(\leqslant
+-1\). It then follows from <a class="ref" href="#XIII.1.13">13</a> 1) that \((F,f)\) is
+cohomologically proper relatively to \(S\) in dimension \(\leqslant 0\).</p>
+<p>1) 2. Reduction to the case where \(X\) is normal affine over \(S\).</p>
+<p>Let \(U_s\) be an affine open of \(X_s\) dense in \(X_s\). After possibly
+restricting \(S\) to a non-empty open, we may assume that \(U_s
+\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_s\) lifts to an open immersion \(i\colon U\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\),
+schematically dominant relatively to \(S\) (EGA IV
+8.9.1). Since the morphism \(X \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) is normal, we have by
+SGA 2 XIV 1.18:</p>
+<div class="displaymath" id="disp-XIII-3-5">
+\[
+\operatorname{prof} \mathrm{\acute{e}t}_{S- U} (X) \geqslant 2  ;
+\]
+</div>
+<p>consequently, for every constant sheaf \(F\) on \(X\), the canonical
+morphism</p>
+<div class="displaymath" id="disp-XIII-3-6">
+\[
+F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i_*i^*F
+\]
+</div>
+<p>is an isomorphism. It follows that, if we suppose the
+theorem proved for \(fi\) and \(i\), then, after
+restriction of \(S\) to a non-empty open, \((i^*F,i)\) and \((i^*F,fi)\)
+are cohomologically proper relatively to \(S\) in dimension
+\(\leqslant 0\). The same is therefore true of \((F,f)\) (<a class="ref" href="#XIII.1.6">6</a> 2)). Since moreover \(f_* F=(fi)_*(i^*F)\) is constructible, this
+completes the reduction.</p>
+<p>1) 3. End of the proof.</p>
+<p>We may assume \(S\) normal (EGA IV 7.8.3). One can find a
+compactification of \(X_s\):</p>
+<div class="displaymath" id="disp-XIII-3-7">
+\[
+\xymatrix{{X_s}\ar[r]^{j_s}\ar[d]_{f_s}&amp;{P_s}\ar[ld]^{g_s}\\{Y_s}}
+\]
+</div>
+<p>where \(j_s\) is a dominant open immersion and \(g_s\) a proper
+morphism; after possibly making a radicial extension of \(\mathit{k}(s)\) and
+replacing \(P_s\) by its normalization, which does not change \(X_s\), we
+may assume \(P_s\) geometrically normal. After possibly
+restricting \(S\) to a non-empty open and making a surjective
+radicial extension, we may assume that the diagram above
+comes from a diagram</p>
+<div class="displaymath" id="disp-XIII-3-8">
+\[
+\xymatrix{{X}\ar[r]^{j}\ar[d]_{f}&amp;{P}\ar[ld]^{g}\\{Y}}
+\]
+</div>
+<p>where \(P\) is a scheme normal over \(S\), \(j\) a schematically dominant
+open immersion relatively to \(S\) and \(g\) a
+proper morphism (EGA IV 6.9.1, 9.9.4 and 9.6.1). For every finite
+constant sheaf of sets \(F\) on \(X\) of value \(C\), \(j_*F\) is the
+constant sheaf of value \(C\) (SGA 4 2.14.1), and the same holds
+after every base change \(S' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\); it
+follows that \((F,j)\) is cohomologically proper relatively
+to \(S\) in dimension \(\leqslant 0\). The same is therefore true of \((F,f)\),
+since \(g\) is proper (<a class="ref" href="#XIII.1.8">8</a>). Since \(g\) is proper
+\(f_*F=g_*C_P\) is constructible, which completes the
+proof of 1) a).</p>
+<h3 id="sub-XIII-3-9">2) Case of a constructible sheaf of sets</h3>
+<p>Let \(F\) be a constructible sheaf of sets on \(X\). By
+SGA 4 IX 2.14 (ii), one can find a finite family of morphisms
+\(p_i \colon Z_i \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), and, on each \(Z_i\), a finite constant sheaf of sets
+\(C_i\), so that one has a monomorphism</p>
+<div class="displaymath" id="disp-XIII-3-10">
+\[
+j \colon F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \prod_{i} {p_i}_* C_i =G .
+\]
+</div>
+<p>By 1) a),
+we may assume, after possibly restricting \(S\) to a non-empty
+open, that the \((C_i,fp_i)\) are cohomologically proper relatively
+to \(S\) in dimension \(\leqslant 0\), and that the \(f_*{p_i}_*C_i\) are
+constructible. We already conclude that \((G,f)\) is
+cohomologically proper relatively to \(S\) in dimension \(\leqslant 0\)
+(<a class="ref" href="#XIII.1.9">9</a>), hence that \((F,f)\) is cohomologically proper
+relatively to \(S\) in dimension \(\leqslant -1\), and that \(f_*F\) is
+constructible. Let \(K\) be the amalgamated sum \(K= G \coprod_{F} G\);
+since \(F\) and \(G\) are constructible, so is \(K\). We
+therefore conclude from the foregoing that, after possibly restricting
+\(S\) to a non-empty open, we may assume that \((K,f)\) is
+cohomologically proper relatively to \(S\) in dimension \(\leqslant
+-1\). It then follows from <a class="ref" href="#XIII.1.13">13</a> 1) that \((F,f)\) is
+cohomologically proper relatively to \(S\) in dimension \(\leqslant 0\).</p>
+<h3 id="sub-XIII-3-11">3) Case of constant sheaves of groups</h3>
+<p>If \(F\) is a constant sheaf of groups on \(X\), we denote by \(\Phi\) the
+stack of torsors under \(F\).</p>
+<p>3) 1. Let us first show that, after possibly restricting \(S\) to a
+non-empty open set, for every constant sheaf of groups \(F\) on \(X\),
+of order prime to the residue characteristics of \(S\),
+\((F,f)\) is cohomologically proper relative to \(S\) in
+dimension \(\leqslant 0\), and that \(f_*\Phi\) is constructible.</p>
+<p>For this we reduce to the case where \(X\) is smooth over \(S\). After possibly
+making a finite extension of \(\mathit{k}(s)\), which is permissible since we
+can consider it as composed of an étale extension and
+a radicial extension, we can find a surjective proper
+morphism \(p_s \colon X_{1s}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_s\), where \(X_{1s}\) is a
+scheme smooth over \(S\) of the same dimension as \(X_s\), and, after possibly
+restricting \(S\) to a non-empty open set, we can assume that
+\(p_s\) comes from a surjective proper morphism \(p \colon X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\),
+where \(X_1\) is a scheme smooth over \(S\)
+(EGA IV 9.6.1 and 12.1.6). Let \(X_2=X_1 \times_X X_1\), \(q \colon
+X_2 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) the canonical morphism. We have an exact diagram of stacks
+over \(X\)</p>
+<div class="displaymath" id="disp-XIII-3-12">
+\[
+\xymatrix@C=.5cm{{\Phi}\ar[r]&amp;{p_*p^* \Phi}\ar@&lt;2pt&gt;[r]\ar@&lt;-2pt&gt;[r]&amp;{q_*q^*\Phi}}
+\]
+</div>
+<p>(<a class="ref" href="#XIII.1.11">11</a> 2)). The theorem being assumed
+proved in the smooth case, we see first of all that we can
+assume \(f_*p_*p^*\Phi\) constructible; the same therefore holds for
+\(f_*\Phi\) (<a class="ref" href="#XIII.3.1.1">1.1</a> below). Moreover, according to <a class="ref" href="#XIII.1.6">6</a> 2),
+we can assume \((p_*p^*\Phi,f)\) cohomologically proper
+relative to \(S\) in dimension \(\leqslant 0\); it follows that
+\((\Phi,f)\) is cohomologically proper relative to \(S\) in
+dimension \(\leqslant -1\). We can therefore assume that \((q_*q^*\Phi,f)\) is
+cohomologically proper relative to \(S\) in dimension \(\leqslant -1\),
+and this entails that \((\Phi,f)\) is cohomologically proper
+relative to \(S\) in dimension \(\leqslant 0\) (<a class="ref" href="#XIII.1.12">12</a> 1)).</p>
+<p>We then reduce, as in 1)2, to the case where \(X\) is smooth
+and affine over \(S\). Let then</p>
+<div class="displaymath" id="disp-XIII-3-13">
+\[
+\xymatrix{{X}\ar[r]^{i}\ar[d]_{f}&amp;{P}\ar[ld]^{q}\\{Y}}
+\]
+</div>
+<p>be a compactification of \(X\), where \(i\) is a dominant open immersion
+and \(q\) a proper morphism. Since we have \(\dim P_s=\dim X_s\),
+we can apply the hypothesis of resolution of
+singularities to \(P_{\overline s}\). After possibly making an
+étale extension and a radicial extension of \(S\), we can
+find a proper morphism \(r \colon Z \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} P\), where \(Z\) is smooth
+over \(S\), \(r^{-1}(X)\simeq X\), and where \(r^{-1}(X)\) is the
+complement in \(Z\) of a divisor with normal crossings
+relative to \(S\). Every torsor under \(F\) is then
+tamely ramified on \(Z\) relative to \(S\)
+(<a class="ref" href="#XIII.2.3">3</a> b)). It follows therefore from <a class="ref" href="#XIII.2.7">7</a> that \((F,f)\)
+is cohomologically proper relative to \(S\) in dimension \(\leqslant
+0\), which proves our assertion.</p>
+<p>[4] 3) 2. Reduction to the case where \(X\) is smooth over \(S\).</p>
+<p>After possibly making a finite extension of \(\mathit{k}(s)\), we can find a
+surjective proper morphism \(p_s\colon X_{1s}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), where \(X_{1s}\)
+is a scheme smooth over \(s\), and we can assume that \(p_s\)
+comes from a surjective proper morphism \(p\colon X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), where
+\(X_1\) is smooth over \(S\). Suppose the theorem
+proved for \(fp\) and let us prove it for \(f\). Let \(F\) be a
+finite constant sheaf of groups on \(X\), of order prime to the
+residue characteristics of \(S\), and \(\Phi\) the stack of
+torsors under \(F\). Let \(X_2=X_1 \times_X X_1\), \(X_3=X_1 \times_X
+X_1 \times_X X_1\), \(q\colon X_2 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), \(r\colon X_3 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) the
+canonical morphisms. According to <a class="ref" href="#XIII.1.11">11</a> 2), we have an
+exact diagram of stacks</p>
+<div class="displaymath" id="disp-XIII-3-14">
+\[
+\xymatrix@C=.5cm{{\Phi}\ar[r]&amp;{p_*p^*\Phi}\ar@&lt;2pt&gt;[r]\ar@&lt;-2pt&gt;[r]&amp;{q_*q^*\Phi}\ar@&lt;4pt&gt;[r]\ar[r]\ar@&lt;-4pt&gt;[r]&amp;{r_*r^*\Phi}}.
+\]
+</div>
+<p>To prove that \((\Phi,f)\) is cohomologically proper relative
+to \(S\) in dimension \(\leqslant 1\), it suffices to show that the same holds
+for \((p_*p^*\Phi,f)\), that \((q_*q^*\Phi, f )\) is
+cohomologically proper relative to \(S\) in dimension \(\leqslant 0\)
+and that \((r_*r^*\Phi,f)\) is cohomologically proper relative
+to \(S\) in dimension \(\leqslant -1\) (<a class="ref" href="#XIII.1.12">12</a> 2)). According to 3) 1
+above we can assume that, for every finite constant sheaf of groups
+\(F\), \((q^*\Phi,fq)\), \((q^*\Phi,q)\), \((r^*\Phi,fr)\), \((r^*\Phi,r)\)
+are cohomologically proper relative to \(S\) in dimension
+\(\leqslant 0\). It then follows from <a class="ref" href="#XIII.1.6">6</a> 2) that
+\((q_*q^*\Phi,f)\) and \((r_*r^*\Phi,f)\) are cohomologically proper
+relative to \(S\) in dimension \(\leqslant 0\). The theorem
+being assumed proved in the smooth case, \((p^*\Phi,
+fp)\) and \((p^*\Phi,p)\), hence also \((p_*p^*\Phi,f)\) (<a class="ref" href="#XIII.1.6">6</a> 2)),
+are cohomologically proper relative to \(S\) in dimension
+\(\leqslant 1\). This indeed shows that \((\Phi,f)\) is cohomologically proper
+relative to \(S\) in dimension \(\leqslant 1\).</p>
+<p>Moreover \(f_*p_*p^*\Phi\) is \(1\)-constructible by hypothesis;
+according to <a class="ref" href="#XIII.3.1">1</a> we can assume that \(f_*q_*q^*\Phi\) is
+constructible; it follows therefore from <a class="ref" href="#XIII.3.1.1">1.1</a> below that
+\(f_*\Phi\) is \(1\)-constructible.</p>
+<p>3) 3. Reduction to the case where \(X\) is smooth affine over \(S\).</p>
+<p>According to 3)2, we can assume \(X\) smooth over \(S\). Let \((U_i)_{i\in
+I}\) be a finite covering of \(X\) by affine open sets, and let \(X_1\)
+be the direct sum of the \(U_i\), \(p\colon X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) the
+canonical morphism. Since \(p\) is a morphism of effective descent for the
+category of étale sheaves of finite type on variable
+schemes, we see as in 3)2 that, if we assume the
+theorem proved for the \(U_i\), i.e. for \(X_1\), it
+is also true for \(X\).</p>
+<p>3) 4. Case where \(X\) is smooth affine over \(S\).</p>
+<p>We see as in 3)1 that, after possibly restricting \(S\) to a
+non-empty open set and making a surjective étale extension and a
+surjective radicial extension of \(S\), we can find a commutative
+diagram</p>
+<div class="displaymath" id="disp-XIII-3-15">
+\[
+\xymatrix{{X}\ar[r]^{i}\ar[d]_{f}&amp;{P}\ar[ld]^{q}\\{Y}}
+\]
+</div>
+<p>where \(P\) is a scheme smooth over \(S\), \(X\) the complement
+in \(P\) of a divisor with normal crossings relative to \(S\) and \(g\) a proper morphism. If \(F\) is a constant sheaf
+of order prime to the residue characteristics of \(S\), every
+torsor under \(F\) is tamely ramified on \(P\)
+relative to \(S\) (<a class="ref" href="#XIII.2.3">3</a> b)). The fact that \((F,f)\) is
+cohomologically proper relative to \(S\) in dimension \(\leqslant 1\)
+and that \(f_*\Phi\) is constructible then follows
+from <a class="ref" href="#XIII.2.7">7</a>.</p>
+<h3 id="sub-XIII-3-16">4) Proof of 2) b)</h3>
+<p>4) 1. Case where \(\Phi\) is a gerbe.</p>
+<p>We can find a surjective étale morphism of finite type \(p
+\colon X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), such that \(p^*\Phi\) is a trivial gerbe. By
+descent, as in 3)2, we see that it suffices to prove the
+theorem for \(X_1\), \(X_1\times_X X_1\) and
+\(X_1\times_X X_1\times_X X_1\). We are therefore reduced to the case where
+\(\Phi\) is the gerbe of torsors under a constructible sheaf of groups
+\(F\), whose fibres are of order prime to the
+residue characteristics of \(S\).</p>
+<p>According to SGA 4 IX 2.14, we can find a finite family of
+finite morphisms \(p_i \colon Z_i \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), and, for each \(i\), a
+finite constant sheaf of groups \(C_i\), of order prime to the
+residue characteristics of \(S\), such that we have a
+monomorphism</p>
+<div class="displaymath" id="disp-XIII-3-17">
+\[
+j\colon F \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \prod_{i} p_{i*}C_i=G .
+\]
+</div>
+<p>Let \(\Phi_i\) be the stack of torsors under \(C_i\) and \(\Psi\) the stack of
+torsors under \(G\). It follows from 2) a) that, after possibly
+restricting \(S\) to a non-empty open set, we can assume that the
+\((C_i,fp_i)\) are cohomologically proper relative to \(S\) in
+dimension \(\leqslant 1\), and that the stacks \(f_*p_{i*}\Phi_i\) are
+\(1\)-constructible. It then follows from <a class="ref" href="#XIII.1.9">9</a> that the
+\((p_{i*}C_i,f)\) are cohomologically proper relative to \(S\)
+in dimension \(\leqslant 1\); the same therefore holds for \((G,f)\). Moreover,
+since \(p_{i*}\Phi_i\) is equivalent to the stack of torsors under the
+group \(p_{i*}C_i\) (SGA 4 VIII 5.8), we see that \(f_*\Psi\) is
+\(1\)-constructible.</p>
+<p>Since \(\mathrm{R}^1f_*G\) is constructible, we can find a sheaf
+representable by an étale \(Y\)-scheme of finite type \(T\) and
+an epimorphism</p>
+<div class="displaymath" id="disp-XIII-3-18">
+\[
+a \colon T \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathrm{R}^1f_*G
+\]
+</div>
+<p>(SGA 4 IX 2.7); moreover we can assume that the image of the identical
+section of \(T(T)\) is defined by a torsor \(Q\) on \(X\times_Y
+T=X_T\), with group \(G|X_T\). Let \(f_T \colon X_T \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T\) be the canonical
+morphism, \(F_T=F|X_T\), etc. According to 1) b) we can assume,
+after possibly restricting \(S\) to a non-empty open set, that
+\((Q/F_T,f_T)\) is cohomologically proper relative to \(S\) in
+dimension \(\leqslant 0\) and that \(f_{T*}(Q/F_T)\) is constructible. It
+then follows from <a class="ref" href="#XIII.3.1.2">1.2</a> that \(f_*\Psi\) is constructible.</p>
+<p>Let us show that \((F,f)\) is cohomologically proper relative to
+\(S\) in dimension \(\leqslant 1\). By <a class="ref" href="#XIII.1.13">13</a> 2) it suffices to
+prove that, for every scheme \(Y_1\) étale over \(Y\) and for every
+torsor \(Q_1\) over \(X_1=X\times_Y Y_1\), if \(f_1 \colon X_1 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y_1\) is
+the canonical morphism, then \((Q_1/F_1,f_1)\) is cohomologically
+proper relative to \(S\) in dimension \(\leqslant 0\). Now, by
+definition of \(T\), \(Q_1\) is, locally for the étale topology
+of \(Y_1\), the inverse image of \(Q\), which proves our
+reduction.</p>
+<p>4) 2. General case.</p>
+<p>Using lemma <a class="ref" href="#XIII.6.1.1">1.1</a>, 4)1 and 1) a) one sees that,
+after restricting \(S\) to a non-empty open set, one may
+assume \(S(f_*\Phi)\) constructible and \((S\Phi,f)\) cohomologically
+proper relative to \(S\) in dimension \(\leqslant 0\). One may then
+find a sheaf representable by a finite-type étale \(Y\)-scheme
+\(T\) and an epimorphism</p>
+<div class="displaymath" id="disp-XIII-3-19">
+\[
+a \colon T \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S(f_*\Phi).
+\]
+</div>
+<p>We resume the notations of 4)1, and we set further \(Z=T\times_Y T\),
+\(X_Z=X\times_Y Z\) and we denote by \(f_Z \colon X_Z \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\) the
+canonical morphism. One may assume \(T\) chosen so that the image \(q\) of the
+identity section of \(T(T)\) under \(a\) is defined by an object \(p\)
+of \((f_*\Phi)_T=\Phi_{X_T}\). Let \(p_1\) and \(p_2\) (resp.  \(q_1\) and
+\(q_2\)) be the inverse images of \(p\) (resp.  \(q\)) under the two projections
+of \(Z\) onto \(T\). One may assume, after restricting \(S\) to
+a non-empty open set, that \((\operatorname{\mathbf{Aut}}_{X_T}(p),f_T)\) is
+cohomologically proper relative to \(S\) in dimension \(\leqslant 1\),
+that \((\operatorname{\mathbf{Hom}}_{X_Z}(p_1,p_2),f_Z)\) is cohomologically proper
+relative to \(S\) in dimension \(\leqslant 0\), and that
+\(f_{T*}(\operatorname{\mathbf{Aut}}_{X_T}(p))\), \(f_{Z*}(\operatorname{\mathbf{Hom}}_{X_Z}(p_1,p_2))\) are
+constructible ( a)1) and 4)1)).</p>
+<p>One first deduces from this that, for every scheme \(Y_1\) étale over \(Y\) and for every pair of objects \(y\), \(y_1\) of \((f_*\Phi)_{Y_1}\), the
+sheaf \(\operatorname{\mathbf{Aut}}_{Y_1}(y)\) (resp. \(\operatorname{\mathbf{Hom}}_{Y_1}(y,y_1)\)) is
+constructible, such a sheaf being, locally for the étale
+topology of \(Y_1\), the inverse image of \(f_{T*}(\operatorname{\mathbf{Aut}}_{X_T}(p))\)
+(resp. of \(f_{Z*}(\operatorname{\mathbf{Hom}}_{X_Z}(p_1,p_2))\)).</p>
+<p>It remains to prove that \((\Phi,f)\) is cohomologically proper
+relative
+to \(S\) in dimension \(\leqslant 1\). For this it suffices to show that,
+for every \(S'\)-scheme \(S\) and for every geometric point
+\(\overline{y}'\) of \(Y\), if one denotes by \(\overline{Y}\) the strict
+localization of \(Y\) at \(y'\), \(\overline{X}=X \times_Y \overline{Y}\), etc.,
+then the canonical functor</p>
+<div class="displaymath" id="disp-XIII-3-20">
+\[
+\overline{\varphi} \colon \Phi(\overline{X}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\Phi'(\overline{X'})
+\]
+</div>
+<p>is an equivalence of categories.</p>
+<p>Let us show that \(\overline{\varphi}\) is fully faithful. Let
+\(x\), \(y \in \Phi(\overline{X})\), \(x'\), \(y'\) their images in
+\(\Phi'(\overline{X'})\) and let us show that the canonical morphism</p>
+<div class="equation" id="eq:XIII.4.*">
+\[
+\tag{*} {\operatorname{Hom}_{\overline{X}}(x,y)
+\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \operatorname{Hom}_{\overline{X'}}(x',y') }
+\]
+</div>
+<p>is bijective. By definition of \(T\) there exist two morphisms of
+\(\overline{Y}\) into \(T\) such that \(x\) and \(y\) are the inverse images
+of \(p\) under these two morphisms. This amounts to saying that there is a
+morphism \(\overline {Y} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\), whence a morphism \(h\colon
+\overline{X} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_Z\) such that one has</p>
+<div class="displaymath" id="disp-XIII-3-21">
+\[
+h^*(p_1)=x \qquad h^*(p_2)=y.
+\]
+</div>
+<p>Consequently one has a canonical isomorphism</p>
+<div class="displaymath" id="disp-XIII-3-22">
+\[
+\operatorname{\mathbf{Hom}}_{\overline{X}}(x,y)=h^*(\operatorname{\mathbf{Hom}}_{X_Z}(p_1,p_2) ).
+\]
+</div>
+<p>but, taking into account the fact that \((\operatorname{\mathbf{Hom}}_{X_Z}(p_1,p_2),f_Z)\) is
+cohomologically proper relative to \(S\) in dimension \(\leqslant 0\),
+one sees that the same holds for
+\((\operatorname{\mathbf{Hom}}_{\overline{X}}(x,y),\overline{f})\), which proves that the
+morphism (<a class="eqref" href="#eq:XIII.4.*">*</a>) is bijective.</p>
+<p>Let us show that \(\overline{\varphi}\) is essentially surjective. Let
+\(x'\in \Phi'(\overline{X'})\). Since \((S\Phi,f)\) is cohomologically
+proper relative to \(S\) in dimension \(\leqslant 0\), the canonical
+morphism</p>
+<div class="displaymath" id="disp-XIII-3-23">
+\[
+\mathrm{H}^0(\overline{X},\overline{S\Phi}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\mathrm{H}^0(\overline{X'},\overline{S\Phi}')
+\]
+</div>
+<p>is bijective. Let \(G'\) be the maximal subgerbe of \(\Phi'\)
+generated by \(x'\); there then exists a maximal subgerbe \(G\) of
+\(\overline{\Phi}\) whose inverse image on \(\overline{X'}\) is
+\(G'\). By 4)1 \((G,\overline{f})\) is cohomologically proper
+relative to \(S\) in dimension \(\leqslant 1\); consequently the canonical
+functor</p>
+<div class="displaymath" id="disp-XIII-3-24">
+\[
+G(\overline{X}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G'(\overline{X'})
+\]
+</div>
+<p>is an equivalence of categories, which proves the existence
+of an element \(x\) of \(\Phi(\overline{X})\) whose image in
+\(\Phi'(X')\) is isomorphic to \(x'\) and completes the
+proof of the theorem.</p>
+<div class="thm thm-plain sublemme" id="XIII.3.1.1">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.1.1"></span>
+Let \(S\) be a locally Noetherian scheme and</p>
+<div class="displaymath" id="disp-XIII-3-25">
+\[
+\xymatrix@C=.5cm{{\Phi}\ar[r]^p&amp;{\Phi_1}\ar@&lt;2pt&gt;[rr]^{p_1,p_2}\ar@&lt;-2pt&gt;[rr]&amp;&amp;{\Phi_2}}
+\]
+</div>
+<p>an exact diagram of stacks over \(S\) (<a class="ref" href="#XIII.1.10.1">10.1</a>). If \(\Phi_1\)
+is constructible, so is \(\Phi\). If, for every
+scheme \(S'\) étale over \(S\) and for every pair
+of objects
+\(x_1,~y_1\) of \((\Phi_1)_{S'}\) the sheaf \(\operatorname{\mathbf{Hom}}_{S'}(x_1,y_1)\)
+is constructible, then, for every pair of objects \(x,~y\) of
+\(\Phi_{S'}\), the same holds for \(\operatorname{\mathbf{Hom}}_{S'}(x,y)\). Suppose
+that \(\Phi_1\) is \(1\)-constructible (<a class="ref" href="#XIII.0">0</a>) and that \(\Phi_2\) is
+constructible, then \(\Phi\) is \(1\)-constructible.</p></div>
+</div>
+<p>For every scheme \(S'\) étale over \(S\) and for every object \(x\) of
+\(\Phi_{S'}\), one has a monomorphism</p>
+<div class="displaymath" id="disp-XIII-3-26">
+\[
+\operatorname{\mathbf{Aut}}_{S'}(x)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{\mathbf{Aut}}_{S'}(p(x)).
+\]
+</div>
+<p>It therefore follows from SGA 4 IX 2.9 that, if \(\Phi_1\) is
+constructible, so is \(\Phi\), and the second
+assertion of the lemma is proved in the same way.</p>
+<p>Suppose now \(\Phi_1\) \(1\)-constructible and \(\Phi_2\)
+constructible. The morphism \(p\) induces on the sheaves of
+maximal subgerbes a morphism</p>
+<div class="displaymath" id="disp-XIII-3-27">
+\[
+\varphi\colon S\Phi\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\Phi_1.
+\]
+</div>
+<p>Let \(G\) be the image of \(S\Phi\) under \(\varphi\); by SGA 4 IX 2.9,
+\(G\) is a constructible sheaf. One may therefore find a sheaf
+representable by a finite-type étale \(S\)-scheme \(T\) and
+an epimorphism</p>
+<div class="displaymath" id="disp-XIII-3-28">
+\[
+a\colon T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G
+\]
+</div>
+<p>(SGA 4 IX 2.7).
+Moreover one may choose \(T\) so that the image \(y\) of the
+identity section of \(T(T)\) under \(a\) is defined by an object \(x_1\) of
+\((\Phi_1)_T\) of the form \(x_1=p(x)\), where \(x\in\Phi_T\).</p>
+<p>It suffices to show that, for every point \(s\) of \(S\), there exists a
+non-empty open set \(U\) of \(\overline{\{ s\} }\) such that \(S\Phi|U\) is
+locally constant constructible. Let \(s\in S\), \(\overline{s}\) a
+geometric point over \(s\) and \(\overline{y}_1,\dots,\overline{y}_n\) the elements of \(G_{\overline{s}}\). By
+definition of \(T\) there exist morphisms
+\(h_i\colon\overline{s}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T\) such that one has
+\(h_i^*(y)=\overline{y}_i\). Let \(S'\) be the fibre product over \(S\) of
+\(n\) schemes isomorphic to \(T\), \(h\colon\overline{s}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S'\) the
+fibre product of the \(h_i\), \(y_i\) (resp. \(x_i\)) the inverse image of
+\(y\) (resp. \(x\)) under the \(i\)-th projection of \(S'\) onto \(T\). Let
+\(F_i\) be the subsheaf of \(S\Phi |S'\) inverse image of \(y_i\)
+and let us show that the \(F_i\) are constructible. The sheaf \(F_i\) is
+a quotient of the sheaf \(F'_i\) such that, for every scheme \(S''\)
+étale over \(S'\), one has</p>
+<div class="displaymath" id="disp-XIII-3-29">
+\begin{multline*}
+F'_i(S'') = \{\text{classes mod. isomorphism of objects $z$ of
+$\Phi_{S''}$ equipped}\\
+\text{ with an isomorphism $i\colon p(z)\simeq p(x_i|S'')$}\}.
+\end{multline*}
+</div>
+<p>It suffices to show that the \(F_i'\) are constructible. Now, if one
+sets \(z_i=p_1p(x_i)\), \(z_i'=p_2p(x_i)\), one has a monomorphism</p>
+<div class="displaymath" id="disp-XIII-3-30">
+\[
+\Psi_i\colon F'_i\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\operatorname{\mathbf{Isom}}_{S'}(z_i,z_i'),
+\]
+</div>
+<p>obtained by associating, to every scheme \(S''\) étale over \(S'\) and
+to every object \(z\) of \(\Phi_{S''}\) such that one has an isomorphism
+\(i\colon p(z)\simeq p(x_i|S'')\), the isomorphism of \(z_i\) onto \(z_i'\)
+defined by the condition that the diagram</p>
+<div class="displaymath" id="disp-XIII-3-31">
+\[
+\xymatrix@C=1.2cm{{p_1p(z)}\ar[r]^-{p_1(i)}\ar[d]_-j&amp;{z_i}\ar[d]\\{p_2p(z)}\ar[r]^-{p_2(i)}&amp;{z'_i}}
+\]
+</div>
+<p>be commutative (\(j\) is the canonical morphism associated with the
+exact diagram).</p>
+<p>The morphism \(\Psi_i\) is injective, for to say that two objects \(z,~z'\),
+such that we have isomorphisms \(i\colon p(z)\overset{\sim}{\longrightarrow}
+p(x_i|S''),~i'\colon p(z')\overset{\sim}{\longrightarrow} p(x_i|S'')\), define the
+same element of \(\operatorname{\mathbf{Isom}}_{S''}(z_i,z'_i)\) amounts to
+saying that we have \(p_1(i'^{-1}i)=p_2(i'^{-1}i)\), i.e. that \(i'^{-1}i\)
+comes from an isomorphism \(z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} z'\). The sheaf \(F'_i\), being a
+subsheaf of \(\operatorname{\mathbf{Isom}}_{S'}(z_i,z'_i)\), is constructible.</p>
+<p>Since one can find a non-empty open set \(U\) of \(\overline{\{ s\}}\)
+such that \(y_1|U,\dots,y_n|U\) generate \(G\), it follows from
+lemma <a class="ref" href="#XIII.6.1.2">1.2</a> below that \(S\Phi |U\) is constructible,
+hence, after possibly shrinking \(U\), \(S\Phi |U\) is locally constant
+constructible.</p>
+<div class="thm thm-plain sublemme" id="XIII.3.1.2">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.1.2"></span>
+Let \(S\) be a locally Noetherian scheme, \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\)
+a morphism, \(F\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} G\) a monomorphism of sheaves of groups on \(X\), \(\Psi\) (resp. \(\Psi_1\)) the stack of torsors under \(F\)
+(resp. under \(G\)), \(\Phi=f_*\Psi\), \(\Phi_1=f_*\Psi_1\). Suppose given
+a sheaf on \(S\) representable by an étale \(S\)-scheme
+of finite type \(T\) and a surjective morphism</p>
+<div class="displaymath" id="disp-XIII-3-32">
+\[
+a\colon T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\Phi_1\simeq\mathrm{R}^1f_*G,
+\]
+</div>
+<p>so that there exists a torsor \(Q\) on \(X_T=X\times_ST\) with group
+\(G|X_T\) which defines in \(\mathrm{R}^1f_*G(T)\) the image under \(a\) of the
+identity section of \(T(T)\). Let \(f_T\colon X_T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T\) be the canonical
+morphism and set \(F_T=F|X_T\). Suppose that \(\Phi_1\) is
+\(1\)-constructible and that \(f_{T*}(Q/F_T)\) is constructible. Then
+\(\Phi\) is \(1\)-constructible.</p></div>
+</div>
+<p>It suffices indeed to copy the proof
+of <a class="ref" href="#XIII.3.1.1">1.1</a>, the fact that we have morphisms \(\Psi_i\)
+being replaced by the fact that we have isomorphisms</p>
+<div class="displaymath" id="disp-XIII-3-33">
+\[
+F'_i\overset{\sim}{\longrightarrow} f_*(Q/F_T)|S'.
+\]
+</div>
+<div class="thm thm-remark subremarque" id="XIII.3.1.3">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.1.3"></span>
+Suppose
+that \(k=\mathit{k}(s)\) is of characteristic zero; then the
+schemes of finite type over \(\overline{k}\) of dimension \(\leqslant\dim X\)
+are strongly desingularizable, and the proof
+of <a class="ref" href="#XIII.3.1">1</a> allows one to prove the following results:</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <p>There exists a non-empty open set \(S_1\) of \(S\) such that, for every
+scheme \(S'\) over \(S_1\) whose maximal points are of
+characteristic zero and for every locally
+constant constructible sheaf of sets \(F\) on \(X'=X\times_SS'\), \((F,f')\) is
+cohomologically proper relative to \(S'\) in dimension \(\leqslant
+0\).</p></li>
+<li><span class="item-label">b)</span> <p>If all the residue characteristics of \(S\) are
+zero, there exists a non-empty open set \(S_1\) of \(S\) such that, for every
+scheme \(S'\) over \(S_1\) and for every locally constant
+constructible sheaf of groups \(F\) on \(X'\), \((F,f')\) is
+cohomologically proper relative to \(S'\) in dimension \(\leqslant1\).</p></li>
+</ol>
+<p>It suffices indeed to copy the proof of
+<a class="ref" href="#XIII.3.1">1</a>.2) a). The proposition <a class="ref" href="#XIII.2.7">7</a> used in
+3) 4 applies to the case of a locally constant sheaf \(F\), for,
+resuming the notation of 3)4, every torsor under \(F\) is
+tamely ramified over \(P\) relative to \(S\) since
+all the residue characteristics of \(S\) are zero.</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="XIII.3.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.2"></span>
+Let \(k\) be a field of characteristic \(p\geqslant 0\), \(p'\) the set
+of prime numbers distinct from \(p\), \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k\) a coherent
+morphism.</p>
+<ol class="enumerate">
+<li><span class="item-label">1)</span> <p>For every sheaf of sets \(F\), \((F,f)\) is
+cohomologically proper in dimension \(\leqslant 0\).</p></li>
+<li><span class="item-label">2)</span> <p>Suppose that one of the two following conditions is satisfied:</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <p>\(f\) is of finite type and the schemes of finite type of
+dimension \(\leqslant\dim X\) over an algebraic closure of \(k\) are
+strongly desingularizable.</p></li>
+<li><span class="item-label">b)</span> <p>The schemes of finite type over an algebraic
+closure of \(k\) are
+strongly desingularizable.</p></li>
+</ol>
+<p>Then, for every sheaf of ind-\(p'\)-groups \(F\), \((F,f)\) is
+cohomologically proper in dimension \(\leqslant 1\).</p></li>
+</ol></div>
+</div>
+<p>Let \(F\) be a sheaf of sets (resp. of
+ind-\(p'\)-groups). By SGA 4 IX 2.7.2 one can write
+\(F\) as a filtered direct limit</p>
+<div class="displaymath" id="disp-XIII-3-34">
+\[
+F=\varinjlim F_i,
+\]
+</div>
+<p>where the \(F_i\) are constructible sheaves of sets (resp. of
+ind-\(p'\)-groups). Since \(f\) is coherent, \(f_*\)
+(resp. \(\mathrm{R}^1f_*\)) commutes with direct limits (SGA 4 VII 3.3). If
+one knows that the \((F_i,f)\) are cohomologically proper in
+dimension \(\leqslant 0\) (resp. that every sheaf of sets is
+cohomologically proper in dimension \(\leqslant 0\) and that the \((F_i,f)\)
+are cohomologically proper in dimension \(\leqslant 1\)), the same will hold
+for \((F,f)\). We may therefore suppose \(F\) constructible.</p>
+<p>If we suppose \(f\) of finite type (resp. satisfying a)), the
+proposition follows from <a class="ref" href="#XIII.3.1">1</a> 1) b) (resp. from
+<a class="ref" href="#XIII.3.1">1</a> 2) b)). Let us now prove <a class="ref" href="#XIII.3.2">2</a> when we no longer
+suppose \(f\) of finite type. For every scheme \(S'\) over
+\(k\) and for every geometric point \(\overline{s}\) of \(S'\), we
+denote by \(\overline{k}\) (resp. \(\overline{S'}\)) the strict localization of
+\(k\) at \(\overline{s}\) (resp. of \(S'\) at \(\overline{s}\)),
+\(\overline{X}\) the inverse image of \(X\) over \(\overline{k}\), and we
+consider the cartesian square</p>
+<div class="displaymath" id="disp-XIII-3-35">
+\[
+\xymatrix@C=1.2cm{{\overline{X}}\ar[d]_-{\overline{f}}&amp;{\overline{X'}}\ar[l]_g\ar[d]^-{\overline{f}'}\\{\overline{k}}&amp;{\overline{S'}}\ar[l]}
+\]
+</div>
+<p>It suffices to prove that, for every \(S'\), for every \(\overline{s}\), the
+canonical morphism</p>
+<div class="displaymath" id="disp-XIII-3-36">
+\[
+\mathrm{H}^0(\overline{X},\overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\mathrm{H}^0(\overline{X'},\overline{F'})\qquad
+\text{(resp.  $\mathrm{H}^1(\overline{X},\overline{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+\mathrm{H}^1(\overline{X'},\overline{F'})$)}
+\]
+</div>
+<p>is an isomorphism. It suffices to show that we have the relations</p>
+<div class="equation" id="eq:XIII.3.*">
+\[
+\tag{*} \overline{F}\simeq g_*g^*\overline{F}\qquad
+\text{(resp.  $\mathrm{R}^1g_*(g^*\overline{F})=0$).}
+\]
+</div>
+<p>Now, under this form, the question is local on \(X\) for the étale
+topology. We may therefore suppose \(X\) affine; by passage to the
+limit we may suppose \(X\) of finite type over \(k\). One then knows that
+\((F,f)\) is cohomologically proper in dimension \(\leqslant 0\)
+(resp. \(\leqslant 1\)) and that the same holds when one replaces \(X\) by
+an étale scheme of finite type over \(X\), which proves
+(<a class="eqref" href="#eq:XIII.3.*">*</a>).</p>
+<div class="thm thm-plain theoreme" id="XIII.3.3">
+  <div class="thm-head"><span class="thm-name">Theorem</span> <span class="thm-num">3</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.3"></span>
+Let \(S\) be an irreducible scheme with generic point
+\(s\), \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) a morphism of finite
+presentation. Suppose that the schemes of finite type of dimension
+\(\leqslant\dim X_s\) over an algebraic closure \(\overline{k}\) of
+\(k\) are desingularizable <span class="upshape">(EGA IV 7.9.1)</span>. Then, if \(\mathbb{L}\)
+denotes the set of prime numbers distinct from the
+residue characteristics of \(S\), one can find a non-empty
+open set \(S_1\) of \(S\) such that the morphism \(f|S_1\) is
+universally locally \(1\)-aspherical for \(\mathbb{L}\).</p></div>
+</div>
+<p>We may suppose \(S\) integral and \(X\) reduced (SGA 4
+VIII 1.1). By passage to the limit we may suppose \(S\)
+Noetherian. Moreover, to prove the theorem, it
+suffices to do so after a finite extension \(S_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\), where \(S_1\)
+is an integral scheme and where \(S_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) is composed
+of étale extensions and surjective radicial extensions.</p>
+<p>Let us first show that, after possibly restricting \(S\) to a non-empty open
+set, \(f\) is universally locally \(0\)-acyclic. After possibly
+making a radicial extension of \(\mathit{k}(s)\), we may suppose that the
+morphism \((X_s)_\mathrm{r\acute{e}d}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} s\) is separable; we may therefore suppose,
+after possibly restricting \(S\) to a non-empty open set and making
+a surjective radicial extension of \(S\), that the morphism \(f\) is
+flat, with separable geometric fibres (EGA IV
+12.1.1), which entails that \(f\) is universally
+\(0\)-acyclic (SGA 4 XV 4.1).</p>
+<p>Let us show that, up to restricting \(S\) to a non-empty open set,
+\(f\) is universally locally \(1\)-aspherical for
+\(\mathbb{L}\). Up to making a
+finite extension of \(\mathit{k}(s)\), which is allowable since it can be
+regarded as compounded of an étale extension and a
+radicial extension, one can find a proper surjective morphism
+\(p_s\colon Y_s\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X_s\), where \(Y_s\) is a scheme smooth over \(S\),
+of the same dimension as \(X_s\), and one may suppose that \(p_s\)
+comes from a proper surjective morphism \(p\colon Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\), where \(Y\)
+is a scheme smooth over \(S\) (EGA IV 9.6.1 and 12.1.6). It suffices to
+show that, up to restricting \(S\) to a non-empty open set,
+for every diagram with cartesian squares</p>
+<div class="displaymath" id="disp-XIII-3-37">
+\[
+\xymatrix{{S''}\ar[d]_i&amp;{X ''}\ar[d]^j\ar[l]_{f''}\\{S'}\ar[d]&amp;{X'}\ar[d]\ar[l]_{f'}\\{S}&amp;{X,}\ar[l]_f}
+\]
+</div>
+<p>where \(i\) is étale of finite presentation, and for every
+sheaf of ind-\(\mathbb{L}\)-groups \(F\) on \(S''\), if \(\Phi\) is the stack
+of torsors under \(F\), then the canonical morphism</p>
+<div class="displaymath" id="disp-XIII-3-38">
+\[
+{f'}^*i_*\Phi \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} j_*{f''}^*\Phi
+\]
+</div>
+<p>is an equivalence. Let \(Z=Y\times_{X}Y,
+T=Y\times_{X}Y\times_{X}Y\). We have in a natural way a commutative
+diagram</p>
+<div class="displaymath" id="disp-XIII-3-39">
+\[
+\xymatrix{{S''}\ar[d]_i&amp;{X''}\ar[l]_{f''}\ar[d]_j&amp;{Y''}\ar[l]_{p''}\ar[d]&amp;{Z''}\ar[d]\ar@&lt;-.4ex&gt;[l]\ar@&lt;.4ex&gt;[l]&amp;{T''}\ar[d]\ar[l]\ar@&lt;-.8ex&gt;[l]\ar@&lt;.8ex&gt;[l]\\{S'}\ar[d]&amp;{X'}\ar[l]_{f'}\ar[d]&amp;{Y'}\ar[d]\ar[l]_{p'}&amp;{Z'}\ar[d]\ar@&lt;-.4ex&gt;[l]\ar@&lt;.4ex&gt;[l]&amp;{T'}\ar[d]\ar[l]\ar@&lt;-.8ex&gt;[l]\ar@&lt;.8ex&gt;[l]\\{S}&amp;{X}\ar[l]_f&amp;{Y}\ar[l]_p&amp;{Z'}\ar@&lt;-.4ex&gt;[l]\ar@&lt;.4ex&gt;[l]&amp;{T'}\ar[l]\ar@&lt;-.8ex&gt;[l]\ar@&lt;.8ex&gt;[l]}
+\]
+</div>
+<p>Let
+\(q\colon Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) and \(r\colon T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X\) be the canonical morphisms,
+the notations \(q', r', q'', r''\) having an
+evident meaning. By <a class="ref" href="#XIII.1.11">11</a> 2), we have the following
+essentially commutative diagram, whose rows are exact:</p>
+<div class="displaymath" id="disp-XIII-3-40">
+\[
+\xymatrix{{f'^* i_*\Phi}\ar[r]\ar[d]_a&amp;{p'_*p'^*(f'^*i_*\Phi)}\ar[d]_b\ar@&lt;-.4ex&gt;[r]\ar@&lt;.4ex&gt;[r]&amp;{q'_*q'^*(f'^*i_*\Phi)}\ar[d]_c\ar[r]\ar@&lt;-.8ex&gt;[r]\ar@&lt;.8ex&gt;[r]&amp;{r'_*r'^*(f'^*i_*\Phi)}\ar[d]_d\\{j_*f''^*\Phi}\ar[r]&amp;{j_*p''_*p''^*(f''^*\Phi)}\ar@&lt;-.4ex&gt;[r]\ar@&lt;.4ex&gt;[r]&amp;{j_*q''_*q''^*(f''^*\Phi)}\ar[r]\ar@&lt;-.8ex&gt;[r]\ar@&lt;.8ex&gt;[r]&amp;{j_*r''_*r''^*(f''^*\Phi)}}
+\]
+</div>
+<p>Since \(Y\) is smooth over \(S\), the morphism \(fp\) is universally
+locally \(1\)-aspherical for \(\mathbb{L}\) (SGA XV 2.1),
+and it follows from <span class="cite">[<a class="cite-src" id="XIII.2-cite-10" href="#XIII.2">2</a>]</span> that \(b\) is an equivalence of
+categories. On the other hand, up to restricting \(S\) to a
+non-empty open set, one may suppose that the morphisms \(Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) and \(T\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}
+S\) are universally locally \(0\)-acyclic. It follows
+that the functors \(c\) and \(d\) are fully faithful, and the
+diagram above then shows that \(a\) is an equivalence, which
+completes the proof.</p>
+<div class="thm thm-plain corollaire" id="XIII.3.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">4</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.4"></span>
+Let \(k\) be a field of characteristic \(p\geqslant0\), \(p'\)
+the set of prime numbers distinct from \(p\), \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k\) a
+coherent morphism. Suppose one of the two following
+conditions is satisfied:</p>
+<ol class="enumerate">
+<li><span class="item-label">a)</span> <p>\(f\) is of finite type and the schemes of finite type of
+dimension \(\leqslant\dim X\) over an algebraic closure of \(k\)
+are desingularizable.</p></li>
+<li><span class="item-label">b)</span> <p>The schemes of finite type over an algebraic
+closure of \(k\) are desingularizable.</p></li>
+</ol>
+<p>Then \(f\) is universally locally \(1\)-aspherical for \(p'\).</p></div>
+</div>
+<p>Case a) follows from <a class="ref" href="#XIII.3.3">3</a>. In case b), the question
+being local on \(X\), one may suppose \(X\) affine; by passage
+to the limit (SGA 4 XV 1.3), one reduces to the case where \(X\) is
+of finite type over \(k\).</p>
+<div class="thm thm-plain corollaire" id="XIII.3.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">5</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="XIII.3.5"></span>
+Let
+\(S\) be an irreducible scheme with generic point
+\(s\), \(f\colon X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\) a morphism of finite
+presentation. Suppose that the schemes of finite type of dimension
+\(\leqslant\dim X_s\) over an algebraic closure \(\overline{k}\)
+of \(\mathit{k}(s)\) are strongly desingularizable <span class="upshape">(SGA 5 I 3.1.5)</span>. If
+\(\mathbb{L}\) denotes the set of prime numbers distinct from the
+residue characteristics of \(S\), one can find a non-empty open
+set \(S_1\) of \(S\) such that, for every specialization
+\(\overline{s}_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{s}_2\) of geometric points of \(S_1\), the
+specialization morphism (<a class="ref" href="#XIII.2.10">10</a>)</p>
+<div class="displaymath" id="disp-XIII-3-41">
+\[
+\pi_1^{\mathbb{L}}(X_{\overline{s}_1})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\pi_1^{\mathbb{L}}(X_{\overline{s}_2})
+\]
+</div>
+<p>is bijective.</p></div>
+</div>
+<p>By <a class="ref" href="#XIII.3.1">1</a> and <a class="ref" href="#XIII.3.3">3</a>, one may, up to
+restricting \(S\) to a non-empty open set, suppose that \(f\) is
+locally \(1\)-aspherical for \(\mathbb{L}\), and that, for every sheaf
+of finite constant \(\mathbb{L}\)-groups \(F\) on \(X\), \((F,f)\) is
+cohomologically proper in dimension \(\leqslant 1\). It then follows
+from <a class="ref" href="#XIII.1.14">14</a> that, for every specialization
+\(\overline{s}_1\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\overline{s}_2\) of geometric points of \(S_1\), the
+specialization morphism</p>
+<div class="displaymath" id="disp-XIII-3-42">
+\[
+\left(\mathrm{R}^1 f_* F\right)_{\overline{s}_2} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \left(\mathrm{R}^1 f_*
+F\right)_{\overline{s}_1}
+\]
+</div>
+<p>is bijective. The corollary is nothing other than the translation of what
+precedes into the terms of fundamental groups.</p>
+<nav class="pager"><span><a href="XIII-2.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="XIII-4.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga1.html#XIII-3">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga1.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

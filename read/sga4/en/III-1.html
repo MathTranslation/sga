@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 1. Continuous functors — SGA 4</title>
+<meta name="description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé III, 1. Continuous functors. Definition 1.1 Let C and C&#x27; be two \mathcal{U}-sites and u : C \to C&#x27; a functor between the underlying categories. We say that u is continuous if for every…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4/en/III-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4/en/III-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4/fr/III-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 1. Continuous functors — SGA 4">
+<meta property="og:description" content="SGA 4 — Theory of Topoi and Étale Cohomology of Schemes, Exposé III, 1. Continuous functors. Definition 1.1 Let C and C&#x27; be two \mathcal{U}-sites and u : C \to C&#x27; a functor between the underlying categories. We say that u is continuous if for every…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4/en/III-1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 1. Continuous functors — SGA 4","url":"https://grothendiecksga.com/read/sga4/en/III-1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/read/sga4/en/","author":"A. Grothendieck et al."},"author":"J.L. Verdier","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4/fr/III-1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4</a> › Exposé III</nav>
+<main>
+<h2 id="III.1">1. Continuous functors</h2>
+<div class="thm thm-remark definition" id="III.1.1">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">1.1</span></div>
+  <div class="thm-body"><p>Let \(C\) and \(C'\) be two \(\mathcal{U}\)-sites and \(u : C \to C'\) a functor
+between the underlying categories. We say that \(u\) is <em>continuous</em> if for every sheaf of sets
+\(F\) on \(C'\), the presheaf \(X \mapsto F \circ u(X)\) on \(C\) is a sheaf.</p></div>
+</div>
+<p>This notion of continuity depends a priori on the universe \(\mathcal{U}\) for which the two sites
+are \(\mathcal{U}\)-sites. Proposition 1.5 shows that it does not depend on it.</p>
+<h3 id="III.1.1.1">1.1.1.</h3>
+<p>We denote by \(i : \widetilde{C} \to \widehat{C}\) (resp. \(i' : \widetilde{C}' \to \widehat{C}'\)) the canonical
+inclusion functor of sheaves into presheaves. By Definition 1.1, the functor \(u\) is
+continuous if and only if there exists a functor \(u_s : \widetilde{C}' \to \widetilde{C}\) such that the equality \(i u_s = u^* i'\) holds
+(with \(u^* F = F \circ u\) (I 5.0)).</p>
+<div class="thm thm-plain proposition" id="III.1.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a small site, \(C'\) a \(\mathcal{U}\)-site and \(u : C \to C'\)
+a functor between the underlying categories. The following properties are equivalent:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>The functor \(u\) is continuous.</p></li>
+  <li><span class="item-label">ii)</span> <p>For every object \(X\) of \(C\) and every sieve \(R \hookrightarrow X\) covering \(X\), the morphism
+\(u_! R \to u(X)\) is bicovering in \(\widehat{C}'\) (II 5.2 and I 5.1).<sup class="footnote-ref"><a id="III-fn1ref" href="#III-fn1">(∗)</a></sup></p></li>
+  <li><span class="item-label">iii)</span> <p>For every bicovering family \(H_i \to K\), \(i \in I\), of \(\widehat{C}\), the family of the
+\(u_! H_i \to u_! K\), \(i \in I\), is bicovering in \(\widehat{C}'\).</p></li>
+  <li><span class="item-label">iv)</span> <p>There exists a functor \(u^s : \widetilde{C} \to \widetilde{C}'\), commuting with inductive limits
+and "extending \(u\)", i.e. such that the diagram of canonical functors
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{\varepsilon_C} &amp; C' \ar[d]^-{\varepsilon_{C'}} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+is commutative up to isomorphism.</p></li>
+  </ol>
+  <p>Moreover, when \(C\) is no longer necessarily a small site, but a \(\mathcal{U}\)-site, we
+always have i) \(\Longleftrightarrow\) iv) and the functor \(u^s\) of iv) is necessarily a left adjoint of the
+functor \(u_s : \widetilde{C}' \to \widetilde{C}\), and is consequently determined up to unique isomorphism.</p>
+  </div>
+</div>
+<p><strong>Proof:</strong> The proof of i) \(\Longleftrightarrow\) iv) when \(C\) is a \(\mathcal{U}\)-site
+will be given in 4.2. Suppose \(C\) small. It is clear that iii) \(\Longrightarrow\) ii).</p>
+<p>i) \(\Longrightarrow\) iii): Let \(H_i \to K\), \(i \in I\), be a bicovering family of \(\widehat{C}\). For
+every sheaf \(F\) on \(C'\), the presheaf \(u^* F\) (I 5.0) is a sheaf on \(C\).
+Hence (II 5.3) the canonical map
+\[
+\mathrm{Hom}(K, u^* F) \longrightarrow \prod_i \mathrm{Hom}(H_i, u^* F) ,
+\]
+is bijective. By adjunction (I 5.1), we deduce that the canonical
+map
+\[
+\mathrm{Hom}(u_! K, F) \longrightarrow \prod_i \mathrm{Hom}(u_! H_i, F)
+\]
+is bijective. Consequently (II 5.3) the family \(u_! H_i \to u_! K\), \(i \in I\), is
+bicovering.</p>
+<p>ii) \(\Longrightarrow\) i): Let \(X\) be an object of \(C\), \(R \hookrightarrow X\) a covering sieve, \(F\) a
+sheaf on \(C'\). By (II 5.3), the map
+\[
+\mathrm{Hom}(u_! X, F) \longrightarrow \mathrm{Hom}(u_! R, F)
+\]
+is bijective. By adjunction (I 5.1), we deduce that the map
+\[
+\mathrm{Hom}(X, u^* F) \longrightarrow \mathrm{Hom}(R, u^* F)
+\]
+is bijective. Consequently \(u^* F\) is a sheaf.</p>
+<p>i) \(\Longrightarrow\) iv): We use the usual notation \(a\) and \(i\) (resp. \(a'\) and \(i'\))
+for the functors "associated sheaf" and "inclusion into presheaves".
+For every sheaf \(G\) on \(C\), we set \(u^s G = a' u_! i G\). For every sheaf \(F\)
+on \(C'\), we have the following sequence of natural isomorphisms:
+\[
+\mathrm{Hom}(G, u_s F) \simeq \mathrm{Hom}(iG, i u_s F) \simeq \mathrm{Hom}(iG, u^* i'F) \simeq \mathrm{Hom}(u_! iG, i'F) \simeq \mathrm{Hom}(a' u_! iG, F) .
+\]
+(The first isomorphism comes from the fact that \(i\) is fully faithful;
+the second isomorphism comes from the definition of \(u_s\); the third
+and fourth isomorphisms are obtained by adjunction). Consequently \(u^s\)
+is left adjoint to \(u_s\). In particular \(u^s\) commutes with inductive limits.
+For every presheaf \(K\) on \(C\) and every sheaf \(F\) on \(C'\), we have
+the following sequence of natural isomorphisms:
+\[
+\mathrm{Hom}(u^s a K, F) \simeq \mathrm{Hom}(a K, u_s F) \simeq \mathrm{Hom}(K, i u_s F) \simeq \mathrm{Hom}(K, u^* i'F) \simeq \mathrm{Hom}(u_! K, i'F) \simeq \mathrm{Hom}(a' u_! K, F)
+\]
+(the third isomorphism comes from the definition of \(u_s\); the others are
+obtained by adjunction); whence a functorial isomorphism \(u^s a K \simeq a' u_! K\).
+In particular, using this isomorphism when \(K\) is representable,
+we obtain, taking I 5.4 3) into account, a diagram commutative up to
+isomorphism:
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{\varepsilon_C} &amp; C' \ar[d]^-{\varepsilon_{C'}} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]</p>
+<p>iv) \(\Longrightarrow\) ii): Let \(h : C \to \widehat{C}\) (resp. \(h' : C' \to \widehat{C}'\)) be the functor which
+associates to an object the presheaf it represents. Consider the
+diagram:
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{h} &amp; C' \ar[d]^-{h'} \\
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' .
+}
+\]</p>
+<p>The upper square is commutative (I 5.4 3)) and we have \(a h = \varepsilon_C\), \(a' h' = \varepsilon_{C'}\).
+For every object \(K\) of \(\widehat{C}\), we have a canonical isomorphism (I 3.4):
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} h(X) \xrightarrow{\ \sim\ } K .
+\]
+Since the functors \(u_!\), \(u^s\), \(a\) and \(a'\) commute with inductive limits,
+we deduce isomorphisms:
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} u^s a h(X) \xrightarrow{\ \sim\ } u^s a K ,
+\]
+\[
+\varinjlim_{(h(X) \to K)\, \in\, \mathrm{ob}(C/K)} a' u_! h(X) \xrightarrow{\ \sim\ } a' u_! K .
+\]
+We have \(u_! h = h' u\) and, by hypothesis, we have an isomorphism \(a' h' u \simeq u^s a h\), whence
+an isomorphism:
+\[
+u^s a K \simeq a' u_! K ,
+\]
+which one immediately checks is functorial in \(K\). The diagram
+\[
+\xymatrix{
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' ,
+}
+\]
+is therefore commutative up to isomorphism. Since \(a i\) is isomorphic to the identity
+functor, we have an isomorphism \(u^s \simeq a' u_! i\), whence the uniqueness of \(u^s\). Let
+\(v : H \to K\) be a bicovering morphism of \(\widehat{C}\). Then \(a(v)\) is an isomorphism
+(II 5.3) and consequently \(a' u_!(v)\) (isomorphic to \(u^s a(v)\)) is an isomorphism.
+Hence \(u_!(v)\) is transformed by \(a'\) into an isomorphism, and consequently \(u_!(v)\)
+is bicovering (II 5.3), whence ii).</p>
+<p>The additional assertion, in the case \(C\) small, has been proved in
+the course of the proof, q.e.d.</p>
+<h3 id="III.1.2.1">1.2.1.</h3>
+<p>The functor \(u^s : \widetilde{C} \to \widetilde{C}'\) of 1.2 iv) can often be interpreted
+as an "inverse image" functor for a "morphism of topoi"
+\(\widetilde{C}' \to \widetilde{C}\), cf. IV 4.9. Its properties are summarized in the following
+proposition:</p>
+<div class="thm thm-plain proposition" id="III.1.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3</span></div>
+  <div class="thm-body">
+  <p>Let \(u : C \to C'\) be a continuous functor between a small
+site \(C\) and a \(\mathcal{U}\)-site \(C'\).</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The functor \(u^s\) is left adjoint to the functor \(u_s\).</p></li>
+  <li><span class="item-label">2)</span> <p>We have a canonical isomorphism \(u^s \simeq a' u_! i\).</p></li>
+  <li><span class="item-label">3)</span> <p>We have a canonical isomorphism \(u^s a \simeq a' u_!\).</p></li>
+  <li><span class="item-label">4)</span> <p>The functor \(u^s\) commutes with inductive limits.</p></li>
+  <li><span class="item-label">5)</span> <p>When the functor \(u_!\) is left exact (cf. I 5.4 4)), so is the functor
+\(u^s\). More generally the functor \(u^s\) commutes with the types of
+finite projective limits with which the functor \(u_!\) commutes.</p></li>
+  </ol>
+  </div>
+</div>
+<p><strong>Proof:</strong> Assertions 1), 2), 3), 4) have been proved in the course of
+the proof of 1.2. Assertion 5) follows from isomorphism 2), taking
+into account that \(i\) commutes with projective limits and that \(a'\) commutes
+with finite projective limits (II 4.1).</p>
+<div class="thm thm-remark remarque" id="III.1.4">
+  <div class="thm-head"><span class="thm-name">Remark</span> <span class="thm-num">1.4</span></div>
+  <div class="thm-body">
+  <p>By combining I 5.4 3) and 1.3 3) we obtain a diagram:
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{h} &amp; C' \ar[d]^-{h'} \\
+\widehat{C} \ar[r]^-{u_!} \ar[d]_-{a} &amp; \widehat{C}' \ar[d]^-{a'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}' ,
+}
+\]
+where the upper square is commutative and the lower square commutative up to
+isomorphism. But the functors \(a\), \(a'\), \(u_!\), \(u^s\) are only defined up to
+isomorphism. The reader may verify that one can choose the
+functors \(a\), \(a'\) and \(u^s\) in such a way that:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>The composite functors \(a h\) and \(a' h'\) are injective on the
+sets of objects;</p></li>
+  <li><span class="item-label">2)</span> <p>the diagram
+\[
+\xymatrix{
+C \ar[r]^-{u} \ar[d]_-{a h} &amp; C' \ar[d]^-{a' h'} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+is commutative.</p></li>
+  </ol>
+  <p>More precisely, one can choose the functors \(a\) and \(a'\) so as
+to satisfy condition 1). The functors \(a\) and \(a'\) being chosen, one can
+choose the functor \(u^s\) so as to satisfy condition 2).</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.1.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.5</span></div>
+  <div class="thm-body">
+  <p>Let \(\mathcal{U} \subset \mathcal{V}\) be two universes, \(C\) and \(C'\) two \(\mathcal{U}\)-sites,
+\(u : C \to C'\) a functor between the underlying categories. Then \(u\) is continuous relative
+to \(\mathcal{U}\) if and only if it is continuous relative to \(\mathcal{V}\). Moreover,
+when \(u\) is continuous, we denote by \(u^s_{\mathcal{U}}\) (resp. \(u^s_{\mathcal{V}}\)) the functor between
+categories of \(\mathcal{U}\)-sheaves (resp. \(\mathcal{V}\)-sheaves) introduced in 1.2 iv). Then
+the diagram
+\[
+(1.5.1) \qquad
+\xymatrix{
+\widetilde{C}_{\mathcal{U}} \ar[r]^-{u^s_{\mathcal{U}}} \ar[d] &amp; \widetilde{C}'_{\mathcal{U}} \ar[d] \\
+\widetilde{C}_{\mathcal{V}} \ar[r]_-{u^s_{\mathcal{V}}} &amp; \widetilde{C}'_{\mathcal{V}} ,
+}
+\]
+where the vertical functors are the canonical inclusion functors,
+is commutative up to canonical isomorphism.</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> We shall give the proof only in the case where \(C\) is \(\mathcal{U}\)-small.
+The general case will be proved in 4.3. It is clear that if the functor \(u^*\)
+transforms every \(\mathcal{V}\)-sheaf on \(C'\) into a \(\mathcal{V}\)-sheaf on \(C\), it transforms every
+\(\mathcal{U}\)-sheaf on \(C'\) into a \(\mathcal{U}\)-sheaf on \(C\). Suppose that \(u^*\) transforms every
+\(\mathcal{U}\)-sheaf on \(C'\) into a \(\mathcal{U}\)-sheaf on \(C\). We denote by \(\widehat{C}_{\mathcal{U}} \hookrightarrow \widehat{C}_{\mathcal{V}}\) (resp. \(\widehat{C}'_{\mathcal{U}} \hookrightarrow \widehat{C}'_{\mathcal{V}}\))
+the categories of \(\mathcal{U}\)-presheaves and \(\mathcal{V}\)-presheaves, by \(u_{\mathcal{U}!}\) and \(u_{\mathcal{V}!}\) the
+"inverse image" functors for \(\mathcal{U}\)-presheaves and \(\mathcal{V}\)-presheaves
+respectively. We have a commutative diagram (cf. the explicit construction
+of \(u_!\) in I 5.1):
+\[
+(*) \qquad
+\xymatrix{
+\widehat{C}_{\mathcal{U}} \ar[r]^-{u_{\mathcal{U}!}} \ar[d] &amp; \widehat{C}'_{\mathcal{U}} \ar[d] \\
+\widehat{C}_{\mathcal{V}} \ar[r]_-{u_{\mathcal{V}!}} &amp; \widehat{C}'_{\mathcal{V}} .
+}
+\]
+The inclusion functors of \(\mathcal{U}\)-presheaves into \(\mathcal{V}\)-presheaves
+are fully faithful and commute with projective limits. It then follows
+from (II 5.1 i)) that a bicovering morphism of \(\mathcal{U}\)-presheaves is
+a bicovering morphism of \(\mathcal{V}\)-presheaves. Let then \(R \hookrightarrow X\) be a sieve
+covering an object \(X\) of \(C\). By 1.2 ii), the morphism \(u_{\mathcal{U}!} R \to u_{\mathcal{U}!} X\)
+is bicovering. Using the commutativity of (*) and what precedes,
+we deduce that the morphism \(u_{\mathcal{V}!} R \to u_{\mathcal{V}!} X\) is bicovering. Consequently
+(1.2), the functor \(u^*\) transforms the \(\mathcal{V}\)-sheaves on \(C'\) into \(\mathcal{V}\)-sheaves
+on \(C\). The commutativity of 1.5.1 then follows from the commutativity of (*),
+from II 3.6 and from 1.3 2).</p>
+<div class="thm thm-plain proposition" id="III.1.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.6</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) and \(C'\) be two \(\mathcal{U}\)-sites, \(u : C \to C'\) a functor
+between the underlying categories. Consider the conditions:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">i)</span> <p>\(u\) is continuous (cf. 1.1 and 1.2).</p></li>
+  <li><span class="item-label">ii)</span> <p>For every covering family \((X_i \to X)\), \(i \in I\), of \(C\), the family
+\((u X_i \to u X)\), \(i \in I\), of \(C'\), is covering.</p></li>
+  </ol>
+  <p>We have the implication i) \(\Longrightarrow\) ii).</p>
+  <p>Suppose that the topology of \(C\) can be defined by a pretopology
+\(T\) (II 1.3) and that the functor \(u\) commutes with fibre products.<sup class="footnote-ref"><a id="III-fn2ref" href="#III-fn2">(∗)</a></sup> Then
+conditions i) and ii) are equivalent and are equivalent to the following
+condition:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">iii)</span> <p>The functor \(u\) transforms the covering families of \(T\) into covering
+families of \(C'\).</p></li>
+  </ol>
+  <p>In particular, suppose that in \(C\) the fibre products are
+representable and that the functor \(u\) commutes with fibre products. Then
+conditions i) and ii) are equivalent.</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> Let us show that i) \(\Longrightarrow\) ii). Let \(X_i \to X\), \(i \in I\), be a covering family
+of \(C\). For every sheaf \(F\) on \(C'\), \(u^* F\) is a sheaf. Consequently, the
+map
+\[
+\mathrm{Hom}(X, u^* F) \longrightarrow \prod_i \mathrm{Hom}(X_i, u^* F)
+\]
+is injective (II 5.1). Whence an injective map
+\[
+\mathrm{Hom}(u_! X, F) \longrightarrow \prod_i \mathrm{Hom}(u_! X_i, F) .
+\]
+Hence the family \(u_! X_i \to u_! X\), \(i \in I\), is covering in \(C'\) (II 5.1).</p>
+<p>Every covering family of the pretopology \(T\) is a covering
+family of \(C\), whence ii) \(\Longrightarrow\) iii). Let us show that iii) \(\Longrightarrow\) i). Let \(X\) be an
+object of \(C\) and \(X_i \to X\), \(i \in I\), a covering family of \(\mathrm{Cov}(X)\) (II 1.3).
+The morphisms \(X_i \to X\) are squarable and the functor \(u\) commutes with
+fibre products. Consequently, the fibre products \(u(X_i) \times_{u(X)} u(X_j)\) are
+representable and canonically isomorphic to \(u(X_i \times_X X_j)\). Let \(F\) be a
+sheaf on \(C'\). Then the diagram of sets:
+\[
+F(u(X)) \longrightarrow \prod_i F(u(X_i)) \rightrightarrows \prod_{i,j} F(u(X_i \times_X X_j))
+\]
+is exact (II 2.1, I 3.5 and I 2.12). Consequently the diagram
+of sets
+\[
+u^* F(X) \longrightarrow \prod_i u^* F(X_i) \rightrightarrows \prod_{i,j} u^* F(X_i \times_X X_j)
+\]
+is exact. Hence \(u^* F\) is a sheaf (II 2.4), whence i). The last assertion
+of 1.6 follows from what precedes and from the fact that, when the fibre
+products are representable in \(C\), all the covering families of \(C\)<sup class="footnote-ref"><a id="III-fn3ref" href="#III-fn3">(1)</a></sup>
+define on \(C\) a pretopology whose associated topology is the
+topology of \(C\).</p>
+<div class="thm thm-plain proposition" id="III.1.7">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.7</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) be a small site, \(C'\) a \(\mathcal{U}\)-site and \(u : C \to C'\)
+a continuous functor. Let \(\gamma\) be an algebraic structure defined by finite
+projective limits, such that in the category of \(\gamma\)-objects of \(\mathcal{U}\text{-Ens}\)
+the \(\mathcal{U}\)-inductive limits are representable.<sup class="footnote-ref"><a id="III-fn4ref" href="#III-fn4">(2)</a></sup> We use the
+notation of proposition II 6.4. The functor \(u_s\) commutes with projective
+limits and consequently defines a functor \(u_s^\gamma : \widetilde{C}'_\gamma \to \widetilde{C}_\gamma\). The
+functor \(u_s^\gamma\) admits a left adjoint \(u^s_\gamma\) which possesses the following
+properties:</p>
+  <ol class="enumerate">
+  <li><span class="item-label">1)</span> <p>We have a canonical isomorphism \(u^s_\gamma \xrightarrow{\ \sim\ } a'_\gamma u_{\gamma !} i_\gamma\), and \(u^s_\gamma\) commutes
+with the finite projective limits with which \(u_{\gamma !}\) commutes.</p></li>
+  <li><span class="item-label">2)</span> <p>We have a canonical isomorphism \(u^s_\gamma a_\gamma \xrightarrow{\ \sim\ } a'_\gamma u_{\gamma !}\).</p></li>
+  <li><span class="item-label">3)</span> <p>The functor \(u^s_\gamma\) commutes with inductive limits.</p></li>
+  <li><span class="item-label">4)</span> <p>If \(u^s\) is left exact, the diagram (notation of II 6.3.0)
+\[
+\xymatrix{
+\widetilde{C}_\gamma \ar[r]^-{u^s_\gamma} \ar[d]_-{\mathrm{esj}^\sim} &amp; \widetilde{C}'_\gamma \ar[d]^-{\mathrm{esj}'^\sim} \\
+\widetilde{C} \ar[r]_-{u^s} &amp; \widetilde{C}'
+}
+\]
+is commutative up to isomorphism and the functor \(u^s_\gamma\) is exact.</p></li>
+  <li><span class="item-label">5)</span> <p>Suppose that the functor \(\mathrm{esj}^\sim\) (resp. \(\mathrm{esj}'^\sim\)) possesses a left
+adjoint \(\mathrm{Lib}^\sim\) (resp. \(\mathrm{Lib}'^\sim\)) (II 6.5). We have a canonical isomorphism:
+\[
+u^s_\gamma \mathrm{Lib}^\sim \xrightarrow{\ \sim\ } \mathrm{Lib}'^\sim u^s .
+\]</p></li>
+  </ol>
+  <p>Moreover, when \(C\) is not necessarily a small site but
+a \(\mathcal{U}\)-site, the functor \(u_s^\gamma\) admits a left adjoint \(u^s_\gamma\). Finally, if \(\mathcal{V}\) is
+a universe containing \(\mathcal{U}\) and if \(u^s_{\gamma, \mathcal{U}}\) (resp. \(u^s_{\gamma, \mathcal{V}}\)) denotes the left
+adjoint of \(u_s\) relative to the universe \(\mathcal{U}\) (resp. \(\mathcal{V}\)), the following diagram,
+analogous to diagram 1.5.1:
+\[
+(1.7.1) \qquad
+\xymatrix{
+\widetilde{C}_{\gamma, \mathcal{U}} \ar[r]^-{u^s_{\gamma, \mathcal{U}}} \ar[d] &amp; \widetilde{C}'_{\gamma, \mathcal{U}} \ar[d] \\
+\widetilde{C}_{\gamma, \mathcal{V}} \ar[r]_-{u^s_{\gamma, \mathcal{V}}} &amp; \widetilde{C}'_{\gamma, \mathcal{V}}
+}
+\]
+is commutative up to canonical isomorphism.</p>
+  </div>
+</div>
+<p><strong>Proof.</strong> The proof, in the case where \(C\) is a small site, is left
+to the reader. It will be completed in 4.3 in the case where \(C\) is a \(\mathcal{U}\)-site.</p>
+<div class="thm thm-remark notation" id="III.1.8">
+  <div class="thm-head"><span class="thm-name">Notation</span> <span class="thm-num">1.8</span></div>
+  <div class="thm-body">
+  <p>From now on we shall use the notation \(u_s\) to denote
+the functor \(u_s^\gamma\). This notation cannot give rise to confusion,
+since the functor \(u_s\) (defined on sheaves of sets) commutes with
+finite projective limits.</p>
+  <p>Similarly, when \(u^s\) is left exact, we shall use the
+notation \(u^s\) to denote the functor \(u^s_\gamma\). This abuse of notation is justified by 1.7 4).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.1">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">1.9.1</span></div>
+  <div class="thm-body">
+  <p>Let \(X\) be a small topological space. We denote by \(\mathrm{Ouv}(X)\)
+the category of open sets of \(X\) (the objects of \(\mathrm{Ouv}(X)\) are the open subsets
+of \(X\), the morphisms of \(\mathrm{Ouv}(X)\) are the inclusions) equipped with the
+canonical topology. A family \((U_i \subset U)\), \(i \in I\), is covering if and only
+if the open sets \(U_i\) cover \(U\) (II 2.6). The sheaves of sets
+on \(\mathrm{Ouv}(X)\) are therefore the sheaves of sets in the sense of [TF].
+Let \(f : X \to Y\) be a continuous map. We deduce from it a functor
+\(f^{-1} : \mathrm{Ouv}(Y) \to \mathrm{Ouv}(X)\): for every open set \(U\) of \(Y\), \(f^{-1}(U)\) is the inverse
+image of \(U\) under the map \(f\). The functor \(f^{-1}\) is a continuous
+functor (1.6). The functor \(f^{-1}_s : \mathrm{Ouv}(X)^{\sim} \to \mathrm{Ouv}(Y)^{\sim}\) is the direct image
+functor for sheaves, in the sense of [TF]. The functor
+\((f^{-1})^s : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\) is the inverse image functor for
+sheaves in the sense of [TF]. The functor \((f^{-1})^s\) commutes with finite
+projective limits, thanks to 1.3 5).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.2">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">1.9.2</span></div>
+  <div class="thm-body">
+  <p>Let \(X\) be a topological space and \(Y \hookrightarrow X\) an open set of \(X\).
+Every open set of \(Y\) is an open set of \(X\), whence a functor \(\varphi : \mathrm{Ouv}(Y) \to \mathrm{Ouv}(X)\).
+The functor \(\varphi\) is continuous (1.6). The functor \(\varphi_s : \mathrm{Ouv}(X)^{\sim} \to \mathrm{Ouv}(Y)^{\sim}\) is
+the "restriction to \(Y\)" functor. The functor \(\varphi^s_{\mathrm{ab}} : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\)
+(II 6.3.3, I 1.7) is the "extension by zero outside \(Y\)" functor introduced
+in [TF]. The functor \(\varphi^s : \mathrm{Ouv}(Y)^{\sim} \to \mathrm{Ouv}(X)^{\sim}\) (1.3) is analogous to the
+"extension by zero" functor; for every sheaf \(H\) on \(Y\) and every
+point \(y \in Y\), the stalk at \(y\) of \(\varphi^s H\) is canonically isomorphic to the stalk
+at \(y\) of \(H\); for every point \(x \in X\), \(x \notin Y\), the stalk at \(x\) of \(\varphi^s H\) is empty.
+The functor \(\varphi^s\) is called the "extension by the empty set outside \(Y\)"
+functor. The functor \(\varphi^s\) commutes with fibre products and with finite products
+over a non-empty index set, but it does not transform
+the final object of \(\mathrm{Ouv}(Y)^{\sim}\) into the final object of \(\mathrm{Ouv}(X)^{\sim}\).</p>
+  </div>
+</div>
+<div class="thm thm-remark exemple" id="III.1.9.3">
+  <div class="thm-head"><span class="thm-name">Example</span> <span class="thm-num">1.9.3</span></div>
+  <div class="thm-body">
+  <p>Let \(C\) and \(C'\) be two small sites, \(u : C \to C'\) a functor
+between the underlying categories which transforms every covering family
+of \(C\) into a covering family of \(C'\). The functor \(u\) is not continuous in general
+(cf. however 1.6). Here is a counterexample. Let \(S\) be a set of
+infinite cardinality in the universe \(\mathcal{U}\), and \(C\) the full subcategory of the category
+of sets whose objects are the finite, non-empty subsets
+of \(S\). We equip \(C\) with the canonical topology. Note that the covering
+families of \(C\) are the surjective families of maps and that the
+covering families are non-empty. Note moreover that there are,
+up to isomorphism, only two constant sheaves on \(C\): the sheaf
+with value the empty set and the sheaf with value the one-element set.
+Set \(C = C'\) and let \(u : C \to C'\) be a constant functor. The functor \(u\)
+transforms the covering families of \(C\) into covering families of \(C'\). The
+functor \(u\) is not continuous. Indeed, since the representable presheaves
+of \(C'\) are sheaves, for every object \(X\) of \(C'\), there exists a
+sheaf \(F\) on \(C'\) such that the cardinality of the set \(F(X)\) is \(\geq 2\), and
+consequently the presheaf \(u^* F\) is not a sheaf.</p>
+  </div>
+</div>
+<section id="footnotes"><ol><li id="III-fn1"><p>(∗) "Covering" instead of "bicovering" would not necessarily suffice, cf. example 1.9.3 below. </p> <a class="backref" href="#III-fn1ref">↩</a></li><li id="III-fn2"><p>(∗) In fact, it suffices that \(u\) commute with the fibre products occurring in the base changes for morphisms coming from covering families for \(T\). </p> <a class="backref" href="#III-fn2ref">↩</a></li><li id="III-fn3"><p>(1) indexed by the sets belonging to a suitable universe. </p> <a class="backref" href="#III-fn3ref">↩</a></li><li id="III-fn4"><p>(2) One can in fact show that this condition is always satisfied. </p> <a class="backref" href="#III-fn4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="III.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="III-2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.html#III-1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé VII · 3. Compléments d&#x27;algèbre homologique — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VII, 3. Compléments d&#x27;algèbre homologique. Le but principal du présent numéro est la définition de l&#x27;iso­morphisme">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/7-3.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/7-3.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/7-3.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/7-3.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé VII · 3. Compléments d&#x27;algèbre homologique — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de monodromie en géométrie algébrique, Exposé VII, 3. Compléments d&#x27;algèbre homologique. Le but principal du présent numéro est la définition de l&#x27;iso­morphisme">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/7-3.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé VII · 3. Compléments d'algèbre homologique — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/7-3.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de monodromie en géométrie algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"A. Grothendieck"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé VII</nav>
+<main>
+<h2 id="7.3"><u>3. Compléments d'algèbre homologique</u></h2>
+<p>Le but principal du présent numéro est la définition de l'iso­morphisme</p>
+<p>
+
+\[\operatorname{Biext}^1(P,Q;G)\mathrel{\widetilde\longrightarrow}
+\operatorname{Ext}^1(P\mathbin{\mathop\otimes^{L}}Q,G)\]
+
+</p>
+<p>annoncé plus haut. Nous aurons besoin pour ceci de certains développe­ments d'algèbre homologique, ayant un intérêt indépendant, qui occuperont
+les sections 3.1 à 3.4. Les développements 3.1 et 3.3 peuvent être con­sidérés comme des compléments à [4], et notamment à la section 6.9 de
+loc. cit.</p>
+<h3 id="7.3.1"><u>3.1. Construction d'une catégorie cofibrée additive \(\Psi_L\) en termes d'un
+complexe de chaînes \(L\), dans une catégorie abélienne \(C\).</u></h3>
+<p>Soit \(C\) une catégorie abélienne, \(L\) un complexe de chaînes de \(C\),</p>
+<p>
+
+\[(3.1.1)\qquad L_2\longrightarrow L_1\longrightarrow L_0\longrightarrow0,\]
+
+</p>
+<p>que nous écrirons avec la convention des degrés inférieurs (opérateur
+différentiel de degré -1). On a donc \(L_i=0\) pour \(i&lt;0\). Nous allons défi­nir une catégorie cofibrée \(\Psi=\Psi_L\) sur \(C\) (qui, à équivalence canonique de
+catégories cofibrées près, sera la catégorie de même nom de loc. cit. 6.9).
+Les objets de \(\Psi_L\) sont des couples</p>
+<p>
+
+\[(X,\alpha),\]
+
+</p>
+<p>où \(X\) est une extension de \(L_0\) par un objet \(A\) de \(C\) (dépendant de \(X\))</p>
+<p>
+
+\[(3.1.2)\qquad 0\longrightarrow A\mathrel{\mathop\longrightarrow^{i}}X
+\mathrel{\mathop\longrightarrow^{j}}L_0\longrightarrow0,\]
+
+</p>
+<p>et où \(\alpha\) est une trivialisation de l'image inverse \(d_0^*(X)\) de cette extension
+par \(d_0:L_1\longrightarrow L_0\), \(\alpha\) étant assujetti à la condition que la trivialisation
+correspondante de l'image inverse \(d_1^*(d_0^*(X))\) par \(d_1:L_2\longrightarrow L_1\) est la
+trivialisation évidente, résultant de l'isomorphisme de transitivité</p>
+<p>
+
+\[d_1^*(d_0^*(E))\simeq(d_0d_1)^*(E),\]
+
+</p>
+<p>et de la relation \(d_0d_1=0\). Une autre façon d'exprimer la donnée de \(\alpha\),
+soumis à la condition précédente, est de dire qu'on se donne un relèvement
+de \(d_0:L_1\longrightarrow L_0\) en \(\alpha:L_1\longrightarrow X\), soumis à la condition \(\alpha d_1=0\) :</p>
+<p>
+
+\[(3.1.3)\qquad \xymatrix@C=3.2em@R=2em{
+&amp;&amp;0\ar[d]\\
+&amp;&amp;A\ar[d]^i\\
+&amp;&amp;X\ar[d]^j\\
+L_2\ar[r]^{d_1}&amp;L_1\ar[ur]^\alpha\ar[r]_{d_0}&amp;L_0\ar[d]\\
+&amp;&amp;0
+}\qquad,\qquad \alpha d_1=0.\tag{*}\]
+
+</p>
+<p>Sous cette forme, on voit que la description des objets \((X,\alpha)\) ne dépend
+que du complexe de chaînes \([L_{\bullet}]\) <u>tronqué à l'ordre 1</u>, déduit de \(L_{\bullet}\) en
+"tuant les \(H_i(L_{\bullet})\) pour \(i\geq2\)", dont les composantes sont nulles en dimen­sion \(\geq2\), coïncident avec celles de \(L_{\bullet}\) en dimension \(\leq0\), et dont la com­posante en dimension 1 est le conoyau de \(d_1:L_2\longrightarrow L_1\). On définit les
+homomorphismes de \((X,\alpha)\) dans \((X',\alpha')\) comme les homomorphismes d'extensions
+\(u:X\longrightarrow X'\), compatibles avec l'identité sur \(L_0\), tels que \(u\alpha=\alpha'\) ; on
+compose les homomorphismes en composant les homomorphismes d'extensions
+correspondants. On trouve ainsi la catégorie annoncée \(\Psi_{L_{\bullet}}\). Elle ne dépend,
+à isomorphisme canonique près, que du tronqué à l'ordre 1 \([L_{\bullet}]\) de \(L_{\bullet}\).</p>
+<p>On a un foncteur évident, \((X,\alpha)\longmapsto A\) :</p>
+<p>
+
+\[(3.1.4)\qquad \pi:\Psi_{L_{\bullet}}\longrightarrow C.\]
+
+</p>
+<p><u>Ce foncteur est cofibrant.</u> En effet, soit</p>
+<p>
+
+\[u:A\longrightarrow B\]
+
+</p>
+<p>un morphisme de \(C\), et \((X,\alpha)\) un objet de la catégorie \(\Psi_{L_{\bullet}}(A)\) fibre en \(A\).
+Donc \(X\) est une extension de \(L_0\) par \(A\), et on peut considérer l'extension
+\(u_*(X)\) de \(L_0\) par \(B\), image directe de \(X\) par \(u\), et la munir de la trivia­lisation partielle composée \(\beta=f\alpha\), où \(f:X\longrightarrow u_*(X)\) est le morphisme
+canonique. On vérifie alors immédiatement que le morphisme</p>
+<p>
+
+\[f:(X,\alpha)\longrightarrow(u_*(X),\beta)\]
+
+</p>
+<p>est un morphisme <u>cocartésien</u> pour le foncteur
+(3.1.4), i.e. satisfait à la propriété universelle habituelle pour les
+\(u\)-morphismes dans \(\Psi_L\) de source \((X,\alpha)\) ; il suffit pour ceci d'utiliser
+la propriété universelle analogue pour le morphisme \(f:X\longrightarrow u_*(X)\),
+qui est bien connue et triviale.</p>
+<p>Enfin, la catégorie cofibrée \(\Psi_{L_{\bullet}}\) est <u>additive</u>, i.e. elle satis­fait les deux conditions :</p>
+<p>
+
+\[(3.1.5)\qquad \Psi_{L_{\bullet}}(0)\text{ est équivalente à la catégorie ponctuelle},\]
+
+\[(3.1.6)\qquad \Psi_{L_{\bullet}}(A\times B)\longrightarrow
+\Psi_{L_{\bullet}}(A)\times\Psi_{L_{\bullet}}(B)\text{ est une équivalence},\]
+
+</p>
+<p>pour deux objets quelconques \(A\) et \(B\) de \(C\). La vérification est triviale,
+en termes des propriétés correspondantes pour la catégorie cofibrée des
+extensions de \(L_0\) par des objets variables de \(C\). Nous utiliserons librement
+les conséquences de l'additivité de \(\Psi_{L_{\bullet}}\), établies dans (loc. cit. 1) et
+rappelées plus haut (2.5).</p>
+<p id="7.3.1.7"><u>3.1.7.</u> Parmi ces conséquences, mentionnons le fait que pour tout objet
+\(A\) de \(C\), il y a dans \(\Psi_{L_{\bullet}}(A)\) un <u>objet nul</u>, ou <u>trivial</u> (2.5.1) ; on vérifie
+qu'il est défini par l'extension triviale \(X=L_0+A\) de \(L_0\) par \(A\), munie
+de la trivialisation partielle définie par \(\alpha:L_1\longrightarrow X\) de composantes
+\(d_0\) et 0. D'autre part (2.5.2), pour tout objet \((X,\alpha)\) de \(\Psi_{L_{\bullet}}(A)\), le groupe
+des automorphismes de cet objet est canoniquement isomorphe au groupe
+des automorphismes de l'objet trivial de \(\Psi_{L_{\bullet}}(A)\), soit \(\Psi^0_{L_{\bullet}}(A)\), qui est
+un groupe commutatif. Bien entendu, on retrouve trivialement ici ce fait
+sur la description explicite de \(\Psi_{L_{\bullet}}(A)\), et on trouve même un isomorphisme canonique</p>
+<p>
+
+\[(3.1.8)\qquad \Psi^0_{L_{\bullet}}(A)=
+\operatorname{Ker}(\operatorname{Hom}(L_0,A)\longrightarrow\operatorname{Hom}(L_1,A))
+\simeq\operatorname{Hom}(H_0(L_{\bullet}),A)
+\simeq\operatorname{Ext}^0(L_{\bullet},A),\]
+
+</p>
+<p>induit par l'isomorphisme habituel du groupe des automorphismes d'extension
+de \(X\) avec le groupe \(\operatorname{Hom}(L_0,A)\). L'isomorphisme (3.1.7.1) est évidemment
+fonctoriel en \(A\).</p>
+<p id="7.3.1.9"><u>3.1.9.</u> Rappelons enfin (2.5.2) que grâce à la structure multiplicative
+naturelle dans la catégorie fibrée \(\Psi_{L_{\bullet}}(A)\), l'ensemble des classes d'iso­morphie de celle-ci est munie de façon naturelle d'une structure de groupe,
+que nous noterons \(\Psi^1_{L_{\bullet}}(A)\), et que ce dernier est un foncteur <u>additif</u> par
+rapport à \(A\).</p>
+<h3 id="7.3.2"><u>3.2. Détermination de \(\Psi^1_{L_{\bullet}}(A)\)</u></h3>
+<p>Considérons un objet \((X,\alpha)\) (3.1.3) de \(\Psi_{L_{\bullet}}(A)\). Considérons le
+complexe de cochaînes de longueur 1</p>
+<p>
+
+\[(3.2.1)\qquad [X\longrightarrow L_0]:\quad 0\longrightarrow X\longrightarrow L_0\longrightarrow0\cdots\]
+
+</p>
+<p>défini par le morphisme \(j:X\longrightarrow L_0\), la composante de degré 0 étant \(X\),
+c'est une résolution de \(A\), donc peut-être identifié à \(A\) en tant qu'objet
+de la catégorie dérivée \(D(C)\) [5]. Ceci posé, le diagramme (3.1.3) nous
+fournit un homomorphisme de degré 1 de complexes</p>
+<p>
+
+\[(3.2.2)\qquad L_{\bullet}\longrightarrow[X\longrightarrow L_0],\]
+
+</p>
+<p>explicité dans le diagramme à carrés anticommutatifs</p>
+<p>
+
+\[(3.2.3)\qquad \xymatrix@C=3em@R=2em{
+\cdots\ar[r]&amp;L_2\ar[r]^{d_1}&amp;L_1\ar[r]^{d_0}\ar[d]_{u^{-1}=-\alpha}&amp;L_0\ar[r]\ar[d]^{u^0=\mathrm{id}}&amp;0\ar[r]&amp;\cdots\\
+\cdots\ar[r]&amp;0\ar[r]&amp;X\ar[r]^j&amp;L_0\ar[r]&amp;0\ar[r]&amp;\cdots
+}\]
+
+</p>
+<p>(On utilisera la convention habituelle, associant au complexe de chaînes
+\(L_{\bullet}\) un complexe à opérateur différentiel de degré 1, dont la composante
+de degré \(i\) est \(L_{-i}\)). On trouve donc ainsi un homomorphisme de degré 1
+dans la catégorie dérivée</p>
+<p>
+
+\[(3.2.3)\qquad c(X,\alpha):L_{\bullet}\longrightarrow A
+\quad\text{(hom. de degré 1 dans \(D(C)\))},\]
+
+</p>
+<p>qui ne dépend manifestement que de la classe à isomorphie près de \((X,\alpha)\).
+On a défini ainsi une application canonique</p>
+<p>
+
+\[(3.2.4)\qquad \Psi^1_{L_{\bullet}}(A)\longrightarrow
+\operatorname{Ext}^1(L_{\bullet},A)\mathrel{\mathop=^{\mathrm{dfn}}}
+\operatorname{Hom}_{D(C)}(L_{\bullet},A[1]).\]
+
+</p>
+<div class="thm thm-plain" id="7.3.2.5"><span class="thm-head"><u>Théorème 3.2.5.</u></span>
+<span class="thm-body"><u>L'application (3.2.4) est un isomorphisme de groupes,
+fonctoriel en l'objet \(A\) de \(C\).</u></span></div>
+<p>Nous laisserons au lecteur le soin d'établir l'additivité de
+l'application (3.2.4), et sa fonctorialité pour \(A\), et nous bornerons à
+prouver qu'elle est bijective. Pour l'injectivité, montrons d'abord que si
+l'homomorphisme de complexes \(u\) de (3.2.3) est nul dans \(D(C)\), alors il est déjà
+nul dans la catégorie \(K(C)\) des complexes à homotopie près, i.e. il existe
+un morphisme</p>
+<p>
+
+\[s:L_0\longrightarrow X\]
+
+</p>
+<p>tel que l'on ait</p>
+<p>
+
+\[(3.2.5.1)\qquad js=u^0=\mathrm{id}_{L_0},\qquad sd_0=-u^{-1}=\alpha.\]
+
+</p>
+<p>En effet, l'hypothèse signifie que la conclusion devient vraie
+après avoir composé le morphisme de complexes envisagé avec un quasi-­isomorphisme convenable \(v\)</p>
+<p>
+
+\[(*)\qquad \xymatrix@C=3em@R=2em{
+0\ar[r]&amp;X\ar[r]^j\ar[d]&amp;L_0\ar[r]\ar[d]&amp;0\\
+0\ar[r]&amp;C^0\ar[r]^{j'}&amp;C^1\ar[r]&amp;C^2\ar[r]&amp;\cdots,
+}\]
+
+</p>
+<p>où on peut d'ailleurs (quitte à remplacer \(C^i\) par 0 pour \(i\geq2\), par
+\(\operatorname{Im}(C^0\longrightarrow C^1)=\operatorname{Ker}(C^1\longrightarrow C^2)\) pour \(i=1\)) supposer que \(C^i=0\) pour \(i\geq2\).
+Mais alors, le morphisme <a id="7-fn-x1ref" href="#7-fn-x1">(*)</a> induisant l'identité sur \(A\), on voit qu'il
+identifie \(X\) au produit fibré de \(L_0\) et de \(C^0\) sur \(C^1\), et que la donnée d'un
+morphisme \(s':L_0\longrightarrow C^0\) définissant une homotopie \(vu\sim0\), donc satisfai­sant \(j's'=v^1u^0\), se factorise par un morphisme \(s:L_0\longrightarrow X\) satisfaisant
+\(js=u^0=\mathrm{id}_{L_0}\). Mais alors \(s\) définit un <em>splittage</em> de l'extension \(X\) de \(L_0\)
+par \(A\), donc le complexe \(X\longrightarrow L_0\) est isomorphe <u>dans \(K(C)\)</u> au complexe \(K^{\bullet}\)
+réduit à \(A\). Or pour ce dernier, il est évident que l'homomorphisme</p>
+<p>
+
+\[\operatorname{Hom}_{K(C)}(L_{\bullet},K^{\bullet})\longrightarrow
+\operatorname{Hom}_{D(C)}(L_{\bullet},K^{\bullet})\]
+
+</p>
+<p>est un isomorphisme, d'où notre assertion.</p>
+<p>Ceci dit, la donnée d'un homomorphisme \(s:L_0\longrightarrow X\) satisfaisant
+les conditions (3.2.5.1) équivaut précisément à une trivialisation de
+l'extension \(X\) de \(L_0\) par \(A\), compatible avec la trivialisation partielle
+\(\alpha\). Il en résulte bien l'injectivité de (3.2.4).</p>
+<p>Pour la surjectivité, partons d'un élément du deuxième membre,
+qui peut donc être décrit, par définition, à l'aide d'un homomorphisme
+de degré 1 de complexes</p>
+<p>
+
+\[(3.2.5.2)\qquad \xymatrix@C=3em@R=2em{
+\cdots\ar[r]&amp;L_2\ar[r]^{d_1}&amp;L_1\ar[r]^{d_0}\ar[d]_{u^{-1}}&amp;L_0\ar[r]\ar[d]^{u^0}&amp;0\\
+&amp;0\ar[r]&amp;C^0\ar[r]&amp;C^1\ar[r]&amp;C^2\ar[r]&amp;\cdots
+}\quad\text{(carrés anticommutatifs)},\]
+
+</p>
+<p>où \(C^{\bullet}\) est une résolution de \(A\), et où on peut supposer comme ci-dessus que
+\(C^i=0\) pour \(i\geq2\). Ainsi \(C^0\) apparaît comme une extension de \(C^1\) par \(A\), et
+on peut considérer l'extension \(X\) image inverse de celle-ci par \(L_0\longrightarrow C^1\).
+L'anticommutativité du carré de (3.2.5.2) montre que \(-u^{-1}\) se factorise
+par un morphisme \(\alpha:L_1\longrightarrow X\), qui est un <em>splittage</em> partiel i.e. satisfait
+\(j\alpha=d_0\) (\(j\) défini dans (3.1.2)). D'ailleurs la relation \(u^{-1}d_1=0\) dans
+(3.2.5.2) implique que \(\alpha d_1=0\). Donc \((X,\alpha)\) est bien un élément de \(\Psi^1_{L_{\bullet}}(A)\).
+De plus, par construction même, l'homomorphisme (3.2.5.2) est le composé
+de l'homomorphisme (3.2.3) relatif à \((X,\alpha)\), et de l'homomorphisme</p>
+<p>
+
+\[[X\longrightarrow L_0]\longrightarrow C^{\bullet}=[C^0\longrightarrow C^1]\]
+
+</p>
+<p>de composantes \((f,u^0)\), où \(f:X\longrightarrow C^0\) est l'homomorphisme canonique déduit
+de la définition de l'extension \(X\) comme image inverse de l'extension \(C^0\).
+Comme l'homomorphisme précédent est un homomorphisme de résolutions de \(A\)
+(induisant l'identité sur \(A\)), on en conclut, par définition de
+\(\operatorname{Ext}^1=\operatorname{Hom}_{D(C)}^1\), que l'élément donné de \(\operatorname{Ext}^1(L_{\bullet},A)\), décrit par (3.2.5.2),
+n'est autre que \(c(X,\alpha)\), ce qui établit la surjectivité de (3.2.4) et
+achève la démonstration de 3.2.5.</p>
+<h3 id="7.3.3"><u>3.3. Propriétés de la catégorie cofibrée \(\Psi_{L_{\bullet}}\)</u></h3>
+<p>Dans le présent numéro, qui n'est pas essentiel pour la com­préhension de la suite, nous utilisons librement les notions de [4], notre
+but étant de comparer les résultats précédents à ceux de loc. cit.</p>
+<div class="thm thm-plain" id="7.3.3.1"><span class="thm-head"><u>Théorème 3.3.1.</u></span>
+<span class="thm-body"><u>La catégorie cofibrée additive \(\Psi_{L_{\bullet}}\) sur \(C\) est exacte à
+gauche</u> (loc. cit. 2.2) <u>elle admet un objet quasi-maximal</u> (loc. cit. 4.4),
+<u>et pour tout objet \(E=(X,\alpha)\) de cette catégorie, il existe un complexe
+typique \(L^E\) pour \(E\)</u> (loc. cit. 3.1). <u>De plus, le pro-complexe typique de \(\Psi_{L_{\bullet}}\)</u>
+(loc. cit. 3.7 et 4.4) <u>est canoniquement isomorphe dans \(D(C)\) au complexe
+tronqué \([L_{\bullet}]\) envisagé dans 3.1.</u></span></div>
+<p>Nous explicitons ci-dessous la signification des diverses asser­tions de 3.3.1.</p>
+<p id="7.3.3.2"><u>3.3.2.</u> Dire la catégorie cofibrée \(\Psi_{L_{\bullet}}\) est <u>exacte à gauche</u> signifie qu'elle
+est additive et satisfait de plus la condition :</p>
+<p id="7.3.3.2.1">(3.3.2.1) Pour toute suite exacte</p>
+<p>
+
+\[0\longrightarrow A'\mathrel{\mathop\longrightarrow^{u}}A
+\mathrel{\mathop\longrightarrow^{v}}A''\longrightarrow0\]
+
+</p>
+<p>de \(C\), le foncteur naturel (notations de loc. cit. 1.8)</p>
+<p>
+
+\[\Psi_{L_{\bullet}}(A)\longrightarrow\Psi_{L_{\bullet}}([A\longrightarrow A''])\]
+
+</p>
+<p>est une équivalence de catégories.</p>
+<p>Rappelons que, pour une catégorie cofibrée \(\Psi\) sur \(C\), et un mor­phisme \(v:A\longrightarrow A''\) de \(C\), \(\Psi([A\longrightarrow A''])\) désigne la catégorie formée des
+couples \((E,\rho)\), où \(E\) est un objet de \(\Psi(A)\) et où \(\rho\) est une "trivialisation"
+de l'objet correspondant \(v_*(E)\) de \(\Psi(A'')\), i.e. un isomorphisme de cet objet
+avec l'objet nul (2.5.1) de \(\Psi(A'')\). La définition du foncteur</p>
+<p>
+
+\[\Psi(A')\longrightarrow\Psi([A\longrightarrow A''])\]
+
+</p>
+<p>de (3.3.2.1) est évidente. Dans le cas \(\Psi=\Psi_{L_{\bullet}}\), les objets de \(\Psi_{L_{\bullet}}([A\longrightarrow A''])\)
+s'explicitent comme les triples \((X,\alpha,\rho)\), où \((X,\alpha)\) est comme dans (3.1.3),
+et où \(\rho:X\longrightarrow A''\) est un morphisme dans \(C\) satisfaisant</p>
+<p>
+
+\[(*)\qquad \rho i=v,\qquad \rho\alpha=0.\]
+
+</p>
+<p>Lorsque \(v:A\longrightarrow A''\) s'insère dans une suite exacte courte comme dans 3.2.3,
+alors la donnée d'un morphisme satisfaisant la première des relations (*)
+équivaut, comme il est bien connu (exactitude à gauche de la catégorie
+cofibrée des extensions de \(L_0\) par des objets variables de \(C\)) à la donnée
+d'une extension \(X'\) de \(L_0\) par \(A'\simeq\operatorname{Ker}v\) qui soit une sous-extension de \(X\)
+(on prend \(X'=\operatorname{Ker}\rho\)), et la deuxième relation (*) exprime que \(\alpha\) se fac­torise en un \(\alpha':L_1\longrightarrow X'\). Ceci établit, modulo des compatibilités
+dont la vérification est évidente, l'exactitude à gauche explicitée dans
+(3.2.3).</p>
+<p id="7.3.3.3"><u>3.3.3.</u> Rappelons qu'un objet \(E_0\) d'une catégorie cofibrée \(\Psi\) sur \(C\) est dit
+<u>quasi-maximal</u> si pour tout objet \(E\) de \(\Psi\), au-dessus d'un objet \(A\) de \(C\), on
+peut trouver un morphisme \(E\longrightarrow E'\) dans \(\Psi\), induisant un <u>monomorphisme</u>
+\(A\longrightarrow A'\) dans \(C\), de telle sorte que \(E\) soit <u>majoré par</u> \(E_0\) i.e. qu'il existe
+un morphisme \(E\longrightarrow E_0\). Lorsque dans \(C\) il existe suffisamment d'objets in­jectifs,
+il revient au même de dire que tout objet de \(\Psi\) au-dessus d'un objet injectif de \(C\) est majoré par \(E_0\). Dans le cas de \(\Psi=\Psi_{L_\bullet}\), on a
+l'objet quasi-maximal canonique \(E_0\) suivant. On pose</p>
+<p>
+
+\[L'_1=\operatorname{Coker}(d_1:L_2\longrightarrow L_1)\]
+
+</p>
+<p>et on désigne par \(E_0\) l'objet \((X_0,\alpha_0)\) de \(\Psi_{L_\bullet}(L'_1)\), où
+\(X_0=L_0+L'_1\) est l'ex­tension triviale de \(L_0\) par \(L'_1\), et où \(\alpha_0\) a comme composantes
+\((d'_1,\operatorname{id}_{L'_1})\), \(d'_1:L_1\longrightarrow L'_1\) étant déduit de
+\(d_1:L_2\longrightarrow L_1\) par passage au quotient.</p>
+<p>Pour voir que \(E_0\) est bien quasi-maximal, notons que pour tout objet \((X,\alpha)\) de
+\(\Psi_{L_\bullet}\), on peut trouver un morphisme de celui-ci dans un \((X',\alpha')\), induisant un
+<u>monomorphisme</u> \(A\longrightarrow A'\) dans \(C\), tel que l'extension \(X'\) de \(L_0\) par \(A'\) soit
+<u>scindée</u> : il suffit en effet de prendre \(A'=X\), et \((X',\alpha')=i_*(X,\alpha)\), les notations
+étant celles de (3.1.1.2). D'autre part, il est immédiat qu'un objet \((X',\alpha')\) de \(\Psi\) tel que
+l'extension \(X'\) soit scindée, est majorée par \(E_0\).</p>
+<p id="7.3.3.4"><u>3.3.4.</u> Soit \(E\) un objet d'une catégorie cofibrée additive \(\Psi\) sur \(C\), au-dessus
+d'un objet \(A\) de \(C\), et considérons le foncteur en l'objet variable \(B\) de \(C\) :</p>
+<p>
+
+\[(3.3.4.1)\qquad B\longmapsto\operatorname{Hom}(E,\theta_B),\]
+
+</p>
+<p>où \(\theta_B\) désigne l'objet trivial de \(\Psi(B)\). On dit que \(E\) admet un <u>complexe
+typique</u> si le foncteur précédent est représentable par un objet \(\Omega_E\) de \(C\).
+Comme le foncteur envisagé s'envoie canoniquement dans le foncteur
+\(B\longmapsto\operatorname{Hom}(A,B)\) représenté par \(A\), on conclut alors un homomorphisme canonique</p>
+<p>
+
+\[(3.3.4.2)\qquad A\longrightarrow\Omega_E\]
+
+</p>
+<p>et le <u>complexe de chaînes</u> correspondant \(A\longrightarrow\Omega_E\) de \(C\) de longueur 1 est
+appelé le <u>complexe typique</u> de \(E\).</p>
+<p>Dans le cas \(\Psi=\Psi_{L_\bullet}\), \(E=(X,\alpha)\), on vérifie immédiatement que
+le foncteur (3.3.4.1) est représentable par \(\operatorname{Coker}\alpha\), l'homomorphisme
+canonique (3.3.4.2) n'étant autre que le composé
+\(A\mathrel{\mathop\longrightarrow^{j}}X\mathrel{\mathop\longrightarrow^{\mathrm{can}}}\operatorname{Coker}\alpha\).</p>
+<p id="7.3.3.5"><u>3.3.5.</u> Lorsqu'une catégorie cofibrée additive \(\Psi\) sur \(C\) admet un objet
+quasi-maximal (3.3.3), et que les complexes typiques de ses objets exis­tent, on prouve que le complexe
+typique \(T\), d'un objet quasi-maximal \(E_0\) de \(\Psi\), considéré comme un objet de la
+<u>catégorie dérivée</u> \(D(C)\), ne dépend pas, à isomorphisme canonique près, du choix de \(E_0\)
+(loc. cit. 4.4). On l'appelle le <u>complexe typique de la catégorie cofibrée additive</u> \(\Psi\).
+Lors­qu'on suppose enfin que \(\Psi\) est de plus exacte à gauche (3.3.2), on montre que \(\Psi\) se
+reconstitue, à équivalence de catégories fibrées sur \(C\) près (unique à isomorphisme unique près),
+en termes du complexe typique \(T\) (loc. cit. 6.10), et qu'on a des isomorphismes canoniques
+<strong>fonctoriels</strong> en l'objet \(A\) de \(C\) (loc. cit. 5.4) :</p>
+<p>
+
+\[(3.3.5.1)\qquad \Psi^0(A)\xrightarrow{\sim}\operatorname{Ext}^0(T,A),\qquad
+\Psi^1(A)\xrightarrow{\sim}\operatorname{Ext}^1(T,A).\]
+
+</p>
+<p>Pour achever de faire le lien avec loc. cit., nous allons prouver que dans le cas
+\(\Psi=\Psi_{L_\bullet}\), le complexe typique de \(\Psi_{L_\bullet}\) est le tronqué \([L_\bullet]\).
+Cela redonnera une définition des isomorphismes (3.1.8) et (3.2.4) en termes de (3.3.5.1), dont on
+vérifie qu'elle est compatible avec celle donnée dans 3.1 et dans 3.2.</p>
+<p>Pour prouver notre assertion, on peut évidemment se borner au cas où \(L_\bullet\) est déjà tronqué
+à l'ordre 1 (car on a signalé dans 3.1 que le tronquage ne modifie pas, à isomorphisme de catégories
+cofibrées près, la catégorie \(\Psi_{L_\bullet}\)). Mais alors il est évident que le complexe typique
+de l'objet quasi-maximal décrit dans 3.3.3 est canoniquement isomorphe à \(L_\bullet\), compte tenu
+de la construction explicite des complexes typiques donnée dans 3.3.4.</p>
+<p id="7.3.3.6"><u>Remarque 3.3.6.</u> Soit</p>
+<p>
+
+\[0\longrightarrow A'\longrightarrow A\longrightarrow A''\longrightarrow0\]
+
+</p>
+<p>une suite exacte dans \(C\), d'où une suite exacte pour les \(\operatorname{Ext}^i\) :</p>
+<p>
+
+\[0\longrightarrow\operatorname{Ext}^0(L_\bullet,A')\longrightarrow
+\operatorname{Ext}^0(L_\bullet,A)\longrightarrow\cdots\longrightarrow
+\operatorname{Ext}^1(L_\bullet,A)\longrightarrow\operatorname{Ext}^1(L_\bullet,A''),\]
+
+</p>
+<p>(qu'on pourrait d'ailleurs continuer sur la droite en introduisant les
+\(\operatorname{Ext}^i\) \((i\geq2)\)). Moyennant les isomorphismes (3.1.8) et (3.2.4) on en con­clut
+une suite exacte</p>
+<p>
+
+\[(3.3.6.1)\qquad 0\longrightarrow\Psi^0_{L_\bullet}(A')\longrightarrow
+\Psi^0_{L_\bullet}(A)\longrightarrow\Psi^0_{L_\bullet}(A'')
+\mathrel{\mathop\longrightarrow^{\partial}}\Psi^1_{L_\bullet}(A')\longrightarrow
+\Psi^1_{L_\bullet}(A)\longrightarrow\Psi^1_{L_\bullet}(A''),\]
+
+</p>
+<p>dont les flèches distinctes de la flèche notée \(\partial\) sont définies simplement par
+fonctorialité de \(\Psi^0_{L_\bullet}\) et de \(\Psi^1_{L_\bullet}\). D'autre part, dans loc. cit.
+(2.5.2), on définit une suite exacte (3.3.6.1), via un homomorphisme</p>
+<p>
+
+\[(3.3.6.2)\qquad \partial:\Psi^0(A'')\longrightarrow\Psi^1(A'),\]
+
+</p>
+<p>pour toute catégorie cofibrée exacte à gauche \(\Psi\) sur \(C\), en associant à un élément \(u\)
+du premier membre la classe dans le deuxième membre de l'élément de \(\Psi(A')\), déterminé à
+isomorphisme canonique près, dont l'image dans \(\Psi([A\longrightarrow A''])\) (notations de 3.3.2)
+est le couple \((X_0,u)\), où \(X_0\) est l'objet trivial de \(\Psi(A)\). Ceci posé, je dis que dans le
+cas qui nous intéresse \(\Psi=\Psi_{L_\bullet}\), <u>l'homomorphisme (3.3.6.2) défini par voie
+"géométrique" n'est autre que l'homomorphisme bord \(\partial\) de (3.3.6.1) changé de signe</u>, donc
+que cette dernière suite exacte n'est autre (avec les identifications faites et en changeant le signe
+du \(\partial\)) que celle de (loc. cit. (2.5.2)). Ceci est en effet contenu dans la dernière assertion
+de (loc. cit. 5.4), compte tenu des compatibilités signalées dans 3.3.5.</p>
+<p id="7.3.3.6.3"><u>Remarque 3.3.6.3.</u> Profitons de cette occasion pour préciser un point peu clair de
+[4, n° 3.11], lorsqu'on y définit les isomorphismes fonda­mentaux (3.11.3) et (3.11.4) (qui
+interviennent de façon essentielle dans la démonstration de (loc. cit. 5.4)). Le diagramme de loc. cit.
+p.35 est commutatif, et non anticommutatif, donc ne définit pas sans plus un homomorphisme
+\(u:[L^X_1\longrightarrow L^X_0]\longrightarrow K^\bullet[1]\). Il convient de le rendre
+anticommutatif en y remplaçant \(u^1\) par \(-u^1\). (Il aurait été possible de suivre la convention
+opposée, en remplaçant \(u^0\) par \(-u^0\) ; mais c'est la convention indiquée (\(u^1\) devenant
+\(-u^1\)) qui donne un isomorphisme (3.11.3) généralisant l'isomorphisme (3.5.3) de loc. cit., comme
+annoncé dans loc. cit.). Cette définition étant ainsi précisée, il convient de corriger l'assertion
+faite dans loc. cit. 5.4, les deux homomorphismes cobords qui y sont envisagés <u>diffèrent par le signe</u>.</p>
+<p id="7.3.3.7"><u>3.3.7.</u> Dans (loc. cit. 6.13) on a précisé aussi la variance de la catégorie
+cofibrée \(\Psi_{L_\bullet}\) sur \(C\), pour \(L_\bullet\) variable, en reconstituant notamment la
+caté­gorie des morphismes cocartésiens de \(\Psi_{L_\bullet}\) dans \(\Psi_{L'_\bullet}\) en termes des
+complexes de chaînes \(L_\bullet\) et \(L'_\bullet\). On trouve en particulier que l'ensemble des
+classes à isomorphismes près de foncteurs cocartésiens \(\Psi_{L_\bullet}\longrightarrow
+\Psi_{L'_\bullet}\) est en corres­pondance biunivoque canonique avec l'ensemble des isomorphismes
+\(\operatorname{Hom}_{D(C)}(L'_\bullet,L_\bullet)\). Nous n'utiliserons qu'une petite partie de ces
+rensei­gnements, que nous développerons dans la section qui suit, en utilisant la description simple de
+\(\Psi_{L_\bullet}\) donnée dans 3.1.</p>
+<h3 id="7.3.4">3.4. Variance de \(\Psi_{L_\bullet}\) avec \(L_\bullet\).</h3>
+<p>Considérons donc un morphisme de complexes</p>
+<p>
+
+\[(3.4.1)\qquad f:L'_\bullet\longrightarrow L_\bullet,\]
+
+</p>
+<p>donné par un diagramme commutatif</p>
+<p>
+
+\[(3.4.2)\qquad
+\begin{array}{ccccccc}
+\longrightarrow&amp;L'_2&amp;\longrightarrow&amp;L'_1&amp;\longrightarrow&amp;L'_0&amp;\longrightarrow0\\
+&amp;\downarrow f_2&amp;&amp;\downarrow f_1&amp;&amp;\downarrow f_0&amp;\\
+\longrightarrow&amp;L_2&amp;\longrightarrow&amp;L_1&amp;\longrightarrow&amp;L_0&amp;\longrightarrow0.
+\end{array}\]
+
+</p>
+<p>On va lui associer un foncteur canonique</p>
+<p>
+
+\[(3.4.3)\qquad f^*:\Psi_{L_\bullet}\longrightarrow\Psi_{L'_\bullet},\]
+
+</p>
+<p>qui sera en fait un foncteur cocartésien de catégories cofibrées sur \(C\)
+(i.e. il est compatible avec les foncteurs structuraux à valeurs dans \(C\),
+et transforme morphismes cocartésiens en morphismes cocartésiens, cf.
+SGA 1 VI). Si \((X,\alpha)\) est un objet de \(\Psi_{L_\bullet}\), on désigne par
+\(f^*(X,\alpha)\) l'objet \((X',\alpha')\), où \(X'\) est l'extension de \(L'_0\) par \(A\)
+image inverse de l'extension donnée \(X\) de \(L_0\) par \(A\) à l'aide de \(f_0\), et où
+\(\alpha'\) est la trivialisation partielle déduite de la trivialisation partielle \(\alpha\) à
+l'aide de la transitivité dans le deuxième carré de (3.4.2). (La condition de compatibilité de
+\(\alpha'\) à la relation \(d'_0d'_1=0\) résulte évidemment de la condition analogue pour
+\(\alpha\).) Il est trivial par construction que le foncteur (3.4.3) commute aux foncteurs
+structuraux à valeurs dans \(C\). Le fait qu'il soit cocartésien résulte aussitôt du fait que dans
+la catégorie des extensions d'objets de \(C\), les opérations "image directe d'extensions"
+commutent aux opérations "image inverse d'extensions".</p>
+<p>Notons que le foncteur (3.4.3) définit des homomorphismes de foncteurs</p>
+<p>
+
+\[(3.4.4)\qquad f^i:\Psi^i_{L_\bullet}\longrightarrow\Psi^i_{L'_\bullet},\qquad i=0,1\]
+
+</p>
+<p>(comparer 2.6). D'autre part, l'homomorphisme (3.4.1) définit des homomorphismes</p>
+<p>
+
+\[(3.4.5)\qquad f^i:\operatorname{Ext}^i(L_\bullet,-)\longrightarrow
+\operatorname{Ext}^i(L'_\bullet,-),\qquad i\in\mathbb Z.\]
+
+</p>
+<p>Ceci posé, je dis que pour \(i=0,1\), les homomorphismes (3.4.4) et (3.4.5) sont compatibles
+avec les isomorphismes de la forme (3.1.8) et (3.2.4), i.e. qu'on a commutativité dans les
+diagrammes suivants (\(A\in\operatorname{ob}C\), \(i=0,1\)) :</p>
+<p>
+
+\[(3.4.6)\qquad\xymatrix@C=5em@R=3em{
+{\Psi^i_{L_\bullet}(A)}\ar[r]^{\sim}\ar[d]&amp;{\operatorname{Ext}^i(L_\bullet,A)}\ar[d]\\
+{\Psi^i_{L'_\bullet}(A)}\ar[r]^{\sim}&amp;{\operatorname{Ext}^i(L'_\bullet,A)}}.\]
+
+</p>
+<p>La vérification de cette compatibilité est essentiellement triviale, et laissée au lecteur.</p>
+<div class="thm proposition" id="7.3.4.7">
+<div class="thm-head"><span class="thm-name">Proposition 3.4.7.</span></div>
+<div class="thm-body"><p><u>Pour que le foncteur (3.4.3) soit fidèle (resp. pleinement fidèle,
+resp. une équivalence de catégories), il faut et il suffit que
+\(H_0(f):H_0(L'_\bullet)\longrightarrow H_0(L_\bullet)\) soit un épimorphisme (resp. que
+\(H_0(f)\) soit un isomorphisme et \(H_1(f)\) soit un épimorphisme, resp. que \(H_0(f)\) et
+\(H_1(f)\) soient des isomorphismes)</u>.</p></div></div>
+<p>En effet, il faut exprimer que, \(f^i\) étant l'homomorphisme fonctoriel de (3.4.4)
+(\(i=0,1\)), \(f^0\) est un monomorphisme (resp. \(f^0\) est un isomorphisme et \(f^1\) un
+monomorphisme, resp. \(f^0\) et \(f^1\) sont des isomorphismes). En vertu de la commutativité
+de (3.4.6), ces conditions s'expriment en termes des conditions analogues sur les foncteurs
+\(\operatorname{Ext}^i\), \(i=0,1\). Dans ce cas, l'assertion n'est qu'un énoncé assez trivial
+d'algèbre homologique, que nous laissons au lecteur à titre d'exercice.</p>
+<p id="7.3.4.8"><strong>3.4.8.</strong> Considérons maintenant une suite exacte de complexes de chaînes</p>
+<p>
+
+\[(3.4.8.1)\qquad0\longrightarrow L_\bullet\xrightarrow f L'_\bullet
+\xrightarrow g L''_\bullet\longrightarrow0,\]
+
+</p>
+<p>d'où des foncteurs du type (3.4.3)</p>
+<p>
+
+\[\Psi_{L''_\bullet}\xrightarrow{g^*}\Psi_{L'_\bullet}
+\xrightarrow{f^*}\Psi_{L_\bullet}.\]
+
+</p>
+<p>La propriété de transitivité qu'on devine sur les foncteurs du type (3.4.3) fournit ici un
+isomorphisme de foncteurs</p>
+<p>
+
+\[f^*g^*\xrightarrow{\sim}(gf)^*=(0_{L_\bullet\to L''_\bullet})^*,\]
+
+</p>
+<p>et comme le dernier membre est évidemment canoniquement isomorphe au foncteur cocartésien
+"nul" de \(\Psi_{L''_\bullet}\) dans \(\Psi_{L_\bullet}\), l'isomorphisme précédent permet de
+définir un foncteur canonique</p>
+<p>
+
+\[(3.4.8.2)\qquad\Psi_{L''_\bullet}\longrightarrow
+\Psi_{[L_\bullet\longrightarrow L'_\bullet]},\]
+
+</p>
+<p>où \(\Psi_{[L_\bullet\longrightarrow L'_\bullet]}\) désigne la catégorie des couples
+\((X',t)\), où \(X'\) est un objet de \(\Psi_{L'_\bullet}\) et \(t\) une "trivialisation" de
+son image inverse \(f^*(X')\) i.e. un isomorphisme
+\(f^*(X')\xrightarrow{\sim}0_{L_\bullet,A}\), \(0_{L_\bullet,A}\) désignant l'objet nul de
+\(\Psi_{L_\bullet}(A)\), et \(A\) étant l'objet de \(C\) sous \(X'\). Ceci posé, je dis que
+<u>le foncteur (3.4.8.2) est une équivalence de catégories</u> (ce qui complète, par une propriété
+d'exactitude en \(L_\bullet\) de l'expression \(\Psi_{L_\bullet}(A)\), la propriété d'exactitude
+à gauche en \(A\) établie dans 3.3.1).</p>
+<p>Esquissons la démonstration de l'assertion précédente. La donnée d'un objet du deuxième membre
+de (3.4.8.2) revient à la donnée d'une extension
+\(0\longrightarrow A\xrightarrow{i'}X'\xrightarrow{j'}L'_0\longrightarrow0\) de \(L'_0\)
+par un objet \(A\) de \(C\), plus un morphisme \(\alpha':L'_1\longrightarrow X'\) satisfaisant
+\(j'\alpha'=d'_0\) et \(\alpha'd'_1=0\), plus un morphisme \(t:L_0\longrightarrow X'\)
+satisfaisant \(j't=f_0\) et \(td_0=\alpha'f_1\), cf. diagramme ci-dessous :</p>
+<p>
+
+\[\xymatrix@C=2.4em@R=2.2em{
+&amp;&amp;0&amp;&amp;0\\
+&amp;&amp;A\ar[u]\ar[d]^{i'}&amp;&amp;A\ar[u]\ar[d]^{i''}\\
+&amp;L_0\ar[ru]^t&amp;&amp;X'\ar[lu]_{j'}\ar[ru]&amp;&amp;X''\ar[lu]_{j''}\\
+0\ar[r]&amp;L_0\ar[r]^{f_0}\ar[d]_{d_0}&amp;L'_0\ar[r]^{g_0}\ar[d]^{d'_0}&amp;L''_0\ar[r]\ar[d]^{d''_0}&amp;0\\
+0\ar[r]&amp;L_1\ar[r]^{f_1}\ar[d]&amp;L'_1\ar[r]^{g_1}\ar[d]^{d'_1}\ar[u]_{\alpha'}&amp;L''_1\ar[r]\ar[d]^{d''_1}\ar[u]_{\alpha''}&amp;0\\
+0\ar[r]&amp;L_2\ar[r]&amp;L'_2\ar[r]&amp;L''_2\ar[r]&amp;0
+}\qquad
+\begin{cases}j'\alpha'=d'_0,\\ \alpha'd'_1=0,\\ j't=f_0,\\ td_0=\alpha'f_1.
+\end{cases}\]
+
+</p>
+<p>Une propriété bien connue d'exactitude à gauche en le premier argument des extensions d'un
+objet \(L\) par un autre \(A\), appliquée à la première ligne du diagramme, montre que la donnée
+de \(t\) satisfaisant \(j't=f_0\) permet d'interpréter l'extension \(X'\) comme image inverse
+d'une extension \(X''\) de \(L''_0\) par \(A\), de telle façon que \(t\) corresponde à la
+trivialisation naturelle de l'image inverse de cette extension par \(g_0f_0=0\). La donnée de
+\(\alpha'\) satisfaisant les relations \(j'\alpha'=d'_0\) et \(\alpha'f_1=td_0\) peut
+s'interpréter par essentiellement le même dictionnaire, mais appliqué à la seconde ligne du
+diagramme, comme provenant d'un morphisme \(\alpha'':L''_1\longrightarrow X''\) satisfaisant
+\(j''\alpha''=d''_0\) (en interprétant \(\alpha'\) et \(\alpha''\) comme des trivialisations
+des images inverses des extensions \(X'\) resp. \(X''\) par \(d'_0\) resp. \(d''_0\)). Enfin
+la relation \(\alpha'd'_1=0\) équivaut alors à la relation \(\alpha''d''_1=0\). Bref, la donnée
+de \((X',\alpha',t)\), objet de \(\Psi_{[L_\bullet\longrightarrow L'_\bullet]}\), est équivalente
+à celle de \((X'',\alpha'')\), objet de \(\Psi_{L''_\bullet}\), ce qui prouve (essentiellement)
+l'assertion que (3.4.8.2) est bien une équivalence de catégories.</p>
+<p id="7.3.4.9"><strong>3.4.9.</strong> Considérons toujours la suite exacte (3.4.8.1), et
+considérons la suite exacte des \(\operatorname{Ext}^i\) qu'elle définit :</p>
+<p>
+
+\[(3.4.9.1)\quad0\longrightarrow\operatorname{Ext}^0(L''_\bullet,A)
+\xrightarrow{g^0}\operatorname{Ext}^0(L'_\bullet,A)
+\xrightarrow{f^0}\operatorname{Ext}^0(L_\bullet,A)
+\xrightarrow{\partial^0}\operatorname{Ext}^1(L''_\bullet,A)
+\xrightarrow{g^1}\operatorname{Ext}^1(L'_\bullet,A)
+\xrightarrow{f^1}\operatorname{Ext}^1(L_\bullet,A)\longrightarrow\cdots.\]
+
+</p>
+<p>Les isomorphismes canoniques du type (3.1.8) et (3.2.4) nous permettent d'interpréter
+"géométriquement" les six premiers termes de cette suite exacte en termes des catégories
+\(\Psi_{L_\bullet}\), \(\Psi_{L'_\bullet}\) et \(\Psi_{L''_\bullet}\), et la compatibilité
+(3.4.6) nous permet d'interpréter de même géométriquement les flèches \(f^0,g^0,f^1,g^1\) de ce
+diagramme. Nous allons donner de même une interprétation géométrique de la flèche \(\partial^0\)
+de ce diagramme, en utilisant le résultat qu'on vient de prouver, savoir que (3.4.8.2) est une
+équivalence de catégories. Soit en effet</p>
+<p>
+
+\[u\in\operatorname{Ext}^0(L_\bullet,A),\qquad\text{i.e. }u:L_0\longrightarrow A,
+\quad ud_0=0.\]
+
+</p>
+<p>Considérons l'objet \((0,\bar u)\) de \(\Psi_{[L_\bullet\longrightarrow L'_\bullet]}\), où
+\(0\) est l'objet nul de \(\Psi_{L'_\bullet}\), dont l'image inverse par \(f_0\) s'identifie
+donc à l'objet nul de \(\Psi_{L_\bullet}\), et où \(\bar u\) est l'automorphisme de ce dernier
+objet défini par \(u\), grâce à l'isomorphisme canonique (3.1.8). Grâce au fait que (3.4.8.2)
+est une équivalence, l'objet précédent \((0,\bar u)\) provient d'un objet de
+\(\Psi_{L''_\bullet}(A)\), défini à isomorphisme unique près. La classe à isomorphisme près de
+cet élément est un élément de \(\Psi^1_{L''_\bullet}(A)\simeq
+\operatorname{Ext}^1(L''_\bullet,A)\). <u>Je dis que cet élément n'est autre que
+\(\partial^0(u)\)</u>.</p>
+<p>Nous allons prouver cette compatibilité en la ramenant à la compatibilité analogue, énoncée
+dans [4, cor. 5.5] (où il convient de rectifier le signe comme indiqué dans 3.3.6.3) ; notre
+argument donnera en même temps une autre démonstration de l'équivalence (3.4.8.2), en la ramenant
+à l'énoncé analogue [4, prop. 2.7]. Pour ceci, considérons la catégorie opposée \(C^o\) de \(C\),
+et interprétons les constructions de \(\Psi_{L_\bullet}(A)\), pour \(A\) fixé, et celles de
+3.4.8 et de la présente section 3.4.9, en termes de la catégorie \(C^o\), et de la catégorie
+cofibrée \(E\) sur \(C^o\) des extensions de l'objet fixé \(A\) de \(C^o\) par un objet variable
+\(L\) de \(C^o\). C'est une catégorie cofibrée additive sur \(C^o\), et même exacte à gauche
+sur \(C^o\) (au sens de loc. cit. 2.2). Un complexe de chaînes \(L_\bullet\) de \(C\) peut-être
+interprété comme un complexe de <u>cochaînes</u> de \(C^o\), et avec cette interprétation, la construction
+donnée de \(\Psi_{L_\bullet}(A)\) coïncide avec celle de la catégorie opposée à
+\(\widehat E(L_\bullet)\) au sens de loc. cit. 1.8. Le foncteur (3.4.8.2) s'identifie alors à
+l'opposé du foncteur du type de loc. cit. (2.1.2), où \(E\) est remplacé par son extension
+\(\widehat E\) à la catégorie des complexes de cochaînes, et le fait que le foncteur envisagé
+soit une équivalence est donc un cas particulier de loc. cit. 2.7 a) \(\Longrightarrow\) d).
+D'autre part, la suite exacte (3.4.9.1) s'identifie à la suite exacte des
+\(\operatorname{Ext}^i(A,L'')\), \(\operatorname{Ext}^i(A,L')\) et
+\(\operatorname{Ext}^i(A,L)\), modulo un signe \((-1)^i\) pour le \(\partial^i\)
+(Verdier <em>dixit</em>). De même, les isomorphismes (3.1.8) et (3.2.4) s'identifient aux
+isomorphismes analogues (3.11.5) et (3.11.4). Donc la compatibilité énoncée est un cas
+particulier de loc. cit. 5.5 (rectifié comme indiqué plus haut).</p>
+<p id="7.3.4.9.2"><u>Remarque 3.4.9.2.</u> Le rédacteur, qui a très peur des <strong>signes</strong>,
+avoue qu'il n'a pas entièrement confiance dans la démonstration qui précède, craignant
+d'avoir oublié des signes dans le passage de \(C\) à \(C^o\). Il recommande au lecteur
+courageux de faire une vérification directe de la compatibilité annoncée (resp. de la
+compatibilité opposée). Notons que ces questions de signes ne joueront (heureusement)
+aucun rôle dans les exposés suivants.</p>
+<h3 id="7.3.5">3.5. <u>Une résolution partielle plate canonique pour un \(\mathbb Z\)-Module quelconque</u></h3>
+<p>Nous allons appliquer les résultats précédents au cas où \(C\) est la catégorie des
+Groupes commutatifs du topos \(T\) i.e. des \(\mathbb Z\)-Modules de \(T\). Soit \(P\) un objet
+de \(C\), i.e. un groupe commutatif du topos \(T\). Nous allons définir un complexe de chaînes
+\(L_\bullet(P)\) augmenté vers \(P\), dépendant fonctoriellement de \(P\) :</p>
+<p>
+
+\[(3.5.1)\qquad
+0\longrightarrow
+\underbrace{\mathbb Z[P\times P]\times\mathbb Z[P\times P\times P]}_{L_2}
+\mathrel{\mathop{\longrightarrow}^{d_1}}
+\underbrace{\mathbb Z[P\times P]}_{L_1}
+\mathrel{\mathop{\longrightarrow}^{d_0}}
+\underbrace{\mathbb Z[P]}_{L_0}\longrightarrow0,
+\qquad \mathbb Z[P]\mathrel{\mathop{\longrightarrow}^{\epsilon}}P\]
+
+</p>
+<p>satisfaisant \(L_i(P)=0\) pour \(i\geq3\). Les composantes de ce complexe sont explicitées
+dans (3.5.1) ci-dessus, en utilisant les notations de 1.4. Pour expliciter les opérateurs
+différentiels \(d_0,d_1\) et l'augmentation \(\epsilon\), on utilise la notation \([p]\) pour
+désigner le point de \(\mathbb Z[P](S)\) défini par le point \(p\in P(S)\) de \(P\), et de
+même pour les notations \([p,q]\), \([p,q,r]\), lorsque \(p,q,r\in P(S)\), pour désigner
+des éléments de \(\mathbb Z[P\times P](S)\) resp. de
+\(\mathbb Z[P\times P\times P](S)\). Avec ces notations, on définira
+\(\epsilon\), \(d_0\) et \(d_1\) par les formules</p>
+<p>
+
+\[(3.5.2)\qquad
+\begin{cases}
+\epsilon[p]=p,\\
+d_0[p,q]=[p+q]-[p]-[q],\\
+d_1[p,q]=[p,q]-[q,p],\\
+d_1[p,q,r]=[p+q,r]-[p,q+r]+[p,q]-[q,r].
+\end{cases}\]
+
+</p>
+<p>On vérifie facilement que les homomorphismes de Groupes commutatifs ainsi définis
+définissent effectivement un complexe \(L_\bullet(P)\) augmenté vers \(P\), i.e. qu'on a
+les relations</p>
+<p>
+
+\[\epsilon d_0=0,\qquad d_1d_0=0.\]
+
+</p>
+<p>En fait, la première relation est triviale, et la deuxième se décompose en deux, suivant
+les deux facteurs de \(L_2(P)\), les deux relations en questions exprimant respectivement la
+<u>commutativité</u> et l'<u>associativité</u> de la loi de composition donnée sur \(P\).</p>
+<p>Il est immédiat que le complexe augmenté ainsi défini dépend fonctoriellement de \(P\),
+un morphisme \(u:P\longrightarrow P'\) donnant naissance à un diagramme commutatif</p>
+<p>
+
+\[\begin{CD}
+L_\bullet(P) @&gt;{L_\bullet(u)}&gt;&gt; L_\bullet(P')\\
+@VVV @VVV\\
+P @&gt;{u}&gt;&gt; P'.
+\end{CD}\]
+
+</p>
+<p>Notons aussi que les composantes du complexe \(L_\bullet\) sont <u>plates</u>, comme tout
+\(\mathbb Z\)-Module libre.</p>
+<div class="thm" id="7.3.5.3"><div class="thm-head"><u>Proposition 3.5.3.</u></div>
+<div class="thm-body"><p>On a \(H_1(L_\bullet(P))=0\), et l'augmentation \(\epsilon\) induit
+un isomorphisme \(H_0(L_\bullet(P))\simeq P\).</p></div></div>
+<p>Pour démontrer 3.5.3, on peut se réduire par le procédé standard au cas où \(T\) est la
+catégorie des ensembles, et où \(P\) est donc un \(\mathbb Z\)-Module ordinaire, où (3.5.1)
+a des chances d'être "bien connu". Nous allons donner une démonstration directe, n'utilisant
+pas cette réduction, en appliquant 3.4.7 au morphisme d'augmentation</p>
+<p>
+
+\[\epsilon:L_\bullet(P)\longrightarrow P,\]
+
+</p>
+<p>où \(P\) est comme d'habitude considéré comme un complexe de chaînes réduit à la dimension
+zéro. On est donc ramené à prouver que pour tout objet \(G\) de \(C\), le foncteur</p>
+<p>
+
+\[(*)\qquad \epsilon^*:\Psi_P(G)\longrightarrow\Psi_{L_\bullet(P)}(G)\]
+
+</p>
+<p>est une équivalence de catégories. Or le premier membre de (*) est évidemment isomorphe
+à la catégorie des extensions de \(\mathbb Z\)-Modules de \(P\) par \(G\). Pour expliciter
+le deuxième membre, on interprète les catégories d'extensions de \(L_0\), \(L_1\), \(L_2\)
+par \(G\), comme la catégorie des torseurs sous \(G_P\), resp. la catégorie des torseurs
+sous \(G_{P\times P}\), resp. la catégorie des couples d'un torseur sous \(G_{P\times P}\)
+et d'un torseur sous \(G_{P\times P\times P}\), grâce à 1.4. Donc un objet du second membre
+de (*) s'identifie à un couple \((E,\varphi)\), où \(E\) est un torseur sous \(G_P\) et
+\(\varphi\) une trivialisation du torseur \(E'\) sur \(P\times P\) qui correspond à l'image
+inverse par \(d_0\) de l'extension de \(\mathbb Z[P]\) par \(G\) définie par \(E\), —
+\(\varphi\) étant soumise à une condition de compatibilité avec \(d_0d_1=0\) à préciser.
+Or la définition de \(d_0\) (3.5.2) donne aussitôt</p>
+<p>
+
+\[E'=\pi^*(E)\mathbin{\operatorname{pr}_1^*(E)^{-1}}
+\mathbin{\operatorname{pr}_2^*(E)^{-1}},\]
+
+</p>
+<p>et une trivialisation de ce torseur peut s'interpréter comme un isomorphisme (également
+noté \(\varphi\))</p>
+<p>
+
+\[\pi^*(E)\mathrel{\mathop{\simeq}^{\varphi}}
+\operatorname{pr}_1^*(E)\operatorname{pr}_2^*(E).\]
+
+</p>
+<p>D'autre part, en explicitant la condition de compatibilité de \(\varphi\) avec
+\(d_1d_0=0\), on trouve qu'elle s'exprime par la <u>condition de commutativité</u> de
+(1.2.1), et par la <u>condition d'associativité</u> de (1.1.4.1), ces deux conditions
+correspondant respectivement aux deux facteurs de \(L_2\). Le fait que (*) est une
+équivalence de catégories n'est alors autre que le dictionnaire de 1.1.6. Cela achève la
+démonstration de 3.5.3.</p>
+<p id="7.3.5.4"><u>Remarque 3.5.4.</u> a) Il serait intéressant de renforcer 3.5.3 par la
+construction d'une <u>résolution</u> \(L_\bullet(P)\) de \(P\), dépendant fonctoriellement
+de \(P\), et dont les composantes seraient isomorphes (fonctoriellement en \(P\)) à des
+sommes de \(\mathbb Z\)-modules libres engendrés par des puissances cartésiennes de \(P\).
+Compte tenu des isomorphismes de la forme (1.4.5), cela donnerait en effet une méthode de
+calcul partiel des \(\operatorname{Ext}^i(P,A)\) comme aboutissement d'une suite spectrale
+dont le terme initial s'expliciterait en termes des \(H^j(P\times P\ldots\times P,A)\).
+(Ici nous ne trouvons que des renseignements très partiels sur les \(\operatorname{Ext}^1\),
+à l'exclusion des \(\operatorname{Ext}^i\) supérieurs). Il y a en tous cas une façon naturelle
+de continuer la résolution partielle \(L_\bullet(P)\) d'un cran.<sup><a href="#7-fn-7-3.5.4" id="7-fn-7-3.5.4ref">(*)</a></sup></p>
+<p>b) On peut donner une variante de la construction (3.5.1) et de 3.5.3 dans la catégorie
+des \(A\)-Modules, où \(A\) est un Anneau fixé de \(T\). La forme du complexe
+\(L_\bullet(P)\) devient plus compliquée, à cause de la nécessité de compliquer 1.1.6
+(cf. 2.10.3). On trouve</p>
+<p>
+
+\[(3.5.5)\qquad
+\begin{cases}
+L_0=A[P],\\
+L_1=A[P\times P]+A[A\times P],\\
+L_2=A[P\times P\times P]+A[P\times P]+A[A\times A\times P]+A[A\times P\times P],
+\end{cases}\]
+
+</p>
+<p>la structure de complexe augmenté vers \(P\) étant donnée par les formules (3.5.2),
+complétées par les formules</p>
+<p>
+
+\[(3.5.6)\qquad
+\begin{cases}
+d_0[\lambda,p]=[\lambda p]-\lambda[p],\\
+d_1[\lambda,\mu,p]=[\lambda,\mu p]-[\lambda\mu,p]+\lambda[\mu,p],\\
+d_1[\lambda,p,q]=[\lambda,p+q]-[\lambda,p]-[\lambda,q]+\lambda[p,q]-[\lambda p,\lambda q].
+\end{cases}\]
+
+</p>
+<p>La relation \(d_0d_1=0\) résulte de la relation analogue pour la restriction des
+opérateurs \(d_0,d_1\) aux composantes envisagées dans (3.5.2) (qui, on l'a vu, était
+équivalente à l'associativité et à la commutativité de la loi d'addition donnée dans
+\(P\)), et des relations \(d_0d_1(\lambda,\mu,p)=0\) et
+\(d_0d_1(\lambda,p,q)=0\), qui, comme on le vérifie immédiatement, équivalent à définir plus généralement la notion de <u>biextension de \(A\)-Modules</u> de \((P,Q)\)
+par \(G\), qui est une variante de celle d'extension de \(A\)-Modules. Une telle
+biextension est définie comme une biextension au sens de 2.1, mais les
+structures partielles d'extension sous-jacentes étant enrichies en des
+structures d'extensions de \(A_Q\)-Modules resp. de \(A_P\)-Modules (compatibles
+avec les structures de Modules relatifs qu'on a déjà sur \(Q_P,G_P\) et \(P_Q,G_Q\)).
+Les deux structures de Modules relatifs sur \(E\) peuvent s'interpréter en
+termes de deux opérations du monoïde multiplicatif sous-jacent à \(A\) sur
+le faisceau d'ensembles sous-jacent à \(E\), et on suppose que ces deux
+actions commutent l'une à l'autre ; cette compatibilité s'ajoute donc à celle
+exprimée par la commutativité du diagramme (2.1.1), et s'exprime par la
+commutativité d'un diagramme analogue, que nous laissons au lecteur le
+soin d'écrire. Enfin, on suppose que la première opération de \(A\) sur \(E\)
+soit distributive, non seulement par rapport à la première loi de composition
+de \(E\), mais aussi pour la seconde loi de composition de \(E\) ; et
+de même pour la deuxième opération de \(A\) sur \(E\).</p>
+<p>On observera que le dictionnaire explicité dans 1.1.6 admet aussi
+une variante \(A\)-linéaire, qui peut s'exprimer en disant que la donnée d'une
+extension du \(A\)-Module \(P\) par un autre \(G\) revient à la donnée d'une famille
+de torseurs \(E_p\) sous les \(G_S\), paramétrée par les "points" \(p\in P(S)\) (\(S\in\operatorname{ob}T\)
+étant un objet variable), \(E_p\) étant assujetti à varier de façon \(A\)-linéaire
+(et non seulement additive comme dans 1.1.6) en \(p\). Ceci s'explicite par
+la donnée, en plus des isomorphismes \(\varphi_{p,p'}\) (1.1.3.1), par la donnée
+d'isomorphismes</p>
+<p>
+
+\[\mu_{a,p}:a^*(P_p)\mathrel{\mathop{\longrightarrow}^{\sim}}P_{ap}
+\qquad(p\in P(S),\ a\in A(S)),\]
+
+</p>
+<p>où le premier membre désigne l'image du \(G_S\)-torseur \(P_p\) par l'extension
+des scalaires \(g\longmapsto ag:G_S\longrightarrow G_S\). On laisse au lecteur le soin d'expliciter
+les conditions à imposer à ces données \(\varphi,\mu\) pour qu'elles correspondent
+bien à une extension de Modules \(E\) de \(P\) par \(G\) (cf. 3.5.4 b)).</p>
+<h3 id="7.3.6"><u>3.6. Application à la description de la catégorie cofibrée des biextensions
+d'un couple \((P,Q)\) donné de Groupes commutatifs</u></h3>
+<p>Soient \(P,Q\) deux \(\mathbb Z\)-Modules du topos \(T\). Choisissons arbitrairement
+une résolution plate \(L'_\bullet(P)\) de \(P\), coïncident en dimension \(\leq2\) avec
+le complexe augmenté \(L_\bullet(P)\) de 3.5, — ce qui est possible grâce à 3.5.3
+et grâce au fait que tout \(\mathbb Z\)-Module sur \(T\) est quotient d'un \(\mathbb Z\)-Module libre,
+donc plat. Choisissons de même une résolution plate \(L'_\bullet(Q)\) de \(Q\) coïncidant
+avec \(L_\bullet(Q)\) en dimensions \(\leq2\). On a donc des homomorphismes canoniques</p>
+<p>
+
+\[(3.6.1)\qquad L_\bullet(P)\longrightarrow L'_\bullet(P),\qquad
+L_\bullet(Q)\longrightarrow L'_\bullet(Q),\]
+
+</p>
+<p>induisant un homomorphisme canonique</p>
+<p>
+
+\[(3.6.2)\qquad L_\bullet(P,Q)\mathrel{\mathop=^{\rm dfn}}
+L_\bullet(P)\otimes L_\bullet(Q)\longrightarrow
+L'_\bullet(P,Q)\mathrel{\mathop=^{\rm dfn}}L'_\bullet(P)\otimes L'_\bullet(Q)
+\mathrel{\mathop\simeq}P\mathbin{\mathop\otimes^{L}}Q,\]
+
+</p>
+<p>qui est un isomorphisme sur les composantes de dimension \(\leq2\). Par suite
+on a, en vertu des définitions,</p>
+<p>
+
+\[(3.6.3)\qquad \Psi_{L_\bullet(P,Q)}\simeq\Psi_{L'_\bullet(P,Q)}.\]
+
+</p>
+<div class="thm"><span class="thm-head"><u>Théorème 3.6.4.</u></span>
+<span class="thm-body"><u>La catégorie cofibrée additive, sur la catégorie
+\(C=\operatorname{GRAB}(T)\) des Groupes commutatifs de \(T\), formée des biextensions de \((P,Q)\)
+par un Groupe abélien \(G\) variable (2.4), est canoniquement équivalente à
+la catégorie cofibrée additive \(\Psi_{L_\bullet(P,Q)}=\Psi_{L'_\bullet(P,Q)}\), définie en termes
+de \(L_\bullet(P,Q)=L_\bullet(P)\otimes L_\bullet(Q)\) comme en 3.1.</u></span></div>
+<p>De ceci, et de 3.2.5, on déduit le résultat principal du présent
+numéro, annoncé plus haut :</p>
+<div class="thm"><span class="thm-head"><u>Corollaire 3.6.5.</u></span>
+<span class="thm-body"><u>Pour \(P\) et \(Q\) fixés, on a un isomorphisme canonique,
+fonctoriel en \(G\) :</u></span></div>
+<p>
+
+\[(3.6.5.1)\qquad \operatorname{Biext}^1(P,Q;G)\mathrel{\mathop\simeq}
+\operatorname{Ext}^1(P\mathbin{\mathop\otimes^{L}}Q,G).\]
+
+</p>
+<p>Démontrons 3.6.5, et pour ceci explicitons d'abord les composantes de dimension
+0, 1 et 2 de \(L_\bullet(P,Q)\) :</p>
+<p>
+
+\[(3.6.6)\qquad
+\begin{cases}
+L_0(P,Q)=L_0(P)\otimes L_0(Q)=\mathbb Z[P\times Q],\\
+L_1(P,Q)=L_0(P)\otimes L_1(Q)+L_1(P)\otimes L_0(Q)
+=\mathbb Z[P\times Q\times Q]+\mathbb Z[P\times P\times Q],\\
+L_2(P,Q)=L_0(P)\otimes L_2(Q)+L_1(P)\otimes L_1(Q)+L_2(P)\otimes L_0(Q)\\
+\hspace{4.8em}=\mathbb Z[P\times Q\times Q]+\mathbb Z[P\times Q\times Q\times Q]
++\mathbb Z[P\times P\times Q\times Q]\\
+\hspace{6.2em}+\mathbb Z[P\times P\times Q]+\mathbb Z[P\times P\times P\times Q].
+\end{cases}\]
+
+</p>
+<p>Pour expliciter la catégorie cofibrée \(\Psi_{L_\bullet(P,Q)}\) via ses catégories fibres
+\(\Psi_{L_\bullet(P,Q)}(G)\), on utilise 1.4 pour expliciter les extensions des \(L_i(P,Q)\)
+(pour \(i=0,1,2\)) par \(G\), en termes de torseurs. Ainsi, une extension de
+\(L_0(P,Q)\) par \(G\) s'identifie à un torseur sous \(G_{P\times Q}\), une extension de \(L_1(P,Q)\)
+par \(G\) s'identifie à un couple d'un torseur sous \(G_{P\times Q\times Q}\) et d'un autre sous
+\(G_{P\times P\times Q}\), et de même une extension de \(L_2(P,Q)\) par \(G\) s'identifie à un système
+de cinq torseurs, sous les groupes déduits de \(G\) par changement de base
+sur les bases \(P\times Q\times Q,P\times Q\times Q\times Q,P\times P\times Q\times Q,P\times P\times Q,P\times P\times P\times Q\) respectivement. Utilisant
+ce dictionnaire, on peut interpréter un couple \((X,\alpha)\) d'une extension de
+\(L_0(P,Q)\) par \(G\), et d'une trivialisation de \(d_0^*(X)\) sur \(L_1(P,Q)\), comme un
+torseur \(E\) sur \(P\times Q\), muni d'un couple \((\varphi,\psi)\) de trivialisations du couple
+de torseurs \((E_1,E_2)\) sur \(P\times Q\times Q\) resp. \(P\times P\times Q\), déduit de \(E\) par image inverse
+à l'aide de \(d_0:L_1(P,Q)\longrightarrow L_0(P,Q)\). Explicitant l'opérateur différentiel
+\(d_0\), on trouve comme dans la démonstration de 3.5.3 que \(\varphi\) et \(\psi\) peuvent
+s'interpréter comme des isomorphismes</p>
+<p>
+
+\[\varphi:\pi_Q^*(E)\mathrel{\mathop{\longleftarrow}^{\sim}}q_1^*(E)q_2^*(E),
+\qquad \psi:\pi_P^*(E)\mathrel{\mathop{\longleftarrow}^{\sim}}p_1^*(E)p_2^*(E),\]
+
+</p>
+<p>où \(\pi_Q,q_1,q_2\) sont les trois morphismes \(P\times Q\times Q\longrightarrow Q\) déduits respectivement
+des trois morphismes \(Q\times Q\longrightarrow Q\) loi de composition, première et deuxième
+projection, et où \(\pi_P,p_1,p_2:P\times P\times Q\longrightarrow P\times Q\) sont définis de façon symétrique.
+Donc \(\varphi\) et \(\psi\) peuvent s'interpréter comme des données du type (2.0.4) et
+(2.0.7) qui figurent dans 2.1. Enfin, la condition que le couple \((X,\alpha)\)
+soit bien un objet de \(\Psi_{L_\bullet(P,Q)}(G)\), i.e. que la trivialisation partielle \(\alpha\)
+soit compatible avec la relation \(d_0d_1=0\), s'exprime en termes de la structure
+\((E,\varphi,\psi)\) par cinq relations de compatibilité, en termes de torseurs
+sur \(P\times Q\times Q,P\times Q\times Q\times Q,P\times P\times Q\times Q,P\times P\times Q,P\times P\times P\times Q\) respectivement, ces cinq
+relations correspondant aux cinq termes intervenant dans l'expression
+(3.6.6) de \(L_2(P,Q)\). On vérifie alors comme dans la démonstration de 3.5.3
+que les deux premières relations ne sont autres que les relations (2.0.6)
+de commutativité et (2.0.5) d'associativité, dont la conjonction exprime
+que \(\varphi\) définit sur \(E\) une structure d'extension commutative de \(Q_P\) par \(G_P\).
+De façon symétrique, les deux dernières conditions expriment que \(\psi\) définit
+sur \(E\) une structure d'extension commutative de \(P_Q\) par \(G_Q\). Enfin, la condition
+médiane, portant sur des torseurs sur \(P\times P\times Q\times Q\), n'est autre que
+la commutativité du diagramme (2.1.1), qui exprime que \(\varphi\) et \(\psi\) sont compatibles,
+i.e. (compte tenu des autres conditions) qu'ils définissent sur \(E\) une structure
+de biextension de \((P,Q)\) par \(G\). La vérification de ces interprétations est
+essentiellement triviale, et laissée au lecteur. Le lecteur admettra sans doute
+avec nous que les discours précédents définissent bien une équivalence de
+catégories cofibrées sur \(C=\operatorname{GRAB}(T)\), qui est celle annoncée dans 3.6.4.</p>
+<p id="7.3.6.7"><u>Remarque 3.6.7.</u> Chacune des trois généralisations signalées dans 2.10 de
+la notion de biextension permet de donner une variante correspondante de
+3.6.4 (donc aussi de 3.6.5). La généralisation au cas d'un nombre quelconque
+de facteurs (cf. 2.10.2) est triviale, et la généralisation au cas de biextensions
+de \(A\)-Modules (cf. 2.10.3) est immédiate, une fois qu'on a obtenu la variante
+de la construction de \(L_\bullet(P)\) dans ce cas, signalée dans 3.5.4 b). Plus intéressante
+du point de vue de l'algèbre homologique semblerait la généralisation au cas où
+\(P\) et \(Q\) ne sont pas supposés commutatifs (cf. 2.10.1). Il convient alors d'associer
+à un Groupe \(P\) (pas nécessairement commutatif) de \(T\) un complexe tronqué à
+l'ordre 2, soit \(K_\bullet(P)\), qui se décrit de façon analogue que \(L_\bullet(P)\) dans
+3.5, avec la différence que l'on prend \(K_2(P)=\mathbb Z[P\times P\times P]\) (en omettant
+donc le premier facteur qui figurait dans \(L_2(P)\)), \(d_0\) et \(d_1\) étant définis
+comme dans (3.5.2). Ici \(H_0(K_\bullet(P))\) s'identifie au Groupe \(P/[P,P]\) déduit
+de \(P\) en le rendant abélien, qu'on peut aussi identifier au faisceau
+\(H_1(P,\mathbb Z)\) des groupes d'homologie de degré 1 de \(P\) à coefficients dans \(\mathbb Z\),
+et \(H_1(K_\bullet(P))\) est de même isomorphe au faisceau \(H_2(P,\mathbb Z)\) ; en fait, \(K_\bullet(P)\)
+n'est autre que le <u>tronqué à l'ordre 2 du complexe des chaînes de \(P\) à
+coefficients dans \(\mathbb Z\)</u>, soit \(C_\bullet(P,\mathbb Z)\). Ceci dit, l'argument établissant 3.5.3
+établit de même que la catégorie cofibrée \(\Psi_{K_\bullet(P)}\) sur \(C=\operatorname{GRAB}(T)\) est
+canoniquement équivalente à la catégorie des <u>extensions centrales</u> de \(P\)
+par des Groupes commutatifs \(G\) variables. On trouve de même, pour deux
+Groupes \(P,Q\), une équivalence de la catégorie cofibrée des biextensions
+de \((P,Q)\) au sens de 2.10.1, avec la catégorie cofibrée \(\Psi_{K_\bullet(P,Q)}\), où</p>
+<p>
+
+\[K_\bullet(P,Q)=K_\bullet(P)\mathbin{\mathop\otimes^{L}}K_\bullet(Q).\]
+
+</p>
+<p>Ces réflexions suggèrent qu'on trouvera peut-être, pour \(P\)
+commutatif, une résolution canonique de \(P\) comme souhaitée dans 3.5.4 a),
+par une modification judicieuse du complexe de chaînes \(C_\bullet(P,\mathbb Z)\).</p>
+<h3 id="7.3.7"><u>3.7. Compatibilités diverses</u></h3>
+<p>Dans la présente section, nous examinons le comportement de
+l'équivalence de catégorie cofibrées 3.6.4, pour \(P\) et \(Q\) variables. La
+variance de la catégorie cofibrée des biextensions de \((P,Q)\) par un \(G\)
+variable, par rapport à \(P,Q\) variables, est définie en principe dans 2.4,
+et peut aussi se formuler par l'assertion que l'on a un foncteur cofibrant
+(2.6.1). On notera que la variance en \(P,Q\) est <u>contravariante</u>. La variance
+de la catégorie cofibrée \(\Psi_{L_\bullet(P,Q)}\) par rapport à \(P,Q\) variables est également
+claire, puisque \(L_\bullet(P,Q)=L_\bullet(P)\otimes L_\bullet(Q)\) dépend fonctoriellement du couple
+\((P,Q)\), et que \(\Psi_{L_\bullet}\) dépend de façon contravariante de \(L_\bullet\) (3.4). Ceci posé,
+une première compatibilité s'exprime, pour tout triple de morphismes</p>
+<p>
+
+\[(3.7.1)\qquad P'\longrightarrow P,\qquad Q'\longrightarrow Q,\qquad G\longrightarrow G',\]
+
+</p>
+<p>par le fait que le diagramme de foncteurs</p>
+<p>
+
+\[(3.7.2)\qquad
+\begin{CD}
+\Psi_{L_\bullet(P,Q)}(G)@&gt;&gt;&gt;\Psi_{L_\bullet(P',Q')}(G')\\
+@VVV@VVV\\
+\operatorname{BIEXT}(P,Q;G)@&gt;&gt;&gt;\operatorname{BIEXT}(P',Q';G')
+\end{CD}\]
+
+</p>
+<p>est commutatif à un isomorphisme canonique près. Nous admettrons cette
+compatibilité, l'explicitation de l'isomorphisme de commutativité ne
+pouvant être qu'aussi évidente que fastidieuse (tout comme, du reste,
+l'explicitation complète qu'elle suppose de l'équivalence de catégories
+cofibrées 3.6.4).</p>
+<p id="7.3.7.3"><u>3.7.3.</u> De la compatibilité précédente résulte en particulier que l'iso-
+morphisme (3.6.5.1) est fonctoriel non seulement en \(G\), mais aussi en \(P\) et \(Q\).
+On peut énoncer de même, et plus trivialement, une fonctorialité analogue
+pour l'isomorphisme défini via (3.1.8) comme (3.6.5.1) l'était via (3.2.4) :</p>
+<p>
+
+\[(3.7.4)\qquad \operatorname{Biext}^0(P,Q;G)\mathrel{\mathop{\longrightarrow}^{\sim}}
+\operatorname{Ext}^0(P\mathbin{\mathop\otimes^{L}}Q,G)\simeq
+\operatorname{hom}(P\otimes Q,G).\]
+
+</p>
+<p>Mais on notera qu'on avait déjà obtenu un tel isomorphisme dans (2.5.4.1),
+et noté (2.6) qu'il était fonctoriel en ses trois arguments. Or il est
+immédiat de vérifier que les deux isomorphismes (3.7.4) et (2.5.4.1) sont
+égaux.</p>
+<p id="7.3.7.5"><u>3.7.5.</u> L'intérêt de l'isomorphisme de (3.6.5) est qu'il exprime le groupe
+remarquable de nature géométrique, \(\operatorname{Biext}^1(P,Q;G)\), en termes d'un invariant
+d'algèbre homologique très simple \(\operatorname{Ext}^1(P\mathbin{\mathop\otimes^{L}}Q,G)\), qui s'insère dans la suite
+des invariants \(\operatorname{Ext}^i(P\mathbin{\mathop\otimes^{L}}Q,G)\), à laquelle s'applique le formalisme habituel
+d'algèbre homologique. En particulier, la suite de ces \(\operatorname{Ext}^i\) est un <u>foncteur
+cohomologique</u> au sens de [3] (ou <u>suite liée de foncteurs</u> dans la termino-
+logie de [5]) en chacun des trois arguments \(P,Q,G\). En particulier, une
+suite exacte</p>
+<p>
+
+\[(3.7.5.1)\qquad 0\longrightarrow G'\longrightarrow G\longrightarrow G''\longrightarrow0\]
+
+</p>
+<p>(resp.</p>
+<p>
+
+\[(3.7.5.2)\qquad 0\longrightarrow P'\longrightarrow P\longrightarrow P''\longrightarrow0,
+\quad\text{ou}\quad 0\longrightarrow Q'\longrightarrow Q\longrightarrow Q''\longrightarrow0)\]
+
+</p>
+<p>donne naissance à une suite exacte infinie sur les \(\operatorname{Ext}^i\), dont les premiers
+six termes (ne faisant intervenir que des \(\operatorname{Ext}^0\) et \(\operatorname{Ext}^1\)) s'interprètent
+en termes de biextensions grâce à 3.6.5 et 3.7.4. On a déjà signalé une
+interprétation de la suite exacte déduite de (3.7.5.1), et notamment de
+l'opérateur cobord</p>
+<p>
+
+\[(3.7.5.3)\qquad \partial:\operatorname{Biext}^0(P,Q;G'')\longrightarrow
+\operatorname{Biext}^1(P,Q;G'),\]
+
+</p>
+<p>en termes géométriques, dans le cadre de la notion de <u>catégorie cofibrée
+exacte à gauche</u> (3.3.6). On peut se proposer de donner une interprétation
+analogue de la suite exacte à six termes associée à l'une des suites exactes
+courtes (3.7.5.2), la première disons, ou ce qui revient au même compte
+tenu de 3.7.3, de donner une interprétation géométrique de l'homomorphisme
+cobord</p>
+<p>
+
+\[(3.7.5.4)\qquad \partial:\operatorname{Biext}^0(P',Q;G)\longrightarrow
+\operatorname{Biext}^1(P'',Q;G).\]
+
+</p>
+<p>On a effectivement :</p>
+<div class="thm" id="7.3.7.6"><span class="thm-head"><u>Proposition 3.7.6.</u></span>
+<div class="thm-body"><p><u>La catégorie cofibrée sur
+\(\operatorname{GRAB}(T)^o\times\operatorname{GRAB}(T)^o\times\operatorname{GRAB}(T)\)
+des biextensions de \((P,Q)\) par \(G\), avec \(P,Q,G\) variables (cf. (2.6.1)) est
+exacte à gauche non seulement en l'argument \(G\), mais aussi en chacun des
+arguments \(P\) et \(Q\). Ceci dit, l'homomorphisme cobord (3.7.5.4) déduit de
+la suite exacte des \(\operatorname{Ext}^i\) associée à (3.7.5.2) (grâce aux isomorphismes
+3.6.5 et 3.7.4) est l'homomorphisme cobord de la théorie des catégories
+cofibrées exactes à gauches sur \(C=\operatorname{GRAB}(T)^o\) rappelé dans 3.3.6, appliqué
+à la catégorie cofibrée des biextensions de \((P,Q)\) par \(G\), où \(Q\) et \(G\) sont
+fixés, et \(P\) est variable (sous réserve d'erreur de signe dans 3.4.9, (cf.
+3.4.9.2)).</u></p></div></div>
+<p>Esquissons la démonstration de 3.7.6. Grâce à 3.6.4 et la com-
+patibilité (3.7.2), nous interprétons les biextensions de \((P,Q)\) par \(G\)
+comme les objets de \(\Psi_{L_\bullet(P,Q)}(G)\). Considérons l'homomorphisme</p>
+<p>
+
+\[L_\bullet(P,Q)=L_\bullet(P)\otimes L_\bullet(Q)\longrightarrow P\otimes L_\bullet(Q)\]
+
+</p>
+<p>défini par l'augmentation \(L_\bullet(P)\longrightarrow P\) ; il résulte de 3.5.3 et de la pla-
+titude de \(L_\bullet(Q)\) que cet homomorphisme induit un isomorphisme sur les objets
+\(H_0\) et \(H_1\), donc (3.4.7) une équivalence
+\(\Psi_{P\otimes L_\bullet(Q)}\longrightarrow\Psi_{L_\bullet(P,Q)}\). Ceci nous
+permet d'interpréter les biextensions de \((P,Q)\) par \(G\) comme des objets de
+\(\Psi_{P\otimes L_\bullet(Q)}(G)\). Ceci posé, la suite exacte (3.7.5.2) donne une suite exacte
+de complexes de chaînes</p>
+<p>
+
+\[(3.7.6.1)\qquad 0\longrightarrow P'\otimes L_\bullet(Q)\longrightarrow
+P\otimes L_\bullet(Q)\longrightarrow P''\otimes L_\bullet(Q)\longrightarrow0.\]
+
+</p>
+<p>L'exactitude à gauche annoncée résulte alors de 3.4.8 appliqué à cette
+suite exacte de complexes. (La vérification directe serait d'ailleurs
+immédiate.) D'autre part, l'homomorphisme (3.7.5.4) n'est autre que l'ho-
+momorphisme cobord \(\operatorname{Ext}^0\longrightarrow\operatorname{Ext}^1\) déduit de cette suite exacte, en prenant
+les \(\operatorname{Ext}^i\) à valeurs dans \(G\), et la dernière assertion de 3.7.6 est donc
+un cas particulier de 3.4.9.</p>
+<h3 id="7.3.8"><u>3.8. Biextensions de \((P,Q)\) trivialisées sur des extensions de \(P\) et \(Q\)</u></h3>
+<p>Considérons d'abord deux suites exactes de Groupes abéliens</p>
+<p>
+
+\[(3.8.1)\qquad 0\longrightarrow L_1\mathrel{\mathop{\longrightarrow}^{i}}L_0
+\mathrel{\mathop{\longrightarrow}^{u}}P\longrightarrow0,\quad
+0\longrightarrow M_1\mathrel{\mathop{\longrightarrow}^{j}}M_0
+\mathrel{\mathop{\longrightarrow}^{v}}Q\longrightarrow0.\]
+
+</p>
+<p>Nous nous proposons de décrire la catégorie des biextensions \(E\) de \((P,Q)\)
+par un Groupe abélien \(G\), telles que l'image inverse \((u,v)^*(E)\) de \(E\) par
+\((u,v)\) soit triviale, i.e. telles qu'il existe un homomorphisme \(s\) rendant
+commutatif le triangle suivant</p>
+<p>
+
+\[(3.8.2)\qquad
+\begin{CD}
+&amp;E\\
+@A{s}AA @VVV\\
+L_0\times M_0@&gt;{u\times v}&gt;&gt;P\times Q
+\end{CD}\]
+
+</p>
+<p>et satisfaisant la condition d'additivité qu'il faut en chacun de ses
+deux arguments. La donnée d'un tel \(s\) permet donc d'identifier \((u,v)^*(E)\)
+à la biextension triviale \(E_0=L_0\times M_0\times G\) de \((L_0,M_0)\) par \(G\). La propriété
+d'exactitude à gauche en \(P,Q\) de la catégorie cofibrée des biextensions
+de \((P,Q)\) par \(G\) fixé (3.7.6) montre alors que la donnée de la biextension
+\(E\) de \((P,Q)\), munie de la trivialisation \(s\) de son image inverse, équivaut
+essentiellement à la donnée de deux trivialisations partielles de la biex-
+tension triviale \(E_0\) de \((L_0,M_0)\) par \(G\), sur \((L_1,M_0)\) et \((L_0,M_1)\) respective-
+ment, qui coïncident sur \((L_1,M_1)\). Comme les biextensions induites par \(E_0\)
+sur \((L_1,M_0),(L_0,M_1)\) et \((L_1,M_1)\) s'identifient aux biextensions triviales,
+une trivialisation partielle sur \((L_1,M_0)\) (resp. sur \((L_0,M_1)\)) équivaut
+à la donnée d'un homomorphisme (ou accouplement)</p>
+<p>
+
+\[(3.8.3)\qquad f:L_1\otimes M_0\longrightarrow G
+\quad(\text{resp. }g:L_0\otimes M_1\longrightarrow G),\]
+
+</p>
+<p>et la condition de compatibilité envisagée signifie simplement que les
+deux homomorphismes en question coïncident sur \(L_1\otimes M_1\), i.e qu'on a</p>
+<p>
+
+\[(3.8.4)\qquad f(x_1\otimes y_1)=g(x_1\otimes y_1)\]
+
+</p>
+<p>pour des sections \(x_1,y_1\) de \(L_1,M_1\) sur un objet de \(T\). En termes de l'homo-
+morphisme \(s\) de (3.8.2), les formes \(f\) et \(g\) sont caractérisées par les
+conditions</p>
+<p>
+
+\[(3.8.5)\qquad s(x_1,y_0)=f(x_1\otimes y_0)e_{E/Q}(y_0),\quad
+s(x_0,y_1)=g(x_0\otimes y_1)e_{E/P}(x_0),\]
+
+</p>
+<p>qui mettent en évidence à nouveau la nécessité de la condition (3.8.4).</p>
+<p>La trivialisation \(s\) étant choisie, les autres trivialisations
+sont les morphismes \(s':L_0\times M_0\longrightarrow E\) de la forme</p>
+<p>
+
+\[(3.8.6)\qquad s'(x_0,y_0)=s(x_0,y_0)+h(x_0\otimes y_0),\]
+
+</p>
+<p>avec</p>
+<p>
+
+\[h:L_0\otimes M_0\longrightarrow G\]
+
+</p>
+<p>une forme quelconque ; il est alors clair sur (3.8.5) que les formes \(f,g\)
+définies par \(s\) sont changées en les formes</p>
+<p>
+
+\[(3.8.7)\qquad
+\begin{aligned}
+f'(x_1\otimes y_0)&amp;=f(x_1\otimes y_0)+h(x_1\otimes y_0)\\
+g'(x_0\otimes y_1)&amp;=g(x_0\otimes y_1)+h(x_0\otimes y_1).
+\end{aligned}\]
+
+</p>
+<p>On trouve ainsi :</p>
+<div class="thm" id="7.3.8.8"><span class="thm-head"><u>Proposition 3.8.8.</u></span>
+<div class="thm-body"><p><u>Le sous-groupe de \(\operatorname{Biext}^1(P,Q;G)\) formé des classes de
+biextensions dont l'image inverse par \((u,v)\) est une biextension triviale
+de \((L_0,M_0)\) (i.e. le noyau de \(\operatorname{Biext}^1(P,Q;G)\longrightarrow
+\operatorname{Biext}^1(L_0,M_0;G)\)) est cano-
+niquement isomorphe, grâce à la description qui précède, au groupe quotient</u></p></div></div>
+<p><u>du groupe des couples de formes \((f,g)\) (3.8.3), satisfaisant la condition
+de compatibilité (3.8.4), modulo les couples de formes qui proviennent par
+restriction d'une forme \(h:L_0\otimes M_0\longrightarrow G\).</u></p>
+<p>Nous voulons maintenant interpréter cet isomorphisme en termes d'algèbre homologique,
+lorsqu'on tient compte de l'isomorphisme canonique
+\(\operatorname{Biext}^1(P,Q;G)\simeq\operatorname{Ext}^1(P\mathbin{\mathop\otimes^L}Q,G)\) de 3.6.5.
+Pour ceci, interprétons les données (3.8.1) comme étant deux complexes résolutions de \(P\) resp. de \(Q\),</p>
+<p>
+
+\[(3.8.9)\qquad L_\bullet:0\longrightarrow L_1\longrightarrow L_0\longrightarrow0,
+\quad M_\bullet:0\longrightarrow M_1\longrightarrow M_0\longrightarrow0,\]
+
+</p>
+<p>et considérons le complexe produit tensoriel \(L_\bullet\otimes M_\bullet\).</p>
+<p>
+
+\[0\longrightarrow L_1\otimes M_1\mathrel{\mathop{\longrightarrow}^{d_2}}
+L_1\otimes M_0+L_0\otimes M_1\mathrel{\mathop{\longrightarrow}^{d_1}}
+L_0\otimes M_0\longrightarrow0.\]
+
+</p>
+<p>On sait d'ailleurs qu'on a un homomorphisme canonique dans la catégorie dérivée</p>
+<p>
+
+\[P\mathbin{\mathop\otimes^L}Q\longrightarrow L_\bullet\otimes M_\bullet,\]
+
+</p>
+<p>d'où un homomorphisme non moins canonique</p>
+<p>
+
+\[(3.8.10)\qquad H^1(\operatorname{Hom}^{\bullet}(L_\bullet\otimes M_\bullet,G))
+\longrightarrow\operatorname{Ext}^1(P\mathbin{\mathop\otimes^L}Q,G).\]
+
+</p>
+<p>On notera d'ailleurs que le groupe des 1-cocycles du complexe
+\(\operatorname{Hom}^{\bullet}(L_\bullet\otimes M_\bullet,G)\) s'identifie au groupe des couples \((f,g)\) comme en (3.8.3),
+satisfaisant à la condition de compatibilité (3.8.4), en associant à un tel couple
+l'homomorphisme \(F:L_1\otimes M_0+L_0\otimes M_1\longrightarrow G\) de composantes \((f,g)\) :</p>
+<p>
+
+\[(3.8.11)\qquad F(x_1\otimes y_0+x_0\otimes y_1)=f(x_1\otimes y_0)+g(x_0\otimes y_1).\]
+
+</p>
+<p>D'ailleurs le cobord de la 0-cochaîne \(h:L_0\otimes M_0\longrightarrow G\) n'est autre que le couple de ses
+restrictions à \(L_1\otimes M_0\) et \(L_0\otimes M_1\), de sorte que le groupe des couples \((f,g)\) modulo les
+couples \((h,h)\) décrit dans 3.8.8 est canoniquement isomorphe au premier membre de (3.8.10).
+Ceci posé, on a la compatibilité suivante :</p>
+<div class="thm" id="7.3.8.12"><span class="thm-head"><u>Proposition 3.8.12.</u></span>
+<div class="thm-body"><p><u>Si \(\xi\in\operatorname{Ker}(\operatorname{Biext}^1(P,Q;G)\longrightarrow
+\operatorname{Biext}^1(L_0,M_0;G))\) est décrit par le couple \((f,g)\) comme dit dans 3.8.8,
+alors l'image de \(\xi\) dans \(\operatorname{Ext}^1(P\mathbin{\mathop\otimes^L}Q;G)\) par l'isomorphisme (3.6.5.1)
+est l'image par (3.8.10) de l'élément du premier membre défini par le cocycle (3.8.11).</u></p></div></div>
+<p>La vérification de cette compatibilité est laissée au lecteur.</p>
+<p id="7.3.8.13"><u>3.8.13.</u> On va appliquer ceci en particulier dans le cas où on prend</p>
+<p>
+
+\[L_0=\mathbb Z[P],\qquad M_0=\mathbb Z[Q],\]
+
+</p>
+<p>\(L_1\) et \(M_1\) étant respectivement les noyaux des homomorphismes canoniques
+\(\mathbb Z[P]\longrightarrow P\), \(\mathbb Z[Q]\longrightarrow Q\). Notons que l'on a des isomorphismes canoniques</p>
+<p>
+
+\[L_0\mathbin{\mathop\otimes^L}M_0\simeq L_0\otimes M_0\simeq\mathbb Z[P\times Q],\]
+
+</p>
+<p>\(L_0\) et \(M_0\) étant plats, d'où on déduit grâce à (1.4.5) des isomorphismes canoniques</p>
+<p>
+
+\[\operatorname{Ext}^i(L_0\mathbin{\mathop\otimes^L}M_0,G)\simeq H^i(P\times Q,G_{P\times Q}).\]
+
+</p>
+<p>De ceci et de 3.6.5, ou directement grâce aux définitions et à 1.4, on conclut que le foncteur
+qui à toute biextension de \((L_0,M_0)\) par \(G\) associe le torseur sous \(G_{P\times Q}\) sur \(P\times Q\)
+qu'elle induit, est une équivalence de catégories. (Ceci reste valable sans utiliser de structure additive sur
+\(P,Q\).) Par suite, si \(E\) est une biextension de \((P,Q)\) par \(G\), il revient au même de se donner une
+trivialisation de son image inverse sur \((L_0,M_0)\), ou de se donner une section de \(E\) considéré seulement
+comme objet au-dessus de \(P\times Q\), i.e. une trivialisation de \(E\) considéré comme torseur sous \(G_{P\times Q}\).</p>
+<p>Les biextensions munies de cette structure supplémentaire sont donc décrites par les couples \((f,g)\)
+(3.8.3) satisfaisant la compatibilité (3.8.4), et la description à isomorphisme près est celle donnée dans 3.8.8.</p>
+<p>Notons d'ailleurs qu'avec les notations de 3.5, on peut considérer \(L_1\) comme le conoyau de
+\(L_2(P)\longrightarrow L_1(P)\), et de même pour \(M_1\), ce qui permet d'expliciter la donnée de \((f,g)\)
+en termes d'un système d'homomorphismes</p>
+<p>
+
+\[\begin{cases}
+f':L_1(P)\otimes L_0(Q)=\mathbb Z[P\times P\times Q]\longrightarrow G,\\
+g':L_0(P)\otimes L_1(Q)=\mathbb Z[P\times Q\times Q]\longrightarrow G,
+\end{cases}\]
+
+</p>
+<p>i.e. d'homomorphismes de <u>faisceaux d'ensembles</u></p>
+<p>
+
+\[P\times P\times Q\longrightarrow G,\qquad P\times Q\times Q\longrightarrow G,\]
+
+</p>
+<p>satisfaisant cinq conditions de compatibilité (exprimant que \(f'\) et \(g'\) peuvent se factoriser en \(f\) et \(g\)
+— ce qui fait \(2\times2\) équations à écrire, compte tenu de la forme de \(L_2(P)\) et \(L_2(Q)\) comme somme de deux termes —
+et la condition (3.8.4)). On constate alors que \(f'\) et \(g'\) ne sont autres que les données de multiplication partielle
+définissant une biextension, et les cinq conditions en question ne sont autres que les cinq axiomes des biextensions
+envisagés dans 2.1 (cf. démonstration de 3.6.4).</p>
+<section id="footnotes"><ol><li id="7-fn-x1">Une façon plus simple de décrire \(\Psi_{L_{\bullet}}(A)\) (signalée par DELIGNE) est de
+le considérer comme catégorie des extensions de complexes de \(L_{\bullet}\) par \(A\)
+(regardé comme complexe réduit au degré zéro). <a class="backref" href="#7-fn-x1ref">↩</a></li><li id="7-fn-7-3.5.4">L. BREEN a construit une telle résolution
+(Note du correcteur). <a class="backref" href="#7-fn-7-3.5.4ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="7-2.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="7-bibliographie.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga7.html#7-3">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

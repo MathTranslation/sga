@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>4 · Cohomologie à support et cup–produits — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Cohomologie étale, 4, Cohomologie à support et cup–produits. Ce paragraphe contient des rappels de topologie générale, que le lecteur est invité à ne consulter qu&#x27;au fur et à mesure des besoins.">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/fr/IV_1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/IV_1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/IV_1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/IV_1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4 · Cohomologie à support et cup–produits — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Cohomologie étale, 4, Cohomologie à support et cup–produits. Ce paragraphe contient des rappels de topologie générale, que le lecteur est invité à ne consulter qu&#x27;au fur et à mesure des besoins.">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/fr/IV_1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"4 · Cohomologie à support et cup–produits — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/fr/IV_1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 4½ — Cohomologie étale","url":"https://grothendiecksga.com/read/sga4.5/fr/","author":"A. Grothendieck et al."}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 4½</a> › 4</nav>
+<main>
+<h2 id="IV:1">1 Cohomologie à support et cup–produits</h2>
+<p>Ce paragraphe contient des rappels de topologie générale, que le 
+lecteur est invité à ne consulter qu'au fur et à mesure des besoins.</p>
+<h3 id="IV:1-1">1.1 \(H^1\) et torseurs</h3>
+<h3 id="IV:1-1-1">1.1.1 </h3>
+<p>Soit \(\mathscr{F}\) un faisceau abélien sur un site \(X\). On sait que \(\underline{\operatorname{H}}^1(X,\mathscr{F})\) 
+classifie les \(\mathscr{F}\)-torseurs sur \(X\). Nous normaliserons (\(=\)choisirons le 
+signe) de l'isomorphisme \((\)ensemble des classes d'isomorphisme de 
+\(F\)-torseurs\()\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^1(X,\mathscr{F})\) de telle sorte que pour toute suite exacte 
+\(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}\xrightarrow{\alpha}\mathscr{G}\xrightarrow{\beta}\mathscr{H}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) et tout 
+\(h\in\underline{\operatorname{H}}^0(X,\mathscr{H})\), le \(\mathscr{F}\)-torseur \(\beta^{-1}(h)\subset \mathscr{G}\), sur lequel 
+\(F\) agit par \((f,x)\mapsto \alpha(f)+x\), soit de classe \(\partial h\).</p>
+<h3 id="IV:1-1-2">1.1.2 </h3>
+<p>Soit \(\mathscr{P}\) un \(\mathscr{F}\)-torseur. Si \((U_i)\) est un recouvrement ouvert de \(X\), et 
+\(p_i\) un section de \(\mathscr{P}\) sur \(U_i\), on associe à \(\mathscr{P}\) le cocycle de 
+Čech</p>
+<div class="displaymath" id="disp-IV:1-1">
+\[
+p_{i j} = p_j - p_i \qquad \text{(} p_{i j}\in \underline{\operatorname{H}}^0(U_i\times U_j,\mathscr{F}) \text{).}
+\]
+</div>
+<p>Si, selon la règle usuelle, on définit l'application 
+\(\operatorname{\check H}^\bullet(X,\mathscr{F})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}^\bullet(X,\mathscr{F})\) de telle sorte 
+que ce soit un morphisme de \(\delta\)-foncteurs, l'image de 
+\((p_{i j})\in \operatorname{\check H}^1(X,\mathscr{F})\) dans \(\underline{\operatorname{H}}^1(X,\mathscr{F})\) est la 
+classe de \(\mathscr{P}\), telle que normalisée par <a class="ref" href="#IV:1-1-1">1.1.1</a>.</p>
+<h3 id="IV:1-1-3">1.1.3 </h3>
+<p>La définition de \(\underline{\operatorname{H}}^\bullet(X,\mathscr{F})\) est la suivante: pour \(\mathscr{F}^\bullet\) une 
+résolution à composantes acycliques de \(\mathscr{F}\), 
+\(\underline{\operatorname{H}}^i(X,\mathscr{F}) = \underline{\operatorname{H}}^i\Gamma(X,\mathscr{F}^\bullet)\). La structure de \(\delta\)-foncteur 
+s'obtient en associant à une suite exacte courte de faisceaux une suite 
+exacte courte de résolutions qui reste exacte après application du 
+foncteur \(\Gamma\). Si \(\mathscr{F}^\bullet\) est une résolution de \(\mathscr{F}\), 
+l'homomorphisme de connection \(\partial\) associé à</p>
+<div class="displaymath" id="disp-IV:1-2">
+\[
+\xymatrix{
+  0 \ar[r]
+    &amp; \mathscr{F} \ar[r]
+    &amp; \mathscr{F}^0 \ar[r]^-d 
+    &amp; \ker(d) \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<p>induit l'opposé de l'isomorphisme de définition 
+\(\underline{\operatorname{H}}^1(X,\mathscr{F}) = \Gamma\left(X,\ker(d)\right)/d \Gamma(X,\mathscr{F}^0)\).</p>
+<h3 id="IV:1-1-4">1.1.4 </h3>
+<p>Soit \(U\) une partie ouverte de \(X\) (un sous-faisceau du faisceau final) et 
+soit \(D\) le “fermé complémentaire.” On sait que \(\underline{\operatorname{H}}_D^1(X,\mathscr{F})\) 
+classifie les \(\mathscr{F}\)-torseurs sur \(X\), trivialisés sur \(U\). Pour toute suite 
+exacte courte \(0\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{F}\xrightarrow{\alpha} \mathscr{G}\xrightarrow{\beta}\mathscr{H}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\), et 
+toute section à support dans \(D\) \(h\in\underline{\operatorname{H}}_D^0(X,\mathscr{H})\), le torseur 
+\(\beta^{-1}(h)\), trivialisé sur \(U\) par la section \(0\), a pour classe 
+\(\partial h\).</p>
+<p>La suite exacte longue de cohomologie à support</p>
+<div class="displaymath" id="disp-IV:1-3">
+\[
+\xymatrix{
+  \cdots \ar[r]^-\partial 
+    &amp; \underline{\operatorname{H}}_D^i(X,\mathscr{F}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^i(X,\mathscr{F}) \ar[r]
+    &amp; \underline{\operatorname{H}}^i(U,\mathscr{F}) \ar[r]^-\partial 
+    &amp; \cdots
+}
+\]
+</div>
+<p>est définie à partir de la suite de foncteurs</p>
+<div class="displaymath" id="disp-IV:1-4">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \Gamma_D \ar[r] 
+    &amp; \Gamma \ar[r] 
+    &amp; \Gamma(U,-) \ar[r] 
+    &amp; 0
+}
+\]
+</div>
+<p>(exacte sur les faisceaux injectifs). Pour toute section \(f\in \underline{\operatorname{H}}^0(U,\mathscr{F})\), 
+\(\partial f\in \underline{\operatorname{H}}_D^1(X,\mathscr{F})\) est la classe du torseur trivial \(\mathscr{F}\), 
+trivialisé sur \(U\) par la section \(f\).</p>
+<h3 id="IV:1-1-5">1.1.5 </h3>
+<p>Soit \(j:U\hookrightarrow X\). Si \(\mathscr{F}\) s'injecte dans \(j_* j^* \mathscr{F}\), la suite 
+exacte</p>
+<div class="displaymath" id="disp-IV:1-5">
+\[
+\xymatrix{
+  0 \ar[r] 
+  &amp; \mathscr{F} \ar[r]
+  &amp; j_* j^* \mathscr{F} \ar[r]
+  &amp; j_* j^* \mathscr{F} / \mathscr{F} \ar[r]
+  &amp; 0
+}
+\]
+</div>
+<p>fournit 
+\(\partial:\underline{\operatorname{H}}^0(j_* j^*\mathscr{F}/\mathscr{F}) = \underline{\operatorname{H}}_D^0(j_* j^* \mathscr{F}/\mathscr{F}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_D^1(X,\mathscr{F})\). 
+L'application composée</p>
+<div class="displaymath" id="disp-IV:1-6">
+\[
+\xymatrix{
+  \underline{\operatorname{H}}^0(U,\mathscr{F}) = \underline{\operatorname{H}}^0(X,j_* j^*\mathscr{F}) \ar[r] 
+    &amp; \underline{\operatorname{H}}^0(X,j_* j^*\mathscr{F} / \mathscr{F}) \ar[r]^-\partial 
+    &amp; \underline{\operatorname{H}}_D^1(X,\mathscr{F})
+}
+\]
+</div>
+<p>est l'opposée de l'application considérée en <a class="ref" href="#IV:1-1-4">1.1.4</a>.</p>
+<h3 id="IV:1-1-6">1.1.6 </h3>
+<p>On rappelle que si \(\mathscr{L}\) est un faisceau inversible sur un schéma \(X\), le 
+\(\mathbb{G}_m\)-torseur correspondant est le faisceau \(\operatorname{Isom}(\mathscr{O},\mathscr{L})\), 
+sur lequel \(\mathbb{G}_m\) agit par 
+\((\lambda,f)\mapsto f\circ (\lambda\cdot) = \lambda f\). On rappelle aussi que 
+si \(D\) est un diviseur de Cartier sur \(X\), et \(j:U\hookrightarrow X\) 
+l'inclusion d'ouvert complémentaire, le faisceau inversible \(\mathscr{O}(D)\) est le 
+sous-faisceau de \(j_*\mathscr{O}_U\) formé des sections locales \(s\) telles que \(s f\) 
+soit dans \(\mathscr{O}_X\), pour \(f\) une équation locale de \(D\).</p>
+<h3 id="IV:1-2">1.2 Cup-produits</h3>
+<p>Dans ce numéro, nous développons quelques remarques sur les cup-produits en 
+cohomologie à support qui nous reservirons, dans [V], pour relier 
+dualité de Poincaré des courbes et autodualité de la jacobienne.</p>
+<h3 id="IV:1-2-1">1.2.1 </h3>
+<p>Soient \(X\) un site, \(Y\) un partie fermée de \(X\), et \(\mathscr{F},\mathscr{G}\) deux faisceaux 
+abéliens sur \(X\). Par exemple: \(X\) un schéma, \(Y\) un sous-schéma fermé 
+et \(\mathscr{F},\mathscr{G}\) des faisceaux sur \({X}_{\mathrm{\acute{e}t}}\). Définissons un produit</p>
+<div class="equation" id="IV:eq:1-2-1-1">
+\[
+\tag{1.2.1.1}
+  \Gamma_Y(X,\mathscr{F})\otimes \Gamma(Y,\mathscr{G}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \Gamma_Y(X,\mathscr{F}\otimes\mathscr{G}) \text{.}
+\]
+</div>
+<p>Le produit d'une section \(s\), à support dans \(Y\), de \(\mathscr{F}\) par une section 
+\(t\) de \(\mathscr{G}\) sur \(Y\) s'obtient comme suit: localement sur \(X\), \(t\) est la 
+restriction à \(Y\) d'une section \(t'\) de \(\mathscr{G}\) sur \(X\), et on forme le produit 
+\(s\otimes t'\). Il est à support dans \(Y\), et ne dépend pas du choix de 
+\(t'\), ce qui légitime et permet de globaliser la définition.</p>
+<p>Soit \(i:Y\hookrightarrow X\) le morphisme d'inclusion. L'analogue local de 
+(<a class="ref" href="#IV:eq:1-2-1-1">1.2.1.1</a>) est le produit.</p>
+<div class="equation" id="IV:eq:1-2-1-2">
+\[
+\tag{1.2.1.2}
+  i^!\mathscr{F}\otimes i^*\mathscr{G} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} i^!(\mathscr{F}\otimes\mathscr{G}) \text{,}
+\]
+</div>
+<p>dont (<a class="ref" href="#IV:eq:1-2-1-1">1.2.1.1</a>) se déduit par application de \(\Gamma(Y,-)\).</p>
+<h3 id="IV:1-2-2">1.2.2 </h3>
+<p>Dérivons ces flèches. Soient \(\mathscr{K}\), \(\mathscr{L}\) et \(\mathscr{M}\) dans la catégorie 
+dérivée, et une application bilinéaire \(\mathscr{K}\overset{\mathsf{L}}{\otimes}\mathscr{L}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{M}\). Par 
+dérivation de (<a class="ref" href="#IV:eq:1-2-1-1">1.2.1.1</a>), on en déduit</p>
+<div class="equation" id="IV:eq:1-2-2-1">
+\[
+\tag{1.2.2.1}
+  \mathsf{R}\Gamma_Y(X,\mathscr{K}) \overset{\mathsf{L}}{\otimes} \mathsf{R}\Gamma(Y,\mathscr{L}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma_Y(X,\mathscr{M})
+\]
+</div>
+<p>induisant</p>
+<div class="equation" id="IV:eq:1-2-2-2">
+\[
+\tag{1.2.2.2}
+  \underline{\operatorname{H}}_Y^i(X,\mathscr{K})\otimes \underline{\operatorname{H}}^j(Y,\mathscr{L}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_Y^{i+j}(X,\mathscr{M})
+\]
+</div>
+<p>(le cup-produit). La flèche locale (<a class="ref" href="#IV:eq:1-2-1-2">1.2.1.2</a>) fournit</p>
+<div class="equation" id="IV:eq:1-2-2-3">
+\[
+\tag{1.2.2.3}
+  \mathsf{R} i^! \mathscr{K}\overset{\mathsf{L}}{\otimes} i^*\mathscr{L} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R} i^!\mathscr{M} \text{,}
+\]
+</div>
+<p>dont (<a class="ref" href="#IV:eq:1-2-2-1">1.2.2.1</a>) se déduit par application de \(\mathsf{R}\Gamma(Y,-)\).</p>
+<h3 id="IV:1-2-3">1.2.3 </h3>
+<p>Ci-dessus, j'ai passé sous silence les conflits qu'entraine l'usage dans une 
+même formule de dérivations à droite (\(\mathsf{R}\Gamma\)) et à gauche 
+(\(\overset{\mathsf{L}}{\otimes}\)).</p>
+<ol class="enumerate">
+<li><p>Au numéro suivant, les dérivés droits considérés seront tous 
+    de dimension cohomologique finie. Ceci permet de travailler 
+    systématiquement dans les catégories dérivées \(\mathsf{D}^-\). Pour disposer 
+    de complexes à la fois plats et flasques, on utilise les résolutions 
+    flasques canoniques comme en <span class="cite">[<a class="cite-src" id="sga4-cite-23" href="#sga4">2</a>]</span>.</p></li>
+<li><p>Pour une théorie plus générale, il cesse d'être d'interpréter 
+    les applications bilinéaires de \(\mathscr{K}\) et \(\mathscr{L}\) dans \(\mathscr{M}\) comme des 
+    morphismes de \(\mathscr{K}\overset{\mathsf{L}}{\otimes}\mathscr{L}\) dans \(\mathscr{M}\). Par exemple, 
+    \(\mathsf{R}\Gamma_Y(X,\mathscr{K})\overset{\mathsf{L}}{\otimes}\mathsf{R}\Gamma(Y,\mathscr{L})\) n'est pas défini si des deux 
+    facteurs sont dans \(\mathsf{D}^+\). Une solution est de travailler dans \(\mathsf{D}^+\), de 
+    définir</p>
+<div class="displaymath" id="disp-IV:1-7">
+\[
+\operatorname{Bil}(\mathscr{K},\mathscr{L};\mathscr{M}) = \varinjlim \hom(\mathscr{K}'\otimes\mathscr{L}',\mathscr{M}') \text{,}
+\]
+</div>
+<p>où la limite est prise sur les quasi-isomorphismes \(\mathscr{K}'\xrightarrow{\sim} \mathscr{K}\), 
+    \(\mathscr{L}'\xrightarrow{\sim} \mathscr{L}\), \(\mathscr{M}\xrightarrow{\sim} \mathscr{M}'\) (\(\mathscr{K}'\), \(\mathscr{L}'\), \(\mathscr{M}'\) bornés 
+    inférieurement) et où \(\hom\) est pour “morphisme de complexes, à 
+    homotopie près,” et d'utiliser systématiquement de telles applications 
+    bilinéaires, sans jamais mentionner de \(\otimes\).</p></li>
+</ol>
+<h3 id="IV:1-2-4">1.2.4 Deuxième thème</h3>
+<p>Soit \(U\) un ouvert de \(X\) et \(j:U\hookrightarrow X\) le morphisme d'inclusion. 
+Pour \(\mathscr{K}\) dans la catégorie dérivée, sur \(U\), on pose 
+\(\mathsf{R}\Gamma_!(U,\mathscr{K})=\mathsf{R}\Gamma(X,j_!\mathscr{K})\). Pour \(\mathscr{K}\), \(\mathscr{L}\) et \(\mathscr{M}\) sur \(U\), et 
+une application bilinéaire \(\mathscr{K}\overset{\mathsf{L}}{\otimes}\mathscr{L}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{M}\), on veut définir</p>
+<div class="equation" id="IV:eq:1-2-4-1">
+\[
+\tag{1.2.4.1}
+  \mathsf{R}\Gamma(U,\mathscr{K})\overset{\mathsf{L}}{\otimes}\mathsf{R}\Gamma_!(U,\mathscr{L})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathsf{R}\Gamma_!(U,\mathscr{M}) \text{.}
+\]
+</div>
+<p>Au niveau des faisceaux, et de leurs sections globales, un tel produit se 
+déduit de l'isomorphisme 
+\(j_*\mathscr{F}\otimes j_!\mathscr{G}\xleftarrow{\sim} j_!(\mathscr{F}\otimes \mathscr{G})\), mais il faut prendre 
+garde au fait que \(\mathsf{R}\Gamma_!\) n'est en général pas le dérivé du 
+foncteur \(\Gamma(X,j_!-)\).</p>
+<p>On commence par définir</p>
+<div class="displaymath" id="disp-IV:1-8">
+\[
+\xymatrix{
+  \mathsf{R} j_* \mathscr{K}\overset{\mathsf{L}}{\otimes} j_! \mathscr{L} 
+    &amp; j_!(\mathscr{K}\overset{\mathsf{L}}{\otimes} \mathscr{L}) \ar[r] \ar[l]_-\sim&amp; j_!\mathscr{M} .
+}
+\]
+</div>
+<p>Appliquant \(\mathsf{R}\Gamma(X,-)\), on trouve</p>
+<div class="displaymath" id="disp-IV:1-9">
+\[
+\xymatrix{
+  \mathsf{R}\Gamma(U,\mathscr{K})\overset{\mathsf{L}}{\otimes}\mathsf{R}\Gamma_!(U,\mathscr{L}) = \mathsf{R}\Gamma(X,\mathsf{R} j_*\mathscr{K})\overset{\mathsf{L}}{\otimes} \mathsf{R}\Gamma(X,j_!\mathscr{L}) \ar[r] 
+    &amp; \mathsf{R}\Gamma(X,j_! \mathscr{M}) .
+}
+\]
+</div>
+<p>Ici encore, le conflit entre la gauche et la droite se résoudra au numéro 
+suivant en travaillant dans \(\mathsf{D}^-\).</p>
+<h3 id="IV:1-2-5">1.2.5 Coda</h3>
+<p>Soient \(j:U\hookrightarrow X\) une partie ouverte et \(i:Y\hookrightarrow U\) une 
+partie fermée de \(U\). Soit \(\overline{Y}\) une fermé de \(X\) tel que 
+\(\overline{Y}\cap U=Y\), (par exemple, le complément de \(U\setminus Y\)). Soit \(\mathscr{K}\) 
+sur \(U\). On pose \(\mathsf{R}\Gamma_{Y!}(U,\mathscr{K})=\mathsf{R}\Gamma_!(Y,\mathsf{R} i^!\mathscr{K})\) où 
+\(\mathsf{R}\Gamma_!\) est relatif à l'inclusion de \(Y\) dans \(\overline{Y}\). Pour tout ouvert 
+\(V\) de \(U\), contenant \(Y\), \(\mathsf{R}\Gamma_{Y!}(U,\mathscr{K})\) s'envoie dans 
+\(\mathsf{R}\Gamma_!(V,\mathscr{K})\): si on note encore \(i\) l'inclusion de \(\overline{Y}\) dans \(X\), 
+\(j\) celle de \(Y\) dans \(\overline{Y}\) et \(k\) celle de \(V\) dans \(X\), on a 
+\(\mathsf{R} i^!\mathscr{K} = j^*\mathsf{R} i^! k_!(k^*\mathscr{K})\), d'où un morphisme 
+\(j_!\mathsf{R} i^!\mathscr{K} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R} i^! k_!(k^*\mathscr{K})\). Lui appliquant 
+\(\mathsf{R}\Gamma(\overline{Y},-)\), on trouve 
+\(\mathsf{R}\Gamma_{Y!}(U,\mathscr{K})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma_{\overline{Y}}(k_! k^* \mathscr{K}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma(k_! k^*\mathscr{K}) = \mathsf{R}\Gamma_!(V,\mathscr{K})\).</p>
+<p>Pour \(\mathscr{K},\mathscr{L},\mathscr{M}\) sur \(U\), et une application bilinéaire 
+\(\mathscr{K}\overset{\mathsf{L}}{\otimes}\mathscr{L}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{M}\), on veut définir</p>
+<div class="equation" id="IV:eq:1-2-5-1">
+\[
+\tag{1.2.5.1}
+  \underline{\operatorname{H}}^n(U,\mathscr{K})\otimes \underline{\operatorname{H}}_!^m(Y,\mathscr{L}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \underline{\operatorname{H}}_{Y!}^{n+m}(U,\mathscr{M})
+\]
+</div>
+<p>(ce dernier groupe lui-même s'envoyant dans \(\underline{\operatorname{H}}_!^{n+m}(V,\mathscr{M})\)). Dans la 
+catégorie dérivée, il s'agit de définir</p>
+<div class="equation" id="IV:eq:1-2-5-2">
+\[
+\tag{1.2.5.2}
+  \mathsf{R}\Gamma_Y(U,\mathscr{K}) \overset{\mathsf{L}}{\otimes} \mathsf{R}\Gamma_!(R,\mathscr{L}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R}\Gamma_{Y!}(U,\mathscr{M}) \text{.}
+\]
+</div>
+<p>On identifie \(\mathsf{R}\Gamma_Y\) à \(\mathsf{R}\Gamma(Y,\mathsf{R} i^!\mathscr{K})\). Le produit cherché 
+est alors du type (<a class="ref" href="#IV:eq:1-2-4-1">1.2.4.1</a>) relatif au produit locale 
+(<a class="ref" href="#IV:eq:1-2-2-3">1.2.2.3</a>) sur \(Y\): \(\mathsf{R} i^! \mathscr{K}\overset{\mathsf{L}}{\otimes}\mathscr{L} \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{R} i^! \mathscr{M}\).</p>
+<h3 id="IV:1-2-6">1.2.6 </h3>
+<p>Ci-dessus, on a déroulé le sorite absolu. On a un sorite relatif 
+parallèle, avec \(\Gamma\) remplacé par \(f_*\) par \(f\) un morphisme \(X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} S\).</p>
+<h3 id="IV:1-3">1.3 La règle de Koszul</h3>
+<p>Soient \(A\) un anneau commutatif, et \((V_i)_{i\in I}\) une famille finie de 
+\(A\)-modules gradués (ou \(\mathbb{Z}/2\)-gradués). Rappelons la définition du 
+produit tensoriel gradué \(\bigotimes_{i\in I} V_i\), au sens de la règle de 
+Koszul (cf. <span class="cite">[<a class="cite-src" id="sga4-cite-24" href="#sga4">2</a>]</span>). Pour chaque ordre total \(a\) sur \(I\), on va 
+définir un module \(V(a)\). On va aussi définir un système transitif 
+d'isomorphismes \(\varphi_{a b}:V(b)\xrightarrow{\sim} V(a)\) et le produit tensoriel 
+gradué des \(V_i\) sera la “valeur commune” \(\varprojlim V(a)\) de ce 
+système de modules. On prend</p>
+<ol class="enumerate">
+<li><p>\(V(a) = \bigotimes_{i\in I} |V_i|\) (produit-tensoriel ordinaire des 
+    modules non gradués sous-jacents aux \(V_i\)).</p></li>
+<li><p>si les \(x_i\in V_i\) sont homogènes, on prend 
+    \(\varphi_{a b}(\otimes x_i) = (-1)^N \otimes x_i\), où \(N\) est la somme 
+    des \(\deg(x_i)\deg(x_j)\) étendue aux couples \((i,j)\) tels que 
+    \(i&lt;_a j\) et \(i&gt;_b j\).</p></li>
+</ol>
+<h3 id="sub-IV:1-10">Exemple 1</h3>
+<p>Prenons \(I=\{1,2\}\) et soient \(a\) l'ordre où \(1&lt;2\), \(b\) l'ordre où \(1&gt;2\). 
+Soient \(v_i\in V_i\), homogènes, et notons \(v_1\otimes v_2\) (resp. 
+\(v_2\otimes v_1\)) l'image dans le produit tensoriel gradué du produit des 
+\(v_i\) dans \(V(a)\) (resp. \(V(b)\)). On a</p>
+<div class="displaymath" id="disp-IV:1-11">
+\[
+v_1\otimes v_2 = (-1)^{\deg(v_1)\deg(v_2)} v_2\otimes v_1
+\]
+</div>
+<p>(règle de Koszul).</p>
+<h3 id="sub-IV:1-12">Exemple 2</h3>
+<p>Si les \(V_i\) sont tous de degré \(1\), on a , reliant le module sous-jacent au 
+produit tensoriel gradué, et le produit tensoriel ordinaire des modules 
+\(|V_i|\) sous-jacents aux \(V_i\), un isomorphisme canonique</p>
+<div class="displaymath" id="disp-IV:1-13">
+\[
+\left|\bigotimes V_i\right| \simeq \bigotimes |V_i|\otimes_{\mathbb{Z}}\bigwedge^{|I|}\mathbb{Z}^I \text{.}
+\]
+</div>
+<h3 id="sub-IV:1-14">Exemple 3</h3>
+<p>Pour \(A\) un corps, et \(X_i\) une famille finie d'espaces, la formule de 
+Künneth s'écrit 
+\(\underline{\operatorname{H}}^\bullet\left(\prod X_i,A\right) = \bigotimes \underline{\operatorname{H}}^\bullet(X_i,A)\).</p>
+<p>Soit \(V^\vee\) le dual gradué de \(V\). L'application canonique</p>
+<div class="equation" id="IV:eq:1-3-1">
+\[
+\tag{1.3.1}
+  V^\vee\otimes V = V\otimes V^\vee \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} A
+\]
+</div>
+<p>est \(v'\otimes v\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} v'(v)\).</p>
+<p>On suppose maintenant que \(A\) est un corps, et on ne considère que des 
+espaces vectoriels de dimension finie. L'isomorphisme canonique</p>
+<div class="equation" id="IV:eq:1-3-2">
+\[
+\tag{1.3.2}
+  W\otimes V^\vee \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \hom(V,W)
+\]
+</div>
+<p>est \(w\otimes v'\mapsto \left(v\mapsto w\cdot v'(v)\right)\). Via cet 
+isomorphisme, la composition \(\hom(Y,Z)\otimes \hom(X,Y)\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \hom(X,Z)\) 
+s'identifie au morphisme induit par (<a class="ref" href="#IV:eq:1-3-1">1.3.1</a>): 
+\(Z\otimes Y^\vee\otimes Y\otimes X^\vee \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\otimes X^\vee\).</p>
+<p>La trace de \(f:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V^\vee\) (nulle pour \(f\) homogène de degré \(\ne 0\)) est 
+l'image de \(f\) par</p>
+<div class="equation" id="IV:eq:1-3-4">
+\[
+\tag{1.3.4}
+  \operatorname{tr}:\hom(V,V) {\xleftarrow{\sim}}_\text{(1.3.2)} V\otimes V^\vee = V^\vee \otimes V \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}_\text{(1.3.1)} A .
+\]
+</div>
+<p>On vérifie aisément que, pour \(f\) de degré \(0\),</p>
+<div class="equation" id="IV:eq:1-3-5">
+\[
+\tag{1.3.5}
+  \operatorname{tr}(f,V) = \sum (-1)^i \operatorname{tr}(f,V^i) \text{.}
+\]
+</div>
+<p>Si on exprime que les deux morphismes composés de morphismes 
+(<a class="ref" href="#IV:eq:1-3-1">1.3.1</a>) \(V^\vee\otimes V\otimes W^\vee\otimes W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} k\) commutent, on 
+trouve que, pour \(f:V\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} W\) et \(g:W\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} V\) homogènes, on a</p>
+<div class="equation" id="IV:eq:1-3-6">
+\[
+\tag{1.3.6}
+  \operatorname{tr}(f g) = (-1)^{\deg(f)\deg(g)} \operatorname{tr}(g f) \text{.}
+\]
+</div>
+<nav class="pager"><span><a href="IV.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="IV_2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#IV:1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 6. Chern ring — SGA 6</title>
+<meta name="description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé V, 6. Chern ring. In this paragraph, the base ring will be a binomial ring (2.7) K, fixed once and for all. We shall use the category \mathcal C (1.1), and consequently return to the…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/en/V-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/V-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 6. Chern ring — SGA 6">
+<meta property="og:description" content="SGA 6 — Intersection theory and the Riemann-Roch theorem, Exposé V, 6. Chern ring. In this paragraph, the base ring will be a binomial ring (2.7) K, fixed once and for all. We shall use the category \mathcal C (1.1), and consequently return to the…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/en/V-6.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 6. Chern ring — SGA 6","url":"https://grothendiecksga.com/read/sga6/en/V-6.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 6 — Intersection theory and the Riemann-Roch theorem","url":"https://grothendiecksga.com/read/sga6/en/","author":"A. Grothendieck et al."},"author":"P. Berthelot","translationOfWork":{"@id":"https://grothendiecksga.com/read/sga6/fr/V-6.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 6</a> › Exposé V</nav>
+<main>
+<h2 id="V.6">6. Chern ring</h2>
+<p>In this paragraph, the base ring will be a binomial ring (2.7) \(K\), fixed once and for all. We shall use the category \(\mathcal C\) (1.1), and consequently return to the notations of paragraph 1, reserving the notation \(\widehat G\) for the functor defined on \(\mathcal C\) (1.1), and denoting by \(\widehat G\circ i\) its restriction to \(\mathcal C_0\) (1.8).</p>
+<h3 id="V.6.1">6.1.</h3>
+<p>We have defined in 3.5 and 3.6 morphisms of functors:</p>
+<div class="display-formula">\[
+\begin{aligned}
+(\widehat G\circ i)\times(\widehat G\circ i)&amp;\mathrel{\mathop{\longrightarrow}^{\nabla}}\widehat G\circ i,\\
+\widehat G^t\circ i&amp;\mathrel{\mathop{\longrightarrow}^{\gamma'}}(\widehat G^u\circ i)\circ(\widehat G^t\circ i)_\nabla,\\
+\widehat G\circ i&amp;\mathrel{\mathop{\longrightarrow}^{a}}\widehat G\circ i,
+\end{aligned}\]</div>
+<p>the last being multiplication for the law \(\nabla\) by \(\gamma_t(a)\), with \(a\in K\).</p>
+<p>By 1.9, we deduce from these morphisms:</p>
+<div class="display-formula">\[
+\begin{aligned}
+\widehat G\times\widehat G&amp;\mathrel{\mathop{\longrightarrow}^{\nabla}}\widehat G_g,\\
+\widehat G^t&amp;\mathrel{\mathop{\longrightarrow}^{\gamma'}}\widehat G^u\circ i\circ\widehat G^t_{g\,\nabla},\\
+\widehat G&amp;\mathrel{\mathop{\longrightarrow}^{a}}\widehat G_g\ ;
+\end{aligned}\]</div>
+<p>and it follows from the isobarity properties of the polynomials \(P'_n\), \(Q'_{i,j}\), \(R_{n,a}\) (3.5, 3.6, 2.9) that the image of the first and third functors is in \(\widehat G\), and that of the second in the subgroup of formal power series in \(u\) whose coefficients in nonzero degree are in \(\widehat G^t\).</p>
+<p>By composing the first and the third with the canonical morphism: \(\widehat G\longrightarrow1+\widehat{\operatorname{Gr}.}^+\) (1.11), we obtain by 1.12 two morphisms of functors on \(\mathcal C_g\):</p>
+<div class="display-formula">\[
+\begin{aligned}
+(1+\widehat{\vphantom{X}.}^+)\times(1+\widehat{\vphantom{X}.}^+)&amp;\mathrel{\mathop{\longrightarrow}^{*}}1+\widehat{\vphantom{X}.}^+,\\
+1+\widehat{\vphantom{X}.}^+&amp;\mathrel{\mathop{\longrightarrow}^{a}}1+\widehat{\vphantom{X}.}^+,
+\end{aligned}\]</div>
+<p>defining on the functor \(1+\widehat{\vphantom{X}.}^+\) a multiplication and operations of \(K\). By 1.13, the multiplication is defined by its value on the element \((1+X,1+Y)\) of \((1+\widehat{K[X,Y]}^+)^2\); it will be denoted \(*\); we therefore have:</p>
+<div class="display-formula">\[(6.1.1)\qquad(1+X)*(1+Y)=\frac{1+X+Y}{(1+X)(1+Y)}.\]</div>
+<p>The \(n\)-th universal polynomial of this law is the isobaric component of weight \(n\) of \(P'_n\) (1.15) and will be denoted \(P''_n\).</p>
+<p>The operations of \(K\) will again be denoted by the exponential (3.8). The universal polynomials defining these operations are the isobaric components of lowest degree of the \(R_{n,a}\) (1.15); the latter being isobaric, they are the \(R_{n,a}\) themselves.</p>
+<p>Let \(A\in\operatorname{Ob}(\mathcal C_g)\); the ring \(1+\widehat A^+\) defined by the preceding laws is in general without unit element; we therefore extend this ring by adjunction of the scalars of \(K\), by introducing the new ring \(K\times(1+\widehat A^+)\), endowed with the composition laws defined by: \(\forall a,a'\in A\), \(\varphi,\varphi'\in1+\widehat A^+\),</p>
+<div class="display-formula">\[(6.1.2)\qquad
+\begin{aligned}
+(a,\varphi)+(a',\varphi')&amp;=(a+a',\varphi\varphi')\ ;\\
+(a,\varphi).(a',\varphi')&amp;=(aa',\varphi^{a'}.\varphi'^{\,a}.(\varphi*\varphi')).
+\end{aligned}\]</div>
+<p>The ring thus constructed admits (1.1) as unit element, and \(1+\widehat A^+\) is identified with the ideal \((0)\times(1+\widehat A^+)\). It is naturally endowed with a \(K\)-algebra structure, such that:</p>
+<div class="display-formula">\[(6.1.3)\qquad a.(a',\varphi)=(a,1).(a',\varphi)=(aa',\varphi^a).\]</div>
+<p>We endow it with a \(K\)-\(\lambda\)-algebra structure in the following way: we remarked above that the image of the functor \(\gamma':\widehat G^t\longrightarrow\widehat G^u\circ i\circ\widehat G^t_g\) is in the subgroup of formal power series in \(u\) whose coefficients in nonzero degree are in \(\widehat G^t\). Using the canonical morphism: \(\widehat G\longrightarrow1+\widehat{\operatorname{Gr}.}^+\), which gives: \(\widehat G\longrightarrow K\times(1+\widehat{\operatorname{Gr}.}^+)\), we finally deduce a morphism:</p>
+<div class="display-formula">\[\widehat G^t\mathrel{\mathop{\longrightarrow}^{\gamma'}}\widehat G^u\circ i\circ(K\times(1+\widehat{\operatorname{Gr}.}^+)),\]</div>
+<p>which by 1.12 defines a morphism of functors on:</p>
+<div class="display-formula">\[1+\widehat{\vphantom{X}.}^+\mathrel{\mathop{\longrightarrow}^{'}}\widehat G^u\circ i\circ(K\times(1+\widehat{\vphantom{X}.}^+)).\]</div>
+<p>The universal polynomials defining this morphism are the coefficients of the \(\gamma'^i(1+X_1+\cdots+X_n+\cdots)\); the \(j\)-th coefficient is the isobaric component of weight \(j\) of \(Q'_{i,j}\) (proof analogous to that of 1.15), and will be denoted \(Q''_{i,j}\).</p>
+<p>We finally extend the morphism thus constructed to \(K\times(1+\widehat{\vphantom{X}.}^+)\) in the natural way, using the \(\lambda\)-structure of \(K\). We therefore obtain a pre-\(\lambda\)-ring structure on \(K\times(1+\widehat{\vphantom{X}.}^+)\), defined by the corresponding operations \(\gamma\), which are such that:</p>
+<div class="display-formula">\[(6.1.4)\qquad
+\gamma_t(a,\varphi)=\gamma_t(a).\Bigl(1+\sum_{p\geq1}\gamma'^p(\varphi)t^p\Bigr),\]</div>
+<p>and which will be denoted \(\gamma\) instead of \(\gamma'\), no confusion being possible.</p>
+<p>To check that it is a \(\lambda\)-ring structure, we check the commutativity of (3.7.2); it is known for the elements of \(K\); for the elements of \(1+\widehat{\vphantom{X}.}^+\), it follows from that of (3.7.2) for \(\widehat G\) by passage to the quotient. From this we obtain the result at once.</p>
+<div class="thm thm-definition definition" id="V.6.2">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.2.</span></div>
+  <div class="thm-body"><p>The functor defined in 6.1 on the category of graded \(K\)-algebras, with values in the category of \(K\)-\(\lambda\)-algebras, is called the Chern ring; its value for \(A\in\operatorname{Ob}(\mathcal C_g)\) is denoted \(\operatorname{Ch}(A)\) (or, if there are risks of confusion, \(\operatorname{Ch}_K(A)\)).</p></div>
+</div>
+<p>From formulas (6.1.1), (6.1.2), (6.1.4), and (3.6.2), we deduce the relations:</p>
+<div class="display-formula">\[(6.2.1)\qquad
+\begin{aligned}
+(1,1+X).(1,1+Y)&amp;=(1,1+X+Y)\\
+\lambda^i(1,1+X)&amp;=0\quad\text{pour }i\geq2,
+\end{aligned}\]</div>
+<p>relations which served to define the Chern ring in [1]. From these formulas, one can conversely recover the relations (6.1.1) and (6.1.4).</p>
+<p>Let us indicate the reason for which the Chern ring is introduced. We place ourselves in the situation of example 3.9, and we denote by \(A\) the graded object associated (by the filtration defined in 3.10) to the \(K'\) of a commutatively locally ringed topos (which we suppose to be a \(\lambda\)-ring for simplicity); \(K\) is the augmentation ring. We shall see later that one can define, for every element of an augmented \(\lambda\)-ring, Chern classes with values in the associated graded object (6.7). To every locally free sheaf of finite type, we can therefore associate an element of \(\operatorname{Ch}(A)\), whose component on the factor \(K\) is the rank of the sheaf, and whose component on the factor \(1+\widehat A^+\) is the sum of the Chern classes. Formulas (6.2.1) are then the usual formulas giving the Chern classes and the rank of the tensor product of two invertible sheaves and of the exterior powers of an invertible sheaf (that is to say, the map just defined from the \(K'\) to \(\operatorname{Ch}(A)\) is a \(\lambda\)-homomorphism).</p>
+<h3 id="V.6.3">6.3.</h3>
+<p>For every graded \(K\)-algebra \(A\), we denote by \(A_{\mathbb Q}\) the \(K\)-algebra \(A\otimes_{\mathbb Z}\mathbb Q\), graded in the obvious way. By 1.13, we define a functorial homomorphism: \(1+\widehat A^+\mathrel{\mathop{\longrightarrow}^{\operatorname{ch}}}\widehat A_{\mathbb Q}^+\) by giving its value for \(1+X\), namely</p>
+<div class="display-formula">\[(6.3.1)\qquad\operatorname{ch}(1+X)=\exp(X)-1.\]</div>
+<p>This homomorphism is compatible with the multiplication defined in 6.1 on \(1+\widehat A^+\): by 1.13 it suffices to show this for the elements \(1+X\), \(1+Y\) of \(1+\widehat{K[X,Y]}^+\); now we have:</p>
+<div class="display-formula">\[
+\begin{aligned}
+\operatorname{ch}((1+X)*(1+Y))
+&amp;=\operatorname{ch}\left(\frac{1+X+Y}{(1+X)(1+Y)}\right)\\
+&amp;=\operatorname{ch}(1+X+Y)-\operatorname{ch}(1+X)-\operatorname{ch}(1+Y)\\
+&amp;=\exp(X+Y)-\exp(X)-\exp(Y)+1\\
+&amp;=\operatorname{ch}(1+X).\operatorname{ch}(1+Y).
+\end{aligned}\]</div>
+<p>Let us denote by \(\eta\) the endomorphism (functorial with respect to \(A\)) of \(\widehat A_{\mathbb Q}^+\), defined by:</p>
+<div class="display-formula">\[\eta\Bigl(\sum_{k\geq1}a_kt^k\Bigr)=\sum_{k\geq1}\frac{(-1)^{k-1}}{(k-1)!}.a_kt^k.\]</div>
+<p>Then, \(\forall\varphi\in1+\widehat A^+\),</p>
+<div class="display-formula">\[(6.3.2)\qquad\operatorname{ch}(\varphi)=\eta(\operatorname{Log}\varphi).\]</div>
+<p>Indeed, \(\operatorname{ch}\) and \(\eta\circ\operatorname{Log}\) are two functorial homomorphisms of abelian groups, and for them to be equal it suffices that they coincide on \(1+X\), which is obvious.</p>
+<p>One deduces from this that \(\operatorname{ch}\) commutes with the operations of \(K\): indeed, it suffices here again to show it for \(1+X\), and we have:</p>
+<div class="display-formula">\[
+\begin{aligned}
+\forall a\in K,\quad\operatorname{ch}((1+X)^a)
+&amp;=\operatorname{ch}(\exp(a\operatorname{Log}(1+X)))\\
+&amp;=\eta(a\operatorname{Log}(1+X))\\
+&amp;=a.\eta(\operatorname{Log}(1+X))\\
+&amp;=a.\operatorname{ch}(1+X).
+\end{aligned}\]</div>
+<p>One can therefore in an obvious way extend \(\operatorname{ch}\) to a homomorphism of \(K\)-algebras: \(K\times(1+\widehat A^+)\longrightarrow K\oplus\widehat A_{\mathbb Q}^+\). We therefore have:</p>
+<div class="display-formula">\[(6.3.3)\qquad\operatorname{ch}(a,\varphi)=a+\eta(\operatorname{Log}\varphi).\]</div>
+<div class="thm thm-definition definition" id="V.6.4">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.4.</span></div>
+  <div class="thm-body"><p>The homomorphism \(\operatorname{ch}:\operatorname{Ch}A\longrightarrow K\oplus\widehat A_{\mathbb Q}^+\) which has just been defined is called the Chern character.</p></div>
+</div>
+<p>If \(A\) is of characteristic 0 (i.e. is a \(\mathbb Q\)-algebra), the Chern character is an isomorphism: indeed, let \(\psi\in K\oplus\widehat A^+\) ; one can write \(\psi=a+\psi_1\), where \(\psi_1\) has no term of degree zero ; one then defines a morphism inverse to \(\operatorname{ch}\) by \(\psi\rightsquigarrow(a,\exp(\eta^{-1}(\psi_1)))\).</p>
+<div class="thm thm-plain proposition" id="V.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5.</span></div>
+  <div class="thm-body"><p>Let \(A\) be a graded \(K\)-algebra ; consider on \(\operatorname{Ch}(A)\) the filtration defined as follows (filtration by degree):</p>
+  <div class="display-formula">\[(6.5.1)\qquad
+  (\operatorname{Ch}(A))_0=\operatorname{Ch}(A);\quad\forall n\geq1,\ (\operatorname{Ch}(A))_n=0\times1+\widehat A^{\geq n},\]</div>
+  <p>where \(\widehat A^{\geq n}=\prod_{i\geq n}A^i\). We have the following congruences:</p>
+  <p>i) Let \(n\geq1\), and \(\varphi\in(\operatorname{Ch}A)_n\) ; set \(\varphi=1+a_n+\cdots\) ; then:</p>
+  <div class="display-formula">\[(6.5.2)\qquad\operatorname{ch}(\varphi)=\frac{(-1)^{n-1}}{(n-1)!}.a_n+\cdots\ ;\]</div>
+  <p>ii) Let \(\varphi\in(\operatorname{Ch}A)_m\), \(\psi\in(\operatorname{Ch}A)_n\) ; set \(\varphi=1+a_m+\cdots\), \(\psi=1+b_n+\cdots\) ; then:</p>
+  <div class="display-formula">\[(6.5.3)\qquad
+  \varphi*\psi=1-\frac{(m+n-1)!}{(m-1)!(n-1)!}.a_mb_n+\cdots,\]</div>
+  <p>and consequently, the filtration by degree is a ring filtration.</p></div>
+</div>
+<p>i) The Chern character is by construction a morphism of filtered functors ; from the congruence \(\varphi\equiv1+a_n\pmod{(\operatorname{Ch}A)_{n+1}}\), we therefore deduce \(\operatorname{ch}(\varphi)\equiv\operatorname{ch}(1+a_n)\pmod{\widehat A^{\geq n+1}}\) ; now</p>
+<div class="display-formula">\[\operatorname{ch}(1+a_n)=\eta(\operatorname{Log}(1+a_n))=\frac{(-1)^{n-1}}{(n-1)!}a_n+\cdots\]</div>
+<p>ii) By substitution, it suffices to prove formula (6.5.3) for \(A=K[X_i;Y_j]_{i,j\in\mathbb N}\) and for \(\varphi=1+\sum_{k\geq m}X_k\), \(\psi=1+\sum_{k\geq n}Y_k\). Since \(K\) is torsion-free, one can embed this ring in its tensor product with \(\mathbb Q\), and one thus sees that \(\operatorname{ch}\) is injective. Set \(\varphi*\psi=1+Z_p+\cdots\), \(Z_p\) being the first nonzero term and \(\neq1\) that of \(\varphi*\psi\). The multiplicativity of \(\operatorname{ch}\) gives us, by (6.5.2):</p>
+<div class="display-formula">\[1+\frac{(-1)^{p-1}}{(p-1)!}.Z_p+\cdots=\Bigl(1+\frac{(-1)^{m-1}}{(m-1)!}.X_m+\cdots\Bigr)\Bigl(1+\frac{(-1)^{n-1}}{(n-1)!}.Y_n+\cdots\Bigr),\]</div>
+<p>whence the value of \(Z_p\) by identifying the terms of lowest degree.</p>
+<h3 id="V.6.6">6.6.</h3>
+<p>The \(\lambda\)-ring \(\operatorname{Ch}A\) is augmented to \(K\): indeed, one defines a \(\lambda\)-homomorphism from \(\operatorname{Ch}A\) to \(K\) by \((a,\varphi)\rightsquigarrow a\). It is therefore endowed with a canonical filtration of augmented \(\lambda\)-ring. We shall compare it with the one which has just been defined.</p>
+<div class="thm thm-plain proposition" id="V.6.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.6.1.</span></div>
+  <div class="thm-body"><p>Let \(x\in\operatorname{Ch}A\) be an element of the form \(x=(n,1+\cdots+a_n)\). Then:</p>
+  <p>i) \(\lambda^i(x)=0\) for \(i\geq n\) ;</p>
+  <p>ii) \(\lambda^n(x)=(1,1+a_1)\)</p>
+  <p>iii) \(\sum_{i=0}^n(-1)^i\lambda^i(x)=0,1-(n-1)!a_n+\cdots)\), the unwritten terms being of degree \(&gt;n\).</p></div>
+</div>
+<p>By functoriality, it suffices to give the proof in the case where \(A\) is the ring \(K[X_1,\ldots,X_n]\), filtered by the weight with respect to the \(X_i\), \(X_i\) being of weight \(i\), and for the element \((n,1+X_1+\cdots+X_n)\).</p>
+<p>One embeds \(A\) into \(A'=K[T_1,\ldots,T_n]\) by means of the symmetric functions, and thus obtains an injective homomorphism: \(\operatorname{Ch}A\longrightarrow\operatorname{Ch}A'\) ; we then get:</p>
+<div class="display-formula">\[
+\begin{aligned}
+(n,1+X_1+\cdots+X_n)&amp;=\Bigl(n,\prod_{i=1}^n(1+T_i)\Bigr)\\
+&amp;=\sum_{i=1}^n(1,1+T_i)
+\end{aligned}\]</div>
+<p>One deduces from this, by (6.2.1):</p>
+<div class="display-formula">\[\lambda_t(x)=\prod_{i=1}^n(1+(1,1+T_i)t),\ \text{et on en tire :}\]</div>
+<div class="display-formula">\[\lambda^k(x)=0\ \text{pour }k&gt;n,\quad\text{et}\quad
+\lambda^n(x)=\prod_{i=1}^n(1,1+T_i)=\Bigl(1,1+\sum_{i=1}^nT_i\Bigr)=(1,1+X_1)\]</div>
+<p>Finally \(\sum_{i=1}^n(-1)^i\lambda^i(x)=\lambda_{-1}(x)=\prod_{i=1}^n(1-(1,1+T_i))=(-1)^n.\prod_{i=1}^n(0,1+T_i)\).</p>
+<p>Now, by (6.5.3), \(\prod_{i=1}^n(0,1+T_i)=(0,1+(-1)^{n-1}(n-1)!\prod_{i=1}^nT_i+\cdots)\)</p>
+<p>that is: \(\lambda_{-1}(x)=(0,1-(n-1)!X_n+\cdots)\).</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.2">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.6.2.</span></div>
+  <div class="thm-body"><p>The relation 6.6.1.iii) is true for every element \(X\) of augmentation \(n\).</p></div>
+</div>
+<p>To prove this we shall use the lemma:</p>
+<div class="thm thm-plain lemme" id="V.6.6.3">
+  <div class="thm-head"><span class="thm-name">Lemma</span> <span class="thm-num">6.6.3.</span></div>
+  <div class="thm-body"><p>For every \(n\), \((\operatorname{Ch}A)_n\) is a \(\lambda\)-ideal of \(\operatorname{Ch}A\).</p></div>
+</div>
+<p>We may assume \(n\geq1\). Let \(x=(0,\varphi)\in(\operatorname{Ch}A)_n\) ; one can write \(\gamma^i(0,\varphi)=(0,1+Q''_{i,1}+\cdots+Q''_{i,j}+\cdots)\), the \(Q''_{i,j}\) being the isobaric components of weight \(j\) of the \(Q'_{i,j}\) (3.6). For every \(j\), the polynomials \(Q''_{i,j}\) are therefore polynomials in the first \(j\) coefficients of \(\varphi\). If \(j&lt;n\), they are therefore zero, and consequently the \(\gamma^i(x)\) belong to \((\operatorname{Ch}A)_n\), and \((\operatorname{Ch}A)_n\) is a \(\lambda\)-ideal.</p>
+<p>Now let \(x=(n,1+a_1+\cdots+a_n+\cdots)\) be an element of augmentation \(n\) of \(\operatorname{Ch}A\) ; \(x\) is congruent mod. \((\operatorname{Ch}A)_{n+1}\) to \((n,1+\cdots+a_n)\), and consequently \(\lambda_{-1}(x)\) is congruent to \(\lambda_{-1}(n,1+\cdots+a_n)=(0,1-(n-1)!a_n+\cdots)\), whence:</p>
+<div class="display-formula">\[\lambda_{-1}(x)=(0,1-(n-1)!a_n+\cdots).\]</div>
+<div class="thm thm-corollary corollaire" id="V.6.6.4">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.6.4.</span></div>
+  <div class="thm-body"><p>Let \(\varepsilon\) be the augmentation homomorphism of \(\operatorname{Ch}A\) ; then, for every \(x\in\operatorname{Ch}A\), we have:</p>
+  <div class="display-formula">\[\gamma^n(x-\varepsilon(x))=(0,1+(-1)^{n-1}(n-1)!a_n+\cdots)\]</div></div>
+</div>
+<p>By definition, \(\gamma^n(x-\varepsilon(x))=(-1)^n\sum_{i=0}^n(-1)^i\lambda(x+n-\varepsilon(x))\). Since \(x+n-\varepsilon(x)\) is of augmentation \(n\), we can apply corollary 6.6.2 to it, whence the result.</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.5">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.6.5.</span></div>
+  <div class="thm-body"><p>With the notations of 3.10, \(\operatorname{Fil}^n\operatorname{Ch}A\subset(\operatorname{Ch}A)_n\).</p></div>
+</div>
+<p>By the preceding corollary, \(\gamma^n(x-\varepsilon(x))\in(\operatorname{Ch}A)_n\). The corollary then follows from the fact that the two filtrations are ring filtrations, and from the fact that the \(\gamma^n(x-\varepsilon(x))\), for variable \(n\) and \(x\), generate the \(\lambda\)-ring filtration.</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.7">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.6.7.</span></div>
+  <div class="thm-body"><p>Let \(A\) be a graded \(K\)-algebra of characteristic zero, with bounded degrees ; then the two filtrations defined on \(\operatorname{Ch}A\) are identical.</p></div>
+</div>
+<p>Suppose that \(\operatorname{Fil}^pA=0\), and let \(x=(0,1+a_n+\cdots+a_p)\) be an element of \((\operatorname{Ch}A)_n\). Set \(x'=(0,1+\frac{(-1)^{n-1}}{(n-1)!}a_n+a_{n+1}+\cdots+a_p)\) ; we then have: \(\gamma^n(x')=(0,1+a_n+\cdots+a'_p)\), since \(x'\) has zero augmentation. Consequently, \(x-\gamma^n(x')\in(\operatorname{Ch}A)_{n+1}\). Iterating the operation \(p-n\) times, we arrive at \((\operatorname{Ch}A)_{p+1}\), which is zero, and we have thus written \(x\) as an element of \(\operatorname{Fil}^n\operatorname{Ch}A\). Taking (6.6.5) into account, the two filtrations are therefore identical.</p>
+<h3 id="V.6.7">6.7.</h3>
+<p>We now assume that \(A\) is a \(\lambda\)-ring augmented to \(K\), the augmentation homomorphism being denoted \(\varepsilon\). We thus have on \(A\) the canonical filtration of augmented \(\lambda\)-ring, and we can therefore associate to \(\operatorname{Gr}A\) its Chern ring.</p>
+<p>If \(x\in A\), then \(\gamma_t(x-\varepsilon(x))\in\widehat G(A)\) by definition of the filtration of augmented \(\lambda\)-ring. We write \(c(x)\) and call the image of \(\gamma_t(x-\varepsilon(x))\) in \(\widehat G(A)/\widehat G'(A)=1+\widehat{\operatorname{Gr}A}^+\) the <u>total Chern class of \(x\)</u> ; we write \(c^i(x)\), and call the \(i\)-th coefficient of \(c(x)\) the \(i\)-th Chern class of \(x\) ; we thus have:</p>
+<div class="display-formula">\[(6.7.1)\qquad
+c^i(x)=\operatorname{cl}_{\operatorname{Gr}^iA}(\gamma^i(x-\varepsilon(x)))\ ;\quad c(x)=1+c^1(x)+\cdots\]</div>
+<p>We then set:</p>
+<div class="display-formula">\[(6.7.2)\qquad\widetilde c(x)=(\varepsilon(x),c(x)),\]</div>
+<p>and we call \(\widetilde c(x)\) the completed Chern class of \(x\).</p>
+<div class="thm thm-plain proposition" id="V.6.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.8.</span></div>
+  <div class="thm-body"><p>The completed Chern class \(\widetilde c:A\longrightarrow\operatorname{Ch}(\operatorname{Gr}A)\) is a \(K\)-\(\lambda\)-homomorphism of augmented \(K\)-\(\lambda\)-algebras.</p></div>
+</div>
+<p>It is clear that the homomorphism thus defined is additive ; to check that it is multiplicative, one writes:</p>
+<div class="display-formula">\[
+\begin{aligned}
+\gamma_t(xy-\varepsilon(xy))
+&amp;=\gamma_t(\varepsilon(y)(x-\varepsilon(x))).\gamma_t(\varepsilon(x)(y-\varepsilon(y))).\gamma_t((x-\varepsilon(x))(y-\varepsilon(y)))\\
+&amp;=(\gamma_t(x-\varepsilon(x)))^{\varepsilon(y)}.(\gamma_t(y-\varepsilon(y)))^{\varepsilon(x)}.(\gamma_t(x-\varepsilon(x))\nabla\gamma_t(y-\varepsilon(y)))
+\end{aligned}\]</div>
+<p>whence the result by (6.1.2) on passing to the quotient.</p>
+<p>If \(a\in K\), \(\widetilde c(a)=(a,1)\), so \(\widetilde c\) is a homomorphism of \(K\)-algebras ; moreover it is compatible with the augmentations.</p>
+<p>It remains finally to see that it is a \(\lambda\)-homomorphism. We must therefore show the commutativity of the diagram:</p>
+<div class="display-formula">\[
+\xymatrix{
+A\ar[r]^{\gamma_t}\ar[d]_{\widetilde c}&amp;\widehat G(A)\ar[d]^{\widehat G_g(\widetilde c)}\\
+\operatorname{Ch}A\ar[r]_{\gamma_t}&amp;\widehat G_g(\operatorname{Ch}A)
+}\]</div>
+<p>By additivity, it suffices to show it for the elements of \(K\), for which it is obvious, and for the elements of zero augmentation of \(A\), for which it follows, by the definition of \(c\) and (6.1.4), from that of diagram (3.7.2).</p>
+<div class="thm thm-plain proposition" id="V.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9.</span></div>
+  <div class="thm-body"><p>Let \(A\) be an augmented \(K\)-\(\lambda\)-algebra, \(z\in\operatorname{Fil}^mA\) ; then:</p>
+  <div class="display-formula">\[\gamma^m(z)\equiv(-1)^{m-1}(m-1)!z\pmod{\operatorname{Fil}^{m+1}A},\]</div>
+  <p>i.e.</p>
+  <div class="display-formula">\[c^m(z)=\operatorname{cl}_{\operatorname{Gr}^mA}((-1)^{m-1}(m-1)!\,z).\]</div></div>
+</div>
+<p>We must see that these two elements have the same image in \(\operatorname{Gr}^mA\), that is, that the \(m\)-th Chern class of \(z\) is the image of \((-1)^{m-1}(m-1)!z\).</p>
+<p>One can write \(z\) as a sum \(\sum a.\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)\), with \(a\in A\), \(\varepsilon(x_i)=0\) for every \(i\), and \(i_1+\cdots+i_k\geq m\). We then have:</p>
+<div class="display-formula">\[\widetilde c(z)=\sum\widetilde c(a).\widetilde c(\gamma^{i_1}(x_1))\cdots\widetilde c(\gamma^{i_k}(x_k))\]</div>
+<p>Since \(\widetilde c\) is a \(\lambda\)-homomorphism, we can write:</p>
+<div class="display-formula">\[\widetilde c(\gamma^{i_j}(x_j))=\gamma^{i_j}(\widetilde c(x_j)).\]</div>
+<p>Taking into account the definition of \(c\), and (6.6.4), we obtain:</p>
+<div class="display-formula">\[\widetilde c(\gamma^{i_j}(x_j))=(0,1+(-1)^{i_j-1}(i_j-1)!\,\gamma^{i_j}(x_j)+\cdots)\]</div>
+<p>By (6.5.3), and the fact that \(\widetilde c(a)=(a,1)\), we finally obtain:</p>
+<div class="display-formula">\[
+\begin{aligned}
+\widetilde c(z)&amp;=\sum\bigl(0,(1+(-1)^{i_1+\cdots+i_k-1}(i_1+\cdots+i_k-1)!\,\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)+\cdots)^a\bigr)\\
+&amp;=\Bigl(0,1+\sum_{\substack{(x_1,\ldots,x_k)\\i_1+\cdots+i_k=m}}(-1)^{m-1}(m-1)!\,a\,\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)+\cdots\Bigr)\\
+&amp;=(0,1+(-1)^{m-1}(m-1)!\,\bar z+\cdots),
+\end{aligned}\]</div>
+<p>whence the result.</p>
+<div class="thm thm-plain proposition" id="V.6.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.10.</span></div>
+  <div class="thm-body"><p>Let \(K\) be a binomial ring, \(R\) an augmented \(K\)-\(\lambda\)-algebra, \(N\) an element of \(R\) such that \(\lambda^k(N)=0\) for \(k&gt;d\), and \(x\in\operatorname{Fil}^1R\). Then:</p>
+  <div class="display-formula">\[\gamma^{d+i}(N,x)-(-1)^{d+i-1}(d+i-1)!x\in\operatorname{Fil}^{i+1}R.\]</div></div>
+</div>
+<p>One can find elements \(z_{\alpha,j}\) \(R\), and \(a_\alpha\in K\) such that:</p>
+<div class="display-formula">\[x=\sum_\alpha a_\alpha\gamma^{i_1}(x_{\alpha,1})\cdots\gamma^{i_k}(x_{\alpha,k}),\]</div>
+<p>with \(i_1+\cdots+i_k\geq i\), and \(\varepsilon(z_{\alpha,j})=0\) for every \(\alpha\) and every \(j\). Let \(R_0\) be the \(K\)-\(\lambda\)-algebra generated by generators \(N'_0,X_{\alpha,j}\) subject to the relations:</p>
+<div class="display-formula">\[\gamma^k(N'_0)=0\quad\text{pour }k&gt;d.\]</div>
+<p>One defines an augmentation homomorphism \(R_0\longrightarrow K\) by \(\varepsilon(N'_0)=\varepsilon(X_{\alpha,j})=0\). By (4.9.1), \(R_0\) is the ring of polynomials with coefficients in \(K\) in the indeterminates \(\gamma^n(N'_0)\), with \(1\leq n\leq d\), and \(\gamma^p(X_{\alpha,j})\) with \(p\geq1\), and the \(\lambda\)-filtration of \(R_0\) is identical to its filtration by weight, assigning the weight \(k\) to \(\gamma^k(N'_0)\) and \(\gamma^k(X_{\alpha,j})\) (4.12 and 4.15).</p>
+<p>We set:</p>
+<div class="display-formula">\[X_0=\sum_\alpha a_\alpha\gamma^{i_1}(X_{\alpha,1})\cdots\gamma^{i_k}(X_{\alpha,k}),\]</div>
+<p>and we shall prove 6.10 first for \(X_0\) and \(N'_0=N_0+d\) (which indeed satisfy the hypotheses of 6.10). Taking into account the remark made above on the filtration of \(R_0\), it suffices for this to show that:</p>
+<div class="display-formula">\[\gamma^{d+i}(N_0,X_0)\gamma^d(N'_0)-(-1)^{d+i-1}(d+i-1)!X_0\gamma^d(N'_0)\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Now we have \(\lambda_{-1}(N_0)=(-1)^d\gamma^d(N_0)\) ; this relation can thus be written:</p>
+<div class="display-formula">\[(-1)^d\gamma^{d+i}(X_0\,(-1)^d\gamma^d(N'_0))-(-1)^{d+i-1}(d+i-1)!X_0\gamma^d(N'_0)\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Set \(z=(-1)^dX_0\gamma^d(N'_0)\) ; then \(z\in\operatorname{Fil}^{d+i}R_0\), and we are reduced to showing:</p>
+<div class="display-formula">\[\gamma^{d+i}(z)-(-1)^{d+i-1}(d+i-1)!z\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Now this follows from 6.9.</p>
+<p>To deduce 6.10 from this special case, one considers the \(K\)-\(\lambda\)-homomorphism \(R_0\longrightarrow R\) which sends \(N'_0\) to \(N-d\) and \(X_{\alpha,j}\) to \(x_{\alpha,j}\) for every \(\alpha\) and every \(j\) (4.7). This homomorphism is compatible with the \(\lambda\)-filtrations, and sends \(N_0\) to \(N\), and \(X_0\) to \(X\), whence the result.</p>
+<div class="thm thm-plain proposition" id="V.6.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.11.</span></div>
+  <div class="thm-body"><p>We assume that \(K\) is of characteristic zero. Let \(n\geq0\) be an integer. Then the functor \(\operatorname{Ch}\) is an equivalence of categories from the category of graded \(K\)-algebras \(\Lambda\) such that \(\Lambda_0=K\), \(\Lambda_k=0\) for \(k&gt;n\), to the category of augmented \(K\)-\(\lambda\)-algebras \(\Lambda\) such that \(\operatorname{Fil}^{n+1}\Lambda=0\) ; a quasi-inverse functor is given by \(\Lambda\rightsquigarrow\operatorname{Gr}\Lambda\).</p></div>
+</div>
+<p>Let \(\Lambda\) be a graded \(K\)-algebra such that \(\Lambda_k=0\) for \(k&gt;n\), endowed with the filtration associated with its grading ; then \((\operatorname{Ch}\Lambda)_{n+1}=0\), hence \(\operatorname{Fil}^{n+1}\operatorname{Ch}\Lambda=0\) (6.6.5). Conversely, if \(\Lambda\) is an augmented \(K\)-algebra such that \(\operatorname{Fil}^{n+1}\Lambda=0\), then \(\operatorname{Gr}^0\Lambda=K\), \(\operatorname{Gr}^k\Lambda=0\) for \(k&gt;n\).</p>
+<p>We shall define isomorphisms of functors:</p>
+<div class="display-formula">\[\Lambda\longrightarrow\operatorname{Gr}(\operatorname{Ch}\Lambda),\qquad
+\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda).\]</div>
+<p>Since \(\Lambda\) has finite grading, the graded objects associated with the filtrations on \(\operatorname{Ch}\Lambda\) of \(\lambda\)-ring and by degree are identical (6.6.7). One then defines \(u:\Lambda\longrightarrow\operatorname{Gr}_{\deg}(\operatorname{Ch}\Lambda)\) by the identity on \(\Lambda_0\) and by:</p>
+<div class="display-formula">\[\forall i&gt;1,\ \forall a_i\in\Lambda_i,\quad
+u(a_i)=\operatorname{cl}_{\operatorname{Gr}^i}(0,1+(-1)^{i-1}(i-1)!a_i),\]</div>
+<p>and one extends by additivity. By relation (6.5.3), it is a homomorphism of graded rings, and it is easy to see that it is compatible with the operations of \(K\). The inverse morphism \(u^{-1}\) can be defined as follows: \(\forall i\geq1\), \(\forall\bar\varphi\in\operatorname{Gr}^i(\operatorname{Ch}\Lambda)\), the \(i\)-th coefficient \(a_i\) of \(\varphi\) does not depend on the way in which \(\bar\varphi\) has been lifted to \((\operatorname{Ch}\Lambda)_i\), and we set:</p>
+<div class="display-formula">\[u^{-1}(\bar\varphi)=\frac{(-1)^{i-1}}{(i-1)!}\,a_i.\]</div>
+<p>The homomorphism \(u\) is therefore an isomorphism.</p>
+<p>The isomorphism \(\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\) is defined by the completed Chern class \(\widetilde c\). To check that it indeed defines an isomorphism, it suffices to check that the homomorphism obtained by passing to the associated graded objects is one, the filtrations being discrete. We thus obtain:</p>
+<div class="display-formula">\[
+\operatorname{Gr}\Lambda\mathrel{\mathop{\longrightarrow}^{\operatorname{Gr}(\widetilde c)}}
+\operatorname{Gr}_\lambda(\operatorname{Ch}(\operatorname{Gr}\Lambda))\simeq
+\operatorname{Gr}_{\deg}(\operatorname{Ch}(\operatorname{Gr}\Lambda))
+\mathrel{\mathop{\longrightarrow}^{u^{-1}}}\operatorname{Gr}\Lambda.\]</div>
+<p>It suffices to show that the composite is the identity. Since the homomorphisms are homomorphisms of graded \(K\)-algebras, it suffices, by the definition of the \(\lambda\)-ring filtration of \(\Lambda\), to show that it is the identity for the \(\overline{\gamma^i(x)}\), with \(\varepsilon(x)=0\). We then obtain:</p>
+<div class="display-formula">\[\operatorname{Gr}(\widetilde c)(\overline{\gamma^i(x)})=\operatorname{cl}_{\operatorname{Gr}^i}(\gamma^i(\widetilde c(x))).\]</div>
+<p>Now \(\gamma^i(\widetilde c(x))=(0,1+(-1)^{i-1}(i-1)!c^i(x)+\cdots)\), by (6.6.4) ; hence</p>
+<div class="display-formula">\[\operatorname{cl}_{\operatorname{Gr}^i}(\gamma^i(\widetilde c(x)))=u(c^i(x)),\]</div>
+<p>which shows that \(u^{-1}\circ\operatorname{Gr}(\widetilde c)=\operatorname{Id}\).</p>
+<div class="thm thm-corollary corollaire" id="V.6.12">
+  <div class="thm-head"><span class="thm-name">Corollary</span> <span class="thm-num">6.12.</span></div>
+  <div class="thm-body"><p>If \(K\) is of characteristic zero, and \(\Lambda\) is a \(K\)-\(\lambda\)-algebra with discrete filtration, then the completed Chern class:</p>
+  <div class="display-formula">\[\widetilde c:\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\]</div>
+  <p>is an isomorphism.</p></div>
+</div>
+<p>The proof is contained in that of 6.11.</p>
+<div class="thm thm-definition definition" id="V.6.13">
+  <div class="thm-head"><span class="thm-name">Definition</span> <span class="thm-num">6.13.</span></div>
+  <div class="thm-body"><p>Let \(A\) be a graded \(K\)-algebra, and \(\Lambda\) an augmented \(K\)-\(\lambda\)-algebra ; we call a Chern theory of \(\Lambda\) with values in \(A\) any \(\lambda\)-homomorphism: \(\Lambda\longrightarrow\operatorname{Ch}(A)\), compatible with the augmentations.</p></div>
+</div>
+<p>One defines a functor on the category of graded \(K\)-algebras, with values in the category of sets, by associating to every graded \(K\)-algebra \(A\) the set of Chern theories of \(\Lambda\) with values in \(A\), denoted \(\operatorname{Hom}_\lambda(\Lambda,\operatorname{Ch}(A))\).</p>
+<div class="thm thm-plain proposition" id="V.6.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.14.</span></div>
+  <div class="thm-body"><p>The functor defined in 6.13 is representable. If \(K\) is of characteristic zero, and \(\Lambda\) has discrete filtration, it is represented by the graded object associated with \(\Lambda\).</p></div>
+</div>
+<p>Let us first prove the first point. We consider the graded \(K\)-algebra generated by generators \(c^i(x)\), with \(i\geq1\), \(x\in\operatorname{Fil}^1\Lambda\), \(c^i(x)\) being of degree \(i\), and we take its quotient by the following relations:</p>
+<div class="display-formula">\[
+\begin{aligned}
+&amp;\text{i)}\quad c^k(x+y)=\sum_{i+j=k}c^i(x)c^j(y),\quad\text{pour }k\geq1,\ x,y\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{ii)}\quad c^k(xy)=P''_k(c^i(x),c^j(y))\ \text{(cf. 6.1)},\quad\text{pour }k\geq1,\ x,y\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{iii)}\quad c^k(ax)=R_{k,a}(c^i(x))\ \text{(cf. 6.1)},\quad\text{pour }k\geq1,\ a\in K,\ x\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{iv)}\quad c^k(\gamma^j(x))=Q''_{j,k}(c^i(x))\ \text{(cf. 6.1)},\quad\text{pour }j,k\geq1,\ x\in\operatorname{Fil}^1\Lambda,
+\end{aligned}\]</div>
+<p>These relations being isobaric, the quotient is a graded \(K\)-algebra \(\Omega\). We define a morphism \(\Lambda\mathrel{\mathop{\longrightarrow}^{\widetilde c_0}}\operatorname{Ch}(\Omega)\) by:</p>
+<div class="display-formula">\[x\rightsquigarrow(\varepsilon(x),1+c^1(x-\varepsilon(x))+\cdots).\]</div>
+<p>The relations imposed show that it is a Chern theory of \(\Lambda\) with values in \(\Omega\). If moreover we have a Chern theory \(f\), with values in a graded \(K\)-algebra \(A\), we have in a unique way a homomorphism: \(\Omega\to A\), such that \(f\) factors through \(\operatorname{Ch}(\Omega)\); it is defined by sending, for every \(i\geq1\) and every \(x\in\operatorname{Fil}^1\Lambda\), the element \(c^i(x)\) to the \(i\)-th coefficient of \(f(x)\) (which is well defined since \(f\) is a \(\lambda\)-homomorphism).</p>
+<p>Suppose now that \(K\) has characteristic zero, and that \(\Lambda\) has discrete filtration; let \(n\) be such that \(\operatorname{Fil}^n\Lambda=0\). Then the graded algebra \(\Omega\) is zero in degrees \(\geq n\). To show this, we must show that for \(x_1,\ldots,x_p\in\operatorname{Fil}^1\Lambda\) and \(k_1+\cdots+k_p\geq n\), we have:</p>
+<div class="display-formula">\[c^{k_1}(x_1)\cdots c^{k_p}(x_p)=0.\]</div>
+<p>Now by hypothesis, we have:</p>
+<div class="display-formula">\[\gamma^{k_1}(x_1)\cdots\gamma^{k_p}(x_p)=0\ ;\]</div>
+<p>Applying the \(\lambda\)-homomorphism \(\widetilde c_0\), we obtain:</p>
+<div class="display-formula">\[\gamma^{k_1}(\widetilde c_0(x_1))\cdots\gamma^{k_p}(\widetilde c_0(x_p))=(0,1).\]</div>
+<p>Now by (6.6.4) and (6.5.3), this implies:</p>
+<div class="display-formula">\[(k_1+\cdots+k_p)!\,c^{k_1}(x_1)\cdots c^{k_p}(x_p)=0.\]</div>
+<p>Since \(K\) has characteristic zero, we have the desired result.</p>
+<p>The universal property of \(\Omega\) applied to the canonical homomorphism \(\widetilde c\) gives a commutative diagram:</p>
+<div class="display-formula">\[
+\xymatrix{
+\Lambda\ar[r]^{\widetilde c}\ar[d]_{\widetilde c_0}&amp;{\operatorname{Ch}(\operatorname{Gr}\Lambda)}\\
+{\operatorname{Ch}(\Omega)}\ar[ur]&amp;
+}\]</div>
+<p>By Proposition 6.11, the homomorphism: \(\Omega\longrightarrow\operatorname{Gr}\Lambda\) is an isomorphism if and only if the homomorphism: \(\operatorname{Ch}(\Omega)\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\) is one. Since it is visibly surjective, the latter is as well, and it therefore suffices to show that \(\operatorname{Ch}(\Omega)\to\operatorname{Ch}(\operatorname{Gr}\Lambda)\) is injective. By functoriality of \(\operatorname{Ch}\), we obtain the diagram:</p>
+<div class="display-formula">\[
+\xymatrix{
+\Lambda\ar[r]^{\widetilde c_0}\ar[d]_{\widetilde c}&amp;{\operatorname{Ch}(\Omega)}\ar[d]^{\widetilde c}\\
+{\operatorname{Ch}(\operatorname{Gr}\Lambda)}\ar[r]_{\operatorname{Ch}(\widetilde c_0)}&amp;{\operatorname{Ch}(\operatorname{Gr}_\lambda(\operatorname{Ch}(\Omega)))}
+}\ ;\]</div>
+<p>since \(\Omega\) has bounded degrees, the right-hand vertical arrow is an isomorphism (6.12), and using 6.11 we therefore obtain a morphism: \(\operatorname{Gr}\Lambda\longrightarrow\Omega\), the composite of the two being the identity by the universal property of \(\Omega\).</p>
+<nav class="pager"><span><a href="V-5.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="V-7.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#V-6">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

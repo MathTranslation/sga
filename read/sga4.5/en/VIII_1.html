@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>8 · Triangulated categories: definitions and examples — SGA 4½</title>
+<meta name="description" content="SGA 4½ — Étale Cohomology, 8, Triangulated categories: definitions and examples. Let \mathscr{A} be an additive category, T an additive automorphism of \mathscr{A}. Given two objects X and Y of \mathscr{A}, we shall set">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga4.5/en/VIII_1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga4.5/en/VIII_1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga4.5/fr/VIII_1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8 · Triangulated categories: definitions and examples — SGA 4½">
+<meta property="og:description" content="SGA 4½ — Étale Cohomology, 8, Triangulated categories: definitions and examples. Let \mathscr{A} be an additive category, T an additive automorphism of \mathscr{A}. Given two objects X and Y of \mathscr{A}, we shall set">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga4.5/en/VIII_1.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"8 · Triangulated categories: definitions and examples — SGA 4½","url":"https://grothendiecksga.com/read/sga4.5/en/VIII_1.html","inLanguage":"en","isPartOf":{"@type":"Book","name":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/read/sga4.5/en/","author":"A. Grothendieck et al."},"translationOfWork":{"@id":"https://grothendiecksga.com/read/sga4.5/fr/VIII_1.html"}}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="/read/">Text edition</a> › <a href="./">SGA 4½</a> › 8</nav>
+<main>
+<h2 id="VIII:1">1 Triangulated categories: definitions and examples</h2>
+<h3 id="VIII:1-1">1.1 Definition of triangulated categories</h3>
+<h3 id="VIII:1-1-0">1.1.0 </h3>
+<p>Let \(\mathscr{A}\) be an additive category, \(T\) an additive automorphism of \(\mathscr{A}\).
+Given two objects \(X\) and \(Y\) of \(\mathscr{A}\), we shall set</p>
+<div class="displaymath" id="disp-VIII:1-1">
+\[
+\hom^i(X,Y) = \hom_\mathscr{A}(X,T^i(Y)) \qquad i\in \mathbb{Z}
+\]
+</div>
+<p>Let \(X\), \(Y\), \(Z\) be three objects of \(\mathscr{A}\), \(\alpha\in \hom^i(X,Y)\),
+\(\beta\in \hom^j(X,Y)\). We shall define the composite \(\beta\circ\alpha\)
+belonging to \(\hom^{i+j}(X,Z)\) by:</p>
+<div class="displaymath" id="disp-VIII:1-2">
+\[
+\beta\circ \alpha = \beta\circ T^i(\alpha) \text{.}
+\]
+</div>
+<p>One checks that one thereby obtains a new category whose groups of
+morphisms between objects are graded. This new category will be
+called, by abuse of language: the category \(\mathscr{A}\), graded by the translation
+functor \(T\).</p>
+<p>Let \(\mathscr{A}\) be a category graded by a translation functor \(T\).
+Whenever one names or denotes a morphism without specifying the degree, it
+will always be a morphism of degree zero.</p>
+<p>Let \(\mathscr{A}\) and \(\mathscr{A}'\) be two additive categories graded by the functors
+\(T\) and \(T'\), \(F\) an additive functor from \(\mathscr{A}\) to \(\mathscr{A}'\). One says that \(F\)
+<em>is graded</em> if one is given an isomorphism of
+functors<a class="footnote-ref" id="fn-VIII:1-1ref" href="#fn-VIII:1-1"><sup>1</sup></a></p>
+<div class="displaymath" id="disp-VIII:1-3">
+\[
+F\circ T = T'\circ F
+\]
+</div>
+<p>The definition of the morphisms of graded functors is given in
+<a class="ref" href="#VIII:4-1-1">4.1.1</a>.</p>
+<p>\(\mathscr{A}\) being an additive category graded by the functor \(T\), one
+calls a triangle a set of three objects \(X\), \(Y\), \(Z\) and of three
+morphisms \(u:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\), \(v:Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z\), \(w:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T(X)\) (\(\deg w=1\)). To designate
+the triangles one will use the notation \((X,Y,Z,u,v,w)\) or else the diagram:</p>
+<div class="displaymath" id="disp-VIII:1-4">
+\[
+\xymatrix{
+  &amp; Z \ar[dl]_-w \\
+  X \ar[rr]^-u 
+    &amp; &amp; Y \ar[lu]_-v 
+}\qquad \deg(w)=1
+\]
+</div>
+<p>Let \((X,Y,Z,u,v,w)\), \((X',Y',Z',u',v',w')\) be two triangles of \(\mathscr{A}\); a
+morphism from the first triangle to the second is a set of three
+morphisms \(f:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X'\), \(g:Y\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y'\), \(h:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z'\), such that the following
+diagram is commutative:</p>
+<div class="displaymath" id="disp-VIII:1-5">
+\[
+\xymatrix{
+  X \ar[r]^-u \ar[d]^-f 
+    &amp; Y \ar[r]^-v \ar[d]^-g 
+    &amp; Z \ar[r]^-w \ar[d]^-h 
+    &amp; T(X) \ar[d]^-{T(f)} \\
+  X' \ar[r]^-{u'} 
+    &amp; Y' \ar[r]^-{v'} 
+    &amp; Z' \ar[r]^-{w'} 
+    &amp; T(X') 
+}
+\]
+</div>
+<h3 id="VIII:1-1-1">1.1.1 </h3>
+<p>One calls a <em>triangulated category</em> an additive category graded
+by a translation functor, equipped with a family of triangles that one calls
+the family of distinguished triangles. This family must moreover satisfy the
+axioms:</p>
+<h3 id="sub-VIII:1-6">TR1</h3>
+<p>VIII:TR1</p>
+<p>Every triangle isomorphic to a distinguished triangle is distinguished. Every
+morphism \(u:X\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y\) is contained in a distinguished triangle
+\((X,Y,Z,u,v,w)\). The triangle \((X,X,0,\operatorname{id}_{X'},0,0)\) is
+distinguished.</p>
+<h3 id="sub-VIII:1-7">TR2</h3>
+<p>VIII:TR2</p>
+<p>For \((X,Y,Z,u,v,w)\) to be distinguished, it is necessary and sufficient that
+\((Y,Z,T(X),v,w,-T(u))\) be distinguished.</p>
+<h3 id="sub-VIII:1-8">TR3</h3>
+<p>VIII:TR3</p>
+<p>\((X,Y,Z,u,v,w)\), \((X',Y',Z',u',v',w')\) being distinguished, for every
+morphism \((f,g):u\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} u'\), there exists a morphism \(h:Z\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z'\) such that \((f,g,h)\)
+is a morphism of triangles.</p>
+<h3 id="sub-VIII:1-9">TR4</h3>
+<p>VIII:TR4</p>
+<div class="displaymath" id="disp-VIII:1-10">
+\[
+\xymatrix{
+  &amp; Z' \ar[dl]|{\deg=1} \\
+  X \ar[rr]^-u 
+    &amp; &amp; Y \ar[ul]_-i 
+}\quad
+\xymatrix{
+  &amp; X' \ar[dl]|{\deg(j)=1} \\
+  Y \ar[rr]^-v 
+    &amp; &amp; Z \ar[ul] 
+}\quad
+\xymatrix{
+  &amp; Y' \ar[dl]|{\deg=1} \\
+  X \ar[rr]^-w 
+    &amp; &amp; Z \ar[ul] 
+}
+\]
+</div>
+<p>being three distinguished triangles such that \(w=v\circ u\), there exist two
+morphisms \(f:Z'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y'\), \(g:Y' \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X'\) such that</p>
+<ol class="enumerate">
+<li><p>\((\operatorname{id}_X, v, f)\) is a morphism of triangles</p></li>
+<li><p>\((u,\operatorname{id}_Z,g)\) is a morphism of triangles</p></li>
+<li><p>\((Z',Y',X',f,g,T(i) j)\) is a distinguished triangle</p></li>
+</ol>
+<p>\(\mathscr{C}\) and \(\mathscr{C}'\) being two triangulated categories, one calls an
+<em>exact functor</em> from \(\mathscr{C}\) to \(\mathscr{C}'\) any additive, graded functor
+carrying distinguished triangles to distinguished triangles. The
+morphisms of exact functors are the morphisms of graded functors.</p>
+<p>From the axioms VIII:TR1TR1,
+VIII:TR2TR2, VIII:TR3TR3 one immediately deduces the following property:</p>
+<div class="thm thm-plain proposition" id="VIII:1-1-2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.1.2</span></div>
+  <div class="thm-body"><p><span class="label-anchor" id="VIII:1-1-2"></span>
+Let \((X,Y,Z,u,v,w)\) be a distinguished triangle and \(M\) an object of a
+triangulated category. One then has the exact sequences:</p>
+<div class="displaymath" id="disp-VIII:1-11">
+\[
+\xymatrix{
+  \cdots \ar[r] 
+    &amp; \hom^i(M,X) \ar[r]^-{\hom(M,u)} 
+    &amp; \hom^i(M,Y) \ar[r]^-{\hom(M,v)} 
+    &amp; \hom^i(M,Z) \ar[r]^-{\hom(M,w)} 
+    &amp; \hom^{i+1}(M,X) \ar[r] 
+    &amp; \cdots
+}
+\]
+</div>
+<div class="displaymath" id="disp-VIII:1-12">
+\[
+\xymatrix{
+  \cdots \ar[r] 
+    &amp; \hom^i(Z,M) \ar[r]^-{\hom(v,M)} 
+    &amp; \hom^i(Y,M) \ar[r]^-{\hom(u,M)} 
+    &amp; \hom^i(X,M) \ar[r]^-{\hom(w,M)} 
+    &amp; \hom^{i+1}(Z,M) \ar[r] 
+    &amp; \cdots
+}
+\]
+</div></div>
+</div>
+<p>From this proposition one then deduces statements of the type:</p>
+<ul class="itemize">
+<li><p>\((f,g,h)\) being a morphism of distinguished triangles and \(f,g\)
+    isomorphisms.</p></li>
+<li><p>The distinguished triangles built on a morphism
+    (VIII:TR1TR1) are all isomorphic (<em>but the
+    isomorphisms are not, in general, uniquely determined</em>).</p></li>
+<li><p>When, in a distinguished triangle, one of the morphisms admits a kernel
+    or a cokernel, the latter splits, i.e. it is of the form:</p>
+<div class="displaymath" id="disp-VIII:1-13">
+\[
+\xymatrix{
+      &amp; Z+T(X) \ar[dl] \\
+      X+Y \ar[rr] 
+        &amp; &amp; Y+Z \ar[ul]
+    }
+\]
+</div></li>
+<li><p>The sum of two distinguished triangles is distinguished. (One uses
+    the axiom VIII:TR4TR4.)</p></li>
+</ul>
+<h3 id="VIII:1-2">1.2 Examples</h3>
+<h3 id="VIII:1-2-1">1.2.1 </h3>
+<p>We shall first fix some notation. Let \(\mathscr{A}\) be an additive category;
+\(\mathsf{C}(\mathscr{A})\) will denote the following category:</p>
+<ul class="itemize">
+<li><p>The objects of \(\mathsf{C}(\mathscr{A})\) will be the complexes of \(\mathscr{A}\), without
+    restriction on the degree, with differential of degree \(+1\).</p></li>
+<li><p>The morphisms of \(\mathsf{C}(\mathscr{A})\) will be the morphisms of complexes (which
+    commute with the differential) preserving the degree.</p></li>
+</ul>
+<p>Let \(T\) be the following functor: for every object \(X^\bullet\) of \(\mathsf{C}(\mathscr{A})\)</p>
+<div class="displaymath" id="disp-VIII:1-14">
+\begin{align*}
+T(X^\bullet)_i &amp;= (X^\bullet)_{i+1} \\
+  d_i(T(X^\bullet)) &amp;= -d_{i+1}(X^\bullet)  \text{.}
+\end{align*}
+</div>
+<p>On morphisms the functor \(T\) acts in the following way: for every
+morphism \(f:X^\bullet \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y^\bullet\), the morphism
+\(T(f):T(X^\bullet) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T(Y^\bullet)\) is defined by</p>
+<div class="displaymath" id="disp-VIII:1-15">
+\[
+T(f)_i = f_{i+1} \text{.}
+\]
+</div>
+<p>One checks immediately that \(T\) is an additive automorphism of
+\(\mathsf{C}(\mathscr{A})\). The morphisms of degree \(n\), defined by means of this
+translation functor, are then the morphisms that raise the degree by \(n\) and
+that commute or anticommute with the differential according to the parity of
+\(n\). One thus recovers the generally adopted definition.</p>
+<p>\(\mathscr{C}\) will denote the following family of triangles: a triangle
+\((X^\bullet,Y^\bullet,Z^\bullet,u,v,w)\) is an element of the family
+if<a class="footnote-ref" id="fn-VIII:1-2ref" href="#fn-VIII:1-2"><sup>2</sup></a></p>
+<ul class="itemize">
+<li><p>\(Z^\bullet\) is the simple complex associated with the double complex</p>
+<div class="displaymath" id="disp-VIII:1-16">
+\[
+\xymatrix{
+      \cdots \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; X^\bullet \ar[r]^-u 
+        &amp; Y^\bullet \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; \cdots 
+    }
+\]
+</div>
+<p>where the objects of \(Y^\bullet\) are the objects of first degree zero,
+    and the objects of \(X^\bullet\) the objects of first degree \(-1\).</p></li>
+<li><p>\(v\) is the image, under the functor: double complex \(\mapsto\) simple
+    complex, of the morphism of double complexes:</p>
+<div class="displaymath" id="disp-VIII:1-17">
+\[
+\xymatrix{
+      \cdots \ar[r] 
+        &amp; 0 \ar[r] \ar[d] 
+        &amp; 0^\bullet \ar[r] \ar[d] 
+        &amp; Y^\bullet \ar[r] \ar[d] 
+        &amp; 0 \ar[r] \ar[d] 
+        &amp; \cdots \\
+      \cdots \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; X^\bullet \ar[r] 
+        &amp; Y^\bullet \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; \cdots 
+    }
+\]
+</div></li>
+<li><p>\(w\) is the opposite of the image, under the same functor, of the morphism of
+    double complexes:</p>
+<div class="displaymath" id="disp-VIII:1-18">
+\[
+\xymatrix{
+      \cdots \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; X^\bullet \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; 0 \ar[r] 
+        &amp; \cdots \\
+      \cdots  \ar[r] 
+        &amp; 0 \ar[r] \ar[u] 
+        &amp; X^\bullet \ar[r] \ar[u] 
+        &amp; Y^\bullet \ar[r] \ar[u] 
+        &amp; 0 \ar[r] \ar[u] 
+        &amp; \cdots 
+    }
+\]
+</div></li>
+</ul>
+<h3 id="VIII:1-2-2">1.2.2 </h3>
+<p>The set of morphisms homotopic to zero is a two-sided ideal (if
+\(f\) and \(g\) are composable and if \(f\) or \(g\) is homotopic to zero, the composite
+is homotopic to zero. If \(f\) and \(g\) are homotopic to zero, the morphism
+\(f\oplus g\) is homotopic to zero). For every pair of objects \(X^\bullet\),
+\(Y^\bullet\) one denotes by \(\operatorname{Htp}(X^\bullet,Y^\bullet)\) the
+subgroup of \(\hom_{\mathsf{C}(\mathscr{A})}(X^\bullet,Y^\bullet)\) consisting of the morphisms homotopic
+to zero. \(\mathsf{K}(\mathscr{A})\) will then be the category whose objects are the
+objects of \(\mathsf{C}(\mathscr{A})\) and whose morphisms with source \(X^\bullet\) and target
+\(Y^\bullet\) are the group:</p>
+<div class="displaymath" id="disp-VIII:1-19">
+\[
+\hom_{\mathsf{C}(\mathscr{A})}(X^\bullet,Y^\bullet) / \operatorname{Htp}(X^\bullet,Y^\bullet) \text{.}
+\]
+</div>
+<p>The composition law on the morphisms of \(\mathsf{K}(\mathscr{A})\) is defined from
+the composition law on the morphisms of \(\mathsf{C}(\mathscr{A})\) by passing to the
+quotient. \(\mathsf{K}(\mathscr{A})\) is an additive category. The translation functor
+\(T\) on \(\mathsf{C}(\mathscr{A})\) passes to the quotient (the translate of a morphism homotopic
+to zero is homotopic to zero). The functor obtained is an additive
+automorphism of \(\mathsf{K}(\mathscr{A})\), which we shall again denote by \(T\). By abuse of notation
+\(\mathsf{K}(\mathscr{A})\) will henceforth denote the category \(\mathsf{K}(\mathscr{A})\) graded by the
+functor \(T\).</p>
+<p>One will call a distinguished triangle in \(\mathsf{K}(\mathscr{A})\) any triangle
+<em>isomorphic</em> to a triangle coming from \(\mathscr{C}\). The family of distinguished
+triangles satisfies the axioms VIII:TR1TR1,
+VIII:TR2TR2, VIII:TR3TR3 and
+VIII:TR4TR4. By abuse of notation \(\mathsf{K}(\mathscr{A})\) will denote the
+category \(\mathsf{K}(\mathscr{A})\) triangulated by the family of triangles defined
+above.</p>
+<h3 id="VIII:1-2-3">1.2.3 </h3>
+<p>One moreover defines a whole arsenal of subcategories:</p>
+<ul class="itemize">
+<li><p>A complex is said to be bounded below if all its objects of
+    negative degree, save at most a finite number, are zero. One defines
+    similarly the complexes bounded above, the bounded complexes. One
+    will denote by \(\mathsf{K}^+(\mathscr{A})\), \(\mathsf{K}^-(\mathscr{A})\), \(\mathsf{K}^b(\mathscr{A})\) the
+    full subcategories of \(\mathsf{K}(\mathscr{A})\) generated by these families
+    of objects. These subcategories are “<em>triangulated
+    subcategories</em>” of \(\mathsf{K}(\mathscr{A})\): every distinguished triangle two of whose
+    objects are objects of the subcategory is isomorphic to a
+    triangle all three of whose objects are objects of the subcategory.</p></li>
+<li><p>Suppose that \(\mathscr{A}\) is an abelian category. A complex is
+    said to be cohomologically bounded below if all its cohomology objects
+    of negative degree are zero except for a finite number of
+    them. One defines analogously the cohomologically
+    bounded above complexes, the cohomologically bounded complexes, the
+    acyclic complexes. \(\mathsf{K}^{\infty,+}(\mathscr{A})\), \(\mathsf{K}^{\infty,-}(\mathscr{A})\),
+    \(\mathsf{K}^{\infty,b}(\mathscr{A})\), \(\mathsf{K}^{\infty,\varnothing}(\mathscr{A})\) will denote the
+    full subcategories generated by these families of objects. These are
+    triangulated subcategories.</p>
+<p>One will also have triangulated subcategories \(\mathsf{K}^{+,b}(\mathscr{A})\),
+    \(\mathsf{K}^{+,\varnothing}(\mathscr{A})\), …etc …(the first sign in the
+    exponent gives information about the objects of the complexes, the
+    second sign about the cohomology objects).</p></li>
+<li><p>\(\mathscr{A}\) being no longer necessarily abelian, let \(O\) be
+    a set of objects of \(\mathscr{A}\) stable under isomorphism and under direct sum.
+    \(O(\mathscr{A})\) will denote the full subcategory of \(\mathsf{C}(\mathscr{A})\) generated
+    by the complexes whose objects in every degree are objects of \(O\).
+    One will denote by \(\underline O(\mathscr{A})\) the corresponding triangulated
+    subcategory in \(\mathsf{K}(\mathscr{A})\). When \(\mathscr{A}\) is abelian, one may
+    take for the set \(O\) the set \(I\) of injectives or the set \(P\)
+    of projectives.</p></li>
+</ul>
+<h3 id="VIII:1-2-4">1.2.4 </h3>
+<p>\(\mathsf{K}(\mathscr{A})\) is uniquely determined by the data of \(\mathsf{C}(\mathscr{A})\) and of the
+family \(\mathscr{C}\). More precisely: every additive graded functor from
+\(\mathsf{C}(\mathscr{A})\) to a triangulated category that carries every triangle of
+\(\mathscr{C}\) to a distinguished triangle factors uniquely through
+\(\mathsf{K}(\mathscr{A})\), and the functor obtained is exact.</p>
+<p>For every complex \(X^\bullet\) of \(\mathsf{C}(\mathscr{A})\), \(\overline{X}^\bullet\) will denote the
+complex obtained from \(X^\bullet\) by setting the differential equal to zero. A
+three-term sequence:</p>
+<div class="displaymath" id="disp-VIII:1-20">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; X^\bullet \ar[r] 
+    &amp; Y^\bullet \ar[r] 
+    &amp; Z^\bullet \ar[r] 
+    &amp; 0 
+}
+\]
+</div>
+<p>will be called a semi-split sequence if the sequence</p>
+<div class="displaymath" id="disp-VIII:1-21">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \overline{X}^\bullet \ar[r] 
+    &amp; \overline{Y}^\bullet \ar[r] 
+    &amp; \overline{Z}^\bullet \ar[r] 
+    &amp; 0 
+}
+\]
+</div>
+<p>is split; i.e. if it is isomorphic to the sequence:</p>
+<div class="displaymath" id="disp-VIII:1-22">
+\[
+\xymatrix{
+  0 \ar[r] 
+    &amp; \overline{X}^\bullet \ar[r] 
+    &amp; \overline{X}^\bullet + \overline{Z}^\bullet \ar[r] 
+    &amp; \overline{Z}^\bullet \ar[r] 
+    &amp; 0 .
+}
+\]
+</div>
+<p>Let \(0 \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} X^\bullet \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Y^\bullet \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} Z^\bullet \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} 0\) be a semi-split
+sequence. Let us choose a splitting, i.e. for every \(n\) an isomorphism</p>
+<div class="displaymath" id="disp-VIII:1-23">
+\[
+(Y^\bullet)^n \simeq (X^\bullet)^n + (Z^\bullet)^n \text{.}
+\]
+</div>
+<p>The matrix of the differential of \(Y^\bullet\), in the direct-sum
+decomposition above, is of the form:</p>
+<div class="displaymath" id="disp-VIII:1-24">
+\[
+\begin{pmatrix}
+    d_{X^\bullet} &amp; \varphi_n \\
+    0 &amp; d_{Y^\bullet} 
+  \end{pmatrix}
+\]
+</div>
+<p>where \(\varphi_n\) is a morphism from \((Z^\bullet)^n\) to
+\((X^\bullet)^{n+1}\). The \(\varphi_n\) determine a morphism of complexes</p>
+<div class="displaymath" id="disp-VIII:1-25">
+\[
+\varphi:Z^\bullet \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} T(X^\bullet) \text{.}
+\]
+</div>
+<p>When one changes the splitting, the class modulo homotopy of \(\varphi\) does not
+change. Moreover, denoting by \(\underline u\), \(\underline v\),
+\(\underline{\varphi}\) the images in \(\mathsf{K}(\mathscr{A})\) of the morphisms \(u\), \(v\),
+\(\varphi\), the triangle
+\((X^\bullet,Y^\bullet,Z^\bullet,\underline u,\underline v,\underline{\varphi})\)
+is distinguished. Let us denote by \(\mathsf{SSS}(\mathscr{A})\) the category of
+semi-split sequences of \(\mathsf{C}(\mathscr{A})\), and by \(\mathsf{TrK}(\mathscr{A})\) the
+category of distinguished triangles of \(\mathsf{K}(\mathscr{A})\). The foregoing
+allows one to define a functor:</p>
+<div class="displaymath" id="disp-VIII:1-26">
+\[
+\rho:\mathsf{SSS}(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{TrK}(\mathscr{A}) \text{.}
+\]
+</div>
+<p>This functor is essentially surjective.</p>
+<h3 id="VIII:1-3">1.3 Examples of cohomological functors and of exact functors</h3>
+<div class="thm thm-remark definition" id="thm-VIII:1-27">
+  <div class="thm-head"><span class="thm-name">Definition</span></div>
+  <div class="thm-body"><p>Let \(\mathscr{A}\) be a triangulated category, \(\mathscr{B}\) an abelian category.
+An additive functor \(F:\mathscr{A}\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{B}\) is called a <em>cohomological functor</em> if
+for every distinguished triangle \((X,Y,Z,u,v,w)\) the sequence</p>
+<div class="displaymath" id="disp-VIII:1-28">
+\[
+\xymatrix{
+  F(X) \ar[r]^-{F(u)} 
+    &amp; F(Y) \ar[r]^-{F(v)} 
+    &amp; F(Z) 
+}
+\]
+</div>
+<p>is exact.</p></div>
+</div>
+<p>The functor \(F\circ T^i\) will often be denoted \(F^i\). By virtue of the axiom
+VIII:TR2TR2 of triangulated categories, one has the unbounded exact
+sequence:</p>
+<div class="displaymath" id="disp-VIII:1-29">
+\[
+\xymatrix{
+  \cdots \ar[r] 
+    &amp; F^i(X) \ar[r] 
+    &amp; F^i(Y) \ar[r] 
+    &amp; F^i(Z) \ar[r] 
+    &amp; F^{i+-}(X) \ar[r] 
+    &amp; \cdots 
+}
+\]
+</div>
+<h3 id="VIII:1-3-2">1.3.2 Examples</h3>
+<ol class="enumerate">
+<li><p>Let \(\mathscr{A}\) be a triangulated category. For every object \(X\) of \(\mathscr{A}\)
+    the functor \(\hom_\mathscr{A}(X,-)\) is a cohomological functor. The functor
+    \(\hom_\mathscr{A}(-,X)\) is a cohomological functor \(\mathscr{A}^\circ\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathsf{Ab}\).</p></li>
+<li><p>Let \(\mathscr{A}\) be an abelian category, \(\mathsf{C}(\mathscr{A})\) the category of
+    complexes of \(\mathscr{A}\). One denotes by \(\underline{\operatorname{H}}^0:\mathsf{C}(\mathscr{A})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow}\mathscr{A}\) the
+    following functor: Let \(X^\bullet\) be an object of \(\mathsf{C}(\mathscr{A})\). One sets</p>
+<div class="displaymath" id="disp-VIII:1-30">
+\[
+\underline{\operatorname{H}}^0(X^\bullet) = \ker d^0 / \operatorname{im}{d^{-1}} \text{.}
+\]
+</div>
+<p>\(\underline{\operatorname{H}}^0\) annihilates the morphisms homotopic to zero, hence factors
+    uniquely through \(\mathsf{K}(\mathscr{A})\). One will again denote by
+    \(\underline{\operatorname{H}}^0:\mathsf{K}(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}\) the functor obtained.</p></li>
+</ol>
+<h3 id="VIII:1-3-3">1.3.3 Example of an exact bifunctor</h3>
+<p>Let \(\mathscr{A}\), \(\mathscr{A}'\), \(\mathscr{A}''\) be three additive categories,</p>
+<div class="displaymath" id="disp-VIII:1-31">
+\[
+P:\mathscr{A}\times \mathscr{A}'\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathscr{A}''
+\]
+</div>
+<p>a bilinear functor (i.e. additive with respect to each of the arguments
+separately). One then deduces from it the bilinear functor:</p>
+<div class="displaymath" id="disp-VIII:1-32">
+\[
+P^\ast:\mathsf{C}(\mathscr{A})\times \mathsf{C}(\mathscr{A}') \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{C}(\mathscr{A}'')
+\]
+</div>
+<p>in the following way:</p>
+<p>Let \(X^\bullet\) be an object of \(\mathsf{C}(\mathscr{A})\) and \(Y^\bullet\) an object of
+\(\mathsf{C}(\mathscr{A}')\). \(P(X^\bullet,Y^\bullet)\) is a double complex of \(\mathscr{A}''\). One
+then sets: \(P^\ast(X^\bullet,Y^\bullet) = \) simple complex associated with
+\(P(X^\bullet,Y^\bullet)\).</p>
+<p>Let \(f\) be a morphism of \(\mathsf{C}(\mathscr{A})\) (resp. \(\mathsf{C}(\mathscr{A}')\)) homotopic to zero
+and \(Z^\bullet\) an object of \(\mathsf{C}(\mathscr{A}')\) (resp. \(\mathsf{C}(\mathscr{A})\)). The morphism
+\(P^\ast(f,Z^\bullet)\) (resp. \(P^\bullet(Z^\bullet,f)\)) is then homotopic to
+zero. One deduces from this that \(P^\ast\) defines in a unique way a
+functor:</p>
+<div class="displaymath" id="disp-VIII:1-33">
+\[
+P^\bullet:\mathsf{K}(\mathscr{A}) \times \mathsf{K}(\mathscr{A}') \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{K}(\mathscr{A}'') \text{.}
+\]
+</div>
+<p>\(P^\bullet\) is an exact bifunctor.</p>
+<p>In particular, let \(\mathscr{A}\) be an additive category. One may take for \(P\) the
+functor:</p>
+<div class="displaymath" id="disp-VIII:1-34">
+\begin{align*}
+\mathscr{A}^\circ\times \mathscr{A} &amp;\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{Ab} \\
+  (X,Y) &amp;\mapsto \hom(X,Y)
+\end{align*}
+</div>
+<p>One then obtains by the preceding construction a functor</p>
+<div class="displaymath" id="disp-VIII:1-35">
+\[
+\hom^\bullet:\mathsf{K}(\mathscr{A})^\circ \times \mathsf{K}(\mathscr{A}) \mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{K}(\mathsf{Ab})
+\]
+</div>
+<p>which, composed with the functor \(\underline{\operatorname{H}}^0:\mathsf{K}(\mathsf{Ab})\mathchoice{\longrightarrow}{\rightarrow}{\rightarrow}{\rightarrow} \mathsf{Ab}\),
+evidently gives back the functor \(\hom_{\mathsf{K}(\mathscr{A})}\).</p>
+<section id="footnotes"><ol><li id="fn-VIII:1-1">Text modified in 1976: the original text required an
+equality \(F\circ T=T'\circ F\). The case of functors of several variables
+is discussed in <span class="cite">[<a class="cite-src" id="sga4-cite-53" href="#sga4">2</a>]</span>. It poses a problem of signs. <a class="backref" href="#fn-VIII:1-1ref">↩</a></li><li id="fn-VIII:1-2">Text modified in 1976, to ensure the validity of
+<a class="ref" href="#VIII:1-2-4">1.2.4</a>. <a class="backref" href="#fn-VIII:1-2ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="VIII.html" rel="prev">← Previous</a></span><span><a href="./">Table of contents</a></span><span><a href="VIII_2.html" rel="next">Next →</a></span></nav>
+<p class="viewer-link"><a href="/sga4.5.html#VIII:1">Read in the bilingual viewer (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga4.5.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

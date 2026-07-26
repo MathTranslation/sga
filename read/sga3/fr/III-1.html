@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé III · 1. Extensions et cohomologie — SGA 3</title>
+<meta name="description" content="SGA 3 — Schémas en groupes, Exposé III, 1. Extensions et cohomologie. Soit \mathscr{C} une catégorie. Soient S un objet de \mathscr{C}, G un S-groupe (représentable) et F un S-foncteur en groupes commutatifs sur lequel G opère. On a défini en I,…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga3/fr/III-1.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga3/fr/III-1.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga3/en/III-1.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga3/fr/III-1.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé III · 1. Extensions et cohomologie — SGA 3">
+<meta property="og:description" content="SGA 3 — Schémas en groupes, Exposé III, 1. Extensions et cohomologie. Soit \mathscr{C} une catégorie. Soient S un objet de \mathscr{C}, G un S-groupe (représentable) et F un S-foncteur en groupes commutatifs sur lequel G opère. On a défini en I,…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga3/fr/III-1.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé III · 1. Extensions et cohomologie — SGA 3","url":"https://grothendiecksga.com/read/sga3/fr/III-1.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 3 — Schémas en groupes","url":"https://grothendiecksga.com/read/sga3/fr/","author":"A. Grothendieck et al."},"author":"M. Demazure"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 3</a> › Exposé III</nav>
+<main>
+<h2 id="III.1">1. Extensions et cohomologie</h2>
+<h3 id="III.1.1">1.1.</h3>
+<p>Soit \(\mathscr{C}\) une catégorie. Soient S un objet de \(\mathscr{C}\), G un S-groupe (représentable) et F un S-foncteur en groupes commutatifs sur lequel G opère. On a défini en <a class="ref" href="#I.5.1">I, 5.1</a> les groupes de cohomologie \(\mathrm{H}^n(G,F)\). On rappelle que ce sont les groupes d'homologie d'un complexe noté \(\mathrm{C}^*(G,F)\) où
+\[
+\mathrm{C}^n(G,F) = \mathrm{Hom}_S((G/S)^n, F).
+\]
+Comme G est représentable, on a aussi
+\[
+\mathrm{C}^n(G,F) = F((G/S)^n)\, ;
+\]
+de ceci, et de la définition de l'opérateur bord, on voit que le complexe \(\mathrm{C}^*(G,F)\) ne dépend que de la restriction de F à la sous-catégorie pleine de \(\mathscr{C}/S\) dont les objets sont les puissances cartésiennes de G sur S. En conséquence, on a le</p>
+<div class="thm thm-plain lemme" id="III.1.1.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.1.1</span></div>
+  <div class="thm-body"><p>Soient \(\mathscr{C}\) une catégorie, S un objet de \(\mathscr{C}\), G un S-groupe représentable. Notons \(\mathscr{C}(G)\) la sous-catégorie pleine de \(\mathscr{C}/S\) dont les objets sont les puissances cartésiennes de G sur S. Soient F et \(F'\) deux S-foncteurs en groupes commutatifs sur lesquels G opère. Si F et \(F'\) ont même restriction à \(\mathscr{C}(G)\), on a un isomorphisme canonique
+  \[
+  \mathrm{H}^*(G,F) \xrightarrow{\ \sim\ } \mathrm{H}^*(G,F').
+  \]</p></div>
+</div>
+<p>Enonçons un autre résultat de comparaison. Soit maintenant \(T \to S\) un morphisme de \(\mathscr{C}\). Si F est un T-foncteur en groupes commutatifs, alors
+\[
+F_1 = \prod_{T/S} F \qquad (\text{Exp. II, 1})
+\]
+est un S-foncteur en groupes commutatifs et on a un morphisme de S-foncteurs en groupes
+\[
+u : \prod_{T/S} \underline{\mathrm{Aut}}_{T\text{-gr.}}(F) \longrightarrow \underline{\mathrm{Aut}}_{S\text{-gr.}}(F_1).
+\]
+Soit maintenant G un S-foncteur en groupes et soit \(G_T \longrightarrow \underline{\mathrm{Aut}}_{T\text{-gr.}}(F)\) une opération de \(G_T\) sur F. Par définition du foncteur \(\prod\), on en déduit un morphisme
+\[
+G \longrightarrow \prod_{T/S} \underline{\mathrm{Aut}}_{T\text{-gr.}}(F),
+\]
+d'où, par composition avec \(u\), une opération de G sur \(F_1\).</p>
+<div class="thm thm-plain lemme" id="III.1.1.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.1.2</span></div>
+  <div class="thm-body"><p>Sous les conditions précédentes, on a un isomorphisme canonique
+  \[
+  \mathrm{H}^*\Bigl(G, \prod_{T/S} F\Bigr) \simeq \mathrm{H}^*(G_T, F).
+  \]</p>
+  <p>En effet, d'après la définition de la cohomologie, les complexes standard sont canoniquement isomorphes.</p></div>
+</div>
+<h3 id="III.1.2">1.2.</h3>
+<p>Suivant les principes généraux, on pose la définition suivante :</p>
+<div class="thm thm-remark definition" id="III.1.2.1">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.2.1</span></div>
+  <div class="thm-body">
+  <p>Soit \(1 \to M \xrightarrow{\ u\ } E \xrightarrow{\ v\ } G\) une suite de morphismes de \(\widehat{\mathscr{C}}\)-groupes. On dit qu'elle est <em>exacte</em> si les conditions équivalentes sont vérifiées :</p>
+  <p>(i) pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\), la suite de groupes ordinaires
+  \[
+  1 \longrightarrow M(S) \xrightarrow{\ u(S)\ } E(S) \xrightarrow{\ v(S)\ } G(S)
+  \]
+  est exacte ;</p>
+  <p>(ii) pour tout objet H de \(\widehat{\mathscr{C}}\), la suite de groupes ordinaires
+  \[
+  1 \longrightarrow \mathrm{Hom}(H,M) \longrightarrow \mathrm{Hom}(H,E) \longrightarrow \mathrm{Hom}(H,G)
+  \]
+  est exacte.</p>
+  </div>
+</div>
+<p>Faisant en particulier \(H = G\) dans (ii), on voit que l'ensemble des sections de \(v\) (ne respectant pas a priori les structures de groupes) est vide ou principal homogène sous \(\mathrm{Hom}(H,M)\). Supposons-le non vide ; soit donc \(s : G \longrightarrow E\) une section de \(v\). Alors pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tout \(x \in G(S)\), l'élément \(s(x)\) de \(E(S)\) définit un automorphisme intérieur de \(E_S\) qui normalise \(M_S\) (plus correctement l'image de \(M_S\) par \(u_S\)), donc un automorphisme de \(M_S\) ; si M est commutatif, on voit « ensemblistement » que cet automorphisme ne dépend pas de la section choisie, mais seulement de \(x\), et qu'il en dépend multiplicativement. En résumé, à toute suite exacte
+\[
+\text{(E)} \qquad 1 \longrightarrow M \xrightarrow{\ u\ } E \xrightarrow{\ v\ } G
+\]
+telle que M soit commutatif et que \(v\) possède une section est associée un morphisme de \(\widehat{\mathscr{C}}\)-groupes \(G \longrightarrow \underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-gr.}}(M)\) que l'on appelle l'<em>opération de G sur M définie par l'extension (E)</em>. On a vu en <a class="ref" href="#I.2.3.7">I, 2.3.7</a> que \(v\) possède une section qui est un morphisme de \(\widehat{\mathscr{C}}\)-groupes si et seulement si l'extension (E) est isomorphe (« en tant qu'extension ») au produit semi-direct de M par G relativement à l'opération précédente. Une telle section de \(v\) sera appelée <em>section de l'extension (E)</em>. Si \(s\) est une section de (E) et si \(m \in \Gamma(M) \simeq \mathrm{Ker}(\Gamma(E) \to \Gamma(G))\) (pour la définition de \(\Gamma\), voir <a class="ref" href="#I.1.2">I, 1.2</a>), alors le morphisme \(G \to E\) défini par \(x \mapsto u(m)\,x\,u(m)^{-1}\) est également une section de (E) dite <em>déduite de \(s\) par l'automorphisme intérieur défini par \(m\)</em> (ou par \(u(m)\)).</p>
+<div class="thm thm-plain lemme" id="III.1.2.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.2.2</span></div>
+  <div class="thm-body">
+  <p>Soit (E) : \(1 \to M \xrightarrow{\ u\ } E \xrightarrow{\ v\ } G\) une suite exacte de \(\widehat{\mathscr{C}}\)-groupes telle que M soit commutatif et que \(v\) possède une section. Faisons opérer G sur M de la manière définie par (E).</p>
+  <p>(i) L'extension (E) définit canoniquement une classe \(c(E) \in \mathrm{H}^2(G,M)\) dont l'annulation est nécessaire et suffisante à l'existence d'une section de (E).</p>
+  <p>(ii) Si \(c(E) = 0\), l'ensemble des sections de (E) est principal homogène sous le groupe \(\mathrm{Z}^1(G,M)\), l'ensemble des sections de (E) modulo l'action des automorphismes intérieurs définis par les éléments de \(\Gamma(M)\) est principal homogène sous le groupe \(\mathrm{H}^1(G,M)\).</p>
+  <p>La démonstration se fait exactement comme dans le cas des groupes ordinaires, le fait que l'on parte d'une section de \(v\) assurant la fonctorialité des calculs ensemblistes. Indiquons brièvement les principales étapes de la démonstration.</p>
+  <p>a) A toute section \(s\) de \(v\) on associe le morphisme \(\mathrm{D}s : G\times G \longrightarrow M\), défini ensemblistement par
+  \[
+  u(\mathrm{D}s(x,y)) = s(xy)s(y)^{-1}s(x)^{-1}.
+  \]
+  On montre que \(\mathrm{D}s\) est un 2-cocycle en calculant
+  \[
+  \partial\mathrm{D}s(x,y,z) = s(x)\mathrm{D}s(y,z)^{-1}s(x)^{-1}\mathrm{D}s(x,yz)^{-1}\mathrm{D}s(xy,z)\mathrm{D}s(x,y)\, ;
+  \]
+  il suffit de reporter la définition de \(\mathrm{D}s\) dans cette formule pour trouver (sans utiliser aucune commutativité) \(\mathrm{D}s \in \mathrm{Z}^2(G,M)\).</p>
+  <p>b) Si \(s\) et \(s'\) sont deux sections de \(v\), on a vu qu'il existe \(m : G \longrightarrow M\) tel que \(s(x) = m(x)s'(x)\). On a alors
+  \[
+  \mathrm{D}s'(x,y) = m^{-1}(xy)\mathrm{D}s(x,y)s(x)m(y)s(x)^{-1}m(x),
+  \]
+  soit
+  \[
+  \mathrm{D}s' = \mathrm{D}s \cdot \partial m.
+  \]</p>
+  <p>c) Si \(s\) et \(s'\) sont deux sections de \(v\) déduites l'une de l'autre par un automorphisme intérieur de E défini par un élément \(m \in \Gamma(M)\), alors \(s(x) = m^{-1}s'(x)m\) entraîne
+  \[
+  s(x) = m^{-1}s'(x)m\,s'(x)^{-1}s'(x),
+  \]
+  soit \(s = \partial m \cdot s'\).</p>
+  <p>d) Le raisonnement est maintenant habituel : pour trouver un \(s\) qui soit un morphisme de groupes, il faut trouver un \(s\) tel que \(\mathrm{D}s = e\), …</p>
+  </div>
+</div>
+<p>Soit toujours
+\[
+\text{(E)} \qquad 1 \longrightarrow M \xrightarrow{\ u\ } E \xrightarrow{\ v\ } G
+\]
+une suite exacte de \(\widehat{\mathscr{C}}\)-groupes avec M commutatif. Soit \(f : H \longrightarrow G\) un morphisme de \(\widehat{\mathscr{C}}\)-groupes. Considérons \(E_f = H\times_G E\) ; c'est un \(\widehat{\mathscr{C}}\)-groupe et la projection \(v_f : E_f \to H\) est un morphisme de \(\widehat{\mathscr{C}}\)-groupes. De même pour \(e_f : E_f \to E\). D'autre part, si on envoie M dans E par \(u\) et dans H par le morphisme unité, on définit un morphisme de \(\widehat{\mathscr{C}}\)-groupes \(u_f : M \to E_f\). On a donc construit un diagramme commutatif de \(\widehat{\mathscr{C}}\)-groupes :
+\[
+\xymatrix{
+(\mathrm{E}) &amp; 1 \ar[r] &amp; M \ar[r]^-{u} &amp; E \ar[r]^-{v} &amp; G \\
+(\mathrm{E}_f) &amp; 1 \ar[r] &amp; M \ar[r]_-{u_f} \ar[u]^-{\mathrm{id}} &amp; E_f \ar[r]_-{v_f} \ar[u]_-{e_f} &amp; H \ar[u]_-{f}
+}
+\]
+On a immédiatement :</p>
+<div class="thm thm-plain lemme" id="III.1.2.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.2.3</span></div>
+  <div class="thm-body">
+  <p>(i) La suite \((\mathrm{E}_f)\) est exacte.</p>
+  <p>(ii) L'application \(s \mapsto e_f\circ s = f'\) réalise une correspondance biunivoque entre les morphismes \(s : H \longrightarrow E_f\) tels que \(v_f\circ s = \mathrm{id}\) (c'est-à-dire les sections de \(v_f\)) et les morphismes \(f' : H \longrightarrow E\) tels que \(v\circ f' = f\) (c'est-à-dire les morphismes \(f'\) « relevant » \(f\)).</p>
+  <p>(iii) Dans la correspondance précédente, sections de \((\mathrm{E}_f)\) et morphismes de groupes \(f'\) relevant \(f\) se correspondent.</p>
+  </div>
+</div>
+<p>Appliquant le lemme <a class="ref" href="#III.1.2.2">1.2.2</a> à l'extension \((\mathrm{E}_f)\) et tenant compte de <a class="ref" href="#III.1.2.3">1.2.3</a>, on obtient la proposition suivante (qui contient formellement 1.2.2) :</p>
+<div class="thm thm-plain proposition" id="III.1.2.4">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.2.4</span></div>
+  <div class="thm-body">
+  <p>Soit (E) : \(1 \to M \to E \xrightarrow{\ v\ } G\) une suite exacte de \(\widehat{\mathscr{C}}\)-groupes avec M commutatif. Soit
+  \[
+  f : H \longrightarrow G
+  \]
+  un morphisme de \(\widehat{\mathscr{C}}\)-groupes ; supposons qu'il se relève en un morphisme (non nécessairement de groupes) \(f' : H \to E\). Faisons opérer H sur M par le morphisme composé (multiplicatif et indépendant du choix de \(f'\)),
+  \[
+  H \xrightarrow{\ f'\ } E \xrightarrow{\ \mathrm{int}\ } \underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-gr.}}(M).
+  \]</p>
+  <p>(i) Le morphisme \(f\) définit canoniquement une classe \(c(f) \in \mathrm{H}^2(H,M)\) dont l'annulation est nécessaire et suffisante à l'existence d'un morphisme de \(\widehat{\mathscr{C}}\)-groupes \(f' : H \longrightarrow E\) relevant \(f\).</p>
+  <p>(ii) Si \(c(f) = 0\), l'ensemble des morphismes de \(\widehat{\mathscr{C}}\)-groupes \(f'\) relevant \(f\), modulo l'action des automorphismes intérieurs définis par les éléments de \(\Gamma(M)\) (i.e. par les éléments \(m\) de \(\Gamma(E)\) tels que \(v(m)=e\)) est principal homogène sous \(\mathrm{H}^1(H,M)\).</p>
+  <p>(iii) Si \(f' : H \to E\) est un morphisme de groupes relevant \(f\), l'ensemble des transformés de \(f'\) par les automorphismes intérieurs définis par les éléments de \(\Gamma(M)\) est isomorphe à \(\Gamma(M)/\Gamma(M^H) = \Gamma(M)/\mathrm{H}^0(H,M)\).</p>
+  </div>
+</div>
+<h3 id="III.1.3">1.3. Extensions de lois de groupes.</h3>
+<p>Considérons la situation suivante : on a un morphisme de \(\widehat{\mathscr{C}}\)
+\[
+p : X \longrightarrow Y
+\]
+et un \(\widehat{\mathscr{C}}\)-groupe commutatif M opérant sur X, tels que X soit formellement principal homogène au-dessus de Y sous \(M_Y\). Si \(g : Y \to Z\) est un morphisme quelconque de \(\widehat{\mathscr{C}}\), alors \(g\circ p : X \to Z\) est invariant par M : pour chaque \(S \in \mathrm{Ob}\,\mathscr{C}\), \(g\circ p(S)\) est invariant sous l'action de \(M(S)\) opérant sur \(X(S)\). Nous supposerons vérifiée la condition suivante pour \(n=1,2,3,4\).</p>
+<p>\((+)_n\) : Tout morphisme de \(X^n\) dans M, invariant sous l'action de \(M^n\) opérant sur \(X^n\), se factorise de manière unique par \(p^n : X^n \to Y^n\) (où les puissances \(n\) désignent des puissances cartésiennes).</p>
+<div class="thm thm-plain lemme" id="III.1.3.1">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.3.1</span></div>
+  <div class="thm-body"><p>Si \(h\) est un morphisme de Y dans M, l'automorphisme de X défini ensemblistement par \(x \mapsto h(p(x))x\) commute à \(p\) et aux opérations de M sur X. Cette construction réalise une correspondance bijective entre morphismes de Y dans M et automorphismes de X commutant à \(p\) et aux opérations de M.</p>
+  <p>La première partie est claire. Réciproquement, un automorphisme \(u\) de X commutant à \(p\) s'écrit ensemblistement \(x \mapsto g(x)x\), où \(g\) est un certain morphisme de X dans M. Si \(u\) commute aux opérations de M, ce morphisme est invariant par M et on conclut par la condition \((+)_1\).</p></div>
+</div>
+<p>Nous supposons maintenant que sont données en plus une loi de groupe sur Y et une opération de Y sur M, c'est-à-dire un morphisme de \(\widehat{\mathscr{C}}\)-groupes :
+\[
+f : Y \longrightarrow \underline{\mathrm{Aut}}_{\widehat{\mathscr{C}}\text{-gr.}}(M).
+\]</p>
+<div class="thm thm-remark definition" id="III.1.3.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.3.2</span></div>
+  <div class="thm-body">
+  <p>Une loi de composition sur X
+  \[
+  \mathrm{P} : X\times X \longrightarrow X
+  \]
+  est dite <em>admissible</em> si elle vérifie les deux conditions suivantes :</p>
+  <p>(i) P relève la loi de groupe de Y, i.e. le diagramme
+  \[
+  \xymatrix{
+  X\times X \ar[r]^-{\mathrm{P}} \ar[d]_-{(p,p)} &amp; X \ar[d]^-{p} \\
+  Y\times Y \ar[r] &amp; Y
+  }
+  \]
+  est commutatif.</p>
+  <p>(ii) Pour tout \(S \in \mathrm{Ob}\,\mathscr{C}\) et tous \(x,y \in X(S)\), \(m,n \in M(S)\), on a la relation suivante
+  \[
+  (++) \qquad \mathrm{P}(mx,ny) = (m\cdot f(p(x))n)\,\mathrm{P}(x,y).
+  \]</p>
+  </div>
+</div>
+<div class="thm thm-plain proposition" id="III.1.3.3">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.3</span></div>
+  <div class="thm-body">
+  <p>Pour qu'une loi de groupe sur X soit admissible, il faut et il suffit que les conditions suivantes soient satisfaites :</p>
+  <p>(i) \(p : X \to Y\) est un morphisme de groupes.</p>
+  <p>(ii) Le morphisme \(i : M \to X\) défini par \(i(m) = me_X\) est un isomorphisme de groupes de M sur \(\mathrm{Ker}(p)\), c'est-à-dire : on a ensemblistement \(me_X\cdot ne_X = mne_X\).</p>
+  <p>(iii) On a \(mx = (me_X)\cdot x\) pour chaque \(m \in M(S)\), \(x \in X(S)\).</p>
+  <p>(iv) Les automorphismes intérieurs de X opèrent sur \(\mathrm{Ker}(p)\) suivant la formule ensembliste :
+  \[
+  x\,i(m)\,x^{-1} = i(f(p(x))m).
+  \]</p>
+  <p>La démonstration est immédiate.</p>
+  </div>
+</div>
+<div class="thm thm-plain lemme" id="III.1.3.4">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">1.3.4</span></div>
+  <div class="thm-body"><p>Soit \(u\) un automorphisme de X du type décrit en <a class="ref" href="#III.1.3.1">1.3.1</a>. Si P et \(\mathrm{P}'\) sont deux lois de compositions sur X déduites l'une de l'autre par l'intermédiaire de \(u\) (par \(\mathrm{P}(ux,uy) = u\mathrm{P}'(x,y)\)), P est une loi de composition admissible (resp. une loi de groupe admissible) si et seulement si \(\mathrm{P}'\) en est une.</p>
+  <p>Trivial.</p></div>
+</div>
+<div class="thm thm-remark definition" id="III.1.3.5">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">1.3.5</span></div>
+  <div class="thm-body"><p>Deux lois de composition admissibles déduites l'une de l'autre par le procédé de <a class="ref" href="#III.1.3.4">1.3.4</a> sont dites <em>équivalentes</em>.</p></div>
+</div>
+<div class="thm thm-plain proposition" id="III.1.3.6">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">1.3.6</span></div>
+  <div class="thm-body">
+  <p>Supposons qu'il existe une loi de composition admissible sur X. Alors :</p>
+  <p>(i) Il existe une classe \(c \in \mathrm{H}^3(Y,M)\) (déterminée canoniquement), dont la nullité est nécessaire et suffisante à l'existence d'une loi de composition associative admissible sur X.</p>
+  <p>(ii) Si \(c=0\), l'ensemble des lois de composition admissibles et associatives (resp. des classes d'équivalence de lois de compositions admissibles et associatives) sur X est principal homogène sous \(\mathrm{Z}^2(G,M)\) (resp. \(\mathrm{H}^2(G,M)\)).</p>
+  <p>La démonstration se fait en plusieurs étapes.</p>
+  <p>a) Soit P une loi de composition admissible sur X. Comme P relève la loi de composition de Y qui est associative, il existe un morphisme unique \(a : X^3 \to M\) tel que
+  \[
+  \mathrm{P}(x,\mathrm{P}(y,z)) = a(x,y,z)\,\mathrm{P}(\mathrm{P}(x,y),z).
+  \]
+  En appliquant la condition (ii), on voit aussitôt que \(a\) est invariant sous l'action de \(M^3\) sur \(X^3\), d'où en appliquant l'hypothèse \((+)_3\) le résultat suivant :</p>
+  <p>(1) Il existe un morphisme unique \(\mathrm{DP} : Y^3 \to M\) tel que
+  \[
+  \mathrm{P}(x,\mathrm{P}(y,z)) = \mathrm{DP}(p(x),p(y),p(z))\,\mathrm{P}(\mathrm{P}(x,y),z),
+  \]
+  et P est associative si et seulement si \(\mathrm{DP} = 0\).</p>
+  <p>b) Si on calcule de proche en proche \(\mathrm{P}(\mathrm{P}(\mathrm{P}(x,y),z),t)\) à l'aide de la formule précédente, on trouve, en posant \(p(x)=u\), \(p(y)=v\), \(p(z)=w\), \(p(t)=h\),
+  \[
+  \mathrm{DP}(u,v,w)\cdot\mathrm{DP}(u,vw,h)\cdot f(u)\mathrm{DP}(v,w,h)\cdot\mathrm{DP}(u,v,wh)^{-1}\cdot\mathrm{DP}(uv,w,h)^{-1} = e_M.
+  \]
+  On a donc \(\partial\mathrm{DP}(u,v,w,h) = e_M\). Comme d'autre part le premier membre de la formule précédente peut s'écrire à l'aide de P et de \(a\) comme l'expression en \((x,y,z,t)\) d'un certain morphisme \(X^4 \to M\), il résulte de l'hypothèse d'unicité dans \((+)_4\) que DP et \(e\) qui factorisent le même morphisme sont égaux, donc</p>
+  <p>(2) DP est un cocycle : on a \(\mathrm{DP} \in \mathrm{Z}^3(Y,M)\).</p>
+  <p>c) Si P et \(\mathrm{P}'\) sont deux lois de composition admissibles sur X, il existe un morphisme unique \(b : X^2 \longrightarrow M\) tel que \(\mathrm{P}'(x,y) = b(x,y)\mathrm{P}(x,y)\). On voit comme d'habitude que \(b\) est invariant par \(M^2\), d'où :</p>
+  <p>(3) Pour tout couple de lois de compositions admissibles \((\mathrm{P},\mathrm{P}')\), il existe un unique \(d(\mathrm{P},\mathrm{P}') : Y^2 \to M\) avec
+  \[
+  \mathrm{P}'(x,y) = d(\mathrm{P},\mathrm{P}')(p(x),p(y))\,\mathrm{P}(x,y),
+  \]
+  et l'ensemble des lois de compositions admissibles devient ainsi principal homogène sous \(\mathrm{Hom}(Y^2,M) = \mathrm{C}^2(G,M)\).</p>
+  <p>d) Sous les conditions précédentes, on a la formule :</p>
+  <p>(4) \(\mathrm{DP}' - \mathrm{DP} = \partial d(\mathrm{P},\mathrm{P}')\).</p>
+  <p>e) P et \(\mathrm{P}'\) sont équivalentes si et seulement si il existe un morphisme \(u \in \mathrm{C}^1(Y,M) = \mathrm{Hom}(Y,M)\) avec \(d(\mathrm{P},\mathrm{P}') = \partial u\) ; cela résulte facilement de la définition de l'équivalence.</p>
+  <p>f) Il n'y a plus qu'à conclure : on cherche un P tel que \(\mathrm{DP} = e\). Or DP est un cocycle dont la classe dans \(\mathrm{H}^3(Y,M)\) ne dépend pas de la loi de composition admissible P choisie (par (3) et (4)). Cette classe est l'obstruction \(c\) demandée. On pourra choisir un \(\mathrm{P}'\) répondant aux conditions si et seulement si \(c=0\) ; en effet, choisissant un P quelconque, on aura à résoudre, par (1) :
+  \[
+  0 = \mathrm{DP}' = \mathrm{DP} + \partial d(\mathrm{P},\mathrm{P}'),
+  \]
+  ce qui est possible par (3) et (4) si et seulement si \(c=0\). L'ensemble des P associatifs est principal homogène sous \(\mathrm{Z}^2(Y,M)\), toujours par (3) et (4). L'ensemble des P associatifs à équivalence près est principal homogène sous \(\mathrm{H}^2(Y,M)\) d'après (e).</p>
+  </div>
+</div>
+<nav class="pager"><span><a href="III-0.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="III-2.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga3.html#III-1">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga3.html#' + id;
+  }
+});
+</script>
+</body>
+</html>

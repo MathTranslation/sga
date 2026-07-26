@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé V · 6. Anneau de Chern — SGA 6</title>
+<meta name="description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé V, 6. Anneau de Chern. Dans ce paragraphe, l&#x27;anneau de base sera un anneau binômial (2.7) K, fixé une fois pour toutes. Nous utiliserons la catégorie \mathcal C (1.1), et par…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga6/en/V-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé V · 6. Anneau de Chern — SGA 6">
+<meta property="og:description" content="SGA 6 — Théorie des intersections et théorème de Riemann-Roch, Exposé V, 6. Anneau de Chern. Dans ce paragraphe, l&#x27;anneau de base sera un anneau binômial (2.7) K, fixé une fois pour toutes. Nous utiliserons la catégorie \mathcal C (1.1), et par…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga6/fr/V-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé V · 6. Anneau de Chern — SGA 6","url":"https://grothendiecksga.com/read/sga6/fr/V-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 6 — Théorie des intersections et théorème de Riemann-Roch","url":"https://grothendiecksga.com/read/sga6/fr/","author":"A. Grothendieck et al."},"author":"P. Berthelot"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Accueil</a> › <a href="/read/">Édition texte</a> › <a href="./">SGA 6</a> › Exposé V</nav>
+<main>
+<h2 id="V.6">6. Anneau de Chern</h2>
+<p>Dans ce paragraphe, l'anneau de base sera un anneau binômial (2.7) \(K\), fixé une fois pour toutes. Nous utiliserons la catégorie \(\mathcal C\) (1.1), et par suite reviendrons aux notations du paragraphe 1, réservant la notation \(\widehat G\) au foncteur défini sur \(\mathcal C\) (1.1), et notant \(\widehat G\circ i\) sa restriction à \(\mathcal C_0\) (1.8).</p>
+<h3 id="V.6.1">6.1.</h3>
+<p>Nous avons défini en 3.5 et 3.6 des morphismes de foncteurs :</p>
+<div class="display-formula">\[
+\begin{aligned}
+(\widehat G\circ i)\times(\widehat G\circ i)&amp;\mathrel{\mathop{\longrightarrow}^{\nabla}}\widehat G\circ i,\\
+\widehat G^t\circ i&amp;\mathrel{\mathop{\longrightarrow}^{\gamma'}}(\widehat G^u\circ i)\circ(\widehat G^t\circ i)_\nabla,\\
+\widehat G\circ i&amp;\mathrel{\mathop{\longrightarrow}^{a}}\widehat G\circ i,
+\end{aligned}\]</div>
+<p>le dernier étant la multiplication pour la loi \(\nabla\) par \(\gamma_t(a)\), avec \(a\in K\).</p>
+<p>Par 1.9, on en déduit des morphismes :</p>
+<div class="display-formula">\[
+\begin{aligned}
+\widehat G\times\widehat G&amp;\mathrel{\mathop{\longrightarrow}^{\nabla}}\widehat G_g,\\
+\widehat G^t&amp;\mathrel{\mathop{\longrightarrow}^{\gamma'}}\widehat G^u\circ i\circ\widehat G^t_{g\,\nabla},\\
+\widehat G&amp;\mathrel{\mathop{\longrightarrow}^{a}}\widehat G_g\ ;
+\end{aligned}\]</div>
+<p>et il résulte des propriétés d'isobarité des polynômes \(P'_n\), \(Q'_{i,j}\), \(R_{n,a}\) (3.5, 3.6, 2.9) que l'image du premier et du troisième foncteurs est dans \(\widehat G\), et celle du deuxième, dans le sous-groupe des séries formelles en \(u\) dont les coefficients en degré non nul sont dans \(\widehat G^t\).</p>
+<p>En composant le premier et le troisième avec le morphisme canonique : \(\widehat G\longrightarrow1+\widehat{\operatorname{Gr}.}^+\) (1.11), on obtient d'après 1.12 deux morphismes de foncteurs sur \(\mathcal C_g\) :</p>
+<div class="display-formula">\[
+\begin{aligned}
+(1+\widehat{\vphantom{X}.}^+)\times(1+\widehat{\vphantom{X}.}^+)&amp;\mathrel{\mathop{\longrightarrow}^{*}}1+\widehat{\vphantom{X}.}^+,\\
+1+\widehat{\vphantom{X}.}^+&amp;\mathrel{\mathop{\longrightarrow}^{a}}1+\widehat{\vphantom{X}.}^+,
+\end{aligned}\]</div>
+<p>définissant sur le foncteur \(1+\widehat{\vphantom{X}.}^+\) une multiplication et des opérations de \(K\). D'après 1.13, la multiplication est définie par sa valeur sur l'élément \((1+X,1+Y)\) de \((1+\widehat{K[X,Y]}^+)^2\) ; elle sera notée \(*\) ; on a donc :</p>
+<div class="display-formula">\[(6.1.1)\qquad(1+X)*(1+Y)=\frac{1+X+Y}{(1+X)(1+Y)}.\]</div>
+<p>Le \(n\)-ième polynôme universel de cette loi est la composante isobare de poids \(n\) de \(P'_n\) (1.15) et sera noté \(P''_n\).</p>
+<p>Les opérations de \(K\) seront encore notées par l'exponentielle (3.8). Les polynômes universels définissant ces opérations sont les composantes isobares de plus bas degré des \(R_{n,a}\) (1.15) ; ceux-ci étant isobares, ce sont les \(R_{n,a}\) eux-mêmes.</p>
+<p>Soit \(A\in\operatorname{Ob}(\mathcal C_g)\) ; l'anneau \(1+\widehat A^+\) défini par les lois précédentes est en général sans élément unité ; on étend donc cet anneau par adjonction des scalaires de \(K\), en introduisant le nouvel anneau \(K\times(1+\widehat A^+)\), muni des lois de composition définie par : \(\forall a,a'\in A\), \(\varphi,\varphi'\in1+\widehat A^+\),</p>
+<div class="display-formula">\[(6.1.2)\qquad
+\begin{aligned}
+(a,\varphi)+(a',\varphi')&amp;=(a+a',\varphi\varphi')\ ;\\
+(a,\varphi).(a',\varphi')&amp;=(aa',\varphi^{a'}.\varphi'^{\,a}.(\varphi*\varphi')).
+\end{aligned}\]</div>
+<p>L'anneau ainsi construit admet (1.1) pour l'élément unité, et \(1+\widehat A^+\) s'identifie à l'idéal \((0)\times(1+\widehat A^+)\). Il est muni de façon naturelle d'une structure de \(K\)-algèbre, telle que :</p>
+<div class="display-formula">\[(6.1.3)\qquad a.(a',\varphi)=(a,1).(a',\varphi)=(aa',\varphi^a).\]</div>
+<p>On le munit d'une structure de \(K\)-\(\lambda\)-algèbre de la façon suivante : nous avons remarqué plus haut que l'image du foncteur \(\gamma':\widehat G^t\longrightarrow\widehat G^u\circ i\circ\widehat G^t_g\) est dans le sous-groupe des séries formelles en \(u\) dont les coefficients en degré non nul sont dans \(\widehat G^t\). Utilisant le morphisme canonique : \(\widehat G\longrightarrow1+\widehat{\operatorname{Gr}.}^+\), qui donne : \(\widehat G\longrightarrow K\times(1+\widehat{\operatorname{Gr}.}^+)\), on en déduit finalement un morphisme :</p>
+<div class="display-formula">\[\widehat G^t\mathrel{\mathop{\longrightarrow}^{\gamma'}}\widehat G^u\circ i\circ(K\times(1+\widehat{\operatorname{Gr}.}^+)),\]</div>
+<p>qui d'après 1.12 définit un morphisme de foncteurs sur :</p>
+<div class="display-formula">\[1+\widehat{\vphantom{X}.}^+\mathrel{\mathop{\longrightarrow}^{'}}\widehat G^u\circ i\circ(K\times(1+\widehat{\vphantom{X}.}^+)).\]</div>
+<p>Les polynômes universels définissant ce morphisme sont les coefficients des \(\gamma'^i(1+X_1+\cdots+X_n+\cdots)\) ; le \(j\)-ième coefficient est la composante isobare de poids \(j\) de \(Q'_{i,j}\) (démonstration analogue à celle de 1.15), et sera notée \(Q''_{i,j}\).</p>
+<p>On étend enfin le morphisme ainsi construit à \(K\times(1+\widehat{\vphantom{X}.}^+)\) de façon naturelle, en utilisant la \(\lambda\)-structure de \(K\). On obtient donc une structure de pré-\(\lambda\)-anneau sur \(K\times(1+\widehat{\vphantom{X}.}^+)\), définie par les opérations \(\gamma\) correspondantes, qui sont telles que :</p>
+<div class="display-formula">\[(6.1.4)\qquad
+\gamma_t(a,\varphi)=\gamma_t(a).\Bigl(1+\sum_{p\geq1}\gamma'^p(\varphi)t^p\Bigr),\]</div>
+<p>et qui seront notées \(\gamma\) au lieu de \(\gamma'\), aucune confusion n'étant possible.</p>
+<p>Pour vérifier que c'est une structure de \(\lambda\)-anneau, on vérifie la commutativité de (3.7.2) ; elle est connue pour les éléments de \(K\) ; pour les éléments de \(1+\widehat{\vphantom{X}.}^+\), elle résulte de celle de (3.7.2) pour \(\widehat G\) par passage au quotient. On en tire aussitôt le résultat.</p>
+<div class="thm thm-definition definition" id="V.6.2">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.2.</span></div>
+  <div class="thm-body"><p>Le foncteur défini en 6.1 sur la catégorie des \(K\)-algèbres graduées, à valeurs dans la catégorie des \(K\)-\(\lambda\)-algèbres, est appelé anneau de Chern ; sa valeur pour \(A\in\operatorname{Ob}(\mathcal C_g)\) est notée \(\operatorname{Ch}(A)\) (ou, s'il y a des risques de confusion, \(\operatorname{Ch}_K(A)\)).</p></div>
+</div>
+<p>Des formules (6.1.1), (6.1.2), (6.1.4), et (3.6.2), on déduit les relations :</p>
+<div class="display-formula">\[(6.2.1)\qquad
+\begin{aligned}
+(1,1+X).(1,1+Y)&amp;=(1,1+X+Y)\\
+\lambda^i(1,1+X)&amp;=0\quad\text{pour }i\geq2,
+\end{aligned}\]</div>
+<p>relations qui servaient à définir l'anneau de Chern dans [1]. A partir de ces formules, on peut inversement retrouver les relations (6.1.1) et (6.1.4).</p>
+<p>Indiquons la raison pour laquelle on introduit l'anneau de Chern. On se place dans la situation de l'exemple 3.9, et on désigne par \(A\) le gradué associé (par la filtration définie en 3.10) au \(K'\) d'un topos commutativement localement annelé (qu'on suppose être un \(\lambda\)-anneau pour simplifier) ; \(K\) est l'anneau d'augmentation. On verra plus loin qu'on peut définir pour tout élément d'un \(\lambda\)-anneau augmenté des classes de Chern à valeurs dans le gradué associé (6.7). A tout faisceau localement libre de type fini, on peut donc associer un élément de \(\operatorname{Ch}(A)\), dont la composante sur le facteur \(K\) est le rang du faisceau, et la composante sur le facteur \(1+\widehat A^+\) la somme des classes de Chern. Les formules (6.2.1) sont alors les formules usuelles qui donnent les classes de Chern et le rang du produit tensoriel de deux faisceaux inversibles et des puissances extérieures d'un faisceau inversible (c'est-à-dire que l'application qu'on vient de définir du \(K'\) dans \(\operatorname{Ch}(A)\) est un \(\lambda\)-homomorphisme).</p>
+<h3 id="V.6.3">6.3.</h3>
+<p>Pour toute \(K\)-algèbre graduée \(A\), on désigne par \(A_{\mathbb Q}\) la \(K\)-algèbre \(A\otimes_{\mathbb Z}\mathbb Q\), graduée de façon évidente. D'après 1.13, on définit un homomorphisme fonctoriel : \(1+\widehat A^+\mathrel{\mathop{\longrightarrow}^{\operatorname{ch}}}\widehat A_{\mathbb Q}^+\) en donnant sa valeur pour \(1+X\), soit</p>
+<div class="display-formula">\[(6.3.1)\qquad\operatorname{ch}(1+X)=\exp(X)-1.\]</div>
+<p>Cet homomorphisme est compatible avec la multiplication définie en 6.1 sur \(1+\widehat A^+\) : il suffit d'après 1.13 de la montrer pour les éléments \(1+X\), \(1+Y\) de \(1+\widehat{K[X,Y]}^+\) ; or on a :</p>
+<div class="display-formula">\[
+\begin{aligned}
+\operatorname{ch}((1+X)*(1+Y))
+&amp;=\operatorname{ch}\left(\frac{1+X+Y}{(1+X)(1+Y)}\right)\\
+&amp;=\operatorname{ch}(1+X+Y)-\operatorname{ch}(1+X)-\operatorname{ch}(1+Y)\\
+&amp;=\exp(X+Y)-\exp(X)-\exp(Y)+1\\
+&amp;=\operatorname{ch}(1+X).\operatorname{ch}(1+Y).
+\end{aligned}\]</div>
+<p>Notons \(\eta\) l'endomorphisme (fonctoriel par rapport à \(A\)) de \(\widehat A_{\mathbb Q}^+\), défini par :</p>
+<div class="display-formula">\[\eta\Bigl(\sum_{k\geq1}a_kt^k\Bigr)=\sum_{k\geq1}\frac{(-1)^{k-1}}{(k-1)!}.a_kt^k.\]</div>
+<p>Alors, \(\forall\varphi\in1+\widehat A^+\),</p>
+<div class="display-formula">\[(6.3.2)\qquad\operatorname{ch}(\varphi)=\eta(\operatorname{Log}\varphi).\]</div>
+<p>En effet, \(\operatorname{ch}\) et \(\eta\circ\operatorname{Log}\) sont deux homomorphismes fonctoriels de groupes abéliens, et il suffit pour qu'ils soient égaux qu'ils coïncident sur \(1+X\), ce qui est évident.</p>
+<p>On en déduit que \(\operatorname{ch}\) commute aux opérations de \(K\) : en effet, il suffit là encore de le montrer pour \(1+X\), et on a :</p>
+<div class="display-formula">\[
+\begin{aligned}
+\forall a\in K,\quad\operatorname{ch}((1+X)^a)
+&amp;=\operatorname{ch}(\exp(a\operatorname{Log}(1+X)))\\
+&amp;=\eta(a\operatorname{Log}(1+X))\\
+&amp;=a.\eta(\operatorname{Log}(1+X))\\
+&amp;=a.\operatorname{ch}(1+X).
+\end{aligned}\]</div>
+<p>On peut donc de façon évidente étendre \(\operatorname{ch}\) en un homomorphisme de \(K\)-algèbres : \(K\times(1+\widehat A^+)\longrightarrow K\oplus\widehat A_{\mathbb Q}^+\). On a donc :</p>
+<div class="display-formula">\[(6.3.3)\qquad\operatorname{ch}(a,\varphi)=a+\eta(\operatorname{Log}\varphi).\]</div>
+<div class="thm thm-definition definition" id="V.6.4">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.4.</span></div>
+  <div class="thm-body"><p>L'homomorphisme \(\operatorname{ch}:\operatorname{Ch}A\longrightarrow K\oplus\widehat A_{\mathbb Q}^+\) qui vient d'être défini s'appelle caractère de Chern.</p></div>
+</div>
+<p>Si \(A\) est de caractéristique 0 (i.e. est une \(\mathbb Q\)-algèbre), le caractère de Chern est un isomorphisme : en effet, soit \(\psi\in K\oplus\widehat A^+\) ; on peut écrire \(\psi=a+\psi_1\), où \(\psi_1\) est sans terme de degré nul ; on définit alors un morphisme inverse de \(\operatorname{ch}\) par \(\psi\rightsquigarrow(a,\exp(\eta^{-1}(\psi_1)))\).</p>
+<div class="thm thm-plain proposition" id="V.6.5">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.5.</span></div>
+  <div class="thm-body"><p>Soit \(A\) une \(K\)-algèbre graduée ; considérons sur \(\operatorname{Ch}(A)\) la filtration définie comme suit (filtration par le degré) :</p>
+  <div class="display-formula">\[(6.5.1)\qquad
+  (\operatorname{Ch}(A))_0=\operatorname{Ch}(A);\quad\forall n\geq1,\ (\operatorname{Ch}(A))_n=0\times1+\widehat A^{\geq n},\]</div>
+  <p>où \(\widehat A^{\geq n}=\prod_{i\geq n}A^i\). On a les congruences suivantes :</p>
+  <p>i) Soient \(n\geq1\), et \(\varphi\in(\operatorname{Ch}A)_n\) ; posons \(\varphi=1+a_n+\cdots\) ; alors :</p>
+  <div class="display-formula">\[(6.5.2)\qquad\operatorname{ch}(\varphi)=\frac{(-1)^{n-1}}{(n-1)!}.a_n+\cdots\ ;\]</div>
+  <p>ii) Soient \(\varphi\in(\operatorname{Ch}A)_m\), \(\psi\in(\operatorname{Ch}A)_n\) ; posons \(\varphi=1+a_m+\cdots\), \(\psi=1+b_n+\cdots\) ; alors :</p>
+  <div class="display-formula">\[(6.5.3)\qquad
+  \varphi*\psi=1-\frac{(m+n-1)!}{(m-1)!(n-1)!}.a_mb_n+\cdots,\]</div>
+  <p>et par suite, la filtration par le degré est une filtration d'anneau.</p></div>
+</div>
+<p>i) Le caractère de Chern est par construction un morphisme de foncteurs filtrés ; de la congruence \(\varphi\equiv1+a_n\pmod{(\operatorname{Ch}A)_{n+1}}\), on déduit donc \(\operatorname{ch}(\varphi)\equiv\operatorname{ch}(1+a_n)\pmod{\widehat A^{\geq n+1}}\) ; or</p>
+<div class="display-formula">\[\operatorname{ch}(1+a_n)=\eta(\operatorname{Log}(1+a_n))=\frac{(-1)^{n-1}}{(n-1)!}a_n+\cdots\]</div>
+<p>ii) Par substitution, il suffit de montrer la formule (6.5.3) pour \(A=K[X_i;Y_j]_{i,j\in\mathbb N}\) et pour \(\varphi=1+\sum_{k\geq m}X_k\), \(\psi=1+\sum_{k\geq n}Y_k\). Comme \(K\) est sans torsion, on peut plonger cet anneau dans son tensorisé par \(\mathbb Q\), et on voit ainsi que \(\operatorname{ch}\) est injectif. Posons \(\varphi*\psi=1+Z_p+\cdots\), \(Z_p\) étant le premier terme non nul et \(\neq1\) de \(\varphi*\psi\). La multiplicativité de \(\operatorname{ch}\) nous donne, d'après (6.5.2) :</p>
+<div class="display-formula">\[1+\frac{(-1)^{p-1}}{(p-1)!}.Z_p+\cdots=\Bigl(1+\frac{(-1)^{m-1}}{(m-1)!}.X_m+\cdots\Bigr)\Bigl(1+\frac{(-1)^{n-1}}{(n-1)!}.Y_n+\cdots\Bigr),\]</div>
+<p>d'où la valeur de \(Z_p\) en identifiant les termes de plus bas degré.</p>
+<h3 id="V.6.6">6.6.</h3>
+<p>Le \(\lambda\)-anneau \(\operatorname{Ch}A\) est augmenté vers \(K\) : on définit en effet un \(\lambda\)-homomorphisme de \(\operatorname{Ch}A\) dans \(K\) par \((a,\varphi)\rightsquigarrow a\). Il est donc muni d'une filtration canonique de \(\lambda\)-anneau augmenté. Nous allons la comparer à celle qui vient d'être définie.</p>
+<div class="thm thm-plain proposition" id="V.6.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.6.1.</span></div>
+  <div class="thm-body"><p>Soit \(x\in\operatorname{Ch}A\) un élément de la forme \(x=(n,1+\cdots+a_n)\). Alors :</p>
+  <p>i) \(\lambda^i(x)=0\) pour \(i\geq n\) ;</p>
+  <p>ii) \(\lambda^n(x)=(1,1+a_1)\)</p>
+  <p>iii) \(\sum_{i=0}^n(-1)^i\lambda^i(x)=0,1-(n-1)!a_n+\cdots)\), les termes non écrits étant de degré \(&gt;n\).</p></div>
+</div>
+<p>Par fonctorialité, il suffit de faire la démonstration dans le cas où \(A\) est l'anneau \(K[X_1,\ldots,X_n]\), filtré par le poids par rapport aux \(X_i\), \(X_i\) étant de poids \(i\), et pour l'élément \((n,1+X_1+\cdots+X_n)\).</p>
+<p>On plonge \(A\) dans \(A'=K[T_1,\ldots,T_n]\) par les fonctions symétriques, et on obtient ainsi un homomorphisme injectif : \(\operatorname{Ch}A\longrightarrow\operatorname{Ch}A'\) ; il vient alors :</p>
+<div class="display-formula">\[
+\begin{aligned}
+(n,1+X_1+\cdots+X_n)&amp;=\Bigl(n,\prod_{i=1}^n(1+T_i)\Bigr)\\
+&amp;=\sum_{i=1}^n(1,1+T_i)
+\end{aligned}\]</div>
+<p>On en déduit, d'après (6.2.1) :</p>
+<div class="display-formula">\[\lambda_t(x)=\prod_{i=1}^n(1+(1,1+T_i)t),\ \text{et on en tire :}\]</div>
+<div class="display-formula">\[\lambda^k(x)=0\ \text{pour }k&gt;n,\quad\text{et}\quad
+\lambda^n(x)=\prod_{i=1}^n(1,1+T_i)=\Bigl(1,1+\sum_{i=1}^nT_i\Bigr)=(1,1+X_1)\]</div>
+<p>Enfin \(\sum_{i=1}^n(-1)^i\lambda^i(x)=\lambda_{-1}(x)=\prod_{i=1}^n(1-(1,1+T_i))=(-1)^n.\prod_{i=1}^n(0,1+T_i)\).</p>
+<p>Or, d'après (6.5.3), \(\prod_{i=1}^n(0,1+T_i)=(0,1+(-1)^{n-1}(n-1)!\prod_{i=1}^nT_i+\cdots)\)</p>
+<p>soit : \(\lambda_{-1}(x)=(0,1-(n-1)!X_n+\cdots)\).</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.2">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.6.2.</span></div>
+  <div class="thm-body"><p>La relation 6.6.1.iii) est vraie pour tout élément \(X\) d'augmentation \(n\).</p></div>
+</div>
+<p>Pour le montrer nous utiliserons le lemme :</p>
+<div class="thm thm-plain lemme" id="V.6.6.3">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">6.6.3.</span></div>
+  <div class="thm-body"><p>Pour tout \(n\), \((\operatorname{Ch}A)_n\) est un \(\lambda\)-idéal de \(\operatorname{Ch}A\).</p></div>
+</div>
+<p>On peut supposer \(n\geq1\). Soit \(x=(0,\varphi)\in(\operatorname{Ch}A)_n\) ; on peut écrire \(\gamma^i(0,\varphi)=(0,1+Q''_{i,1}+\cdots+Q''_{i,j}+\cdots)\) les \(Q''_{i,j}\) étant les composantes isobares de poids \(j\) des \(Q'_{i,j}\) (3.6). Pour tout \(j\), les polynômes \(Q''_{i,j}\) sont donc des polynômes par rapport aux \(j\) premiers coefficients de \(\varphi\). Si \(j&lt;n\), ils sont donc nuls, et par suite, les \(\gamma^i(x)\) appartiennent à \((\operatorname{Ch}A)_n\), et \((\operatorname{Ch}A)_n\) est un \(\lambda\)-idéal.</p>
+<p>Soit alors \(x=(n,1+a_1+\cdots+a_n+\cdots)\) un élément d'augmentation \(n\) de \(\operatorname{Ch}A\) ; \(x\) est congru mod. \((\operatorname{Ch}A)_{n+1}\) à \((n,1+\cdots+a_n)\), et par suite, \(\lambda_{-1}(x)\) est congru à \(\lambda_{-1}(n,1+\cdots+a_n)=(0,1-(n-1)!a_n+\cdots)\), d'où :</p>
+<div class="display-formula">\[\lambda_{-1}(x)=(0,1-(n-1)!a_n+\cdots).\]</div>
+<div class="thm thm-corollary corollaire" id="V.6.6.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.6.4.</span></div>
+  <div class="thm-body"><p>Soit \(\varepsilon\) l'homomorphisme d'augmentation de \(\operatorname{Ch}A\) ; alors, pour tout \(x\in\operatorname{Ch}A\), on a :</p>
+  <div class="display-formula">\[\gamma^n(x-\varepsilon(x))=(0,1+(-1)^{n-1}(n-1)!a_n+\cdots)\]</div></div>
+</div>
+<p>Par définition, \(\gamma^n(x-\varepsilon(x))=(-1)^n\sum_{i=0}^n(-1)^i\lambda(x+n-\varepsilon(x))\). Comme \(x+n-\varepsilon(x)\) est d'augmentation \(n\) on peut lui appliquer le corollaire 6.6.2, d'où le résultat.</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.5">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.6.5.</span></div>
+  <div class="thm-body"><p>Avec les notations de 3.10, \(\operatorname{Fil}^n\operatorname{Ch}A\subset(\operatorname{Ch}A)_n\).</p></div>
+</div>
+<p>D'après le corollaire précédent, \(\gamma^n(x-\varepsilon(x))\in(\operatorname{Ch}A)_n\). Le corollaire résulte alors de ce que les deux filtrations sont des filtrations d'anneau, et de ce que les \(\gamma^n(x-\varepsilon(x))\), pour \(n\) et \(x\) variables, engendrent la filtration de \(\lambda\)-anneau.</p>
+<div class="thm thm-corollary corollaire" id="V.6.6.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.6.7.</span></div>
+  <div class="thm-body"><p>Soit \(A\) une \(K\)-algèbre graduée de caractéristique nulle, à degrés bornés ; alors les deux filtrations définies sur \(\operatorname{Ch}A\) sont identiques.</p></div>
+</div>
+<p>Supposons que \(\operatorname{Fil}^pA=0\), et soit \(x=(0,1+a_n+\cdots+a_p)\) un élément de \((\operatorname{Ch}A)_n\). Posons \(x'=(0,1+\frac{(-1)^{n-1}}{(n-1)!}a_n+a_{n+1}+\cdots+a_p)\) ; on a alors : \(\gamma^n(x')=(0,1+a_n+\cdots+a'_p)\), car \(x'\) est d'augmentation nulle. Par suite, \(x-\gamma^n(x')\in(\operatorname{Ch}A)_{n+1}\). En itérant l'opération \(p-n\) fois, on arrive à \((\operatorname{Ch}A)_{p+1}\), qui est nul, et on a donc écrit \(x\) comme un élément de \(\operatorname{Fil}^n\operatorname{Ch}A\). Compte tenu de (6.6.5), les deux filtrations sont donc identiques.</p>
+<h3 id="V.6.7">6.7.</h3>
+<p>On suppose maintenant que \(A\) est un \(\lambda\)-anneau augmenté vers \(K\), l'homomorphisme d'augmentation étant noté \(\varepsilon\). On dispose donc sur \(A\) de la filtration canonique de \(\lambda\)-anneau augmenté, et on peut donc associer à \(\operatorname{Gr}A\) son anneau de Chern.</p>
+<p>Si \(x\in A\), alors \(\gamma_t(x-\varepsilon(x))\in\widehat G(A)\) par définition de la filtration de \(\lambda\)-anneau augmenté. On note \(c(x)\) et on appelle <u>classe de Chern totale de \(x\)</u> l'image de \(\gamma_t(x-\varepsilon(x))\) dans \(\widehat G(A)/\widehat G'(A)=1+\widehat{\operatorname{Gr}A}^+\) ; on note \(c^i(x)\), et on appelle \(i\)-ième classe de Chern de \(x\), le \(i\)-ième coefficient de \(c(x)\) ; on a donc :</p>
+<div class="display-formula">\[(6.7.1)\qquad
+c^i(x)=\operatorname{cl}_{\operatorname{Gr}^iA}(\gamma^i(x-\varepsilon(x)))\ ;\quad c(x)=1+c^1(x)+\cdots\]</div>
+<p>On pose alors :</p>
+<div class="display-formula">\[(6.7.2)\qquad\widetilde c(x)=(\varepsilon(x),c(x)),\]</div>
+<p>et on appelle \(\widetilde c(x)\) la classe de Chern complétée de \(x\).</p>
+<div class="thm thm-plain proposition" id="V.6.8">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.8.</span></div>
+  <div class="thm-body"><p>La classe de Chern complétée \(\widetilde c:A\longrightarrow\operatorname{Ch}(\operatorname{Gr}A)\), est un \(K\)-\(\lambda\)-homomorphisme de \(K\)-\(\lambda\)-algèbres augmentées.</p></div>
+</div>
+<p>Il est clair que l'homomorphisme ainsi défini est additif ; pour vérifier qu'il est multiplicatif, on écrit :</p>
+<div class="display-formula">\[
+\begin{aligned}
+\gamma_t(xy-\varepsilon(xy))
+&amp;=\gamma_t(\varepsilon(y)(x-\varepsilon(x))).\gamma_t(\varepsilon(x)(y-\varepsilon(y))).\gamma_t((x-\varepsilon(x))(y-\varepsilon(y)))\\
+&amp;=(\gamma_t(x-\varepsilon(x)))^{\varepsilon(y)}.(\gamma_t(y-\varepsilon(y)))^{\varepsilon(x)}.(\gamma_t(x-\varepsilon(x))\nabla\gamma_t(y-\varepsilon(y)))
+\end{aligned}\]</div>
+<p>d'où le résultat d'après (6.1.2) en passant au quotient.</p>
+<p>Si \(a\in K\), \(\widetilde c(a)=(a,1)\), donc \(\widetilde c\) est un homomorphisme de \(K\)-algèbres ; de plus il est compatible aux augmentations.</p>
+<p>Il reste enfin à voir que c'est un \(\lambda\)-homomorphisme. Il faut donc montrer la commutativité du diagramme :</p>
+<div class="display-formula">\[
+\xymatrix{
+A\ar[r]^{\gamma_t}\ar[d]_{\widetilde c}&amp;\widehat G(A)\ar[d]^{\widehat G_g(\widetilde c)}\\
+\operatorname{Ch}A\ar[r]_{\gamma_t}&amp;\widehat G_g(\operatorname{Ch}A)
+}\]</div>
+<p>Par additivité, il suffit de la montrer pour les éléments de \(K\), pour lesquels elle est évidente, et pour les éléments d'augmentation nulle de \(A\), pour lesquels elle résulte, d'après la définition de \(c\) et (6.1.4), de celle du diagramme (3.7.2).</p>
+<div class="thm thm-plain proposition" id="V.6.9">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.9.</span></div>
+  <div class="thm-body"><p>Soit \(A\) une \(K\)-\(\lambda\)-algèbre augmentée, \(z\in\operatorname{Fil}^mA\) ; alors :</p>
+  <div class="display-formula">\[\gamma^m(z)\equiv(-1)^{m-1}(m-1)!z\pmod{\operatorname{Fil}^{m+1}A},\]</div>
+  <p>i.e.</p>
+  <div class="display-formula">\[c^m(z)=\operatorname{cl}_{\operatorname{Gr}^mA}((-1)^{m-1}(m-1)!\,z).\]</div></div>
+</div>
+<p>Il faut voir que ces deux éléments donnent même image dans \(\operatorname{Gr}^mA\), c'est-à-dire que la \(m\)-ième classe de Chern de \(z\) est l'image de \((-1)^{m-1}(m-1)!z\).</p>
+<p>On peut écrire \(z\) comme une somme \(\sum a.\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)\), avec \(a\in A\), \(\varepsilon(x_i)=0\) pour tout \(i\), et \(i_1+\cdots+i_k\geq m\). On a alors :</p>
+<div class="display-formula">\[\widetilde c(z)=\sum\widetilde c(a).\widetilde c(\gamma^{i_1}(x_1))\cdots\widetilde c(\gamma^{i_k}(x_k))\]</div>
+<p>Comme \(\widetilde c\) est un \(\lambda\)-homomorphisme, on peut écrire :</p>
+<div class="display-formula">\[\widetilde c(\gamma^{i_j}(x_j))=\gamma^{i_j}(\widetilde c(x_j)).\]</div>
+<p>Compte tenu de la définition de \(c\), et de (6.6.4), on obtient :</p>
+<div class="display-formula">\[\widetilde c(\gamma^{i_j}(x_j))=(0,1+(-1)^{i_j-1}(i_j-1)!\,\gamma^{i_j}(x_j)+\cdots)\]</div>
+<p>D'après (6.5.3), et le fait que \(\widetilde c(a)=(a,1)\), on obtient finalement :</p>
+<div class="display-formula">\[
+\begin{aligned}
+\widetilde c(z)&amp;=\sum\bigl(0,(1+(-1)^{i_1+\cdots+i_k-1}(i_1+\cdots+i_k-1)!\,\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)+\cdots)^a\bigr)\\
+&amp;=\Bigl(0,1+\sum_{\substack{(x_1,\ldots,x_k)\\i_1+\cdots+i_k=m}}(-1)^{m-1}(m-1)!\,a\,\gamma^{i_1}(x_1)\cdots\gamma^{i_k}(x_k)+\cdots\Bigr)\\
+&amp;=(0,1+(-1)^{m-1}(m-1)!\,\bar z+\cdots),
+\end{aligned}\]</div>
+<p>d'où le résultat.</p>
+<div class="thm thm-plain proposition" id="V.6.10">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.10.</span></div>
+  <div class="thm-body"><p>Soient \(K\) un anneau binômial, \(R\) une \(K\)-\(\lambda\)-algèbre augmentée, \(N\) un élément de \(R\) tel que \(\lambda^k(N)=0\) pour \(k&gt;d\), et \(x\in\operatorname{Fil}^1R\). Alors :</p>
+  <div class="display-formula">\[\gamma^{d+i}(N,x)-(-1)^{d+i-1}(d+i-1)!x\in\operatorname{Fil}^{i+1}R.\]</div></div>
+</div>
+<p>On peut trouver des éléments \(z_{\alpha,j}\) \(R\), et \(a_\alpha\in K\) tels que :</p>
+<div class="display-formula">\[x=\sum_\alpha a_\alpha\gamma^{i_1}(x_{\alpha,1})\cdots\gamma^{i_k}(x_{\alpha,k}),\]</div>
+<p>avec \(i_1+\cdots+i_k\geq i\), et \(\varepsilon(z_{\alpha,j})=0\) pour tout \(\alpha\) et tout \(j\). Soit \(R_0\) la \(K\)-\(\lambda\)-algèbre engendrée par des générateurs \(N'_0,X_{\alpha,j}\) soumis aux relations :</p>
+<div class="display-formula">\[\gamma^k(N'_0)=0\quad\text{pour }k&gt;d.\]</div>
+<p>On définit un homomorphisme d'augmentation \(R_0\longrightarrow K\) par \(\varepsilon(N'_0)=\varepsilon(X_{\alpha,j})=0\). D'après (4.9.1), \(R_0\) est l'anneau des polynômes à coefficients dans \(K\) par rapport aux indéterminées \(\gamma^n(N'_0)\), avec \(1\leq n\leq d\), et \(\gamma^p(X_{\alpha,j})\) avec \(p\geq1\), et la \(\lambda\)-filtration de \(R_0\) est identique à sa filtration par le poids, en attribuant le poids \(k\) à \(\gamma^k(N'_0)\) et \(\gamma^k(X_{\alpha,j})\) (4.12 et 4.15).</p>
+<p>On pose :</p>
+<div class="display-formula">\[X_0=\sum_\alpha a_\alpha\gamma^{i_1}(X_{\alpha,1})\cdots\gamma^{i_k}(X_{\alpha,k}),\]</div>
+<p>et on va montrer 6.10 d'abord pour \(X_0\) et \(N'_0=N_0+d\) (qui vérifient bien les hypothèses de 6.10). Compte tenu de la remarque faite plus haut sur la filtration de \(R_0\), il suffit pour cela de montrer que :</p>
+<div class="display-formula">\[\gamma^{d+i}(N_0,X_0)\gamma^d(N'_0)-(-1)^{d+i-1}(d+i-1)!X_0\gamma^d(N'_0)\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Or on a \(\lambda_{-1}(N_0)=(-1)^d\gamma^d(N_0)\) ; cette relation s'écrit donc :</p>
+<div class="display-formula">\[(-1)^d\gamma^{d+i}(X_0\,(-1)^d\gamma^d(N'_0))-(-1)^{d+i-1}(d+i-1)!X_0\gamma^d(N'_0)\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Posons \(z=(-1)^dX_0\gamma^d(N'_0)\) ; alors \(z\in\operatorname{Fil}^{d+i}R_0\), et on est ramené à montrer :</p>
+<div class="display-formula">\[\gamma^{d+i}(z)-(-1)^{d+i-1}(d+i-1)!z\in\operatorname{Fil}^{d+i+1}R_0.\]</div>
+<p>Or ceci résulte de 6.9.</p>
+<p>Pour déduire 6.10 de ce cas particulier, on considère le \(K\)-\(\lambda\)-homomorphisme \(R_0\longrightarrow R\) qui envoie \(N'_0\) sur \(N-d\) et \(X_{\alpha,j}\) sur \(x_{\alpha,j}\) pour tout \(\alpha\) et tout \(j\) (4.7). Cet homomorphisme est compatible aux \(\lambda\)-filtrations, et envoie \(N_0\) sur \(N\), et \(X_0\) sur \(X\), d'où le résultat.</p>
+<div class="thm thm-plain proposition" id="V.6.11">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.11.</span></div>
+  <div class="thm-body"><p>On suppose que \(K\) est de caractéristique nulle. Soit \(n\geq0\) un entier. Alors, le foncteur \(\operatorname{Ch}\) est une équivalence de catégories de la catégorie des \(K\)-algèbres graduées \(\Lambda\) telles que \(\Lambda_0=K\), \(\Lambda_k=0\) pour \(k&gt;n\), dans la catégorie des \(K\)-\(\lambda\)-algèbres augmentées \(\Lambda\) telles que \(\operatorname{Fil}^{n+1}\Lambda=0\) ; un foncteur quasi-inverse est donné par \(\Lambda\rightsquigarrow\operatorname{Gr}\Lambda\).</p></div>
+</div>
+<p>Soit \(\Lambda\) une \(K\)-algèbre graduée telle que \(\Lambda_k=0\) pour \(k&gt;n\), munie de la filtration associée à sa graduation ; alors \((\operatorname{Ch}\Lambda)_{n+1}=0\), donc \(\operatorname{Fil}^{n+1}\operatorname{Ch}\Lambda=0\) (6.6.5). Réciproquement, si \(\Lambda\) est une \(K\)-algèbre augmentée telle que \(\operatorname{Fil}^{n+1}\Lambda=0\), alors \(\operatorname{Gr}^0\Lambda=K\), \(\operatorname{Gr}^k\Lambda=0\) pour \(k&gt;n\).</p>
+<p>On va définir des isomorphismes de foncteurs :</p>
+<div class="display-formula">\[\Lambda\longrightarrow\operatorname{Gr}(\operatorname{Ch}\Lambda),\qquad
+\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda).\]</div>
+<p>Comme \(\Lambda\) est à graduation finie, les gradués associés aux filtrations sur \(\operatorname{Ch}\Lambda\) de \(\lambda\)-anneau et par le degré sont identiques (6.6.7). On définit alors \(u:\Lambda\longrightarrow\operatorname{Gr}_{\deg}(\operatorname{Ch}\Lambda)\) par l'identité sur \(\Lambda_0\) et par :</p>
+<div class="display-formula">\[\forall i&gt;1,\ \forall a_i\in\Lambda_i,\quad
+u(a_i)=\operatorname{cl}_{\operatorname{Gr}^i}(0,1+(-1)^{i-1}(i-1)!a_i),\]</div>
+<p>et on prolonge par additivité. D'après la relation (6.5.3), c'est un homomorphisme d'anneaux gradués, et il est facile de voir qu'il est compatible aux opérations de \(K\). Le morphisme inverse \(u^{-1}\) peut être défini ainsi : \(\forall i\geq1\), \(\forall\bar\varphi\in\operatorname{Gr}^i(\operatorname{Ch}\Lambda)\), le \(i\)-ième coefficient \(a_i\) de \(\varphi\) ne dépend pas de la façon dont \(\bar\varphi\) a été remonté dans \((\operatorname{Ch}\Lambda)_i\), et on pose :</p>
+<div class="display-formula">\[u^{-1}(\bar\varphi)=\frac{(-1)^{i-1}}{(i-1)!}\,a_i.\]</div>
+<p>L'homomorphisme \(u\) est donc un isomorphisme.</p>
+<p>L'isomorphisme \(\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\) est défini par la classe de Chern complétée \(\widetilde c\). Pour vérifier qu'elle définit bien un isomorphisme, il suffit de vérifier que l'homomorphisme obtenu par passage aux gradués associés en est un, les filtrations étant discrètes. On obtient donc :</p>
+<div class="display-formula">\[
+\operatorname{Gr}\Lambda\mathrel{\mathop{\longrightarrow}^{\operatorname{Gr}(\widetilde c)}}
+\operatorname{Gr}_\lambda(\operatorname{Ch}(\operatorname{Gr}\Lambda))\simeq
+\operatorname{Gr}_{\deg}(\operatorname{Ch}(\operatorname{Gr}\Lambda))
+\mathrel{\mathop{\longrightarrow}^{u^{-1}}}\operatorname{Gr}\Lambda.\]</div>
+<p>Il suffit de montrer que le composé est l'identité. Comme les homomorphismes sont des homomorphismes de \(K\)-algèbres graduées, il suffit, d'après la définition de la filtration de \(\lambda\)-anneau de \(\Lambda\), de montrer que c'est l'identité pour les \(\overline{\gamma^i(x)}\), avec \(\varepsilon(x)=0\). On obtient alors :</p>
+<div class="display-formula">\[\operatorname{Gr}(\widetilde c)(\overline{\gamma^i(x)})=\operatorname{cl}_{\operatorname{Gr}^i}(\gamma^i(\widetilde c(x))).\]</div>
+<p>Or \(\gamma^i(\widetilde c(x))=(0,1+(-1)^{i-1}(i-1)!c^i(x)+\cdots)\), d'après (6.6.4) ; donc</p>
+<div class="display-formula">\[\operatorname{cl}_{\operatorname{Gr}^i}(\gamma^i(\widetilde c(x)))=u(c^i(x)),\]</div>
+<p>ce qui montre que \(u^{-1}\circ\operatorname{Gr}(\widetilde c)=\operatorname{Id}\).</p>
+<div class="thm thm-corollary corollaire" id="V.6.12">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.12.</span></div>
+  <div class="thm-body"><p>Si \(K\) est de caractéristique nulle, et \(\Lambda\) une \(K\)-\(\lambda\)-algèbre de filtration discrète, alors la classe de Chern complétée :</p>
+  <div class="display-formula">\[\widetilde c:\Lambda\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\]</div>
+  <p>est un isomorphisme.</p></div>
+</div>
+<p>La démonstration est contenue dans celle de 6.11.</p>
+<div class="thm thm-definition definition" id="V.6.13">
+  <div class="thm-head"><span class="thm-name">Définition</span> <span class="thm-num">6.13.</span></div>
+  <div class="thm-body"><p>Soit \(A\) une \(K\)-algèbre graduée, et \(\Lambda\) une \(K\)-\(\lambda\)-algèbre augmentée ; on appelle théorie de Chern de \(\Lambda\) à valeurs dans \(A\) tout \(\lambda\)-homomorphisme : \(\Lambda\longrightarrow\operatorname{Ch}(A)\), compatible avec les augmentations.</p></div>
+</div>
+<p>On définit un foncteur sur la catégorie des \(K\)-algèbres graduées, à valeurs dans la catégorie des ensembles, en associant à toute \(K\)-algèbre graduée \(A\) l'ensemble des théories de Chern de \(\Lambda\) à valeurs dans \(A\), soit \(\operatorname{Hom}_\lambda(\Lambda,\operatorname{Ch}(A))\).</p>
+<div class="thm thm-plain proposition" id="V.6.14">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.14.</span></div>
+  <div class="thm-body"><p>Le foncteur défini en 6.13 est représentable. Si \(K\) est de caractéristique nulle, et \(\Lambda\) de filtration discrète, il est représenté par le gradué associé à \(\Lambda\).</p></div>
+</div>
+<p>Montrons d'abord le premier point. On considère la \(K\)-algèbre graduée engendrée par des générateurs \(c^i(x)\), avec \(i\geq1\), \(x\in\operatorname{Fil}^1\Lambda\), \(c^i(x)\) étant de degré \(i\), et on fait son quotient par les relations suivantes :</p>
+<div class="display-formula">\[
+\begin{aligned}
+&amp;\text{i)}\quad c^k(x+y)=\sum_{i+j=k}c^i(x)c^j(y),\quad\text{pour }k\geq1,\ x,y\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{ii)}\quad c^k(xy)=P''_k(c^i(x),c^j(y))\ \text{(cf. 6.1)},\quad\text{pour }k\geq1,\ x,y\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{iii)}\quad c^k(ax)=R_{k,a}(c^i(x))\ \text{(cf. 6.1)},\quad\text{pour }k\geq1,\ a\in K,\ x\in\operatorname{Fil}^1\Lambda\ ;\\
+&amp;\text{iv)}\quad c^k(\gamma^j(x))=Q''_{j,k}(c^i(x))\ \text{(cf. 6.1)},\quad\text{pour }j,k\geq1,\ x\in\operatorname{Fil}^1\Lambda,
+\end{aligned}\]</div>
+<p>Ces relations étant isobares, le quotient est une \(K\)-algèbre graduée \(\Omega\). On définit un morphisme \(\Lambda\mathrel{\mathop{\longrightarrow}^{\widetilde c_0}}\operatorname{Ch}(\Omega)\) par :</p>
+<div class="display-formula">\[x\rightsquigarrow(\varepsilon(x),1+c^1(x-\varepsilon(x))+\cdots).\]</div>
+<p>Les relations imposées montrent que c'est une théorie de Chern de \(\Lambda\) à valeurs dans \(\Omega\). Si de plus on a une théorie de Chern \(f\), à valeurs dans une \(K\)-algèbre graduée \(A\), on a de façon unique un homomorphisme : \(\Omega\to A\), tel que \(f\) se factorise par \(\operatorname{Ch}(\Omega)\) ; il est défini en envoyant, pour tout \(i\geq1\), et tout \(x\in\operatorname{Fil}^1\Lambda\), l'élément \(c^i(x)\) sur le \(i\)-ième coefficient de \(f(x)\) (ce qui est bien défini car \(f\) est un \(\lambda\)-homomorphisme).</p>
+<p>Supposons maintenant \(K\) de caractéristique nulle, et \(\Lambda\) de filtration discrète ; soit \(n\) tel que \(\operatorname{Fil}^n\Lambda=0\). Alors l'algèbre graduée \(\Omega\) est nulle en degrés \(\geq n\). Pour le montrer, il faut montrer que pour \(x_1,\ldots,x_p\in\operatorname{Fil}^1\Lambda\), et \(k_1+\cdots+k_p\geq n\), on a :</p>
+<div class="display-formula">\[c^{k_1}(x_1)\cdots c^{k_p}(x_p)=0.\]</div>
+<p>Or par hypothèse, on a :</p>
+<div class="display-formula">\[\gamma^{k_1}(x_1)\cdots\gamma^{k_p}(x_p)=0\ ;\]</div>
+<p>En appliquant le \(\lambda\)-homomorphisme \(\widetilde c_0\), on obtient :</p>
+<div class="display-formula">\[\gamma^{k_1}(\widetilde c_0(x_1))\cdots\gamma^{k_p}(\widetilde c_0(x_p))=(0,1).\]</div>
+<p>Or d'après (6.6.4) et (6.5.3), ceci entraine :</p>
+<div class="display-formula">\[(k_1+\cdots+k_p)!\,c^{k_1}(x_1)\cdots c^{k_p}(x_p)=0.\]</div>
+<p>Comme \(K\) est de caractéristique nulle, on a le résultat voulu.</p>
+<p>La propriété universelle de \(\Omega\) appliqué à l'homomorphisme canonique \(\widetilde c\) donne un diagramme commutatif :</p>
+<div class="display-formula">\[
+\xymatrix{
+\Lambda\ar[r]^{\widetilde c}\ar[d]_{\widetilde c_0}&amp;{\operatorname{Ch}(\operatorname{Gr}\Lambda)}\\
+{\operatorname{Ch}(\Omega)}\ar[ur]&amp;
+}\]</div>
+<p>D'après la proposition 6.11, l'homomorphisme : \(\Omega\longrightarrow\operatorname{Gr}\Lambda\) est un isomorphisme si et seulement si l'homomorphisme : \(\operatorname{Ch}(\Omega)\longrightarrow\operatorname{Ch}(\operatorname{Gr}\Lambda)\) en est un. Comme il est visiblement surjectif, ce dernier l'est aussi, et il suffit donc de montrer que \(\operatorname{Ch}(\Omega)\to\operatorname{Ch}(\operatorname{Gr}\Lambda)\) est injectif. Par fonctorialité de \(\operatorname{Ch}\), on obtient le diagramme :</p>
+<div class="display-formula">\[
+\xymatrix{
+\Lambda\ar[r]^{\widetilde c_0}\ar[d]_{\widetilde c}&amp;{\operatorname{Ch}(\Omega)}\ar[d]^{\widetilde c}\\
+{\operatorname{Ch}(\operatorname{Gr}\Lambda)}\ar[r]_{\operatorname{Ch}(\widetilde c_0)}&amp;{\operatorname{Ch}(\operatorname{Gr}_\lambda(\operatorname{Ch}(\Omega)))}
+}\ ;\]</div>
+<p>comme \(\Omega\) est à degrés bornés, la flèche verticale de droite est un isomorphisme (6.12), et en utilisant 6.11, on obtient donc un morphisme : \(\operatorname{Gr}\Lambda\longrightarrow\Omega\), le composé des deux étant l'identité d'après la propriété universelle de \(\Omega\).</p>
+<nav class="pager"><span><a href="V-5.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="V-7.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="/sga6.html#V-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '/sga6.html#' + id;
+  }
+});
+</script>
+</body>
+</html>
