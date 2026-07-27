@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the landing page (index.html) and the static text edition (read/) from
-data/<vol>/<lang>/ JSON, plus sitemap.xml, robots.txt and llms.txt.
+"""Build the landing page (index.html), the About page (about.html) and the static
+text edition (read/) from data/<vol>/<lang>/ JSON, plus sitemap.xml, robots.txt
+and llms.txt.
 
-index.html is generated, not hand-written: its per-volume cards (French title,
-English title, source edition) all come from data/<vol>/config.json, so they
-cannot drift from the data. Edit the configs — or ROOT_CSS / build_root_index
-here — never index.html itself.
+index.html and about.html are generated, not hand-written: index.html's per-volume
+cards (French title, English title, source edition) all come from
+data/<vol>/config.json, so they cannot drift from the data. Edit the configs — or
+ROOT_CSS / build_root_index / build_about here — never the HTML itself.
 
 Why: the interactive viewer renders everything client-side from JSON, so search
 engines and AI crawlers (which mostly don't execute JS) see empty shells. This
@@ -24,7 +25,7 @@ scripts/stamp_version.sh, which documents the other half of the same hook):
 
     if git diff --cached --name-only | grep -qE '^(data/|scripts/build_static_pages\\.py)'; then
       scripts/build_static_pages.py || exit 1
-      git add index.html read sitemap.xml robots.txt llms.txt
+      git add index.html about.html read sitemap.xml robots.txt llms.txt
     fi
 """
 import html
@@ -119,7 +120,7 @@ ROOT_CSS = """
   header { background: var(--accent); color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
   header h1 { margin: 0 0 .4rem; font-size: 1.8rem; letter-spacing: .02em; }
   header .sitename { margin: 0; font-size: 1.05rem; opacity: .85; font-style: italic; }
-  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
   ul.volumes { list-style: none; margin: 0; padding: 0; }
   li.volume { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
   li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
@@ -129,7 +130,35 @@ ROOT_CSS = """
   .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
   .vol-edition { display: block; font-size: .78rem; color: var(--muted);
     margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1.5rem; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
+  .colophon { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    border-top: 1px solid var(--border); padding-top: 1.3rem; }
+  .colophon p { margin: 0; max-width: 36em; color: var(--muted); font-size: .85rem; }
+  .colophon a { color: var(--accent); text-underline-offset: .15em; }
+  /* Square buttons echoing the volume cards above: same border, radius and paper. */
+  .links { display: flex; gap: .5rem; flex-shrink: 0; }
+  .links a { display: flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem;
+    border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--accent);
+    transition: background-color .12s, border-color .12s, color .12s; }
+  .links a:hover, .links a:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links svg { display: block; width: 18px; height: 18px; fill: currentColor; }
+  @media (max-width: 30rem) {
+    .colophon { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  }
+"""
+
+# /about.html — appended to CSS (the reader's text column), not a replacement: the
+# page is prose, so it wants the same 46rem measure and crumbs as a section page.
+# Only the two-language split needs rules of its own.
+ABOUT_CSS = """
+  main h1 { margin-bottom: .2rem; }
+  main h2 { font-size: 1.1rem; margin: 1.8rem 0 .4rem; }
+  section.lang { padding-top: .5rem; }
+  section.lang + section.lang { margin-top: 2.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border); }
+  .contact { font-size: .95rem; }
+  .credits { margin-top: 2.5rem; font-size: .82rem; color: var(--muted); }
 """
 
 # Cross-references in the text point at anchors that live on other pages of the
@@ -269,9 +298,18 @@ def head_html(lang, title, desc, canon, alts, ogtype, ld, extra="", css=None, og
     return "\n".join(lines)
 
 
-def mathjax_html(mj):
+# Hop from a page back up to the site root, by where the page is written. Every
+# in-page link and asset src is built from this rather than being root-absolute
+# ("/…"), so the pages resolve from a file:// preview or a copied-out directory,
+# not only from the deployed domain root. Canonical/og:url/hreflang stay absolute.
+# index.html and about.html are already at the root and link to each other by name.
+REL_HUB = "../"          # read/index.html
+REL_PAGE = "../../../"   # read/<vol>/<lang>/<page>.html
+
+
+def mathjax_html(mj, root):
     cfg = {
-        "loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "/viewer/vendor/xyjax"}},
+        "loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": root + "viewer/vendor/xyjax"}},
         "tex": {
             "packages": {"[+]": (mj or {}).get("packages") or ["xypic", "ams", "color", "mathtools"]},
             "inlineMath": [["\\(", "\\)"]],
@@ -283,14 +321,14 @@ def mathjax_html(mj):
     }
     return (
         "<script>window.MathJax = %s;</script>\n" % json.dumps(cfg, ensure_ascii=False)
-        + '<script src="/viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>'
+        + '<script src="%sviewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>' % root
     )
 
 
-def crumbs_html(lang, vol_short, vol_toc_rel, chlabel, ui):
+def crumbs_html(lang, vol_short, vol_toc_rel, chlabel, ui, root):
     parts = [
-        '<a href="/">%s</a>' % ui["home"],
-        '<a href="/read/">%s</a>' % ui["textedition"],
+        '<a href="%sindex.html">%s</a>' % (root, ui["home"]),
+        '<a href="%sread/">%s</a>' % (root, ui["textedition"]),
         '<a href="%s">%s</a>' % (vol_toc_rel, esc(vol_short)),
     ]
     if chlabel:
@@ -302,7 +340,7 @@ def build_volume(slug, counters):
     ddir = ROOT / "data" / slug
     cfg = load(ddir / "config.json")
     manifest = load(ddir / "fr" / "manifest.json")
-    shell = "/%s.html" % slug
+    shell = "%s%s.html" % (REL_PAGE, slug)
     mj = cfg.get("mathjax")
     langs = [cfg["baseLang"]] + cfg["rightLangs"]
 
@@ -389,9 +427,9 @@ def build_volume(slug, counters):
             viewer = '<p class="viewer-link"><a href="%s#%s">%s</a></p>' % (shell, esc(pid), ui["viewer"])
 
             doc = "\n".join([
-                head_html(lang, title, desc, canon, alts, "article", ld, mathjax_html(mj)),
+                head_html(lang, title, desc, canon, alts, "article", ld, mathjax_html(mj, REL_PAGE)),
                 "<body>",
-                crumbs_html(lang, short, "./", chlabel, ui),
+                crumbs_html(lang, short, "./", chlabel, ui, REL_PAGE),
                 "<main>",
                 page_body_html(page, lang),
                 pager,
@@ -440,7 +478,7 @@ def build_volume(slug, counters):
         doc = "\n".join([
             head_html(lang, title, truncate("%s. %s" % (book, ui["sitedesc"]), 250), canon, alts, "website", ld),
             "<body>",
-            crumbs_html(lang, short, "./", "", ui),
+            crumbs_html(lang, short, "./", "", ui, REL_PAGE),
             "<main>",
             "<h1>%s</h1>" % esc(book),
             '<p class="viewer-link"><a href="%s">%s</a></p>' % (shell, ui["viewer"]),
@@ -457,6 +495,11 @@ def build_volume(slug, counters):
 
 GENERATED_BANNER = "<!-- Generated by scripts/build_static_pages.py from data/<vol>/config.json — do not edit by hand. -->"
 
+# Who to write to, and where the sources live. Used by the index.html colophon
+# and by the About page, which says the same thing at length.
+ORG_URL = "https://github.com/MathTranslations"
+ORG_MAIL = "mathtranslations@googlegroups.com"
+
 # Visible page heading; SITE_NAME sits under it as the smaller French work title.
 # Distinct from ROOT_TITLE, which is the SEO-live <title>/og:title.
 ROOT_H1 = "English translation of Grothendieck's SGA"
@@ -467,6 +510,38 @@ ROOT_DESC = ("Édition en ligne bilingue du Séminaire de Géométrie Algébriqu
              "parallèle. Bilingual online edition of Grothendieck's SGA seminars: full French text with "
              "English translation.")
 ROOT_OGDESC = "Texte intégral français et traduction anglaise de SGA 1, 2, 3, 4, 4½, 5, 6 et 7, en lecture parallèle."
+
+# index.html colophon. Two marks rather than a link list: the copy already names
+# the mailing address, so About and GitHub only need to be reachable, not
+# described. Both are 16×16 Octicons (info, mark-github) — same grid and mass, so
+# they read as a pair. A solid info disc was tried first and outweighed the
+# octocat next to it.
+ICON_ABOUT = ('<svg viewBox="0 0 16 16" aria-hidden="true">'
+              '<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 '
+              '0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 '
+              '1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>'
+              "</svg>")
+ICON_GITHUB = ('<svg viewBox="0 0 16 16" aria-hidden="true">'
+               '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 '
+               '0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 '
+               '1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 '
+               '0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 '
+               '2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 '
+               '3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 '
+               '0016 8c0-4.42-3.58-8-8-8z"/></svg>')
+
+# Titles are bilingual because the page is; the copy itself stays English, as the
+# <h1> does.
+FOOTER = """<footer>
+  <div class="colophon">
+    <p>An open-source project, free for everyone. Corrections, typos and suggestions are welcome —
+    write to <a href="mailto:%s">%s</a>.</p>
+    <nav class="links" aria-label="Project">
+      <a href="about.html" title="About / À propos" aria-label="About / À propos">%s</a>
+      <a href="%s" title="MathTranslations on GitHub" aria-label="MathTranslations on GitHub">%s</a>
+    </nav>
+  </div>
+</footer>""" % (ORG_MAIL, ORG_MAIL, ICON_ABOUT, ORG_URL, ICON_GITHUB)
 
 
 def build_root_index(cfgs):
@@ -530,14 +605,100 @@ def build_root_index(cfgs):
         "\n".join("    " + c for c in cards),
         "  </ul>",
         "</main>",
-        "<footer>Bilingual viewer of Séminaire de Géométrie Algébrique du Bois-Marie (SGA), "
-        "by Grothendieck et al.<br>",
-        '<a href="read/">Édition texte statique / Static text edition</a></footer>',
+        FOOTER,
         "</body>",
         "</html>",
         "",
     ])
     (ROOT / "index.html").write_text(doc, encoding="utf-8")
+
+
+ABOUT_TITLE = "About / À propos — Séminaire de Géométrie Algébrique du Bois-Marie (SGA)"
+ABOUT_DESC = ("Who maintains this bilingual SGA edition, which source text each volume is built from "
+              "(arXiv LaTeX for SGA 1 and 2, Dan Miller's typesetting for SGA 4½, scanned print editions "
+              "for the rest), and how the English translation was produced.")
+
+
+def build_about():
+    """about.html — provenance and contact, English then French.
+
+    One page carries both languages (rather than an fr/en pair like read/) because
+    it is short and the two halves say the same thing; the <html lang> is English
+    and the French half is marked lang="fr" so crawlers segment it correctly."""
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About / À propos",
+        "url": SITE + "/about.html",
+        "inLanguage": ["en", "fr"],
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "MathTranslations",
+            "url": ORG_URL,
+            "email": ORG_MAIL,
+        },
+        "about": {"@type": "CreativeWorkSeries", "name": SITE_NAME, "author": "A. Grothendieck et al."},
+    }
+    head = head_html("en", ABOUT_TITLE, ABOUT_DESC, SITE + "/about.html", [], "website", ld,
+                     css=CSS + ABOUT_CSS)
+    # Not GENERATED_BANNER: this page's copy lives in build_about, not in the configs.
+    banner = "<!-- Generated by scripts/build_static_pages.py (build_about) — do not edit by hand. -->"
+    en = [
+        '<section class="lang" lang="en">',
+        "<h1>About this project</h1>",
+        "<p>This is an open-source project, available for free for everyone. It is maintained by the "
+        '<a href="%s">MathTranslations</a> organization. Corrections, typo reports and suggestions '
+        'are very welcome — write to <a href="mailto:%s" class="contact">%s</a>.</p>' % (ORG_URL, ORG_MAIL, ORG_MAIL),
+        "<h2>Sources</h2>",
+        "<p>SGA 1 and SGA 2 are built from the LaTeX sources published on arXiv "
+        '(<a href="https://arxiv.org/abs/math/0206203">math/0206203</a> and '
+        '<a href="https://arxiv.org/abs/math/0511279">math/0511279</a>). SGA 4½ is built from the '
+        'LaTeX edition typeset by Dan Miller (<a href="https://github.com/NomiL/sga4.5">NomiL/sga4.5</a>). '
+        "The remaining volumes were transcribed from scanned PDFs of the published editions — the "
+        "Springer <i>Lecture Notes in Mathematics</i> volumes, and for SGA 3 the revised 2008–2011 "
+        're-edition. The exact edition used for each volume is listed on the <a href="index.html">home page</a>.</p>',
+        "<h2>Translation</h2>",
+        "<p>The English translation was produced with Claude Opus 4.8 and ChatGPT 5.6 Sol. The French "
+        "text is the reference: where the two disagree, trust the French. We plan to re-translate the "
+        "corpus for better quality as stronger models are released.</p>",
+        "</section>",
+    ]
+    fr = [
+        '<section class="lang" lang="fr">',
+        "<h1>À propos de ce projet</h1>",
+        "<p>Ce projet est libre et open source, disponible gratuitement pour tous. Il est maintenu par l'organisation "
+        '<a href="%s">MathTranslations</a>. Toute correction, signalement de coquille ou suggestion est '
+        'la bienvenue à <a href="mailto:%s" class="contact">%s</a>.</p>' % (ORG_URL, ORG_MAIL, ORG_MAIL),
+        "<h2>Sources</h2>",
+        "<p>SGA 1 et SGA 2 sont composés à partir des sources LaTeX publiées sur arXiv "
+        '(<a href="https://arxiv.org/abs/math/0206203">math/0206203</a> et '
+        '<a href="https://arxiv.org/abs/math/0511279">math/0511279</a>). SGA 4½ reprend l\'édition LaTeX '
+        'composée par Dan Miller (<a href="https://github.com/NomiL/sga4.5">NomiL/sga4.5</a>). Les autres '
+        "volumes ont été transcrits à partir des PDF numérisés des éditions publiées — les volumes Springer "
+        "<i>Lecture Notes in Mathematics</i>, et pour SGA 3 la réédition révisée 2008–2011. L'édition exacte "
+        'de chaque volume est indiquée sur la <a href="index.html">page d\'accueil</a>.</p>',
+        "<h2>Traduction</h2>",
+        "<p>La traduction anglaise a été réalisée avec Claude Opus 4.8 et ChatGPT 5.6 Sol. Le texte français "
+        "fait foi : en cas de divergence, c'est lui qui prime. Nous prévoyons de retraduire l'ensemble du "
+        "corpus à mesure que paraîtront des modèles plus performants.</p>",
+        "</section>",
+    ]
+    doc = "\n".join([
+        head.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + banner, 1),
+        "<body>",
+        '<nav class="crumbs"><a href="index.html">Accueil / Home</a></nav>',
+        "<main>",
+        "\n".join(en),
+        "\n".join(fr),
+        '<p class="credits">Mathematics is rendered with '
+        '<a href="https://www.mathjax.org/">MathJax 3</a> (Apache-2.0) and '
+        '<a href="https://github.com/sonoisa/XyJax-v3">XyJax-v3</a> (MIT), both bundled with the viewer.</p>',
+        "</main>",
+        "</body>",
+        "</html>",
+        "",
+    ])
+    (ROOT / "about.html").write_text(doc, encoding="utf-8")
 
 
 def build_hub(vol_titles):
@@ -547,8 +708,8 @@ def build_hub(vol_titles):
         short, rest = split_book_title(vol_titles[slug]["fr"])
         rows.append(
             '<li><strong>%s</strong> — %s<br><a href="%s/fr/">Texte français</a> · '
-            '<a href="%s/en/">English translation</a> · <a href="/%s.html">fr ∥ en</a></li>'
-            % (esc(short), esc(rest), slug, slug, slug)
+            '<a href="%s/en/">English translation</a> · <a href="%s%s.html">fr ∥ en</a></li>'
+            % (esc(short), esc(rest), slug, slug, REL_HUB, slug)
         )
     canon = SITE + "/read/"
     ld = {
@@ -559,7 +720,7 @@ def build_hub(vol_titles):
     doc = "\n".join([
         head_html("fr", "SGA — Édition texte / Text edition", UI["fr"]["sitedesc"], canon, [], "website", ld),
         "<body>",
-        '<nav class="crumbs"><a href="/">Accueil / Home</a></nav>',
+        '<nav class="crumbs"><a href="%sindex.html">Accueil / Home</a></nav>' % REL_HUB,
         "<main>",
         "<h1>Édition texte / Text edition</h1>",
         "<p>%s</p>" % esc(UI["fr"]["sitedesc"]),
@@ -669,6 +830,15 @@ def build_llms(vol_titles, counters):
         "",
         "- Side-by-side bilingual reading: %s/sga4.html#I-1 (hash = section or anchor id)" % SITE,
         "",
+        "## About",
+        "",
+        "- [About / À propos](%s/about.html): open-source project maintained by the MathTranslations "
+        "organization (%s, corrections to %s). SGA 1 and 2 are set from the arXiv LaTeX sources "
+        "(math/0206203, math/0511279), SGA 4½ from Dan Miller's typesetting (github.com/NomiL/sga4.5), "
+        "the other volumes transcribed from scanned print editions. The English translation was produced "
+        "with Claude Opus 4.8 and ChatGPT 5.6 Sol; the French text is the reference."
+        % (SITE, ORG_URL, ORG_MAIL),
+        "",
     ]
     (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
@@ -678,7 +848,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     counters = {"pages": 0, "tocs": 0, "chapters": 0}
-    urls = [(SITE + "/", None), (SITE + "/read/", None)]
+    urls = [(SITE + "/", None), (SITE + "/read/", None), (SITE + "/about.html", None)]
     urls += [("%s/%s.html" % (SITE, s), None) for s in VOLS]
     cfgs, vol_titles = {}, {}
     for slug in VOLS:
@@ -688,6 +858,7 @@ def main():
         counters["chapters"] += len(load(ROOT / "data" / slug / "fr" / "manifest.json")["chapters"])
         urls += build_volume(slug, counters)
     build_root_index(cfgs)
+    build_about()
     build_hub(vol_titles)
     build_sitemap(urls)
     build_robots()
