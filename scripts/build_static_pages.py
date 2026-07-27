@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Build the static text edition (read/) from data/<vol>/<lang>/ JSON, plus
-sitemap.xml, robots.txt and llms.txt.
+"""Build the landing page (index.html) and the static text edition (read/) from
+data/<vol>/<lang>/ JSON, plus sitemap.xml, robots.txt and llms.txt.
+
+index.html is generated, not hand-written: its per-volume cards (French title,
+English title, source edition) all come from data/<vol>/config.json, so they
+cannot drift from the data. Edit the configs — or ROOT_CSS / build_root_index
+here — never index.html itself.
 
 Why: the interactive viewer renders everything client-side from JSON, so search
 engines and AI crawlers (which mostly don't execute JS) see empty shells. This
@@ -13,6 +18,14 @@ Idempotent: read/ is wiped and regenerated on every run; output is
 deterministic (no timestamps). Run after any data/ change:
 
     scripts/build_static_pages.py
+
+Or let the pre-commit hook do it (recreate on a fresh clone — see also
+scripts/stamp_version.sh, which documents the other half of the same hook):
+
+    if git diff --cached --name-only | grep -qE '^(data/|scripts/build_static_pages\\.py)'; then
+      scripts/build_static_pages.py || exit 1
+      git add index.html read sitemap.xml robots.txt llms.txt
+    fi
 """
 import html
 import json
@@ -27,15 +40,6 @@ OUT = ROOT / "read"
 
 # slug == directory under data/ ; shell == the interactive viewer page
 VOLS = ["sga1", "sga2", "sga3", "sga4", "sga4.5", "sga5", "sga6", "sga7"]
-
-# sga1–3 configs carry no English pageTitle/bookTitle (the viewer falls back to
-# the French chrome). Supplied here rather than in data/ — sync_data.sh would
-# clobber config.json edits.
-EN_TITLES = {
-    "sga1": ("SGA 1", "SGA 1 — Étale Coverings and the Fundamental Group"),
-    "sga2": ("SGA 2", "SGA 2 — Local Cohomology of Coherent Sheaves and Local and Global Lefschetz Theorems"),
-    "sga3": ("SGA 3", "SGA 3 — Group Schemes"),
-}
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
 <script>
@@ -98,6 +102,34 @@ CSS = """
   ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
   ol.toc-sections li { margin:.2rem 0; }
   .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+"""
+
+# Landing page (/index.html) styling — same palette as the reader above, but a
+# card list instead of a text column, so it carries none of the theorem/proof
+# rules. Each card stacks three tiers: French title, English title (from
+# config.languages.en.bookTitle) and the source edition (config.version).
+ROOT_CSS = """
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --sidebar-bg:#f1efe9; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  header { background: var(--accent); color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .4rem; font-size: 1.8rem; letter-spacing: .02em; }
+  header .sitename { margin: 0; font-size: 1.05rem; opacity: .85; font-style: italic; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  ul.volumes { list-style: none; margin: 0; padding: 0; }
+  li.volume { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
+  li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
+  li.volume a:hover { background: var(--sidebar-bg); }
+  .vol-num { display: block; font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .2rem; }
+  .vol-title { display: block; font-size: 1.1rem; }
+  .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
+  .vol-edition { display: block; font-size: .78rem; color: var(--muted);
+    margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1.5rem; }
 """
 
 # Cross-references in the text point at anchors that live on other pages of the
@@ -195,7 +227,17 @@ def chapter_label(ch):
     return num or ""
 
 
-def head_html(lang, title, desc, canon, alts, ogtype, ld, extra=""):
+def split_book_title(book):
+    """'SGA 1 — Revêtements étales…' → ('SGA 1', 'Revêtements étales…').
+
+    Falls back to (book, book) when the em dash is absent."""
+    if "—" not in book:
+        return book, book
+    short, rest = book.split("—", 1)
+    return short.strip(), rest.strip()
+
+
+def head_html(lang, title, desc, canon, alts, ogtype, ld, extra="", css=None, ogdesc=None):
     lines = [
         "<!DOCTYPE html>",
         '<html lang="%s">' % lang,
@@ -213,11 +255,11 @@ def head_html(lang, title, desc, canon, alts, ogtype, ld, extra=""):
         '<meta property="og:site_name" content="%s">' % esc(SITE_NAME),
         '<meta property="og:type" content="%s">' % ogtype,
         '<meta property="og:title" content="%s">' % esc(title),
-        '<meta property="og:description" content="%s">' % esc(desc),
+        '<meta property="og:description" content="%s">' % esc(ogdesc or desc),
         '<meta property="og:url" content="%s">' % esc(canon),
         '<meta property="og:locale" content="%s">' % ("fr_FR" if lang == "fr" else "en_US"),
         '<link rel="icon" href="data:,">',
-        "<style>%s</style>" % CSS,
+        "<style>%s</style>" % (css or CSS),
     ]
     if ld:
         lines.append('<script type="application/ld+json">%s</script>' % jsonld(ld))
@@ -282,10 +324,7 @@ def build_volume(slug, counters):
     for lang in langs:
         ui = UI[lang]
         lcfg = cfg["languages"][lang]
-        if "bookTitle" in lcfg:
-            short, book = lcfg["pageTitle"], lcfg["bookTitle"]
-        else:
-            short, book = EN_TITLES[slug]
+        short, book = lcfg["pageTitle"], lcfg["bookTitle"]
         vol_dir = OUT / slug / lang
         vol_dir.mkdir(parents=True, exist_ok=True)
         present = [(ch, pid) for ch, pid in seq if has_content(chapters[lang][ch["id"]].get(pid))]
@@ -416,16 +455,100 @@ def build_volume(slug, counters):
     return urls
 
 
+GENERATED_BANNER = "<!-- Generated by scripts/build_static_pages.py from data/<vol>/config.json — do not edit by hand. -->"
+
+# Visible page heading; SITE_NAME sits under it as the smaller French work title.
+# Distinct from ROOT_TITLE, which is the SEO-live <title>/og:title.
+ROOT_H1 = "English translation of Grothendieck's SGA"
+
+ROOT_TITLE = "Séminaire de Géométrie Algébrique du Bois-Marie (SGA) — édition bilingue fr · en"
+ROOT_DESC = ("Édition en ligne bilingue du Séminaire de Géométrie Algébrique du Bois-Marie (SGA 1–7) de "
+             "A. Grothendieck et collaborateurs : texte intégral français et traduction anglaise, en lecture "
+             "parallèle. Bilingual online edition of Grothendieck's SGA seminars: full French text with "
+             "English translation.")
+ROOT_OGDESC = "Texte intégral français et traduction anglaise de SGA 1, 2, 3, 4, 4½, 5, 6 et 7, en lecture parallèle."
+
+
+def build_root_index(cfgs):
+    """index.html — landing page, one card per volume.
+
+    Every visible string comes from data/<vol>/config.json: the French and
+    English bookTitle and the `version` (source edition) line. Both languages
+    are emitted into the HTML — no toggle, no runtime fetch — so crawlers that
+    don't run JS still see the full bilingual list."""
+    cards = []
+    books = []
+    for i, slug in enumerate(VOLS):
+        cfg = cfgs[slug]
+        langs = cfg["languages"]
+        fr_book, en_book = langs["fr"]["bookTitle"], langs["en"]["bookTitle"]
+        short = langs["fr"]["pageTitle"]
+        _, fr_title = split_book_title(fr_book)
+        _, en_title = split_book_title(en_book)
+        version = (cfg.get("version") or "").strip()
+        parts = [
+            '<span class="vol-num">%s</span>' % esc(short),
+            '<span class="vol-title" lang="fr">%s</span>' % esc(fr_title),
+            '<span class="vol-title-en" lang="en">%s</span>' % esc(en_title),
+        ]
+        if version:
+            parts.append('<span class="vol-edition">%s</span>' % esc(version))
+        cards.append('<li class="volume"><a href="%s.html">\n      %s\n    </a></li>'
+                     % (slug, "\n      ".join(parts)))
+        book = {
+            "@type": "Book", "name": fr_book, "alternateName": en_book,
+            "url": "%s/%s.html" % (SITE, slug), "inLanguage": ["fr", "en"],
+            "author": "A. Grothendieck et al.",
+        }
+        if version:
+            book["isBasedOn"] = version
+        books.append({"@type": "ListItem", "position": i + 1, "item": book})
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite", "name": SITE_NAME, "alternateName": "SGA", "url": SITE + "/",
+                "inLanguage": ["fr", "en"],
+                "about": {"@type": "CreativeWorkSeries", "name": SITE_NAME, "author": "A. Grothendieck et al."},
+            },
+            {"@type": "ItemList", "name": SITE_NAME, "itemListElement": books},
+        ],
+    }
+    extra = '<link rel="alternate" type="text/plain" href="%s/llms.txt">' % SITE
+    head = head_html("fr", ROOT_TITLE, ROOT_DESC, SITE + "/", [], "website", ld,
+                     extra=extra, css=ROOT_CSS, ogdesc=ROOT_OGDESC)
+    doc = "\n".join([
+        head.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + GENERATED_BANNER, 1),
+        "<body>",
+        "<header>",
+        '  <h1 lang="en">%s</h1>' % esc(ROOT_H1),
+        '  <p class="sitename" lang="fr">%s</p>' % esc(SITE_NAME),
+        "</header>",
+        "<main>",
+        '  <ul class="volumes">',
+        "\n".join("    " + c for c in cards),
+        "  </ul>",
+        "</main>",
+        "<footer>Bilingual viewer of Séminaire de Géométrie Algébrique du Bois-Marie (SGA), "
+        "by Grothendieck et al.<br>",
+        '<a href="read/">Édition texte statique / Static text edition</a></footer>',
+        "</body>",
+        "</html>",
+        "",
+    ])
+    (ROOT / "index.html").write_text(doc, encoding="utf-8")
+
+
 def build_hub(vol_titles):
     """read/index.html — bilingual hub + short prose about the edition."""
     rows = []
     for slug in VOLS:
-        fr, en = vol_titles[slug]["fr"], vol_titles[slug]["en"]
+        short, rest = split_book_title(vol_titles[slug]["fr"])
         rows.append(
             '<li><strong>%s</strong> — %s<br><a href="%s/fr/">Texte français</a> · '
             '<a href="%s/en/">English translation</a> · <a href="/%s.html">fr ∥ en</a></li>'
-            % (esc(fr.split("—")[0].strip()), esc(fr.split("—", 1)[1].strip() if "—" in fr else fr),
-               slug, slug, slug)
+            % (esc(short), esc(rest), slug, slug, slug)
         )
     canon = SITE + "/read/"
     ld = {
@@ -531,10 +654,9 @@ def build_llms(vol_titles, counters):
         "",
     ]
     for slug in VOLS:
-        fr, en = vol_titles[slug]["fr"], vol_titles[slug]["en"]
+        short, rest = split_book_title(vol_titles[slug]["fr"])
         lines.append("- [%s](%s/read/%s/fr/): %s — [English](%s/read/%s/en/)"
-                     % (fr.split("—")[0].strip(), SITE, slug, fr.split("—", 1)[1].strip() if "—" in fr else fr,
-                        SITE, slug))
+                     % (short, SITE, slug, rest, SITE, slug))
     lines += [
         "",
         "## Data API (CORS-open JSON)",
@@ -558,21 +680,21 @@ def main():
     counters = {"pages": 0, "tocs": 0, "chapters": 0}
     urls = [(SITE + "/", None), (SITE + "/read/", None)]
     urls += [("%s/%s.html" % (SITE, s), None) for s in VOLS]
-    vol_titles = {}
+    cfgs, vol_titles = {}, {}
     for slug in VOLS:
         cfg = load(ROOT / "data" / slug / "config.json")
-        vol_titles[slug] = {
-            l: (d["bookTitle"] if "bookTitle" in d else EN_TITLES[slug][1])
-            for l, d in cfg["languages"].items()
-        }
+        cfgs[slug] = cfg
+        vol_titles[slug] = {l: d["bookTitle"] for l, d in cfg["languages"].items()}
         counters["chapters"] += len(load(ROOT / "data" / slug / "fr" / "manifest.json")["chapters"])
         urls += build_volume(slug, counters)
+    build_root_index(cfgs)
     build_hub(vol_titles)
     build_sitemap(urls)
     build_robots()
     build_llms(vol_titles, counters)
-    print("read/: %d section pages, %d TOC pages (+hub); sitemap.xml: %d URLs; robots.txt, llms.txt written."
-          % (counters["pages"], counters["tocs"], len(urls)))
+    print("index.html (%d volumes); read/: %d section pages, %d TOC pages (+hub); "
+          "sitemap.xml: %d URLs; robots.txt, llms.txt written."
+          % (len(VOLS), counters["pages"], counters["tocs"], len(urls)))
 
 
 if __name__ == "__main__":
