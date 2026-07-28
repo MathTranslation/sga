@@ -5,4 +5,4 @@
 English translations of the Séminaire de Géométrie Algébrique du Bois-Marie
 (SGA 1–7), with a side-by-side French/English viewer.
 
-This is an open-source project, available for free for everyone. Corrections, typos and suggestions are welcome. Please write to mathtranslations@googlegroups.com.
+This is an open-source project, available for free for everyone. Corrections and suggestions are welcome. Please write to mathtranslation@googlegroups.com.
