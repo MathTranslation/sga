@@ -107,8 +107,11 @@ CSS = """
 
 # Landing page (/index.html) styling — same palette as the reader above, but a
 # card list instead of a text column, so it carries none of the theorem/proof
-# rules. Each card stacks three tiers: French title, English title (from
-# config.languages.en.bookTitle) and the source edition (config.version).
+# rules. Each card shows two tiers: French title and English title (from
+# config.languages.en.bookTitle). The source edition (config.version) is the
+# long, rarely-needed line, so it moves into a tooltip behind the ⓘ button in
+# the card's top-right corner — still in the HTML for crawlers, out of the way
+# for readers.
 ROOT_CSS = """
   :root { --accent:#7a1f1f; --bg:#fbfaf7; --sidebar-bg:#f1efe9; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
   * { box-sizing: border-box; }
@@ -122,14 +125,33 @@ ROOT_CSS = """
   header .sitename { margin: 0; font-size: 1.05rem; opacity: .85; font-style: italic; }
   main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
   ul.volumes { list-style: none; margin: 0; padding: 0; }
-  li.volume { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
-  li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
+  li.volume { position: relative; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
+  li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 3.4rem 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
   li.volume a:hover { background: var(--sidebar-bg); }
   .vol-num { display: block; font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .2rem; }
   .vol-title { display: block; font-size: 1.1rem; }
   .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
-  .vol-edition { display: block; font-size: .78rem; color: var(--muted);
-    margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }
+  /* ⓘ button + its tooltip: siblings, not nested, so the button's accessible
+     name stays the label and the edition line is only its description. Shown on
+     :hover for the mouse and on :focus for keyboard and touch (a tap focuses).
+     The glyph is bare — no border, no fill — because it sits inside a card that
+     is already a box, and the tooltip adds a second one. It keeps a 1.7rem
+     invisible hit area so it stays a comfortable touch target. The tooltip
+     opens upward from the button's top-right corner, so it never covers the
+     titles of the card it belongs to. */
+  .vol-info { position: absolute; top: .75rem; right: .75rem; display: flex; align-items: center;
+    justify-content: center; width: 1.7rem; height: 1.7rem; padding: 0; cursor: help;
+    border: 0; background: none; color: #b3ada0; transition: color .12s; }
+  .vol-info:hover, .vol-info:focus-visible { color: var(--accent); }
+  .vol-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 50%; }
+  .vol-info svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+  .vol-edition { position: absolute; bottom: calc(100% - .55rem); right: .75rem; z-index: 3;
+    width: max-content; max-width: min(24rem, 66vw); padding: .5rem .7rem;
+    font-family: inherit; font-size: .78rem; line-height: 1.45; text-align: left; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px; background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s, visibility .12s; }
+  .vol-info:hover ~ .vol-edition, .vol-info:focus ~ .vol-edition { opacity: 1; visibility: visible; }
   footer { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
   .colophon { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
     border-top: 1px solid var(--border); padding-top: 1.3rem; }
@@ -566,10 +588,16 @@ def build_root_index(cfgs):
             '<span class="vol-title" lang="fr">%s</span>' % esc(fr_title),
             '<span class="vol-title-en" lang="en">%s</span>' % esc(en_title),
         ]
+        card = '<a href="%s.html">\n      %s\n    </a>' % (slug, "\n      ".join(parts))
         if version:
-            parts.append('<span class="vol-edition">%s</span>' % esc(version))
-        cards.append('<li class="volume"><a href="%s.html">\n      %s\n    </a></li>'
-                     % (slug, "\n      ".join(parts)))
+            eid = "edition-%s" % slug
+            card += (
+                '\n    <button type="button" class="vol-info" aria-describedby="%s"'
+                ' aria-label="Source edition / Édition source">%s</button>'
+                '\n    <span class="vol-edition" role="tooltip" id="%s">%s</span>'
+                % (eid, ICON_ABOUT, eid, esc(version))
+            )
+        cards.append('<li class="volume">%s</li>' % card)
         book = {
             "@type": "Book", "name": fr_book, "alternateName": en_book,
             "url": "%s/%s.html" % (SITE, slug), "inLanguage": ["fr", "en"],

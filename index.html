@@ -34,14 +34,33 @@
   header .sitename { margin: 0; font-size: 1.05rem; opacity: .85; font-style: italic; }
   main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
   ul.volumes { list-style: none; margin: 0; padding: 0; }
-  li.volume { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
-  li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
+  li.volume { position: relative; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; background: #fff; }
+  li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 3.4rem 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
   li.volume a:hover { background: var(--sidebar-bg); }
   .vol-num { display: block; font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .2rem; }
   .vol-title { display: block; font-size: 1.1rem; }
   .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
-  .vol-edition { display: block; font-size: .78rem; color: var(--muted);
-    margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }
+  /* ⓘ button + its tooltip: siblings, not nested, so the button's accessible
+     name stays the label and the edition line is only its description. Shown on
+     :hover for the mouse and on :focus for keyboard and touch (a tap focuses).
+     The glyph is bare — no border, no fill — because it sits inside a card that
+     is already a box, and the tooltip adds a second one. It keeps a 1.7rem
+     invisible hit area so it stays a comfortable touch target. The tooltip
+     opens upward from the button's top-right corner, so it never covers the
+     titles of the card it belongs to. */
+  .vol-info { position: absolute; top: .75rem; right: .75rem; display: flex; align-items: center;
+    justify-content: center; width: 1.7rem; height: 1.7rem; padding: 0; cursor: help;
+    border: 0; background: none; color: #b3ada0; transition: color .12s; }
+  .vol-info:hover, .vol-info:focus-visible { color: var(--accent); }
+  .vol-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 50%; }
+  .vol-info svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+  .vol-edition { position: absolute; bottom: calc(100% - .55rem); right: .75rem; z-index: 3;
+    width: max-content; max-width: min(24rem, 66vw); padding: .5rem .7rem;
+    font-family: inherit; font-size: .78rem; line-height: 1.45; text-align: left; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px; background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s, visibility .12s; }
+  .vol-info:hover ~ .vol-edition, .vol-info:focus ~ .vol-edition { opacity: 1; visibility: visible; }
   footer { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
   .colophon { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
     border-top: 1px solid var(--border); padding-top: 1.3rem; }
@@ -73,50 +92,58 @@
       <span class="vol-num">SGA 1</span>
       <span class="vol-title" lang="fr">Revêtements Étales et Groupe Fondamental</span>
       <span class="vol-title-en" lang="en">Étale Coverings and the Fundamental Group</span>
-      <span class="vol-edition">Société mathématique de France, Documents Mathématiques 3 (réédition de Lecture Notes in Mathematics 224, Springer-Verlag, 1971)</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga1" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga1">Société mathématique de France, Documents Mathématiques 3 (réédition de Lecture Notes in Mathematics 224, Springer-Verlag, 1971)</span></li>
     <li class="volume"><a href="sga2.html">
       <span class="vol-num">SGA 2</span>
       <span class="vol-title" lang="fr">Cohomologie Locale des Faisceaux Cohérents et Théorèmes de Lefschetz Locaux et Globaux</span>
       <span class="vol-title-en" lang="en">Local Cohomology of Coherent Sheaves and Local and Global Lefschetz Theorems</span>
-      <span class="vol-edition">Société mathématique de France, Documents Mathématiques 4 (réédition de Advanced Studies in Pure Mathematics 2, North-Holland, Amsterdam, 1968)</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga2" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga2">Société mathématique de France, Documents Mathématiques 4 (réédition de Advanced Studies in Pure Mathematics 2, North-Holland, Amsterdam, 1968)</span></li>
     <li class="volume"><a href="sga3.html">
       <span class="vol-num">SGA 3</span>
       <span class="vol-title" lang="fr">Schémas en Groupes</span>
       <span class="vol-title-en" lang="en">Group Schemes</span>
-      <span class="vol-edition">Réédition révisée 2008–2011 de Lecture Notes in Mathematics 151, 152, 153, Springer-Verlag, 1970</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga3" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga3">Réédition révisée 2008–2011 de Lecture Notes in Mathematics 151, 152, 153, Springer-Verlag, 1970</span></li>
     <li class="volume"><a href="sga4.html">
       <span class="vol-num">SGA 4</span>
       <span class="vol-title" lang="fr">Théorie des Topos et Cohomologie Étale des Schémas</span>
       <span class="vol-title-en" lang="en">Theory of Topoi and Étale Cohomology of Schemes</span>
-      <span class="vol-edition">Lecture Notes in Mathematics 269, 270, 305, Springer-Verlag, 1972–1973</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga4" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga4">Lecture Notes in Mathematics 269, 270, 305, Springer-Verlag, 1972–1973</span></li>
     <li class="volume"><a href="sga4.5.html">
       <span class="vol-num">SGA 4½</span>
       <span class="vol-title" lang="fr">Cohomologie Étale</span>
       <span class="vol-title-en" lang="en">Étale Cohomology</span>
-      <span class="vol-edition">Lecture Notes in Mathematics 569, Springer-Verlag, 1977</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga4.5" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga4.5">Lecture Notes in Mathematics 569, Springer-Verlag, 1977</span></li>
     <li class="volume"><a href="sga5.html">
       <span class="vol-num">SGA 5</span>
       <span class="vol-title" lang="fr">Cohomologie ℓ-adique et Fonctions L</span>
       <span class="vol-title-en" lang="en">ℓ-adic Cohomology and L-functions</span>
-      <span class="vol-edition">Lecture Notes in Mathematics 589, Springer-Verlag, 1977</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga5" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga5">Lecture Notes in Mathematics 589, Springer-Verlag, 1977</span></li>
     <li class="volume"><a href="sga6.html">
       <span class="vol-num">SGA 6</span>
       <span class="vol-title" lang="fr">Théorie des Intersections et Théorème de Riemann-Roch</span>
       <span class="vol-title-en" lang="en">Intersection Theory and the Riemann-Roch Theorem</span>
-      <span class="vol-edition">Lecture Notes in Mathematics 225, Springer-Verlag, 1971</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga6" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga6">Lecture Notes in Mathematics 225, Springer-Verlag, 1971</span></li>
     <li class="volume"><a href="sga7.html">
       <span class="vol-num">SGA 7</span>
       <span class="vol-title" lang="fr">Groupes de Monodromie en Géométrie Algébrique</span>
       <span class="vol-title-en" lang="en">Monodromy Groups in Algebraic Geometry</span>
-      <span class="vol-edition">Lecture Notes in Mathematics 288, 340, Springer-Verlag, 1972–1973</span>
-    </a></li>
+    </a>
+    <button type="button" class="vol-info" aria-describedby="edition-sga7" aria-label="Source edition / Édition source"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></button>
+    <span class="vol-edition" role="tooltip" id="edition-sga7">Lecture Notes in Mathematics 288, 340, Springer-Verlag, 1972–1973</span></li>
   </ul>
 </main>
 <footer>
