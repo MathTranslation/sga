@@ -23,6 +23,8 @@ overridable via the `data-config` attribute on the bootstrap `<script>`).
 | `notrans` | recommended | Notice shown in the right column when a page has no translation in that language. |
 | `loadErr` | recommended | Prefix for a load-error message (e.g. `"Loading error: "`). |
 | `backref` | recommended | `title` of the footnote back-reference arrow (e.g. `"back"`). |
+| `pagerPrev` / `pagerNext` | recommended | Direction words on the previous/next links below the text (the arrows are added by the viewer). Default `"Previous"` / `"Next"`. |
+| `pagerNav` | recommended | `aria-label` of the previous/next nav. Default `"Page navigation"`. |
 | `pageTitle` | base lang only | Sets `document.title`. |
 | `bookTitle` | base lang only | Sets the topbar `#book-title`. |
 | `toc` | base lang only | `aria-label` of the sidebar. |
@@ -48,8 +50,10 @@ The bootstrap fixes the rest of the MathJax setup generically: SVG output, `\(..
   "rightLangs": ["en"],
   "languages": {
     "fr": { "label": "FR", "pageTitle": "My paper", "bookTitle": "My paper",
-            "toc": "Contents", "notrans": "(no translation)", "loadErr": "Error: ", "backref": "back" },
-    "en": { "label": "EN", "notrans": "(no translation)", "loadErr": "Error: ", "backref": "back" }
+            "toc": "Contents", "notrans": "(no translation)", "loadErr": "Error: ", "backref": "back",
+            "pagerPrev": "Previous", "pagerNext": "Next", "pagerNav": "Page navigation" },
+    "en": { "label": "EN", "notrans": "(no translation)", "loadErr": "Error: ", "backref": "back",
+            "pagerPrev": "Previous", "pagerNext": "Next", "pagerNav": "Page navigation" }
   },
   "mathjax": { "macros": { "R": "{\\mathbf{R}}" } }
 }

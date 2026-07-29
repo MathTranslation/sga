@@ -19,6 +19,9 @@
     displayMode: 'both',                       // 'left' | 'right' | 'both' (persisted)
     chapterCache: {},                          // lang -> chapterId -> chapter JSON (created lazily)
     pageToChapter: {},                         // pageId -> chapterId
+    pageOrder: [],                             // every pageId, in reading order (drives prev/next)
+    pageMeta: {},                              // pageId -> {index, marker, title} for the pager labels
+    tocByPage: {},                             // pageId -> manifest toc entry
     anchorIndex: {},                           // elementId -> pageId
     currentPage: null
   };
@@ -127,8 +130,29 @@
       applyChrome();
       state.pageToChapter = {};
       state.anchorIndex = m.anchor_index || {};
+      state.tocByPage = {};
+      (m.toc || []).forEach(function (t) { state.tocByPage[t.page_id] = t; });
+      // Flatten every chapter's pages into one reading order — the sequence the
+      // sidebar shows top to bottom — and label each page for the prev/next pager:
+      // the chapter marker ("EXPOSÉ I") plus the chapter title on a landing page,
+      // or the page's own toc title on the pages after it.
+      state.pageOrder = [];
+      state.pageMeta = {};
       m.chapters.forEach(function (ch) {
-        (ch.page_ids || []).forEach(function (pid) { state.pageToChapter[pid] = ch.id; });
+        var marker = ((ch.alias ? ch.alias + ' ' : '') + (ch.number || '')).trim();
+        (ch.page_ids || []).forEach(function (pid, i) {
+          state.pageToChapter[pid] = ch.id;
+          var t = state.tocByPage[pid];
+          var title = i === 0 ? (ch.title || pid) : ((t && t.title) || pid);
+          state.pageMeta[pid] = {
+            index: state.pageOrder.length,
+            // Chapters with no printed number carry their own name as the number
+            // ("avertissement"); drop the marker then rather than repeat the title.
+            marker: marker.toLowerCase() === String(title).toLowerCase() ? '' : marker,
+            title: title
+          };
+          state.pageOrder.push(pid);
+        });
       });
       buildSidebar();
     });
@@ -136,8 +160,7 @@
 
   function buildSidebar() {
     var m = state.manifest;
-    var tocByPage = {};
-    m.toc.forEach(function (t) { tocByPage[t.page_id] = t; });
+    var tocByPage = state.tocByPage;
     var html = '';
     m.chapters.forEach(function (ch) {
       var pids = ch.page_ids || [];
@@ -218,12 +241,14 @@
         rPage = pickPage(rChapter, pageId);
       }
       renderAligned(frPage, rPage, rlang, rErr);
+      renderPager(pageId);
       markCurrent(pageId);
       if (keepScroll) elContent.scrollTop = prevScroll;
       else if (anchor) scrollToAnchor(anchor);
       else elContent.scrollTop = 0;
     }).catch(function (e) {
       elPanes.innerHTML = '<p class="error">' + strings(CFG.baseLang).loadErr + e.message + '</p>';
+      renderPager(pageId);       // keep a way out of a page that failed to load
     });
   }
 
@@ -353,6 +378,63 @@
     }
   }
 
+  /* ------------------------------------------------------------- pager ---
+     Previous / next links under the text, walking state.pageOrder (the same
+     sequence the sidebar lists). The links are plain "#pageId" anchors, so the
+     delegated click handler below routes them like any other internal link. */
+
+  // The pager is chrome, not content: it is created here rather than in the host
+  // page so every entry page (paper.template.html and its per-volume copies)
+  // gets it without an edit. It sits after #panes inside the scrolling #content.
+  function pagerEl() {
+    var el = document.getElementById('pager');
+    if (!el) {
+      el = document.createElement('nav');
+      el.id = 'pager';
+      (elContent || document.body).appendChild(el);
+    }
+    return el;
+  }
+
+  // Page titles come from the base-language manifest (like the sidebar), but the
+  // direction words are UI chrome: show them in the target language whenever it
+  // is on screen (right AND both modes), and in the base language only when the
+  // base column is alone.
+  function pagerString(key) {
+    var lang = state.displayMode === 'left' ? CFG.baseLang : state.rightLang;
+    var fallback = { pagerPrev: 'Previous', pagerNext: 'Next', pagerNav: 'Page navigation' };
+    return strings(lang)[key] || strings(CFG.baseLang)[key] || fallback[key];
+  }
+
+  function siblingPage(pageId, step) {
+    var meta = state.pageMeta[pageId];
+    if (!meta) return null;
+    return state.pageOrder[meta.index + step] || null;
+  }
+
+  function pagerLink(pid, kind, dir) {
+    var meta = state.pageMeta[pid] || { marker: '', title: pid };
+    return '<a class="pager-link pager-' + kind + '" rel="' + kind +
+           '" href="#' + encodeURIComponent(pid) + '">' +
+           '<span class="pager-dir">' + dir + '</span>' +
+           '<span class="pager-label">' +
+           (meta.marker ? '<span class="pager-marker">' + meta.marker + '</span> ' : '') +
+           meta.title + '</span></a>';
+  }
+
+  function renderPager(pageId) {
+    var el = pagerEl();
+    var prev = siblingPage(pageId, -1);
+    var next = siblingPage(pageId, 1);
+    var html = '';
+    if (prev) html += pagerLink(prev, 'prev', '← ' + pagerString('pagerPrev'));
+    if (next) html += pagerLink(next, 'next', pagerString('pagerNext') + ' →');
+    el.setAttribute('aria-label', pagerString('pagerNav'));
+    el.innerHTML = html;
+    el.hidden = !html;                       // single-page document: nothing to page through
+    if (html) typeset(el);                   // toc titles may carry math
+  }
+
   function scrollToAnchor(id) {
     var el = document.getElementById(id);
     // Canonical ids live in the left cell; when that cell is hidden (mode-right,
@@ -398,17 +480,35 @@
     showPage(r.page, r.anchor);
   }
 
+  function go(hash) {
+    if (history.pushState) history.pushState(null, '', hash);
+    navigate(hash);
+  }
+
   // intercept internal link clicks (incl. links inside rendered content)
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
-    var hash = a.getAttribute('href');
     e.preventDefault();
-    if (history.pushState) history.pushState(null, '', hash);
-    navigate(hash);
+    go(a.getAttribute('href'));
   });
 
   window.addEventListener('popstate', function () { navigate(location.hash); });
+
+  // ← / → page through the document, mirroring the pager. Ignored while typing
+  // (the comment editors) and whenever a modifier is held, so the browser keeps
+  // Alt+← for history and the shortcut never fights a text field.
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (!step || !state.currentPage) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
+    var pid = siblingPage(state.currentPage, step);
+    if (!pid) return;
+    e.preventDefault();
+    go('#' + encodeURIComponent(pid));
+  });
 
   // display-mode / language switch ([FR] [EN] [FR·EN]): picks which columns are
   // shown and, on the right/both buttons, which target language.

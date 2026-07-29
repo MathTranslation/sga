@@ -179,6 +179,29 @@ table.tabular td { padding: .15rem .5rem; vertical-align: top; }
 .anchor { display: block; height: 0; }
 .target-flash { background: #fff6c2; transition: background 1.2s; }
 
+/* ================================================================ pager ===
+   Previous / next links under the text (built by viewer.js renderPager). The
+   auto margins keep "next" hard right even when it is the only link, and the
+   max-width tracks #panes so the pager lines up with the column(s) above it. */
+#pager {
+  max-width: 1700px; margin: 3rem auto 0; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 1rem; align-items: stretch;
+}
+#pager[hidden] { display: none; }
+body.mode-left #pager, body.mode-right #pager { max-width: 850px; }
+.pager-link { min-width: 0; max-width: 48%; text-decoration: none; color: var(--text); }
+.pager-prev { margin-right: auto; }
+.pager-next { margin-left: auto; text-align: right; }
+.pager-dir {
+  display: block; font-size: .78rem; color: var(--muted);
+  font-variant: small-caps; letter-spacing: .04em;
+}
+.pager-label { display: block; font-size: .92rem; color: var(--link); }
+.pager-link:hover .pager-dir { color: var(--accent); }
+.pager-link:hover .pager-label { text-decoration: underline; }
+.pager-marker { color: var(--accent); font-weight: 700; margin-right: .35rem; }
+
 /* CJK fallback for the Chinese right pane (set el.lang='cn' in viewer.js) */
 [lang="cn"] { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
 
@@ -302,4 +325,8 @@ table.tabular td { padding: .15rem .5rem; vertical-align: top; }
     border-left: 2px solid var(--border); padding-left: .7rem;
     margin: 0 0 .4rem .1rem;
   }
+  /* stack the pager: prev above next, each still pinned to its own edge */
+  #pager { flex-direction: column; gap: .5rem; }
+  .pager-link { max-width: 100%; }
+  .pager-next { align-self: flex-end; }
 }
