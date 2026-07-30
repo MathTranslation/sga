@@ -294,7 +294,20 @@ def split_book_title(book):
     return short.strip(), rest.strip()
 
 
-def head_html(lang, title, desc, canon, alts, ogtype, ld, extra="", css=None, ogdesc=None):
+# The site icon, as three links: the .ico carries a hinted 16px frame for
+# non-SVG clients, icon.svg is what modern browsers scale, apple-touch-icon.png
+# is the home-screen tile. sizes="32x32" on the .ico is what makes Chrome prefer
+# the SVG. All three are relative to root, like every other asset here, so the
+# pages keep working from a file:// preview. Built by scripts/build_icons.js.
+ICON_LINKS = (
+    '<link rel="icon" href="%sfavicon.ico" sizes="32x32">\n'
+    '<link rel="icon" href="%sicon.svg" type="image/svg+xml">\n'
+    '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">'
+)
+
+
+def head_html(lang, title, desc, canon, alts, ogtype, ld, extra="", css=None, ogdesc=None,
+              root=""):
     lines = [
         "<!DOCTYPE html>",
         '<html lang="%s">' % lang,
@@ -315,7 +328,7 @@ def head_html(lang, title, desc, canon, alts, ogtype, ld, extra="", css=None, og
         '<meta property="og:description" content="%s">' % esc(ogdesc or desc),
         '<meta property="og:url" content="%s">' % esc(canon),
         '<meta property="og:locale" content="%s">' % ("fr_FR" if lang == "fr" else "en_US"),
-        '<link rel="icon" href="data:,">',
+        ICON_LINKS % (root, root, root),
         "<style>%s</style>" % (css or CSS),
     ]
     if ld:
@@ -455,7 +468,8 @@ def build_volume(slug, counters):
             viewer = '<p class="viewer-link"><a href="%s#%s">%s</a></p>' % (shell, esc(pid), ui["viewer"])
 
             doc = "\n".join([
-                head_html(lang, title, desc, canon, alts, "article", ld, mathjax_html(mj, REL_PAGE)),
+                head_html(lang, title, desc, canon, alts, "article", ld, mathjax_html(mj, REL_PAGE),
+                          root=REL_PAGE),
                 "<body>",
                 crumbs_html(lang, short, "./", chlabel, ui, REL_PAGE),
                 "<main>",
@@ -504,7 +518,8 @@ def build_volume(slug, counters):
         }
         title = "%s — %s" % (book, ui["toc"])
         doc = "\n".join([
-            head_html(lang, title, truncate("%s. %s" % (book, ui["sitedesc"]), 250), canon, alts, "website", ld),
+            head_html(lang, title, truncate("%s. %s" % (book, ui["sitedesc"]), 250), canon, alts,
+                      "website", ld, root=REL_PAGE),
             "<body>",
             crumbs_html(lang, short, "./", "", ui, REL_PAGE),
             "<main>",
@@ -759,7 +774,8 @@ def build_hub(vol_titles):
         "inLanguage": ["fr", "en"],
     }
     doc = "\n".join([
-        head_html("fr", "SGA — Édition texte / Text edition", UI["fr"]["sitedesc"], canon, [], "website", ld),
+        head_html("fr", "SGA — Édition texte / Text edition", UI["fr"]["sitedesc"], canon, [],
+                  "website", ld, root=REL_HUB),
         "<body>",
         '<nav class="crumbs"><a href="%sindex.html">Accueil / Home</a></nav>' % REL_HUB,
         "<main>",

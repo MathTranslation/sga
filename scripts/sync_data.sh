@@ -20,3 +20,23 @@ for v in "${VOLUMES[@]}"; do
   rsync -a --delete --exclude='proposals.json' --exclude='.DS_Store' "$src" "$dst"
   echo "$v: $(find "$dst" -type f | wc -l | tr -d ' ') files"
 done
+
+# sga-data names its own viewer pages "SGA N reviewer"; this site is the public
+# reading edition, where the volume is just "SGA N". pageTitle reaches the
+# reader twice — viewer.js sets document.title from it, and
+# build_static_pages.py uses it for read/ titles, breadcrumbs and the landing
+# cards — so strip the suffix here, at the one point both consumers read. Doing
+# it by hand in data/ would only last until the next rsync. Text substitution,
+# not a JSON round-trip, to keep the diff to the one line that changes.
+python3 - "$ROOT" <<'PY'
+import pathlib, re, sys
+
+root = pathlib.Path(sys.argv[1])
+pat = re.compile(r'("pageTitle"\s*:\s*"[^"]*?) reviewer"')
+for cfg in sorted(root.glob("data/*/config.json")):
+    old = cfg.read_text(encoding="utf-8")
+    new, n = pat.subn(r'\1"', old)
+    if n:
+        cfg.write_text(new, encoding="utf-8")
+        print("%s: dropped 'reviewer' from %d pageTitle(s)" % (cfg.parent.name, n))
+PY
