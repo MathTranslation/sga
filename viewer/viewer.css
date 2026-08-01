@@ -35,18 +35,37 @@ body {
   overflow-y: auto; background: var(--sidebar-bg);
   border-right: 1px solid var(--border); padding: .5rem 0; font-size: .9rem;
 }
-#sidebar .chap { margin: 0; }
-#sidebar .chap > a {
-  display: block; padding: .35rem .8rem; font-weight: 700; color: var(--text);
-  text-decoration: none; border-top: 1px solid var(--border);
+/* Collapsible TOC tree (buildSidebar): .toc-node > .toc-row (caret + link)
+   + optional .toc-kids. Only chapters show until a branch is opened by its
+   caret or automatically for the page being read. */
+#sidebar .toc-row { display: flex; align-items: baseline; }
+#sidebar .toc-row:hover { background: #e7e4db; }
+#sidebar .toc-caret {
+  flex: none; width: 1.1rem; padding: 0; margin-left: .2rem;
+  background: none; border: none; cursor: pointer; color: var(--muted);
+  font: inherit; font-size: .68rem; line-height: inherit; text-align: center;
+  transition: transform .15s;
 }
-#sidebar .chap > a .cnum { color: var(--accent); margin-right: .35rem; }
-#sidebar .chap > a:hover { background: #e7e4db; }
-#sidebar .pages a {
-  display: block; padding: .2rem .8rem .2rem 1.8rem; color: var(--link);
-  text-decoration: none; font-size: .85rem;
+#sidebar button.toc-caret::before { content: "▸"; }
+#sidebar .toc-node.open > .toc-row > button.toc-caret { transform: rotate(90deg); }
+#sidebar .toc-caret-none { cursor: default; }
+#sidebar .toc-row > a {
+  flex: 1; min-width: 0; display: block; padding: .2rem .8rem .2rem 0;
+  color: var(--link); text-decoration: none; font-size: .85rem;
 }
-#sidebar .pages a:hover { background: #e7e4db; }
+#sidebar .lvl0 > .toc-row { border-top: 1px solid var(--border); }
+#sidebar .lvl0 > .toc-row > a {
+  padding: .35rem .8rem .35rem 0; font-weight: 700;
+  color: var(--text); font-size: .9rem;
+}
+#sidebar .lvl0 > .toc-row > a .cnum { color: var(--accent); margin-right: .35rem; }
+#sidebar .lvl1 > .toc-row { padding-left: .9rem; }
+#sidebar .lvl2 > .toc-row { padding-left: 1.9rem; }
+#sidebar .lvl3 > .toc-row { padding-left: 2.9rem; }
+#sidebar .lvl2 > .toc-row > a, #sidebar .lvl3 > .toc-row > a { font-size: .8rem; }
+#sidebar .snum { color: var(--muted); font-weight: 600; margin-right: .35rem; }
+#sidebar .toc-node > .toc-kids { display: none; }
+#sidebar .toc-node.open > .toc-kids { display: block; }
 #sidebar a.current { background: #e0dccf; font-weight: 700; }
 main {
   flex: 1; min-width: 0; height: calc(100vh - 44px); overflow-y: auto; padding: 2rem 3rem 6rem;
@@ -109,6 +128,24 @@ a.ref:hover, a.eqref:hover { text-decoration: underline; }
 .proof.collapsed .proof-body { display: none; }
 .qed { float: right; font-style: normal; font-variant: small-caps; color: var(--muted); }
 
+/* Consecutive blocks may represent one long proof. Keep their dotted rule and
+   vertical rhythm continuous across aligned rows in both language columns. */
+.proof-part { margin: 0; }
+.cell > .proof-part.proof-first { margin-top: .9rem; }
+.proof-part.proof-last { margin-bottom: .9rem; }
+.proof-part > .proof-body { margin: 0 0 0 .5rem; }
+.proof-first > .proof-body { padding-top: .3rem; }
+.proof-cont > .proof-body { padding-top: .6rem; }
+.proof-last > .proof-body { padding-bottom: .3rem; }
+.proof-part > .proof-body > :first-child { margin-top: 0; }
+.proof-part > .proof-body > :last-child { margin-bottom: 0; }
+.align-row.proof-row { align-items: stretch; }
+.proof-row > .cell { display: flex; flex-direction: column; }
+.proof-row .proof-part {
+  flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0;
+}
+.proof-row .proof-part > .proof-body { flex: 1 1 auto; min-width: 0; }
+
 /* equations */
 .equation, .displaymath { overflow-x: auto; overflow-y: hidden; margin: .3rem 0; }
 /* Display math scrolls inside its own container instead of overflowing the
@@ -159,6 +196,18 @@ ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin: .5rem 0 .5rem
 [id$="footnotes"] ol { margin: 0; padding-left: 1.4rem; }
 [id$="footnotes"] li { margin: .25rem 0; }
 [id$="footnotes"] .backref { margin-left: .3rem; text-decoration: none; }
+
+/* Notes added by this edition use a separate, unnumbered apparatus. */
+.footnote-ref.ed-ref sup { color: var(--muted); }
+[id$="footnotes"] .ed-notes { margin-top: .7rem; }
+[id$="footnotes"] .ed-notes-caption {
+  margin: 0 0 .15rem; font-variant: small-caps; color: var(--muted);
+}
+[id$="footnotes"] .ed-notes ul { margin: 0; padding-left: 1.4rem; list-style: none; }
+[id$="footnotes"] .ed-notes li { position: relative; color: var(--muted); }
+[id$="footnotes"] .ed-notes li::before {
+  content: attr(data-marker); position: absolute; left: -1.1rem;
+}
 
 /* bibliography */
 dl.bibliography { font-size: .92rem; }

@@ -12,6 +12,8 @@ overridable via the `data-config` attribute on the bootstrap `<script>`).
 | `baseLang` | yes | The single **source** language code. Shown in the left column; drives the manifest, sidebar, navigation and anchor index. Must be a key in `languages`. |
 | `rightLangs` | yes | Array of **target** language codes (one or more) offered by the right-column switcher, in display order. The first is the default. Each must be a key in `languages`. |
 | `dataPath` | no | Base path of the content tree, relative to the page. Default `"data/"`. A trailing slash is optional (normalized). |
+| `version` | no | Free-text provenance of the source edition. Metadata only; the viewer does not display it. |
+| `transcription_note` | no | Free-text provenance of the base-language transcription and the source against which it was checked. Metadata only; the viewer does not display it. |
 | `languages` | yes | Map of language code → `{ label, … }` (see below). Must contain `baseLang` and every entry of `rightLangs`. |
 | `mathjax` | no | `{ macros, packages }` for MathJax (see below). Omit if the project has no math. |
 
@@ -23,6 +25,7 @@ overridable via the `data-config` attribute on the bootstrap `<script>`).
 | `notrans` | recommended | Notice shown in the right column when a page has no translation in that language. |
 | `loadErr` | recommended | Prefix for a load-error message (e.g. `"Loading error: "`). |
 | `backref` | recommended | `title` of the footnote back-reference arrow (e.g. `"back"`). |
+| `ednotes` | recommended | Caption above notes added by this edition, distinct from notes printed in the source. If omitted, the editorial-note list still renders without a caption. |
 | `pagerPrev` / `pagerNext` | recommended | Direction words on the previous/next links below the text (the arrows are added by the viewer). Default `"Previous"` / `"Next"`. |
 | `pagerNav` | recommended | `aria-label` of the previous/next nav. Default `"Page navigation"`. |
 | `pageTitle` | base lang only | Sets `document.title`. |

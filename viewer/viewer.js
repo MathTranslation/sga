@@ -131,7 +131,11 @@
       state.pageToChapter = {};
       state.anchorIndex = m.anchor_index || {};
       state.tocByPage = {};
-      (m.toc || []).forEach(function (t) { state.tocByPage[t.page_id] = t; });
+      // Page rows have no `anchor`; heading rows share the same page_id and must
+      // not overwrite the page title used by the pager and the level-1 TOC row.
+      (m.toc || []).forEach(function (t) {
+        if (!t.anchor) state.tocByPage[t.page_id] = t;
+      });
       // Flatten every chapter's pages into one reading order — the sequence the
       // sidebar shows top to bottom — and label each page for the prev/next pager:
       // the chapter marker ("EXPOSÉ I") plus the chapter title on a landing page,
@@ -158,9 +162,54 @@
     });
   }
 
+  // The sidebar is a collapsible tree over the manifest toc, rendered and
+  // typeset once. Page rows have no `anchor`; in-page heading rows do, along
+  // with a `level` (h3 -> 2, h4 -> 3). Untitled heading rows remain useful
+  // manifest data but are deliberately omitted from the visible tree.
+  var CARET_BTN = '<button type="button" class="toc-caret" aria-expanded="false"></button>';
+  var CARET_NONE = '<span class="toc-caret toc-caret-none"></span>';
+
   function buildSidebar() {
     var m = state.manifest;
     var tocByPage = state.tocByPage;
+    var subsByPage = {};
+    (m.toc || []).forEach(function (t) {
+      if (t.anchor) (subsByPage[t.page_id] = subsByPage[t.page_id] || []).push(t);
+    });
+
+    // Render one page's in-page headings as nested nodes. The rows arrive in
+    // document order; a deeper following row becomes the current row's child.
+    function anchorTree(pid) {
+      var rows = (subsByPage[pid] || []).filter(function (t) { return t.title; });
+      if (!rows.length) return '';
+      var html = '';
+      var open = [];
+      rows.forEach(function (t, i) {
+        while (open.length && open[open.length - 1] >= t.level) {
+          html += '</div></div>';
+          open.pop();
+        }
+        var next = rows[i + 1];
+        var kids = !!(next && next.level > t.level);
+        var link = '<a href="#' + encodeURIComponent(t.anchor) + '" data-anchor="' + t.anchor + '">' +
+                   (t.label ? '<span class="snum">' + t.label + '</span>' : '') + t.title + '</a>';
+        html += '<div class="toc-node lvl' + t.level + (kids ? ' has-kids' : '') +
+                '" data-key="' + t.anchor + '">' +
+                '<div class="toc-row">' + (kids ? CARET_BTN : CARET_NONE) + link + '</div>';
+        if (kids) {
+          html += '<div class="toc-kids">';
+          open.push(t.level);
+        } else {
+          html += '</div>';
+        }
+      });
+      while (open.length) {
+        html += '</div></div>';
+        open.pop();
+      }
+      return html;
+    }
+
     var html = '';
     m.chapters.forEach(function (ch) {
       var pids = ch.page_ids || [];
@@ -169,22 +218,70 @@
       // word; render it inside the number span so "EXPOSÉ I" reads as one marker.
       var label = (ch.alias ? ch.alias + ' ' : '') + (ch.number || '');
       var num = label ? '<span class="cnum">' + label + '</span>' : '';
-      html += '<div class="chap" data-chapter="' + ch.id + '">';
-      html += '<a href="#' + encodeURIComponent(landing) + '" data-page="' + landing + '">' +
-              num + ch.title + '</a>';
-      if (pids.length > 1) {
-        html += '<div class="pages">';
-        pids.slice(1).forEach(function (pid) {
-          var t = tocByPage[pid] || { title: pid };
-          html += '<a href="#' + encodeURIComponent(pid) + '" data-page="' + pid + '">' +
-                  t.title + '</a>';
-        });
-        html += '</div>';
-      }
-      html += '</div>';
+      var kids = anchorTree(landing);
+      pids.slice(1).forEach(function (pid) {
+        var t = tocByPage[pid] || { title: pid };
+        var subs = anchorTree(pid);
+        kids += '<div class="toc-node lvl1' + (subs ? ' has-kids' : '') + '" data-key="' + pid + '">' +
+                '<div class="toc-row">' + (subs ? CARET_BTN : CARET_NONE) +
+                '<a href="#' + encodeURIComponent(pid) + '" data-page="' + pid + '">' +
+                t.title + '</a></div>' +
+                (subs ? '<div class="toc-kids">' + subs + '</div>' : '') +
+                '</div>';
+      });
+      html += '<div class="toc-node lvl0' + (kids ? ' has-kids' : '') + '" data-key="' + landing +
+              '" data-chapter="' + ch.id + '">' +
+              '<div class="toc-row">' + (kids ? CARET_BTN : CARET_NONE) +
+              '<a href="#' + encodeURIComponent(landing) + '" data-page="' + landing + '">' +
+              num + ch.title + '</a></div>' +
+              (kids ? '<div class="toc-kids">' + kids + '</div>' : '') +
+              '</div>';
     });
     elSidebar.innerHTML = html;
     typeset(elSidebar);
+  }
+
+  function setExpanded(node, open) {
+    node.classList.toggle('open', open);
+    var row = node.firstElementChild;
+    var btn = row && row.firstElementChild;
+    if (btn && btn.tagName === 'BUTTON') btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  // Navigation auto-expands the current page's ancestry and children. Branches
+  // the reader explicitly opens survive later navigation.
+  var tocAutoChain = [];
+  var tocManualOpen = {};
+
+  elSidebar.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('button.toc-caret');
+    if (!btn) return;
+    var node = btn.closest('.toc-node');
+    if (!node) return;
+    var open = !node.classList.contains('open');
+    setExpanded(node, open);
+    var key = node.getAttribute('data-key');
+    if (key) {
+      if (open) tocManualOpen[key] = true;
+      else delete tocManualOpen[key];
+    }
+  });
+
+  function revealInToc(a) {
+    tocAutoChain.forEach(function (key) {
+      if (tocManualOpen[key]) return;
+      var node = elSidebar.querySelector('.toc-node[data-key="' + cssEscape(key) + '"]');
+      if (node) setExpanded(node, false);
+    });
+    var chain = [];
+    var node = a.closest && a.closest('.toc-node');
+    while (node && node !== elSidebar) {
+      setExpanded(node, true);
+      var key = node.getAttribute('data-key');
+      if (key) chain.push(key);
+      node = node.parentElement && node.parentElement.closest('.toc-node');
+    }
+    tocAutoChain = chain;
   }
 
   function chapterFor(pageId) {
@@ -263,21 +360,47 @@
   }
 
   // Build the footnotes <section> as a detached element so it can be paired into
-  // a trailing aligned row (mirrors the old per-pane footnotes block).
+  // a trailing aligned row. Source notes keep their numbered list; notes added
+  // by this edition (`kind: "editorial"`) render in a separate, unnumbered
+  // apparatus so they never disturb the source edition's numbering.
   function footnotesEl(page, lang) {
     if (!page || !page.footnotes || !page.footnotes.length) return null;
     var s = strings(lang);
     var sec = document.createElement('section');
     sec.id = 'footnotes';
-    var ol = document.createElement('ol');
-    page.footnotes.forEach(function (f) {
+    var noteEl = function (f) {
       var li = document.createElement('li');
       li.id = f.id;
       li.innerHTML = f.html +
         ' <a class="backref" href="#' + f.id + 'ref" title="' + s.backref + '">↩</a>';
-      ol.appendChild(li);
-    });
-    sec.appendChild(ol);
+      return li;
+    };
+    var isEditorial = function (f) { return f.kind === 'editorial'; };
+    var printed = page.footnotes.filter(function (f) { return !isEditorial(f); });
+    var editorial = page.footnotes.filter(isEditorial);
+    if (printed.length) {
+      var ol = document.createElement('ol');
+      printed.forEach(function (f) { ol.appendChild(noteEl(f)); });
+      sec.appendChild(ol);
+    }
+    if (editorial.length) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ed-notes';
+      if (s.ednotes) {
+        var cap = document.createElement('p');
+        cap.className = 'ed-notes-caption';
+        cap.textContent = s.ednotes;
+        wrap.appendChild(cap);
+      }
+      var ul = document.createElement('ul');
+      editorial.forEach(function (f) {
+        var li = noteEl(f);
+        li.setAttribute('data-marker', f.number || '*');
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      sec.appendChild(wrap);
+    }
     return sec;
   }
 
@@ -324,6 +447,16 @@
   function buildRow(leftRec, rightRec, rlang, idx) {
     var row = document.createElement('div');
     row.className = 'align-row';
+    // Multi-block proofs share data-proof-group. Mark their rows so CSS can
+    // stretch the shorter cell's dotted rule cleanly to the next proof piece.
+    var proofGroup = function (rec) {
+      return rec && rec.el && rec.el.getAttribute ? rec.el.getAttribute('data-proof-group') : null;
+    };
+    var group = proofGroup(leftRec) || proofGroup(rightRec);
+    if (group) {
+      row.classList.add('proof-row');
+      row.dataset.proofGroup = group;
+    }
     var lc = document.createElement('div');
     lc.className = 'cell cell-left';
     lc.lang = CFG.baseLang;
@@ -353,13 +486,20 @@
     el.querySelectorAll('[id]').forEach(function (n) { n.id = 'r-' + n.id; });
   }
 
-  // Wire collapsible proofs. Proof blocks carry stable ids (proof-x <-> r-proof-x),
-  // so toggling one proof toggles its paired translation, keeping the row aligned.
+  // Wire collapsible proofs. Ordinary proof blocks pair by id. A long proof may
+  // span consecutive blocks sharing data-proof-group; clicking its single head
+  // then folds every piece in both language columns as one unit.
   function wireProofs(root) {
     root.querySelectorAll('.proof-head').forEach(function (h) {
       h.addEventListener('click', function () {
         var proof = h.parentNode;
         var collapsed = proof.classList.toggle('collapsed');
+        var group = proof.getAttribute('data-proof-group');
+        if (group) {
+          root.querySelectorAll('[data-proof-group="' + cssEscape(group) + '"]')
+            .forEach(function (part) { part.classList.toggle('collapsed', collapsed); });
+          return;
+        }
         var id = proof.id;
         if (!id) return;
         var mateId = id.indexOf('r-') === 0 ? id.slice(2) : 'r-' + id;
@@ -374,6 +514,7 @@
     var a = elSidebar.querySelector('a[data-page="' + cssEscape(pageId) + '"]');
     if (a) {
       a.classList.add('current');
+      revealInToc(a);
       a.scrollIntoView({ block: 'nearest' });
     }
   }

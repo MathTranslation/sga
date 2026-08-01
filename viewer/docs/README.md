@@ -39,7 +39,8 @@ data/
 
 - **`config.json`** — title, `baseLang`, `rightLangs`, per-language labels + UI strings,
   and MathJax macros. → [`config.schema.md`](config.schema.md)
-- **`manifest.json`** — chapters, TOC, `anchor_index`, default page. Base language only.
+- **`manifest.json`** — chapters, hierarchical/collapsible TOC, `anchor_index`, default
+  page. Base language only.
   → [`manifest.schema.md`](manifest.schema.md)
 - **chapter files** — the content, one per chapter per language; top-level blocks stay 1:1
   by index across languages. → [`chapter.schema.md`](chapter.schema.md)
