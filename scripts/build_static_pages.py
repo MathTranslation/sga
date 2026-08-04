@@ -5,7 +5,8 @@ and llms.txt.
 
 index.html and about.html are generated, not hand-written: index.html's per-volume
 cards (French title, English title, source edition) all come from
-data/<vol>/config.json, so they cannot drift from the data. Edit the configs — or
+data/<vol>/config.json, and its "exposé of the day" card from
+data/summaries.json, so they cannot drift from the data. Edit the configs — or
 ROOT_CSS / build_root_index / build_about here — never the HTML itself.
 
 Why: the interactive viewer renders everything client-side from JSON, so search
@@ -16,7 +17,7 @@ description, canonical URL, fr/en hreflang pair, prev/next links and a deep
 link back into the viewer.
 
 Idempotent: read/ is wiped and regenerated on every run; output is deterministic
-apart from the one timestamp on index.html (the "last content update" line — set
+apart from which exposé index.html features, drawn from the build date (set
 SGA_BUILD_DATE to pin it). Run after any data/ change:
 
     scripts/build_static_pages.py
@@ -29,6 +30,7 @@ scripts/stamp_version.sh, which documents the other half of the same hook):
       git add index.html about.html read sitemap.xml robots.txt llms.txt
     fi
 """
+import hashlib
 import html
 import json
 import os
@@ -132,9 +134,6 @@ ROOT_CSS = """
   li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 3.4rem 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
   li.volume a:hover { background: var(--sidebar-bg); }
   .vol-num { display: block; font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .2rem; }
-  /* Sits above the first card, set small and muted: it qualifies the list
-     without competing with it. */
-  .preview-note { margin: 0 0 1.4rem; color: var(--muted); font-size: .85rem; font-style: italic; }
   .vol-title { display: block; font-size: 1.1rem; }
   .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
   /* ⓘ button + its tooltip: siblings, not nested, so the button's accessible
@@ -173,6 +172,54 @@ ROOT_CSS = """
   .links svg { display: block; width: 18px; height: 18px; fill: currentColor; }
   @media (max-width: 30rem) {
     .colophon { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  }
+"""
+
+# The "exposé of the day" card, above the volume list. Same paper and border as a
+# volume card, with an accent edge so it reads as the one thing on the page that
+# changes. Its two languages are stacked in the markup and one is hidden by
+# [data-lang] once the script has run; with no script both show, which is the
+# same bilingual pairing the volume cards use. Only emitted when there is a card
+# to style.
+#
+# The card leads with the summary, not the title: the summary is the reason to
+# open the exposé, the title is only its name. So the head line carries both what
+# the card is and which exposé it is (kicker · reference, one register, two
+# weights), the summary follows as the body, and the title comes last as the
+# label of the "read more" link — small and set to the right, because by then it
+# is a way out of the card rather than part of the reading. The separator hangs
+# off the kicker rather than leading the reference so a wrap leaves it at the end
+# of a line, not the start of one.
+FEATURED_CSS = """
+  .featured { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px;
+    background: #fff; padding: 1.1rem 1.4rem 1.2rem; margin-bottom: 1.6rem; }
+  .feat-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
+    flex-wrap: wrap; margin-bottom: .5rem; }
+  .feat-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .45rem; min-width: 0; }
+  .feat-kicker { font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  .feat-kicker::after { content: "·"; margin-left: .45rem; color: var(--muted); font-weight: 400; }
+  .feat-ref { font-size: .8rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .feat-actions { display: flex; gap: .4rem; flex-shrink: 0; }
+  .feat-btn { font: inherit; font-size: .78rem; color: var(--muted); background: var(--sidebar-bg);
+    border: 1px solid var(--border); border-radius: 4px; padding: .15rem .55rem; cursor: pointer; }
+  .feat-btn:hover, .feat-btn:focus-visible { color: var(--text); border-color: var(--muted); }
+  .feat-summary { font-size: 1.05rem; }
+  .feat-summary p { margin: 0; }
+  .feat-summary p + p { margin-top: .6rem; }
+  .feat-summary + .feat-summary { margin-top: .6rem; }
+  .feat-link { display: block; margin-top: .9rem; text-align: right; text-decoration: none; color: var(--text); }
+  .feat-more { display: block; font-size: .85rem; }
+  .feat-more + .feat-more { margin-top: .25rem; }
+  .feat-cta { font-weight: 700; color: var(--accent); }
+  .feat-title { font-style: italic; color: var(--muted); }
+  .feat-link:hover .feat-cta, .feat-link:focus-visible .feat-cta { text-decoration: underline; }
+  .feat-link:hover .feat-title, .feat-link:focus-visible .feat-title { color: var(--text); }
+  .featured[data-lang="en"] [lang="fr"], .featured[data-lang="fr"] [lang="en"] { display: none; }
+  /* Below this the two no longer fit on one line, so stack them on purpose
+     rather than let them wrap and strand the separator at a line end. */
+  @media (max-width: 30rem) {
+    .feat-heading { flex-direction: column; }
+    .feat-kicker::after { content: none; }
   }
 """
 
@@ -216,6 +263,7 @@ UI = {
 }
 SITE_NAME = "Séminaire de Géométrie Algébrique du Bois-Marie"
 
+PARA_RE = re.compile(r"\n\s*\n")
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 MATH_DELIM_RE = re.compile(r"\\[()\[\]]")
@@ -573,9 +621,10 @@ ICON_GITHUB = ('<svg viewBox="0 0 16 16" aria-hidden="true">'
                '3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 '
                '0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 
-# The date stamped on the landing page. Build date, not a data mtime: the
-# pre-commit hook reruns this script exactly when data/ is committed, so the two
-# coincide. Override with SGA_BUILD_DATE=YYYY-MM-DD for a reproducible build.
+# The day the landing page's featured exposé is drawn for. Build date, not a data
+# mtime: the visitor's own date takes over as soon as the script below runs, so
+# this only has to be a plausible "today" for the crawler and the no-script
+# reader. Override with SGA_BUILD_DATE=YYYY-MM-DD for a reproducible build.
 BUILD_DATE = os.environ.get("SGA_BUILD_DATE") or date.today().isoformat()
 
 # Titles are bilingual because the page is; the copy itself stays English, as the
@@ -590,6 +639,269 @@ FOOTER = """<footer>
     </nav>
   </div>
 </footer>""" % (ORG_MAIL, ORG_MAIL, ICON_ABOUT, ORG_URL, ICON_GITHUB)
+
+
+# ---------------------------------------------------------------------------
+# Exposé of the day
+#
+# data/summaries.json (synced from sga-data by scripts/sync_data.sh, which also
+# repoints its hrefs at this site's sgaN.html#page layout) carries one short
+# bilingual hook per exposé, hand-written for a reader who does not yet know why
+# the exposé matters. The landing page features one a day.
+#
+# Which one is a pure function of the date, so every visitor on a given day sees
+# the same exposé: the date string seeds a small PRNG that draws three distinct
+# entries — the first is the card, the other two are what ↻ cycles to. The card
+# is rendered here, at build time, for the build's own date; the script below
+# re-draws it for the visitor's date. Both must agree on the build date, so the
+# PRNG (FNV-1a → mulberry32) is implemented twice, once in each language, in
+# uint32 arithmetic that mirrors JS's Math.imul / >>> semantics exactly.
+
+SUMMARIES_PATH = ROOT / "data" / "summaries.json"
+
+
+def load_summaries():
+    """(featurable entries, content stamp). Only fully authored entries can be
+    featured — a skeleton refresh upstream may add an exposé whose summaries are
+    still being written. No file (a clone that has not synced yet) → no card."""
+    if not SUMMARIES_PATH.exists():
+        return [], ""
+    raw = SUMMARIES_PATH.read_bytes()
+    entries = [e for e in json.loads(raw)["entries"]
+               if (e.get("summary_fr") or "").strip() and (e.get("summary_en") or "").strip()]
+    return entries, hashlib.sha1(raw).hexdigest()[:8]
+
+
+def fnv1a(s):
+    h = 2166136261
+    for ch in s:
+        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def mulberry32(seed):
+    state = [seed & 0xFFFFFFFF]
+
+    def rnd():
+        state[0] = (state[0] + 0x6D2B79F5) & 0xFFFFFFFF
+        a = state[0]
+        t = ((a ^ (a >> 15)) * (1 | a)) & 0xFFFFFFFF
+        t = ((t + ((t ^ (t >> 7)) * (61 | t))) & 0xFFFFFFFF) ^ t
+        return ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296.0
+    return rnd
+
+
+def daily_picks(entries, day, n=3):
+    """n distinct indices into entries, drawn from the date alone."""
+    rnd = mulberry32(fnv1a(day))
+    picks = []
+    while len(picks) < min(n, len(entries)):
+        k = int(rnd() * len(entries))
+        if k not in picks:
+            picks.append(k)
+    return picks
+
+
+# Both languages go into the HTML, like the volume cards' title pair: the card
+# stays readable — and indexable — with the script inert. The "read more" line
+# repeats per language rather than pairing one label with two titles, so the
+# [data-lang] rule hides label and title together and the no-script state reads
+# as two whole lines instead of one mixed-language run.
+def featured_html(entry):
+    def more(lang, cta, title):
+        return ('      <span class="feat-more" lang="%s"><span class="feat-cta">%s</span> '
+                '<span class="feat-title">%s</span></span>' % (lang, cta, esc(title)))
+
+    # A summary is written as blank-line-separated paragraphs, so each language
+    # is a block of <p>, not one: run together they would read as a single
+    # unbroken column. The script rebuilds the same shape when it redraws.
+    def summary(lang, text):
+        paras = [p.strip() for p in PARA_RE.split(text.strip()) if p.strip()]
+        return "\n".join(
+            ['    <div class="feat-summary" lang="%s">' % lang]
+            + ["      <p>%s</p>" % esc(p) for p in paras]
+            + ["    </div>"])
+
+    return "\n".join([
+        '  <section class="featured" aria-label="Featured exposé / Exposé en vedette">',
+        '    <div class="feat-head">',
+        '      <span class="feat-heading">',
+        '        <span class="feat-kicker">Exposé of the day / Exposé du jour</span>',
+        '        <span class="feat-ref">%s · Exposé %s</span>'
+        % (esc(entry["book_label"]), esc(entry["number"])),
+        "      </span>",
+        '      <span class="feat-actions">',
+        '        <button type="button" class="feat-btn" id="feat-lang" hidden>FR</button>',
+        '        <button type="button" class="feat-btn" id="feat-shuffle" hidden>↻ another</button>',
+        "      </span>",
+        "    </div>",
+        summary("fr", entry["summary_fr"]),
+        summary("en", entry["summary_en"]),
+        '    <a class="feat-link" href="%s">' % esc(entry["href"]),
+        more("fr", "Lire la suite →", entry["title_fr"]),
+        more("en", "Read more →", entry["title_en"]),
+        "    </a>",
+        "  </section>",
+    ])
+
+
+# The summaries are written with inline TeX (\( … \)), so the landing page needs
+# MathJax as much as the text pages do — the same vendored library, but a
+# narrower configuration: this one card, no xymatrix (hence no XyJax) and no
+# display math. Startup typesetting is off because the card holds two languages
+# and shows one: MathJax takes its font metrics from the element it typesets,
+# and a display:none half measures as nothing, so the script below hands it only
+# whichever half is visible.
+FEATURED_MJ = {
+    "tex": {"inlineMath": [["\\(", "\\)"]], "tags": "none"},
+    "options": {"enableMenu": False},
+    "startup": {"typeset": False},
+}
+FEATURED_MATHJAX = (
+    "<script>window.MathJax = %s;</script>\n" % json.dumps(FEATURED_MJ)
+    + '<script src="viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>'
+)
+
+
+# Refines the card that is already on the page; it never builds it. Three things
+# the build cannot do: draw for the visitor's date rather than the build's,
+# narrow the bilingual card to one language (remembered per browser), and offer
+# the two buttons. A failed fetch or an old browser therefore costs nothing —
+# the server-rendered bilingual card stands as built. ?date=YYYY-MM-DD previews
+# another day. __STAMP__ is the summaries.json content hash: GitHub Pages serves
+# with max-age=600 and no header control, so the URL has to change when the file
+# does (same reasoning as scripts/stamp_version.sh).
+#
+# Raw, so that a backslash written here reaches the browser as one: the escapes
+# in this string belong to JavaScript, not to Python.
+FEATURED_JS = r"""
+(function () {
+  'use strict';
+  var box = document.querySelector('.featured');
+  if (!box || !box.querySelector) return;
+  var linkEl = box.querySelector('.feat-link'),
+      refEl = box.querySelector('.feat-ref'),
+      kickerEl = box.querySelector('.feat-kicker'),
+      langBtn = document.getElementById('feat-lang'),
+      shufBtn = document.getElementById('feat-shuffle');
+
+  var TXT = {
+    en: { kicker: 'Exposé of the day', shuffle: '↻ another',
+          lang: 'FR', langTitle: 'Passer au français' },
+    fr: { kicker: 'Exposé du jour', shuffle: '↻ un autre',
+          lang: 'EN', langTitle: 'Read in English' }
+  };
+  var lang = 'en';
+  try { lang = localStorage.getItem('sgaFeatLang') === 'fr' ? 'fr' : 'en'; } catch (e) {}
+
+  // The summaries carry inline TeX. Only the language on show is typeset — the
+  // hidden one is left as source and typeset when it is shown (MathJax measures
+  // font metrics off the element, and a display:none one has none), and every
+  // redraw below writes TeX back over the output, so both paint() and show()
+  // have to hand the card over again. Chained on startup.promise, and retried
+  // while there is none: the library is loaded async and is usually not there
+  // yet on the first pass.
+  var mjWaits = 0;
+  function typeset() {
+    var els = ['.feat-summary', '.feat-more'].map(function (sel) {
+      return box.querySelector(sel + '[lang="' + lang + '"]');
+    }).filter(Boolean);
+    if (!els.length) return;
+    if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) {
+      if (mjWaits++ < 40) setTimeout(typeset, 150);
+      return;
+    }
+    MathJax.startup.promise = MathJax.startup.promise
+      .then(function () { return MathJax.typesetPromise(els); })
+      .catch(function (e) { console.warn('MathJax typeset', e); });
+  }
+
+  function paint() {
+    var t = TXT[lang];
+    box.setAttribute('data-lang', lang);
+    kickerEl.textContent = t.kicker;
+    langBtn.textContent = t.lang;
+    langBtn.setAttribute('title', t.langTitle);
+    shufBtn.textContent = t.shuffle;
+    typeset();
+  }
+  paint();
+  langBtn.hidden = false;          // works on the server-rendered card already
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem('sgaFeatLang', lang); } catch (e) {}
+    paint();
+  });
+
+  // Blank lines separate paragraphs, as in the built card: textContent alone
+  // would collapse them into one block.
+  function fill(el, text) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    String(text).trim().split(/\n\s*\n/).forEach(function (para) {
+      if (!para.trim()) return;
+      var p = document.createElement('p');
+      p.textContent = para.trim();
+      el.appendChild(p);
+    });
+  }
+
+  function show(e) {
+    linkEl.setAttribute('href', e.href);
+    refEl.textContent = e.book_label + ' · Exposé ' + e.number;
+    box.querySelector('.feat-more[lang="fr"] .feat-title').textContent = e.title_fr;
+    box.querySelector('.feat-more[lang="en"] .feat-title').textContent = e.title_en;
+    fill(box.querySelector('.feat-summary[lang="fr"]'), e.summary_fr);
+    fill(box.querySelector('.feat-summary[lang="en"]'), e.summary_en);
+    typeset();
+  }
+
+  function fnv1a(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
+           '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  if (!window.fetch) return;
+  fetch('data/summaries.json?v=__STAMP__')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (doc) {
+      // Same predicate as load_summaries(), to the whitespace: the two draw by
+      // index into this list, so a filter that differed by one entry would put
+      // them on different exposés.
+      var entries = ((doc && doc.entries) || []).filter(function (e) {
+        return (e.summary_fr || '').trim() && (e.summary_en || '').trim();
+      });
+      if (!entries.length) return;
+      var day = null;
+      try { day = new URLSearchParams(location.search).get('date'); } catch (e) {}
+      var rnd = mulberry32(fnv1a(day || today())), picks = [], cur = 0;
+      while (picks.length < Math.min(3, entries.length)) {
+        var k = Math.floor(rnd() * entries.length);
+        if (picks.indexOf(k) < 0) picks.push(k);
+      }
+      show(entries[picks[0]]);
+      shufBtn.hidden = false;
+      shufBtn.addEventListener('click', function () {
+        cur = (cur + 1) % picks.length;
+        show(entries[picks[cur]]);
+      });
+    });
+})();
+"""
 
 
 def build_root_index(cfgs):
@@ -644,9 +956,15 @@ def build_root_index(cfgs):
             {"@type": "ItemList", "name": SITE_NAME, "itemListElement": books},
         ],
     }
+    entries, stamp = load_summaries()
+    featured = featured_html(entries[daily_picks(entries, BUILD_DATE)[0]]) if entries else ""
+
     extra = '<link rel="alternate" type="text/plain" href="%s/llms.txt">' % SITE
+    if featured:
+        extra += "\n" + FEATURED_MATHJAX
     head = head_html("fr", ROOT_TITLE, ROOT_DESC, SITE + "/", [], "website", ld,
-                     extra=extra, css=ROOT_CSS, ogdesc=ROOT_OGDESC)
+                     extra=extra, css=ROOT_CSS + (FEATURED_CSS if featured else ""),
+                     ogdesc=ROOT_OGDESC)
     doc = "\n".join([
         head.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + GENERATED_BANNER, 1),
         "<body>",
@@ -655,18 +973,19 @@ def build_root_index(cfgs):
         '  <p class="sitename" lang="fr">%s</p>' % esc(SITE_NAME),
         "</header>",
         "<main>",
-        '  <p class="preview-note" lang="en">Preview version. Last content update: '
-        '<time datetime="%s">%s</time>.</p>' % (BUILD_DATE, BUILD_DATE),
+    ] + ([featured] if featured else []) + [
         '  <ul class="volumes">',
         "\n".join("    " + c for c in cards),
         "  </ul>",
         "</main>",
         FOOTER,
+    ] + (["<script>%s</script>" % FEATURED_JS.replace("__STAMP__", stamp)] if featured else []) + [
         "</body>",
         "</html>",
         "",
     ])
     (ROOT / "index.html").write_text(doc, encoding="utf-8")
+    return len(entries)
 
 
 ABOUT_TITLE = "About / À propos — Séminaire de Géométrie Algébrique du Bois-Marie (SGA)"
@@ -914,15 +1233,18 @@ def main():
         vol_titles[slug] = {l: d["bookTitle"] for l, d in cfg["languages"].items()}
         counters["chapters"] += len(load(ROOT / "data" / slug / "fr" / "manifest.json")["chapters"])
         urls += build_volume(slug, counters)
-    build_root_index(cfgs)
+    featurable = build_root_index(cfgs)
     build_about()
     build_hub(vol_titles)
     build_sitemap(urls)
     build_robots()
     build_llms(vol_titles, counters)
-    print("index.html (%d volumes); read/: %d section pages, %d TOC pages (+hub); "
+    print("index.html (%d volumes, %s); read/: %d section pages, %d TOC pages (+hub); "
           "sitemap.xml: %d URLs; robots.txt, llms.txt written."
-          % (len(VOLS), counters["pages"], counters["tocs"], len(urls)))
+          % (len(VOLS),
+             "%d exposés featurable" % featurable if featurable
+             else "no data/summaries.json — daily card omitted",
+             counters["pages"], counters["tocs"], len(urls)))
 
 
 if __name__ == "__main__":

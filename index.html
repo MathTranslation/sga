@@ -40,9 +40,6 @@
   li.volume a, li.volume .vol-wrap { display: block; padding: 1.1rem 3.4rem 1.1rem 1.4rem; text-decoration: none; color: var(--text); }
   li.volume a:hover { background: var(--sidebar-bg); }
   .vol-num { display: block; font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .2rem; }
-  /* Sits above the first card, set small and muted: it qualifies the list
-     without competing with it. */
-  .preview-note { margin: 0 0 1.4rem; color: var(--muted); font-size: .85rem; font-style: italic; }
   .vol-title { display: block; font-size: 1.1rem; }
   .vol-title-en { display: block; font-size: .98rem; font-style: italic; color: var(--muted); margin-top: .15rem; }
   /* ⓘ button + its tooltip: siblings, not nested, so the button's accessible
@@ -82,9 +79,42 @@
   @media (max-width: 30rem) {
     .colophon { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
   }
+
+  .featured { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px;
+    background: #fff; padding: 1.1rem 1.4rem 1.2rem; margin-bottom: 1.6rem; }
+  .feat-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
+    flex-wrap: wrap; margin-bottom: .5rem; }
+  .feat-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .45rem; min-width: 0; }
+  .feat-kicker { font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  .feat-kicker::after { content: "·"; margin-left: .45rem; color: var(--muted); font-weight: 400; }
+  .feat-ref { font-size: .8rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .feat-actions { display: flex; gap: .4rem; flex-shrink: 0; }
+  .feat-btn { font: inherit; font-size: .78rem; color: var(--muted); background: var(--sidebar-bg);
+    border: 1px solid var(--border); border-radius: 4px; padding: .15rem .55rem; cursor: pointer; }
+  .feat-btn:hover, .feat-btn:focus-visible { color: var(--text); border-color: var(--muted); }
+  .feat-summary { font-size: 1.05rem; }
+  .feat-summary p { margin: 0; }
+  .feat-summary p + p { margin-top: .6rem; }
+  .feat-summary + .feat-summary { margin-top: .6rem; }
+  .feat-link { display: block; margin-top: .9rem; text-align: right; text-decoration: none; color: var(--text); }
+  .feat-more { display: block; font-size: .85rem; }
+  .feat-more + .feat-more { margin-top: .25rem; }
+  .feat-cta { font-weight: 700; color: var(--accent); }
+  .feat-title { font-style: italic; color: var(--muted); }
+  .feat-link:hover .feat-cta, .feat-link:focus-visible .feat-cta { text-decoration: underline; }
+  .feat-link:hover .feat-title, .feat-link:focus-visible .feat-title { color: var(--text); }
+  .featured[data-lang="en"] [lang="fr"], .featured[data-lang="fr"] [lang="en"] { display: none; }
+  /* Below this the two no longer fit on one line, so stack them on purpose
+     rather than let them wrap and strand the separator at a line end. */
+  @media (max-width: 30rem) {
+    .feat-heading { flex-direction: column; }
+    .feat-kicker::after { content: none; }
+  }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Séminaire de Géométrie Algébrique du Bois-Marie","alternateName":"SGA","url":"https://grothendiecksga.com/","inLanguage":["fr","en"],"about":{"@type":"CreativeWorkSeries","name":"Séminaire de Géométrie Algébrique du Bois-Marie","author":"A. Grothendieck et al."}},{"@type":"ItemList","name":"Séminaire de Géométrie Algébrique du Bois-Marie","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Book","name":"SGA 1 — Revêtements Étales et Groupe Fondamental","alternateName":"SGA 1 — Étale Coverings and the Fundamental Group","url":"https://grothendiecksga.com/sga1.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Société mathématique de France, Documents Mathématiques 3 (réédition de Lecture Notes in Mathematics 224, Springer-Verlag, 1971)"}},{"@type":"ListItem","position":2,"item":{"@type":"Book","name":"SGA 2 — Cohomologie Locale des Faisceaux Cohérents et Théorèmes de Lefschetz Locaux et Globaux","alternateName":"SGA 2 — Local Cohomology of Coherent Sheaves and Local and Global Lefschetz Theorems","url":"https://grothendiecksga.com/sga2.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Société mathématique de France, Documents Mathématiques 4 (réédition de Advanced Studies in Pure Mathematics 2, North-Holland, Amsterdam, 1968)"}},{"@type":"ListItem","position":3,"item":{"@type":"Book","name":"SGA 3 — Schémas en Groupes","alternateName":"SGA 3 — Group Schemes","url":"https://grothendiecksga.com/sga3.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Réédition révisée 2008–2011 de Lecture Notes in Mathematics 151, 152, 153, Springer-Verlag, 1970"}},{"@type":"ListItem","position":4,"item":{"@type":"Book","name":"SGA 4 — Théorie des Topos et Cohomologie Étale des Schémas","alternateName":"SGA 4 — Theory of Topoi and Étale Cohomology of Schemes","url":"https://grothendiecksga.com/sga4.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Lecture Notes in Mathematics 269, 270, 305, Springer-Verlag, 1972–1973"}},{"@type":"ListItem","position":5,"item":{"@type":"Book","name":"SGA 4½ — Cohomologie Étale","alternateName":"SGA 4½ — Étale Cohomology","url":"https://grothendiecksga.com/sga4.5.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Lecture Notes in Mathematics 569, Springer-Verlag, 1977"}},{"@type":"ListItem","position":6,"item":{"@type":"Book","name":"SGA 5 — Cohomologie ℓ-adique et Fonctions L","alternateName":"SGA 5 — ℓ-adic Cohomology and L-functions","url":"https://grothendiecksga.com/sga5.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Lecture Notes in Mathematics 589, Springer-Verlag, 1977"}},{"@type":"ListItem","position":7,"item":{"@type":"Book","name":"SGA 6 — Théorie des Intersections et Théorème de Riemann-Roch","alternateName":"SGA 6 — Intersection Theory and the Riemann-Roch Theorem","url":"https://grothendiecksga.com/sga6.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Lecture Notes in Mathematics 225, Springer-Verlag, 1971"}},{"@type":"ListItem","position":8,"item":{"@type":"Book","name":"SGA 7 — Groupes de Monodromie en Géométrie Algébrique","alternateName":"SGA 7 — Monodromy Groups in Algebraic Geometry","url":"https://grothendiecksga.com/sga7.html","inLanguage":["fr","en"],"author":"A. Grothendieck et al.","isBasedOn":"Lecture Notes in Mathematics 288, 340, Springer-Verlag, 1972–1973"}}]}]}</script>
 <link rel="alternate" type="text/plain" href="https://grothendiecksga.com/llms.txt">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "tags": "none"}, "options": {"enableMenu": false}, "startup": {"typeset": false}};</script>
+<script src="viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
 </head>
 <body>
 <header>
@@ -92,7 +122,30 @@
   <p class="sitename" lang="fr">Séminaire de Géométrie Algébrique du Bois-Marie</p>
 </header>
 <main>
-  <p class="preview-note" lang="en">Preview version. Last content update: <time datetime="2026-08-04">2026-08-04</time>.</p>
+  <section class="featured" aria-label="Featured exposé / Exposé en vedette">
+    <div class="feat-head">
+      <span class="feat-heading">
+        <span class="feat-kicker">Exposé of the day / Exposé du jour</span>
+        <span class="feat-ref">SGA 7 · Exposé VIII</span>
+      </span>
+      <span class="feat-actions">
+        <button type="button" class="feat-btn" id="feat-lang" hidden>FR</button>
+        <button type="button" class="feat-btn" id="feat-shuffle" hidden>↻ another</button>
+      </span>
+    </div>
+    <div class="feat-summary" lang="fr">
+      <p>Un accouplement défini hors de la fibre singulière vaut peu s&#x27;il ne s&#x27;y prolonge pas. Poursuivant l&#x27;exposé VII, Grothendieck dégage les accouplements qu&#x27;une biextension encode — ressort des dualités de variétés abéliennes, lié à la dualité de Cartier — puis passe aux biextensions de schémas en groupes par le groupe multiplicatif \(\mathbb{G}_m\).</p>
+      <p>Point culminant : les prolongements au-dessus d&#x27;un trait, spectre d&#x27;un anneau de valuation discrète. Pour un schéma en groupes commutatif lisse P, le prolongement d&#x27;une extension de la fibre générique par \(G_m\) à travers le point fermé se mesure par un homomorphisme de \(\Phi\), groupe des composantes de la fibre spéciale, vers \(\mathbb{Q}/\mathbb{Z}\). Ces théorèmes seront la clef des modèles de Néron (exposé IX).</p>
+    </div>
+    <div class="feat-summary" lang="en">
+      <p>A pairing defined away from the singular fibre is worth little unless it survives there. Continuing exposé VII, Grothendieck first extracts the pairings a biextension encodes — the mechanism behind the dualities of abelian varieties, linked here to Cartier duality — then turns to biextensions of group schemes by the multiplicative group \(\mathbb{G}_m\), the case the seminar needs.</p>
+      <p>The climax: prolongations over a trait, the spectrum of a discrete valuation ring. For a smooth commutative group scheme P, whether an extension of the generic fibre by \(\mathbb{G}_m\) spreads across the closed point is measured by a homomorphism from \(\Phi\), the group of components of the special fibre, to \(\mathbb{Q}/\mathbb{Z}\). These theorems will unlock the Néron models of exposé IX.</p>
+    </div>
+    <a class="feat-link" href="sga7.html#8">
+      <span class="feat-more" lang="fr"><span class="feat-cta">Lire la suite →</span> <span class="feat-title">Compléments sur les biextensions. Propriétés générales des biextensions des schémas en groupes</span></span>
+      <span class="feat-more" lang="en"><span class="feat-cta">Read more →</span> <span class="feat-title">Complements on biextensions. General properties of biextensions of group schemes</span></span>
+    </a>
+  </section>
   <ul class="volumes">
     <li class="volume"><a href="sga1.html">
       <span class="vol-num">SGA 1</span>
@@ -162,5 +215,133 @@
     </nav>
   </div>
 </footer>
+<script>
+(function () {
+  'use strict';
+  var box = document.querySelector('.featured');
+  if (!box || !box.querySelector) return;
+  var linkEl = box.querySelector('.feat-link'),
+      refEl = box.querySelector('.feat-ref'),
+      kickerEl = box.querySelector('.feat-kicker'),
+      langBtn = document.getElementById('feat-lang'),
+      shufBtn = document.getElementById('feat-shuffle');
+
+  var TXT = {
+    en: { kicker: 'Exposé of the day', shuffle: '↻ another',
+          lang: 'FR', langTitle: 'Passer au français' },
+    fr: { kicker: 'Exposé du jour', shuffle: '↻ un autre',
+          lang: 'EN', langTitle: 'Read in English' }
+  };
+  var lang = 'en';
+  try { lang = localStorage.getItem('sgaFeatLang') === 'fr' ? 'fr' : 'en'; } catch (e) {}
+
+  // The summaries carry inline TeX. Only the language on show is typeset — the
+  // hidden one is left as source and typeset when it is shown (MathJax measures
+  // font metrics off the element, and a display:none one has none), and every
+  // redraw below writes TeX back over the output, so both paint() and show()
+  // have to hand the card over again. Chained on startup.promise, and retried
+  // while there is none: the library is loaded async and is usually not there
+  // yet on the first pass.
+  var mjWaits = 0;
+  function typeset() {
+    var els = ['.feat-summary', '.feat-more'].map(function (sel) {
+      return box.querySelector(sel + '[lang="' + lang + '"]');
+    }).filter(Boolean);
+    if (!els.length) return;
+    if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) {
+      if (mjWaits++ < 40) setTimeout(typeset, 150);
+      return;
+    }
+    MathJax.startup.promise = MathJax.startup.promise
+      .then(function () { return MathJax.typesetPromise(els); })
+      .catch(function (e) { console.warn('MathJax typeset', e); });
+  }
+
+  function paint() {
+    var t = TXT[lang];
+    box.setAttribute('data-lang', lang);
+    kickerEl.textContent = t.kicker;
+    langBtn.textContent = t.lang;
+    langBtn.setAttribute('title', t.langTitle);
+    shufBtn.textContent = t.shuffle;
+    typeset();
+  }
+  paint();
+  langBtn.hidden = false;          // works on the server-rendered card already
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem('sgaFeatLang', lang); } catch (e) {}
+    paint();
+  });
+
+  // Blank lines separate paragraphs, as in the built card: textContent alone
+  // would collapse them into one block.
+  function fill(el, text) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    String(text).trim().split(/\n\s*\n/).forEach(function (para) {
+      if (!para.trim()) return;
+      var p = document.createElement('p');
+      p.textContent = para.trim();
+      el.appendChild(p);
+    });
+  }
+
+  function show(e) {
+    linkEl.setAttribute('href', e.href);
+    refEl.textContent = e.book_label + ' · Exposé ' + e.number;
+    box.querySelector('.feat-more[lang="fr"] .feat-title').textContent = e.title_fr;
+    box.querySelector('.feat-more[lang="en"] .feat-title').textContent = e.title_en;
+    fill(box.querySelector('.feat-summary[lang="fr"]'), e.summary_fr);
+    fill(box.querySelector('.feat-summary[lang="en"]'), e.summary_en);
+    typeset();
+  }
+
+  function fnv1a(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
+           '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  if (!window.fetch) return;
+  fetch('data/summaries.json?v=4768c1e2')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (doc) {
+      // Same predicate as load_summaries(), to the whitespace: the two draw by
+      // index into this list, so a filter that differed by one entry would put
+      // them on different exposés.
+      var entries = ((doc && doc.entries) || []).filter(function (e) {
+        return (e.summary_fr || '').trim() && (e.summary_en || '').trim();
+      });
+      if (!entries.length) return;
+      var day = null;
+      try { day = new URLSearchParams(location.search).get('date'); } catch (e) {}
+      var rnd = mulberry32(fnv1a(day || today())), picks = [], cur = 0;
+      while (picks.length < Math.min(3, entries.length)) {
+        var k = Math.floor(rnd() * entries.length);
+        if (picks.indexOf(k) < 0) picks.push(k);
+      }
+      show(entries[picks[0]]);
+      shufBtn.hidden = false;
+      shufBtn.addEventListener('click', function () {
+        cur = (cur + 1) % picks.length;
+        show(entries[picks[cur]]);
+      });
+    });
+})();
+</script>
 </body>
 </html>
