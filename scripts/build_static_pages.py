@@ -29,6 +29,9 @@ scripts/stamp_version.sh, which documents the other half of the same hook):
       scripts/build_static_pages.py || exit 1
       git add index.html about.html read sitemap.xml robots.txt llms.txt
     fi
+
+The same hook has a third block for scripts/build_search_index.py, which rebuilds
+the client-side search index from the same data.
 """
 import hashlib
 import html
@@ -1201,6 +1204,10 @@ def build_llms(vol_titles, counters):
         "- Per-volume manifest: %s/data/<vol>/fr/manifest.json (vol ∈ %s)" % (SITE, ", ".join(VOLS)),
         "- Chapter content: %s/data/<vol>/<lang>/chapters/<chapterId>.json (lang ∈ fr, en); "
         "each page is a list of HTML blocks with stable ids." % SITE,
+        "- Full-text search index: %s/search/<vol>-<lang>.json — one flat record per block, "
+        "[pageIndex, blockIndex, typeIndex, anchorId, printedLabel, text], with math kept as "
+        "raw TeX; %s/search/titles.json holds every chapter/section title across all volumes."
+        % (SITE, SITE),
         "",
         "## Viewer",
         "",

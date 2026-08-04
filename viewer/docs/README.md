@@ -64,6 +64,12 @@ python3 -m http.server 8000
    sidebar + language switcher from config, and renders pages on navigation.
 4. `comments.js` adds the selection → comment UI, storing notes in `localStorage` (export
    as `comments.json`).
+5. `search.js` adds full-text search. It chains `TVConfigPromise` itself (rather than being
+   handed anything by `viewer.js`) and reads its index from `search/<vol>-<lang>.json`,
+   derived from `config.dataPath` — `data/sga4/` → `search/sga4-fr.json`. The index is
+   built by `scripts/build_search_index.py`; without it the panel still searches section
+   titles from the manifest. Results jump to a block by its anchor id, or — for the ~70% of
+   blocks that have none — by the `data-block-index` the renderer stamps on every cell.
 
 Because `data/` paths are resolved relative to `paper.html`, keep `paper.html` and `data/`
 at the project root; the submodule folder can be moved/renamed as long as `paper.html`'s

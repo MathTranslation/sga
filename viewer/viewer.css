@@ -264,13 +264,14 @@ body.mode-left #pager, body.mode-right #pager { max-width: 850px; }
    leaving the panel/count/float stuck visible). */
 #cmt-panel[hidden], #cmt-count[hidden], #cmt-float[hidden] { display: none; }
 
-/* topbar toggle + open-count badge */
-#cmt-toggle {
+/* topbar toggle + open-count badge (shared with #srch-toggle — the two buttons
+   sit side by side and must not drift apart visually) */
+#cmt-toggle, #srch-toggle {
   display: inline-flex; align-items: center; gap: .35rem;
   background: transparent; border: 1px solid rgba(255,255,255,.6); color: #fff;
   padding: .15rem .5rem; cursor: pointer; border-radius: 3px; font: inherit; white-space: nowrap;
 }
-#cmt-toggle:hover { background: rgba(255,255,255,.12); }
+#cmt-toggle:hover, #srch-toggle:hover { background: rgba(255,255,255,.12); }
 #cmt-count {
   display: inline-block; min-width: 1.1em; padding: 0 .3em; line-height: 1.4;
   background: #fff; color: var(--accent); border-radius: 999px;
@@ -352,9 +353,67 @@ body.mode-left #pager, body.mode-right #pager { max-width: 850px; }
 .cmt-row { border: 1px solid var(--border); border-radius: 5px; padding: .4rem .5rem; margin-bottom: .4rem; background: #fff; font-size: .85rem; }
 .cmt-row-text { overflow-wrap: anywhere; }
 
+/* =============================================================== search ===
+   Full-text search over the current volume (search.js): a topbar toggle and a
+   slide-over panel with a query box, kind/language filters and ranked results.
+   Occupies the same slot as #cmt-panel; opening either hides the other. */
+
+/* Same UA-[hidden] override as #cmt-panel above, for the same reason. */
+#srch-panel[hidden] { display: none; }
+
+#srch-panel {
+  position: fixed; top: 44px; right: 0; z-index: 30;
+  width: 400px; max-width: 92vw; height: calc(100vh - 44px);
+  background: var(--bg); border-left: 1px solid var(--border);
+  box-shadow: -3px 0 14px rgba(0,0,0,.12); display: flex; flex-direction: column;
+}
+.srch-head { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-bottom: 1px solid var(--border); }
+#srch-q {
+  flex: 1; min-width: 0; font: inherit; font-size: .9rem; padding: .3rem .5rem;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--text);
+}
+#srch-q:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.srch-x { background: none; border: none; font-size: 1rem; cursor: pointer; color: var(--muted); }
+.srch-tools { display: flex; flex-wrap: wrap; gap: .3rem; padding: .45rem .8rem; border-bottom: 1px solid var(--border); }
+.srch-chips { display: flex; gap: .25rem; flex-wrap: wrap; }
+.srch-all { display: flex; align-items: center; gap: .3rem; width: 100%; font-size: .78rem; color: var(--muted); cursor: pointer; }
+.srch-hint { opacity: .75; }
+.srch-status { padding: .35rem .8rem; font-size: .76rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+.srch-list { flex: 1; overflow-y: auto; padding: .4rem .6rem 2rem; }
+.srch-empty { color: var(--muted); font-size: .85rem; padding: 0 .2rem; }
+
+/* one result: location line, printed label, snippet */
+.srch-row {
+  display: block; width: 100%; text-align: left; font: inherit;
+  border: 1px solid var(--border); border-radius: 5px; background: #fff;
+  padding: .4rem .5rem; margin-bottom: .4rem; cursor: pointer;
+  color: var(--text); text-decoration: none;
+}
+.srch-row:hover, .srch-row.srch-cur { border-color: var(--accent); background: #fffdf7; }
+.srch-loc { display: block; font-size: .72rem; color: var(--muted); margin-bottom: .15rem; }
+.srch-vol, .srch-mark { color: var(--accent); font-weight: 700; letter-spacing: .02em; }
+.srch-badge { font-size: .74rem; font-weight: 700; color: var(--accent); margin-right: .35rem; }
+.srch-lang { font-size: .68rem; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0 .25rem; }
+.srch-snip { display: block; font-size: .82rem; line-height: 1.45; overflow-x: auto; overflow-y: hidden; }
+.srch-snip mark { background: #fff6c2; color: inherit; padding: 0 .05em; }
+.srch-math-cut { color: var(--muted); font-style: italic; }
+.srch-more { display: block; width: 100%; margin: .2rem 0 1rem; padding: .3rem; font: inherit; font-size: .8rem;
+  background: #f4f2ec; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; color: var(--text); }
+.srch-more:hover { background: #e9e6dd; }
+
 @media (max-width: 800px) {
   #cmt-panel { width: 100%; }
+  #srch-panel { width: 100%; }
   .cmt-popover { width: 92vw; }
+  /* The topbar overflowed a 375px viewport even before search was added (its
+     flex children keep min-width:auto and never shrink). Tighten the spacing,
+     let the title ellipsize into whatever is left, and show the two toggles as
+     bare icons. */
+  #topbar { gap: .45rem; padding: .5rem .6rem; }
+  #topbar h1 { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #lang-switch { gap: .25rem; }
+  #lang-switch button { padding: .15rem .35rem; font-size: .85rem; }
+  .srch-label, .cmt-label { display: none; }
 }
 
 /* desktop: collapsible TOC sidebar (toggled via body.sidebar-collapsed, persisted) */
