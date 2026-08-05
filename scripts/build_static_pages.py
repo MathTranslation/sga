@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build the landing page (index.html), the About page (about.html) and the static
-text edition (read/) from data/<vol>/<lang>/ JSON, plus sitemap.xml, robots.txt
-and llms.txt.
+"""Build the landing page (index.html), the About page (about.html), the glossary
+(glossary.html) and the static text edition (read/) from data/<vol>/<lang>/ JSON,
+plus sitemap.xml, robots.txt and llms.txt.
 
-index.html and about.html are generated, not hand-written: index.html's per-volume
-cards (French title, English title, source edition) all come from
-data/<vol>/config.json, and its "exposé of the day" card from
-data/summaries.json, so they cannot drift from the data. Edit the configs — or
-ROOT_CSS / build_root_index / build_about here — never the HTML itself.
+index.html, about.html and glossary.html are generated, not hand-written:
+index.html's per-volume cards (French title, English title, source edition) all
+come from data/<vol>/config.json, and glossary.html is the whole of
+data/glossary.json, so neither can drift from the data. Edit the configs — or
+ROOT_CSS / GLOSSARY_CSS / build_root_index / build_about / build_glossary here —
+never the HTML itself.
 
 Why: the interactive viewer renders everything client-side from JSON, so search
 engines and AI crawlers (which mostly don't execute JS) see empty shells. This
@@ -16,9 +17,8 @@ shows, MathJax-rendered via the vendored libs), each with a real <title>, meta
 description, canonical URL, fr/en hreflang pair, prev/next links and a deep
 link back into the viewer.
 
-Idempotent: read/ is wiped and regenerated on every run; output is deterministic
-apart from which exposé index.html features, drawn from the build date (set
-SGA_BUILD_DATE to pin it). Run after any data/ change:
+Idempotent: read/ is wiped and regenerated on every run, and the output is a pure
+function of data/. Run after any data/ change:
 
     scripts/build_static_pages.py
 
@@ -27,21 +27,20 @@ scripts/stamp_version.sh, which documents the other half of the same hook):
 
     if git diff --cached --name-only | grep -qE '^(data/|scripts/build_static_pages\\.py)'; then
       scripts/build_static_pages.py || exit 1
-      git add index.html about.html read sitemap.xml robots.txt llms.txt
+      git add index.html about.html glossary.html read sitemap.xml robots.txt llms.txt
     fi
 
 The same hook has a third block for scripts/build_search_index.py, which rebuilds
 the client-side search index from the same data.
 """
-import hashlib
 import html
 import json
-import os
 import re
 import shutil
 import sys
-from datetime import date
+import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://grothendiecksga.com"
@@ -178,54 +177,6 @@ ROOT_CSS = """
   }
 """
 
-# The "exposé of the day" card, above the volume list. Same paper and border as a
-# volume card, with an accent edge so it reads as the one thing on the page that
-# changes. Its two languages are stacked in the markup and one is hidden by
-# [data-lang] once the script has run; with no script both show, which is the
-# same bilingual pairing the volume cards use. Only emitted when there is a card
-# to style.
-#
-# The card leads with the summary, not the title: the summary is the reason to
-# open the exposé, the title is only its name. So the head line carries both what
-# the card is and which exposé it is (kicker · reference, one register, two
-# weights), the summary follows as the body, and the title comes last as the
-# label of the "read more" link — small and set to the right, because by then it
-# is a way out of the card rather than part of the reading. The separator hangs
-# off the kicker rather than leading the reference so a wrap leaves it at the end
-# of a line, not the start of one.
-FEATURED_CSS = """
-  .featured { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px;
-    background: #fff; padding: 1.1rem 1.4rem 1.2rem; margin-bottom: 1.6rem; }
-  .feat-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
-    flex-wrap: wrap; margin-bottom: .5rem; }
-  .feat-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .45rem; min-width: 0; }
-  .feat-kicker { font-weight: 700; color: var(--accent); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
-  .feat-kicker::after { content: "·"; margin-left: .45rem; color: var(--muted); font-weight: 400; }
-  .feat-ref { font-size: .8rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
-  .feat-actions { display: flex; gap: .4rem; flex-shrink: 0; }
-  .feat-btn { font: inherit; font-size: .78rem; color: var(--muted); background: var(--sidebar-bg);
-    border: 1px solid var(--border); border-radius: 4px; padding: .15rem .55rem; cursor: pointer; }
-  .feat-btn:hover, .feat-btn:focus-visible { color: var(--text); border-color: var(--muted); }
-  .feat-summary { font-size: 1.05rem; }
-  .feat-summary p { margin: 0; }
-  .feat-summary p + p { margin-top: .6rem; }
-  .feat-summary + .feat-summary { margin-top: .6rem; }
-  .feat-link { display: block; margin-top: .9rem; text-align: right; text-decoration: none; color: var(--text); }
-  .feat-more { display: block; font-size: .85rem; }
-  .feat-more + .feat-more { margin-top: .25rem; }
-  .feat-cta { font-weight: 700; color: var(--accent); }
-  .feat-title { font-style: italic; color: var(--muted); }
-  .feat-link:hover .feat-cta, .feat-link:focus-visible .feat-cta { text-decoration: underline; }
-  .feat-link:hover .feat-title, .feat-link:focus-visible .feat-title { color: var(--text); }
-  .featured[data-lang="en"] [lang="fr"], .featured[data-lang="fr"] [lang="en"] { display: none; }
-  /* Below this the two no longer fit on one line, so stack them on purpose
-     rather than let them wrap and strand the separator at a line end. */
-  @media (max-width: 30rem) {
-    .feat-heading { flex-direction: column; }
-    .feat-kicker::after { content: none; }
-  }
-"""
-
 # /about.html — appended to CSS (the reader's text column), not a replacement: the
 # page is prose, so it wants the same 46rem measure and crumbs as a section page.
 # Only the two-language split needs rules of its own.
@@ -237,6 +188,76 @@ ABOUT_CSS = """
     border-top: 1px solid var(--border); }
   .contact { font-size: .95rem; }
   .credits { margin-top: 2.5rem; font-size: .82rem; color: var(--muted); }
+"""
+
+# /glossary.html — appended to CSS, like ABOUT_CSS, so the page inherits the
+# palette, the serif stack and .crumbs. Wider than the reader's 46rem prose
+# measure, because an entry is not a paragraph: it is a headword and a gloss side
+# by side, and at 46rem the two columns fight over the citation line.
+GLOSSARY_CSS = """
+  main { max-width: 52rem; }
+  main h1 { margin-bottom: .2rem; }
+  .g-intro { margin: .3rem 0 1rem; color: var(--muted); font-size: .95rem; }
+
+  /* Filter, count and the A–Z row travel with the reader: 559 entries is many
+     screens, and a search box that scrolls away is a search box you scroll back
+     up to. */
+  .g-tools { position: sticky; top: 0; z-index: 2; background: var(--bg);
+    margin-bottom: .4rem; padding: .7rem 0 .55rem; border-bottom: 1px solid var(--border); }
+  .g-filter { display: flex; align-items: center; gap: .7rem; margin: 0; }
+  .g-filter input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: .95rem;
+    padding: .4rem .6rem; color: var(--text); background: #fff;
+    border: 1px solid var(--border); border-radius: 6px; }
+  .g-filter input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .g-count { flex: 0 0 auto; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .g-az { display: flex; flex-wrap: wrap; gap: .1rem; margin-top: .5rem; }
+  .g-az a { min-width: 1.4rem; padding: .1rem 0; text-align: center; border-radius: 3px;
+    font-size: .82rem; text-decoration: none; color: var(--accent); }
+  .g-az a:hover, .g-az a:focus-visible { background: var(--accent); color: #fff; }
+  /* A letter with nothing left is greyed and made unclickable rather than
+     removed, so the row does not reflow on every keystroke. */
+  .g-az a.is-empty { color: #c4bfb2; pointer-events: none; }
+
+  .g-part > h2 { margin: 2.3rem 0 .3rem; font-size: .82rem; font-weight: 400;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .g-group > h3 { margin: 1.5rem 0 .1rem; padding-bottom: .1rem; font-size: 1.15rem;
+    color: var(--accent); border-bottom: 1px solid var(--border); }
+
+  /* Headword left, gloss right, so the eye can run down the French column
+     without reading the English. Below 34rem there is no room for two columns
+     and the pair stacks — which is what a <dl> does unaided. */
+  .glossary { margin: 0; }
+  .g-entry { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0 1.2rem; padding: .5rem 0; border-top: 1px solid #ece9e1; }
+  .g-group > dl > .g-entry:first-child { border-top: 0; }
+  .g-entry dt, .g-entry dd { margin: 0; }
+  .g-entry dt { font-weight: 600; }
+  .g-entry:target dt { color: var(--accent); }
+  /* Clear the sticky tools bar, so a letter jump or a #t-etale deep link does not
+     land its target underneath it. */
+  .g-group, .g-entry { scroll-margin-top: 6rem; }
+  .g-pos { margin-left: .35rem; font-size: .78rem; font-weight: 400; font-style: italic; color: var(--muted); }
+  .g-forms { display: block; font-size: .82rem; font-weight: 400; font-style: italic; color: var(--muted); }
+  /* The arrow is the entire legend — it says "renders as" without a column head. */
+  .g-en::before { content: "\\2192"; margin-right: .4rem; color: var(--muted); }
+  .g-alt { display: block; font-size: .85rem; color: var(--muted); }
+  .g-note { margin: .3rem 0 0; font-size: .85rem; color: var(--muted); }
+  .g-seen { margin: .3rem 0 0; font-size: .78rem; }
+  .g-seen a, .g-seen .g-dead { white-space: nowrap; }
+  .g-seen a { text-decoration: none; border-bottom: 1px solid rgba(122,31,31,.28); }
+  .g-seen a:hover { border-bottom-color: var(--accent); }
+  .g-seen .g-dead { color: var(--muted); }
+  .g-empty { margin: 2rem 0; color: var(--muted); font-style: italic; }
+
+  /* .g-entry and .g-group carry a display of their own, which outranks the UA
+     stylesheet's [hidden] rule — without this the filter would hide nothing. */
+  [hidden] { display: none !important; }
+
+  @media (max-width: 34rem) {
+    .g-entry { grid-template-columns: 1fr; gap: 0; }
+    .g-entry dd { margin-left: .9rem; }
+    .g-filter { flex-wrap: wrap; }
+  }
 """
 
 # Cross-references in the text point at anchors that live on other pages of the
@@ -266,7 +287,6 @@ UI = {
 }
 SITE_NAME = "Séminaire de Géométrie Algébrique du Bois-Marie"
 
-PARA_RE = re.compile(r"\n\s*\n")
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 MATH_DELIM_RE = re.compile(r"\\[()\[\]]")
@@ -623,291 +643,36 @@ ICON_GITHUB = ('<svg viewBox="0 0 16 16" aria-hidden="true">'
                '2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 '
                '3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 '
                '0016 8c0-4.42-3.58-8-8-8z"/></svg>')
-
-# The day the landing page's featured exposé is drawn for. Build date, not a data
-# mtime: the visitor's own date takes over as soon as the script below runs, so
-# this only has to be a plausible "today" for the crawler and the no-script
-# reader. Override with SGA_BUILD_DATE=YYYY-MM-DD for a reproducible build.
-BUILD_DATE = os.environ.get("SGA_BUILD_DATE") or date.today().isoformat()
+# Octicons book-16 — same 16×16 grid and visual mass as the two above, so the
+# three marks read as one row rather than a set of near-misses.
+ICON_BOOK = ('<svg viewBox="0 0 16 16" aria-hidden="true">'
+             '<path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 '
+             '11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 '
+             '0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 '
+             '0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 '
+             '3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 '
+             '2.25 0 0 0-2.25 2.25Z"/></svg>')
 
 # Titles are bilingual because the page is; the copy itself stays English, as the
-# <h1> does.
+# <h1> does. The glossary mark is a slot rather than a fixture: a build with no
+# data/glossary.json writes no glossary.html, and must not link to one. Order is
+# About · Glossary · GitHub — the two internal pages first, the off-site link last.
 FOOTER = """<footer>
   <div class="colophon">
     <p>An open-source project, free for everyone. Corrections and suggestions are welcome —
-    write to <a href="mailto:%s">%s</a>.</p>
+    write to <a href="mailto:%(mail)s">%(mail)s</a>.</p>
     <nav class="links" aria-label="Project">
-      <a href="about.html" title="About / À propos" aria-label="About / À propos">%s</a>
-      <a href="%s" title="MathTranslation on GitHub" aria-label="MathTranslation on GitHub">%s</a>
+      <a href="about.html" title="About / À propos" aria-label="About / À propos">%(about)s</a>%(glossary)s
+      <a href="%(org)s" title="MathTranslation on GitHub" aria-label="MathTranslation on GitHub">%(github)s</a>
     </nav>
   </div>
-</footer>""" % (ORG_MAIL, ORG_MAIL, ICON_ABOUT, ORG_URL, ICON_GITHUB)
+</footer>"""
+
+GLOSSARY_MARK = ('\n      <a href="glossary.html" title="Glossary / Glossaire"'
+                 ' aria-label="Glossary / Glossaire">%s</a>' % ICON_BOOK)
 
 
-# ---------------------------------------------------------------------------
-# Exposé of the day
-#
-# data/summaries.json (synced from sga-data by scripts/sync_data.sh, which also
-# repoints its hrefs at this site's sgaN.html#page layout) carries one short
-# bilingual hook per exposé, hand-written for a reader who does not yet know why
-# the exposé matters. The landing page features one a day.
-#
-# Which one is a pure function of the date, so every visitor on a given day sees
-# the same exposé: the date string seeds a small PRNG that draws three distinct
-# entries — the first is the card, the other two are what ↻ cycles to. The card
-# is rendered here, at build time, for the build's own date; the script below
-# re-draws it for the visitor's date. Both must agree on the build date, so the
-# PRNG (FNV-1a → mulberry32) is implemented twice, once in each language, in
-# uint32 arithmetic that mirrors JS's Math.imul / >>> semantics exactly.
-
-SUMMARIES_PATH = ROOT / "data" / "summaries.json"
-
-
-def load_summaries():
-    """(featurable entries, content stamp). Only fully authored entries can be
-    featured — a skeleton refresh upstream may add an exposé whose summaries are
-    still being written. No file (a clone that has not synced yet) → no card."""
-    if not SUMMARIES_PATH.exists():
-        return [], ""
-    raw = SUMMARIES_PATH.read_bytes()
-    entries = [e for e in json.loads(raw)["entries"]
-               if (e.get("summary_fr") or "").strip() and (e.get("summary_en") or "").strip()]
-    return entries, hashlib.sha1(raw).hexdigest()[:8]
-
-
-def fnv1a(s):
-    h = 2166136261
-    for ch in s:
-        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
-    return h
-
-
-def mulberry32(seed):
-    state = [seed & 0xFFFFFFFF]
-
-    def rnd():
-        state[0] = (state[0] + 0x6D2B79F5) & 0xFFFFFFFF
-        a = state[0]
-        t = ((a ^ (a >> 15)) * (1 | a)) & 0xFFFFFFFF
-        t = ((t + ((t ^ (t >> 7)) * (61 | t))) & 0xFFFFFFFF) ^ t
-        return ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296.0
-    return rnd
-
-
-def daily_picks(entries, day, n=3):
-    """n distinct indices into entries, drawn from the date alone."""
-    rnd = mulberry32(fnv1a(day))
-    picks = []
-    while len(picks) < min(n, len(entries)):
-        k = int(rnd() * len(entries))
-        if k not in picks:
-            picks.append(k)
-    return picks
-
-
-# Both languages go into the HTML, like the volume cards' title pair: the card
-# stays readable — and indexable — with the script inert. The "read more" line
-# repeats per language rather than pairing one label with two titles, so the
-# [data-lang] rule hides label and title together and the no-script state reads
-# as two whole lines instead of one mixed-language run.
-def featured_html(entry):
-    def more(lang, cta, title):
-        return ('      <span class="feat-more" lang="%s"><span class="feat-cta">%s</span> '
-                '<span class="feat-title">%s</span></span>' % (lang, cta, esc(title)))
-
-    # A summary is written as blank-line-separated paragraphs, so each language
-    # is a block of <p>, not one: run together they would read as a single
-    # unbroken column. The script rebuilds the same shape when it redraws.
-    def summary(lang, text):
-        paras = [p.strip() for p in PARA_RE.split(text.strip()) if p.strip()]
-        return "\n".join(
-            ['    <div class="feat-summary" lang="%s">' % lang]
-            + ["      <p>%s</p>" % esc(p) for p in paras]
-            + ["    </div>"])
-
-    return "\n".join([
-        '  <section class="featured" aria-label="Featured exposé / Exposé en vedette">',
-        '    <div class="feat-head">',
-        '      <span class="feat-heading">',
-        '        <span class="feat-kicker">Exposé of the day / Exposé du jour</span>',
-        '        <span class="feat-ref">%s · Exposé %s</span>'
-        % (esc(entry["book_label"]), esc(entry["number"])),
-        "      </span>",
-        '      <span class="feat-actions">',
-        '        <button type="button" class="feat-btn" id="feat-lang" hidden>FR</button>',
-        '        <button type="button" class="feat-btn" id="feat-shuffle" hidden>↻ another</button>',
-        "      </span>",
-        "    </div>",
-        summary("fr", entry["summary_fr"]),
-        summary("en", entry["summary_en"]),
-        '    <a class="feat-link" href="%s">' % esc(entry["href"]),
-        more("fr", "Lire la suite →", entry["title_fr"]),
-        more("en", "Read more →", entry["title_en"]),
-        "    </a>",
-        "  </section>",
-    ])
-
-
-# The summaries are written with inline TeX (\( … \)), so the landing page needs
-# MathJax as much as the text pages do — the same vendored library, but a
-# narrower configuration: this one card, no xymatrix (hence no XyJax) and no
-# display math. Startup typesetting is off because the card holds two languages
-# and shows one: MathJax takes its font metrics from the element it typesets,
-# and a display:none half measures as nothing, so the script below hands it only
-# whichever half is visible.
-FEATURED_MJ = {
-    "tex": {"inlineMath": [["\\(", "\\)"]], "tags": "none"},
-    "options": {"enableMenu": False},
-    "startup": {"typeset": False},
-}
-FEATURED_MATHJAX = (
-    "<script>window.MathJax = %s;</script>\n" % json.dumps(FEATURED_MJ)
-    + '<script src="viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>'
-)
-
-
-# Refines the card that is already on the page; it never builds it. Three things
-# the build cannot do: draw for the visitor's date rather than the build's,
-# narrow the bilingual card to one language (remembered per browser), and offer
-# the two buttons. A failed fetch or an old browser therefore costs nothing —
-# the server-rendered bilingual card stands as built. ?date=YYYY-MM-DD previews
-# another day. __STAMP__ is the summaries.json content hash: GitHub Pages serves
-# with max-age=600 and no header control, so the URL has to change when the file
-# does (same reasoning as scripts/stamp_version.sh).
-#
-# Raw, so that a backslash written here reaches the browser as one: the escapes
-# in this string belong to JavaScript, not to Python.
-FEATURED_JS = r"""
-(function () {
-  'use strict';
-  var box = document.querySelector('.featured');
-  if (!box || !box.querySelector) return;
-  var linkEl = box.querySelector('.feat-link'),
-      refEl = box.querySelector('.feat-ref'),
-      kickerEl = box.querySelector('.feat-kicker'),
-      langBtn = document.getElementById('feat-lang'),
-      shufBtn = document.getElementById('feat-shuffle');
-
-  var TXT = {
-    en: { kicker: 'Exposé of the day', shuffle: '↻ another',
-          lang: 'FR', langTitle: 'Passer au français' },
-    fr: { kicker: 'Exposé du jour', shuffle: '↻ un autre',
-          lang: 'EN', langTitle: 'Read in English' }
-  };
-  var lang = 'en';
-  try { lang = localStorage.getItem('sgaFeatLang') === 'fr' ? 'fr' : 'en'; } catch (e) {}
-
-  // The summaries carry inline TeX. Only the language on show is typeset — the
-  // hidden one is left as source and typeset when it is shown (MathJax measures
-  // font metrics off the element, and a display:none one has none), and every
-  // redraw below writes TeX back over the output, so both paint() and show()
-  // have to hand the card over again. Chained on startup.promise, and retried
-  // while there is none: the library is loaded async and is usually not there
-  // yet on the first pass.
-  var mjWaits = 0;
-  function typeset() {
-    var els = ['.feat-summary', '.feat-more'].map(function (sel) {
-      return box.querySelector(sel + '[lang="' + lang + '"]');
-    }).filter(Boolean);
-    if (!els.length) return;
-    if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) {
-      if (mjWaits++ < 40) setTimeout(typeset, 150);
-      return;
-    }
-    MathJax.startup.promise = MathJax.startup.promise
-      .then(function () { return MathJax.typesetPromise(els); })
-      .catch(function (e) { console.warn('MathJax typeset', e); });
-  }
-
-  function paint() {
-    var t = TXT[lang];
-    box.setAttribute('data-lang', lang);
-    kickerEl.textContent = t.kicker;
-    langBtn.textContent = t.lang;
-    langBtn.setAttribute('title', t.langTitle);
-    shufBtn.textContent = t.shuffle;
-    typeset();
-  }
-  paint();
-  langBtn.hidden = false;          // works on the server-rendered card already
-  langBtn.addEventListener('click', function () {
-    lang = lang === 'fr' ? 'en' : 'fr';
-    try { localStorage.setItem('sgaFeatLang', lang); } catch (e) {}
-    paint();
-  });
-
-  // Blank lines separate paragraphs, as in the built card: textContent alone
-  // would collapse them into one block.
-  function fill(el, text) {
-    while (el.firstChild) el.removeChild(el.firstChild);
-    String(text).trim().split(/\n\s*\n/).forEach(function (para) {
-      if (!para.trim()) return;
-      var p = document.createElement('p');
-      p.textContent = para.trim();
-      el.appendChild(p);
-    });
-  }
-
-  function show(e) {
-    linkEl.setAttribute('href', e.href);
-    refEl.textContent = e.book_label + ' · Exposé ' + e.number;
-    box.querySelector('.feat-more[lang="fr"] .feat-title').textContent = e.title_fr;
-    box.querySelector('.feat-more[lang="en"] .feat-title').textContent = e.title_en;
-    fill(box.querySelector('.feat-summary[lang="fr"]'), e.summary_fr);
-    fill(box.querySelector('.feat-summary[lang="en"]'), e.summary_en);
-    typeset();
-  }
-
-  function fnv1a(s) {
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function mulberry32(a) {
-    return function () {
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function today() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
-           '-' + String(d.getDate()).padStart(2, '0');
-  }
-
-  if (!window.fetch) return;
-  fetch('data/summaries.json?v=__STAMP__')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .catch(function () { return null; })
-    .then(function (doc) {
-      // Same predicate as load_summaries(), to the whitespace: the two draw by
-      // index into this list, so a filter that differed by one entry would put
-      // them on different exposés.
-      var entries = ((doc && doc.entries) || []).filter(function (e) {
-        return (e.summary_fr || '').trim() && (e.summary_en || '').trim();
-      });
-      if (!entries.length) return;
-      var day = null;
-      try { day = new URLSearchParams(location.search).get('date'); } catch (e) {}
-      var rnd = mulberry32(fnv1a(day || today())), picks = [], cur = 0;
-      while (picks.length < Math.min(3, entries.length)) {
-        var k = Math.floor(rnd() * entries.length);
-        if (picks.indexOf(k) < 0) picks.push(k);
-      }
-      show(entries[picks[0]]);
-      shufBtn.hidden = false;
-      shufBtn.addEventListener('click', function () {
-        cur = (cur + 1) % picks.length;
-        show(entries[picks[cur]]);
-      });
-    });
-})();
-"""
-
-
-def build_root_index(cfgs):
+def build_root_index(cfgs, has_glossary):
     """index.html — landing page, one card per volume.
 
     Every visible string comes from data/<vol>/config.json: the French and
@@ -959,15 +724,9 @@ def build_root_index(cfgs):
             {"@type": "ItemList", "name": SITE_NAME, "itemListElement": books},
         ],
     }
-    entries, stamp = load_summaries()
-    featured = featured_html(entries[daily_picks(entries, BUILD_DATE)[0]]) if entries else ""
-
     extra = '<link rel="alternate" type="text/plain" href="%s/llms.txt">' % SITE
-    if featured:
-        extra += "\n" + FEATURED_MATHJAX
     head = head_html("fr", ROOT_TITLE, ROOT_DESC, SITE + "/", [], "website", ld,
-                     extra=extra, css=ROOT_CSS + (FEATURED_CSS if featured else ""),
-                     ogdesc=ROOT_OGDESC)
+                     extra=extra, css=ROOT_CSS, ogdesc=ROOT_OGDESC)
     doc = "\n".join([
         head.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + GENERATED_BANNER, 1),
         "<body>",
@@ -976,19 +735,17 @@ def build_root_index(cfgs):
         '  <p class="sitename" lang="fr">%s</p>' % esc(SITE_NAME),
         "</header>",
         "<main>",
-    ] + ([featured] if featured else []) + [
         '  <ul class="volumes">',
         "\n".join("    " + c for c in cards),
         "  </ul>",
         "</main>",
-        FOOTER,
-    ] + (["<script>%s</script>" % FEATURED_JS.replace("__STAMP__", stamp)] if featured else []) + [
+        FOOTER % {"mail": ORG_MAIL, "about": ICON_ABOUT, "org": ORG_URL, "github": ICON_GITHUB,
+                  "glossary": GLOSSARY_MARK if has_glossary else ""},
         "</body>",
         "</html>",
         "",
     ])
     (ROOT / "index.html").write_text(doc, encoding="utf-8")
-    return len(entries)
 
 
 ABOUT_TITLE = "About / À propos — Séminaire de Géométrie Algébrique du Bois-Marie (SGA)"
@@ -997,7 +754,7 @@ ABOUT_DESC = ("Who maintains this bilingual SGA edition, which source text each 
               "for the rest), and how the English translation was produced.")
 
 
-def build_about():
+def build_about(has_glossary):
     """about.html — provenance and contact, English then French.
 
     One page carries both languages (rather than an fr/en pair like read/) because
@@ -1039,6 +796,8 @@ def build_about():
         "<p>The English translation was produced with Claude Opus 4.8 and ChatGPT 5.6 Sol. The French "
         "text is the reference: where the two disagree, trust the French. We plan to re-translate the "
         "corpus for better quality as stronger models are released.</p>",
+        '<p>Terminology is held to one rendering across all eight volumes; the whole list is on the '
+        '<a href="glossary.html">glossary page</a>.</p>' if has_glossary else "",
         "</section>",
     ]
     fr = [
@@ -1059,6 +818,8 @@ def build_about():
         "<p>La traduction anglaise a été réalisée avec Claude Opus 4.8 et ChatGPT 5.6 Sol. Le texte français "
         "fait foi : en cas de divergence, c'est lui qui prime. Nous prévoyons de retraduire l'ensemble du "
         "corpus à mesure que paraîtront des modèles plus performants.</p>",
+        "<p>La terminologie est unifiée sur l'ensemble des huit volumes ; la liste complète se trouve "
+        'sur la <a href="glossary.html">page du glossaire</a>.</p>' if has_glossary else "",
         "</section>",
     ]
     doc = "\n".join([
@@ -1066,8 +827,8 @@ def build_about():
         "<body>",
         '<nav class="crumbs"><a href="index.html">Accueil / Home</a></nav>',
         "<main>",
-        "\n".join(en),
-        "\n".join(fr),
+        "\n".join(p for p in en if p),
+        "\n".join(p for p in fr if p),
         '<p class="credits">Mathematics is rendered with '
         '<a href="https://www.mathjax.org/">MathJax 3</a> (Apache-2.0) and '
         '<a href="https://github.com/sonoisa/XyJax-v3">XyJax-v3</a> (MIT), both bundled with the viewer.</p>',
@@ -1079,7 +840,336 @@ def build_about():
     (ROOT / "about.html").write_text(doc, encoding="utf-8")
 
 
-def build_hub(vol_titles):
+# ---------------------------------------------------------------------------
+# /glossary.html
+#
+# data/glossary.json is the cross-book FR→EN terminology list maintained upstream
+# in sga-data (scripts/glossary_*.py) and copied in verbatim by
+# scripts/sync_data.sh. It is input only: writing to it from here would survive
+# exactly until the next sync. Upstream renders the same data as a Markdown table
+# (sga-data/glossary/GLOSSARY.md); this is the reader's view of it.
+
+GLOSSARY_PATH = ROOT / "data" / "glossary.json"
+
+
+def load_glossary():
+    """The entry list from data/glossary.json, or [] when the file is absent.
+
+    Absent is a legitimate state, not an error: the file arrives with
+    scripts/sync_data.sh, so a clone that has not synced yet must still be able to
+    rebuild index.html and read/. Every consumer of the list — the page, the
+    sitemap entry, the llms.txt section, the footer mark — is skipped together in
+    that case, so a build without the data ships no link to a page it did not
+    write."""
+    if not GLOSSARY_PATH.exists():
+        print("glossary: data/glossary.json missing — glossary.html skipped", file=sys.stderr)
+        return []
+    return load(GLOSSARY_PATH).get("entries") or []
+
+
+def sort_key_fr(term):
+    """Accent-insensitive French collation key, with the raw headword as tiebreak.
+
+    Reproduces sort_key_fr from sga-data/scripts/glossary_lib.py — the order the
+    upstream GLOSSARY.md is already in — rather than importing it: sga-data is a
+    submodule of *data*, and nothing in scripts/ has ever imported code from it. A
+    cross-repo import is a build that breaks whenever the submodule is not checked
+    out; this is two lines.
+
+    NFKD, not NFD: compatibility decomposition is what folds the script ℓ of
+    «ℓ-adique» onto a plain l, which is the only place a reader would look for it.
+    Stripping the combining marks then files «étale» under E rather than after Z,
+    and lowercasing files the capitalised headwords («Théorème», «Conjecture»)
+    among their lowercase neighbours instead of in a block ahead of them. The raw
+    headword is the second component so entries that fold to the same key keep a
+    fixed order no matter what order they arrive in."""
+    folded = unicodedata.normalize("NFKD", term.lower())
+    return ("".join(c for c in folded if not unicodedata.combining(c)), term)
+
+
+NONWORD_RE = re.compile(r"[^a-z0-9]+")
+
+
+def glossary_slug(entry):
+    """Stable fragment id for one entry: «étale» → t-etale.
+
+    Built from the same folded key as the sort, so it is plain ASCII and does not
+    move when an accent does. The category prefix is what keeps it unique: nine
+    words («théorème», «proposition», «lemme», …) are both a mathematical term and
+    a theorem-kind heading, and the two sections would otherwise claim the same
+    id."""
+    stem = NONWORD_RE.sub("-", sort_key_fr(entry["fr"])[0]).strip("-")
+    return ("h-" if entry["category"] == "heading" else "t-") + stem
+
+
+def glossary_cite_html(cite, shorts, targets, unresolved):
+    """One `seen` citation → a deep link into the viewer, or plain text.
+
+    The syntax is `book:anchorId` or `book:pageId#blockIndex` (sga-data's
+    glossary_lib). Split on the *first* ':' only — sga4.5's page ids carry one of
+    their own, so `sga4.5:VIII:1#71` is page `VIII:1` of sga4.5 — and drop the
+    `#N` suffix, which is a block ordinal inside the page that the viewer's
+    resolveHash() has no way to target.
+
+    What is left is exactly what that function accepts as a hash: a page id, or a
+    key of the volume's anchor_index. A couple of the citations name ids that no
+    longer exist upstream, so they render as text. An unresolvable hash does not
+    fail visibly in the viewer — it silently lands the reader on the volume's
+    default page — and a reference they can look up by hand beats a link that lies.
+
+    quote(safe="") rather than a bare fragment: the ids are all [-.0-9:A-Za-z]
+    today, and percent-encoding round-trips through the viewer's
+    decodeURIComponent unchanged, so nothing upstream can ever add a character
+    that breaks out of the href."""
+    vol, _, rest = cite.partition(":")
+    target = rest.split("#", 1)[0]
+    label = "%s %s" % (shorts.get(vol, vol), target)
+    if target not in targets.get(vol, ()):
+        unresolved.append(cite)
+        return '<span class="g-dead">%s</span>' % esc(label)
+    return '<a href="%s.html#%s">%s</a>' % (vol, quote(target, safe=""), esc(label))
+
+
+def glossary_entry_html(e, shorts, targets, unresolved):
+    """One entry as a dt/dd pair wrapped in its own div.
+
+    <dl> is the element a glossary is for, and a <dl> whose children are <div>s is
+    the HTML5 way to make one term and its description addressable as a unit —
+    which is what the filter shows and hides, what GLOSSARY_CSS lays out as two
+    columns, and what carries the id so a single term can be linked to. A <table>
+    was the other candidate and cannot hold a 500-character usage note on a phone.
+
+    The class names are load-bearing twice: the stylesheet positions from them and
+    the filter builds each entry's search text from .g-fr/.g-pos/.g-forms/.g-en/
+    .g-alt/.g-note — deliberately not .g-seen, so typing "sga3" does not silently
+    become a volume filter.
+
+    Citations are deduplicated on the part before the '#': a few entries cite two
+    different blocks of the same page, which collapse to the same link once the
+    block ordinal is dropped. dict.fromkeys keeps the upstream order."""
+    dt = ['<span class="g-fr">%s</span>' % esc(e["fr"])]
+    if e.get("pos"):
+        dt.append('<span class="g-pos">%s</span>' % esc(e["pos"]))
+    if e.get("fr_forms"):
+        dt.append('<span class="g-forms">%s</span>' % esc(", ".join(e["fr_forms"])))
+    dd = ['<span class="g-en">%s</span>' % esc(e["en"])]
+    if e.get("en_accept"):
+        dd.append('<span class="g-alt">also %s</span>' % esc(", ".join(e["en_accept"])))
+    if e.get("note"):
+        dd.append('<p class="g-note">%s</p>' % esc(e["note"]))
+    seen = list(dict.fromkeys(c.split("#", 1)[0] for c in e.get("seen") or []))
+    if seen:
+        dd.append('<p class="g-seen">%s</p>' % " · ".join(
+            glossary_cite_html(c, shorts, targets, unresolved) for c in seen))
+    return ('<div class="g-entry" id="%s"><dt lang="fr">%s</dt><dd>%s</dd></div>'
+            % (glossary_slug(e), "".join(dt), "".join(dd)))
+
+
+# The filter is progressive enhancement in both directions: the form is emitted
+# hidden and this is what reveals it, and every entry is already on the page and
+# in the crawler's index whether it runs or not. Self-contained IIFE, no
+# dependencies, no fetch — the data it filters is the DOM it was served, which is
+# also why nothing here needs a scripts/stamp_version.sh cache-buster.
+GLOSSARY_JS = """
+(function () {
+  var form = document.querySelector('.g-filter');
+  // Not g-q: the letter sections take the ids g-a … g-v, so a search box called
+  // g-q would collide with the Q section and getElementById would hand this input
+  // back to the A–Z greying loop below — leaving Q lit no matter what.
+  var input = document.getElementById('g-query');
+  if (!form || !input || !''.normalize) return;
+  var slice = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var entries = slice('.g-entry'), groups = slice('.g-group'),
+      parts = slice('.g-part'), jumps = slice('.g-az a');
+  var count = document.querySelector('.g-count');
+  var empty = document.querySelector('.g-empty');
+
+  // Fold to a comparison form: NFKD splits every letter from its accents, the
+  // range drops the combining marks, lowercase does the rest — so "etale" finds
+  // «étale» and "Faisceau" finds «faisceau». NFKD rather than NFD because
+  // compatibility decomposition is also what maps the script ℓ of «ℓ-adique»
+  // onto a plain l; the build-time sort key folds identically, on purpose.
+  function fold(s) {
+    return s.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  }
+
+  // One folded haystack per entry, built once. Read out of the DOM rather than
+  // off a data- attribute: the same text in an attribute would add ~100 kB to a
+  // page that already carries it in the markup.
+  var hay = entries.map(function (el) {
+    var bits = el.querySelectorAll('.g-fr, .g-pos, .g-forms, .g-en, .g-alt, .g-note');
+    var s = '';
+    for (var i = 0; i < bits.length; i++) s += bits[i].textContent + ' ';
+    return fold(s);
+  });
+
+  function apply(q) {
+    // Every whitespace-separated word must occur somewhere in the entry, in any
+    // order, so "etale morphisme" finds «morphisme étale».
+    var words = fold(q).split(/\\s+/).filter(Boolean);
+    var shown = 0, i, j, ok;
+    for (i = 0; i < entries.length; i++) {
+      ok = true;
+      for (j = 0; j < words.length; j++) {
+        if (hay[i].indexOf(words[j]) < 0) { ok = false; break; }
+      }
+      entries[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    // Roll the state up so no letter heading and no section heading is left
+    // standing over nothing.
+    for (i = 0; i < groups.length; i++) {
+      groups[i].hidden = !groups[i].querySelector('.g-entry:not([hidden])');
+    }
+    for (i = 0; i < parts.length; i++) {
+      parts[i].hidden = !parts[i].querySelector('.g-group:not([hidden])');
+    }
+    for (i = 0; i < jumps.length; i++) {
+      var sec = document.getElementById(jumps[i].getAttribute('href').slice(1));
+      jumps[i].className = (sec && sec.hidden) ? 'is-empty' : '';
+    }
+    count.textContent = words.length ? shown + ' / ' + entries.length
+                                     : entries.length + ' entries';
+    empty.hidden = shown > 0;
+  }
+
+  // Coalesced to one pass per frame rather than debounced on a timer: the work is
+  // a few hundred substring tests and always lands inside the frame, so a delay
+  // would buy nothing and make the list feel like it lags the keystroke.
+  var frame = 0;
+  input.addEventListener('input', function () {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(function () { frame = 0; apply(input.value); });
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && input.value) { input.value = ''; apply(''); }
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  apply('');
+  form.hidden = false;
+})();
+"""
+
+GLOSSARY_TITLE = "Glossary français → English — SGA (Séminaire de Géométrie Algébrique du Bois-Marie)"
+# The counts come from the data, like index.html's cards: a hand-written "521
+# terms" in a meta description is a number that goes stale in silence.
+GLOSSARY_DESC = ("The French→English terminology of this bilingual edition of Grothendieck's SGA, in one "
+                 "page: %d mathematical terms and %d theorem-kind headings, with accepted variants, "
+                 "usage notes and exemplar occurrences linked into the text.")
+GLOSSARY_OGDESC = ("Glossaire français → anglais du SGA : %d termes mathématiques et %d intitulés "
+                   "d'énoncés, avec variantes acceptées et occurrences liées.")
+
+
+def build_glossary(entries, cfgs, manifests):
+    """glossary.html — the whole bilingual term list, rendered at build time.
+
+    Every entry is in the HTML for the same reason read/ exists: the page has to
+    be complete for a crawler that runs no JS and for a reader whose JS failed.
+    The filter box only ever hides rows that were already served, so there is
+    nothing to fetch at runtime and nothing to cache-bust."""
+    if not entries:
+        return 0
+    shorts = {s: cfgs[s]["languages"]["fr"]["pageTitle"] for s in VOLS}
+    # Everything the viewer's resolveHash() will accept, per volume: the manifest
+    # anchor index plus the page ids themselves (it tries pageToChapter first).
+    targets = {}
+    for slug in VOLS:
+        m = manifests[slug]
+        t = set(m.get("anchor_index") or {})
+        for ch in m["chapters"]:
+            t.update(ch["page_ids"])
+        targets[slug] = t
+    unresolved = []
+
+    terms = sorted((e for e in entries if e["category"] == "term"), key=lambda e: sort_key_fr(e["fr"]))
+    headings = sorted((e for e in entries if e["category"] == "heading"), key=lambda e: sort_key_fr(e["fr"]))
+
+    # Letter groups keyed on the folded sort key, not the raw first character, or
+    # the group headings would disagree with the order inside them: «étale»
+    # belongs under E and «Théorème» under T. Built from the data, so the A–Z row
+    # carries the letters that have entries and not the five that never will.
+    groups, order = {}, []
+    for e in terms:
+        k = sort_key_fr(e["fr"])[0][:1]
+        if k not in "abcdefghijklmnopqrstuvwxyz":
+            k = "0"
+        if k not in groups:
+            groups[k] = []
+            order.append(k)
+        groups[k].append(e)
+
+    az = "".join('<a href="#g-%s">%s</a>' % (k, esc(k.upper())) for k in order)
+    tsecs = "\n".join(
+        '<section class="g-group" id="g-%s"><h3>%s</h3><dl class="glossary">\n%s\n</dl></section>'
+        % (k, esc(k.upper()),
+           "\n".join(glossary_entry_html(e, shorts, targets, unresolved) for e in groups[k]))
+        for k in order)
+    hsec = ('<section class="g-group"><dl class="glossary">\n%s\n</dl></section>'
+            % "\n".join(glossary_entry_html(e, shorts, targets, unresolved) for e in headings))
+
+    canon = SITE + "/glossary.html"
+    # DefinedTerm for the mathematical terms only. The theorem-kind headings are a
+    # typesetting convention («Proposition» → "Proposition"), not terms of the
+    # subject, and claiming otherwise would put non-terms in front of anything
+    # that reads this set as vocabulary.
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": "SGA translation glossary (français → English)",
+        "url": canon,
+        "inLanguage": ["fr", "en"],
+        "about": {"@type": "CreativeWorkSeries", "name": SITE_NAME, "author": "A. Grothendieck et al."},
+        "hasDefinedTerm": [
+            {"@type": "DefinedTerm", "name": e["fr"], "inLanguage": "fr",
+             "description": e["en"] + ((" — " + e["note"]) if e.get("note") else ""),
+             "url": "%s#%s" % (canon, glossary_slug(e))}
+            for e in terms],
+    }
+    head = head_html("en", GLOSSARY_TITLE, GLOSSARY_DESC % (len(terms), len(headings)), canon, [],
+                     "website", ld, css=CSS + GLOSSARY_CSS,
+                     ogdesc=GLOSSARY_OGDESC % (len(terms), len(headings)))
+    banner = ("<!-- Generated by scripts/build_static_pages.py (build_glossary) from "
+              "data/glossary.json — do not edit by hand. -->")
+    doc = "\n".join([
+        head.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + banner, 1),
+        "<body>",
+        '<nav class="crumbs"><a href="index.html">Accueil / Home</a></nav>',
+        "<main>",
+        "<h1>Glossaire / Glossary</h1>",
+        '<p class="g-intro" lang="en">Showing the mathematical terms used for the translation.</p>',
+        '<div class="g-tools">',
+        '  <form class="g-filter" role="search" hidden>',
+        '    <input id="g-query" type="search" autocomplete="off" spellcheck="false"'
+        ' aria-label="Search" placeholder="Search">',
+        '    <span class="g-count" role="status"></span>',
+        "  </form>",
+        '  <nav class="g-az" aria-label="Jump to letter / Aller à la lettre">%s</nav>' % az,
+        "</div>",
+        '<p class="g-empty" hidden>No match / Aucun résultat</p>',
+        '<section class="g-part">',
+        tsecs,
+        "</section>",
+        '<section class="g-part">',
+        "<h2>Theorem-kind headings / Intitulés d'énoncés</h2>",
+        hsec,
+        "</section>",
+        "</main>",
+        "<script>%s</script>" % GLOSSARY_JS,
+        "</body>",
+        "</html>",
+        "",
+    ])
+    (ROOT / "glossary.html").write_text(doc, encoding="utf-8")
+    if unresolved:
+        # Upstream drift, not a bug here: the ids were valid when the citation was
+        # recorded. Named so a data sync that breaks more of them is visible.
+        print("glossary: %d citation(s) unresolved, rendered as plain text: %s"
+              % (len(unresolved), ", ".join(sorted(set(unresolved)))), file=sys.stderr)
+    return len(entries)
+
+
+def build_hub(vol_titles, has_glossary):
     """read/index.html — bilingual hub + short prose about the edition."""
     rows = []
     for slug in VOLS:
@@ -1095,7 +1185,7 @@ def build_hub(vol_titles):
         "name": SITE_NAME, "url": SITE + "/", "author": "A. Grothendieck et al.",
         "inLanguage": ["fr", "en"],
     }
-    doc = "\n".join([
+    doc = "\n".join(line for line in [
         head_html("fr", "SGA — Édition texte / Text edition", UI["fr"]["sitedesc"], canon, [],
                   "website", ld, root=REL_HUB),
         "<body>",
@@ -1108,10 +1198,12 @@ def build_hub(vol_titles):
         "links into the side-by-side bilingual viewer.</p>" % esc(UI["en"]["sitedesc"]),
         '<ul class="volumes" style="list-style:none;padding:0">%s</ul>'
         % "".join('<li style="margin:.9rem 0">%s</li>' % r[4:-5] for r in rows),
+        ('<p>Les termes français et leur rendu anglais : <a href="%sglossary.html">glossaire '
+         'français → English</a>.</p>' % REL_HUB) if has_glossary else "",
         "</main>",
         "</body>",
         "</html>",
-    ])
+    ] if line)
     (OUT / "index.html").write_text(doc, encoding="utf-8")
 
 
@@ -1180,7 +1272,7 @@ def build_robots():
     (ROOT / "robots.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def build_llms(vol_titles, counters):
+def build_llms(vol_titles, counters, glossary):
     lines = [
         "# %s (SGA)" % SITE_NAME,
         "",
@@ -1197,6 +1289,18 @@ def build_llms(vol_titles, counters):
         short, rest = split_book_title(vol_titles[slug]["fr"])
         lines.append("- [%s](%s/read/%s/fr/): %s — [English](%s/read/%s/en/)"
                      % (short, SITE, slug, rest, SITE, slug))
+    if glossary:
+        terms = sum(1 for e in glossary if e["category"] == "term")
+        lines += [
+            "",
+            "## Glossary (français → English)",
+            "",
+            "- [Glossary](%s/glossary.html): the canonical English rendering of every French term used "
+            "across the eight volumes — %d mathematical terms and %d theorem-kind headings, with "
+            "accepted variants, usage notes and exemplar occurrences linked into the text. This is the "
+            "terminology the translation is held to; prefer it over an ad-hoc rendering."
+            % (SITE, terms, len(glossary) - terms),
+        ]
     lines += [
         "",
         "## Data API (CORS-open JSON)",
@@ -1204,6 +1308,12 @@ def build_llms(vol_titles, counters):
         "- Per-volume manifest: %s/data/<vol>/fr/manifest.json (vol ∈ %s)" % (SITE, ", ".join(VOLS)),
         "- Chapter content: %s/data/<vol>/<lang>/chapters/<chapterId>.json (lang ∈ fr, en); "
         "each page is a list of HTML blocks with stable ids." % SITE,
+    ]
+    if glossary:
+        lines.append("- Glossary: %s/data/glossary.json — one record per term, "
+                     "{fr, en, category, en_accept?, fr_forms?, pos?, note?, seen[]}; a `seen` entry "
+                     "cites an occurrence as `book:anchorId` or `book:pageId#blockIndex`." % SITE)
+    lines += [
         "- Full-text search index: %s/search/<vol>-<lang>.json — one flat record per block, "
         "[pageIndex, blockIndex, typeIndex, anchorId, printedLabel, text], with math kept as "
         "raw TeX; %s/search/titles.json holds every chapter/section title across all volumes."
@@ -1231,27 +1341,31 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     counters = {"pages": 0, "tocs": 0, "chapters": 0}
+    glossary = load_glossary()
     urls = [(SITE + "/", None), (SITE + "/read/", None), (SITE + "/about.html", None)]
+    if glossary:
+        urls.append((SITE + "/glossary.html", None))
     urls += [("%s/%s.html" % (SITE, s), None) for s in VOLS]
-    cfgs, vol_titles = {}, {}
+    # The fr manifest is read once and kept: build_glossary needs the same anchor
+    # index to turn a `seen` citation into a viewer link that actually resolves.
+    cfgs, vol_titles, manifests = {}, {}, {}
     for slug in VOLS:
         cfg = load(ROOT / "data" / slug / "config.json")
         cfgs[slug] = cfg
         vol_titles[slug] = {l: d["bookTitle"] for l, d in cfg["languages"].items()}
-        counters["chapters"] += len(load(ROOT / "data" / slug / "fr" / "manifest.json")["chapters"])
+        manifests[slug] = load(ROOT / "data" / slug / "fr" / "manifest.json")
+        counters["chapters"] += len(manifests[slug]["chapters"])
         urls += build_volume(slug, counters)
-    featurable = build_root_index(cfgs)
-    build_about()
-    build_hub(vol_titles)
+    build_root_index(cfgs, bool(glossary))
+    build_about(bool(glossary))
+    n_gloss = build_glossary(glossary, cfgs, manifests)
+    build_hub(vol_titles, bool(glossary))
     build_sitemap(urls)
     build_robots()
-    build_llms(vol_titles, counters)
-    print("index.html (%d volumes, %s); read/: %d section pages, %d TOC pages (+hub); "
-          "sitemap.xml: %d URLs; robots.txt, llms.txt written."
-          % (len(VOLS),
-             "%d exposés featurable" % featurable if featurable
-             else "no data/summaries.json — daily card omitted",
-             counters["pages"], counters["tocs"], len(urls)))
+    build_llms(vol_titles, counters, glossary)
+    print("index.html (%d volumes); read/: %d section pages, %d TOC pages (+hub); "
+          "glossary.html: %d entries; sitemap.xml: %d URLs; robots.txt, llms.txt written."
+          % (len(VOLS), counters["pages"], counters["tocs"], n_gloss, len(urls)))
 
 
 if __name__ == "__main__":

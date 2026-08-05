@@ -13,8 +13,11 @@ body {
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   color: var(--text); background: var(--bg); line-height: 1.55;
 }
+/* z-index 35 clears the search/comments panels (30) so an icon's hover label is
+   never half-hidden behind an open panel. The bar itself never overlaps them:
+   both start at top:44px, its own height. */
 #topbar {
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 35;
   display: flex; align-items: center; gap: 1rem;
   background: var(--accent); color: #fff;
   padding: .5rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.2);
@@ -29,6 +32,82 @@ body {
   padding: .15rem .5rem; cursor: pointer; border-radius: 3px; font: inherit;
 }
 #lang-switch button.active { background: #fff; color: var(--accent); font-weight: 700; }
+
+/* Right-hand action cluster: glossary, search, comments — the three tools that
+   act on the volume, gathered to the right of the language switch. They carry
+   no button chrome and no standing label; each names itself on hover or
+   keyboard focus, so the bar stays quiet at rest.
+
+   The icons stretch to the full height of the bar's content box. That makes
+   each a comfortable click target, and it pins the label's vertical anchor to
+   the bar's own bottom edge (icon bottom + the bar's .5rem padding) rather
+   than to the glyph, which floats at whatever height the title sets. */
+#topbar-actions { align-self: stretch; display: flex; align-items: stretch; gap: .2rem; }
+.tb-icon {
+  --tb-pad: .3rem;              /* the notch centres off this — keep them tied */
+  position: relative;
+  display: inline-flex; align-items: center; gap: .25rem;
+  background: none; border: none; padding: 0 var(--tb-pad);
+  color: #fff; font: inherit; font-size: 1.05rem; line-height: 1;
+  text-decoration: none; cursor: pointer; opacity: .82;
+}
+.tb-icon:hover, .tb-icon:focus-visible { opacity: 1; }
+/* Inset, so a full-height ring still clears the bar's edges; rounded like the
+   language buttons beside it. */
+.tb-icon:focus-visible { outline: 2px solid rgba(255,255,255,.85); outline-offset: -2px; border-radius: 4px; }
+
+/* The label is the same object as the active language chip above it — white
+   card, hairline rule, burgundy small caps — so the bar reads as one family of
+   marks rather than a serif bar with an OS tooltip stuck underneath.
+   ::after is the card, ::before the notch that pins it to its icon. */
+.tb-icon[data-tip]::before,
+.tb-icon[data-tip]::after {
+  position: absolute; opacity: 0; pointer-events: none;
+  transition: opacity .1s ease, transform .1s ease;   /* leaving: no delay */
+}
+/* One layer above the card, so its fill breaks the card's top rule and its own
+   two borders carry that rule up to the point. The tip lands on the bar's
+   bottom edge — .5rem below the stretched icon — bridging the gap without
+   cutting into the burgundy. Centred on the glyph (.53rem = half an icon), not
+   on the button, whose centre the comments count drags to the right. */
+.tb-icon[data-tip]::before {
+  content: ""; z-index: 2;
+  top: calc(100% + .5rem); left: calc(var(--tb-pad) + .53rem);
+  width: 7px; height: 7px; background: #fff;
+  border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+  transform: translate(-50%, -3px) rotate(45deg);
+}
+/* Right-anchored: the cluster sits at the viewport edge, where a card centred
+   on its icon would spill off screen. */
+.tb-icon[data-tip]::after {
+  content: attr(data-tip); z-index: 1;
+  top: calc(100% + .8rem); right: -.35rem;
+  padding: .22rem .55rem .26rem;
+  background: #fff; color: var(--accent);
+  border: 1px solid var(--border); border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(29,29,27,.13);
+  font: inherit; font-size: .74rem; font-variant-caps: all-small-caps;
+  letter-spacing: .07em; line-height: 1.3; white-space: nowrap;
+  transform: translateY(-3px);
+}
+/* Arriving: a beat's delay, so no label flashes at a pointer merely crossing
+   the bar on its way somewhere else. */
+.tb-icon:hover::before, .tb-icon:hover::after,
+.tb-icon:focus-visible::before, .tb-icon:focus-visible::after {
+  opacity: 1; transition: opacity .13s ease .22s, transform .13s ease .22s;
+}
+.tb-icon:hover::before, .tb-icon:focus-visible::before { transform: translate(-50%, 0) rotate(45deg); }
+.tb-icon:hover::after, .tb-icon:focus-visible::after { transform: translateY(0); }
+/* Keyboard focus reveals the label everywhere; hover only where a real pointer
+   exists, so a tap on a touch screen doesn't leave one stuck open. */
+@media (hover: none) {
+  .tb-icon:hover::before, .tb-icon:hover::after { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-icon[data-tip]::before { transform: translate(-50%, 0) rotate(45deg); }
+  .tb-icon[data-tip]::after { transform: none; }
+  .tb-icon[data-tip]::before, .tb-icon[data-tip]::after { transition: opacity .01s; }
+}
 #layout { display: flex; align-items: stretch; }
 #sidebar {
   width: 320px; min-width: 320px; height: calc(100vh - 44px);
@@ -264,14 +343,8 @@ body.mode-left #pager, body.mode-right #pager { max-width: 850px; }
    leaving the panel/count/float stuck visible). */
 #cmt-panel[hidden], #cmt-count[hidden], #cmt-float[hidden] { display: none; }
 
-/* topbar toggle + open-count badge (shared with #srch-toggle — the two buttons
-   sit side by side and must not drift apart visually) */
-#cmt-toggle, #srch-toggle {
-  display: inline-flex; align-items: center; gap: .35rem;
-  background: transparent; border: 1px solid rgba(255,255,255,.6); color: #fff;
-  padding: .15rem .5rem; cursor: pointer; border-radius: 3px; font: inherit; white-space: nowrap;
-}
-#cmt-toggle:hover, #srch-toggle:hover { background: rgba(255,255,255,.12); }
+/* The topbar toggle itself is styled with #srch-toggle and #glossary-link as
+   .tb-icon, up in the topbar section. Only the open-count badge is local. */
 #cmt-count {
   display: inline-block; min-width: 1.1em; padding: 0 .3em; line-height: 1.4;
   background: #fff; color: var(--accent); border-radius: 999px;
@@ -406,14 +479,14 @@ body.mode-left #pager, body.mode-right #pager { max-width: 850px; }
   #srch-panel { width: 100%; }
   .cmt-popover { width: 92vw; }
   /* The topbar overflowed a 375px viewport even before search was added (its
-     flex children keep min-width:auto and never shrink). Tighten the spacing,
-     let the title ellipsize into whatever is left, and show the two toggles as
-     bare icons. */
+     flex children keep min-width:auto and never shrink). Tighten the spacing
+     and let the title ellipsize into whatever is left. */
   #topbar { gap: .45rem; padding: .5rem .6rem; }
   #topbar h1 { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #lang-switch { gap: .25rem; }
   #lang-switch button { padding: .15rem .35rem; font-size: .85rem; }
-  .srch-label, .cmt-label { display: none; }
+  #topbar-actions { gap: 0; }
+  .tb-icon { --tb-pad: .2rem; }
 }
 
 /* desktop: collapsible TOC sidebar (toggled via body.sidebar-collapsed, persisted) */

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sync per-volume viewer JSON from sga-data/<vol>/data/ into data/<vol>/, plus
-# the exposé summaries into data/summaries.json.
+# the bilingual term list into data/glossary.json.
 # Mirrors the source: files deleted or changed in sga-data are deleted/updated in data/.
 #
 # proposals.json is excluded: it is sga-data's agent→reviewer workflow file, read
@@ -42,37 +42,16 @@ for cfg in sorted(root.glob("data/*/config.json")):
         print("%s: dropped 'reviewer' from %d pageTitle(s)" % (cfg.parent.name, n))
 PY
 
-# summaries.json — one beginner-facing bilingual hook per exposé, written and
-# validated upstream by sga-data/scripts/build_summaries.py. It feeds the
-# landing page's "exposé of the day" card (build_static_pages.py reads it from
-# data/, like everything else the card needs).
-#
-# The one thing that cannot cross unchanged is href: sga-data mounts each volume
-# in its own directory (sga1/paper.html#I), this site mounts them at the root
-# (sga1.html#I). Rewriting it here — not at render time — keeps the copy in data/
-# self-consistent, so anything reading it gets links that work on this site.
-# Text substitution again, not a JSON round-trip: data/summaries.json is
-# committed, and keeping upstream's formatting keeps its diff to the entries that
-# actually changed.
-if [[ -f "$ROOT/sga-data/summaries.json" ]]; then
-  python3 - "$ROOT" <<'PY'
-import json, pathlib, re, sys
-
-root = pathlib.Path(sys.argv[1])
-src = root / "sga-data" / "summaries.json"
-dst = root / "data" / "summaries.json"
-
-text, n = re.subn(r'("href"\s*:\s*")([^"/]+)/paper\.html#', r'\1\2.html#',
-                  src.read_text(encoding="utf-8"))
-entries = json.loads(text)["entries"]        # also proves the rewrite kept it valid JSON
-if n != len(entries):
-    # Upstream changed the href shape: the unrewritten ones would 404 here.
-    print("WARN: %d of %d summaries href(s) repointed — check sga-data's href format"
-          % (n, len(entries)), file=sys.stderr)
-dst.write_text(text, encoding="utf-8")
-print("summaries: %d exposés, %d href(s) repointed to this site's layout"
-      % (len(entries), n))
-PY
+# glossary.json — the bilingual term list (fr → en, category, exemplar citations),
+# maintained upstream by sga-data/scripts/glossary_*.py. Copied verbatim: unlike the
+# per-volume JSON it carries nothing that points at a page layout, so there is nothing
+# to repoint. GLOSSARY.md and candidates/ stay upstream — the first is a generated
+# human view of this file, the second is mining scratch.
+if [[ -f "$ROOT/sga-data/glossary/glossary.json" ]]; then
+  cp "$ROOT/sga-data/glossary/glossary.json" "$ROOT/data/glossary.json"
+  # Also proves what landed in data/ is valid JSON of the shape readers expect.
+  python3 -c 'import json,sys; print("glossary: %d entries" % len(json.load(open(sys.argv[1]))["entries"]))' \
+          "$ROOT/data/glossary.json"
 else
-  echo "WARN: missing sga-data/summaries.json — data/summaries.json left as is" >&2
+  echo "WARN: missing sga-data/glossary/glossary.json — data/glossary.json left as is" >&2
 fi
