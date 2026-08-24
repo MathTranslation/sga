@@ -15,8 +15,8 @@
 
    Usage (normally via check_overflow.sh):
      node check_overflow.js --base http://localhost:8765 --mode baseline
-       [--vols sga5,sga7] [--pages I-1,I-2] [--out issues/overflow_baseline.json]
-       [--baseline issues/overflow_baseline.json] [--viewport 1440x900]
+       [--vols sga5,sga7] [--pages I-1,I-2] [--out scripts/issues/overflow_baseline.json]
+       [--baseline scripts/issues/overflow_baseline.json] [--viewport 1440x900]
 */
 'use strict';
 
@@ -48,8 +48,8 @@ const opts = { mode: 'baseline', vols: ALL_VOLS, pages: null, out: null, baselin
   }
   if (!opts.base) { console.error('--base http://localhost:PORT is required'); process.exit(2); }
   if (opts.mode !== 'baseline' && opts.mode !== 'verify') { console.error('--mode must be baseline|verify'); process.exit(2); }
-  if (!opts.out) opts.out = path.join(ROOT, 'issues', opts.mode === 'baseline' ? 'overflow_baseline.json' : 'overflow_verify.json');
-  if (!opts.baseline) opts.baseline = path.join(ROOT, 'issues', 'overflow_baseline.json');
+  if (!opts.out) opts.out = path.join(__dirname, 'issues', opts.mode === 'baseline' ? 'overflow_baseline.json' : 'overflow_verify.json');
+  if (!opts.baseline) opts.baseline = path.join(__dirname, 'issues', 'overflow_baseline.json');
 }
 
 function loadPages(vol) {
