@@ -452,7 +452,7 @@ def build_volume(slug, counters):
     ddir = ROOT / "data" / slug
     cfg = load(ddir / "config.json")
     manifest = load(ddir / "fr" / "manifest.json")
-    shell = "%s%s.html" % (REL_PAGE, slug)
+    shell = "%svolumes/%s.html" % (REL_PAGE, slug)
     mj = cfg.get("mathjax")
     langs = [cfg["baseLang"]] + cfg["rightLangs"]
 
@@ -694,7 +694,7 @@ def build_root_index(cfgs, has_glossary):
             '<span class="vol-title" lang="fr">%s</span>' % esc(fr_title),
             '<span class="vol-title-en" lang="en">%s</span>' % esc(en_title),
         ]
-        card = '<a href="%s.html">\n      %s\n    </a>' % (slug, "\n      ".join(parts))
+        card = '<a href="volumes/%s.html">\n      %s\n    </a>' % (slug, "\n      ".join(parts))
         if version:
             eid = "edition-%s" % slug
             card += (
@@ -706,7 +706,7 @@ def build_root_index(cfgs, has_glossary):
         cards.append('<li class="volume">%s</li>' % card)
         book = {
             "@type": "Book", "name": fr_book, "alternateName": en_book,
-            "url": "%s/%s.html" % (SITE, slug), "inLanguage": ["fr", "en"],
+            "url": "%s/volumes/%s.html" % (SITE, slug), "inLanguage": ["fr", "en"],
             "author": "A. Grothendieck et al.",
         }
         if version:
@@ -927,7 +927,7 @@ def glossary_cite_html(cite, shorts, targets, unresolved):
     if target not in targets.get(vol, ()):
         unresolved.append(cite)
         return '<span class="g-dead">%s</span>' % esc(label)
-    return '<a href="%s.html#%s">%s</a>' % (vol, quote(target, safe=""), esc(label))
+    return '<a href="volumes/%s.html#%s">%s</a>' % (vol, quote(target, safe=""), esc(label))
 
 
 def glossary_entry_html(e, shorts, targets, unresolved):
@@ -1176,7 +1176,7 @@ def build_hub(vol_titles, has_glossary):
         short, rest = split_book_title(vol_titles[slug]["fr"])
         rows.append(
             '<li><strong>%s</strong> — %s<br><a href="%s/fr/">Texte français</a> · '
-            '<a href="%s/en/">English translation</a> · <a href="%s%s.html">fr ∥ en</a></li>'
+            '<a href="%s/en/">English translation</a> · <a href="%svolumes/%s.html">fr ∥ en</a></li>'
             % (esc(short), esc(rest), slug, slug, REL_HUB, slug)
         )
     canon = SITE + "/read/"
@@ -1279,7 +1279,7 @@ def build_llms(vol_titles, counters, glossary):
         "> Complete bilingual online edition of the SGA seminars (A. Grothendieck and collaborators, "
         "1960–1969): full French text and English translation of SGA 1, 2, 3, 4, 4½, 5, 6 and 7 — "
         "%d sections across %d chapters. Static HTML under /read/ (math as raw TeX in \\( \\) / \\[ \\] "
-        "delimiters); an interactive side-by-side bilingual viewer at /sga<N>.html." % (
+        "delimiters); an interactive side-by-side bilingual viewer at /volumes/sga<N>.html." % (
             counters["pages"], counters["chapters"]),
         "",
         "## Volumes (static text edition)",
@@ -1321,7 +1321,7 @@ def build_llms(vol_titles, counters, glossary):
         "",
         "## Viewer",
         "",
-        "- Side-by-side bilingual reading: %s/sga4.html#I-1 (hash = section or anchor id)" % SITE,
+        "- Side-by-side bilingual reading: %s/volumes/sga4.html#I-1 (hash = section or anchor id)" % SITE,
         "",
         "## About",
         "",
@@ -1345,7 +1345,7 @@ def main():
     urls = [(SITE + "/", None), (SITE + "/read/", None), (SITE + "/about.html", None)]
     if glossary:
         urls.append((SITE + "/glossary.html", None))
-    urls += [("%s/%s.html" % (SITE, s), None) for s in VOLS]
+    urls += [("%s/volumes/%s.html" % (SITE, s), None) for s in VOLS]
     # The fr manifest is read once and kept: build_glossary needs the same anchor
     # index to turn a `seen` citation into a viewer link that actually resolves.
     cfgs, vol_titles, manifests = {}, {}, {}

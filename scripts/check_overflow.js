@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Measure horizontal overflow of rendered math in the root viewer pages
-   (sga1.html … sga7.html) in headless Chrome.
+   (volumes/sga1.html … volumes/sga7.html) in headless Chrome.
 
    Modes:
      baseline  Enumerate every display equation wider than its column, every
@@ -270,7 +270,7 @@ function measure() {
       const { pid, chapter } = pages[i];
       try {
         if (i === 0) {
-          await page.goto(opts.base + '/' + vol + '.html#' + encodeURIComponent(pid), { waitUntil: 'load', timeout: 120000 });
+          await page.goto(opts.base + '/volumes/' + vol + '.html#' + encodeURIComponent(pid), { waitUntil: 'load', timeout: 120000 });
         } else {
           // Same-document fragment navigation fires popstate -> viewer navigate()
           await page.evaluate((h) => { location.hash = h; }, '#' + encodeURIComponent(pid));

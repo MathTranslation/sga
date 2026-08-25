@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Serve the repo root and run scripts/check_overflow.js against the root viewer
-# pages (sga1.html … sga7.html) in headless Chrome.
+# pages (volumes/sga1.html … volumes/sga7.html) in headless Chrome.
 #
 #   scripts/check_overflow.sh [baseline|verify] [vols-csv] [pages-csv]
 #

@@ -233,7 +233,7 @@ def build_titles(labels):
                         if text:
                             rows.append([vi, li, page["id"], block.get("id") or "", text])
     return {"v": 1, "langs": LANGS,
-            "vols": [{"id": v, "label": labels[v], "href": v + ".html"} for v in VOLS],
+            "vols": [{"id": v, "label": labels[v], "href": "volumes/" + v + ".html"} for v in VOLS],
             "rows": rows}
 
 

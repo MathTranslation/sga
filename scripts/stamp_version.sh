@@ -17,7 +17,7 @@
 #   #!/bin/sh
 #   if git diff --cached --name-only | grep -qE '^viewer/(viewer|viewer-bootstrap|comments|search)\.(js|css)$'; then
 #     scripts/stamp_version.sh || exit 1
-#     git add sga1.html sga2.html sga3.html sga4.html sga4.5.html sga5.html sga6.html sga7.html viewer/paper.template.html
+#     git add volumes viewer/paper.template.html
 #   fi
 #   EOF
 #   chmod +x .git/hooks/pre-commit
@@ -26,7 +26,8 @@ cd "$(dirname "$0")/.."
 
 ASSETS=(viewer/viewer.css viewer/viewer-bootstrap.js viewer/viewer.js viewer/comments.js
         viewer/search.js)
-PAGES=(sga1.html sga2.html sga3.html sga4.html sga4.5.html sga5.html sga6.html sga7.html
+PAGES=(volumes/sga1.html volumes/sga2.html volumes/sga3.html volumes/sga4.html
+       volumes/sga4.5.html volumes/sga5.html volumes/sga6.html volumes/sga7.html
        viewer/paper.template.html)
 
 STAMP=$(cat "${ASSETS[@]}" | shasum | cut -c1-8)
