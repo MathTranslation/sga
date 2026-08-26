@@ -371,9 +371,9 @@ def split_book_title(book):
 # the SVG. All three are relative to root, like every other asset here, so the
 # pages keep working from a file:// preview. Built by scripts/build_icons.js.
 ICON_LINKS = (
-    '<link rel="icon" href="%sfavicon.ico" sizes="32x32">\n'
-    '<link rel="icon" href="%sicon.svg" type="image/svg+xml">\n'
-    '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">'
+    '<link rel="icon" href="%sassets/favicon.ico" sizes="32x32">\n'
+    '<link rel="icon" href="%sassets/icon.svg" type="image/svg+xml">\n'
+    '<link rel="apple-touch-icon" href="%sassets/apple-touch-icon.png">'
 )
 
 

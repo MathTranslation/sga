@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Rasterise the site icon: favicon.ico (16/32/48) + apple-touch-icon.png (180).
 //
-// icon.svg in the project root is the source of truth for the mark — edit that,
+// assets/icon.svg is the source of truth for the mark — edit that,
 // then re-run this script:
 //
 //     node scripts/build_icons.js
@@ -26,7 +26,8 @@ const path = require('path');
 const puppeteer = require('puppeteer');
 
 const ROOT = path.join(__dirname, '..');
-const SVG = fs.readFileSync(path.join(ROOT, 'icon.svg'), 'utf8');
+const ASSETS = path.join(ROOT, 'assets');
+const SVG = fs.readFileSync(path.join(ASSETS, 'icon.svg'), 'utf8');
 
 // The 16px frame: icon.svg's mark with every edge snapped to the 4-unit grid.
 const HINT_16 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -94,11 +95,11 @@ function ico(frames) {
     { size: 32, png: await shot(SVG, 32) },
     { size: 48, png: await shot(SVG, 48) },
   ];
-  fs.writeFileSync(path.join(ROOT, 'favicon.ico'), ico(frames));
+  fs.writeFileSync(path.join(ASSETS, 'favicon.ico'), ico(frames));
 
   // Square (rx=0) and opaque: iOS rounds and composites it itself.
   const touch = SVG.replace(/rx="12"/, 'rx="0"');
-  fs.writeFileSync(path.join(ROOT, 'apple-touch-icon.png'), await shot(touch, 180));
+  fs.writeFileSync(path.join(ASSETS, 'apple-touch-icon.png'), await shot(touch, 180));
 
   await browser.close();
   console.log('favicon.ico (16/32/48) + apple-touch-icon.png (180) written from icon.svg');
