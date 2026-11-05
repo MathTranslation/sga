@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG9NQFLT3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YG9NQFLT3B');
+</script>
+<title>Exposé XVIII · 6. Applications de la théorie locale des cycles évanescents (Picard-Lefschetz) — SGA 7</title>
+<meta name="description" content="SGA 7 — Groupes de Monodromie en Géométrie Algébrique, Exposé XVIII, 6. Applications de la théorie locale des cycles évanescents (Picard-Lefschetz). Proposition 6.1. Désignons par Z une hypersurface dans l’espace projectif \mathbb P^r_k, r\ge2, k…">
+<link rel="canonical" href="https://grothendiecksga.com/read/sga7/fr/18-6.html">
+<link rel="alternate" hreflang="fr" href="https://grothendiecksga.com/read/sga7/fr/18-6.html">
+<link rel="alternate" hreflang="en" href="https://grothendiecksga.com/read/sga7/en/18-6.html">
+<link rel="alternate" hreflang="x-default" href="https://grothendiecksga.com/read/sga7/fr/18-6.html">
+<meta property="og:site_name" content="Séminaire de Géométrie Algébrique du Bois-Marie">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposé XVIII · 6. Applications de la théorie locale des cycles évanescents (Picard-Lefschetz) — SGA 7">
+<meta property="og:description" content="SGA 7 — Groupes de Monodromie en Géométrie Algébrique, Exposé XVIII, 6. Applications de la théorie locale des cycles évanescents (Picard-Lefschetz). Proposition 6.1. Désignons par Z une hypersurface dans l’espace projectif \mathbb P^r_k, r\ge2, k…">
+<meta property="og:url" content="https://grothendiecksga.com/read/sga7/fr/18-6.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="../../../assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<style>
+  :root { --accent:#7a1f1f; --bg:#fbfaf7; --border:#ddd9cf; --text:#1d1d1b; --muted:#6b675e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .crumbs { font-size:.85rem; color:var(--muted); padding:1rem 1.2rem; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  main { max-width:46rem; margin:0 auto; padding:0 1.2rem 3rem; }
+  h1 { font-size:1.5rem; line-height:1.3; }
+  h1 .author, h2 .author { display:block; font-size:.85rem; font-weight:400;
+    font-style:italic; color:var(--muted); margin-top:.4rem; }
+  a { color:var(--accent); }
+  .thm { margin:1.1rem 0; padding:.1rem 0; }
+  .thm-head { font-variant:small-caps; }
+  .thm-name, .thm-num { font-weight:700; }
+  .thm-title { font-weight:400; font-style:italic; }
+  .thm-plain .thm-body { font-style:italic; }
+  .thm-plain { border-left:3px solid var(--accent); padding-left:.9rem; }
+  .thm-remark { border-left:3px solid #b9b3a3; padding-left:.9rem; }
+  .thm-body { margin-top:.15rem; }
+  .thm-body p:first-child { display:inline; }
+  .proof { margin:.9rem 0; }
+  .proof-head { color:var(--muted); font-style:italic; }
+  .proof-name { font-style:italic; }
+  .proof-toggle { display:none; }
+  .proof-body { margin:.3rem 0 .3rem .5rem; padding-left:.7rem; border-left:1px dotted #c9c4b6; }
+  ol.enumerate, ol.enumerate-i, ol.enumerate-a, ul.itemize { margin:.5rem 0 .5rem 1.2rem; }
+  .item-label { font-weight:600; margin-right:.3rem; }
+  .footnote-ref sup { color:var(--accent); }
+  #footnotes { margin-top:3rem; border-top:1px solid var(--border); padding-top:.6rem;
+    font-size:.85rem; color:#333; }
+  #footnotes ol { margin:0; padding-left:1.4rem; }
+  #footnotes li { margin:.25rem 0; }
+  #footnotes .backref { margin-left:.3rem; text-decoration:none; }
+  dl.bibliography dt { float:left; clear:left; margin-right:.5rem; font-weight:600; }
+  dl.bibliography dd { margin:0 0 .4rem 2.6rem; }
+  .smallcaps { font-variant:small-caps; }
+  table { border-collapse:collapse; }
+  td, th { padding:.15rem .5rem; }
+  mjx-container[display="true"], mjx-container[jax="SVG"][display="true"] {
+    display:block; overflow-x:auto; overflow-y:hidden; max-width:100%; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0;
+    padding-top:1rem; border-top:1px solid var(--border); font-size:.9rem; }
+  .viewer-link { margin-top:1.2rem; font-size:.85rem; color:var(--muted); }
+  ol.toc-chapters { padding-left:1.2rem; }
+  ol.toc-chapters > li { margin:.8rem 0; }
+  ol.toc-sections { list-style:none; padding-left:1rem; font-size:.95rem; }
+  ol.toc-sections li { margin:.2rem 0; }
+  .toc-author { font-size:.85rem; font-style:italic; color:var(--muted); }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","name":"Exposé XVIII · 6. Applications de la théorie locale des cycles évanescents (Picard-Lefschetz) — SGA 7","url":"https://grothendiecksga.com/read/sga7/fr/18-6.html","inLanguage":"fr","isPartOf":{"@type":"Book","name":"SGA 7 — Groupes de Monodromie en Géométrie Algébrique","url":"https://grothendiecksga.com/read/sga7/fr/","author":"A. Grothendieck et al."},"author":"N. Katz (*)"}</script>
+<script>window.MathJax = {"loader": {"load": ["[custom]/xypic.js"], "paths": {"custom": "../../../viewer/vendor/xyjax"}}, "tex": {"packages": {"[+]": ["xypic", "ams", "color", "mathtools", "amscd"]}, "inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "tags": "none", "macros": {}}, "options": {"enableMenu": false}};</script>
+<script src="../../../viewer/vendor/mathjax/tex-svg-full.js" async id="MathJax-script"></script>
+</head>
+<body>
+<nav class="crumbs"><a href="../../../index.html">Accueil</a> › <a href="../../../read/">Édition texte</a> › <a href="./">SGA 7</a> › Exposé XVIII</nav>
+<main>
+<h2 id="18.6">6. <u>Application de la théorie locale des cycles évanescents</u> (<u>Picard-Lefschetz</u>).</h2>
+<div class="thm thm-plain proposition" id="18.6.1">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.1.</span></div>
+  <div class="thm-body"><p>Désignons par \(Z\) une hypersurface dans l’espace projectif \(\mathbb P^r_k\),
+\(r\ge2\), \(k\) étant un corps algébriquement clos. Soit</p>
+\[
+i_o:D_o\xhookrightarrow{\ \ }\mathbb P^r
+\]
+<p>l’inclusion d’une droite qui ne coupe \(Z\) qu’en son ouvert de lissité, et le coupe
+transversalement. Choisissons un point géométrique \(\bar a\) de \(D_o-D_o\cap Z\), et
+désignons par</p>
+\[
+\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a)
+\]
+<p>le quotient de \(\pi_1(D_o-D_o\cap Z,\bar a)\) qui classifie les revêtements étales de
+\(D_o-D_o\cap Z\) qui sont modérément ramifiés en tout point de \(D_o\cap Z\). Alors</p>
+<p id="18.6.1.1"><strong>6.1.1.</strong> L’homomorphisme canonique</p>
+\[
+\tag{6.1.1.1}i_{o*}:\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a)\longrightarrow
+\pi_1^{\mathrm{mod}}(\mathbb P^r-Z,\bar a)
+\]
+<p>est surjectif.</p>
+<p id="18.6.1.2"><strong>6.1.2.</strong> Chaque choix d’un point géométrique
+\(\bar x_o\in D_o\cap Z\) et d’un « chemin » dans \(D_o\) entre \(\bar x_o\) et \(\bar a\)
+détermine un homomorphisme</p>
+\[
+\tag{6.1.2.1}\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a)
+\]
+<p>dont l’image est « le » groupe d’inertie en \(\bar x_o\). Prenant le composé de ce
+morphisme et de \(i_{o*}\), on trouve un homomorphisme</p>
+\[
+\tag{6.1.2.2}\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1^{\mathrm{mod}}(\mathbb P^r-Z).
+\]
+<p>Si \(Z\) est irréductible, tous ces homomorphismes sont conjugués entre eux.</p></div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b2" data-proof-group="proof-18-6-b2">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>Désignons par \(T\) le sous-schéma de la grassmanniene formée des droites dans
+\(\mathbb P^r\) qui</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>(i) passent par \(\bar a\)</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>(ii) ne coupent \(Z\) qu’en son ouvert de lissité, et l’y coupent transversalement, par
+\(\eta\) son point générique, et par \(i_\eta:D_\eta\longrightarrow\mathbb P^r\otimes_k k(\eta)\)
+la droite correspondante (qui est donc une droite « joignant \(\bar a\) au point générique de
+\(\mathbb P^r_k\) »). Choisissons aussi un point géométrique \(\bar\eta\) au-dessus de
+\(\eta\), et notons par \(D_{\bar\eta}\) la droite « géométrique » correspondante. Soit \(o\)
+le point \(T\) correspondant à la droite donnée \(D_o\).</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>D’après (SGA 1, XIII 2.8), il existe un homomorphisme de spécialisation (dépendant d’un
+chemin entre \(\bar\eta\) et \(o\) dans \(T\), donc défini à conjugaison près)</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\tag{6.1.3}\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)
+\xrightarrow{\ \bar\eta\to o\ }\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>tel que l’on ait :</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p id="18.6.1.4"><strong>6.1.4.</strong> Les homomorphisme (6.1.2.1) de monodromie locale</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1(D_o-D_o\cap Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>s’obtiennent en prenant le composé de la flèche de spécialisation (6.1.3) avec les
+homomorphismes de monodromie locale pour \(D_{\bar\eta}\),</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\tag{6.1.4.1}\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)
+\xrightarrow{\ \bar\eta\to o\ }\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a);
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p id="18.6.1.5">(6.1.5) le diagramme suivant est commutatif</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\xymatrix@C=1.5em@R=3.5em{
+&amp;\pi_1^{\mathrm{mod}}(\mathbb P^r-Z,\bar a)&amp;\\
+\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a)\ar[ur]^{i_{\eta*}}&amp;&amp;
+\pi_1^{\mathrm{mod}}(D_o-D_o\cap Z,\bar a)\ar[ul]_{i_{o*}}\\
+&amp;\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)\ar[ul]\ar[uu]_{i_{\bar\eta*}}
+\ar[ur]_{\bar\eta\to o}&amp;}.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>Admettons ceci, et prouvons d’abord 6.1.1. Or, par la commutativité de 6.1.5, il suffit de
+démontrer que l’homomorphisme</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+i_{\bar\eta*}:\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)\longrightarrow
+\pi_1^{\mathrm{mod}}(\mathbb P^r-Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>est surjectif, et pour ceci il suffit de démontrer que l’homomorphisme analogue des
+\(\pi_1\) <u>immodérés</u></p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\tag{6.1.6}i_{\bar\eta}:\pi_1(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)\longrightarrow
+\pi_1(\mathbb P^r-Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>est surjectif, i.e. que pour tout revêtement étale \(E\longrightarrow\mathbb P^r-Z\), avec
+\(E\) connexe (et donc irréductible, \(\mathbb P^r-Z\) étant lisse, donc unibranche
+(EGA IV 18.10.3)), son image réciproque
+\(E_{\bar\eta}=E\times_{\mathbb P^r-Z}(D_{\bar\eta}-D_{\bar\eta}\cap Z)\) au-dessus de
+\(D_{\bar\eta}-D_{\bar\eta}\cap Z\) reste géométriquement irréductible. Pour ceci, il suffit
+d’utiliser la variante suivante du théorème de Bertini (EGA V ....) (pour la flèche composé
+\(E\longrightarrow\mathbb P^r-Z\xhookrightarrow{\ \ }\mathbb P^r\), et \(s=1\)) :</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p id="18.6.1.6.1"><strong>6.1.6.1.</strong> <u>Théorème de Bertini</u> : Soit \(k\) un corps,
+\(\mathbb P^r=\mathbb P^r_k\), et \(f:X\longrightarrow\mathbb P^r\) un morphisme non
+constant, où \(X\) est un schéma algébrique géométriquement irréductible. Pour chaque entier
+\(s&lt;\dim\overline{f(X)}\), désignons par \(L_t\) le sous-espace linéaire <u>générique</u>
+de codimension \(s\) de \(\mathbb P^r\). Alors \(X_t=f^{-1}(L_t)\) est géométriquement
+irréductible.</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>Établissons maintenant 6.1.2. D’après 6.1.4, et la commutativité de (6.1.5), il suffit de
+démontrer que tous les homomorphismes de monodromie locale (6.1.3) <u>pour</u>
+\(D_{\bar\eta}\)</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\tag{6.1.7.1}\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>deviennent conjugués après la composition avec l’homomorphisme</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\tag{6.1.7.2}\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_{\bar\eta}\cap Z,\bar a)\longrightarrow
+\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a).
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>Pour prouver ceci, remarquons que pour tout \(K\) fini et galoisien sur \(k(\eta)\),
+\(k(\eta)\subset K\subset K(\bar\eta)\), le schéma</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+D_K\overset{\mathrm{def}}{=\!=}D_\eta\times_{k(\eta)}K
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>est un revêtement étale de \(D_\eta\), de sorte que \(D_K-D_K\cap Z\) est un revêtement
+modéré de \(D_\eta-D_\eta\cap Z\), d’où on déduit une action de
+\(\pi_1^{\mathrm{mod}}(D_{\bar\eta}-D_\eta\cap Z,\bar a)\) sur le schéma \(D_K\cap Z\). Nous
+prenons \(K\) suffisament grand pour que tous les points de \(D_K\cap Z\) soient
+\(K\)-rationnels, ceci étant possible car par hypothèse le schéma \(D_\eta\cap Z\) est
+<u>étale</u> sur \(k(\eta)\).</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>Il reste à démontrer que le groupe \(\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a)\) agit de
+façon <u>transitive</u> sur les points de \(D_K\cap Z\), pour établir la conjugaison des
+homomorphismes composés d’inertie locale</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\prod_{\ell\ne\operatorname{car}(k)}\mathbb Z_\ell(1)\longrightarrow
+\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a)
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>pour les divers points de \(D_K\cap Z\). Or, l’action sur \(D_K\cap Z\) de
+\(\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a)\) se factorise par le quotient canonique</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+\pi_1^{\mathrm{mod}}(D_\eta-D_\eta\cap Z,\bar a)\longrightarrow\pi_1(\eta,\bar\eta)
+=\operatorname{Gal}(/k(\eta),
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>et l’action de \(\operatorname{Gal}(/k(\eta))\)<a class="footnote-ref ed-ref" id="fn-18-6-1ref" href="#fn-18-6-1"><sup>*</sup></a>
+sur \(D_K\cap Z\) est celle qui est compatible avec l’inclusion</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>
+\[
+D_K\cap Z\xhookrightarrow{\ \ }\mathbb P^r_k\times_k K,
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>où \(\operatorname{Gal}(/k(\eta))\) n’agit sur \(\mathbb P^r_k\times_k K\) que via le deuxième
+facteur. Ceci posé, on voit que l’énoncé voulu équivaut à ce que le schéma
+\(D_\eta\cap Z\) n’a qu’un point (i.e. que c’est le spectre d’un <u>corps</u>). Or, en termes
+terre à terre, ceci n’est autre que le fait suivant (du style <u>Bertini</u>) (où l’on prend
+pour \(Z\) une équation affine \(F=0\), et on suppose que le point \(\bar a\) est
+l’origine) :</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><div class="thm thm-plain fait" id="18.6.1.8">
+  <div class="thm-head"><span class="thm-name">Fait</span> <span class="thm-num">6.1.8.</span></div>
+  <div class="thm-body"><p>Soit \(k\) un corps algébriquement clos, \(r\ge2\), et
+\(F(X_1,\dots,X_r)\in k[X_1,\dots,X_r]\) un polynôme irréductible. Alors le polynôme</p>
+\[
+G(T)=F(X_1T,\dots,X_rT)\in k(X_1,\dots,X_r)[T]
+\]
+<p>est irréductible (en tant que polynôme en \(T\) à coefficients dans
+\(k(X_1,\dots,X_r)\)).</p></div>
+</div></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b2">
+  <div class="proof-body"><p>Ceci termine la démonstration de 6.1.2, cqfd.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="18.6.1.9">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">6.1.9.</span></div>
+  <div class="thm-body"><p>Une autre méthode de démonstration de 6.1.2, valable sous des conditions nettement plus
+générales, consisterait à s’assurer simplement d’une compatibilité générale pour les
+« homomorphismes de monodromie », disant que les homomorphismes composés de 6.1.2 sont
+conjugués de l’homomorphisme de monodromie relatif au point générique de \(Z\) (donc sont
+conjugués entre eux !).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="18.6.1.10">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.1.10.</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété projective, lisse et connexe de dimension \(n\) sur un corps \(k\)
+algébriquement clos \(k\). Supposons que \(n=\dim X\) soit pair, ou que
+\(\operatorname{card}(k)\ne2\). Soit \(D\) un pinceau de Lefschetz pour \(X\), \(\eta\) son
+point générique, \(\bar\eta\) un point géométrique au-dessus de \(\eta\). Alors la
+représentation naturelle de \(\pi_1(D-D\cap\check X,\bar\eta)\) sur
+\(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\) se factorise par
+\(\pi_1^{\mathrm{mod}}(D-D\cap\check X,\bar\eta)\). Si cette représentation est non triviale,
+alors \(D\cap\check X\ne\varnothing\) et le groupe d’inertie en tout point de
+\(D\cap\check X\) agit non trivialement.</p></div>
+</div>
+<div class="proof" id="proof-18-6-b38">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>Si \(\dim(\check X)\le r-2\), alor \(D\cap\check X\) est vide, et il n’y a rien à prouver,
+compte tenu que \(\mathbb P^1\) est simplement connexe. Sinon, \(\check X\) est une
+hypersurface dans \(\mathbb P^r\) (XVII, 3.1.4), et, par 3.2.10 et XVII 3.5, 6.1.1
+s’applique (prenant \(\check X\) pour \(Z\), \(D\) pour \(D_o\)). Le fait que l’action de
+\(\pi_1\) sur \(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\) soit modérée a été vue dans la théorie
+locale, avec la <u>formule de Picard-Lefschetz</u> (XV 3.4), rappelée plus bas. Compte tenu
+du fait (non trivial !) que \(\pi_1^{\mathrm{mod}}(D-D\cap\check X,\bar\eta)\) est engendré
+par les groupes d’inertie en les différents points de \(D\cap\check X\) (SGA 1 XIII 2.10), on
+a la conclusion voulue. Nous allons utiliser le résultat précédent pour étudier maintenant
+la condition (\(A\)) de (5.3.5). Rappelons d’abord le résultat suivant (XV 3.4),
+conséquence facile de la formule de <u>Picard-Lefschetz</u> :</p></div>
+</div>
+<div class="thm thm-plain proposition" id="18.6.2">
+  <div class="thm-head"><span class="thm-name">Proposition</span> <span class="thm-num">6.2.</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété projective lisse et connexe de dimension \(n\) sur le corps
+algébriquement clos \(k\). Désignons par \(D\) un pinceau de Lefschetz, \(\eta\) son point
+générique, \(\bar\eta\) un point géométrique au-dessus de \(\eta\). Alors le pinceau \(D\)
+satisfait à la condition (\(A\)) si et seulement si le groupe d’inertie en tout point de
+\(D\cap\check X\) agit non trivialement sur \(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\).</p></div>
+</div>
+<div class="thm thm-plain theoreme" id="18.6.3">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">6.3.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 6.2, on a :</p>
+<p id="18.6.3.1">(6.3.1) Si \(n=\dim X\) est impair, la condition (\(A\)) est vérifiée pour tout
+pinceau de Lefschetz pour \(X\).</p>
+<p id="18.6.3.2">(6.3.2) Supposons que \(n=\dim X\) soit pair, ou que \(\operatorname{car}(k)\ne2\).
+Alors les conditions suivantes sont équivalentes :</p>
+<p>(i) \(D\) ne satisfait pas à la condition (\(A\)) (5.3.5)</p>
+<p>(ii) \(\pi_1(D-D\cap\check X)\) agit trivialement sur \(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\), et
+\(D\cap\check X\ne\varnothing\).</p>
+<p>(iii) Il existe un point de \(D\cap\check X\) dont le groupe d’inertie agit trivialement sur
+\(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\).</p>
+<p>(iv) Le faisceau \(R^{n-1}\rho_*\mathbb Q_\ell\) est un faisceau constant sur \(D\) et
+\(D\cap\check X\) est non vide.</p>
+<p>(v) Le faisceau \(R^{n-1}\rho_*\mathbb Q_\ell|U\) est un faisceau constant sur \(U\) (où \(U\)
+est un ouvert non vide \(D\) au-dessus duquel \(\rho\) soit lisse), et \(\rho\) n’est pas
+lisse.</p>
+<p id="18.6.3.3">(6.3.3) Si de plus \(X\) satisfait à la condition (LV) (5.2.2), ces conditions
+(i)-(v) sont aussi équivalentes à la condition :</p>
+<p>(vi) la flèche de restriction</p>
+\[
+H^{n-1}(X,\mathbb Q_\ell)\longrightarrow H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)
+\]
+<p>est surjective (donc un isomorphisme par « le théorème de Lefschetz faible »).</p></div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b41" data-proof-group="proof-18-6-b41">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>L’assertion 6.3.1 résulte de XV 3.4.</p></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b41">
+  <div class="proof-body"><p>Passons aux équivalences de 6.3.2 ; (i) \(\Longleftrightarrow\) (iii) par 6.2,
+(ii) \(\Longleftrightarrow\) (iii) par 6.1.6, (ii) \(\Longleftrightarrow\) (v) par tautologie, et
+(iv) \(\Longleftrightarrow\) (v) par 5.3.4. Enfin, si \(X\) satisfait à la condition (LV),
+5.6.10 donne l’équivalence (ii) \(\Longleftrightarrow\) (vi), cqfd.</p></div>
+</div>
+<div class="thm thm-remark remarque" id="18.6.3.4">
+  <div class="thm-head"><span class="thm-name">Remarque</span> <span class="thm-num">6.3.4.</span></div>
+  <div class="thm-body"><p>On voit que la condition (\(A\)) ne <u>dépend pas du choix du pinceau de Lefschetz</u> \(D\),
+mais seulement de l’immersion (de Lefschetz) \(i:X\longrightarrow\mathbb P^r\) envisagée.
+C’est en effet clair par (6.3.1) si \(\dim X\) est impair, et si \(\dim X\) est pair, la
+condition (\(A\)) signifie aussi que le système local sur \(\mathbb P^r-X\) formé des
+\(H^{n-1}(X\cap H_s,\mathbb Q_\ell)\) est constant, comme il résulte du critère (ii), et du
+fait que le système local envisagé est modérément ramifié en le point générique de
+\(\check X\) et de la surjectivité (6.1.2).</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="18.6.4">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.4.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 6.2, supposons que \(n=\dim X\) est paire, ou que
+\(\operatorname{car}(k)\ne2\) et que \(X\) satisfait à la condition (LV). Alors il existe un
+entier \(d_o\) tel que pour \(d\ge d_o\), tout pinceau de Lefschetz de sections de \(X\) par
+des hypersurfaces de degré \(d\) satisfait à la condition (\(A\)).</p></div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b45" data-proof-group="proof-18-6-b45">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>D’après l’équivalence (i) \(\Longleftrightarrow\) (vi) de (6.3.2), il suffit de voir que,
+désignant par \(Y(d)\) une section hypersurface lisse de \(X\) de degré \(d\), on a</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b45">
+  <div class="proof-body"><p>
+\[
+\tag{6.4.1}\dim H^{n-1}(Y(d),\mathbb Q_\ell)\longrightarrow\infty\quad\text{pour }d\longrightarrow\infty.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b45">
+  <div class="proof-body"><p>En effet, on a le résultat précis suivant :</p></div>
+</div>
+<div class="thm thm-plain lemme" id="18.6.4.2">
+  <div class="thm-head"><span class="thm-name">Lemme</span> <span class="thm-num">6.4.2.</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété projective, lisse, et connexe de dimension \(n\ge1\) sur un corps
+algébriquement clos \(k\), et désignons par \(Y(d)\) une section hypersurface de degré
+\(d\). Alors il existe un polynôme \(f(T)\in\mathbb Z[T]\) tel que</p>
+\[
+\tag{6.4.2.1}f(T)=\deg(X)\,T^n+\text{un polynôme de degré }\le n-1
+\]
+\[
+\tag{6.4.2.2}\text{pour }d\ge1,\quad f(d)=\dim H^{n-1}(Y(d),\mathbb Q_\ell).
+\]</div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b49" data-proof-group="proof-18-6-b49">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>D’après (XVII 5.7.5), désignant par \(C(X)\) la classe de Chern totale de \(X\), et par \(H\)
+la première classe de Chern d’un hyperplan, on a la formule suivante pour la
+caractéristique d’Euler-Poincaré de \(Y(d)\)</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b49">
+  <div class="proof-body"><p>
+\[
+\tag{6.4.2.3}\chi(Y(d))=\int_X\frac{d\,H.C(X)}{1+dH}
+=\sum_{i=1}^n(-1)^{i-1}d^i\int_X H^i.C_{n-i}.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b49">
+  <div class="proof-body"><p>On a, d’autre part, par dualité de Poincaré et Lefschetz faible</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b49">
+  <div class="proof-body"><p>
+\[
+\tag{6.4.2.4}\chi(Y(d))=(-1)^{n-1}\dim H^{n-1}(Y(d),\mathbb Q_\ell)
++2\sum_{i\ge1}(-1)^{n-1-i}\dim H^{n-1-i}(X,\mathbb Q_\ell).
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b49">
+  <div class="proof-body"><p>Mettant ensemble (6.4.2.3) et (6.4.2.4) donne le résultat voulu.</p></div>
+</div>
+<h3 id="18.6.5">6.5. <u>Un rappel sur la formule de Picard-Lefschetz</u> (XV 3.4).</h3>
+<p>Soient \(S\) le spectre d’un anneau de valuation hensélien strict \(\eta\) son point
+générique, \(\bar\eta\) un point géométrique au-dessus de \(\eta\), et \(s\) son point
+fermé. Soit</p>
+<p>
+\[
+\rho:X\longrightarrow S
+\]
+</p>
+<p>un morphisme propre, avec \(X\) un schéma régulier connexe de dimension \(n\), tel que
+\(\rho\) est <u>lisse</u> en dehors d’un point \(x\), point qui se trouve dans la fibre
+spéciale, et qui est une singularité quadratique ordinaire de la fibre spéciale.</p>
+<p>Désignons par \(I\) le groupe d’inertie de \(S\) en \(s\). On sait (XV 3.4) que \(I\) agit
+trivialement sur \(H^i(X_{\bar\eta},\mathbb Q_\ell)\) pour \(i\ne n-1\), et que son action
+sur \(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\) est donnée par les formules suivantes :</p>
+<p id="18.6.5.1"><strong>6.5.1.</strong> <u>Si</u> \(n=2m+1\), alors \(I\) agit à travers un quotient
+isomorphe à \(\mathbb Z/2\mathbb Z\) (NB. si \(\operatorname{car}.k\ne2\), il y a
+<u>un seul</u> tel quotient). Il existe un élément
+\(\delta\in H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\), uniquement déterminé au signe près, qui
+s’appelle le <u>cycle évanescent en le point</u> \(s\), tel qu’on ait</p>
+<p>
+\[
+\tag{6.5.1.1}\delta.\delta=(-1)^m2\quad\text{dans }H^{2n-2}(X_{\bar\eta},\mathbb Q_\ell(n-1))
+\simeq\mathbb Q_\ell,
+\]
+</p>
+<p>(6.5.2.2) l’élément non trivial \(\sigma\) de \(\mathbb Z/2\mathbb Z\) agit sur
+\(H^i(X_{\bar\eta},\mathbb Q_\ell)\) par la <u>symétrie</u></p>
+<p>
+\[
+\sigma x=x-(-1)^m(x\delta)\delta.
+\]
+</p>
+<p>[L’élément \(x.\delta\) est dans \(H^{2n-2}(X_{\bar\eta},\mathbb Q_\ell(m))\simeq
+\mathbb Q_\ell(-m)\), donc le produit \((x.\delta)\delta\) définit un élément de
+\(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\).]</p>
+<p id="18.6.5.2"><strong>6.5.2.</strong> <u>Si</u> \(n=2m+2\), alors \(I\) agit à travers son quotient
+canonique \(\mathbb Z_\ell(1)\). Il existe un élément
+\(\delta\in H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\), élément canoniquement déterminé au
+signe près et qui s’appelle le <u>cycle évanescent en le point</u> \(s\), tel que
+\(\sigma\in\mathbb Z_\ell(1)\) agit sur \(x\in H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\) par la
+<u>transvection</u></p>
+<p>
+\[
+\tag{6.5.2.1}\sigma(x)=x-(-1)^m\sigma.(x.\delta)\delta.
+\]
+</p>
+<p>[Le produit \(x.\delta\) est dans \(H^{2n-2}(X_{\bar\eta},\mathbb Q_\ell(m))\simeq
+\mathbb Q_\ell(-m-1)\), donc son produit par \(\sigma\in\mathbb Z_\ell(1)\) définit un élément
+\(\sigma.(x.\delta)\in\mathbb Q_\ell(-m)\), et cet élément, multiplié par
+\(\delta\in H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\) donne l’élément
+\(\sigma.(x.\delta)\delta\in H^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\).]</p>
+<p>Reprenons le cas global :</p>
+<div class="thm thm-plain theoreme" id="18.6.6">
+  <div class="thm-head"><span class="thm-name">Théorème</span> <span class="thm-num">6.6.</span></div>
+  <div class="thm-body"><p>Soit \(X\) une variété projective lisse et connexe de dimension \(n\) sur un corps
+algébriquement clos \(k\). On suppose \(n\) pair ou \(\operatorname{car}k\ne2\). Soient \(D\)
+un pinceau de Lefschetz pour \(X\), \(\eta\) son point générique, \(\bar\eta\) un point
+géométrique au-dessus de \(\eta\), et \(s_1,\dots,s_N\) les points de \(D\cap\check X\).
+Choisissons par chaque \(i\) un isomorphisme \(\ell_i\) entre \(\bar\eta\) et le point
+générique géométrique de \(S_i=\) le hensélisé strict de \(D\) en \(s_i\), de sorte que le
+groupe \(I_i\) d’inertie de \(\delta_i\) en \(S_i\) agit sur
+\(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(j))\) et définit le cycle évanescent (6.5) en
+\(s_i\)</p>
+\[
+\delta_i\in H^{n-1}(X,\mathbb Q_\ell(m)),\qquad m=\begin{cases}
+\dfrac{n-1}2&amp;\text{si }n\text{ impair}\\[1ex]
+\dfrac n2-1&amp;\text{si }n\text{ pair}.
+\end{cases}
+\]
+<p>On suppose les \(\ell_i\) choisis de telle façon que les
+\(I_i\subset\pi=\pi_1^{\mathrm{mod}}(D-D\cap\check X,\bar\eta)\) engendrent topologiquement le
+groupe \(\pi_1\) (ce qui est possible, en vertu de SGA 1 XIII 2.10). Ceci posé, on a :</p>
+<p id="18.6.6.1"><strong>6.6.1.</strong> Si \(X\) satisfait à la condition (LV), l’espace de
+cohomologie évanescente \(E^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\)
+(\(\overset{\mathrm{dfn}}{=\!=}\) l’orthogonal de \(H^{n-1}(X,\mathbb Q_\ell(m))\) dans
+\(H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\), cf. 5.4.4) est engendré par les cycles
+évanescents \(\delta_i\), \(i=1,\dots,N\).</p>
+<p id="18.6.6.2"><strong>6.6.2.</strong> Les cycles évanescents \(\delta_i\) sont conjugués,
+au signe près, sous le groupe de monodromie globale \(\pi_1(D-D\cap\check X)\).</p></div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b69" data-proof-group="proof-18-6-b69">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>Pour prouver 6.6.1, notons que, par la formule de Picard-Lefschetz 6.5, on a, posant
+\(\pi=\pi_1(D-D\cap\check X)\), et grâce au fait que les \(I_i\) engendrent \(\pi\) :</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>
+\[
+\tag{6.6.3}H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))^\pi=
+\begin{array}[t]{l}\text{l’orthogonal dans }H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\\
+\text{du sous-espace engendré par les }\delta_i.\end{array}
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>Par 5.6.10, on a</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>
+\[
+\tag{6.6.4}H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))^\pi=
+\operatorname{Im}(H^{n-1}(X,\mathbb Q_\ell(i))),
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>de sorte que prenant les orthogonaux des deux membres de (6.6.3), on trouve 6.6.1.</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>Pour prouver 6.6.2, on remarque simplement que le cycle évanescent \(\delta_i\) est
+déterminé au signe près, par la représentation du groupe d’inertie en \(s_i\). Donc on
+n’a qu’a appliquer 6.1.2, qui donne la conjugaison dans
+\(\pi_1^{\mathrm{mod}}(\mathbb P^r-X,\bar\eta)\) des homomorphismes d’inertie composés</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>
+\[
+\xymatrix@C=4em@R=3em{
+\mathbb Z_\ell(1)\ar[r]&amp;\pi_1^{\mathrm{mod}}(D-D\cap\check X,\bar\eta)\ar[d]\\
+&amp;\pi_1^{\mathrm{mod}}(\check{\mathbb P}^r-\check X,\bar\eta)}.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>Ceci donne la <u>conjugaison</u> (à signe près) des cycles évanescents qu’ils déterminent,
+par des éléments de \(\pi_1^{\mathrm{mod}}(\check{\mathbb P}^r-\check X,\bar\eta)\), et la
+démonstration s’achève par 6.1.1, qui donne la surjectivité de</p></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b69">
+  <div class="proof-body"><p>
+\[
+\pi_1^{\mathrm{mod}}(D-D\cap\check X)\longrightarrow
+\pi_1^{\mathrm{mod}}(\check{\mathbb P}^r-\check X).
+\]
+</p></div>
+</div>
+<div class="thm thm-plain corollaire" id="18.6.7">
+  <div class="thm-head"><span class="thm-name">Corollaire</span> <span class="thm-num">6.7.</span></div>
+  <div class="thm-body"><p>Sous les hypothèses de 6.6, supposons que \(X\) satisfait à la condition (LV). Alors :</p>
+<p id="18.6.7.1"><strong>6.7.1.</strong> La représentation de \(\pi_1(D-D\cap\check X)\) sur
+\(E^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\) est absolument irréductible.</p>
+<p id="18.6.7.2"><strong>6.7.2.</strong> Si \(n\) est pair, tout sous-groupe d’indice fini
+dans \(\pi_1(D-D\cap\check X)\) agit de façon absolument irréductible sur
+\(E^{n-1}(X_{\bar\eta},\mathbb Q_\ell)\).</p></div>
+</div>
+<div class="proof proof-part proof-first" id="proof-18-6-b79" data-proof-group="proof-18-6-b79">
+  <div class="proof-head"><span class="proof-name">Démonstration</span><span class="proof-toggle">▾</span></div>
+  <div class="proof-body"><p>On peut évidemment remplacer le module envisagé par le tordu
+\(E=E^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\). Soit
+\(\bar E=E\otimes_{\mathbb Q_\ell}\overline{\mathbb Q}_\ell\) et soit \(x\) un élément
+\(\ne0\) de \(\bar E\). Pour démontrer 6.7.1, il faut prouver que le sous
+\(\overline{\mathbb Q}_\ell\)-vectoriel de \(\bar E\) engendré par \(x\) et ses conjugués
+sous \(\pi\) est \(\bar E\) tout entier. D’après 6.6.1 et 6.6.2, il suffit de prouver que ce
+sous-module contient <u>un</u> des cycles évanescents \(\delta_i\). Mais comme \(X\) satisfait
+(LV), la restriction de la forme de cup-produit à
+\(H^{n-1}(X,\mathbb Q_\ell(m))\xhookrightarrow{\ \ }H^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\)
+est non dégénérée, donc aussi la restriction à l’orthogonal
+\(E^{n-1}(X_{\bar\eta},\mathbb Q_\ell(m))\), donc en vertu de (6.6.1) il existe au moins une
+valeur de \(i\) telle que l’on ait :</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>
+\[
+x.\delta_i\ne0.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>Pour cet \(i\), il existe par 6.5 un élément \(\sigma_i\) du groupe d’inertie en \(s_i\) tel
+que</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>
+\[
+\tag{6.7.3}\sigma_i(x)-x=\text{un multiple non nul de }\delta_i,
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>ce qui achève la démonstration de 6.7.1.</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>Quant à 6.7.2, on a \(n-1\) impair, donc \(\delta.\delta=0\), et pour toute puissance
+\(k\).ième de \(\sigma_i\) on a, en itérant 6.5.2,</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>
+\[
+\tag{6.7.4}\sigma_i^k(x)=x+k\,\sigma_i(x.\delta_i)\,\delta_i.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>Donc un sous \(\mathbb Q_\ell\)-module \(M\) de \(E\) est stable sous l’action de \(\pi\) si et
+seulement il l’est sous un sous-groupe d’indice fini, car les deux conditions équivalent à
+la condition</p></div>
+</div>
+<div class="proof proof-part proof-cont" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>
+\[
+x\in M\Longrightarrow\forall_i\text{ tel que le cup-produit }x.\delta_i\ne0,
+\text{ alors }\delta_i\in M.
+\]
+</p></div>
+</div>
+<div class="proof proof-part proof-cont proof-last" data-proof-group="proof-18-6-b79">
+  <div class="proof-body"><p>Donc on est ramené à l’énoncé 6.7.1 déjà prouvé.</p></div>
+</div>
+<section id="footnotes"><ol><li id="fn-18-6-1">Ainsi dans l’original, ici et aux deux occurrences voisines :
+le corps qui devrait précéder la barre oblique est laissé en blanc. On attend le groupe de
+Galois absolu de \(k(\eta)\), i.e. \(\pi_1(\eta,\bar\eta)\). <a class="backref" href="#fn-18-6-1ref">↩</a></li></ol></section>
+<nav class="pager"><span><a href="18-5-9.html" rel="prev">← Précédent</a></span><span><a href="./">Table des matières</a></span><span><a href="18-bibliographie.html" rel="next">Suivant →</a></span></nav>
+<p class="viewer-link"><a href="../../../volumes/sga7.html#18-6">Lire dans le visualiseur bilingue (fr · en)</a></p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id && !document.getElementById(id)) {
+    e.preventDefault();
+    location.href = '../../../volumes/sga7.html#' + id;
+  }
+});
+</script>
+</body>
+</html>
