@@ -315,7 +315,9 @@
         '<button type="button" class="cmt-btn cmt-danger" data-act="clear">Clear all</button>' +
         '<input type="file" accept="application/json,.json" class="cmt-file" hidden></div>' +
       '<div class="cmt-panel-list"></div>';
-    document.body.appendChild(p);
+    // Inside #layout, not <body>: the panel is positioned against the area
+    // below the top bar, whatever height the bar turns out to have.
+    (document.getElementById('layout') || document.body).appendChild(p);
     p.querySelector('.cmt-x').addEventListener('click', togglePanel);
     p.querySelector('.cmt-file').addEventListener('change', onImportFile);
     p.querySelector('.cmt-panel-tools').addEventListener('click', onPanelTool);

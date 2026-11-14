@@ -706,7 +706,8 @@
       '</div>' +
       '<div class="srch-status" role="status" aria-live="polite"></div>' +
       '<div class="srch-list"></div>';
-    document.body.appendChild(p);
+    // Inside #layout, not <body>: see #srch-panel in viewer.css.
+    (document.getElementById('layout') || document.body).appendChild(p);
 
     input = p.querySelector('#srch-q');
     listEl = p.querySelector('.srch-list');
