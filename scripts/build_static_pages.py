@@ -344,7 +344,12 @@ def page_body_html(page, lang):
             for f in fns
         )
         body += '\n<section id="footnotes"><ol>%s</ol></section>' % items
-    return body
+    # A cross-reference into another volume is written relative to the viewer
+    # page ("sga1.html#IX.4.10", next to volumes/sga4.html); repoint it from here.
+    return XVOL_HREF_RE.sub(r"\1%svolumes/\2" % REL_PAGE, body)
+
+
+XVOL_HREF_RE = re.compile(r'(<a class="ref" href=")(sga[0-9.]+\.html)')
 
 
 def chapter_label(ch):
